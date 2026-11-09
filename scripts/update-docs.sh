@@ -34,6 +34,14 @@ case "$NAME" in
     ONLY=(--only 'constructor/' 'type/' 'method/' 'bots/api/')
     MODE="discover"
     ;;
+  gemini)
+    # 单一扁平 llms.txt：一文件列全 277 个规范页，URL 前缀混用
+    # /docs/ 与 /api-reference/，但都能直接落盘，无需递归爬子索引。
+    LLMS="https://aistudio.google.com/llms.txt"
+    SITE="https://aistudio.google.com"
+    ONLY=()                       # llms.txt 已列全，闭包仅兜底补漏
+    MODE="llms-flat"
+    ;;
   *) echo "unknown site: $NAME" >&2; exit 1 ;;
 esac
 
@@ -44,6 +52,11 @@ if [ "$MODE" = "llms-tree" ]; then
   echo "::group::${NAME}: recursive llms.txt crawl from ${LLMS}"
   timeout 600 python3 -I "$SKILL/jobs_from_llms_tree.py" "$LLMS" > "$WORK/jobs.tsv" \
     || echo "::warning::${NAME}: llms tree crawl exceeded budget, using partial page set"
+  echo "::endgroup::"
+elif [ "$MODE" = "llms-flat" ]; then
+  echo "::group::${NAME}: flat llms.txt index from ${LLMS}"
+  timeout 600 python3 -I "$SKILL/jobs_from_llms.py" "$LLMS" > "$WORK/jobs.tsv" \
+    || echo "::warning::${NAME}: llms index fetch exceeded budget, using partial page set"
   echo "::endgroup::"
 else
   echo "::group::${NAME}: discover pages from ${ENTRY}"

@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 LINK_RE = re.compile(r"\]\((https?://[^)\s]+)\)")
 
@@ -36,17 +37,28 @@ def main():
     args = ap.parse_args()
 
     text = get(args.index_url)
+    origin = urlsplit(args.index_url)
+    site = f"{origin.scheme}://{origin.netloc}"
     rows = []
     seen = set()
     for m in LINK_RE.finditer(text):
         url = m.group(1)
-        if url in seen:
+        # 只收录与索引同源（scheme+host）的页面。llms.txt 常混入站外链接
+        # （GitHub、Colab、MCP 站点等），这些不是镜像目标，抽成 jobs 会
+        # 被拼成 github/... 越界目录落盘。
+        u = urlsplit(url)
+        if (u.scheme, u.netloc) != (origin.scheme, origin.netloc):
             continue
-        seen.add(url)
+        # 归一化：去查询串与 fragment。同一 .md 路径常带 ?generate-content=true
+        # 之类版本变体，它们落到同一本地路径会互相覆盖，只保留首个（规范页）。
+        canonical = f"{site}{u.path}"
+        if canonical in seen:
+            continue
+        seen.add(canonical)
         # 从 URL 提取远端相对路径（去掉域名与 .md 后缀）
-        path = re.sub(r"^https?://[^/]+/", "", url)
+        path = u.path.lstrip("/")
         path = path[:-3] if path.endswith(".md") else path
-        rows.append((path, url))
+        rows.append((path, canonical))
     print(f"# {len(rows)} 个条目", file=sys.stderr)
 
     if args.append_existing:

@@ -56,7 +56,9 @@ def norm(p):
     if p.startswith(("img/", "css/", "js/", "file/", "bin/")):
         return None
     first = p.split("/", 1)[0]
-    if "." in first:                       # 外部域名
+    # 站外域名两种形态都要挡：`host.com/...`（首段含 .）和 scheme 残片
+    # `https:/...`（首段含 :，来自 https:// 被上面 lstrip('/') 削成一个斜杠）。
+    if "." in first or ":" in first:
         return None
     if p.split("/")[-1].rsplit(".", 1)[-1] in (
             "png", "jpg", "jpeg", "gif", "svg", "webp", "ico", "json",
@@ -83,6 +85,12 @@ def scan(base):
 
 
 def fetch(d, urls, base, site):
+    # 只抓 .md 页。闭包扫描可能从正文引用里拼出 .txt / .ipynb / 无后缀的
+    # 站外资源（如 llms-full.txt、GitHub blob），curl --remote-name 会把
+    # 它们照写盘，污染镜像树。非 .md 一律不入组。
+    urls = [u for u in urls if u.endswith(".md")]
+    if not urls:
+        return [], {}, [], []
     outdir = os.path.join(base, d)
     os.makedirs(outdir, exist_ok=True)
     cfg = os.path.join(tempfile.gettempdir(),

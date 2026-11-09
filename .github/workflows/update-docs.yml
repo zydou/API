@@ -29,6 +29,8 @@ jobs:
             out: openai
           - name: telegram
             out: telegram
+          - name: gemini
+            out: gemini
 
     steps:
       - uses: actions/checkout@main
