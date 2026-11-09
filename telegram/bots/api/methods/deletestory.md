@@ -1,0 +1,10 @@
+# deleteStory
+
+> Part of the [Telegram Bot API](/bots/api.md). Canonical location: [deleteStory](/bots/api#deletestory).
+
+Deletes a story previously posted by the bot on behalf of a managed business account. Requires the *can_manage_stories* business bot right. Returns *True* on success.
+
+|Parameter|Type|Required|Description|
+|-----------|
+|business_connection_id|String|Yes|Unique identifier of the business connection|
+|story_id|Integer|Yes|Unique identifier of the story to delete|

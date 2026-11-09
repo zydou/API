@@ -1,0 +1,12 @@
+# PassportElementErrorSelfie
+
+> Part of the [Telegram Bot API](/bots/api.md). Canonical location: [PassportElementErrorSelfie](/bots/api#passportelementerrorselfie).
+
+Represents an issue with the selfie with a document. The error is considered resolved when the file with the selfie changes.
+
+|Field|Type|Description|
+|-----------|
+|source|String|Error source, must be *selfie*|
+|type|String|The section of the user's Telegram Passport which has the issue, one of "passport", "driver_license", "identity_card", "internal_passport"|
+|file_hash|String|Base64-encoded hash of the file with the selfie|
+|message|String|Error message|

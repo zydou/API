@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 闭包/发现过程的临时报告（不进版本库）
+missing.txt
+missing-real.txt
+deadlinks.txt

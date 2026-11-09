@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# 增量更新一份 API 文档镜像。
+# 用法: update-docs.sh <name> <out_dir>
+#   <name>    站点代号: claude | openai | telegram
+#   <out_dir> 本地输出目录（仓库内相对路径）
+#
+# 流程: 三源发现 -> 生成 jobs -> 增量抓取（manifest 判定跳过未变页）
+#       -> 闭包收敛（补抓正文引用但缺失的页面）
+# 退出码: 0 成功；1 站点代号未知
+set -euo pipefail
+
+NAME="${1:?usage: update-docs.sh <name> <out_dir>}"
+OUT="${2:?usage: update-docs.sh <name> <out_dir>}"
+SKILL="$(cd "$(dirname "$0")/../.claude/skills/scrape-docs" && pwd)"
+
+case "$NAME" in
+  claude)
+    ENTRY="https://code.claude.com/docs/overview"
+    SITE="https://code.claude.com"
+    ONLY=()                       # Claude 站索引较全，不强制闭包前缀
+    MODE="discover"               # 单一站点前缀，discover + 拼接即可
+    ;;
+  openai)
+    # 分层 llms.txt：各区块 URL 前缀不一致（/api/docs/、/api/reference/…），
+    # 不能用单一 SITE 拼接，必须递归爬 llms.txt 拿完整 URL。
+    LLMS="https://developers.openai.com/llms.txt"
+    SITE="https://developers.openai.com"
+    ONLY=(--only 'api/reference/' 'api/docs/guides/' 'api/docs/models/')
+    MODE="llms-tree"
+    ;;
+  telegram)
+    ENTRY="https://core.telegram.org/api"
+    SITE="https://core.telegram.org"
+    ONLY=(--only 'constructor/' 'type/' 'method/' 'bots/api/')
+    MODE="discover"
+    ;;
+  *) echo "unknown site: $NAME" >&2; exit 1 ;;
+esac
+
+WORK="$(mktemp -d -t "docs_${NAME}_XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+
+if [ "$MODE" = "llms-tree" ]; then
+  echo "::group::${NAME}: recursive llms.txt crawl from ${LLMS}"
+  timeout 600 python3 -I "$SKILL/jobs_from_llms_tree.py" "$LLMS" > "$WORK/jobs.tsv" \
+    || echo "::warning::${NAME}: llms tree crawl exceeded budget, using partial page set"
+  echo "::endgroup::"
+else
+  echo "::group::${NAME}: discover pages from ${ENTRY}"
+  # CI 里只做「llms.txt + 入口导航」稳定发现，跳过 discover 的链接闭包：
+  # 闭包逐页 GET 会随候选滚动而变慢且不稳定，新增页交给下方 closure.py 收敛。
+  timeout 600 python3 -I "$SKILL/discover.py" --entry "$ENTRY" --base "$WORK" --no-closure \
+    || echo "::warning::${NAME}: discover exceeded budget, using partial page set"
+  echo "::endgroup::"
+
+  echo "::group::${NAME}: generate jobs"
+  python3 - "$WORK/urls.txt" "$SITE" > "$WORK/jobs.tsv" <<'PY'
+import sys
+site = sys.argv[2].rstrip("/")
+for line in open(sys.argv[1], encoding="utf-8"):
+    rel = line.strip()
+    if rel:
+        print(f"{rel}\t{site}/{rel}.md")
+PY
+  echo "::endgroup::"
+fi
+
+echo "jobs: $(wc -l < "$WORK/jobs.tsv")"
+
+if [ ! -s "$WORK/jobs.tsv" ]; then
+  echo "::warning::${NAME}: 0 pages discovered, skipping fetch"
+  exit 0
+fi
+
+echo "::group::${NAME}: reconcile untracked pages into manifest"
+# 把历史落盘但 manifest 未跟踪的页补录进去（只补元数据，不重下正文），
+# 否则增量模式会把这批页当未跟踪、每次 CI 全量重下。
+timeout 600 python3 -I "$SKILL/fetch.py" "$WORK/jobs.tsv" "$OUT" --reconcile --site "$SITE" \
+  || echo "::warning::${NAME}: reconcile exceeded budget, continuing"
+echo "::endgroup::"
+
+echo "::group::${NAME}: incremental fetch into ${OUT}"
+python3 -I "$SKILL/fetch.py" "$WORK/jobs.tsv" "$OUT"
+echo "::endgroup::"
+
+echo "::group::${NAME}: closure convergence (best-effort)"
+# 闭包对引用密集的站可能不收敛，超时/失败不阻塞提交；已抓到的页仍会入库。
+# CI 里给 15 分钟硬上限。
+timeout 900 python3 -I "$SKILL/closure.py" --base "$OUT" --site "$SITE" "${ONLY[@]}" \
+  || echo "::warning::${NAME}: closure did not converge within budget, keeping partial result"
+echo "::endgroup::"

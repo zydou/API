@@ -1,0 +1,74 @@
+---
+name: update-api-docs
+
+on:
+  schedule:
+    # 每天 02:00 UTC（北京时间 10:00）跑一次
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+# 同一时间只保留一条最新运行，取消更早的 pending run
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write  # 推 commit 需要
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: claude
+            out: claude
+          - name: openai
+            out: openai
+          - name: telegram
+            out: telegram
+
+    steps:
+      - uses: actions/checkout@main
+        with:
+          # 完整历史，便于 git log 追溯每次同步
+          fetch-depth: 0
+
+      # curl 在 ubuntu-latest 已预装，且版本足够新（支持 -Z、--parallel-max、--remote-name）
+      - name: Ensure curl
+        run: curl --version | head -1
+
+      - name: Sync ${{ matrix.name }}
+        env:
+          UA: docs-sync-bot (+https://github.com/${{ github.repository }})
+          PARALLEL: "8"
+        run: ./scripts/update-docs.sh "${{ matrix.name }}" "${{ matrix.out }}"
+
+      - name: Commit & push if changed
+        env:
+          SITE: ${{ matrix.name }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$SITE"
+          if git diff --cached --quiet; then
+            echo "no changes for $SITE"
+            exit 0
+          fi
+          CHANGED=$(git diff --cached --name-only --diff-filter=ACMR -- "$SITE" | wc -l)
+          DELETED=$(git diff --cached --name-only --diff-filter=D    -- "$SITE" | wc -l)
+          git commit -m "$(cat <<EOF
+          docs($SITE): refresh api docs
+
+          updated: $CHANGED file(s)
+          removed: $DELETED file(s)
+
+          Co-Authored-By: Claude Code <noreply@anthropic.com>
+          EOF
+          )"
+          # matrix 三站并行，慢站 push 时远端可能已被其它站推进；
+          # 先 rebase 到最新 main 再推，避免非 fast-forward 被拒。
+          git pull --rebase origin main
+          git push
