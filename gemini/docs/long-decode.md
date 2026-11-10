@@ -437,7 +437,7 @@ You pay for every token in every hop, including hops that contain only thinking.
 
 ## Next steps  {% id="next-steps" %}
 
-* [What's new in Gemini 4 Argon](/docs/latest-model)
+* Learn about the [latest Gemini models](/docs/latest-model)
 * [Background execution](/docs/background-execution)
 * [Thinking](/docs/thinking)
 * [Long decode with the GenerateContent API](/docs/long-decode?generate-content=true)

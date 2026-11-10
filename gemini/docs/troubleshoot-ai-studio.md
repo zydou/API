@@ -181,6 +181,27 @@ in the Google Cloud documentation.
   * **Billing dashboard**
   * `billing.accounts.get`
   * 
+
+  ---
+
+  * **Custom domains**
+  *     `roles/owner` or `roles/editor`, or all of:
+
+    `roles/domains.admin`
+
+    `roles/dns.admin`
+
+    `roles/run.admin`
+
+    `serviceusage.services.get` and `serviceusage.services.enable` (if the Cloud Domains, Cloud DNS, and Cloud Run APIs are not already enabled)
+
+  * Requires an active Cloud Billing account. See [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).
+
+  ---
+
+  * **Custom domain quota increases**
+  * `serviceusage.quotas.update` or `cloudquotas.quotas.update`
+  * Requires an active Cloud Billing account. See [Request additional domains](/docs/aistudio-custom-domains#request-additional-domains).
 {% /table %}
 
 ### Other access checks  {% id="other-access-checks" %}

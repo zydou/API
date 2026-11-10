@@ -139,7 +139,7 @@ This page documents updates to the Gemini API.
   capable model built for complex coding, agentic, math, and science tasks.
 
   For API changes, pricing, and migration guidance, see
-  [What's new in Gemini 4 Argon](/docs/latest-model).
+  [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon).
 
 
 ## October 8, 2026  {% id="10-08-2026" %}

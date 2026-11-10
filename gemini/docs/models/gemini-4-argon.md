@@ -11,7 +11,8 @@ Gemini 4 Argon (`gemini-4-argon`) is our flagship reasoning model, built for com
 
 ## Documentation  {% id="documentation" %}
 
-Visit the [Latest model](/docs/latest-model) page for full coverage of features, API changes, and migration guidance.
+Visit the [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) page
+for full coverage of features, API changes, and migration guidance.
 
 ## gemini-4-argon  {% id="gemini-4-argon" %}
 

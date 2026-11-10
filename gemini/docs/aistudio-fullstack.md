@@ -222,9 +222,9 @@ You can test multiplayer mode in two ways before deploying your app.
   from external API calls to prevent the app from crashing.
 
 
-## What's Next?  {% id="whats-next" %}
+## What's next  {% id="whats-next" %}
 
-- [Build Apps in Google AI Studio](/docs/aistudio-build-mode)
-- [Deploying from Google AI Studio](/docs/aistudio-deploying)
+- [Build apps in Google AI Studio](/docs/aistudio-build-mode)
+- [Publish your app in Google AI Studio](/docs/aistudio-deploying)
 - [App Gallery](https://aistudio.google.com/apps?source=showcase)
 

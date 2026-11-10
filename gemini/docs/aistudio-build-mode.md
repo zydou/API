@@ -171,14 +171,18 @@ intuitive and visual:
   and remix them to make them your own.
 
 
-## Deploy or archive your app  {% id="deploy-or" %}
+## Publish or archive your app  {% id="deploy-or" %}
 
-Once your application is ready, you can deploy it:
+Once your app is ready, you can publish or export it:
 
--   **Cloud Run**: Deploy your application as a scalable service.
+-   **Cloud Run**: Publish your app as a scalable service.
   Pricing for [Google Cloud Run](https://cloud.google.com/run) may apply based
-  on usage. To learn more about deployment, see
-  [Deploying from Google AI Studio](/docs/aistudio-deploying).
+  on usage. To learn more, see
+  [Publish your app in Google AI Studio](/docs/aistudio-deploying).
+
+-     **Custom domains**: Buy and connect your own domain directly from the
+  **Publish** panel when publishing on a paid Google Cloud project. See
+  [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).
 
 -   **GitHub**: Sync your project with a new or existing GitHub repository to
   manage source code or collaborate with teammates.
@@ -276,11 +280,11 @@ Yes. You can deploy your app to
 [Cloud Run](https://cloud.google.com/run) from AI Studio, which
 gives your app a public URL with your API key securely configured in the
 server-side environment. You can also download your app as a ZIP file and
-host it elsewhere — you'll need to set the `GEMINI_API_KEY` environment
+host it elsewhere. You'll need to set the `GEMINI_API_KEY` environment
 variable in your hosting environment. Since Gemini API calls are made from
 server-side code, your key stays secure.
 
-To learn more about deployment options, see [Deploying from Google AI Studio](/docs/aistudio-deploying).
+To learn more about publishing options, see [Publish your app in Google AI Studio](/docs/aistudio-deploying).
 
 ### Can I develop apps locally with my own tools and then share them here?  {% id="locally-develop" %}
 
