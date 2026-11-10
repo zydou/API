@@ -7,7 +7,7 @@ Use this method to send paid media. On success, the sent [Message](/bots/api/typ
 |Parameter|Type|Required|Description|
 |-----------|
 |business_connection_id|String|Optional|Unique identifier of the business connection on behalf of which the message will be sent|
-|chat_id|Integer or String|Yes|Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.|
+|chat_id|Integer or String|Yes|Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.|
 |message_thread_id|Integer|Optional|Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only|
 |direct_messages_topic_id|Integer|Optional|Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat|
 |star_count|Integer|Yes|The number of Telegram Stars that must be paid to buy access to the media; 1-25000|

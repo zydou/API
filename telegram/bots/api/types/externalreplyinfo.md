@@ -21,6 +21,7 @@ This object contains information about a message that is being replied to, which
 |video|[Video](/bots/api/types/video.md)|*Optional*. Message is a video, information about the video|
 |video_note|[VideoNote](/bots/api/types/videonote.md)|*Optional*. Message is a [video note](https://telegram.org/blog/video-messages-and-telescope), information about the video message|
 |voice|[Voice](/bots/api/types/voice.md)|*Optional*. Message is a voice message, information about the file|
+|widget|[Widget](/bots/api/types/widget.md)|*Optional*. Message is an HTML widget, information about the widget|
 |has_media_spoiler|True|*Optional*. *True*, if the message media is covered by a spoiler animation|
 |checklist|[Checklist](/bots/api/types/checklist.md)|*Optional*. Message is a checklist|
 |contact|[Contact](/bots/api/types/contact.md)|*Optional*. Message is a shared contact, information about the contact|

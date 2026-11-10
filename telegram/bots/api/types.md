@@ -36,6 +36,7 @@
 - [Video](/bots/api/types/video.md): a video file.
 - [VideoNote](/bots/api/types/videonote.md): a video message.
 - [Voice](/bots/api/types/voice.md): a voice note.
+- [Widget](/bots/api/types/widget.md): This object describes an HTML widget.
 - [PaidMediaInfo](/bots/api/types/paidmediainfo.md): Describes the paid media added to a message.
 - [PaidMedia](/bots/api/types/paidmedia.md): This object describes paid media.
 - [PaidMediaLivePhoto](/bots/api/types/paidmedialivephoto.md): The paid media is a live photo.
@@ -104,6 +105,8 @@
 - [SuggestedPostDeclined](/bots/api/types/suggestedpostdeclined.md): Describes a service message about the rejection of a suggested post.
 - [SuggestedPostPaid](/bots/api/types/suggestedpostpaid.md): Describes a service message about a successful payment for a suggested post.
 - [SuggestedPostRefunded](/bots/api/types/suggestedpostrefunded.md): Describes a service message about a payment refund for a suggested post.
+- [PaidMessagesWaived](/bots/api/types/paidmessageswaived.md): Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars.
+- [TonWalletTransfer](/bots/api/types/tonwallettransfer.md): Describes a service message about a transfer with a TON wallet.
 - [GiveawayCreated](/bots/api/types/giveawaycreated.md): a service message about the creation of a scheduled giveaway.
 - [Giveaway](/bots/api/types/giveaway.md): a message about a scheduled giveaway.
 - [GiveawayWinners](/bots/api/types/giveawaywinners.md): a message about the completion of a giveaway with public winners.
@@ -131,6 +134,13 @@
 - [CopyTextButton](/bots/api/types/copytextbutton.md): an inline keyboard button that copies specified text to the clipboard.
 - [DisabledButton](/bots/api/types/disabledbutton.md): a disabled button which does nothing.
 - [CallbackQuery](/bots/api/types/callbackquery.md): an incoming callback query from a callback button in an inline keyboard.
+- [WidgetQueryType](/bots/api/types/widgetquerytype.md): This object describes the type of a query from a widget.
+- [WidgetQueryTypeData](/bots/api/types/widgetquerytypedata.md): The query contains data for the bot.
+- [WidgetQueryTypeSignData](/bots/api/types/widgetquerytypesigndata.md): The query contains data signed by a TON wallet of the user who sent the query.
+- [WidgetQueryTypeSentTransaction](/bots/api/types/widgetquerytypesenttransaction.md): The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.
+- [WidgetQueryWallet](/bots/api/types/widgetquerywallet.md): This object describes a TON wallet of the user, which is used in a query from a widget.
+- [WidgetQuery](/bots/api/types/widgetquery.md): an incoming query from a widget in a message sent by the bot or via the bot.
+- [SharedWidgetQuery](/bots/api/types/sharedwidgetquery.md): an incoming query from a forwarded message with a shared widget created by the bot.
 - [ForceReply](/bots/api/types/forcereply.md): Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply').
 - [Community](/bots/api/types/community.md): Represents a community (a group of chats).
 - [ChatPhoto](/bots/api/types/chatphoto.md): a chat photo.
@@ -152,7 +162,19 @@
 - [BusinessOpeningHoursInterval](/bots/api/types/businessopeninghoursinterval.md): Describes an interval of time during which a business is open.
 - [BusinessOpeningHours](/bots/api/types/businessopeninghours.md): Describes the opening hours of a business.
 - [UserRating](/bots/api/types/userrating.md): This object describes the rating of a user based on their Telegram Star spendings.
-- [StoryAreaPosition](/bots/api/types/storyareaposition.md): Describes the position of a clickable area within a story.
+- [AreaPosition](/bots/api/types/areaposition.md): Describes the position of a rectangle area on a story media or a TON wallet card.
+- [TonNft](/bots/api/types/tonnft.md): an NFT in the TON blockchain.
+- [TonNftAttribute](/bots/api/types/tonnftattribute.md): an attribute of an NFT in the TON blockchain.
+- [TonWalletCardSticker](/bots/api/types/tonwalletcardsticker.md): This object describes a sticker on a TON wallet card.
+- [TonWalletCard](/bots/api/types/tonwalletcard.md): This object describes a TON wallet card, which is shown on the profile page of a user to everyone.
+- [EmojiType](/bots/api/types/emojitype.md): This object describes an emoji.
+- [EmojiTypeEmoji](/bots/api/types/emojitypeemoji.md): A regular emoji.
+- [EmojiTypeCustomEmoji](/bots/api/types/emojitypecustomemoji.md): A custom emoji.
+- [ChatShareTheme](/bots/api/types/chatsharetheme.md): This object describes the theme of the screen for sharing a link to a user or a chat.
+- [ChatShareThemeEmoji](/bots/api/types/chatsharethemeemoji.md): The theme with emoji placed on a background.
+- [ChatShareThemeUniqueGift](/bots/api/types/chatsharethemeuniquegift.md): The theme based on a unique gift owned by the user or the chat.
+- [ChatShareThemeBackdrops](/bots/api/types/chatsharethemebackdrops.md): This object contains a list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+- [ChatShareThemeBackdrop](/bots/api/types/chatsharethemebackdrop.md): This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
 - [LocationAddress](/bots/api/types/locationaddress.md): Describes the physical address of a location.
 - [StoryAreaType](/bots/api/types/storyareatype.md): Describes the type of a clickable area on a story.
 - [StoryAreaTypeLocation](/bots/api/types/storyareatypelocation.md): Describes a story area pointing to a location.
@@ -285,6 +307,8 @@
 - [InputVenueMessageContent](/bots/api/types/inputvenuemessagecontent.md): Represents the content of a venue message to be sent as the result of an inline query.
 - [InputContactMessageContent](/bots/api/types/inputcontactmessagecontent.md): Represents the content of a contact message to be sent as the result of an inline query.
 - [InputInvoiceMessageContent](/bots/api/types/inputinvoicemessagecontent.md): Represents the content of an invoice message to be sent as the result of an inline query.
+- [InputWidgetMessageContent](/bots/api/types/inputwidgetmessagecontent.md): Represents the content of a message with an HTML widget to be sent as the result of an inline query.
+- [InputSharedWidgetMessageContent](/bots/api/types/inputsharedwidgetmessagecontent.md): Represents the content of a message with a shared widget to be sent as the result of an inline query.
 - [ChosenInlineResult](/bots/api/types/choseninlineresult.md): Represents a result of an inline query that was chosen by the user and sent to their chat partner.
 
 ## Payments

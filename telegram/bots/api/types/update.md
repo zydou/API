@@ -22,6 +22,8 @@ At most **one** of the optional fields can be present in any given update.
 |inline_query|[InlineQuery](/bots/api/types/inlinequery.md)|*Optional*. New incoming [inline](/bots/api.md#inline-mode) query|
 |chosen_inline_result|[ChosenInlineResult](/bots/api/types/choseninlineresult.md)|*Optional*. The result of an [inline](/bots/api.md#inline-mode) query that was chosen by a user and sent to their chat partner. Please see our documentation on the [feedback collecting](/bots/inline.md#collecting-feedback) for details on how to enable these updates for your bot.|
 |callback_query|[CallbackQuery](/bots/api/types/callbackquery.md)|*Optional*. New incoming callback query|
+|widget_query|[WidgetQuery](/bots/api/types/widgetquery.md)|*Optional*. New incoming query from a widget in a message sent by the bot or via the bot|
+|shared_widget_query|[SharedWidgetQuery](/bots/api/types/sharedwidgetquery.md)|*Optional*. New incoming query from a forwarded message with a shared widget|
 |shipping_query|[ShippingQuery](/bots/api/types/shippingquery.md)|*Optional*. New incoming shipping query. Only for invoices with flexible price.|
 |pre_checkout_query|[PreCheckoutQuery](/bots/api/types/precheckoutquery.md)|*Optional*. New incoming pre-checkout query. Contains full information about checkout.|
 |purchased_paid_media|[PaidMediaPurchased](/bots/api/types/paidmediapurchased.md)|*Optional*. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat|

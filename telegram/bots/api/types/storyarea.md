@@ -6,5 +6,5 @@ Describes a clickable area on a story media.
 
 |Field|Type|Description|
 |-----------|
-|position|[StoryAreaPosition](/bots/api/types/storyareaposition.md)|Position of the area|
+|position|[AreaPosition](/bots/api/types/areaposition.md)|Position of the area|
 |type|[StoryAreaType](/bots/api/types/storyareatype.md)|Type of the area|

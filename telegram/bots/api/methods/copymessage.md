@@ -2,14 +2,14 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [copyMessage](/bots/api#copymessage).
 
-Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz [poll](/bots/api/types/poll.md) can be copied only if the value of the field *correct_option_ids* is known to the bot. The method is analogous to the method [forwardMessage](/bots/api/methods/forwardmessage.md), but the copied message doesn't have a link to the original message. Returns the [MessageId](/bots/api/types/messageid.md) of the sent message on success.
+Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz [poll](/bots/api/types/poll.md) can be copied only if the value of the field *correct_option_ids* is known to the bot. The method is analogous to the method [forwardMessage](/bots/api/methods/forwardmessage.md), but the copied message doesn't have a link to the original message. Returns the [MessageId](/bots/api/types/messageid.md) of the sent message on success.
 
 |Parameter|Type|Required|Description|
 |-----------|
-|chat_id|Integer or String|Yes|Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`|
+|chat_id|Integer or String|Yes|Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`|
 |message_thread_id|Integer|Optional|Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only|
 |direct_messages_topic_id|Integer|Optional|Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat|
-|from_chat_id|Integer or String|Yes|Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format `@username`)|
+|from_chat_id|Integer or String|Yes|Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`)|
 |message_id|Integer|Yes|Message identifier in the chat specified in *from_chat_id*|
 |video_start_timestamp|Integer|Optional|New start timestamp for the copied video in the message|
 |caption|String|Optional|New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept.|

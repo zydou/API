@@ -21,6 +21,7 @@ This object represents a rich formatted text. Currently, it can be either a Stri
 * [RichTextEmailAddress](/bots/api/types/richtextemailaddress.md)
 * [RichTextPhoneNumber](/bots/api/types/richtextphonenumber.md)
 * [RichTextBankCardNumber](/bots/api/types/richtextbankcardnumber.md)
+* [RichTextTonAddress](/bots/api/types/richtexttonaddress.md)
 * [RichTextMention](/bots/api/types/richtextmention.md)
 * [RichTextHashtag](/bots/api/types/richtexthashtag.md)
 * [RichTextCashtag](/bots/api/types/richtextcashtag.md)

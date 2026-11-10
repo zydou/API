@@ -56,9 +56,10 @@ This object represents a message.
 |video|[Video](/bots/api/types/video.md)|*Optional*. Message is a video, information about the video|
 |video_note|[VideoNote](/bots/api/types/videonote.md)|*Optional*. Message is a [video note](https://telegram.org/blog/video-messages-and-telescope), information about the video message|
 |voice|[Voice](/bots/api/types/voice.md)|*Optional*. Message is a voice message, information about the file|
-|caption|String|*Optional*. Caption for the animation, audio, document, paid media, photo, video or voice|
+|widget|[Widget](/bots/api/types/widget.md)|*Optional*. Message is an HTML widget, information about the widget|
+|caption|String|*Optional*. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget|
 |caption_entities|Array of [MessageEntity](/bots/api/types/messageentity.md)|*Optional*. For messages with a caption, special entities like usernames, URLs, bot commands, etc. that appear in the caption|
-|show_caption_above_media|True|*Optional*. *True*, if the caption must be shown above the message media|
+|show_caption_above_media|True|*Optional*. *True*, if the caption must be shown above the message media or the widget|
 |has_media_spoiler|True|*Optional*. *True*, if the message media is covered by a spoiler animation|
 |checklist|[Checklist](/bots/api/types/checklist.md)|*Optional*. Message is a checklist|
 |contact|[Contact](/bots/api/types/contact.md)|*Optional*. Message is a shared contact, information about the contact|
@@ -113,6 +114,7 @@ This object represents a message.
 |giveaway_completed|[GiveawayCompleted](/bots/api/types/giveawaycompleted.md)|*Optional*. Service message: a giveaway without public winners was completed|
 |managed_bot_created|[ManagedBotCreated](/bots/api/types/managedbotcreated.md)|*Optional*. Service message: user created a bot that will be managed by the current bot|
 |paid_message_price_changed|[PaidMessagePriceChanged](/bots/api/types/paidmessagepricechanged.md)|*Optional*. Service message: the price for paid messages has changed in the chat|
+|paid_messages_waived|[PaidMessagesWaived](/bots/api/types/paidmessageswaived.md)|*Optional*. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars|
 |poll_option_added|[PollOptionAdded](/bots/api/types/polloptionadded.md)|*Optional*. Service message: answer option was added to a poll|
 |poll_option_deleted|[PollOptionDeleted](/bots/api/types/polloptiondeleted.md)|*Optional*. Service message: answer option was deleted from a poll|
 |suggested_post_approved|[SuggestedPostApproved](/bots/api/types/suggestedpostapproved.md)|*Optional*. Service message: a suggested post was approved|
@@ -120,6 +122,7 @@ This object represents a message.
 |suggested_post_declined|[SuggestedPostDeclined](/bots/api/types/suggestedpostdeclined.md)|*Optional*. Service message: a suggested post was declined|
 |suggested_post_paid|[SuggestedPostPaid](/bots/api/types/suggestedpostpaid.md)|*Optional*. Service message: payment for a suggested post was received|
 |suggested_post_refunded|[SuggestedPostRefunded](/bots/api/types/suggestedpostrefunded.md)|*Optional*. Service message: payment for a suggested post was refunded|
+|ton_wallet_transfer|[TonWalletTransfer](/bots/api/types/tonwallettransfer.md)|*Optional*. Service message: a transfer with a TON wallet|
 |video_chat_scheduled|[VideoChatScheduled](/bots/api/types/videochatscheduled.md)|*Optional*. Service message: video chat scheduled|
 |video_chat_started|[VideoChatStarted](/bots/api/types/videochatstarted.md)|*Optional*. Service message: video chat started|
 |video_chat_ended|[VideoChatEnded](/bots/api/types/videochatended.md)|*Optional*. Service message: video chat ended|

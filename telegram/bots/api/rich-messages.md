@@ -383,6 +383,7 @@ Methods and types defined in this section:
 - [RichTextEmailAddress](/bots/api/types/richtextemailaddress.md): A text with an email address.
 - [RichTextPhoneNumber](/bots/api/types/richtextphonenumber.md): A text with a phone number.
 - [RichTextBankCardNumber](/bots/api/types/richtextbankcardnumber.md): A text with a bank card number.
+- [RichTextTonAddress](/bots/api/types/richtexttonaddress.md): An address in the TON blockchain.
 - [RichTextMention](/bots/api/types/richtextmention.md): A mention by a username.
 - [RichTextHashtag](/bots/api/types/richtexthashtag.md): A hashtag.
 - [RichTextCashtag](/bots/api/types/richtextcashtag.md): A cashtag.
