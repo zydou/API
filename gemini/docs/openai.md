@@ -9,7 +9,7 @@ Gemini models are accessible using the OpenAI libraries (Python and TypeScript /
 Javascript) along with the REST API, by updating three lines of code
 and using your [Gemini API key](https://aistudio.google.com/apikey). If you
 aren't already using the OpenAI libraries, we recommend that you call the
-[Gemini API directly](https://ai.google.dev/docs/get-started).
+[Gemini API directly](/docs/get-started).
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -108,7 +108,7 @@ control over how much the model will think.
 Different Gemini models have different reasoning configurations, you can see how
 they map to OpenAI's reasoning efforts as follows:
 
-| reasoning_effort (OpenAI) | thinking_level (Gemini 4 Argon) | thinking_level (Gemini 3.1 Flash-Lite) | thinking_level (Gemini 3 Flash) | thinking_budget (Gemini 2.5) |
+| reasoning_effort (OpenAI) | thinking_level (Gemini 4) | thinking_level (Gemini 3.1 Flash-Lite) | thinking_level (Gemini 3 Flash) | thinking_budget (Gemini 2.5) |
 | :--- | :--- | :--- | :--- | :--- |
 | `minimal` | `low` | `minimal` | `minimal` | `1,024` |
 | `low` | `low` | `low` | `low` | `1,024` |
@@ -119,7 +119,7 @@ If no `reasoning_effort` is specified, Gemini uses the model's
 default [level or budget](/docs/thinking#thinking-levels).
 
 If you want to disable thinking, you can set `reasoning_effort` to `"none"` for
-2.5 models. Reasoning cannot be turned off for Gemini 2.5 Pro or 3 models.
+2.5 models. Reasoning cannot be turned off for Gemini 2.5 Pro, Gemini 3, or Gemini 4 models.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}

@@ -314,7 +314,7 @@ Use the format `company-product/version` (e.g., `acme-framework/1.2.0`).
 *   Visit the [library overview](/docs/libraries) to learn about
   the GenAI SDKs
 
-*   Browse the [API reference](https://ai.google.dev/api)
+*   Browse the [API reference](/api-reference)
 
 *   Read the [OpenAI compatibility guide](/docs/openai)
 

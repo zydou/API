@@ -15,7 +15,7 @@ Use the `code` field in your application logic to handle errors programmatically
 
 | Code | HTTP Status | Description | Recommended action |
 | :--- | :--- | :--- | :--- |
-| `invalid_request` | 400 Bad Request | The request payload is malformed or contains invalid parameters. | Check your request syntax and parameters against the [API reference](https://ai.google.dev/api/interactions-api). |
+| `invalid_request` | 400 Bad Request | The request payload is malformed or contains invalid parameters. | Check your request syntax and parameters against the [API reference](/api-reference/interactions-api). |
 | `failed_precondition` | 400 Bad Request | The request cannot be processed because a prerequisite is not met (for example, disabled billing). | Verify project billing status or account prerequisites. |
 | `out_of_range` | 416 Requested Range Not Satisfiable | Request parameter is outside the valid range. | Check parameter values and limits. |
 | `parameter_unknown` | 400 Bad Request | The request contains an unknown parameter. | Remove the unrecognized parameter and retry. |
@@ -120,7 +120,7 @@ For streaming requests (`stream: true`), the API sends error events over the Ser
 }
 ```
 
-For the full SSE event schema, see the [Interactions API Reference](https://ai.google.dev/api/interactions-api).
+For the full SSE event schema, see the [Interactions API Reference](/api-reference/interactions-api).
 
 ## What's next  {% id="whats-next" %}
 

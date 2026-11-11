@@ -5,7 +5,7 @@
 
 # What's new in Gemini 4 Argon
 
-Gemini 4 Argon (`gemini-4-argon`) is our latest, most capable model. It can reason longer on hard problems for better results on complex coding, agentic, math, and science tasks. Gemini 4 Argon is available through the Gemini API and in Google AI Studio.
+Gemini 4 Argon (`gemini-4-argon`) is our efficient Gemini 4 frontier reasoning model. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across complex coding, agentic, math, and science tasks. Gemini 4 Argon is available through the Gemini API and in Google AI Studio.
 
 Gemini 4 Argon supports a unified 1M-token context window, long decode up to 1M tokens, and tunable thinking levels (`low`, `medium`, `high`).
 
@@ -18,15 +18,15 @@ Gemini 4 Argon supports a unified 1M-token context window, long decode up to 1M 
 
 {% /card-grid %}
 
-This guide explains what's new in Gemini 4 Argon, API changes, code examples, and migration guidance.
+This guide explains what's new in Gemini 4 Argon, how to choose between Argon and Carbon, API changes, code examples, and migration guidance.
 
 ## New model  {% id="new-model" %}
 
 | Model | Model ID | Default thinking level | Pricing | Description |
 | :--- | :--- | :---: | :--- | :--- |
-| Gemini 4 Argon | `gemini-4-argon` | `medium` | Available through Nov 30, 2026 at an introductory price of $2/1M input tokens and $10/1M output tokens ($4/1M input and $20/1M output thereafter). See [pricing](/docs/pricing) for more details. | Our most capable model, built to solve the hardest problems with depth and precision across real-world software engineering and knowledge work tasks. |
+| Gemini 4 Argon | `gemini-4-argon` | `medium` | Available through Nov 30, 2026 at an introductory price of $2/1M input tokens and $10/1M output tokens ($4/1M input and $20/1M output thereafter). See [pricing](/docs/pricing) for details. | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across complex coding, agentic, math, and science tasks. |
 
-For complete details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon). For introductory pricing details, see the [pricing section](/docs/whats-new-gemini-4-argon#pricing) later on this page or the [pricing page](/docs/pricing#gemini-4-argon).
+For complete details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon) and [Latest Gemini models](/docs/latest-model). For introductory pricing details, see the [pricing section](/docs/whats-new-gemini-4-argon#pricing) later on this page or the [pricing page](/docs/pricing#gemini-4-argon).
 
 ## Quickstart  {% id="quickstart" %}
 
@@ -90,12 +90,91 @@ Use the following example to send a request to `gemini-4-argon` with the recomme
 
 For more details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argon). For pricing details, see the [pricing page](/docs/pricing#gemini-4-argon).
 
+## Choosing between Carbon, Argon, and other models  {% id="choosing-between-models" %}
+
+Gemini 4 Argon and [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) share the same 1M unified context window, built-in tools, and per-token pricing. The main difference is how many thinking tokens each model spends per turn:
+
+* **Gemini 4 Carbon (`gemini-4-carbon`):** Built for tasks that push the limits of reasoning depth. Carbon spends more thinking tokens per turn to explore thoroughly and verify its work, which increases per-turn token use and latency compared to Argon. Use it for complex root-cause debugging, architectural design, dense multimodal synthesis, scientific proofs, and security auditing.
+* **Gemini 4 Argon (`gemini-4-argon`):** Our efficient Gemini 4 frontier reasoning model, ideal for most advanced software engineering and knowledge work tasks. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to Carbon on interactive coding, day-to-day feature work, and fast production loops.
+
+For more guidance on model selection, see [Latest Gemini models](/docs/latest-model#compare-models).
+
+## Understanding thinking levels  {% id="understanding-thinking-levels" %}
+
+The [thinking level](/docs/thinking) is your main control over quality, latency, and token use in Gemini 4 Argon:
+
+| Thinking level | Token use | When to use |
+| :--- | :--- | :--- |
+| `low` | Fewest tokens, lowest latency | Simpler tasks and cost-sensitive work. Also works for analysis and writing tasks that need light thinking. Quality can drop on hard tasks. |
+| `medium` (default) | Balanced | Recommended for most tasks, including complex code and agentic use cases. |
+| `high` | Most tokens, slowest first token | Complex reasoning, hard math and science, and the most difficult code or agent tasks. Pairs well with long decode for long outputs. |
+
+Run your evaluations at all three levels, then pick the lowest level that meets your quality bar. To learn more, see the [thinking guide](/docs/thinking).
+
+{% tabs %}
+  {% tab label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  interaction = client.interactions.create(
+      model="gemini-4-argon",
+      input="Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.",
+      generation_config={
+          "thinking_level": "medium"  # Balanced reasoning effort for complex tasks
+      }
+  )
+  
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI({});
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-4-argon",
+    input: "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.",
+    generation_config: {
+      thinking_level: "medium", // Balanced reasoning effort for complex tasks
+    },
+  });
+  
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="REST" %}
+  ```bash
+  curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -X POST \
+    -d '{
+      "model": "gemini-4-argon",
+      "input": "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.",
+      "generation_config": {
+        "thinking_level": "medium"
+      }
+    }'
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
 ## Larger output and long decode  {% id="long-decode" %}
 
 Gemini 4 Argon can think longer on hard math, science, and coding problems.
 
-* **Use `thinking_level` to control reasoning depth:** The thinking level decides how deeply the model reasons before it answers. `max_output_tokens` is a hard limit: the response stops once thinking and output together reach it, so set it high enough that it doesn't cut the answer short.
-* **Generate up to 1M tokens with background execution:** Use background execution with `max_output_tokens` greater than 65,536 to let a single response go past 64K tokens, up to 1M tokens. The model generates long responses in hops of up to 64K tokens, and each hop continues from where the previous one stopped. With background execution, our servers run these continuation hops for you. Because each hop adds a `model_output` step to `interaction.steps`, join the text across all `model_output` steps when the interaction completes.
+* **Use `thinking_level` to control reasoning depth:** `thinking_level` sets how deeply the model reasons before answering. `max_output_tokens` caps your combined thinking and output tokens. The response stops once thinking plus output hits `max_output_tokens`, so set it high enough to leave room for the final answer.
+* **Generate past 64K tokens with background execution:** Standard synchronous responses stop at 65,536 tokens. To generate longer responses, set `background=True` and raise `max_output_tokens` above 65,536 (up to the unified 1M-token context window, minus your input tokens). Our servers generate the response in 64K-token continuation hops for you. Each hop adds a `model_output` step to `interaction.steps`, so join the text across all `model_output` steps when the interaction finishes.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -209,83 +288,13 @@ Background execution is the recommended way to run long decode. It runs the cont
 
 ### Setting output token limits  {% id="setting-output-token-limits" %}
 
-`max_output_tokens` sets the total thinking and output tokens for a response. Set it high enough that thinking doesn't cut the answer short, and low enough to limit spend when a hard prompt uses all of it.
+`max_output_tokens` sets the maximum combined thinking and output tokens for a response. Set it high enough that thinking doesn't cut the answer short, and low enough to limit spend when a hard prompt uses all of it.
 
 Use these values as a starting point:
 
 * **Standard tasks:** Keep the default of 65,536 or don't set any value.
 * **Existing apps with a limit lower than 32K:** Raise `max_output_tokens` to at least 32,768. Gemini 4 Argon can spend more of the limit on thinking than earlier models. To use fewer tokens, lower the thinking level instead.
 * **Complex reasoning and coding:** Set `background: true` and set `max_output_tokens` to 131,072 or 262,144, up to 1,048,576 minus your input tokens.
-
-## Understanding thinking levels  {% id="understanding-thinking-levels" %}
-
-The [thinking level](/docs/thinking) is your main control over quality, latency, and token use in Gemini 4 Argon:
-
-| Thinking level | Token use | When to use |
-| :--- | :--- | :--- |
-| `low` | Fewest tokens, lowest latency | Simpler tasks and cost-sensitive work. Also works for analysis and writing tasks that need light thinking. Quality can drop on hard tasks. |
-| `medium` (default) | Balanced | Recommended for most tasks, including complex code and agentic use cases. |
-| `high` | Most tokens, slowest first token | Complex reasoning, hard math and science, and the most difficult code or agent tasks. Pairs well with long decode for long outputs. |
-
-Run your evaluations at all three levels, then pick the lowest level that meets your quality bar. To learn more, see the [thinking guide](/docs/thinking).
-
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-argon",
-      input="Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.",
-      generation_config={
-          "thinking_level": "medium"  # Balanced reasoning effort for complex tasks
-      }
-  )
-  
-  print(interaction.output_text)
-  ```
-
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-    model: "gemini-4-argon",
-    input: "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.",
-    generation_config: {
-      thinking_level: "medium", // Balanced reasoning effort for complex tasks
-    },
-  });
-  
-  console.log(interaction.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```bash
-  curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -X POST \
-    -d '{
-      "model": "gemini-4-argon",
-      "input": "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.",
-      "generation_config": {
-        "thinking_level": "medium"
-      }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
 
 ## Gemini 4 Argon in Managed Agents  {% id="managed-agents" %}
 
@@ -296,7 +305,7 @@ The [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents suppor
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -322,7 +331,7 @@ The [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents suppor
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
     agent: "antigravity-preview-09-2026",
@@ -368,7 +377,7 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 ## Migration checklist  {% id="migration-checklist" %}
 
 {% callout type="note" %}
-  **Automate this migration with a coding agent.** If you use a coding agent that supports skills (like Antigravity), install the [gemini-api-dev skill](/docs/coding-agents#gemini-api-dev) and run:
+  Automate this migration with a coding agent. If you use a coding agent that supports skills (like Antigravity), install the [gemini-api-dev skill](/docs/coding-agents#gemini-api-dev) and run:
 
   ```none
   /gemini-api-dev migrate my app to Gemini 4 Argon
@@ -403,6 +412,7 @@ Gemini 4 Argon is not available on the Free tier. For complete pricing tiers, se
 ## Other models  {% id="other-models" %}
 
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)

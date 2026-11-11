@@ -79,7 +79,7 @@ Interactions API:
 ## How the Interactions API works  {% id="how-it-works" %}
 
 The Interactions API centers around a core resource: the
-[**`Interaction`**](https://ai.google.dev/api/interactions-api#Resource:Interaction).
+[**`Interaction`**](/api-reference/interactions-api#Resource:Interaction).
 An `Interaction` represents a complete turn in a conversation or task. It acts
 as a session record, containing the entire history of an interaction as a
 chronological sequence of **execution steps**. These steps include model
@@ -90,7 +90,7 @@ full context, though the `interactions.create` response only returns
 model-generated steps.
 
 When you make a call to
-[`interactions.create`](https://ai.google.dev/api/interactions-api#CreateInteraction),
+[`interactions.create`](/api-reference/interactions-api/create-interaction),
 you are creating a new `Interaction` resource:
 
 {% tabs %}
@@ -406,7 +406,7 @@ Studio](https://aistudio.google.com/logs) to automatically mark logs for
 deletion from project storage after 7, 14, 28, or 55 days. A shorter retention
 may affect retrieval of past conversations.
 
-You can delete stored interactions at any time using the [`delete`](https://ai.google.dev/api/interactions-api#deleteInteraction) method programmatically, which
+You can delete stored interactions at any time using the [`delete`](/api-reference/interactions-api/delete-interaction) method programmatically, which
 requires the interaction ID. You can also view and manage stored interactions
 logs, including deletion from project storage, in [AI
 Studio](https://aistudio.google.com/logs).
@@ -441,6 +441,7 @@ guide](/docs/logs-datasets) for more.
 
 | Model Name | Type | Model ID |
 | :--- | :--- | :--- |
+| Gemini 4 Carbon | Model | `gemini-4-carbon` |
 | Gemini 4 Argon | Model | `gemini-4-argon` |
 | Gemini 3.8 Flash | Model | `gemini-3.8-flash` |
 | Gemini 3.6 Flash | Model | `gemini-3.6-flash` |

@@ -7,6 +7,16 @@
 
 This page documents updates to the Gemini API.
 
+## November 10, 2026  {% id="11-10-2026" %}
+
+*   **Gemini 4 Carbon (`gemini-4-carbon`) generally available (GA)**: Released
+  [Gemini 4 Carbon](/docs/models/gemini-4-carbon) (`gemini-4-carbon`), our
+  most capable reasoning model built for sustained agentic coding, multimodal
+  knowledge work, scientific reasoning, and cybersecurity defense, available
+  at introductory [pricing](/docs/pricing#gemini-4-carbon) of $2.00 per 1M
+  input tokens and $10.00 per 1M output tokens through November 30, 2026. See
+  [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) to get started.
+
 ## November 6, 2026  {% id="11-06-2026" %}
 
 *   **Gemini Embedding 2 Preview deprecation**:
@@ -799,7 +809,7 @@ This page documents updates to the Gemini API.
   stage and deprecation timeline. See the following documentation for more
   information:
 
-  *   [Model stages](https://ai.google.dev/api/generate-content#ModelStatus)
+  *   [Model stages](/api-reference/generate-content)
 
 
 ## January 8, 2026  {% id="01-08-2026" %}
@@ -1215,9 +1225,9 @@ This page documents updates to the Gemini API.
 
 *   Released `gemini-2.0-flash-preview-image-generation`, a preview model for
   generating and editing images. To learn more, see [Image
-  generation](https://ai.google.dev/docs/image-generation) and [Gemini 2.0
+  generation](/docs/image-generation) and [Gemini 2.0
   Flash Preview Image
-  Generation](https://ai.google.dev/docs/models#gemini-2.0-flash-preview-image-generation).
+  Generation](/docs/models).
 
 ## May 6, 2025  {% id="05-06-2025" %}
 
@@ -1364,12 +1374,12 @@ This page documents updates to the Gemini API.
 
 **AI Studio updates:**
 
-*   Support for [additional regions](https://ai.google.dev/docs/available-regions)
+*   Support for [additional regions](/docs/available-regions)
   (Kosovo, Greenland and Faroe Islands).
 
 **API updates:**
 
-*   Support for [additional regions](https://ai.google.dev/docs/available-regions)
+*   Support for [additional regions](/docs/available-regions)
   (Kosovo, Greenland and Faroe Islands).
 
 ## February 18, 2025  {% id="02-18-2025" %}
@@ -1384,7 +1394,7 @@ This page documents updates to the Gemini API.
 **API updates:**
 
 *   Updates on the [OpenAI libraries
-  compatibility](https://ai.google.dev/docs/openai).
+  compatibility](/docs/openai).
 
 ## February 6, 2025  {% id="02-06-2025" %}
 
@@ -1521,9 +1531,9 @@ Read more about Gemini 2.0 Flash in our [overview page](/docs/models).
 
 *     Released support for two new parameters for Gemini 1.5 Pro and 1.5 Flash in
   Python and NodeJS:
-  [`frequencyPenalty`](https://ai.google.dev/api/generate-content#FIELDS.frequency_penalty)
+  [`frequencyPenalty`](/api-reference/generate-content/generate-content#request-body)
   and
-  [`presencePenalty`](https://ai.google.dev/api/generate-content#FIELDS.presence_penalty).
+  [`presencePenalty`](/api-reference/generate-content/generate-content#request-body).
 
 
 ## September 19, 2024  {% id="09-19-24" %}
@@ -1642,10 +1652,10 @@ Read more about Gemini 2.0 Flash in our [overview page](/docs/models).
   Pro.
 
 *     Added built-in video support to the [File
-  API](https://ai.google.dev/api/rest/v1beta/files).
+  API](/api-reference/files).
 
 *     Added plain text support to the [File
-  API](https://ai.google.dev/api/rest/v1beta/files).
+  API](/api-reference/files).
 
 *     Added support for parallel function calling, which returns more than one
   call at a time.
@@ -1671,7 +1681,7 @@ Read more about Gemini 2.0 Flash in our [overview page](/docs/models).
 
 **API updates:**
 
-*     Released the [File API](https://ai.google.dev/api/rest/v1beta/files) for
+*     Released the [File API](/api-reference/files) for
   temporarily storing media files for use in prompting.
 
 *     Added support for prompting with text, image, and audio data, also known as
@@ -1684,7 +1694,7 @@ Read more about Gemini 2.0 Flash in our [overview page](/docs/models).
   which defines the execution behavior for function calling.
 
 *     Added support for the `response_mime_type` configuration option, which lets
-  you request responses in [JSON format](https://ai.google.dev/api#json).
+  you request responses in [JSON format](/api-reference/generate-content/generate-content#request-body).
 
 
 ## March 19, 2024  {% id="03-09-24" %}
@@ -1718,7 +1728,7 @@ See [Gemini models](/docs/models) for more details.
 *   v1beta: Beta channel. This channel has features that may be under
   development.
 
-See [the API versions topic](https://ai.google.dev/gemini-api/docs/api-versions) for more details.
+See [the API versions topic](/api-reference/api-versions) for more details.
 
 **API updates:**
 

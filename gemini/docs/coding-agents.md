@@ -93,7 +93,7 @@ When you run remote managed agents with the Interactions API, you can mount the 
 ```python
 from google import genai
 
-client = genai.Client()
+client = genai.Client(http_options={"api_version": "v1beta"})
 
 interaction = client.interactions.create(
     agent="antigravity-preview-09-2026",

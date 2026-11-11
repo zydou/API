@@ -143,9 +143,38 @@ Creates an environment.
 
   {% hr /%}
 
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+
+  {% hr /%}
+
   **from_environment**: `string`
 
   Optional. The source environment to copy/fork from. Format: `environments/{environment_id}` or `{environment_id}`. When specified, `sources` and `env` must be empty.
+
+  {% hr /%}
+
+  **system_instruction**: `string`
+
+  Optional. System instruction applied to interactions running in this environment. Only supported for `SELF_HOSTED` environments, where it is recommended.
 
   {% /section %}
 
@@ -580,6 +609,35 @@ Creates an environment.
   **size_bytes**: `string`
 
   Output only. The total size of the environment files in bytes, output only.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  Output only. The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: Output only. The compute lifecycle mode for this environment.
+  - `self_hosted`: Output only. The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **custom_config**: `object`
+
+  Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
+
+  {% hr /%}
+
+  **environment_key**: `string`
+
+  Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned in the CreateEnvironment response; omitted from subsequent GetEnvironment and ListEnvironments calls.
 
 {% /section %}
 

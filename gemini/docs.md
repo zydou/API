@@ -12,6 +12,13 @@
     work to a managed agent. Stream voice and video with the Live API, or generate
     images with Nano Banana, video with Gemini Omni, and music with Lyria.
 
+  {% callout type="note" %}
+  The latest Gemini API SDKs default to API version `v1`. Some features, such as
+      the Live API and speech generation, are only available in `v1beta`. See
+      [API versions](/api-reference/api-versions).
+
+  {% /callout %}
+
   {% button href="/docs/get-started" size="large" variant="ais" %}Get Started{% /button %} {% button href="https://aistudio.google.com/apikey" size="large" variant="primary" %}Create API Key{% /button %}
 
   {% /left-column %}
@@ -42,7 +49,7 @@
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-4-argon",
+      model="gemini-4-carbon",
       input="Explain how AI works in a few words"
   )
   
@@ -58,7 +65,7 @@
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-4-argon",
+    model: "gemini-4-carbon",
     input: "Explain how AI works in a few words",
   });
   
@@ -73,7 +80,7 @@
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-4-argon",
+      "model": "gemini-4-carbon",
       "input": "Explain how AI works in a few words"
     }'
   ```
@@ -93,7 +100,7 @@
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-argon"))
+          .model(Model.of("gemini-4-carbon"))
           .input(InteractionsInput.of("Explain how AI works in a few words"))
           .build();
   
@@ -128,7 +135,7 @@
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-argon"),
+              Model: interactions.Model("gemini-4-carbon"),
               Input: interactions.NewInteractionsInput("Explain how AI works in a few words"),
           }),
       })
@@ -152,9 +159,9 @@
 ## Meet the models  {% class="hide-from-toc" id="meet-the-models" %}
 
 {% card-grid columns="3" %}
-  {% card description="Our flagship reasoning model with a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Argon" variant="model-card" %}
+  {% card description="Our most capable reasoning model with a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Carbon" variant="model-card" %}
   {% section class="model-specs" %}
-  *   *Model code* **gemini-4-argon**
+  *   *Model code* **gemini-4-carbon**
   *   *Context* **1M tokens**
   *   *Max output* **65K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, PDF**
@@ -162,7 +169,7 @@
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon" tooltip="Try Gemini 4 Argon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-argon" icon="arrow_forward" tooltip="View Gemini 4 Argon model details" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" tooltip="Try Gemini 4 Carbon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-carbon" icon="arrow_forward" tooltip="View Gemini 4 Carbon model details" variant="icon-primary" /%}
 
   {% /section %}
 
@@ -245,22 +252,19 @@
   {% tabs %}
   {% tab filename="image_gen.py" label="Python" %}
   ```python
+  import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.1-flash-image-preview",
       input="Generate an image of a nano banana dish in a fancy restaurant",
-      generation_config={
-          "image_config": {"aspect_ratio": "16:9", "image_size": "2k"}
-      },
+      response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "2K"},
   )
   
-  for output in interaction.outputs:
-      if output.type == "image":
-          with open("nano_banana.png", "wb") as f:
-              f.write(output.image_bytes)
+  with open("nano_banana.png", "wb") as f:
+      f.write(base64.b64decode(interaction.output_image.data))
   ```
 
   {% /tab %}
@@ -270,21 +274,15 @@
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "node:fs";
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await ai.interactions.create({
     model: "gemini-3.1-flash-image-preview",
     input: "Generate an image of a nano banana dish in a fancy restaurant",
-    generationConfig: {
-      imageConfig: { aspectRatio: "16:9", imageSize: "2k" },
-    },
+    response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
   });
   
-  for (const output of interaction.outputs) {
-    if (output.type === "image") {
-      fs.writeFileSync("nano_banana.png", Buffer.from(output.data, "base64"));
-    }
-  }
+  fs.writeFileSync("nano_banana.png", Buffer.from(interaction.output_image.data, "base64"));
   ```
 
   {% /tab %}
@@ -396,7 +394,7 @@
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   async def main():
       config = types.LiveConnectConfig(response_modalities=["AUDIO"])
@@ -420,7 +418,7 @@
   ```javascript
   import { GoogleGenAI, Modality } from "@google/genai";
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const session = await ai.live.connect({
     model: "gemini-3.8-live-preview",
@@ -488,11 +486,11 @@
       },
   )
   
-  for output in interaction.outputs:
-      if output.type == "thought":
-          print("Thought summary:", output.summary)
-      elif output.type == "text":
-          print("Answer:", output.text)
+  for step in interaction.steps:
+      if step.type == "thought":
+          for summary in step.summary or []:
+              print("Thought summary:", summary.text)
+  print("Answer:", interaction.output_text)
   ```
 
   {% /tab %}
@@ -506,19 +504,20 @@
   const interaction = await ai.interactions.create({
     model: "gemini-3.8-flash",
     input: "Find the flaw in this distributed lock protocol and fix it.",
-    generationConfig: {
-      thinkingLevel: "high",
-      thinkingSummaries: "auto",
+    generation_config: {
+      thinking_level: "high",
+      thinking_summaries: "auto",
     },
   });
   
-  for (const output of interaction.outputs) {
-    if (output.type === "thought") {
-      console.log("Thought summary:", output.summary);
-    } else if (output.type === "text") {
-      console.log("Answer:", output.text);
+  for (const step of interaction.steps) {
+    if (step.type === "thought") {
+      for (const summary of step.summary ?? []) {
+        console.log("Thought summary:", summary.text);
+      }
     }
   }
+  console.log("Answer:", interaction.output_text);
   ```
 
   {% /tab %}
@@ -567,9 +566,7 @@
       tools=[{"type": "google_search"}, {"type": "code_execution"}],
   )
   
-  for output in interaction.outputs:
-      if output.type == "text":
-          print(output.text)
+  print(interaction.output_text)
   ```
 
   {% /tab %}
@@ -586,8 +583,7 @@
     tools: [{ type: "google_search" }, { type: "code_execution" }],
   });
   
-  const textOutput = interaction.outputs.find((o) => o.type === "text");
-  console.log(textOutput?.text);
+  console.log(interaction.output_text);
   ```
 
   {% /tab %}
@@ -819,9 +815,9 @@
       tools=[schedule_meeting],
   )
   
-  for output in interaction.outputs:
-      if output.type == "function_call":
-          print(output.name, output.arguments)
+  for step in interaction.steps:
+      if step.type == "function_call":
+          print(step.name, step.arguments)
   ```
 
   {% /tab %}
@@ -854,9 +850,9 @@
     tools: [scheduleMeeting],
   });
   
-  for (const output of interaction.outputs) {
-    if (output.type === "function_call") {
-      console.log(output.name, output.arguments);
+  for (const step of interaction.steps) {
+    if (step.type === "function_call") {
+      console.log(step.name, step.arguments);
     }
   }
   ```
@@ -1004,7 +1000,7 @@
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -1025,7 +1021,7 @@
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await ai.interactions.create({
     agent: "antigravity-preview-09-2026",
@@ -1059,6 +1055,7 @@
   {% tab filename="AgentQuickstart.java" label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -1066,7 +1063,7 @@
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1105,7 +1102,7 @@
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

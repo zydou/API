@@ -74,14 +74,14 @@ coverage of features and capabilities.
   {% /section %}
 
   {% section %}
-  [**Caching**](/docs/caching)
+  [**Code execution**](/docs/code-execution)
 
   {% badge type="not-supported" /%}
 
   {% /section %}
 
   {% section %}
-  [**Code execution**](/docs/code-execution)
+  [**Context caching**](/docs/caching)
 
   {% badge type="not-supported" /%}
 
@@ -109,6 +109,13 @@ coverage of features and capabilities.
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation)
 
   {% badge type="not-supported" /%}
@@ -126,13 +133,6 @@ coverage of features and capabilities.
   [**Live translation**](/docs/live-api/live-translate)
 
   {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search)
-
-  {% badge type="not-supported" /%}
 
   {% /section %}
 

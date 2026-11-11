@@ -929,11 +929,11 @@ model responses and your function responses to the history at each step.
   
   try:
       # Go to initial page
-      page.goto("https://ai.google.dev/gemini-api/docs")
+      page.goto("https://aistudio.google.com/docs")
   
       # Take initial screenshot
       initial_screenshot = page.screenshot(type="png")
-      USER_PROMPT = "Go to ai.google.dev/gemini-api/docs and search for pricing."
+      USER_PROMPT = "Go to aistudio.google.com/docs and search for pricing."
       print(f"Goal: {USER_PROMPT}")
   
       # First interaction
@@ -1020,12 +1020,12 @@ model responses and your function responses to the history at each step.
   
   try {
       // Go to initial page
-      await page.goto("https://ai.google.dev/gemini-api/docs");
+      await page.goto("https://aistudio.google.com/docs");
   
       // Take initial screenshot
       const initialScreenshotBuffer = await page.screenshot({ type: 'png' });
       const initialScreenshotBase64 = initialScreenshotBuffer.toString('base64');
-      const USER_PROMPT = "Go to ai.google.dev/gemini-api/docs and search for pricing.";
+      const USER_PROMPT = "Go to aistudio.google.com/docs and search for pricing.";
       console.log(`Goal: ${USER_PROMPT}`);
   
       // First interaction
@@ -1121,7 +1121,7 @@ model responses and your function responses to the history at each step.
   // Capture initial screenshot from browser driver (e.g. Playwright)
   byte[] initialScreenshot = new byte[0];
   String base64Screenshot = Base64.getEncoder().encodeToString(initialScreenshot);
-  String userPrompt = "Go to ai.google.dev/gemini-api/docs and search for pricing.";
+  String userPrompt = "Go to aistudio.google.com/docs and search for pricing.";
   System.out.println("Goal: " + userPrompt);
   
   ComputerUse computerUseTool =
@@ -1222,7 +1222,7 @@ model responses and your function responses to the history at each step.
       // Capture initial screenshot from browser driver (e.g. Playwright)
       initialScreenshot := []byte{}
       base64Screenshot := base64.StdEncoding.EncodeToString(initialScreenshot)
-      userPrompt := "Go to ai.google.dev/gemini-api/docs and search for pricing."
+      userPrompt := "Go to aistudio.google.com/docs and search for pricing."
       fmt.Println("Goal:", userPrompt)
   
       computerUseTool := interactions.NewTool(interactions.ComputerUse{
@@ -2265,7 +2265,8 @@ data and systems:
 
 You can use Computer Use with the following models:
 
-* [**Gemini 4 Argon**](/docs/models/gemini-4-argon) (`gemini-4-argon`): Our most capable model, supporting computer use for complex reasoning and agentic UI workflows.
+* [**Gemini 4 Carbon**](/docs/models/gemini-4-carbon) (`gemini-4-carbon`): Our most capable reasoning model, supporting computer use for complex reasoning and agentic UI workflows.
+* [**Gemini 4 Argon**](/docs/models/gemini-4-argon) (`gemini-4-argon`): Our efficient Gemini 4 frontier reasoning model, supporting computer use with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/models/gemini-4-carbon).
 * [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash) (`gemini-3.8-flash`): The recommended model for
   computer use, featuring high-accuracy UI interaction and reliable tool calling.
 * [**Gemini 3.5 Flash-Lite**](/docs/models/gemini-3.5-flash-lite) (`gemini-3.5-flash-lite`): A low-latency, cost-effective model supporting

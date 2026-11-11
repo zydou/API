@@ -14,7 +14,7 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   audio_file = client.files.upload(file="path/to/sample.mp3")
   
@@ -32,7 +32,7 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const audioFile = await ai.files.upload({
     file: "path/to/sample.mp3",
@@ -71,7 +71,7 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -154,7 +154,7 @@ To use automatic detection, omit `language_codes` or provide an empty list:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.interactions.create(
       model="gemini-3.5-transcribe",
@@ -200,7 +200,7 @@ To use automatic detection, omit `language_codes` or provide an empty list:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -335,7 +335,7 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.interactions.create(
       model="gemini-3.5-transcribe",
@@ -381,7 +381,7 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -453,7 +453,7 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.interactions.create(
       model="gemini-3.5-transcribe",
@@ -505,7 +505,7 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -587,7 +587,7 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.interactions.create(
       model="gemini-3.5-transcribe",
@@ -639,7 +639,7 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -818,7 +818,7 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.interactions.create(
       model="gemini-3.5-transcribe",
@@ -866,7 +866,7 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1149,7 +1149,7 @@ Gemini 3.5 Transcribe supports the following audio format MIME types:
 * MULAW - `audio/mulaw`
 * WebM - `audio/webm`
 
-For the complete list of supported MIME types and parameter schemas, see the [Interactions API reference](https://ai.google.dev/api/interactions-api#Resource:Content).
+For the complete list of supported MIME types and parameter schemas, see the [Interactions API reference](/api-reference/interactions-api#Resource:Content).
 
 ## Parameter reference  {% id="parameter-reference" %}
 

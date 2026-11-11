@@ -687,7 +687,7 @@ follows:
 ## Agentic video understanding  {% id="agentic-video-understanding" %}
 
 By default, video inputs use static processing (extracting frames at 1 FPS) across all models, including Gemini 4.
-Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
+Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
 **agentic video understanding**, an opt-in mode where the model dynamically explores the video
 timeline, selectively inspecting transcripts and adaptively adjusting frame
 rates and resolution on the fly based on the prompt.
@@ -695,7 +695,7 @@ rates and resolution on the fly based on the prompt.
 | **Mode** | **Description** | **Supported models** |
 | --- | --- | --- |
 | **Static** (default) | Extracts frames at a fixed rate (1 FPS) and places them into context in a single pass. Default for all Gemini models, including Gemini 4. | All Gemini models |
-| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
+| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
 
 ### Choose a processing mode  {% id="when-to-use" %}
 
@@ -1349,7 +1349,7 @@ Gemini supports the following video format MIME types:
     default (at low media resolution), or up to 1 hour long at high media
     resolution.
 
-- **Processing modes**: Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite,
+- **Processing modes**: Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite,
   and later models support two video processing modes:  -   **Static**: Frames are extracted at 1 FPS and placed into context (default
     for all models). Audio is processed at 1Kbps (single channel).
     Timestamps are added every second. Best for short clips or when every frame
@@ -1360,7 +1360,7 @@ Gemini supports the following video format MIME types:
     fewer tokens for long-form content, though navigation may increase Time to First Token (TTFT) and total token usage on short clips (<5 minutes) or broad queries due to
     internal reasoning and tool round-trips. Best
     for long-form videos and targeted queries to optimize token costs and response quality.
-    Supported on Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
+    Supported on Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
     See [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) for details.
 
 - **Token calculation (static mode)**: Each second of video is tokenized as

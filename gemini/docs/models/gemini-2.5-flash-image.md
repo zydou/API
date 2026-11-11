@@ -72,20 +72,6 @@ coverage of features and capabilities.
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution)
 
   {% badge type="not-supported" /%}
@@ -93,14 +79,14 @@ coverage of features and capabilities.
   {% /section %}
 
   {% section %}
-  [**File search**](/docs/file-search)
+  [**Context caching**](/docs/caching)
 
   {% badge type="not-supported" /%}
 
   {% /section %}
 
   {% section %}
-  [**Flex inference**](/docs/flex-inference)
+  [**File search**](/docs/file-search)
 
   {% badge type="not-supported" /%}
 
@@ -121,6 +107,13 @@ coverage of features and capabilities.
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation)
 
   {% badge type="supported" /%}
@@ -129,20 +122,6 @@ coverage of features and capabilities.
 
   {% section %}
   [**Live API**](/docs/live-api)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search)
 
   {% badge type="not-supported" /%}
 
@@ -164,6 +143,38 @@ coverage of features and capabilities.
 
   {% section %}
   [**URL context**](/docs/url-context)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+    {% /section %}
+
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+    {% /section %}
+
+  *     {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference)
 
   {% badge type="not-supported" /%}
 

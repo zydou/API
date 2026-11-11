@@ -276,13 +276,17 @@ The Interaction resource.
   - `gemini-3.6-flash`: Gemini 3.6 Flash - Our previous generation Flash model, balancing speed and multimodal capabilities across general agentic and everyday tasks.
   - `gemini-3.7-flash`: Gemini 3.7 Flash - Our high-speed, efficient Flash model built for everyday coding, agentic tool use, and reliable multi-step execution.
   - `gemini-3.8-flash`: Gemini 3.8 Flash - Our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows.
+  - `gemini-4-argon`: Gemini 4 Argon - Our new frontier model, built to solve the hardest problems with depth and precision across real-world software engineering and knowledge work.
+  - `gemini-4-carbon`: Gemini 4 Carbon - Our most capable reasoning model, built for sustained agentic coding, multimodal knowledge work, scientific discovery, and cybersecurity defense.
   - `gemini-3.8-flash-tts`: Gemini 3.8 Flash TTS - Flagship TTS model for Voice Design and dual-speaker screenplay control. Prompt custom vocal personas, direct line-by-line delivery, and add vocal bursts.
   - `gemini-3.8-flash-lite-tts`: Gemini 3.8 Flash Lite TTS - High-speed and cost-efficient, ideal for rapid dubbing, media localization, and high-throughput voice agents. Direct replacement for gemini-3.1-flash-tts-preview.
+  - `gemini-3.5-transcribe`: Gemini 3.5 Transcribe - Low-latency speech-to-text model with utterance-based language detection, speaker diarization, word-level timestamps, and custom vocabulary biasing.
   - `lyria-3-clip-preview`: Our low-latency, music generation model optimized for high-fidelity audio clips and precise rhythmic control.
   - `lyria-3-pro-preview`: Our advanced, full-song generative model with deep compositional understanding, optimized for precise structural control and complex transitions across diverse musical styles.
   - `gemini-robotics-er-1.6-preview`: Gemini Robotics-ER 1.6 Preview
   - `gemini-robotics-er-2-preview`: Gemini Robotics Embodied Reasoning 2 Preview
   - `lyria-3.5`: Our flagship music generation model, optimized for full-length songs with complex structural coherence.
+  - `gemini-omni-1.2-flash`: Gemini Omni 1.2 Flash - Our latest multimodal model for fast, conversational video generation, editing, and cinematic control.
   - `gemini-omni-1.1-flash`: Our high-performance multimodal model designed for fast, conversational video generation, editing, and cinematic control.
   - `gemini-omni-flash-preview`: Preview release of our multimodal model for conversational video generation, editing, and cinematic control.
 
@@ -1010,6 +1014,25 @@ The Interaction resource.
 
   {% /details %}
 
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+
   {% /details %}
 
   {% details %}
@@ -1195,6 +1218,7 @@ The Interaction resource.
   - `deep-research-preview-04-2026`: Gemini Deep Research Agent
   - `deep-research-max-preview-04-2026`: Gemini Deep Research Max Agent
   - `antigravity-preview-05-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
+  - `antigravity-preview-09-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
 
   {% /details %}
 
@@ -5389,6 +5413,29 @@ Configuration for a custom environment.
   {% /details %}
 
   {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
   {% /section %}
 

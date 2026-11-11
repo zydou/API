@@ -159,7 +159,7 @@ Lists all Agents.
     "agents": [
       {
         "description": "A helpful research assistant.",
-        "base_agent": "antigravity-preview-05-2026",
+        "base_agent": "antigravity-preview-09-2026",
         "id": "research-assistant-abc123",
         "system_instruction": "You are a helpful research assistant.",
         "tools": [
@@ -410,6 +410,25 @@ New format:
   {% /details %}
 
   {% /details %}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
   {% /details %}
 

@@ -5,8 +5,12 @@
 
 # Environments in managed agents
 
-Environments are managed Linux sandboxes that give agents an isolated place to
-execute code and persist files. They are decoupled from interaction context, so you can reuse the same environment across multiple interactions or start fresh at any time.
+Environments are Linux sandboxes that give agents an isolated place to execute
+code and persist files. They are decoupled from interaction context, so you can
+reuse the same environment across multiple interactions or start fresh at any
+time. By default, Google hosts the sandbox, or you can connect a
+[self-hosted environment](/docs/agent-environment#self-hosted-environments) to
+run tools in your own infrastructure.
 
 The following example demonstrates how to create an interaction with a fresh
 remote environment and retrieve its ID:
@@ -16,7 +20,7 @@ remote environment and retrieve its ID:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -33,7 +37,7 @@ remote environment and retrieve its ID:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -63,6 +67,7 @@ remote environment and retrieve its ID:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -70,7 +75,7 @@ remote environment and retrieve its ID:
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -100,7 +105,7 @@ remote environment and retrieve its ID:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -144,7 +149,7 @@ parameter.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Fresh sandbox
   interaction = client.interactions.create(
@@ -186,7 +191,7 @@ parameter.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // Fresh sandbox
   const interaction = await client.interactions.create({
@@ -272,6 +277,7 @@ parameter.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -283,7 +289,7 @@ parameter.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Fresh sandbox
   CreateAgentInteraction params1 = CreateAgentInteraction.builder()
@@ -341,7 +347,7 @@ parameter.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -417,7 +423,7 @@ ready, save the `environment_id` and reuse it.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -450,7 +456,7 @@ ready, save the `environment_id` and reuse it.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -494,6 +500,7 @@ ready, save the `environment_id` and reuse it.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -501,7 +508,7 @@ ready, save the `environment_id` and reuse it.
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params1 = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -549,7 +556,7 @@ ready, save the `environment_id` and reuse it.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -621,7 +628,7 @@ with three types:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -657,7 +664,7 @@ with three types:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -726,6 +733,7 @@ with three types:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -737,7 +745,7 @@ with three types:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -787,7 +795,7 @@ with three types:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -979,6 +987,7 @@ echo -n "x-oauth-basic:ghp_YourPATHere" | base64
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -996,7 +1005,7 @@ echo -n "x-oauth-basic:ghp_YourPATHere" | base64
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -1051,7 +1060,7 @@ echo -n "x-oauth-basic:ghp_YourPATHere" | base64
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1211,6 +1220,7 @@ gcloud auth print-access-token
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -1228,7 +1238,7 @@ gcloud auth print-access-token
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -1283,7 +1293,7 @@ gcloud auth print-access-token
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1361,7 +1371,7 @@ from the process environment pick them up without extra wiring.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -1385,7 +1395,7 @@ from the process environment pick them up without extra wiring.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -1459,7 +1469,7 @@ These headers can be unique per interaction, and you can update them for the sam
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -1490,7 +1500,7 @@ These headers can be unique per interaction, and you can update them for the sam
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -1548,6 +1558,7 @@ These headers can be unique per interaction, and you can update them for the sam
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -1563,7 +1574,7 @@ These headers can be unique per interaction, and you can update them for the sam
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .network(Network.of(
@@ -1610,7 +1621,7 @@ These headers can be unique per interaction, and you can update them for the sam
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1678,7 +1689,7 @@ place.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Store the secret once
   client.credentials.create(
@@ -1710,7 +1721,7 @@ place.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // Store the secret once
   await client.credentials.create({
@@ -1793,7 +1804,7 @@ they are never exposed inside the sandbox as environment variables or files.
       ["gcloud", "auth", "print-access-token"], text=True
   ).strip()
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -1826,7 +1837,7 @@ they are never exposed inside the sandbox as environment variables or files.
   
   const gcloudToken = execSync("gcloud auth print-access-token").toString().trim();
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -1880,6 +1891,7 @@ they are never exposed inside the sandbox as environment variables or files.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -1900,7 +1912,7 @@ they are never exposed inside the sandbox as environment variables or files.
   Process process = new ProcessBuilder("gcloud", "auth", "print-access-token").start();
   String gcloudToken = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .network(Network.of(
@@ -1955,7 +1967,7 @@ they are never exposed inside the sandbox as environment variables or files.
       }
       gcloudToken := strings.TrimSpace(string(out))
   
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2008,7 +2020,7 @@ To block all outbound network access, set `network` to `disabled`:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -2028,7 +2040,7 @@ To block all outbound network access, set `network` to `disabled`:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -2064,6 +2076,7 @@ To block all outbound network access, set `network` to `disabled`:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -2074,7 +2087,7 @@ To block all outbound network access, set `network` to `disabled`:
   import com.google.genai.gaos.models.interactions.NetworkEnum;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .network(Network.of(NetworkEnum.DISABLED))
@@ -2108,7 +2121,7 @@ To block all outbound network access, set `network` to `disabled`:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2155,7 +2168,7 @@ referencing it untouched.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # First interaction: use an initial token
   first = client.interactions.create(
@@ -2205,7 +2218,7 @@ referencing it untouched.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // First interaction: use an initial token
   const first = await client.interactions.create({
@@ -2282,6 +2295,7 @@ referencing it untouched.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -2297,7 +2311,7 @@ referencing it untouched.
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // First interaction: use an initial token
   Environment initialEnv = Environment.builder()
@@ -2368,7 +2382,7 @@ referencing it untouched.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2464,7 +2478,7 @@ to control the response batch size.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.environments.list(page_size=10)
   for env in response.environments:
@@ -2477,7 +2491,7 @@ to control the response batch size.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const response = await client.environments.list({ page_size: 10 });
   for (const env of response.environments || []) {
@@ -2498,11 +2512,12 @@ to control the response batch size.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.environments.Environment;
   import com.google.genai.gaos.models.environments.ListEnvironmentsResponse;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   ListEnvironmentsResponse response = client.environments.listEnvironments()
       .pageSize(10)
@@ -2586,7 +2601,7 @@ resource name.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   env = client.environments.get(id="YOUR_ENVIRONMENT_ID")
   print(f"Environment ID: {env.id}, Status: {env.status}")
@@ -2598,7 +2613,7 @@ resource name.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const env = await client.environments.get("YOUR_ENVIRONMENT_ID");
   console.log(`Environment ID: ${env.id}, Status: ${env.status}`);
@@ -2617,9 +2632,10 @@ resource name.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.environments.Environment;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = client.environments.getEnvironment("YOUR_ENVIRONMENT_ID").environment().get();
   System.out.println("Environment ID: " + env.id().orElse("") + ", Status: " + env.status().orElse(null));
@@ -2701,7 +2717,7 @@ when your tasks or pipelines finish.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   client.environments.delete(id="YOUR_ENVIRONMENT_ID")
   ```
@@ -2712,7 +2728,7 @@ when your tasks or pipelines finish.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   await client.environments.delete("YOUR_ENVIRONMENT_ID");
   ```
@@ -2730,8 +2746,9 @@ when your tasks or pipelines finish.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   client.environments.deleteEnvironment("YOUR_ENVIRONMENT_ID");
   ```
@@ -2796,7 +2813,7 @@ directory.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # List root directory
   response = client.environments.files.list(
@@ -2822,7 +2839,7 @@ directory.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // List root directory
   const response = await client.environments.files.list({
@@ -2911,7 +2928,7 @@ Get metadata for a specific file by path.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.environments.files.list(
       environment="YOUR_ENVIRONMENT_ID",
@@ -2927,7 +2944,7 @@ Get metadata for a specific file by path.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const response = await client.environments.files.list({
       environment: "YOUR_ENVIRONMENT_ID",
@@ -2991,7 +3008,7 @@ path. The server responds with `200 OK` and streams the raw file content.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   content = client.environments.files.download(
       environment="YOUR_ENVIRONMENT_ID",
@@ -3009,7 +3026,7 @@ path. The server responds with `200 OK` and streams the raw file content.
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "fs";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const bytes = await client.environments.files.download({
       environment: "YOUR_ENVIRONMENT_ID",
@@ -3044,7 +3061,7 @@ with `?alt=media`. This returns a POSIX tar file (not gzipped). Use
   import tarfile
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Download a subdirectory archive
   archive = client.environments.files.download(
@@ -3067,7 +3084,7 @@ with `?alt=media`. This returns a POSIX tar file (not gzipped). Use
   import { execSync } from "child_process";
   import * as fs from "fs";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // Download a subdirectory archive
   const bytes = await client.environments.files.download({
@@ -3143,7 +3160,7 @@ clients add the prefix for you.
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   with open("local_file.txt", "rb") as f:
       result = client.environments.files.upload(
@@ -3165,7 +3182,7 @@ clients add the prefix for you.
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "fs";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const content = fs.readFileSync("local_file.txt");
   const result = await client.environments.files.upload({
@@ -3221,7 +3238,7 @@ To seed an entire codebase or directory structure in a single request, upload a
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   with open("source.tar.gz", "rb") as f:
       result = client.environments.files.upload(
@@ -3242,7 +3259,7 @@ To seed an entire codebase or directory structure in a single request, upload a
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "fs";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const archive = fs.readFileSync("source.tar.gz");
   const result = await client.environments.files.upload({
@@ -3435,19 +3452,54 @@ To migrate existing code to the environment files API:
   ```
 
 
-## Pricing & resources  {% id="pricing-resources" %}
+## Self-hosted environments  {% id="self-hosted-environments" %}
 
-Each environment runs with fixed resource allocations:
+Instead of using the Google-managed sandbox, you can connect a self-hosted
+environment. This lets managed agents execute tools inside compute
+infrastructure you control. Your sandbox connects over outbound HTTPS using the
+open-source [Gemini API CLI](/docs/cli), and requires no inbound firewall
+ports.
 
-| Resource | Value |
-| :--- | :--- |
-| **CPU** | 4 cores |
-| **Memory** | 16 GB |
+To connect a self-hosted environment:
 
-Environment compute (CPU, memory, sandbox execution) is **not billed** during
-the preview period. See
-[Pricing](/docs/pricing#pricing-for-agents) for
-agent token costs.
+1.  Call `POST /v1beta/environments` with `{"mode": "self_hosted"}` to get an
+  environment `id` and a one-time `environment_key`.
+2.  Run `gemini-api environments connect` (from
+  [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli))
+  inside your sandbox with that `environment_key`.
+3.  Pass the environment `id` in `environment` when calling
+  `interactions.create`.
+
+**Note:** Hosted-sandbox options (`sources`, `network`, `env`, and `/files`
+snapshots) apply only to Google-hosted environments. Self-hosted environments
+reject them with `400 INVALID_ARGUMENT`.
+
+The following examples show how to connect sandbox providers:
+
+*   [Google Cloud Run](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/cloud-run)
+*   [Agent Substrate](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/agent-substrate)
+*   [Cloudflare Sandbox](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/cloudflare)
+*   [Daytona](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/daytona)
+*   [E2B](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/e2b)
+*   [Fly.io (Sprites and Machines)](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/fly-machines)
+*   [Modal](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/modal)
+*   [Vercel Sandbox](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/providers/vercel)
+
+You can also run the runtime in
+[Docker or rootless Podman](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/containers).
+For testing, you can run it
+[locally](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted/local).
+Local mode runs `execute_bash` directly on your host unless you pass
+`--disable-bash`. See the
+[self-hosted environments guide](https://github.com/google-gemini/gemini-api-cli/tree/main/docs/self-hosted)
+for setup instructions. The guide also includes reference architectures and
+deployment manifests.
+
+## Pricing and resources  {% id="pricing-resources" %}
+
+Each Google-hosted environment runs with fixed CPU and memory allocations.
+Google does not bill for hosted environment compute during the preview period.
+See [Pricing](/docs/pricing#pricing-for-agents) for agent token costs.
 
 ## Limitations  {% id="limitations" %}
 

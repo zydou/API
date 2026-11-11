@@ -488,7 +488,7 @@ The following examples show how to configure Thinking and handle
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   model = "gemini-3.8-live-extended-thinking"
   
   # Define non-blocking function declaration
@@ -558,7 +558,7 @@ The following examples show how to configure Thinking and handle
   ```js
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live-extended-thinking';
   
   const searchFlights = {

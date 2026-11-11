@@ -22,7 +22,7 @@ first:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   credential = client.credentials.create(
       id="github-production",
@@ -39,7 +39,7 @@ first:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const credential = await client.credentials.create({
       id: "github-production",
@@ -68,7 +68,7 @@ first:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -162,7 +162,7 @@ Then attach it to the domain it authenticates:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -308,7 +308,7 @@ You can mix authenticated and unauthenticated rules in the same allowlist:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -476,7 +476,7 @@ tool and the proxy injects the auth header into every request to that server:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -614,7 +614,7 @@ Bind an `environment_variable` credential to a variable name under
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -727,7 +727,7 @@ A bearer token credential needs only `token`:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -822,7 +822,7 @@ By default the proxy sends `Authorization: Bearer <token>`. Override
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -926,7 +926,7 @@ and `token_url`. The `scopes` field is optional:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1039,7 +1039,7 @@ An `environment_variable` credential requires `value` and `injection_location`:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1152,7 +1152,7 @@ control the response batch size.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1250,7 +1250,7 @@ Retrieve metadata for a specific credential by its ID.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1350,7 +1350,7 @@ Rotate a bearer token:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1426,7 +1426,7 @@ Rotate an OAuth2 refresh token:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1510,7 +1510,7 @@ Delete a credential and its stored secret when it is no longer needed.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

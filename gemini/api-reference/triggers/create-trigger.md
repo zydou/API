@@ -53,6 +53,7 @@ cron schedule.
   - `deep-research-preview-04-2026`: Gemini Deep Research Agent
   - `deep-research-max-preview-04-2026`: Gemini Deep Research Max Agent
   - `antigravity-preview-05-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
+  - `antigravity-preview-09-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
 
   {% /details %}
 
@@ -886,6 +887,25 @@ cron schedule.
   {% /details %}
 
   {% /details %}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
   {% /details %}
 
@@ -1062,7 +1082,7 @@ cron schedule.
       "schedule": "0 9 * * *",
       "time_zone": "America/New_York",
       "interaction": {
-        "agent": "antigravity-preview-05-2026",
+        "agent": "antigravity-preview-09-2026",
         "input": "Summarize top news stories.",
         "environment": "remote"
       }
@@ -1080,7 +1100,7 @@ cron schedule.
       schedule="0 9 * * *",
       time_zone="America/New_York",
       interaction={
-          "agent": "antigravity-preview-05-2026",
+          "agent": "antigravity-preview-09-2026",
           "input": "Summarize top news stories.",
           "environment": "remote",
       },
@@ -1099,7 +1119,7 @@ cron schedule.
     schedule: '0 9 * * *',
     time_zone: 'America/New_York',
     interaction: {
-      agent: 'antigravity-preview-05-2026',
+      agent: 'antigravity-preview-09-2026',
       input: 'Summarize top news stories.',
       environment: 'remote',
     },
@@ -1123,7 +1143,7 @@ cron schedule.
   Client client = new Client();
   CreateAgentInteraction interaction =
       CreateAgentInteraction.builder()
-          .agent(AgentOption.of("antigravity-preview-05-2026"))
+          .agent(AgentOption.of("antigravity-preview-09-2026"))
           .input(InteractionsInput.of("Summarize top news stories."))
           .environment(CreateAgentInteractionEnvironment.of("remote"))
           .build();
@@ -1186,6 +1206,7 @@ cron schedule.
   - `deep-research-preview-04-2026`: Gemini Deep Research Agent
   - `deep-research-max-preview-04-2026`: Gemini Deep Research Max Agent
   - `antigravity-preview-05-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
+  - `antigravity-preview-09-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
 
   {% /details %}
 
@@ -2019,6 +2040,25 @@ cron schedule.
   {% /details %}
 
   {% /details %}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
   {% /details %}
 

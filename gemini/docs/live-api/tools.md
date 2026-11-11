@@ -89,7 +89,7 @@ more.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   model = "gemini-3.8-live"
   
@@ -141,7 +141,7 @@ more.
   import pkg from 'wavefile'; // npm install wavefile
   const { WaveFile } = pkg;
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   
   // Simple function definitions
@@ -263,7 +263,7 @@ more.
 
 From a single prompt, the model can generate multiple function calls and the
 code necessary to chain their outputs. This code executes in a sandbox
-environment, generating subsequent [BidiGenerateContentToolCall](https://ai.google.dev/api/live#bidigeneratecontenttoolcall) messages.
+environment, generating subsequent [BidiGenerateContentToolCall](/api-reference/live#BidiGenerateContentToolCall) messages.
 
 ## Asynchronous function calling  {% id="async-function-calling" %}
 
@@ -377,7 +377,7 @@ learn more.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   model = "gemini-3.8-live"
   
@@ -424,7 +424,7 @@ learn more.
   import pkg from 'wavefile'; // npm install wavefile
   const { WaveFile } = pkg;
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   
   const tools = [{ googleSearch: {} }]

@@ -87,7 +87,7 @@ context is referenced repeatedly by shorter requests.
 *   **Explicit Caching:** You can manually create a cache object with a specific
   Time-To-Live (TTL). Once created, you refer to the cached tokens for subsequent
   requests to avoid passing the same corpus payload repeatedly. Explicit caching
-  is not supported for Gemini 4 Argon and onward.
+  is not supported for Gemini 4 models (`gemini-4-carbon` and `gemini-4-argon`).
 
 *   **Price:** Billed based on cache token count and storage duration (TTL).
 
@@ -102,7 +102,7 @@ up to 88% while improving response quality. By default, all models (including Ge
 short clips (under 5 minutes) or broad full-video summaries, keep the default static processing mode
 for a faster Time to First Token (TTFT) and lower token overhead. Agentic mode incurs internal reasoning (`total_thought_tokens`) and tool round-trips (`total_tool_use_tokens`) during timeline navigation.
 
-To use agentic processing with Gemini 4 Argon, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
+To use agentic processing with Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, or 3.5 Flash Lite,
 set `processing: "agentic"` (Interactions API) or
 `media_processing: "AGENTIC"` (GenerateContent API) on your video input. If the
 model does not support agentic processing, it will return an error.

@@ -9,7 +9,7 @@ For long-running tasks like deep research, complex reasoning, or multi-step agen
 
 To let the interaction run until it completes the task on the server, set `"background": true` when creating the interaction. The API immediately returns an interaction ID, which client applications can use to poll for status, stream progress, or reconnect to a disconnected stream.
 
-Background execution is supported for standard Gemini models (such as `gemini-4-argon` and `gemini-3.8-flash`) and Managed Agents (such as `antigravity-preview-09-2026`).
+Background execution is supported for standard Gemini models (such as `gemini-4-carbon`, `gemini-4-argon`, and `gemini-3.8-flash`) and Managed Agents (such as `antigravity-preview-09-2026`).
 
 ## Create a background interaction  {% id="create-a-background-interaction" %}
 
@@ -139,7 +139,7 @@ When you create a background interaction, the task runs asynchronously on the se
 *   `cancelled`: A client request stopped the execution.
 
 {% callout type="note" %}
-  For the complete list of interaction states, see the [Interactions API Reference](https://ai.google.dev/api/interactions-api#Resource:Interaction).
+  For the complete list of interaction states, see the [Interactions API Reference](/api-reference/interactions-api#Resource:Interaction).
 
 {% /callout %}
 
@@ -150,7 +150,7 @@ Use background execution for:
 *   **Agent executions:** Tasks requiring code execution, web browsing, or sub-agent orchestration (such as `antigravity-preview-09-2026`).
 *   **Deep research:** Runs using `deep-research-preview-04-2026` or `deep-research-max-preview-04-2026` which take several minutes.
 *   **Long reasoning:** Tasks where extended model thinking steps exceed standard HTTP connection limits.
-*   **Long decode (Gemini 4):** Tasks that generate extended completions beyond `65,536` tokens. On `gemini-4-argon`, you can set `max_output_tokens` up to `1,048,576` tokens using [long decode](/docs/long-decode).
+*   **Long decode (Gemini 4):** Tasks that generate extended completions beyond `65,536` tokens. On `gemini-4-carbon` and `gemini-4-argon`, you can set `max_output_tokens` up to `1,048,576` tokens using [long decode](/docs/long-decode).
 
 {% callout type="note" %}
   When `background=False` (default), a single foreground hop is capped at 65,536 output tokens for streaming and 32,768 output tokens for non-streaming. To generate beyond 65,536 tokens with `background=False`, use [client-side continuation](/docs/long-decode#client-side-continuation).
@@ -547,7 +547,7 @@ The following examples show how to chain interactions:
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   agent_model = "antigravity-preview-09-2026"
   
   # First interaction: Provision sandbox environment and execute first instruction
@@ -581,7 +581,7 @@ The following examples show how to chain interactions:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const agentModel = "antigravity-preview-09-2026";
   
   // First interaction: Provision sandbox environment and execute first instruction
@@ -616,6 +616,7 @@ The following examples show how to chain interactions:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.CreateModelInteractionEnvironment;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -624,7 +625,7 @@ The following examples show how to chain interactions:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String agentModel = "antigravity-preview-09-2026";
   
   // First interaction: Provision sandbox environment and execute first instruction
@@ -684,7 +685,7 @@ The following examples show how to chain interactions:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

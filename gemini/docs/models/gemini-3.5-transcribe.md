@@ -99,14 +99,14 @@ Visit the [Audio transcription](/docs/transcribe) guide for full coverage of non
   {% /section %}
 
   {% section %}
-  [**Caching**](/docs/caching)
+  [**Code execution**](/docs/code-execution)
 
   {% badge type="not-supported" /%}
 
   {% /section %}
 
   {% section %}
-  [**Code execution**](/docs/code-execution)
+  [**Context caching**](/docs/caching)
 
   {% badge type="not-supported" /%}
 

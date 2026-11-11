@@ -86,7 +86,7 @@ with `store=True` to create and save a replicated voice profile in your project:
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   with open("reference_speaker.wav", "rb") as f:
       source_b64 = base64.b64encode(f.read()).decode("utf-8")
@@ -124,7 +124,7 @@ with `store=True` to create and save a replicated voice profile in your project:
   import * as fs from "node:fs";
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const sourceB64 = fs.readFileSync("reference_speaker.wav").toString("base64");
   const consentB64 = fs.readFileSync("speaker_consent.wav").toString("base64");
@@ -197,7 +197,7 @@ Pass the returned `id` (`voice_...`) in your synthesis request:
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -234,7 +234,7 @@ Pass the returned `id` (`voice_...`) in your synthesis request:
   import * as fs from "node:fs";
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await ai.interactions.create({
     model: "gemini-3.8-flash-tts",
@@ -308,7 +308,7 @@ for all filter parameters):
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # List stored replicated voices in your project
   response = client.voices.list(type_=["replicated"])
@@ -328,7 +328,7 @@ for all filter parameters):
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // List stored replicated voices in your project
   const response = await ai.voices.list({ type: ["replicated"] });
@@ -388,7 +388,7 @@ directly anywhere a `voice` ID is accepted.
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   with open("reference_speaker.wav", "rb") as f:
       source_b64 = base64.b64encode(f.read()).decode("utf-8")
@@ -439,7 +439,7 @@ directly anywhere a `voice` ID is accepted.
   import * as fs from "node:fs";
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const sourceB64 = fs.readFileSync("reference_speaker.wav").toString("base64");
   const consentB64 = fs.readFileSync("speaker_consent.wav").toString("base64");

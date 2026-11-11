@@ -25,7 +25,7 @@ the agent loop, and returns the result. You'll define three parameters:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -45,7 +45,7 @@ the agent loop, and returns the result. You'll define three parameters:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -64,6 +64,7 @@ the agent loop, and returns the result. You'll define three parameters:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -71,7 +72,7 @@ the agent loop, and returns the result. You'll define three parameters:
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -105,7 +106,7 @@ the agent loop, and returns the result. You'll define three parameters:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -194,6 +195,7 @@ Pass both in their respective place to resume:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -201,7 +203,7 @@ Pass both in their respective place to resume:
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String interactionId = "INTERACTION_ID";
   String environmentId = "ENVIRONMENT_ID";
   
@@ -234,7 +236,7 @@ Pass both in their respective place to resume:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -304,7 +306,7 @@ real time:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   stream = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -325,7 +327,7 @@ real time:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const stream = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -347,6 +349,7 @@ real time:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -356,7 +359,7 @@ real time:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.utils.EventStream;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -394,7 +397,7 @@ real time:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -687,6 +690,7 @@ or Cloud Storage.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.gaos.models.agents.AgentConfig;
   import com.google.genai.gaos.models.agents.BaseEnvironment;
@@ -696,7 +700,7 @@ or Cloud Storage.
   import com.google.genai.gaos.models.interactions.SourceType;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -748,7 +752,7 @@ or Cloud Storage.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -861,6 +865,7 @@ forks the base environment, so every run starts clean:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -868,7 +873,7 @@ forks the base environment, so every run starts clean:
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("fibonacci-analyst"))
@@ -898,7 +903,7 @@ forks the base environment, so every run starts clean:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

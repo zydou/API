@@ -14,7 +14,7 @@ It is built with Gemini 3.8 Flash and uses the same harness as the Antigravity I
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -31,7 +31,7 @@ It is built with Gemini 3.8 Flash and uses the same harness as the Antigravity I
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -61,6 +61,7 @@ It is built with Gemini 3.8 Flash and uses the same harness as the Antigravity I
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -68,7 +69,7 @@ It is built with Gemini 3.8 Flash and uses the same harness as the Antigravity I
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -98,7 +99,7 @@ It is built with Gemini 3.8 Flash and uses the same harness as the Antigravity I
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -156,7 +157,7 @@ To limit the agent to specific tools, pass only the ones you need:
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -177,7 +178,7 @@ To limit the agent to specific tools, pass only the ones you need:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -215,6 +216,7 @@ To limit the agent to specific tools, pass only the ones you need:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -225,7 +227,7 @@ To limit the agent to specific tools, pass only the ones you need:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -259,7 +261,7 @@ To limit the agent to specific tools, pass only the ones you need:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -298,7 +300,7 @@ The Antigravity agent supports multimodal inputs. Currently, only `text` and `im
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   with open("path/to/chart.png", "rb") as f:
       image_bytes = f.read()
@@ -326,7 +328,7 @@ The Antigravity agent supports multimodal inputs. Currently, only `text` and `im
   
   import * as fs from "node:fs";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const base64Image = fs.readFileSync("path/to/chart.png", { encoding: "base64" });
   
   const interactionInline = await client.interactions.create({
@@ -371,6 +373,7 @@ The Antigravity agent supports multimodal inputs. Currently, only `text` and `im
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -385,7 +388,7 @@ The Antigravity agent supports multimodal inputs. Currently, only `text` and `im
   import java.util.Base64;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   byte[] imageBytes = Files.readAllBytes(Paths.get("path/to/chart.png"));
   String base64Image = Base64.getEncoder().encodeToString(imageBytes);
@@ -426,7 +429,7 @@ The Antigravity agent supports multimodal inputs. Currently, only `text` and `im
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -476,7 +479,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # 1. Define the custom function
   get_weather_tool = {
@@ -553,7 +556,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // 1. Call the agent with the custom tool (Turn 1)
   const interaction = await client.interactions.create({
@@ -689,6 +692,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CodeExecution;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
@@ -707,7 +711,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
   import java.util.Set;
   import java.util.stream.Collectors;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // 1. Define the custom function
   Function getWeatherTool = Function.builder()
@@ -801,7 +805,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -916,7 +920,7 @@ When registering an MCP server, you must specify the following fields in the `to
   ```py
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Register a remote HTTP MCP server
   interaction = client.interactions.create(
@@ -939,7 +943,7 @@ When registering an MCP server, you must specify the following fields in the `to
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -979,6 +983,7 @@ When registering an MCP server, you must specify the following fields in the `to
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -988,7 +993,7 @@ When registering an MCP server, you must specify the following fields in the `to
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Register a remote HTTP MCP server
   CreateAgentInteraction params = CreateAgentInteraction.builder()
@@ -1025,7 +1030,7 @@ When registering an MCP server, you must specify the following fields in the `to
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1061,14 +1066,14 @@ When registering an MCP server, you must specify the following fields in the `to
 
 For `antigravity-preview-09-2026`, the default model is **Gemini 3.8 Flash** (`gemini-3.8-flash`). If you omit `agent_config`, the agent defaults to `gemini-3.8-flash`.
 
-You can configure the underlying Gemini model using `agent_config` to optimize for speed, cost, or reasoning capability. For example, set `model` to **Gemini 4 Argon** (`gemini-4-argon`) for complex software engineering and reasoning tasks:
+You can configure the underlying Gemini model using `agent_config` to optimize for speed, cost, or reasoning capability. For example, set `model` to **Gemini 4 Carbon** (`gemini-4-carbon`) for complex software engineering and reasoning tasks:
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -1076,7 +1081,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
       environment="remote",
       agent_config={
           "type": "antigravity",
-          "model": "gemini-4-argon",
+          "model": "gemini-4-carbon",
       },
   )
   
@@ -1089,7 +1094,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -1097,7 +1102,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
       environment: "remote",
       agent_config: {
           type: "antigravity",
-          model: "gemini-4-argon",
+          model: "gemini-4-carbon",
       },
   }, { timeout: 300000 });
   
@@ -1117,7 +1122,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
         "environment": "remote",
         "agent_config": {
             "type": "antigravity",
-            "model": "gemini-4-argon"
+            "model": "gemini-4-carbon"
         }
     }'
   ```
@@ -1127,6 +1132,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.AntigravityAgentConfig;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
@@ -1135,7 +1141,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("antigravity-preview-09-2026"))
@@ -1143,7 +1149,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
       .environment(CreateAgentInteractionEnvironment.of("remote"))
       .agentConfig(
           AntigravityAgentConfig.builder()
-              .model("gemini-4-argon")
+              .model("gemini-4-carbon")
               .build()
       )
       .build();
@@ -1170,7 +1176,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1181,7 +1187,7 @@ You can configure the underlying Gemini model using `agent_config` to optimize f
               Input:       interactions.NewInteractionsInput("Summarize the key differences between functional and object-oriented programming."),
               Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
               AgentConfig: genai.Ptr(interactions.NewCreateAgentInteractionAgentConfig(interactions.AntigravityAgentConfig{
-                  Model: genai.Ptr("gemini-4-argon"),
+                  Model: genai.Ptr("gemini-4-carbon"),
               })),
           }),
       })
@@ -1203,7 +1209,8 @@ The supported values for `agent_config.model` are:
 | Model | Value in `agent_config.model` | Description |
 | :--- | :--- | :--- |
 | **Gemini 3.8 Flash** (default) | `gemini-3.8-flash` | Default balanced model for reasoning, coding, and tool use. |
-| **Gemini 4 Argon** | `gemini-4-argon` | Frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
+| **Gemini 4 Carbon** | `gemini-4-carbon` | Most capable frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
+| **Gemini 4 Argon** | `gemini-4-argon` | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across software engineering and agentic tasks. |
 | **Gemini 3.6 Flash** | `gemini-3.6-flash` | Balanced Flash model for general agentic workflows. |
 | **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | Lightweight model optimized for low latency and cost-sensitive tasks. |
 
@@ -1225,7 +1232,7 @@ Agent tasks that involve multi-step reasoning, code execution, or file operation
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # 1. Start the interaction in the background
   interaction = client.interactions.create(
@@ -1254,7 +1261,7 @@ Agent tasks that involve multi-step reasoning, code execution, or file operation
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -1306,6 +1313,7 @@ Agent tasks that involve multi-step reasoning, code execution, or file operation
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -1315,7 +1323,7 @@ Agent tasks that involve multi-step reasoning, code execution, or file operation
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // 1. Start the interaction in the background
   CreateAgentInteraction params = CreateAgentInteraction.builder()
@@ -1360,7 +1368,7 @@ Agent tasks that involve multi-step reasoning, code execution, or file operation
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1437,8 +1445,9 @@ You can cancel a running background interaction using the `cancel` method.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   client.interactions.cancel("INTERACTION_ID");
   ```
 
@@ -1458,7 +1467,7 @@ You can cancel a running background interaction using the `cancel` method.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1486,7 +1495,7 @@ When a background interaction involves stateful tools (like code execution in a 
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # First turn: run a task in the background
   interaction = client.interactions.create(
@@ -1522,7 +1531,7 @@ When a background interaction involves stateful tools (like code execution in a 
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // First turn: run a task in the background
   let interaction = await client.interactions.create({
@@ -1597,6 +1606,7 @@ When a background interaction involves stateful tools (like code execution in a 
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -1606,7 +1616,7 @@ When a background interaction involves stateful tools (like code execution in a 
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // First turn: run a task in the background
   CreateAgentInteraction params = CreateAgentInteraction.builder()
@@ -1661,7 +1671,7 @@ When a background interaction involves stateful tools (like code execution in a 
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1754,7 +1764,7 @@ Because a trigger runs unattended on a schedule, reference a stored [credential]
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   trigger = client.triggers.create(
       schedule="0 9 * * *",
@@ -1788,7 +1798,7 @@ Because a trigger runs unattended on a schedule, reference a stored [credential]
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const trigger = await client.triggers.create({
       schedule: "0 9 * * *",
@@ -2599,7 +2609,7 @@ Set the budget on the interaction request in `agent_config` alongside `agent` an
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -2629,7 +2639,7 @@ Set the budget on the interaction request in `agent_config` alongside `agent` an
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -2685,6 +2695,7 @@ Set the budget on the interaction request in `agent_config` alongside `agent` an
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.AntigravityAgentConfig;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
@@ -2697,7 +2708,7 @@ Set the budget on the interaction request in `agent_config` alongside `agent` an
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -2743,7 +2754,7 @@ Set the budget on the interaction request in `agent_config` alongside `agent` an
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2849,6 +2860,7 @@ are preserved. Send a new interaction referencing the original interaction `id` 
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.AntigravityAgentConfig;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
@@ -2857,7 +2869,7 @@ are preserved. Send a new interaction referencing the original interaction `id` 
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String interactionId = "INTERACTION_ID";
   String environmentId = "ENVIRONMENT_ID";
   
@@ -2896,7 +2908,7 @@ are preserved. Send a new interaction referencing the original interaction `id` 
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

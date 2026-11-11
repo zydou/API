@@ -60,7 +60,7 @@ that connection (`expireTime`).
   
   now = datetime.datetime.now(tz=datetime.timezone.utc)
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   token = client.auth_tokens.create(
       config = {
@@ -80,7 +80,7 @@ that connection (`expireTime`).
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   
   const token = await client.authTokens.create({
@@ -111,7 +111,7 @@ that connection (`expireTime`).
 {% /tabs %}
 
 For `expireTime` value constraints, defaults, and other field specs, see the
-[API reference](https://ai.google.dev/api/live#ephemeral-auth-tokens).
+[API reference](/api-reference/live#ephemeral-auth-tokens).
 Within the `expireTime` timeframe, you'll need
 [`sessionResumption`](/docs/live-api/session-management#session-resumption) to
 reconnect the call every 10 minutes (this can be done with the same token even
@@ -126,7 +126,7 @@ system instructions on the server side.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   token = client.auth_tokens.create(
       config = {
@@ -150,7 +150,7 @@ system instructions on the server side.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   
   const token = await client.authTokens.create({
@@ -216,6 +216,7 @@ approach.
   
   // Use the token generated in the "Create an ephemeral token" section here
   const ai = new GoogleGenAI({
+    httpOptions: { apiVersion: "v1beta" },
     apiKey: token.name
   });
   const model = 'gemini-3.8-live';
@@ -266,6 +267,6 @@ Ephemeral tokens are only compatible with [Live API](/docs/live-api) at this tim
 
 ## What's next  {% id="whats-next" %}
 
-*   Read the Live API [reference](https://ai.google.dev/api/live#ephemeral-auth-tokens)
+*   Read the Live API [reference](/api-reference/live#ephemeral-auth-tokens)
   on ephemeral tokens for more information.
 

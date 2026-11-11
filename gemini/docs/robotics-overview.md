@@ -432,7 +432,7 @@ interact with, or be present in the area surrounding, the Robotics Models,
 unless and until such identifiable persons have been sufficiently notified of
 and consented to the fact that their Personal Data may be provided to and used
 by Google as outlined in the Gemini API Additional Terms of Service found at
-[https://ai.google.dev/gemini-api/terms](https://ai.google.dev/gemini-api/terms)
+[https://aistudio.google.com/docs/terms](https://aistudio.google.com/docs/terms)
 (the "Terms"), including in accordance
 with the section entitled "How Google Uses Your Data". You will ensure that such
 notice permits the collection and use of Personal Data as outlined in the Terms,
@@ -501,17 +501,17 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
-  [**Caching**](/docs/caching) Supported
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution) Supported
 
   {% /section %}
 
   {% section %}
   [**Computer use**](/docs/computer-use) Supported
+
+  {% /section %}
+
+  {% section %}
+  [**Context caching**](/docs/caching) Supported
 
   {% /section %}
 
@@ -531,17 +531,17 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search) Supported
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation) Not supported
 
   {% /section %}
 
   {% section %}
   [**Live API**](/docs/live-api) Not supported
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search) Supported
 
   {% /section %}
 
@@ -681,17 +681,17 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
-  [**Caching**](/docs/caching) Not supported
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution) Not supported
 
   {% /section %}
 
   {% section %}
   [**Computer use**](/docs/computer-use) Not supported
+
+  {% /section %}
+
+  {% section %}
+  [**Context caching**](/docs/caching) Not supported
 
   {% /section %}
 
@@ -711,17 +711,17 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search) Supported
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation) Not supported
 
   {% /section %}
 
   {% section %}
   [**Live API**](/docs/live-api) Supported
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search) Supported
 
   {% /section %}
 
@@ -861,16 +861,6 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api) Supported
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching) Supported
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution) Supported
 
   {% /section %}
@@ -881,12 +871,12 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
-  [**File search**](/docs/file-search) Supported
+  [**Context caching**](/docs/caching) Supported
 
   {% /section %}
 
   {% section %}
-  [**Flex inference**](/docs/flex-inference) Supported
+  [**File search**](/docs/file-search) Supported
 
   {% /section %}
 
@@ -901,22 +891,17 @@ For detailed information on pricing and available regions, refer to the
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search) Supported
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation) Not supported
 
   {% /section %}
 
   {% section %}
   [**Live API**](/docs/live-api) Not supported
-
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference) Supported
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search) Supported
 
   {% /section %}
 
@@ -932,6 +917,32 @@ For detailed information on pricing and available regions, refer to the
 
   {% section %}
   [**URL context**](/docs/url-context) Supported
+
+  {% /section %}
+
+  {% /section %}
+
+
+  ---
+
+  *   {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+  {% /section %}
+
+  *   {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api) Supported
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference) Supported
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference) Supported
 
   {% /section %}
 

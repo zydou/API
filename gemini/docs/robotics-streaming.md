@@ -178,7 +178,7 @@ async def receive_loop(session):
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 async def main():
-   client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+   client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
    config = types.LiveConnectConfig(
        response_modalities=["TEXT"],
        tools=tools,

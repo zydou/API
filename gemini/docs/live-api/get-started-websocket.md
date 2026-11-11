@@ -33,7 +33,7 @@ sending/receiving messages in a specific JSON format defined by the API.
 Key concepts:
 
 * **WebSocket Endpoint**: The specific URL to connect to.
-* **Message Format**: All communication is done via JSON messages conforming to [`BidiGenerateContentClientMessage`](https://ai.google.dev/api/live#bidigeneratecontentclientmessage) and [`BidiGenerateContentServerMessage`](https://ai.google.dev/api/live#bidigeneratecontentservermessage) structures.
+* **Message Format**: All communication is done via JSON messages conforming to [`BidiGenerateContentClientMessage`](/api-reference/live/bidi-generate-content#client-messages) and [`BidiGenerateContentServerMessage`](/api-reference/live#BidiGenerateContentServerMessage) structures.
 * **Session Management**: You are responsible for maintaining the WebSocket connection.
 
 ## Authentication  {% id="authentication" %}
@@ -66,9 +66,9 @@ Replace `{short-lived-token}` with the actual ephemeral token.
 
 To start a live session, establish a WebSocket connection to the authenticated
 endpoint. The first message sent over the WebSocket must be a
-[`BidiGenerateContentSetup`](https://ai.google.dev/api/live#bidigeneratecontentsetup) containing the
+[`BidiGenerateContentSetup`](/api-reference/live#BidiGenerateContentSetup) containing the
 `config`. For the full configuration options, see the
-[Live API - WebSockets API reference](https://ai.google.dev/api/live).
+[Live API - WebSockets API reference](/api-reference/live).
 
 {% tabs %}
   {% tab label="Python" %}
@@ -156,7 +156,7 @@ endpoint. The first message sent over the WebSocket must be a
 
 ## Send text  {% id="sending-text" %}
 
-To send text input, construct a [`BidiGenerateContentRealtimeInput`](https://ai.google.dev/api/live#bidigeneratecontentrealtimeinput) message with the `text` field.
+To send text input, construct a [`BidiGenerateContentRealtimeInput`](/api-reference/live#BidiGenerateContentRealtimeInput) message with the `text` field.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -202,7 +202,7 @@ To send text input, construct a [`BidiGenerateContentRealtimeInput`](https://ai.
 
 ## Send audio  {% id="sending-audio" %}
 
-Audio needs to be sent as raw PCM data (raw 16-bit PCM audio, 16kHz, little-endian). Construct a [`BidiGenerateContentRealtimeInput`](https://ai.google.dev/api/live#bidigeneratecontentrealtimeinput) message with the audio data. The `mimeType` is crucial.
+Audio needs to be sent as raw PCM data (raw 16-bit PCM audio, 16kHz, little-endian). Construct a [`BidiGenerateContentRealtimeInput`](/api-reference/live#BidiGenerateContentRealtimeInput) message with the audio data. The `mimeType` is crucial.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -314,7 +314,7 @@ see the end-to-end example on [GitHub](https://github.com/google-gemini/gemini-l
 
 ## Receive responses  {% id="receiving-responses" %}
 
-The WebSocket will send back [`BidiGenerateContentServerMessage`](https://ai.google.dev/api/live#bidigeneratecontentservermessage) messages. You need to parse these JSON messages and handle different types of content.
+The WebSocket will send back [`BidiGenerateContentServerMessage`](/api-reference/live#BidiGenerateContentServerMessage) messages. You need to parse these JSON messages and handle different types of content.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -396,10 +396,10 @@ For an example of how to handle the response, see the end-to-end example on
 ## Handle tool calls  {% id="handling-tool-calls" %}
 
 When the model requests a tool call, the
-[`BidiGenerateContentServerMessage`](https://ai.google.dev/api/live#bidigeneratecontentservermessage)
+[`BidiGenerateContentServerMessage`](/api-reference/live#BidiGenerateContentServerMessage)
 will contain a `toolCall` field. You must execute the function locally and send
 the result back to the WebSocket using a
-[`BidiGenerateContentToolResponse`](https://ai.google.dev/api/live#bidigeneratecontenttoolresponse)
+[`BidiGenerateContentToolResponse`](/api-reference/live#BidiGenerateContentToolResponse)
 message.
 
 {% tabs %}
@@ -504,5 +504,5 @@ message.
 * Read the [Ephemeral tokens](/docs/live-api/ephemeral-tokens) guide for secure
   authentication in [client-to-server](/docs/live-api#implementation-approach) applications.
 * For more information about the underlying WebSockets API, see the
-  [WebSockets API reference](https://ai.google.dev/api/live).
+  [WebSockets API reference](/api-reference/live).
 

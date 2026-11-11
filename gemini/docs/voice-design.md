@@ -39,7 +39,7 @@ output-only `sample_audio` field (`mime_type: "audio/wav"`, base64-encoded
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # 1. Design a custom voice persona from natural language
   created_voice = client.voices.create(
@@ -74,7 +74,7 @@ output-only `sample_audio` field (`mime_type: "audio/wav"`, base64-encoded
   import * as fs from "node:fs";
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // 1. Design a custom voice persona from natural language
   const createdVoice = await ai.voices.create({
@@ -153,7 +153,7 @@ API to generate speech:
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -190,7 +190,7 @@ API to generate speech:
   import * as fs from "node:fs";
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await ai.interactions.create({
     model: "gemini-3.8-flash-tts",
@@ -273,7 +273,7 @@ for all filter parameters).
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # List stored prompted voices in your project filtered by language
   response = client.voices.list(
@@ -296,7 +296,7 @@ for all filter parameters).
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // List stored prompted voices in your project filtered by language
   const response = await ai.voices.list({

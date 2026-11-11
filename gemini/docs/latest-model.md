@@ -5,23 +5,41 @@
 
 # Latest Gemini models
 
-Build with Google's latest models for reasoning, coding, and native media generation through one unified API. Start with `gemini-3.8-flash` for everyday apps and agents. Use `gemini-4-argon` for complex reasoning, or pick a specialized model below.
+Build with Google's latest models for reasoning, coding, and native media generation through one unified API. Start with `gemini-3.8-flash` for everyday apps and agents. Use `gemini-4-carbon` or `gemini-4-argon` for complex reasoning, or pick a specialized model below.
 
 {% button href="/docs/thinking" variant="ais" %}Choosing a model{% /button %} {% button href="/docs/models" variant="primary" %}View all models{% /button %}
 
 ## Compare Gemini models  {% class="hide-from-toc" id="compare-models" %}
 
-Every Gemini model below accepts text, images, audio, video, and PDFs. All three tiers support [Google Search grounding](/docs/google-search), [code execution](/docs/code-execution), [function calling](/docs/function-calling), [computer use](/docs/computer-use), and [structured outputs](/docs/structured-output).
+Every Gemini model below accepts text, images, audio, video, and PDFs. All four models support [Google Search grounding](/docs/google-search), [code execution](/docs/code-execution), [function calling](/docs/function-calling), [computer use](/docs/computer-use), and [structured outputs](/docs/structured-output).
 
-{% card-grid columns="3" %}
-  {% card description="Flagship reasoning model for complex software engineering, math, science, and long-horizon tasks." title="Gemini 4 Argon" variant="model-card" %}
+{% card-grid columns="4" %}
+  {% card title="Gemini 4 Carbon" variant="model-card" %}
+  {% section class="model-specs" %}
+  *   *Model ID* **`gemini-4-carbon`**
+  *   *Price (1M)* **$2.00 / $10.00 (intro thru Nov 30)**
+  *   *Speed* **Deliberate**
+  *   *Context* **1M unified tokens**
+  *   *Max output* **64K default / 1M [long decode](/docs/long-decode)**
+  *   *Thinking* **`low`, `medium` (default), `high`**
+
+  {% /section %}
+
+  {% section class="card-actions" %}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" tooltip="Try Gemini 4 Carbon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-carbon" icon="arrow_forward" tooltip="View Gemini 4 Carbon model specs" variant="icon-primary" /%}
+
+  {% /section %}
+
+  {% /card %}
+
+  {% card title="Gemini 4 Argon" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model ID* **`gemini-4-argon`**
-  *   *Paid price (1M in / out)* **$2.00 / $10.00 (intro thru Nov 30)**
-  *   *Comparative speed* **Moderate**
-  *   *Context window* **1M unified tokens**
+  *   *Price (1M)* **$2.00 / $10.00 (intro thru Nov 30)**
+  *   *Speed* **Moderate**
+  *   *Context* **1M unified tokens**
   *   *Max output* **64K default / 1M [long decode](/docs/long-decode)**
-  *   *Thinking levels* **`low`, `medium` (default), `high`**
+  *   *Thinking* **`low`, `medium` (default), `high`**
 
   {% /section %}
 
@@ -32,14 +50,14 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All three
 
   {% /card %}
 
-  {% card description="Recommended default for everyday apps, autonomous coding agents, and multimodal enterprise workflows." title="Gemini 3.8 Flash" variant="model-card" %}
+  {% card title="Gemini 3.8 Flash" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model ID* **`gemini-3.8-flash`**
-  *   *Paid price (1M in / out)* **$0.75 / $3.75 (intro thru Dec 31)**
-  *   *Comparative speed* **Fast**
-  *   *Context window* **1M input tokens**
+  *   *Price (1M)* **$0.75 / $3.75 (intro thru Dec 31)**
+  *   *Speed* **Fast**
+  *   *Context* **1M input tokens**
   *   *Max output* **64K tokens**
-  *   *Thinking levels* **`low`, `medium` (default), `high`**
+  *   *Thinking* **`low`, `medium` (default), `high`**
 
   {% /section %}
 
@@ -50,14 +68,14 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All three
 
   {% /card %}
 
-  {% card description="Fastest, lowest-cost model for subagents, routing, extraction, and high-volume document parsing." title="Gemini 3.5 Flash-Lite" variant="model-card" %}
+  {% card title="Gemini 3.5 Flash-Lite" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model ID* **`gemini-3.5-flash-lite`**
-  *   *Paid price (1M in / out)* **$0.30 / $2.50**
-  *   *Comparative speed* **Fastest**
-  *   *Context window* **1M input tokens**
+  *   *Price (1M)* **$0.30 / $2.50**
+  *   *Speed* **Fastest**
+  *   *Context* **1M input tokens**
   *   *Max output* **64K tokens**
-  *   *Thinking levels* **`minimal` (default), `low`, `medium`, `high`**
+  *   *Thinking* **`minimal` (default), `low`, `medium`, `high`**
 
   {% /section %}
 
@@ -74,12 +92,14 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All three
 
 Read the What's new guides for new features, API changes, code examples, and migration steps.
 
-{% card-grid columns="3" %}
-  {% card description="Unified 1M context window, long decode up to 1M tokens, and Managed Agents support." href="/docs/whats-new-gemini-4-argon" icon="spark" title="What's new in Gemini 4 Argon" variant="stacked-icon" /%}
+{% card-grid columns="4" %}
+  {% card description="Our strongest reasoning model for agentic coding, multimodal precision, scientific and security reasoning, and choosing between Carbon and Argon." href="/docs/whats-new-gemini-4-carbon" icon="spark" title="What's new in Gemini 4 Carbon" variant="stacked-icon" /%}
 
-  {% card description="Gemini 3.8 Flash reasoning, low-latency Live voice agents, and 130-language Flash TTS." href="/docs/whats-new-gemini-3.8" icon="rocket_launch" title="What's new in Gemini 3.8 Flash" variant="stacked-icon" /%}
+  {% card description="Our efficient Gemini 4 frontier reasoning model, with faster responses and lower token spend per turn compared to Carbon, unified 1M context, and long decode." href="/docs/whats-new-gemini-4-argon" icon="psychology" title="What's new in Gemini 4 Argon" variant="stacked-icon" /%}
 
-  {% card description="High-throughput Flash-Lite subagents and step-by-step migration from Gemini 2.5." href="/docs/whats-new-gemini-3.6" icon="bolt" title="What's new in Gemini 3.6 and 3.5 Flash-Lite" variant="stacked-icon" /%}
+  {% card description="Recommended default for everyday apps and agents, plus low-latency Live voice agents and 130-language Flash TTS." href="/docs/whats-new-gemini-3.8" icon="rocket_launch" title="What's new in Gemini 3.8 Flash" variant="stacked-icon" /%}
+
+  {% card description="Fastest, lowest-cost Flash-Lite model for high-throughput subagents, routing, and step-by-step migration from Gemini 2.5." href="/docs/whats-new-gemini-3.6" icon="bolt" title="What's new in Gemini 3.6 and 3.5 Flash-Lite" variant="stacked-icon" /%}
 
 {% /card-grid %}
 
@@ -90,7 +110,7 @@ Pick the current recommended model ID when starting a project across text, image
 {% card-grid columns="2" %}
   {% card description="Multimodal understanding, software engineering, structured extraction, and tool-using agents." icon="psychology" title="Text, code, and reasoning" variant="stacked-icon" %}
   {% section class="model-specs" %}
-  *   *Flagship reasoning* **[`gemini-4-argon`](/docs/models/gemini-4-argon)**
+  *   *Flagship reasoning* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-argon`](/docs/models/gemini-4-argon)**
   *   *Default general-purpose* **[`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)**
   *   *High-volume and low-cost* **[`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite)**
 
@@ -121,7 +141,7 @@ Pick the current recommended model ID when starting a project across text, image
   {% card description="Generate and edit up to 4K video with synchronized audio using Gemini Omni, stream live video, or analyze long videos." icon="movie_filter" title="Video" variant="stacked-icon" %}
   {% section class="model-specs" %}
   *   *Video generation and editing* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash)**
-  *   *Video understanding* **[`gemini-4-argon`](/docs/models/gemini-4-argon), [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)**
+  *   *Video understanding* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-argon`](/docs/models/gemini-4-argon), [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)**
   *   *Live video streaming* **[`gemini-3.8-live`](/docs/models/gemini-3.8-live)**
 
   {% /section %}
@@ -162,7 +182,7 @@ Send your first request using the Google GenAI SDK and the [Interactions API](/d
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-4-argon",
+      model="gemini-4-carbon",
       input="Explain gravity to a skeptical cat in three short sentences.",
   )
   
@@ -178,7 +198,7 @@ Send your first request using the Google GenAI SDK and the [Interactions API](/d
   const client = new GoogleGenAI({});
   
   const interaction = await client.interactions.create({
-    model: "gemini-4-argon",
+    model: "gemini-4-carbon",
     input: "Explain gravity to a skeptical cat in three short sentences.",
   });
   
@@ -193,7 +213,7 @@ Send your first request using the Google GenAI SDK and the [Interactions API](/d
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "gemini-4-argon",
+      "model": "gemini-4-carbon",
       "input": "Explain gravity to a skeptical cat in three short sentences."
     }'
   ```

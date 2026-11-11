@@ -17,7 +17,7 @@ Hooks let you run custom scripts or external HTTP requests right before or after
   import json
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   hooks_config = {
       "security-gate": {
@@ -75,7 +75,7 @@ Hooks let you run custom scripts or external HTTP requests right before or after
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const hooksConfig = {
       "security-gate": {
@@ -161,6 +161,7 @@ Hooks let you run custom scripts or external HTTP requests right before or after
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CodeExecution;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
@@ -173,7 +174,7 @@ Hooks let you run custom scripts or external HTTP requests right before or after
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   String hooksConfig = """
   {
@@ -247,7 +248,7 @@ Hooks let you run custom scripts or external HTTP requests right before or after
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -513,7 +514,7 @@ When a hook blocks access to restricted resources—such as directories containi
   import json
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   hooks_config = {
       "privacy-gate": {
@@ -596,7 +597,7 @@ When a hook blocks access to restricted resources—such as directories containi
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const hooksConfig = {
       "privacy-gate": {
@@ -726,6 +727,7 @@ When a hook blocks access to restricted resources—such as directories containi
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -737,7 +739,7 @@ When a hook blocks access to restricted resources—such as directories containi
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   String hooksConfig = """
   {
@@ -836,7 +838,7 @@ When a hook blocks access to restricted resources—such as directories containi
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -948,7 +950,7 @@ Send real-time audit events from inside the sandbox to an external monitoring se
   import json
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Define hook without secrets; the egress proxy injects headers dynamically
   hooks_config = {
@@ -1002,7 +1004,7 @@ Send real-time audit events from inside the sandbox to an external monitoring se
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // Define hook without secrets; the egress proxy injects headers dynamically
   const hooksConfig = {
@@ -1089,6 +1091,7 @@ Send real-time audit events from inside the sandbox to an external monitoring se
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -1106,7 +1109,7 @@ Send real-time audit events from inside the sandbox to an external monitoring se
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Define hook without secrets; the egress proxy injects headers dynamically
   String hooksConfig = """
@@ -1179,7 +1182,7 @@ Send real-time audit events from inside the sandbox to an external monitoring se
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

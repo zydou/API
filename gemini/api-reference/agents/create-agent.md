@@ -242,6 +242,25 @@ Creates a new Agent (Typed version for SDK).
 
   {% /details %}
 
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+
   {% /details %}
 
   {% details %}
@@ -427,7 +446,7 @@ Creates a new Agent (Typed version for SDK).
     -H "Content-Type: application/json" \
     -d '{
       "id": "research-assistant-abc123",
-      "base_agent": "antigravity-preview-05-2026",
+      "base_agent": "antigravity-preview-09-2026",
       "description": "A helpful research assistant.",
       "system_instruction": "You are a helpful research assistant.",
       "base_environment": "remote",
@@ -445,7 +464,7 @@ Creates a new Agent (Typed version for SDK).
   client = genai.Client()
   agent = client.agents.create(
       id=f"research-assistant-{uuid.uuid4().hex[:8]}",
-      base_agent="antigravity-preview-05-2026",
+      base_agent="antigravity-preview-09-2026",
       description="A helpful research assistant.",
       system_instruction="You are a helpful research assistant.",
       base_environment="remote",
@@ -464,7 +483,7 @@ Creates a new Agent (Typed version for SDK).
   const agentId = `research-assistant-${crypto.randomUUID().slice(0, 8)}`;
   const agent = await ai.agents.create({
     id: agentId,
-    base_agent: 'antigravity-preview-05-2026',
+    base_agent: 'antigravity-preview-09-2026',
     description: 'A helpful research assistant.',
     system_instruction: 'You are a helpful research assistant.',
     base_environment: 'remote',
@@ -491,7 +510,7 @@ Creates a new Agent (Typed version for SDK).
   Agent agent =
       Agent.builder()
           .id(agentId)
-          .baseAgent("antigravity-preview-05-2026")
+          .baseAgent("antigravity-preview-09-2026")
           .description("A helpful research assistant.")
           .systemInstruction("You are a helpful research assistant.")
           .baseEnvironment(BaseEnvironment.of("remote"))
@@ -529,7 +548,7 @@ Creates a new Agent (Typed version for SDK).
       req := operations.CreateAgentRequest{
           Body: gaos_agents.Agent{
               ID:                genai.Ptr(agentID),
-              BaseAgent:         genai.Ptr("antigravity-preview-05-2026"),
+              BaseAgent:         genai.Ptr("antigravity-preview-09-2026"),
               Description:       genai.Ptr("A helpful research assistant."),
               SystemInstruction: genai.Ptr("You are a helpful research assistant."),
               BaseEnvironment:   genai.Ptr(gaos_agents.NewBaseEnvironment("remote")),
@@ -565,7 +584,7 @@ Creates a new Agent (Typed version for SDK).
     -H "Content-Type: application/json" \
     -d '{
       "id": "data-analyst-abc123",
-      "base_agent": "antigravity-preview-05-2026",
+      "base_agent": "antigravity-preview-09-2026",
       "system_instruction": "You are a data analyst. Always include visualizations and export results as PDF.",
       "base_environment": {
         "type": "remote",
@@ -595,7 +614,7 @@ Creates a new Agent (Typed version for SDK).
   client = genai.Client()
   agent = client.agents.create(
       id=f"data-analyst-{uuid.uuid4().hex[:8]}",
-      base_agent="antigravity-preview-05-2026",
+      base_agent="antigravity-preview-09-2026",
       system_instruction=(
           "You are a data analyst. Always include visualizations and export"
           " results as PDF."
@@ -632,7 +651,7 @@ Creates a new Agent (Typed version for SDK).
   const agentId = `data-analyst-${crypto.randomUUID().slice(0, 8)}`;
   const agent = await ai.agents.create({
     id: agentId,
-    base_agent: 'antigravity-preview-05-2026',
+    base_agent: 'antigravity-preview-09-2026',
     system_instruction:
       'You are a data analyst. Always include visualizations and export results as PDF.',
     base_environment: {
@@ -689,7 +708,7 @@ Creates a new Agent (Typed version for SDK).
   Agent agent =
       Agent.builder()
           .id(agentId)
-          .baseAgent("antigravity-preview-05-2026")
+          .baseAgent("antigravity-preview-09-2026")
           .systemInstruction(
               "You are a data analyst. Always include visualizations and export results as PDF.")
           .baseEnvironment(BaseEnvironment.of(env))
@@ -741,7 +760,7 @@ Creates a new Agent (Typed version for SDK).
       req := operations.CreateAgentRequest{
           Body: gaos_agents.Agent{
               ID:                genai.Ptr(agentID),
-              BaseAgent:         genai.Ptr("antigravity-preview-05-2026"),
+              BaseAgent:         genai.Ptr("antigravity-preview-09-2026"),
               SystemInstruction: genai.Ptr("You are a data analyst. Always include visualizations and export results as PDF."),
               BaseEnvironment:   genai.Ptr(gaos_agents.NewBaseEnvironment(env)),
           },
@@ -773,7 +792,7 @@ Creates a new Agent (Typed version for SDK).
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "agent": "antigravity-preview-05-2026",
+      "agent": "antigravity-preview-09-2026",
       "input": "Write a basic Hello World template to /workspace/template.py.",
       "environment": "remote"
     }')
@@ -785,7 +804,7 @@ Creates a new Agent (Typed version for SDK).
     -H "Content-Type: application/json" \
     -d "{
       \"id\": \"my-data-analyst\",
-      \"base_agent\": \"antigravity-preview-05-2026\",
+      \"base_agent\": \"antigravity-preview-09-2026\",
       \"system_instruction\": \"You are a data analyst. Use the template at /workspace/template.py for all reports.\",
       \"base_environment\": \"$ENV_ID\"
     }"
@@ -802,7 +821,7 @@ Creates a new Agent (Typed version for SDK).
   
   # Step 1: Set up the environment interactively.
   interaction = client.interactions.create(
-      agent="antigravity-preview-05-2026",
+      agent="antigravity-preview-09-2026",
       input="Write a basic Hello World template to /workspace/template.py.",
       environment="remote",
   )
@@ -811,7 +830,7 @@ Creates a new Agent (Typed version for SDK).
   agent_id = f"my-data-analyst-{uuid.uuid4().hex[:8]}"
   agent = client.agents.create(
       id=agent_id,
-      base_agent="antigravity-preview-05-2026",
+      base_agent="antigravity-preview-09-2026",
       system_instruction=(
           "You are a data analyst. Use the template at /workspace/template.py"
           " for all reports."
@@ -831,7 +850,7 @@ Creates a new Agent (Typed version for SDK).
   
   // Step 1: Set up the environment interactively.
   const interaction = await ai.interactions.create({
-    agent: 'antigravity-preview-05-2026',
+    agent: 'antigravity-preview-09-2026',
     input: 'Write a basic Hello World template to /workspace/template.py.',
     environment: 'remote',
   });
@@ -840,7 +859,7 @@ Creates a new Agent (Typed version for SDK).
   const agentId = `my-data-analyst-${crypto.randomUUID().slice(0, 8)}`;
   const agent = await ai.agents.create({
     id: agentId,
-    base_agent: 'antigravity-preview-05-2026',
+    base_agent: 'antigravity-preview-09-2026',
     system_instruction:
       'You are a data analyst. Use the template at /workspace/template.py for all reports.',
     base_environment: interaction.environment_id,
@@ -870,7 +889,7 @@ Creates a new Agent (Typed version for SDK).
   // Step 1: Set up the environment interactively.
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
-          .agent(AgentOption.of("antigravity-preview-05-2026"))
+          .agent(AgentOption.of("antigravity-preview-09-2026"))
           .input(
               InteractionsInput.of(
                   "Write a basic Hello World template to /workspace/template.py."))
@@ -888,7 +907,7 @@ Creates a new Agent (Typed version for SDK).
   Agent agent =
       Agent.builder()
           .id(agentId)
-          .baseAgent("antigravity-preview-05-2026")
+          .baseAgent("antigravity-preview-09-2026")
           .systemInstruction(
               "You are a data analyst. Use the template at /workspace/template.py for all"
                   + " reports.")
@@ -925,7 +944,7 @@ Creates a new Agent (Typed version for SDK).
       // Step 1: Set up the environment interactively.
       interactionReq := operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(gaos_interactions.CreateAgentInteraction{
-              Agent:       gaos_interactions.AgentOption("antigravity-preview-05-2026"),
+              Agent:       gaos_interactions.AgentOption("antigravity-preview-09-2026"),
               Input:       genai.Ptr(gaos_interactions.NewInteractionsInput("Write a basic Hello World template to /workspace/template.py.")),
               Environment: genai.Ptr(gaos_interactions.NewCreateAgentInteractionEnvironment("remote")),
           }),
@@ -944,7 +963,7 @@ Creates a new Agent (Typed version for SDK).
       req := operations.CreateAgentRequest{
           Body: gaos_agents.Agent{
               ID:                genai.Ptr(agentID),
-              BaseAgent:         genai.Ptr("antigravity-preview-05-2026"),
+              BaseAgent:         genai.Ptr("antigravity-preview-09-2026"),
               SystemInstruction: genai.Ptr("You are a data analyst. Use the template at /workspace/template.py for all reports."),
               BaseEnvironment:   genai.Ptr(gaos_agents.NewBaseEnvironment(envID)),
           },
@@ -1190,6 +1209,25 @@ Creates a new Agent (Typed version for SDK).
 
   {% /details %}
 
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+
   {% /details %}
 
   {% details %}
@@ -1370,7 +1408,7 @@ Creates a new Agent (Typed version for SDK).
   ```json
   {
     "description": "A helpful research assistant.",
-    "base_agent": "antigravity-preview-05-2026",
+    "base_agent": "antigravity-preview-09-2026",
     "base_environment": "remote",
     "id": "research-assistant-abc123",
     "system_instruction": "You are a helpful research assistant.",
@@ -1387,7 +1425,7 @@ Creates a new Agent (Typed version for SDK).
   {% tab label="Agent with Sources" %}
   ```json
   {
-    "base_agent": "antigravity-preview-05-2026",
+    "base_agent": "antigravity-preview-09-2026",
     "base_environment": {
       "type": "remote",
       "sources": [
@@ -1413,7 +1451,7 @@ Creates a new Agent (Typed version for SDK).
   {% tab label="Agent Forked from Environment" %}
   ```json
   {
-    "base_agent": "antigravity-preview-05-2026",
+    "base_agent": "antigravity-preview-09-2026",
     "base_environment": "env_abc123",
     "id": "my-data-analyst-abc123",
     "system_instruction": "You are a data analyst. Use the template at /workspace/template.py for all reports."

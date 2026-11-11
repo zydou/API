@@ -76,17 +76,12 @@ of features and capabilities.
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api) Not supported
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching) Not supported
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution) Supported
+
+  {% /section %}
+
+  {% section %}
+  [**Context caching**](/docs/caching) Not supported
 
   {% /section %}
 
@@ -101,17 +96,17 @@ of features and capabilities.
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search) Supported
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation) Not supported
 
   {% /section %}
 
   {% section %}
   [**Live API**](/docs/live-api) Not supported
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search) Supported
 
   {% /section %}
 
@@ -127,6 +122,32 @@ of features and capabilities.
 
   {% section %}
   [**URL context**](/docs/url-context) Supported
+
+  {% /section %}
+
+    {% /section %}
+
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+    {% /section %}
+
+  *     {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api) Not supported
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference) Not supported
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference) Not supported
 
   {% /section %}
 

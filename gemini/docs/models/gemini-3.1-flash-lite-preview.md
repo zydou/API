@@ -68,20 +68,6 @@
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution)
 
   {% badge type="supported" /%}
@@ -96,14 +82,14 @@
   {% /section %}
 
   {% section %}
-  [**File search**](/docs/file-search)
+  [**Context caching**](/docs/caching)
 
   {% badge type="supported" /%}
 
   {% /section %}
 
   {% section %}
-  [**Flex inference**](/docs/flex-inference)
+  [**File search**](/docs/file-search)
 
   {% badge type="supported" /%}
 
@@ -124,6 +110,13 @@
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation)
 
   {% badge type="not-supported" /%}
@@ -134,20 +127,6 @@
   [**Live API**](/docs/live-api)
 
   {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search)
-
-  {% badge type="supported" /%}
 
   {% /section %}
 
@@ -167,6 +146,38 @@
 
   {% section %}
   [**URL context**](/docs/url-context)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+    {% /section %}
+
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+    {% /section %}
+
+  *     {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference)
 
   {% badge type="supported" /%}
 

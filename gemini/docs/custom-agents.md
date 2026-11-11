@@ -23,7 +23,7 @@ Here is an example of passing all three inline:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -55,7 +55,7 @@ Here is an example of passing all three inline:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -117,6 +117,7 @@ Here is an example of passing all three inline:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -128,7 +129,7 @@ Here is an example of passing all three inline:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -174,7 +175,7 @@ Here is an example of passing all three inline:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -257,7 +258,7 @@ Mount an `AGENTS.md` using an inline source:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -284,7 +285,7 @@ Mount an `AGENTS.md` using an inline source:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -334,6 +335,7 @@ Mount an `AGENTS.md` using an inline source:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -345,7 +347,7 @@ Mount an `AGENTS.md` using an inline source:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -386,7 +388,7 @@ Mount an `AGENTS.md` using an inline source:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -441,7 +443,7 @@ Mount a skill using an inline source:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -468,7 +470,7 @@ Mount a skill using an inline source:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -520,6 +522,7 @@ Mount a skill using an inline source:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -531,7 +534,7 @@ Mount a skill using an inline source:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -572,7 +575,7 @@ Mount a skill using an inline source:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -623,7 +626,7 @@ Specify `base_agent`, `id`, `agent_config`, `system_instruction` and `base_envir
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   agent = client.agents.create(
       id="data-analyst",
@@ -664,7 +667,7 @@ Specify `base_agent`, `id`, `agent_config`, `system_instruction` and `base_envir
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const agent = await client.agents.create({
       id: "data-analyst",
@@ -742,6 +745,7 @@ Specify `base_agent`, `id`, `agent_config`, `system_instruction` and `base_envir
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.gaos.models.agents.AgentConfig;
   import com.google.genai.gaos.models.agents.BaseEnvironment;
@@ -751,7 +755,7 @@ Specify `base_agent`, `id`, `agent_config`, `system_instruction` and `base_envir
   import com.google.genai.gaos.models.interactions.SourceType;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -808,7 +812,7 @@ Specify `base_agent`, `id`, `agent_config`, `system_instruction` and `base_envir
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -865,7 +869,7 @@ Iterate with the base Antigravity agent until the environment is right (packages
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Step 1: set up the environment interactively
   interaction = client.interactions.create(
@@ -892,7 +896,7 @@ Iterate with the base Antigravity agent until the environment is right (packages
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: "antigravity-preview-09-2026",
@@ -929,6 +933,7 @@ Iterate with the base Antigravity agent until the environment is right (packages
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.gaos.models.agents.BaseEnvironment;
   import com.google.genai.gaos.models.interactions.AgentOption;
@@ -938,7 +943,7 @@ Iterate with the base Antigravity agent until the environment is right (packages
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Step 1: set up the environment interactively
   CreateAgentInteraction params = CreateAgentInteraction.builder()
@@ -980,7 +985,7 @@ Iterate with the base Antigravity agent until the environment is right (packages
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1032,7 +1037,7 @@ The following example creates an `issue-resolver` agent that can only access Git
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   agent = client.agents.create(
       id="issue-resolver",
@@ -1070,7 +1075,7 @@ The following example creates an `issue-resolver` agent that can only access Git
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const agent = await client.agents.create({
       id: "issue-resolver",
@@ -1142,6 +1147,7 @@ The following example creates an `issue-resolver` agent that can only access Git
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.gaos.models.agents.BaseEnvironment;
   import com.google.genai.gaos.models.interactions.Allowlist;
@@ -1155,7 +1161,7 @@ The following example creates an `issue-resolver` agent that can only access Git
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Environment env = Environment.builder()
       .sources(List.of(
@@ -1210,7 +1216,7 @@ The following example creates an `issue-resolver` agent that can only access Git
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1310,6 +1316,7 @@ Call your managed agent with your agent ID by creating a new interaction. Each i
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -1317,7 +1324,7 @@ Call your managed agent with your agent ID by creating a new interaction. Each i
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("data-analyst"))
@@ -1347,7 +1354,7 @@ Call your managed agent with your agent ID by creating a new interaction. Each i
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1430,6 +1437,7 @@ specific run without changing the stored agent definition.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CodeExecution;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
@@ -1439,7 +1447,7 @@ specific run without changing the stored agent definition.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params = CreateAgentInteraction.builder()
       .agent(AgentOption.of("data-analyst"))
@@ -1471,7 +1479,7 @@ specific run without changing the stored agent definition.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1596,6 +1604,7 @@ referencing it picks up the new secret on the next run.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.Allowlist;
   import com.google.genai.gaos.models.interactions.AllowlistEntry;
@@ -1611,7 +1620,7 @@ referencing it picks up the new secret on the next run.
   import java.util.List;
   import java.util.Map;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Invoke the agent with a fresh token, overriding the base_environment credentials
   Environment env = Environment.builder()
@@ -1658,7 +1667,7 @@ referencing it picks up the new secret on the next run.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1739,10 +1748,11 @@ You can list, get, and delete agents.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.agents.Agent;
   import java.util.List;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   List<Agent> agents = client.agents.listDirect().agentListResponse().get().agents().orElse(List.of());
   for (Agent a : agents) {
@@ -1767,7 +1777,7 @@ You can list, get, and delete agents.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1819,9 +1829,10 @@ You can list, get, and delete agents.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.agents.Agent;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   Agent agent = client.agents.get("data-analyst").agent().get();
   System.out.println(agent);
@@ -1844,7 +1855,7 @@ You can list, get, and delete agents.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1894,8 +1905,9 @@ Deleting removes the configuration. Existing environments and interactions creat
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   client.agents.delete("data-analyst");
   ```
@@ -1916,7 +1928,7 @@ Deleting removes the configuration. Existing environments and interactions creat
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

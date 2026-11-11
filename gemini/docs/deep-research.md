@@ -32,7 +32,7 @@ and poll for results.
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       input="Research the history of Google TPUs.",
@@ -59,7 +59,7 @@ and poll for results.
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       input: 'Research the history of Google TPUs.',
@@ -87,6 +87,7 @@ and poll for results.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionStatus;
@@ -95,7 +96,7 @@ and poll for results.
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   import java.util.Collections;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -145,7 +146,7 @@ and poll for results.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -242,7 +243,7 @@ returns a research plan instead of a full report.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # First interaction: request a research plan
   plan_interaction = client.interactions.create(
@@ -289,6 +290,7 @@ returns a research plan instead of a full report.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -298,7 +300,7 @@ returns a research plan instead of a full report.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // First interaction: request a research plan
   CreateAgentInteraction params =
@@ -351,7 +353,7 @@ returns a research plan instead of a full report.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -474,6 +476,7 @@ mode.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -483,7 +486,7 @@ mode.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String planInteractionId = "PLAN_INTERACTION_ID";
   
   // Second interaction: refine the plan
@@ -539,7 +542,7 @@ mode.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -663,6 +666,7 @@ start the research.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -672,7 +676,7 @@ start the research.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.GetInteractionByIdRequest;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String refinedPlanId = "REFINED_PLAN_ID";
   
   // Third interaction: approve the plan and kick off research
@@ -726,7 +730,7 @@ start the research.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -849,7 +853,7 @@ when the prompt requests them.
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: 'deep-research-preview-04-2026',
@@ -886,6 +890,7 @@ when the prompt requests them.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Content;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
@@ -902,7 +907,7 @@ when the prompt requests them.
   import java.util.Base64;
   import java.util.Collections;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -969,7 +974,7 @@ when the prompt requests them.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1095,6 +1100,7 @@ Explicitly enable Google Search as the only tool:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.GoogleSearch;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -1102,7 +1108,7 @@ Explicitly enable Google Search as the only tool:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1133,7 +1139,7 @@ Explicitly enable Google Search as the only tool:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1206,6 +1212,7 @@ Give the agent the ability to read and summarize specific web pages:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
@@ -1213,7 +1220,7 @@ Give the agent the ability to read and summarize specific web pages:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1244,7 +1251,7 @@ Give the agent the ability to read and summarize specific web pages:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1317,6 +1324,7 @@ Allow the agent to execute code for calculations and data analysis:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CodeExecution;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -1324,7 +1332,7 @@ Allow the agent to execute code for calculations and data analysis:
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1355,7 +1363,7 @@ Allow the agent to execute code for calculations and data analysis:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1459,6 +1467,7 @@ pass authentication credentials and restrict which tools the agent can call.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
@@ -1467,7 +1476,7 @@ pass authentication credentials and restrict which tools the agent can call.
   import java.util.Arrays;
   import java.util.Collections;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1504,7 +1513,7 @@ pass authentication credentials and restrict which tools the agent can call.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1568,7 +1577,7 @@ Give the agent access to your own data by using the [File Search](/docs/file-sea
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       input="Compare our 2025 fiscal year report against current public web news.",
@@ -1602,6 +1611,7 @@ Give the agent access to your own data by using the [File Search](/docs/file-sea
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.FileSearch;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -1609,7 +1619,7 @@ Give the agent access to your own data by using the [File Search](/docs/file-sea
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1646,7 +1656,7 @@ Give the agent access to your own data by using the [File Search](/docs/file-sea
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1746,12 +1756,13 @@ Define the desired output format explicitly in your input text.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   String prompt =
       "Research the competitive landscape of EV batteries.\n\n"
@@ -1788,7 +1799,7 @@ Define the desired output format explicitly in your input text.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -1843,7 +1854,7 @@ contextualized by the provided inputs.
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   prompt = """Analyze the interspecies dynamics and behavioral risks present
   in the provided image of the African watering hole. Specifically, investigate
@@ -1884,7 +1895,7 @@ contextualized by the provided inputs.
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const prompt = `Analyze the interspecies dynamics and behavioral risks present
   in the provided image of the African watering hole. Specifically, investigate
@@ -1926,6 +1937,7 @@ contextualized by the provided inputs.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.ImageContent;
   import com.google.genai.gaos.models.interactions.ImageContentMimeType;
@@ -1938,7 +1950,7 @@ contextualized by the provided inputs.
   import java.util.Arrays;
   import java.util.Collections;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   String prompt =
       "Analyze the interspecies dynamics and behavioral risks present "
@@ -2004,7 +2016,7 @@ contextualized by the provided inputs.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2103,7 +2115,7 @@ provided documents and conducts research grounded in their content.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="deep-research-preview-04-2026",
@@ -2125,7 +2137,7 @@ provided documents and conducts research grounded in their content.
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
       agent: 'deep-research-preview-04-2026',
@@ -2146,6 +2158,7 @@ provided documents and conducts research grounded in their content.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DocumentContent;
   import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
@@ -2155,7 +2168,7 @@ provided documents and conducts research grounded in their content.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -2192,7 +2205,7 @@ provided documents and conducts research grounded in their content.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2286,7 +2299,7 @@ resume from where it left off.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction_id = None
   last_event_id = None
@@ -2333,7 +2346,7 @@ resume from where it left off.
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   let interactionId;
   let lastEventId;
@@ -2385,6 +2398,7 @@ resume from where it left off.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Content;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
@@ -2443,7 +2457,7 @@ resume from where it left off.
     }
   }
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   StreamProcessor processor = new StreamProcessor();
   
   CreateAgentInteraction params =
@@ -2536,7 +2550,7 @@ resume from where it left off.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2625,11 +2639,11 @@ restarting the entire task.
   import time
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       input="Can you elaborate on the second point in the report?",
-      model="gemini-4-argon",
+      model="gemini-4-carbon",
       previous_interaction_id="COMPLETED_INTERACTION_ID"
   )
   
@@ -2642,7 +2656,7 @@ restarting the entire task.
   ```javascript
   const interaction = await client.interactions.create({
       input: 'Can you elaborate on the second point in the report?',
-      model: 'gemini-4-argon',
+      model: 'gemini-4-carbon',
       previous_interaction_id: 'COMPLETED_INTERACTION_ID'
   });
   console.log(interaction.steps.at(-1).content[0].text);
@@ -2653,16 +2667,17 @@ restarting the entire task.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-4-argon")
+          .model("gemini-4-carbon")
           .input(InteractionsInput.of("Can you elaborate on the second point in the report?"))
           .previousInteractionId("COMPLETED_INTERACTION_ID")
           .build();
@@ -2691,14 +2706,14 @@ restarting the entire task.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-4-argon"),
+              Model:                 interactions.Model("gemini-4-carbon"),
               Input:                 interactions.NewInteractionsInput("Can you elaborate on the second point in the report?"),
               PreviousInteractionID: genai.Ptr("COMPLETED_INTERACTION_ID"),
           }),
@@ -2723,7 +2738,7 @@ restarting the entire task.
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
       "input": "Can you elaborate on the second point in the report?",
-      "model": "gemini-4-argon",
+      "model": "gemini-4-carbon",
       "previous_interaction_id": "COMPLETED_INTERACTION_ID"
   }'
   ```
@@ -2796,6 +2811,7 @@ Pass it as a dictionary with the following fields:
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
   import com.google.genai.gaos.models.interactions.Interaction;
@@ -2804,7 +2820,7 @@ Pass it as a dictionary with the following fields:
   import com.google.genai.gaos.models.interactions.Visualization;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   DeepResearchAgentConfig agentConfig =
       DeepResearchAgentConfig.builder()
@@ -2842,7 +2858,7 @@ Pass it as a dictionary with the following fields:
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }

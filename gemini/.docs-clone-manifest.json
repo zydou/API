@@ -1,87 +1,87 @@
 {
   "version": 1,
-  "fetched": "2026-11-10T08:57:48+00:00",
+  "fetched": "2026-11-11T08:39:27+00:00",
   "site": "https://aistudio.google.com",
   "entries": {
-    "docs/pricing": {
-      "url": "https://aistudio.google.com/docs/pricing.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 103583,
-      "sha256": "ad2140dd935ccca0a66bb70f7c1b59b5e4c74d6180b599a8c32e0dcf4a422a2e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
     "docs/api-key": {
       "url": "https://aistudio.google.com/docs/api-key.md",
       "etag": null,
       "last_modified": null,
       "size": 16863,
       "sha256": "e95e51e605ad6360deb5588657c6e794d5e89a05c6435dec82a983747af5f619",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models": {
-      "url": "https://aistudio.google.com/docs/models.md",
+    "docs/pricing": {
+      "url": "https://aistudio.google.com/docs/pricing.md",
       "etag": null,
       "last_modified": null,
-      "size": 22220,
-      "sha256": "3875002d6dc17c07ec9c08821e2be8b1b679384213ab3a8e994669696eadac58",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 108211,
+      "sha256": "9170bacb40a6a16d05d650d6627829d5439f50f65a1692c7782ea7b3e3c3911d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/latest-model": {
       "url": "https://aistudio.google.com/docs/latest-model.md",
       "etag": null,
       "last_modified": null,
-      "size": 12060,
-      "sha256": "3c65c5d09ae29c6d1862d70c52db954aba60a11b26401317db158ffd7f1cb88d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/coding-agents": {
-      "url": "https://aistudio.google.com/docs/coding-agents.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 12958,
-      "sha256": "02c105f616ec57e9f40feab35d06ecfb593929c87045e0d24965888ed24da67d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/cli": {
-      "url": "https://aistudio.google.com/docs/cli.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 15836,
-      "sha256": "8070efd48921d622f05f779408d02b1d43f8a4d0e2f43022a7820ecf194895ac",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/whats-new-gemini-3.6": {
-      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.6.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 13544,
-      "sha256": "38bb696be481bef6849d0cad1db42978b27776e683ee7cfa1f650c532a64b38d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 12954,
+      "sha256": "df99df7c87fbe683b1091303e45de66742fdc00ac1def778b498df11f1fb42e2",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/whats-new-gemini-3.8": {
       "url": "https://aistudio.google.com/docs/whats-new-gemini-3.8.md",
       "etag": null,
       "last_modified": null,
-      "size": 19107,
-      "sha256": "69fb336bbf32b29211e9ef2dc6c09b5538ab5c98496f85b642af744ad39f3f3b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 19471,
+      "sha256": "17930787815402b467a0582558dc067f6460dcc85464fe03560715c34cf63807",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/coding-agents": {
+      "url": "https://aistudio.google.com/docs/coding-agents.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 12996,
+      "sha256": "cae167cecb2348c0c7cbce35b88ea7220820f1ab90e05d06cf380a3a36181c26",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models": {
+      "url": "https://aistudio.google.com/docs/models.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 23159,
+      "sha256": "578a956c1683251d675eace86fe826879a4f35cb519c7b5c8f2d788866899ad2",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/whats-new-gemini-3.7": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.7.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7098,
+      "sha256": "1956a5430596d97c3867810d5bed2eda522a843ba9fbe3f7ccc1ea94b417370d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/whats-new-gemini-3.6": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.6.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 13646,
+      "sha256": "a17c09419b2e89343896f8f2dd4a578345ab6bd025bc4919cb03136a53490520",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/get-started": {
       "url": "https://aistudio.google.com/docs/get-started.md",
       "etag": null,
       "last_modified": null,
-      "size": 96999,
-      "sha256": "c3ea440ce6b5a6f062558cc866dfc2562f7bd2aaf5c9839bc3ff9d49000c3008",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 97267,
+      "sha256": "5ad27ff7e98d30fba26d79de428858729a2aa98eda15668c4672af67ca9600da",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/veo": {
-      "url": "https://aistudio.google.com/docs/veo.md",
+    "docs/whats-new-gemini-3.5": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.5.md",
       "etag": null,
       "last_modified": null,
-      "size": 91714,
-      "sha256": "023970b91359d0a2fdbac5fa2c4257f3b12d24ff5d8e6f26de2dfa76063e21bc",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 39371,
+      "sha256": "64be427f7d5c14a16d05688263ae3548418819309a7edbe061d15afafcaf7e9e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/omni": {
       "url": "https://aistudio.google.com/docs/omni.md",
@@ -89,95 +89,15 @@
       "last_modified": null,
       "size": 102262,
       "sha256": "50258e99b261975cfce82f6a35a8cda41b2ed93b795c05ac726c4220db0cc401",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/whats-new-gemini-3.7": {
-      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.7.md",
+    "docs/veo": {
+      "url": "https://aistudio.google.com/docs/veo.md",
       "etag": null,
       "last_modified": null,
-      "size": 6996,
-      "sha256": "079297446ec02f23a31fae270ad087e20bfb6956d6ae9842f71b68df3c1e5b88",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/music-generation": {
-      "url": "https://aistudio.google.com/docs/music-generation.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 47325,
-      "sha256": "02f0ba464de9f3436b95ce3f0be523b0421c6fadb0c8679f576b1777b8ac88dc",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/realtime-music-generation": {
-      "url": "https://aistudio.google.com/docs/realtime-music-generation.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 14684,
-      "sha256": "fe5cb386ac113bd4afb628b8982a9e4b0f1d81e308b11185ead0de3c3833a892",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/whats-new-gemini-3.5": {
-      "url": "https://aistudio.google.com/docs/whats-new-gemini-3.5.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 39217,
-      "sha256": "f5cf06c2063a80015140e29c7d9d8e237baf6ca9bde0173fe03abfea689e9443",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/lyria-prompt-guide": {
-      "url": "https://aistudio.google.com/docs/lyria-prompt-guide.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 11548,
-      "sha256": "ab38618324fda56760de345629f19468136ff3356c149b8fe4afed0d5601fac8",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/imagen": {
-      "url": "https://aistudio.google.com/docs/imagen.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1062,
-      "sha256": "da43c93b2029b0177dee08e2f669a7cbffef5f7ea8b1641b99cb634b78f0f126",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/voice-design": {
-      "url": "https://aistudio.google.com/docs/voice-design.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 12102,
-      "sha256": "9d8f77b9f4b8d1d26112e9cc16f06856de7caec91f7747b00f5faa5257be7e2f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/voice-replication": {
-      "url": "https://aistudio.google.com/docs/voice-replication.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 24288,
-      "sha256": "13b46ed5eec7efcf107096d994bd61162ba6dd838b279bf98048a3ad63bc8204",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/voice-remixing": {
-      "url": "https://aistudio.google.com/docs/voice-remixing.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 18168,
-      "sha256": "ee1a28a72739dca548738336bc16a88b62aba46d836990091b99e64e64d5d8a1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/live-api": {
-      "url": "https://aistudio.google.com/docs/live-api.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 7357,
-      "sha256": "4598b95e1d2e56ddbd3f0a84958d9c25bef8e16fb966927eca8e447b38eef585",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/embeddings": {
-      "url": "https://aistudio.google.com/docs/embeddings.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 53392,
-      "sha256": "76cb8a384e2a06edf14563a19ed74e2921aa83115584ded9e8390c0cd65bf666",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 91714,
+      "sha256": "023970b91359d0a2fdbac5fa2c4257f3b12d24ff5d8e6f26de2dfa76063e21bc",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/image-generation": {
       "url": "https://aistudio.google.com/docs/image-generation.md",
@@ -185,47 +105,87 @@
       "last_modified": null,
       "size": 237933,
       "sha256": "1953ea903ec9b3c37d3163400c5eb95c3d418cc696578ebbd8943be096e428b2",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/music-generation": {
+      "url": "https://aistudio.google.com/docs/music-generation.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 47325,
+      "sha256": "02f0ba464de9f3436b95ce3f0be523b0421c6fadb0c8679f576b1777b8ac88dc",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/cli": {
+      "url": "https://aistudio.google.com/docs/cli.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 15836,
+      "sha256": "8070efd48921d622f05f779408d02b1d43f8a4d0e2f43022a7820ecf194895ac",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/realtime-music-generation": {
+      "url": "https://aistudio.google.com/docs/realtime-music-generation.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 14684,
+      "sha256": "fe5cb386ac113bd4afb628b8982a9e4b0f1d81e308b11185ead0de3c3833a892",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/speech-generation": {
       "url": "https://aistudio.google.com/docs/speech-generation.md",
       "etag": null,
       "last_modified": null,
-      "size": 48962,
-      "sha256": "4dd9c786ae86256d48efea62b649dd7cdba4104dd95e48f3b4850e5b44d99ff3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 49426,
+      "sha256": "b2bc5eb16b79ea49e104872a5f120bdbf6a4ed21d5f5846a86429bf62da7899d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/lyria-prompt-guide": {
+      "url": "https://aistudio.google.com/docs/lyria-prompt-guide.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 11548,
+      "sha256": "ab38618324fda56760de345629f19468136ff3356c149b8fe4afed0d5601fac8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/transcribe": {
       "url": "https://aistudio.google.com/docs/transcribe.md",
       "etag": null,
       "last_modified": null,
-      "size": 37228,
-      "sha256": "2500f9a175bf5da848f425d20e31b44e66fd6f21ddbf60c4fd1b182112f5d60a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 37904,
+      "sha256": "4bf9af3cd3f5bff66870c617eafe0520b608b11df96b83630b45dffcc39d15b8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/robotics-streaming": {
-      "url": "https://aistudio.google.com/docs/robotics-streaming.md",
+    "docs/voice-replication": {
+      "url": "https://aistudio.google.com/docs/voice-replication.md",
       "etag": null,
       "last_modified": null,
-      "size": 13814,
-      "sha256": "aa33149332e801bdeca3acd9656a506744f213707d13369283923caa92e864ca",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 24604,
+      "sha256": "e737f0caa39fe86f760a779bf1c45dc02d629985e4fbc19da66402f0a094d5d7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/live-api": {
+      "url": "https://aistudio.google.com/docs/live-api.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7357,
+      "sha256": "4598b95e1d2e56ddbd3f0a84958d9c25bef8e16fb966927eca8e447b38eef585",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/embeddings": {
+      "url": "https://aistudio.google.com/docs/embeddings.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 53392,
+      "sha256": "76cb8a384e2a06edf14563a19ed74e2921aa83115584ded9e8390c0cd65bf666",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/robotics-overview": {
       "url": "https://aistudio.google.com/docs/robotics-overview.md",
       "etag": null,
       "last_modified": null,
-      "size": 27085,
-      "sha256": "290a043b8f43ae0962d1de10f8453e5937f017094ffcdfa7faf4164da3ed7f3c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/robotics-video-progress": {
-      "url": "https://aistudio.google.com/docs/robotics-video-progress.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3822,
-      "sha256": "c0899a6f0cf9da15a96d1386fd99e554a98a9a4a46d063af12eff5c555a7ed52",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 27325,
+      "sha256": "46f719cf24e9fc758a1fc9ad0f211e2a2ea1aad3d1df9e4c5df1b135b07e0aae",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/robotics-agentic": {
       "url": "https://aistudio.google.com/docs/robotics-agentic.md",
@@ -233,31 +193,15 @@
       "last_modified": null,
       "size": 8411,
       "sha256": "c1cce5c1eaed45dd03766c467bb0978a414f72bb595a360b62b4e7e28f5343c2",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/image-understanding": {
-      "url": "https://aistudio.google.com/docs/image-understanding.md",
+    "docs/voice-design": {
+      "url": "https://aistudio.google.com/docs/voice-design.md",
       "etag": null,
       "last_modified": null,
-      "size": 49937,
-      "sha256": "415b23dcc260428625934897b72bd29e9afa6d9462f98be44d00053896f2e138",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/text-generation": {
-      "url": "https://aistudio.google.com/docs/text-generation.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 46334,
-      "sha256": "75bb16d9f5e8425b50f541a828105cd4137c63c9b3b7dd50fb4bba9c337729b5",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/video": {
-      "url": "https://aistudio.google.com/docs/video.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1900,
-      "sha256": "7d0c20e63af94fe0989cf08676ac13d7bb04cce066fc72da3d2fb13a7eea41a7",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 12339,
+      "sha256": "4f1a11bf4c2e0c0c78c01ce384914461df9c9c20fb61a9faa58ed929e5deb944",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/robotics-spatial": {
       "url": "https://aistudio.google.com/docs/robotics-spatial.md",
@@ -265,71 +209,71 @@
       "last_modified": null,
       "size": 10785,
       "sha256": "6064b66c2fb99fb958ad20979b0ae25c3e082b65b4c75c7498e07ef06b760738",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/video-understanding": {
-      "url": "https://aistudio.google.com/docs/video-understanding.md",
+    "docs/robotics-streaming": {
+      "url": "https://aistudio.google.com/docs/robotics-streaming.md",
       "etag": null,
       "last_modified": null,
-      "size": 46256,
-      "sha256": "fe869e7d48e75246836b12082e18332048fb30ba1e5d7e8ecc91ba375b515e7d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 13854,
+      "sha256": "b9092f37b97f88d72893d846c3a7fe0b5315ab4d3825dbea703580c40752fc9a",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/robotics-orchestration": {
-      "url": "https://aistudio.google.com/docs/robotics-orchestration.md",
+    "docs/image-understanding": {
+      "url": "https://aistudio.google.com/docs/image-understanding.md",
       "etag": null,
       "last_modified": null,
-      "size": 7183,
-      "sha256": "164987f463eaa85cb79aa78f2c7dbc7f552054ebe5528b4b492743c70c05c856",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 49937,
+      "sha256": "415b23dcc260428625934897b72bd29e9afa6d9462f98be44d00053896f2e138",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/audio": {
-      "url": "https://aistudio.google.com/docs/audio.md",
+    "docs/robotics-video-progress": {
+      "url": "https://aistudio.google.com/docs/robotics-video-progress.md",
       "etag": null,
       "last_modified": null,
-      "size": 42006,
-      "sha256": "cc4e5bd856f5ea4dd7a886e79a1676974654787d94a6555e1a712213145e4277",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3822,
+      "sha256": "c0899a6f0cf9da15a96d1386fd99e554a98a9a4a46d063af12eff5c555a7ed52",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/text-generation": {
+      "url": "https://aistudio.google.com/docs/text-generation.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 46323,
+      "sha256": "31776ee11963464c0ed1a1bb1a6ef6b1b138debe561b796c04e616a542a51350",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/imagen": {
+      "url": "https://aistudio.google.com/docs/imagen.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1062,
+      "sha256": "da43c93b2029b0177dee08e2f669a7cbffef5f7ea8b1641b99cb634b78f0f126",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/voice-remixing": {
+      "url": "https://aistudio.google.com/docs/voice-remixing.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 18405,
+      "sha256": "3f336144224019183e1895be8190a8b6fdcc04ff773a279a2444b3ecae19573f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/video": {
+      "url": "https://aistudio.google.com/docs/video.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1900,
+      "sha256": "7d0c20e63af94fe0989cf08676ac13d7bb04cce066fc72da3d2fb13a7eea41a7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/document-processing": {
       "url": "https://aistudio.google.com/docs/document-processing.md",
       "etag": null,
       "last_modified": null,
-      "size": 48879,
-      "sha256": "c4899bfe9e2edf0e69b30b0f86294a1b5556809d2ddfccc508e44901c68d340b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/structured-output": {
-      "url": "https://aistudio.google.com/docs/structured-output.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 60993,
-      "sha256": "dd3e233667ff2485809fa7ba2b2eca7251dfe5490c71f22e10eab260a3fb1e09",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/thinking": {
-      "url": "https://aistudio.google.com/docs/thinking.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 35859,
-      "sha256": "d569c0da2340590afb2dcc622c351822a231b56d43c56fa008550d9603098585",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/agents": {
-      "url": "https://aistudio.google.com/docs/agents.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5662,
-      "sha256": "0c34aecdad3ffb55b5c778bed4b73ce6889ed5531e80519558793767e0fec871",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/antigravity-agent": {
-      "url": "https://aistudio.google.com/docs/antigravity-agent.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 104150,
-      "sha256": "f705d8583e1cc39d54c227917782a0d33cd7172c97e04ff5caa44d52e6ab625c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 48861,
+      "sha256": "cc73c0ccc41c270de127471f6f60c3127120fd229fcc8926018829739fd37bab",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/thought-signatures": {
       "url": "https://aistudio.google.com/docs/thought-signatures.md",
@@ -337,95 +281,143 @@
       "last_modified": null,
       "size": 1202,
       "sha256": "f875842c823617b37a6dc5f3544b50602ce7969ac64cf37314d31c7c20a039b1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/long-decode": {
-      "url": "https://aistudio.google.com/docs/long-decode.md",
+    "docs/structured-output": {
+      "url": "https://aistudio.google.com/docs/structured-output.md",
       "etag": null,
       "last_modified": null,
-      "size": 23610,
-      "sha256": "fae44c267f52067c71271b3c49d05a9a8e01d2f8534eed82288b2de1c3f0789e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/managed-agents-quickstart": {
-      "url": "https://aistudio.google.com/docs/managed-agents-quickstart.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 31061,
-      "sha256": "b2dbd656a154a74ea45df3159849a5ef1b121818133c2b7918c9651f31b84eb3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 61094,
+      "sha256": "3e8c358b73f5e21075829027bc092366d479048687c994d4f196d782eb5c1377",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/function-calling": {
       "url": "https://aistudio.google.com/docs/function-calling.md",
       "etag": null,
       "last_modified": null,
-      "size": 128474,
-      "sha256": "e9ad6c72051d7e67d0da7948d29778e150a5b765c81ffca9e77661c2513c9740",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/agent-environment": {
-      "url": "https://aistudio.google.com/docs/agent-environment.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 112735,
-      "sha256": "6871cf2ef27fcc8b534f4cf406ebc9644679c4554127a0294767235dfbf06df8",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 128460,
+      "sha256": "335520c212d07acf0ec566d24c31f2f1c9a20772dbf2d8304ff6854dda49f3bd",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/long-context": {
       "url": "https://aistudio.google.com/docs/long-context.md",
       "etag": null,
       "last_modified": null,
-      "size": 11851,
-      "sha256": "175237fa5b37cde8ea4faa834372f05ab3dd360cc1bfe89e15f2422e35bb5186",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 11873,
+      "sha256": "2716ecea703d9af461188c52b1fae84e659986f36a7675c2a3f4c1deb4b97abc",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/robotics-orchestration": {
+      "url": "https://aistudio.google.com/docs/robotics-orchestration.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7183,
+      "sha256": "164987f463eaa85cb79aa78f2c7dbc7f552054ebe5528b4b492743c70c05c856",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/agents": {
+      "url": "https://aistudio.google.com/docs/agents.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5662,
+      "sha256": "0c34aecdad3ffb55b5c778bed4b73ce6889ed5531e80519558793767e0fec871",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/antigravity-agent": {
+      "url": "https://aistudio.google.com/docs/antigravity-agent.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 107305,
+      "sha256": "8dd74b4fb58aa631bdee984cfddfedc0a27018a8b1d3307c01ea82d6d502b696",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/long-decode": {
+      "url": "https://aistudio.google.com/docs/long-decode.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 23662,
+      "sha256": "501a679d1acda0295e5df0b261b5779629153c3a30cd43d15eb0156e0658069a",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/custom-agents": {
       "url": "https://aistudio.google.com/docs/custom-agents.md",
       "etag": null,
       "last_modified": null,
-      "size": 70622,
-      "sha256": "e491577238703183a16917ae2cd0dcf1602c242ca8540a9bf5f5c756f33c2ad1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/google-search": {
-      "url": "https://aistudio.google.com/docs/google-search.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 19005,
-      "sha256": "67e96ba258760672bbd53f3d86dcf828869bc3cc81af4e91d8ba1963d1cd28e1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/agent-hooks": {
-      "url": "https://aistudio.google.com/docs/agent-hooks.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 49485,
-      "sha256": "46d7b2e47bd41b6d0aa0b40401f27c576262d5322c7ee0ffeccac539c65a5283",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/maps-grounding": {
-      "url": "https://aistudio.google.com/docs/maps-grounding.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 36980,
-      "sha256": "5bab462ab71bf32ba234f5a36308d4c9e2b022f6a79f2c5986a204eafa8c01cd",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 73376,
+      "sha256": "8c536604e6d54cde321f4a97f50a9c33e4f78001d22ee92a47bd44f92a12476e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/agent-credentials": {
       "url": "https://aistudio.google.com/docs/agent-credentials.md",
       "etag": null,
       "last_modified": null,
-      "size": 46678,
-      "sha256": "19560e424f0edffdd517e82af6e0b5a22cef8a802179608a78279e81c1703918",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 47735,
+      "sha256": "933c08e92b29bf1ba1532500a24a1e061af0f2e438f262d7259f9fd7b1dbb783",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/tools": {
-      "url": "https://aistudio.google.com/docs/tools.md",
+    "docs/thinking": {
+      "url": "https://aistudio.google.com/docs/thinking.md",
       "etag": null,
       "last_modified": null,
-      "size": 6887,
-      "sha256": "d769848638bd05137b98dce445ea49a9c4e603dee79cf6c545cb2b17d3723c49",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 35965,
+      "sha256": "b1e2a284806bc38e5b9b11ef3333aa28cc8d43a6e0ca64a075fcc480d255b4bc",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/audio": {
+      "url": "https://aistudio.google.com/docs/audio.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 41995,
+      "sha256": "d635c149142024f068c82d179d7273e1f053962cefdc93f28894eb6c0fb2c09a",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/agent-environment": {
+      "url": "https://aistudio.google.com/docs/agent-environment.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 119116,
+      "sha256": "7359eeeb7a18e40c51d4175e6fac791f44ec0ca4dd229d97550d0a7bd456bb6c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/agent-hooks": {
+      "url": "https://aistudio.google.com/docs/agent-hooks.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 50289,
+      "sha256": "dfcd036ae7b771cb6785c414d5f1f323546da1c8b9c1e6284b6171022f8002f1",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/video-understanding": {
+      "url": "https://aistudio.google.com/docs/video-understanding.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 46324,
+      "sha256": "dfad44740b8e77fafafd854f6aa7a8dd08b732286b5aaa8d0d6c20f9aec170a4",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/google-search": {
+      "url": "https://aistudio.google.com/docs/google-search.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 19026,
+      "sha256": "edbea5bce56ffe19ea732a8644501da315f49a72054f52314889f5c25704358f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/deep-research": {
+      "url": "https://aistudio.google.com/docs/deep-research.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 103044,
+      "sha256": "0b7dae452234961c1d45ffcbd1f33aa4767bce18a8975c854a00a41b515fe050",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/maps-grounding": {
+      "url": "https://aistudio.google.com/docs/maps-grounding.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 37054,
+      "sha256": "f66877b1c09048dd44176e47bc8877b2f2a44db1decc2bb67c76ed22aad4cf39",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/code-execution": {
       "url": "https://aistudio.google.com/docs/code-execution.md",
@@ -433,31 +425,23 @@
       "last_modified": null,
       "size": 34318,
       "sha256": "c00126b448f5b9fc20c0649d5216dcd04ee0a4923e4fe316cd52b6fd1e4123b3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/computer-use": {
-      "url": "https://aistudio.google.com/docs/computer-use.md",
+    "docs/managed-agents-quickstart": {
+      "url": "https://aistudio.google.com/docs/managed-agents-quickstart.md",
       "etag": null,
       "last_modified": null,
-      "size": 88860,
-      "sha256": "95703805325fae1eeef1ec88558ff062aa3d88c38f0a45155c683aace18f9c39",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 32170,
+      "sha256": "5e0ad4d8ae9f31705a0d7cab68c0f49a72d99941c2fea1592836c0d774ba8465",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/deep-research": {
-      "url": "https://aistudio.google.com/docs/deep-research.md",
+    "docs/tools": {
+      "url": "https://aistudio.google.com/docs/tools.md",
       "etag": null,
       "last_modified": null,
-      "size": 99522,
-      "sha256": "8596ecdcfc06ef06c0a5c2e3503a0281704391ef9564aecd2fffb0780578703d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/url-context": {
-      "url": "https://aistudio.google.com/docs/url-context.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 15529,
-      "sha256": "cefa21bb2cebf94d49f2b253d802577da298b88370babd313e04f68459c1dbaa",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 6887,
+      "sha256": "d769848638bd05137b98dce445ea49a9c4e603dee79cf6c545cb2b17d3723c49",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/tool-combination": {
       "url": "https://aistudio.google.com/docs/tool-combination.md",
@@ -465,87 +449,111 @@
       "last_modified": null,
       "size": 12603,
       "sha256": "9b0ad655c97bb9a2411f60c8e857bdeed441da8b7974131137fa4701b00bd648",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/webhooks": {
+      "url": "https://aistudio.google.com/docs/webhooks.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 49059,
+      "sha256": "c80a92b2c50b5012bc7dfec7e8bbf80a3c7c2d3996b6cf1b602a2f20f0ab3b8d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/batch-api": {
+      "url": "https://aistudio.google.com/docs/batch-api.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 82870,
+      "sha256": "2a9a7c4c9015ef9acb53fb52070355105e610f788705c63013ec7ccfcee03046",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/file-search": {
       "url": "https://aistudio.google.com/docs/file-search.md",
       "etag": null,
       "last_modified": null,
-      "size": 80282,
-      "sha256": "30d9803bff0df4d06cc0daef6db52cd9af217f9f7b05ff5b86c652ebcc7cae61",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 80180,
+      "sha256": "569469a33263867f2256026ee033afe8114f51be537b215ef6ced1f09549113e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/priority-inference": {
+      "url": "https://aistudio.google.com/docs/priority-inference.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 8270,
+      "sha256": "d61c7d5ab80289b7ae8a1ca142ef5fc13c002a5ef529081ebb702027e8cb12bd",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/flex-inference": {
+      "url": "https://aistudio.google.com/docs/flex-inference.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 18120,
+      "sha256": "745cccbf165f97a81075e959a306f948b4657314a6c45343d5128ec739f46f18",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/url-context": {
+      "url": "https://aistudio.google.com/docs/url-context.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 15590,
+      "sha256": "fc11d40cc9920f1fde3558cdc8c44cc1e1f283e4b037bf98b0f022791fa02e75",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/optimization": {
       "url": "https://aistudio.google.com/docs/optimization.md",
       "etag": null,
       "last_modified": null,
-      "size": 6035,
-      "sha256": "6044563240b3c3abb805783fed55f4bc4bd46b0d9e3e686464be1745a5e729c2",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 6083,
+      "sha256": "9d8ea32631cd9ac2258eaa261814419f9441268938e2083c7078b406d7a18c4c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/caching": {
       "url": "https://aistudio.google.com/docs/caching.md",
       "etag": null,
       "last_modified": null,
       "size": 2326,
-      "sha256": "a0aa64ab79cbb53a4074ed06a78654a9031ed7be7afe95288ea0d47bd42478f4",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "sha256": "1a523b6668c02c69c6fee1343f05f61277211178047b52afa515d36cc217e9ff",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/batch-api": {
-      "url": "https://aistudio.google.com/docs/batch-api.md",
+    "docs/computer-use": {
+      "url": "https://aistudio.google.com/docs/computer-use.md",
       "etag": null,
       "last_modified": null,
-      "size": 82440,
-      "sha256": "50ad238b451c0d9461150e6b65c4b0693081bf8ca42270e853bcd947dd23bcef",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 89102,
+      "sha256": "430c78468e754adad56e5d35f2d9a3d25cfde322d598d589a9c350b225426e70",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/flex-inference": {
-      "url": "https://aistudio.google.com/docs/flex-inference.md",
+    "docs/interactions-overview": {
+      "url": "https://aistudio.google.com/docs/interactions-overview.md",
       "etag": null,
       "last_modified": null,
-      "size": 18059,
-      "sha256": "1bced32cc78ab683d1ab1e30f7b80554b8e4f1125d37bb204be46fac2bd1775d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 18791,
+      "sha256": "f7e603bd27f6801cdd2de58255109eb2a1eb2103b66d851fa9dcad8b832e7ea8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/webhooks": {
-      "url": "https://aistudio.google.com/docs/webhooks.md",
+    "docs/streaming": {
+      "url": "https://aistudio.google.com/docs/streaming.md",
       "etag": null,
       "last_modified": null,
-      "size": 47107,
-      "sha256": "4e723e97298df408d7c388a405205ba749386bb42b6c7aec41d6dd40f021d840",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/priority-inference": {
-      "url": "https://aistudio.google.com/docs/priority-inference.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 8209,
-      "sha256": "e78137b32dc24303f6926c0f48259585b1f2c997af06ad4cf1dd243ed19c0684",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/file-input-methods": {
-      "url": "https://aistudio.google.com/docs/file-input-methods.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 40475,
-      "sha256": "9fd1f7ee056f0705fa5e2df5837cc13a6e8717a28ff49a8876344110a4e7ec2e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/openai": {
-      "url": "https://aistudio.google.com/docs/openai.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 35395,
-      "sha256": "f0c165e0811edb6be1504eab67eefaebc89b7002f03bc3058ece967d71aa0193",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 75788,
+      "sha256": "08d2ed37fa802cda1ec3c55ef64c10725c87c5ddecff0464783a8a6a036a9425",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/background-execution": {
       "url": "https://aistudio.google.com/docs/background-execution.md",
       "etag": null,
       "last_modified": null,
-      "size": 28926,
-      "sha256": "5b912370cbfbdc3f1ded9b07ced44da9c76c82eacd0f12f591c63f2edef117da",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 29225,
+      "sha256": "1c2a37733f017fd495508139dabf8107660dacf406f1947c7cd5910c117c8f58",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/openai": {
+      "url": "https://aistudio.google.com/docs/openai.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 35386,
+      "sha256": "530867daaaacbb28b1430a53324595d170020f86eb9451e303d24147b57f7e20",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/media-resolution": {
       "url": "https://aistudio.google.com/docs/media-resolution.md",
@@ -553,15 +561,23 @@
       "last_modified": null,
       "size": 11198,
       "sha256": "0e41162449cf2c114277e14111ba3e102c5194dd0f2bfefe6d51a9641c47956a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/tokens": {
       "url": "https://aistudio.google.com/docs/tokens.md",
       "etag": null,
       "last_modified": null,
-      "size": 35550,
-      "sha256": "c02660a6b99c47e0275e2591d4133921bba67ac3372256e932d2228927b87a84",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 35572,
+      "sha256": "c22a64e757d2bd936f77d5eb64a6daaaaa1ed00fe953905c022e70226d3dfa8b",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/file-input-methods": {
+      "url": "https://aistudio.google.com/docs/file-input-methods.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 40475,
+      "sha256": "9fd1f7ee056f0705fa5e2df5837cc13a6e8717a28ff49a8876344110a4e7ec2e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/files": {
       "url": "https://aistudio.google.com/docs/files.md",
@@ -569,23 +585,15 @@
       "last_modified": null,
       "size": 34910,
       "sha256": "db6508fd4ff19061787cefb02767e8afae17435292ffe172d63f59f665f62a95",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/logs-policy": {
       "url": "https://aistudio.google.com/docs/logs-policy.md",
       "etag": null,
       "last_modified": null,
-      "size": 6565,
-      "sha256": "a9d964e79014cfe0cd49d156a360c34640c501a2793ba28df4034e1367361bfb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/prompting-strategies": {
-      "url": "https://aistudio.google.com/docs/prompting-strategies.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 36644,
-      "sha256": "ec17a18cbed700f9f6eadf66f22dcb5976fd022f89f361527e134407a2df497a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 6627,
+      "sha256": "a916cb8f304037aeac1975316cb0402e9e3caffe380de81ed05f7dd438a79357",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/safety-guidance": {
       "url": "https://aistudio.google.com/docs/safety-guidance.md",
@@ -593,7 +601,7 @@
       "last_modified": null,
       "size": 16244,
       "sha256": "b955a83cdcdfc78b18a65587ccaddf060a7d84f1a919c84ad2e34c7ac2ad8ad7",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/logs-datasets": {
       "url": "https://aistudio.google.com/docs/logs-datasets.md",
@@ -601,31 +609,7 @@
       "last_modified": null,
       "size": 11628,
       "sha256": "109559b566cacc8f49f55e4684a425f28d6d20a11afacfb6f286586603bcec0f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/safety-settings": {
-      "url": "https://aistudio.google.com/docs/safety-settings.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 10808,
-      "sha256": "752fd6d17e406b79c44fff5e8ed97c03824e999cece36e16780a18882de0f6f0",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/interactions-overview": {
-      "url": "https://aistudio.google.com/docs/interactions-overview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 18774,
-      "sha256": "d2a6a0ebd0fffa76fcce94195fc9d8ed0c05afff11fe4d0c9e3882e20a536c22",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/streaming": {
-      "url": "https://aistudio.google.com/docs/streaming.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 75553,
-      "sha256": "3c30a846c4791a6e59459608b9bf05c91c32ce0170a3b8def4b9dc97b36b0165",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/crewai-example": {
       "url": "https://aistudio.google.com/docs/crewai-example.md",
@@ -633,7 +617,7 @@
       "last_modified": null,
       "size": 9999,
       "sha256": "c9ca2b401ab0ca078fc8d0fcdea8670e221fc4c8a0f19db746c399c9cd15f0be",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/langgraph-example": {
       "url": "https://aistudio.google.com/docs/langgraph-example.md",
@@ -641,15 +625,23 @@
       "last_modified": null,
       "size": 9577,
       "sha256": "7170ba22a30a8ea510d06aecd7bcd214d5ed50bd54d5b727485e600ba5b1d530",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/llama-index": {
-      "url": "https://aistudio.google.com/docs/llama-index.md",
+    "docs/prompting-strategies": {
+      "url": "https://aistudio.google.com/docs/prompting-strategies.md",
       "etag": null,
       "last_modified": null,
-      "size": 10633,
-      "sha256": "991d8eca1a1e70a1195029c76970009c295c2b2dc9c11ee2d0a2072f76c30b19",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 36479,
+      "sha256": "533a333c248dedaa38d6bed294dd7df6a659b1fba4956b20c0508c2050c1e9fe",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/safety-settings": {
+      "url": "https://aistudio.google.com/docs/safety-settings.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 10797,
+      "sha256": "714cd59c7edeb1e437d238fa752dc52b803928fbe313245e8b4408aa33476eb6",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/vercel-ai-sdk-example": {
       "url": "https://aistudio.google.com/docs/vercel-ai-sdk-example.md",
@@ -657,7 +649,23 @@
       "last_modified": null,
       "size": 13272,
       "sha256": "1e4b0ba9e52d6f71da9512a7a6440a18db9c2f501db5d65b9d5a93d5afd77017",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/llama-index": {
+      "url": "https://aistudio.google.com/docs/llama-index.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 10612,
+      "sha256": "7852613cfac0eee44b01424eb637c19c9e4003d96a3499d1310a43ee48415db7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/deprecations": {
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 17993,
+      "sha256": "4a3cbf4b8db5c1c47040657d596d331d68b83dc85842f30372ff44e34c75cd3d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/libraries": {
       "url": "https://aistudio.google.com/docs/libraries.md",
@@ -665,39 +673,23 @@
       "last_modified": null,
       "size": 5597,
       "sha256": "2b01d70b8d09670457462017b631a1b156d2dec18ad09728636a8e88b0a7b2be",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/deprecations": {
-      "url": "https://aistudio.google.com/docs/deprecations.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 17672,
-      "sha256": "3098242d3b63d24f32f352655e5ecc5d4123731aee63089591c822f33b472047",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/changelog": {
       "url": "https://aistudio.google.com/docs/changelog.md",
       "etag": null,
       "last_modified": null,
-      "size": 66449,
-      "sha256": "db11fc7ecef8e1d6248d6c90a9d3925a92ed29735fbae5023aaaffe5cf17d99d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 66798,
+      "sha256": "e4c53cb4a2140e26b08af6ae5f58352dae4d3f0fb974de0d3fb525c3621905bc",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/migrate-to-interactions": {
-      "url": "https://aistudio.google.com/docs/migrate-to-interactions.md",
+    "docs/migrate": {
+      "url": "https://aistudio.google.com/docs/migrate.md",
       "etag": null,
       "last_modified": null,
-      "size": 104099,
-      "sha256": "e6a209c28de1216f7fa20ca507f516b98cd5981c0fddeb047c76b2a46dfda4ea",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/rate-limits": {
-      "url": "https://aistudio.google.com/docs/rate-limits.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 10767,
-      "sha256": "dc71367af41c8a1add0e9466d552dab4d284f2ee4dd93308fb5b9656164c5cc9",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 70139,
+      "sha256": "818a77df047f81efbb478b1e89a642f80ecf613bdc756e9c1350dac6f7cfa217",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/temporal-example": {
       "url": "https://aistudio.google.com/docs/temporal-example.md",
@@ -705,39 +697,15 @@
       "last_modified": null,
       "size": 19478,
       "sha256": "dd18c372fff152f43c51321775b6c405adb6a973421661ba29b457bd1464a421",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/verification": {
-      "url": "https://aistudio.google.com/docs/verification.md",
+    "docs/migrate-to-interactions": {
+      "url": "https://aistudio.google.com/docs/migrate-to-interactions.md",
       "etag": null,
       "last_modified": null,
-      "size": 7137,
-      "sha256": "7bfd113f56cf33a13cc4b1f8d20b426d0d78585efebf57a9df56272eda9fcfdf",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/troubleshooting": {
-      "url": "https://aistudio.google.com/docs/troubleshooting.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 16286,
-      "sha256": "b3575e2b2c06e68a03ef16b9d1a494b570fd8aa1c83bbba0cec2dd676466da48",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/billing": {
-      "url": "https://aistudio.google.com/docs/billing.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 40564,
-      "sha256": "91c97af663f629415c5c2337cf3e41d9bfb3aa12e1f4aee87b886483cec30bcc",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/api-errors": {
-      "url": "https://aistudio.google.com/docs/api-errors.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 8056,
-      "sha256": "497f4568399485f609cff5a7b4604b4107a3a46fb67546336171a185610f239c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 104099,
+      "sha256": "e6a209c28de1216f7fa20ca507f516b98cd5981c0fddeb047c76b2a46dfda4ea",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/interactions-breaking-changes-may-2026": {
       "url": "https://aistudio.google.com/docs/interactions-breaking-changes-may-2026.md",
@@ -745,23 +713,55 @@
       "last_modified": null,
       "size": 33349,
       "sha256": "85a752b9e4d9edc96a53f106b9248d2d65a740a45f5a721cacf26f3f6da1825d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/partner-integration": {
-      "url": "https://aistudio.google.com/docs/partner-integration.md",
+    "docs/rate-limits": {
+      "url": "https://aistudio.google.com/docs/rate-limits.md",
       "etag": null,
       "last_modified": null,
-      "size": 11930,
-      "sha256": "9d1c2f2cc039e1459c9c1baa535ef712c79b3cf462ed04fab3baec2c515a44af",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 10899,
+      "sha256": "5e4f7e45e54a4b8d5c02fc1fcff7ed2a2ce7adc8face0af85c030492728396a3",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/verification": {
+      "url": "https://aistudio.google.com/docs/verification.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7137,
+      "sha256": "7bfd113f56cf33a13cc4b1f8d20b426d0d78585efebf57a9df56272eda9fcfdf",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/billing": {
+      "url": "https://aistudio.google.com/docs/billing.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 40484,
+      "sha256": "3033467a7be46ec1b3e45602e7a659cbd930c4a027a987d3dd2c0b6a8f9e8667",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/troubleshooting": {
+      "url": "https://aistudio.google.com/docs/troubleshooting.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 16286,
+      "sha256": "b3575e2b2c06e68a03ef16b9d1a494b570fd8aa1c83bbba0cec2dd676466da48",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/api-errors": {
+      "url": "https://aistudio.google.com/docs/api-errors.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 8034,
+      "sha256": "d395d09aeae84e69dadee414c58146a4226de167071b18410167b9b9720b61ac",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/google-ai-plans": {
       "url": "https://aistudio.google.com/docs/google-ai-plans.md",
       "etag": null,
       "last_modified": null,
-      "size": 4499,
-      "sha256": "9c69713fe2ef7b6a2f90ca04a423b0767ec00de27524a8b5ffc7fa53fc2305cb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4712,
+      "sha256": "2c70ad02221db7ce1df0e13da67c29d6252221374a47a4447b32234f49ef8c80",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/ai-studio-quickstart": {
       "url": "https://aistudio.google.com/docs/ai-studio-quickstart.md",
@@ -769,55 +769,15 @@
       "last_modified": null,
       "size": 5971,
       "sha256": "e56be90cbb9eb06985e075e1a809d59ce87cf29f4195d2bf6f4df9f3b674a213",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/migrate": {
-      "url": "https://aistudio.google.com/docs/migrate.md",
+    "docs/partner-integration": {
+      "url": "https://aistudio.google.com/docs/partner-integration.md",
       "etag": null,
       "last_modified": null,
-      "size": 69550,
-      "sha256": "259cfbf56d869f9a559cf6b893125f2187b9358d2faa3152f58f333a3979f0a9",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/aistudio-build-mode": {
-      "url": "https://aistudio.google.com/docs/aistudio-build-mode.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 18490,
-      "sha256": "d7b2efdd182c5a4ef9000a1a2fc2a31260f58bac47f5eb2a3abe6475ace99c85",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/aistudio-android": {
-      "url": "https://aistudio.google.com/docs/aistudio-android.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 9283,
-      "sha256": "24847da9efc746fd5c4759523655ba1343d51ce84118a823be44a29974aa5941",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/learnlm": {
-      "url": "https://aistudio.google.com/docs/learnlm.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 652,
-      "sha256": "3fb2a52447273ced20c34b9cbc1e552522af0a692b4b9ac916e7b1c35bcac153",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/aistudio-deploying": {
-      "url": "https://aistudio.google.com/docs/aistudio-deploying.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 7149,
-      "sha256": "e85b228a36534c31207d63108bf292bdd6a323a18ec1a75f63dca435dcfd6550",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/aistudio-agents": {
-      "url": "https://aistudio.google.com/docs/aistudio-agents.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 10692,
-      "sha256": "79726cd92fbc0a0abae12d084679df2ad5817f36cd3243b7e62659a0f7646397",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 11919,
+      "sha256": "c4e1be800a4895421c5fd3e294cfd4a5819349dd4171d9d9b7ffcbbc746fb56d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/aistudio-fullstack": {
       "url": "https://aistudio.google.com/docs/aistudio-fullstack.md",
@@ -825,55 +785,31 @@
       "last_modified": null,
       "size": 9619,
       "sha256": "f6fb1879bac0cebf033eb40a1b7241e73d98b68ac6cdd0a9e022b7c14a6fe007",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/troubleshoot-ai-studio": {
-      "url": "https://aistudio.google.com/docs/troubleshoot-ai-studio.md",
+    "docs/aistudio-build-mode": {
+      "url": "https://aistudio.google.com/docs/aistudio-build-mode.md",
       "etag": null,
       "last_modified": null,
-      "size": 7189,
-      "sha256": "ae9878da4bce1c7669decb550bb3c6cf8eba485a498c4b603bdc25c3d3a4228f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 18490,
+      "sha256": "d7b2efdd182c5a4ef9000a1a2fc2a31260f58bac47f5eb2a3abe6475ace99c85",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/workspace": {
-      "url": "https://aistudio.google.com/docs/workspace.md",
+    "docs/aistudio-android": {
+      "url": "https://aistudio.google.com/docs/aistudio-android.md",
       "etag": null,
       "last_modified": null,
-      "size": 1773,
-      "sha256": "7089000cf1417dab546e62c71345ceb96b705a236d9129d76cf430936a77ad37",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 9283,
+      "sha256": "24847da9efc746fd5c4759523655ba1343d51ce84118a823be44a29974aa5941",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/terms": {
-      "url": "https://aistudio.google.com/docs/terms.md",
+    "docs/aistudio-deploying": {
+      "url": "https://aistudio.google.com/docs/aistudio-deploying.md",
       "etag": null,
       "last_modified": null,
-      "size": 22529,
-      "sha256": "3541ca84c8be4c6de243a33165b495ab73b8de3280ce7c22a3858dca41872875",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/available-regions": {
-      "url": "https://aistudio.google.com/docs/available-regions.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4347,
-      "sha256": "0bf64c800514c31e7f2c6bef2e442de354b5f5e9729527ee2241838b6d7ecdd4",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/usage-policies": {
-      "url": "https://aistudio.google.com/docs/usage-policies.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3494,
-      "sha256": "9d5a8ec1abf58453e7d957e9e0424b1be30c6523837d9d4511b42ca7d216f607",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/feedback-policies": {
-      "url": "https://aistudio.google.com/docs/feedback-policies.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3952,
-      "sha256": "98bf416435d7630579e07b5a650e5d7b0c4123826fe9f3869ceeea1f07a27306",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 7149,
+      "sha256": "e85b228a36534c31207d63108bf292bdd6a323a18ec1a75f63dca435dcfd6550",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/migrate-to-cloud": {
       "url": "https://aistudio.google.com/docs/migrate-to-cloud.md",
@@ -881,7 +817,31 @@
       "last_modified": null,
       "size": 10152,
       "sha256": "e0b65864309e0f58b9024bf6d0f487bef5915af55ae7dbc3e33492829322421d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/troubleshoot-ai-studio": {
+      "url": "https://aistudio.google.com/docs/troubleshoot-ai-studio.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7189,
+      "sha256": "ae9878da4bce1c7669decb550bb3c6cf8eba485a498c4b603bdc25c3d3a4228f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/aistudio-agents": {
+      "url": "https://aistudio.google.com/docs/aistudio-agents.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 10692,
+      "sha256": "79726cd92fbc0a0abae12d084679df2ad5817f36cd3243b7e62659a0f7646397",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/workspace": {
+      "url": "https://aistudio.google.com/docs/workspace.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 2942,
+      "sha256": "8bbf79f54bf49c4dd1162622d9df0f4f376aaa67da6a42ad6f008146cc360850",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/oauth": {
       "url": "https://aistudio.google.com/docs/oauth.md",
@@ -889,7 +849,47 @@
       "last_modified": null,
       "size": 10190,
       "sha256": "dde12c1d1884681312b3ef7224e5ce7e83854e8f81eec0183d0acedf3cad92b3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/available-regions": {
+      "url": "https://aistudio.google.com/docs/available-regions.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4347,
+      "sha256": "0bf64c800514c31e7f2c6bef2e442de354b5f5e9729527ee2241838b6d7ecdd4",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/usage-policies": {
+      "url": "https://aistudio.google.com/docs/usage-policies.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3494,
+      "sha256": "9d5a8ec1abf58453e7d957e9e0424b1be30c6523837d9d4511b42ca7d216f607",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/model-tuning": {
+      "url": "https://aistudio.google.com/docs/model-tuning.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 800,
+      "sha256": "45de708581545e4ba5fa2fa5b7a53f9d133ed5a46586fdaa482a2f59ced6cc3f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/learnlm": {
+      "url": "https://aistudio.google.com/docs/learnlm.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 652,
+      "sha256": "3fb2a52447273ced20c34b9cbc1e552522af0a692b4b9ac916e7b1c35bcac153",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms": {
+      "url": "https://aistudio.google.com/docs/terms.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 22529,
+      "sha256": "3541ca84c8be4c6de243a33165b495ab73b8de3280ce7c22a3858dca41872875",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/documentation-policy": {
       "url": "https://aistudio.google.com/docs/documentation-policy.md",
@@ -897,15 +897,39 @@
       "last_modified": null,
       "size": 916,
       "sha256": "030ce13acff49e70f3c64480f73d64059a333d66281e6a322a2250874863e2dc",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/whats-new-gemini-4-argon": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 19658,
+      "sha256": "f91205bbfbd0ed84e7c30f689b1f9e4c7efc188a4287c92f194880ca399a9762",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/aistudio-custom-domains": {
+      "url": "https://aistudio.google.com/docs/aistudio-custom-domains.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 13914,
+      "sha256": "8ac1159018dfd285191564c168099cb1ca3d18d48e9e22b519ecfaff68b2fff0",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/feedback-policies": {
+      "url": "https://aistudio.google.com/docs/feedback-policies.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3952,
+      "sha256": "98bf416435d7630579e07b5a650e5d7b0c4123826fe9f3869ceeea1f07a27306",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs": {
       "url": "https://aistudio.google.com/docs.md",
       "etag": null,
       "last_modified": null,
-      "size": 34687,
-      "sha256": "137c33d820f217424700bf4aed9e2f3894dd3dcc9a8a8df80775c444f92fa2cf",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 35112,
+      "sha256": "d32eecd6e081d9390221f3f39d1f4b0176630dbf8b79894476e708c3e6266f79",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference": {
       "url": "https://aistudio.google.com/api-reference.md",
@@ -913,151 +937,151 @@
       "last_modified": null,
       "size": 11185,
       "sha256": "1cc411951b3d4e4eaa06d31cfec6960ec26541f3174e4bda20055252389be857",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-nano-banana-2.1": {
       "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md",
       "etag": null,
       "last_modified": null,
-      "size": 4797,
-      "sha256": "e42cca5825a49a188b25aa39b8f5ed016176e8b703719bc476df6b0896759ac6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-4-argon": {
-      "url": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4603,
-      "sha256": "f74b2390d31f7ad3b04f90b79b661eca4e1f90c2eb060ab3b8f0d5d5a61036c2",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3-pro-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-preview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3526,
-      "sha256": "da432a22b2f173d4804b11e3bdbdd6430d279b464bb7015337992e8e83bcf77c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3-pro-image": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-image.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4230,
-      "sha256": "1f935d5fed4a02fb85d72c2b45d478a03431769f2125e644f8de1d81d1e3639b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 5005,
+      "sha256": "19f5c3fb92311a1116e4011d59c22c1822634c44755aa2b83700d3666f392a2f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.8-flash": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash.md",
       "etag": null,
       "last_modified": null,
-      "size": 4263,
-      "sha256": "53a3ba46aa82c9cc7f2414959352376660b156aa5c5e114d61b9917351d4ad11",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4471,
+      "sha256": "c61d2a686d486598f31f6746a4fbacf71b8293295d54ec0cd004a15b898f0099",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-3.8-live": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.8-live.md",
+    "docs/models/gemini-3-pro-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 6931,
-      "sha256": "cd5fa3f89df561ca1d9bcefb6fba97f42ef2d90dfaabef53d5e1fdf5b28a39e0",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3.8-flash-lite-tts": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 10090,
-      "sha256": "6add1e9c4433e281ff85fccd32d52c69f40cda9a39f639c66d82659ec2a017c6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3.1-flash-image": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-image.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4616,
-      "sha256": "91151d12d7d3761090bd6ae6bff024b2e266d00530e2d52e98b941f2d60a77a7",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3978,
+      "sha256": "df1aa8e30cda15fba0f70316ca41a44271d03d0b91cafb74412012cb12f77f73",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.1-pro-preview": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 4976,
-      "sha256": "b85107cf3a16ab2d16b1359fea6ee2b77ad837d25b94ad38a233e269b1e1b52e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 5184,
+      "sha256": "9e032a3577fe401ba54482bd9db33d9bb8cf7346fe3ce72540dfc7895d4c6968",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3-pro-image": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-image.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4438,
+      "sha256": "b3ad702058ba3a95b0787833c7b257d3a325014840597fe9ca065f50d5193bbd",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3.1-flash-image": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-image.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4824,
+      "sha256": "311e6270e535569b023668b339239d46c6e704b45659292a659aa92879124e4f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.8-flash-tts": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md",
       "etag": null,
       "last_modified": null,
-      "size": 10576,
-      "sha256": "ecdc7486e380f54bcdf094233e9e712c0d14f041faf36609714dff703068f1ae",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 10784,
+      "sha256": "c2d088b0e81494ecb39fc2ab698afd401fa974c7bbe7aa95552290f4366eac72",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3.8-flash-lite-tts": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 10298,
+      "sha256": "7ee72acba9dfa36106e0cdfcf3d7609d18f505ca1225ac23bcd82813db752130",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3.8-live": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.8-live.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7381,
+      "sha256": "a7463235425f3835ba295d8714418699c4b2185e4a37e8f91ddcb18f2284bb9a",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.8-live-extended-thinking": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.8-live-extended-thinking.md",
       "etag": null,
       "last_modified": null,
-      "size": 6934,
-      "sha256": "1b4712910e77dffc021b9c01b4b62596af54c2fef4bcf6c1e3cb4d7ad250f1cc",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 7384,
+      "sha256": "3c12c0ad7a846f894ddf3a46f5a7777b2af9c6f0fa4b70273a0444e74c6a9e48",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.7-flash": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.7-flash.md",
       "etag": null,
       "last_modified": null,
-      "size": 4410,
-      "sha256": "5a91956b3e4fff2dcbc735f4c8fe48ef8292a0d77cf6079d3fa0a9d043171d10",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4618,
+      "sha256": "b77758250fbbdbbbfa980470848ca2ca6bf964ab33a5696ded72e9c57a0a4fac",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-4-argon": {
+      "url": "https://aistudio.google.com/docs/models/gemini-4-argon.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5058,
+      "sha256": "daae9ace438f871d46f1a7509bac670e7530217f19ab1cab53a7cc774d3203ef",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.5-flash-lite": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite.md",
       "etag": null,
       "last_modified": null,
-      "size": 4389,
-      "sha256": "c2a272a025c77e598d62c89ddbe7f3525bd5e20e74816752ac741822c486c1f5",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-omni-flash": {
-      "url": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3907,
-      "sha256": "1a7f0c22626b058bd0e401684fd25a00d367b4abe9eef2289662b12997155699",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3.5-transcribe": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 8353,
-      "sha256": "32619931eaa1b6dc2f226704601a98f423000193712a26a991fd8027d8d7afed",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4597,
+      "sha256": "1fa63af9bc0e2210f738df56d87af2ddee99c05556abd959aa60ce385be06a42",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.5-flash": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash.md",
       "etag": null,
       "last_modified": null,
-      "size": 4410,
-      "sha256": "159c8d7315eb340f00dd3fb0cc1b54eb2274e787f6828073e00c79e5b2533823",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4618,
+      "sha256": "402ba02393d89ff24795efef9efca9c33b00ff3329362ee652e70898bcc37b03",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-3.6-flash": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.6-flash.md",
+    "docs/models/gemini-3.1-flash-lite-image": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
       "etag": null,
       "last_modified": null,
-      "size": 4566,
-      "sha256": "521a58d469531ad4a7edb3f45d41e579da4ebd757ddb5a0ead497dae75e1961d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 5277,
+      "sha256": "d26c18a0a3bf457f18d35e73cd0d1ed154408cee45e6fd673a0dc74d91eaae42",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3.5-live-translate-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.5-live-translate-preview.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4556,
+      "sha256": "e73de0e292a4fe4828da51dddbbe3dfea768e2a2d8215820b00ef4674b7294d5",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3-flash-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4421,
+      "sha256": "bb99a4a27c9bb1e0ee0bb37c6277c0fc4f016c9bf1370b793413eb5e77036336",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.1-flash-tts-preview": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-tts-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 4497,
-      "sha256": "164446361286f258a0f7412323247fccf4c6073fed6419a0696243efe9013191",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4947,
+      "sha256": "827e3ccd9c49d916863471fd6d3520179c64b70cb49eb3981dc498b07eb06c75",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/veo-3.1-lite-generate-preview": {
       "url": "https://aistudio.google.com/docs/models/veo-3.1-lite-generate-preview.md",
@@ -1065,95 +1089,111 @@
       "last_modified": null,
       "size": 2102,
       "sha256": "0b2cd32d236e2607df6e12564e62273515e0871918c808df45b16daf6000ec66",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-3.1-flash-live-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview.md",
+    "docs/models/gemini-omni-flash": {
+      "url": "https://aistudio.google.com/docs/models/gemini-omni-flash.md",
       "etag": null,
       "last_modified": null,
-      "size": 6885,
-      "sha256": "dd9a399b2331906dc0d6cf7afcd65471cde9cd19d0d9bff83135ee3139292b05",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3907,
+      "sha256": "1a7f0c22626b058bd0e401684fd25a00d367b4abe9eef2289662b12997155699",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-3.1-flash-lite-image": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-image.md",
+    "docs/models/gemini-3.6-flash": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.6-flash.md",
       "etag": null,
       "last_modified": null,
-      "size": 5069,
-      "sha256": "684fc7f7f4649bb8d0658a274540429ccd30b815ec6b2f68eb7369392056a5a0",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4774,
+      "sha256": "bd892d648cc2b37ce4e1666746179b8a0d4c315f7533f1d60d1367eddc79beb2",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-3.5-transcribe": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 8361,
+      "sha256": "a69e0455d73919fd8ad5daa188535cc461e3f7d827a4310e75fe4b66beaf83b9",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.1-flash-lite-preview": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 3835,
-      "sha256": "5a50a68f2d24079c1c31c105ab70328c944122bd96aea61a1a54ff2f905aa706",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3.5-live-translate-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3.5-live-translate-preview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4536,
-      "sha256": "a6f2344f87bd67d3ab49b7588e51ffd6d18bd1d127c6137e3bc61f534ed21d3e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-3-flash-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-3-flash-preview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4213,
-      "sha256": "61a8be3d4acb11145650861b2d1f10a7619984eec001bee04137c3cbfe43745d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-2.5-flash-preview-tts": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3756,
-      "sha256": "c369b38e4649ca8f6fa91683a0fc3a2f924798e293a80e0b50a847af1d9af521",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4043,
+      "sha256": "e7c73826bc087c053e095296e514c30baefa438d855aa82af2ee486669c4fd3c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-3.1-flash-lite": {
       "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.md",
       "etag": null,
       "last_modified": null,
-      "size": 10365,
-      "sha256": "47da1c404e339a9180117d393d00cc97a0bb8e0803fdafbcbd6b4d16332a04a4",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 10573,
+      "sha256": "6cb12adc625e9e233705885026b45d90da99202d5a462fb1aab8982eb9e0d859",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-2.5-flash": {
       "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash.md",
       "etag": null,
       "last_modified": null,
-      "size": 4810,
-      "sha256": "736102b2705bbb11910f09e00bd802addbcb8fae77f088680712981965dc1ca8",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 5018,
+      "sha256": "b28e8b5e103ed7b7c8d54f9d28d2a06e979a29d48aab571d83d14ae55b69ec65",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-2.5-flash-native-audio-preview-12-2025": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025.md",
+    "docs/models/gemini-3.1-flash-live-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 3965,
-      "sha256": "a2c8609e79aee5c373f0c8bd1671f1702d6bf5c1d4ff7314efe0229d2e46ef9a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 7300,
+      "sha256": "3cb6b7c96e8e9a5dd93672b76f77f3bb159f2faaecc14600c88a126ada3cb283",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-2.5-flash-image": {
       "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-image.md",
       "etag": null,
       "last_modified": null,
-      "size": 4195,
-      "sha256": "629f69dcd11124c8b820dbc0756814a7ebaaa2c8cde34d089fe8552456af9aed",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4403,
+      "sha256": "0837bb986fd599703151f34a81fc82aae053e3bff9c49fbc6f21ba8dcf18f6c0",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-2.5-flash-preview-09-2025": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-09-2025.md",
+    "docs/models/gemini-2.5-flash-native-audio-preview-12-2025": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-native-audio-preview-12-2025.md",
       "etag": null,
       "last_modified": null,
-      "size": 3460,
-      "sha256": "8e9263cbc6a6bcccd138c05493f413e965ec010faac99eb4b3578ec3a4707d2f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4415,
+      "sha256": "725bce4b72d5f813e6814527e8d45ab1b9e88dadbbd8a2ec69c0c0addd89bf2c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-2.5-flash-preview-tts": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-tts.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4206,
+      "sha256": "c989d0d04f69224ca34bf2447cbbf3257e2b8c8fa6c55bc04679546aa9e10a32",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-2.5-flash-lite": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4726,
+      "sha256": "d499704d1eb2d371c42f7c232b628265b71ad40f2bced14280aced231af8c438",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-2.5-pro": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4839,
+      "sha256": "f8f918a9cecaad5a6a7520144a0c0cb88edc550906d7cc2582331077fb3da57f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-2.5-pro-preview-tts": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4195,
+      "sha256": "1bd6b963ebc2269283ad6b3e1a4ed4247a3ff5a8eca3772c67eb0c45600e34f0",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-2.5-computer-use-preview-10-2025": {
       "url": "https://aistudio.google.com/docs/models/gemini-2.5-computer-use-preview-10-2025.md",
@@ -1161,55 +1201,39 @@
       "last_modified": null,
       "size": 2159,
       "sha256": "402c2e6cab673e23161c20398d5d11e6bf1bfe073c2471010fb2be657efa1b1b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-2.5-flash-lite": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4518,
-      "sha256": "b2810f63822c7617d646c649d998f6e94aa8da7e893696d59323e0662a9ba113",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-2.0-flash": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.0-flash.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3417,
-      "sha256": "7ea8fd6f6f7d1369ba464efce9901109fec9d882835345c6f646620a513154cf",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-2.5-flash-lite-preview-09-2025": {
       "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-lite-preview-09-2025.md",
       "etag": null,
       "last_modified": null,
-      "size": 3497,
-      "sha256": "782abf47647c7a3c57c512f1cc0da7ec2915e61fd71e85af0785941e59351c43",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3947,
+      "sha256": "694145ee8b319320b921e53242abdc0da555d4536ada4c658b74c9d5d266e09b",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-2.0-flash": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.0-flash.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3867,
+      "sha256": "f134754417aff9c4a06ca4b3ee6661d137fed9221215dd46f071a4145010e2cb",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-2.0-flash-lite": {
       "url": "https://aistudio.google.com/docs/models/gemini-2.0-flash-lite.md",
       "etag": null,
       "last_modified": null,
-      "size": 3444,
-      "sha256": "d95c1deb9560ff0f7af96744ca23cf3cebc90d6134f6c4cc5df21e62306b089c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3894,
+      "sha256": "3b9b7296ccd9aa4eb9f2770064a3cc1859cd9d2eafc8324823a1668dbb317268",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-2.5-pro": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro.md",
+    "docs/models/gemini-2.5-flash-preview-09-2025": {
+      "url": "https://aistudio.google.com/docs/models/gemini-2.5-flash-preview-09-2025.md",
       "etag": null,
       "last_modified": null,
-      "size": 4631,
-      "sha256": "7e8e730fd167125dabbcf567b29779ef4f5737ed0d6ef23d54031ca7ae1cbe4e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-2.5-pro-preview-tts": {
-      "url": "https://aistudio.google.com/docs/models/gemini-2.5-pro-preview-tts.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3745,
-      "sha256": "c83fc109536e0b0768ca4b797e7b8a4a183ce1447583a0bb48c1b0e23ed46013",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3910,
+      "sha256": "29826d5d566ae7b453a563d8c1450943db0dd668e95ebb5a3e21649f2592079f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/imagen": {
       "url": "https://aistudio.google.com/docs/models/imagen.md",
@@ -1217,7 +1241,7 @@
       "last_modified": null,
       "size": 2029,
       "sha256": "e69833915141d76b518df240d68dcf1943a4694b41cd6488388e611af3ceec0e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/veo-3.1-generate-preview": {
       "url": "https://aistudio.google.com/docs/models/veo-3.1-generate-preview.md",
@@ -1225,39 +1249,7 @@
       "last_modified": null,
       "size": 2013,
       "sha256": "984d6b3c3cdc2fe173f4dcf424e2d9ac9a5d6929fcadada9125eda516e4803d6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/veo-2.0-generate-001": {
-      "url": "https://aistudio.google.com/docs/models/veo-2.0-generate-001.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1963,
-      "sha256": "9d5a051c15a2c9b4e7d9e0ee924c05b3f1c63dce091595c8321e00c2fa032211",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-embedding-001": {
-      "url": "https://aistudio.google.com/docs/models/gemini-embedding-001.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1991,
-      "sha256": "0160f01ab23a7c00f057f2e9476acbf1393d59b29e24a3f2451b0bce3b2b9e13",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-embedding-2-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-embedding-2-preview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 2616,
-      "sha256": "42279b3d74126c9284cb2577506d18018edbd4bf3cafa9f084135b53c03e7f94",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/gemini-robotics-er-2-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 10027,
-      "sha256": "3b9a726952cff8c51e6b2ee632ecc06fc411eb8ca0dad672d18b0688f1cbf380",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-embedding-2": {
       "url": "https://aistudio.google.com/docs/models/gemini-embedding-2.md",
@@ -1265,39 +1257,55 @@
       "last_modified": null,
       "size": 2071,
       "sha256": "c570fbac5227c4725b09cdbeaa9d7ba6711228bfcf6c2384dd507acbf96fc437",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/veo-2.0-generate-001": {
+      "url": "https://aistudio.google.com/docs/models/veo-2.0-generate-001.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1963,
+      "sha256": "9d5a051c15a2c9b4e7d9e0ee924c05b3f1c63dce091595c8321e00c2fa032211",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-embedding-2-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-embedding-2-preview.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 2616,
+      "sha256": "42279b3d74126c9284cb2577506d18018edbd4bf3cafa9f084135b53c03e7f94",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-embedding-001": {
+      "url": "https://aistudio.google.com/docs/models/gemini-embedding-001.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1991,
+      "sha256": "0160f01ab23a7c00f057f2e9476acbf1393d59b29e24a3f2451b0bce3b2b9e13",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-robotics-er-1.6-preview": {
       "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-1.6-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 3802,
-      "sha256": "597775747ee27fcb16266b69943b05637b0031bf05e155e37866354941aecb4a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4010,
+      "sha256": "178d34d4d732b5e218e56058972904366d941cec14ee302be30322b6aaef5773",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "docs/models/gemini-robotics-er-1.5-preview": {
-      "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-1.5-preview.md",
+    "docs/models/gemini-robotics-er-2-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 3546,
-      "sha256": "9893d827d7c11fcd0b696bbb90247aaebab2533e75fb7bae6046236240794687",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 10267,
+      "sha256": "2da686f9f64c3483fdef8b8a8e65775f7af34c65b4243feb1edd2eebdf884193",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/gemini-robotics-er-2-streaming-preview": {
       "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-2-streaming-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 10070,
-      "sha256": "ed0e9c7ec2f2075f1c666af979cfdcd51d4f6974c95fce3e2592af49ed564561",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/deep-research-preview-04-2026": {
-      "url": "https://aistudio.google.com/docs/models/deep-research-preview-04-2026.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 2110,
-      "sha256": "394171ee20e19b15553c7dba1dc401bca42d59915e153017dc578f86a4c0785c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 10310,
+      "sha256": "cba3966a19ed9e8cd2b1926f921022bdf172da679f1ecf0cbe15916256db4ab4",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/deep-research-pro-preview-12-2025": {
       "url": "https://aistudio.google.com/docs/models/deep-research-pro-preview-12-2025.md",
@@ -1305,7 +1313,15 @@
       "last_modified": null,
       "size": 2266,
       "sha256": "dee43b44aca7aff3f3ca0ca8b0c1c83680a0037b9a8d8d2ed2f4a216b67d5c58",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/deep-research-preview-04-2026": {
+      "url": "https://aistudio.google.com/docs/models/deep-research-preview-04-2026.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 2110,
+      "sha256": "394171ee20e19b15553c7dba1dc401bca42d59915e153017dc578f86a4c0785c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/antigravity-preview-09-2026": {
       "url": "https://aistudio.google.com/docs/models/antigravity-preview-09-2026.md",
@@ -1313,39 +1329,7 @@
       "last_modified": null,
       "size": 1756,
       "sha256": "d1056484626d94af732edcacafb239a052925e6a4251a9420ffa53061818a559",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/deep-research-max-preview-04-2026": {
-      "url": "https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 2095,
-      "sha256": "0c6eb98f1c480269236421596d6636b37548d54aff495bc39c97c4cc0ff3e284",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/antigravity-preview-05-2026": {
-      "url": "https://aistudio.google.com/docs/models/antigravity-preview-05-2026.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 2016,
-      "sha256": "a408341e3e2a50ed9db07b2fa58a97c6e1f49669bec34d1eea9d2012f1a347c8",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/lyria-3.5": {
-      "url": "https://aistudio.google.com/docs/models/lyria-3.5.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3876,
-      "sha256": "d99c7f63263b22e6012b8ef1eb2cff09ffa8421091a180d22c7af785df9777fe",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/models/lyria-3-clip-preview": {
-      "url": "https://aistudio.google.com/docs/models/lyria-3-clip-preview.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3329,
-      "sha256": "772d2566d2fa040b89db87950e891d07ea57ca0bbf3fa9ebc7c96b5b4dcee1d0",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/lyria-realtime-exp": {
       "url": "https://aistudio.google.com/docs/models/lyria-realtime-exp.md",
@@ -1353,87 +1337,119 @@
       "last_modified": null,
       "size": 1951,
       "sha256": "9cce9c3680e1786b969df3f759e63852a3492aaeaa7dd68f184de23cbec87949",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/lyria-3.5": {
+      "url": "https://aistudio.google.com/docs/models/lyria-3.5.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4084,
+      "sha256": "a19886215c18cf4c102245c94ef3c2c7bea3f2104a998f6bab0ba5ed607c1e7b",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/gemini-robotics-er-1.5-preview": {
+      "url": "https://aistudio.google.com/docs/models/gemini-robotics-er-1.5-preview.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3950,
+      "sha256": "3ff245382ab07baa03fb1d708d76ddae4bbab3c8326a3644ec63ebf5e5bc80f7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/deep-research-max-preview-04-2026": {
+      "url": "https://aistudio.google.com/docs/models/deep-research-max-preview-04-2026.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 2095,
+      "sha256": "0c6eb98f1c480269236421596d6636b37548d54aff495bc39c97c4cc0ff3e284",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/antigravity-preview-05-2026": {
+      "url": "https://aistudio.google.com/docs/models/antigravity-preview-05-2026.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 2016,
+      "sha256": "a408341e3e2a50ed9db07b2fa58a97c6e1f49669bec34d1eea9d2012f1a347c8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/models/lyria-3-clip-preview": {
+      "url": "https://aistudio.google.com/docs/models/lyria-3-clip-preview.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3733,
+      "sha256": "41404b4f0ddbba1dd4a940586aa663ed15d4cc09aa2ef4bba0f1904810505dee",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/models/lyria-3-pro-preview": {
       "url": "https://aistudio.google.com/docs/models/lyria-3-pro-preview.md",
       "etag": null,
       "last_modified": null,
-      "size": 3408,
-      "sha256": "c90fb6a1ae61484c11ed883430088f8347b2ba9b1c2eca11d805e4f622662136",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 3812,
+      "sha256": "89488196e05ceddd0f03218aaf0af26e0c515e016f472d8fc24294f01339ae43",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/live-api/live-translate": {
       "url": "https://aistudio.google.com/docs/live-api/live-translate.md",
       "etag": null,
       "last_modified": null,
-      "size": 17373,
-      "sha256": "0f7e5626082b673da200147d92bb902155cf8927732e174b5231fd5705b3d1eb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 17527,
+      "sha256": "d13d66776555d9a326e3014c89f1e27ebe2f27a3f7bc9138dd18a4f9fec73292",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/live-api/capabilities": {
       "url": "https://aistudio.google.com/docs/live-api/capabilities.md",
       "etag": null,
       "last_modified": null,
-      "size": 50287,
-      "sha256": "2017ed2f43d6157cca3fa9044f25b2b157ca09f53d981b239d37a9488db4db8a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 50191,
+      "sha256": "1c3119ff534375187a6745249a59391dffc3906c9a9d4dd1d595d5c95c36e5e2",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/live-api/thinking": {
       "url": "https://aistudio.google.com/docs/live-api/thinking.md",
       "etag": null,
       "last_modified": null,
-      "size": 18223,
-      "sha256": "31f00776bef6168b1148a7b69588e9f880c582eba6bcbe7a49c3af7471485a2d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/live-api/get-started-sdk": {
-      "url": "https://aistudio.google.com/docs/live-api/get-started-sdk.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 9364,
-      "sha256": "218c765bfd688c9521786fa296d95a84b8e973c5340889da5748e01a117e1210",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 18300,
+      "sha256": "c49bc1100f70c0683b6552fe9e7c70ed6392cee37cb35718f01bb0a4f915c01e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/live-api/get-started-websocket": {
       "url": "https://aistudio.google.com/docs/live-api/get-started-websocket.md",
       "etag": null,
       "last_modified": null,
-      "size": 16794,
-      "sha256": "3a49ace6bd0d5d95bea5cdc27c997e21eb4e71c64c0a341d6c085503b5f23180",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/live-api/session-management": {
-      "url": "https://aistudio.google.com/docs/live-api/session-management.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 10211,
-      "sha256": "985d9afe19529c137e62b2cd448bf8e16c48d4685d79b3a814c70c3afa17af9e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/live-api/ephemeral-tokens": {
-      "url": "https://aistudio.google.com/docs/live-api/ephemeral-tokens.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 8580,
-      "sha256": "59b636b01b58a27a18a0121aa018e69cab33ffb48ab28cc4d0359216c1115a48",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/live-api/live-transcribe": {
-      "url": "https://aistudio.google.com/docs/live-api/live-transcribe.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 29041,
-      "sha256": "ef4d5d5dc6930521373def970781b54d2c91f6e2b0eac4f9e150479d39018959",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 16689,
+      "sha256": "da2bfd2f7d1dcd4b2be0c9ec96c70113532c0243c6336dddf585062dcbb0eac3",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/live-api/tools": {
       "url": "https://aistudio.google.com/docs/live-api/tools.md",
       "etag": null,
       "last_modified": null,
-      "size": 17415,
-      "sha256": "3f12120a4ce0f235f96b747f7f51acf98862160ed3f3b3481df6dac440082a39",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 17558,
+      "sha256": "e396772aebe944f9a19e5400895f5edb9945011413198849c7f504e34d2726b5",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/live-api/get-started-sdk": {
+      "url": "https://aistudio.google.com/docs/live-api/get-started-sdk.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 9433,
+      "sha256": "7ce006d74bf31ee548685dc1265debae0bfd48f01a0d94b9060f507f3ec48870",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/live-api/session-management": {
+      "url": "https://aistudio.google.com/docs/live-api/session-management.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 9686,
+      "sha256": "77717bc3367fef4bdbffccdeee170174a58f06b13433be12c8c516a9baac99ef",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/live-api/live-transcribe": {
+      "url": "https://aistudio.google.com/docs/live-api/live-transcribe.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 29195,
+      "sha256": "06b4e3bfebd16d9e8373a565a21b3c7ba74291815bc7e75164e5968e972869e8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/live-api/best-practices": {
       "url": "https://aistudio.google.com/docs/live-api/best-practices.md",
@@ -1441,7 +1457,15 @@
       "last_modified": null,
       "size": 15527,
       "sha256": "86f54e2f4cc57094e21e96321929be9350b23f9f883b1483103e8c08ba38661f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/live-api/ephemeral-tokens": {
+      "url": "https://aistudio.google.com/docs/live-api/ephemeral-tokens.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 8755,
+      "sha256": "a4acd720929ecc3d66191d80800cc05b9e4f63e67d4a447a51228d47c3ef8f6d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/terms-archive/index": {
       "url": "https://aistudio.google.com/docs/terms-archive/index.md",
@@ -1449,55 +1473,7 @@
       "last_modified": null,
       "size": 1347,
       "sha256": "b7f5331b664c4ee7f3150fdcf32fb5ffcb5924f082da2ff4de818a991bd68476",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/terms-archive/terms_10_17_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_10_17_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 21330,
-      "sha256": "0056ecb0178e9a649dfcb502695c88cf44dfd119c9d5183301d494e839ce43ef",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/terms-archive/terms_10_07_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_10_07_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 17534,
-      "sha256": "27a6e1bb375605db29459141082a38f92c67039166f9bca37c47175dad2d3010",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/terms-archive/terms_08_28_23": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_08_28_23.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4981,
-      "sha256": "66abdb2cd6ff17c3ad0200adc3c7e786178688416088a78900317ef344bb261f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/terms-archive/terms_11_20_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_11_20_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 21736,
-      "sha256": "79986c0f84bae4f92919643de2b7721c5171732839e8c1963566e2e4a299def5",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/terms-archive/terms_09_20_23": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_09_20_23.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5267,
-      "sha256": "12cc80bb7a7dd2e0f81b978649320c2376010738daa88c0a0ec8cee126f953cb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "docs/terms-archive/terms_09_25_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_09_25_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 17027,
-      "sha256": "b2abda17a7ef6a10a7d31b8198c41f4b1cb692281dc86d5146aa50eca08251f5",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/terms-archive/terms_12_13_23": {
       "url": "https://aistudio.google.com/docs/terms-archive/terms_12_13_23.md",
@@ -1505,7 +1481,55 @@
       "last_modified": null,
       "size": 5120,
       "sha256": "a958d4c736020762b331cb2d8765b89babeb258a8db6699886d5d164ddbe5eb8",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_11_20_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_11_20_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 21736,
+      "sha256": "79986c0f84bae4f92919643de2b7721c5171732839e8c1963566e2e4a299def5",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_08_28_23": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_08_28_23.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4981,
+      "sha256": "66abdb2cd6ff17c3ad0200adc3c7e786178688416088a78900317ef344bb261f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_10_07_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_10_07_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 17534,
+      "sha256": "27a6e1bb375605db29459141082a38f92c67039166f9bca37c47175dad2d3010",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_09_25_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_09_25_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 17027,
+      "sha256": "b2abda17a7ef6a10a7d31b8198c41f4b1cb692281dc86d5146aa50eca08251f5",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_10_17_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_10_17_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 21330,
+      "sha256": "0056ecb0178e9a649dfcb502695c88cf44dfd119c9d5183301d494e839ce43ef",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_09_20_23": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_09_20_23.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5267,
+      "sha256": "12cc80bb7a7dd2e0f81b978649320c2376010738daa88c0a0ec8cee126f953cb",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/terms-archive/terms_12_18_25": {
       "url": "https://aistudio.google.com/docs/terms-archive/terms_12_18_25.md",
@@ -1513,7 +1537,7 @@
       "last_modified": null,
       "size": 22097,
       "sha256": "fb8e4a272117d0e044f5817aa6345860ac1e2347aa80b765fd24bf6d9365bcff",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "docs/terms-archive/terms_12_20_24": {
       "url": "https://aistudio.google.com/docs/terms-archive/terms_12_20_24.md",
@@ -1521,39 +1545,79 @@
       "last_modified": null,
       "size": 14783,
       "sha256": "99e50dd93775cf7234bfa0420e3f01fa4d62372c336ec77c8680130a7fa7a50c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_03_20_24": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_03_20_24.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5458,
+      "sha256": "43c50b35ff47db6f153657966a7a9ca3a3fb5a9a07a0f3714f1ff1f6802337e5",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_04_03_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_04_03_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 14620,
+      "sha256": "2feb6d81851e9d19f4a3ecc706e0ce6b3ff12927f63dfa4f2fba0bc3d7d631e7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_05_10_23": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_10_23.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3967,
+      "sha256": "29c9574f840d401e112aa6c6bb0a1e9ace9921944bd8a3963d1440bb333af871",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_05_02_24": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_02_24.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 9421,
+      "sha256": "237395f4d5a442b22535937642723d2fada9ee0cacca6557684f7a2a9d87942d",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_02_15_24": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_02_15_24.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5467,
+      "sha256": "aa018a08dc1c8a8478cf7d99b87fac339581ea717e3585f0f1e1e024275b66b0",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_02_05_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_02_05_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 14776,
+      "sha256": "c3263509b35ad9d883fd2b9a70456a5f2cc2443b1587f9d567f33baf4d35d84c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_05_14_24": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_14_24.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 9625,
+      "sha256": "0c2c6162487c3f8ed7c0edbf610105780f509055bc5dbf2a871043431ba9c30a",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "docs/terms-archive/terms_05_20_25": {
+      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_20_25.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 15844,
+      "sha256": "a48a9c60933ab6fdfdf63655b0af7430ab9b00e1825d49b66d13658dba15d941",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/api-versions": {
       "url": "https://aistudio.google.com/api-reference/api-versions.md",
       "etag": null,
       "last_modified": null,
-      "size": 7687,
-      "sha256": "5ee057140f3e5f91987ba9a5ddec3eea1331de756ae9c399ac2f3b54af6dc523",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/interactions-api": {
-      "url": "https://aistudio.google.com/api-reference/interactions-api.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 180831,
-      "sha256": "24e1902e2cfcac6b8be214b00507eb57e403857be79929db1b92125bdb42b1f7",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/live": {
-      "url": "https://aistudio.google.com/api-reference/live.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 35840,
-      "sha256": "18c186480780cb7dcd72e3915fbd85c8c960738e163c2ffb7416f2cb212fac8e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/environments": {
-      "url": "https://aistudio.google.com/api-reference/environments.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5805,
-      "sha256": "d0b7cf2273ca8894a0fb4d90958f03be315c2621b8622f9753a536e9e96133ff",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 8405,
+      "sha256": "406450c933203c9ed5feb98bdc5c9dfb89014470853ceb5b301617e415a17ada",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/live-music": {
       "url": "https://aistudio.google.com/api-reference/live-music.md",
@@ -1561,39 +1625,55 @@
       "last_modified": null,
       "size": 11197,
       "sha256": "68e85a9984e5a7d8e880d5f83553d0309145f42be8ed5ffc3d81625474ec1631",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/files": {
-      "url": "https://aistudio.google.com/api-reference/files.md",
+    "api-reference/live": {
+      "url": "https://aistudio.google.com/api-reference/live.md",
       "etag": null,
       "last_modified": null,
-      "size": 6153,
-      "sha256": "eec53d7285b014e4ca505b1650e7d5be313a586cd8d446afc78fdeebf6b84ec6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 36124,
+      "sha256": "7d49c031352f0055b25b9c5bef6b182184c1cf4c728279d6eea49d330f55b1a6",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/agents": {
-      "url": "https://aistudio.google.com/api-reference/agents.md",
+    "api-reference/interactions-api": {
+      "url": "https://aistudio.google.com/api-reference/interactions-api.md",
       "etag": null,
       "last_modified": null,
-      "size": 8953,
-      "sha256": "0ec14f9a9151d4f816ce4d04d922bfc52a4c3df1e6ef7787c4100f99041f73fb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/triggers": {
-      "url": "https://aistudio.google.com/api-reference/triggers.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 25973,
-      "sha256": "20c5685c9e8ad2c6a8213f6868dc03fef4982f27b4c4eb46c2605677757bfab4",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 182719,
+      "sha256": "e5c529eb4f3cb5b3bcd42bda0e0d72501e52694f7d75e608ddedb8d367ec2dda",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/generate-content": {
       "url": "https://aistudio.google.com/api-reference/generate-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 94185,
-      "sha256": "fba7832d0e5bdc47d3cce869ac078798fb2e493f7f839616e43fa31b2159a441",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 96011,
+      "sha256": "05e36740b3498071b3bbaced4b0671b5440ecd521b467a1a7278db95d78cb183",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/triggers": {
+      "url": "https://aistudio.google.com/api-reference/triggers.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 26616,
+      "sha256": "a4a9595ff0ee3baa4158cd7ac3f1f8ac294586ce30e0394a7e4e3674a320fb04",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/agents": {
+      "url": "https://aistudio.google.com/api-reference/agents.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 9444,
+      "sha256": "5bbff6a9c33a04291ab04c0615dafc268358a0487e412f3b03bd9fc128214c20",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/environments": {
+      "url": "https://aistudio.google.com/api-reference/environments.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 6726,
+      "sha256": "c433f6c923bf93a8e15fc6b576ec2b38961fca96f7d98b1bf09caa06c9d96f54",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/webhooks": {
       "url": "https://aistudio.google.com/api-reference/webhooks.md",
@@ -1601,7 +1681,7 @@
       "last_modified": null,
       "size": 4020,
       "sha256": "9c68cbbb0d112065f7896a008a87cc45540e38f02523ac76e4ebfb74e2244e41",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/credentials": {
       "url": "https://aistudio.google.com/api-reference/credentials.md",
@@ -1609,23 +1689,39 @@
       "last_modified": null,
       "size": 3065,
       "sha256": "4ee7b9b796cace7d1510871d9a71aae4f8f74efbbcf5e55ae08c625b33673213",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/batch-api": {
+      "url": "https://aistudio.google.com/api-reference/batch-api.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 140925,
+      "sha256": "037936472f95b6b6f78485350418fd0f7b52ef45d46f2c89e2b2bf2c4e0f0f20",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/caching": {
+      "url": "https://aistudio.google.com/api-reference/caching.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 55083,
+      "sha256": "bb17763f76128d52a0ab5fa83a7a9e65d12de82cebbccd27041b455d7e4df6f1",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/embeddings": {
       "url": "https://aistudio.google.com/api-reference/embeddings.md",
       "etag": null,
       "last_modified": null,
-      "size": 29101,
-      "sha256": "e343f15cb68c8658fba14f711a436da0c5362ba578f7ceab459026351da2b59a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 29633,
+      "sha256": "6fe2cef5ecf00fd336b7d95a0d1600e3aba6b46a0806a93e4f4a17b6f70a95d9",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/tokens": {
-      "url": "https://aistudio.google.com/api-reference/tokens.md",
+    "api-reference/files": {
+      "url": "https://aistudio.google.com/api-reference/files.md",
       "etag": null,
       "last_modified": null,
-      "size": 922,
-      "sha256": "80fe595e467202883564a0749e95d7c9bece860006ee9622727eefd0aa0d6d11",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 6153,
+      "sha256": "eec53d7285b014e4ca505b1650e7d5be313a586cd8d446afc78fdeebf6b84ec6",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/models": {
       "url": "https://aistudio.google.com/api-reference/models.md",
@@ -1633,7 +1729,15 @@
       "last_modified": null,
       "size": 3963,
       "sha256": "7845018f98cf4dfed4bf945d1201c89fb8f7243fcf9da5661e2bda05bd5417c3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/tokens": {
+      "url": "https://aistudio.google.com/api-reference/tokens.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 922,
+      "sha256": "80fe595e467202883564a0749e95d7c9bece860006ee9622727eefd0aa0d6d11",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/voices": {
       "url": "https://aistudio.google.com/api-reference/voices.md",
@@ -1641,23 +1745,7 @@
       "last_modified": null,
       "size": 12759,
       "sha256": "8f761049a2e31b1a7273d1d9c7e6059c5fd956d062832cd268703be34ae8c01e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/caching": {
-      "url": "https://aistudio.google.com/api-reference/caching.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 54019,
-      "sha256": "da07d55704462cb21c68b013808664c2e804957486d7854bb6f1651b07812d7b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/batch-api": {
-      "url": "https://aistudio.google.com/api-reference/batch-api.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 138797,
-      "sha256": "708bdd36cea09063ed02ff39e78d2af4062739063d1971064a469b2ddf3dce6f",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/all-methods": {
       "url": "https://aistudio.google.com/api-reference/all-methods.md",
@@ -1665,15 +1753,7 @@
       "last_modified": null,
       "size": 22446,
       "sha256": "49ea4abb06f8d781987d547a062eeb3a3b4a23f03a4052171e5f7b460f948ddb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/interactions-api/cancel-interaction-by-id": {
-      "url": "https://aistudio.google.com/api-reference/interactions-api/cancel-interaction-by-id.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 129791,
-      "sha256": "49537903e544bf61e866a1e83c9aff40df571d10fd360252d131434bc33097dd",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/interactions-api/delete-interaction": {
       "url": "https://aistudio.google.com/api-reference/interactions-api/delete-interaction.md",
@@ -1681,47 +1761,55 @@
       "last_modified": null,
       "size": 3080,
       "sha256": "0acd6e79d287d0c913913a675d0390e3865bd091f064476034c26aec39c47f48",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/interactions-api/create-interaction": {
-      "url": "https://aistudio.google.com/api-reference/interactions-api/create-interaction.md",
+    "api-reference/interactions-api/cancel-interaction-by-id": {
+      "url": "https://aistudio.google.com/api-reference/interactions-api/cancel-interaction-by-id.md",
       "etag": null,
       "last_modified": null,
-      "size": 202339,
-      "sha256": "d6d6b56589a0cf10c5175e543925e22641ec657ad5e5988b4f60522fbec48bd4",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 131679,
+      "sha256": "56b45db6c6b488e23fb88722b449b0ab3e016e6f609e564736911061fbc16225",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/interactions-api/get-interaction-by-id": {
       "url": "https://aistudio.google.com/api-reference/interactions-api/get-interaction-by-id.md",
       "etag": null,
       "last_modified": null,
-      "size": 128702,
-      "sha256": "00854f1cbf4ead12cc2fa135390258fa2927a34ebe92b9a97df22924f594780a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 130590,
+      "sha256": "9d7ca8be745fcdcba09856c28a6265e814270ccbf7d5ffcfeb55e98845f912ca",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/interactions-api/create-interaction": {
+      "url": "https://aistudio.google.com/api-reference/interactions-api/create-interaction.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 205598,
+      "sha256": "4c4007d84612a97f4399b3f5a379a46a2225b15692e55158d4a3ca6d577e7893",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/generate-content/generate-content": {
       "url": "https://aistudio.google.com/api-reference/generate-content/generate-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 141870,
-      "sha256": "ff6192ab0c41427287236f0be7f329bc5ef60b6889e0964ecab80e8cae4b5e3b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/generate-content/create-token": {
-      "url": "https://aistudio.google.com/api-reference/generate-content/create-token.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 70911,
-      "sha256": "6dfbe804f61638a5b25626634b3ff58897c0eb93ee6cab24d0b09f198f55026a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 142402,
+      "sha256": "4de4afb098b56fdf5acc286294f8672d0ce07d443401f00f5ae285dd2acea69f",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/generate-content/stream-generate-content": {
       "url": "https://aistudio.google.com/api-reference/generate-content/stream-generate-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 104654,
-      "sha256": "3004427e9efeeab764f96db3b194d258b4f879130747d5bb1cdde5255cacad5a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 105186,
+      "sha256": "8b00c36b925990f42303a1d98171cabfcd60e402e1fc037005f9b14cf35b7e9c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/generate-content/create-token": {
+      "url": "https://aistudio.google.com/api-reference/generate-content/create-token.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 71752,
+      "sha256": "e8beed8b8dc0cd9eb370330360eda5b871bd3102109beec592ccf2776a8e1fcb",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/live/bidi-generate-content": {
       "url": "https://aistudio.google.com/api-reference/live/bidi-generate-content.md",
@@ -1729,7 +1817,7 @@
       "last_modified": null,
       "size": 4234,
       "sha256": "65335b043adc366bb769e0eaa54811a561c1edcd59b9fb7debe0c5b4da3058b3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/live-music/bidi-generate-music": {
       "url": "https://aistudio.google.com/api-reference/live-music/bidi-generate-music.md",
@@ -1737,7 +1825,7 @@
       "last_modified": null,
       "size": 3902,
       "sha256": "1759de7a8a18bffeb4da8fedcbee1cce93a0dd461c8c603b8ea351b3d24b8362",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/agents/delete-agent": {
       "url": "https://aistudio.google.com/api-reference/agents/delete-agent.md",
@@ -1745,55 +1833,39 @@
       "last_modified": null,
       "size": 2548,
       "sha256": "2952529640a0d3edb25dc4faab01947bada58ba4cf569c044824f13cc7f6c757",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/agents/create-agent": {
       "url": "https://aistudio.google.com/api-reference/agents/create-agent.md",
       "etag": null,
       "last_modified": null,
-      "size": 34864,
-      "sha256": "ca10dfca5c5d153ff8e6f802f34f41b02acb421c595bdee6ecb0a339a4c74058",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 35846,
+      "sha256": "6249ff293af4dda444c1eac4d5256809b117ee6d4ef699d71cfec6f35d45cfd8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/agents/list-agents": {
       "url": "https://aistudio.google.com/api-reference/agents/list-agents.md",
       "etag": null,
       "last_modified": null,
-      "size": 11352,
-      "sha256": "b1c14ad2a8c3d010d8764ca773d08cd6661eff772e32c235feff87f1895edce3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 11843,
+      "sha256": "743ba171893bace1aa62d2c891b523a0ba7fb0b2674b3dba444c7ff35e16768a",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/agents/get-agent": {
       "url": "https://aistudio.google.com/api-reference/agents/get-agent.md",
       "etag": null,
       "last_modified": null,
-      "size": 10277,
-      "sha256": "54ab972e059aae3713790894f345fb1394b1e5277c9500496dc3f9f045c46a82",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/environments/create-environment": {
-      "url": "https://aistudio.google.com/api-reference/environments/create-environment.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 13023,
-      "sha256": "4032f80d5c9a7aa2c115fc875d385db7f33d76aaa5e79bdefdd5fcb6674ef3aa",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 10768,
+      "sha256": "c384e5560041051117f6e1f74ec919f0af18438a666d70945af859814f80a75e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/environments/list-environments": {
       "url": "https://aistudio.google.com/api-reference/environments/list-environments.md",
       "etag": null,
       "last_modified": null,
-      "size": 7228,
-      "sha256": "a0118cc1bc8d1226696e10f49f496949e1f466ed51a29de111cb872e312061a6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/environments/get-environment": {
-      "url": "https://aistudio.google.com/api-reference/environments/get-environment.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 6446,
-      "sha256": "27aba86207db00ad98a926531561c58ba7c338550c8dc0ec910130b31cfba24a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 8372,
+      "sha256": "04b785976e6c92d341967f68e6ab2f2cd3a2a48817f912d2aaf1ce697a3bd8c4",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/environments/get-environment-files": {
       "url": "https://aistudio.google.com/api-reference/environments/get-environment-files.md",
@@ -1801,15 +1873,7 @@
       "last_modified": null,
       "size": 9204,
       "sha256": "2c25aa2c1019739e361d6397cda46bc0e73af82aff86a9290305c41ec83a2eed",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/environments/start-environment-file-upload": {
-      "url": "https://aistudio.google.com/api-reference/environments/start-environment-file-upload.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 2495,
-      "sha256": "2f0854ae7343a844d925a933ada7b9e3932f701b4475aaf84eba236cbadde139",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/environments/delete-environment": {
       "url": "https://aistudio.google.com/api-reference/environments/delete-environment.md",
@@ -1817,15 +1881,31 @@
       "last_modified": null,
       "size": 2821,
       "sha256": "009c36e6ef02bc6819857323859b19d2ba2e7e36aae5ecd6c14726d491ef46b6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/triggers/get-trigger": {
-      "url": "https://aistudio.google.com/api-reference/triggers/get-trigger.md",
+    "api-reference/environments/start-environment-file-upload": {
+      "url": "https://aistudio.google.com/api-reference/environments/start-environment-file-upload.md",
       "etag": null,
       "last_modified": null,
-      "size": 27440,
-      "sha256": "a2ea385346e73b6447f8b0564c920d8a3d509bc0dc10eea1ca86290977c222f0",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 2495,
+      "sha256": "2f0854ae7343a844d925a933ada7b9e3932f701b4475aaf84eba236cbadde139",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/environments/create-environment": {
+      "url": "https://aistudio.google.com/api-reference/environments/create-environment.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 14667,
+      "sha256": "3e5ee96d721228d53012fb193894ec1bde8987f53c156d80f0121b251ba52964",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/environments/get-environment": {
+      "url": "https://aistudio.google.com/api-reference/environments/get-environment.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7367,
+      "sha256": "0d17177685fe8638399dabd491ea15aacd028be56c1737fc1519445da61c9589",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/triggers/run-trigger": {
       "url": "https://aistudio.google.com/api-reference/triggers/run-trigger.md",
@@ -1833,39 +1913,31 @@
       "last_modified": null,
       "size": 3126,
       "sha256": "4b2b42377331889ca4811e66c7afa05cca1735d4bfbf76f051016de6e134f22d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/triggers/create-trigger": {
-      "url": "https://aistudio.google.com/api-reference/triggers/create-trigger.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 49690,
-      "sha256": "3a7b6359913c84a4690eb60265ea4f474a23688e34ab6a30986c1ccab3d80bcb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/triggers/list-triggers": {
       "url": "https://aistudio.google.com/api-reference/triggers/list-triggers.md",
       "etag": null,
       "last_modified": null,
-      "size": 28219,
-      "sha256": "6be845b3ea6543a83b16829bf6ce4b245b99b617b8e1818a8991ed02d6ee826a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 28928,
+      "sha256": "227a22e244fd106a256bdf15dd36e27326613610324025ed1b7ebfa8e11795a9",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/triggers/update-trigger": {
       "url": "https://aistudio.google.com/api-reference/triggers/update-trigger.md",
       "etag": null,
       "last_modified": null,
-      "size": 28471,
-      "sha256": "8ebb4d445a0ea505b4521fd9bcc30470983b7f8af18be725a48b028636dc2a5c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 29172,
+      "sha256": "ff155628cde34cfb5062f70820a80702d3b5df4c248445bbb2b5d91d9433b6cf",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/triggers/list-trigger-executions": {
-      "url": "https://aistudio.google.com/api-reference/triggers/list-trigger-executions.md",
+    "api-reference/triggers/get-trigger": {
+      "url": "https://aistudio.google.com/api-reference/triggers/get-trigger.md",
       "etag": null,
       "last_modified": null,
-      "size": 3747,
-      "sha256": "9f695463b539f1f7ff8e7441f935456bb1f77d067957fca78d02362f09590d55",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 28141,
+      "sha256": "e257498fa5f6540e6ee4291fdfabb2652c257a6d59b93c59c9abe19f9f730731",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/triggers/delete-trigger": {
       "url": "https://aistudio.google.com/api-reference/triggers/delete-trigger.md",
@@ -1873,7 +1945,23 @@
       "last_modified": null,
       "size": 1255,
       "sha256": "33a031b282ab57602fe8db66979f6aeb4a2d1bea49d6ffbbba879d5d808058b6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/triggers/list-trigger-executions": {
+      "url": "https://aistudio.google.com/api-reference/triggers/list-trigger-executions.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3747,
+      "sha256": "9f695463b539f1f7ff8e7441f935456bb1f77d067957fca78d02362f09590d55",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/triggers/create-trigger": {
+      "url": "https://aistudio.google.com/api-reference/triggers/create-trigger.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 50976,
+      "sha256": "7b9a8e0f746de1bfb34a543b70c37294623a5528d4999feafa700968c6024bf7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/webhooks/get-webhook": {
       "url": "https://aistudio.google.com/api-reference/webhooks/get-webhook.md",
@@ -1881,23 +1969,7 @@
       "last_modified": null,
       "size": 3494,
       "sha256": "874e1d5b31effa851dbdf3709dd11f49fd8c492f64b0ec90d3917c1383071940",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/webhooks/create-webhook": {
-      "url": "https://aistudio.google.com/api-reference/webhooks/create-webhook.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5803,
-      "sha256": "b78742d1b693c121e85399cb3bdc743cb65f62ac34b6960c6d97e151f9d1640b",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/webhooks/update-webhook": {
-      "url": "https://aistudio.google.com/api-reference/webhooks/update-webhook.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4864,
-      "sha256": "8cdcc1a5b79d04856b2bd8e1f87c17ea2e33b6b5d244c5eaeb1ef2edd0b4a7a1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/webhooks/rotate-signing-secret": {
       "url": "https://aistudio.google.com/api-reference/webhooks/rotate-signing-secret.md",
@@ -1905,23 +1977,7 @@
       "last_modified": null,
       "size": 1715,
       "sha256": "796271bf9d1a019c6ff6feffc9b816a6bcb3130496321f9e2a3dcd7ead5dff3d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/webhooks/delete-webhook": {
-      "url": "https://aistudio.google.com/api-reference/webhooks/delete-webhook.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1258,
-      "sha256": "edbca4fc8dff326026a5c56d00a3a412e2b19405a8eee8c31aec7f3cf5a126d7",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/webhooks/list-webhooks": {
-      "url": "https://aistudio.google.com/api-reference/webhooks/list-webhooks.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4396,
-      "sha256": "d98ed987e8279f564b60be47c98e1cea7ca3f4e071e9fb1583543303678fe960",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/webhooks/ping-webhook": {
       "url": "https://aistudio.google.com/api-reference/webhooks/ping-webhook.md",
@@ -1929,15 +1985,39 @@
       "last_modified": null,
       "size": 1278,
       "sha256": "3541e92ebbb72d08b4f3a5a3c6fdcf75617a42f927d223b41e987b57216503eb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/credentials/list-credentials": {
-      "url": "https://aistudio.google.com/api-reference/credentials/list-credentials.md",
+    "api-reference/webhooks/update-webhook": {
+      "url": "https://aistudio.google.com/api-reference/webhooks/update-webhook.md",
       "etag": null,
       "last_modified": null,
-      "size": 3276,
-      "sha256": "559025281035f5cb331957b6695f6fab0a3ec954e10b95496bebaa89616c84cd",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4864,
+      "sha256": "8cdcc1a5b79d04856b2bd8e1f87c17ea2e33b6b5d244c5eaeb1ef2edd0b4a7a1",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/webhooks/list-webhooks": {
+      "url": "https://aistudio.google.com/api-reference/webhooks/list-webhooks.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4396,
+      "sha256": "d98ed987e8279f564b60be47c98e1cea7ca3f4e071e9fb1583543303678fe960",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/webhooks/create-webhook": {
+      "url": "https://aistudio.google.com/api-reference/webhooks/create-webhook.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5803,
+      "sha256": "b78742d1b693c121e85399cb3bdc743cb65f62ac34b6960c6d97e151f9d1640b",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/webhooks/delete-webhook": {
+      "url": "https://aistudio.google.com/api-reference/webhooks/delete-webhook.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1258,
+      "sha256": "edbca4fc8dff326026a5c56d00a3a412e2b19405a8eee8c31aec7f3cf5a126d7",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/credentials/create-credential": {
       "url": "https://aistudio.google.com/api-reference/credentials/create-credential.md",
@@ -1945,7 +2025,7 @@
       "last_modified": null,
       "size": 6020,
       "sha256": "aeb8bb216564019e462b0009b8dd0adb964e772c64b40a2a08f0854023a7a3c8",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/credentials/get-credential": {
       "url": "https://aistudio.google.com/api-reference/credentials/get-credential.md",
@@ -1953,7 +2033,7 @@
       "last_modified": null,
       "size": 2832,
       "sha256": "fa1cb0e61d9f880ce2f79cfb9c209f4cd189ca1dbf9fb1f7500644345bac0af4",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/credentials/update-credential": {
       "url": "https://aistudio.google.com/api-reference/credentials/update-credential.md",
@@ -1961,7 +2041,15 @@
       "last_modified": null,
       "size": 6020,
       "sha256": "715e8f9b03e33fc0dee59c570ca4dcf098ccbd52009a91cdc3d4036b92a620bf",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/credentials/list-credentials": {
+      "url": "https://aistudio.google.com/api-reference/credentials/list-credentials.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3276,
+      "sha256": "559025281035f5cb331957b6695f6fab0a3ec954e10b95496bebaa89616c84cd",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/credentials/delete-credential": {
       "url": "https://aistudio.google.com/api-reference/credentials/delete-credential.md",
@@ -1969,15 +2057,7 @@
       "last_modified": null,
       "size": 1387,
       "sha256": "82da79f6182704b26f9fe4304173c93fac5778cf9fbdb4529227fd96ad60b03c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/files/register-files": {
-      "url": "https://aistudio.google.com/api-reference/files/register-files.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 7197,
-      "sha256": "e1171970bc80f107e7bbfa1a619418eaeefbc32ec99fda938e8950e90dd9cf57",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/files/get-file": {
       "url": "https://aistudio.google.com/api-reference/files/get-file.md",
@@ -1985,7 +2065,7 @@
       "last_modified": null,
       "size": 7122,
       "sha256": "30583217d3cc9252bc3cf654d8561400176c613a0f9f04c436891173d0692acb",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/files/delete-file": {
       "url": "https://aistudio.google.com/api-reference/files/delete-file.md",
@@ -1993,7 +2073,15 @@
       "last_modified": null,
       "size": 2727,
       "sha256": "94e3724c28c2e7e415e8c27dc49e0cac4b61a172b2051119b5ba1e6d2d56a269",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/files/register-files": {
+      "url": "https://aistudio.google.com/api-reference/files/register-files.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 7197,
+      "sha256": "e1171970bc80f107e7bbfa1a619418eaeefbc32ec99fda938e8950e90dd9cf57",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/files/list-files": {
       "url": "https://aistudio.google.com/api-reference/files/list-files.md",
@@ -2001,7 +2089,7 @@
       "last_modified": null,
       "size": 7509,
       "sha256": "868d65204ecf5c0472ad5540da328d311734d91e52e1dae25459ffe1bf42a83c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/files/create-file": {
       "url": "https://aistudio.google.com/api-reference/files/create-file.md",
@@ -2009,15 +2097,7 @@
       "last_modified": null,
       "size": 24555,
       "sha256": "f9f1e3fab35b4fdbbe5d7aa297c76434d23febca9491b321bab2b07022a3e15c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/documents": {
-      "url": "https://aistudio.google.com/api-reference/file-search/documents.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4758,
-      "sha256": "8dd9481b031df18c34c6a37a517e878c4e8a9fe146876e1489768486e0259252",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/file-search/file-search-stores": {
       "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores.md",
@@ -2025,63 +2105,15 @@
       "last_modified": null,
       "size": 6169,
       "sha256": "0e2a7e2f00f7eb7838b99b8ff3c3a77cae657a9863a44b3228eb46ca4d68e473",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/file-search/file-search-stores/get-file-search-store-upload-operation": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation.md",
+    "api-reference/file-search/documents": {
+      "url": "https://aistudio.google.com/api-reference/file-search/documents.md",
       "etag": null,
       "last_modified": null,
-      "size": 3911,
-      "sha256": "ad41f595ddc259b379e047b6ef8f8151e8c9622e520feb4e9c0d578222a06140",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/file-search-stores/list-file-search-stores": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/list-file-search-stores.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5936,
-      "sha256": "8315774963ba56c100a1d0bdcf4651311d01f265ea0ffdeafde8808891ee06d1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/file-search-stores/delete-file-search-store": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/delete-file-search-store.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1777,
-      "sha256": "c18c4150b62693649a053f469fbd47e69bc7ed863297f3b2eb2ef57ea8b0d80e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/file-search-stores/create-file-search-store": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/create-file-search-store.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4943,
-      "sha256": "9533340b7a2a46cd70c0611e7de56595bf487c70013b3faf97f82d5442a75cb9",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/file-search-stores/get-file-search-store": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/get-file-search-store.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4509,
-      "sha256": "a42194d555d5bda2a4bd61d7be688b8b5a4cd6b435f150824f14c51ac24b0466",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/file-search-stores/upload-to-file-search-store": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/upload-to-file-search-store.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 6188,
-      "sha256": "de5963d7509e14bf5d7cfb78516975cc63df359a0b4157ec17362d87eb621ff3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/file-search/file-search-stores/get-file-search-store-operation": {
-      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/get-file-search-store-operation.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3875,
-      "sha256": "343ea6aa3f7eac3ab1084807657fbf829c720a3bfb072d483781d0c90f3e120c",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 4758,
+      "sha256": "8dd9481b031df18c34c6a37a517e878c4e8a9fe146876e1489768486e0259252",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/file-search/file-search-stores/import-file": {
       "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/import-file.md",
@@ -2089,15 +2121,63 @@
       "last_modified": null,
       "size": 5991,
       "sha256": "247c031df5c51611eef45bc4c17442145b195483530af664f0385103c09ae671",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/file-search/documents/delete-document": {
-      "url": "https://aistudio.google.com/api-reference/file-search/documents/delete-document.md",
+    "api-reference/file-search/file-search-stores/upload-to-file-search-store": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/upload-to-file-search-store.md",
       "etag": null,
       "last_modified": null,
-      "size": 1909,
-      "sha256": "8d585d031ad0dae0cb372116b84432bac10ed96cb62c7a2e5dd7c37a731be4c3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 6188,
+      "sha256": "de5963d7509e14bf5d7cfb78516975cc63df359a0b4157ec17362d87eb621ff3",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/file-search-stores/create-file-search-store": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/create-file-search-store.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4943,
+      "sha256": "9533340b7a2a46cd70c0611e7de56595bf487c70013b3faf97f82d5442a75cb9",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/file-search-stores/get-file-search-store": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/get-file-search-store.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4509,
+      "sha256": "a42194d555d5bda2a4bd61d7be688b8b5a4cd6b435f150824f14c51ac24b0466",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/file-search-stores/get-file-search-store-upload-operation": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3911,
+      "sha256": "ad41f595ddc259b379e047b6ef8f8151e8c9622e520feb4e9c0d578222a06140",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/file-search-stores/list-file-search-stores": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/list-file-search-stores.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5936,
+      "sha256": "8315774963ba56c100a1d0bdcf4651311d01f265ea0ffdeafde8808891ee06d1",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/file-search-stores/delete-file-search-store": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/delete-file-search-store.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1777,
+      "sha256": "c18c4150b62693649a053f469fbd47e69bc7ed863297f3b2eb2ef57ea8b0d80e",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/file-search-stores/get-file-search-store-operation": {
+      "url": "https://aistudio.google.com/api-reference/file-search/file-search-stores/get-file-search-store-operation.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 3875,
+      "sha256": "343ea6aa3f7eac3ab1084807657fbf829c720a3bfb072d483781d0c90f3e120c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/file-search/documents/list-documents": {
       "url": "https://aistudio.google.com/api-reference/file-search/documents/list-documents.md",
@@ -2105,7 +2185,7 @@
       "last_modified": null,
       "size": 6989,
       "sha256": "3f60eaeb8e1ec622afdaa96085192234222aa956c7735041e27dc9c6664f361a",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/file-search/documents/get-document": {
       "url": "https://aistudio.google.com/api-reference/file-search/documents/get-document.md",
@@ -2113,39 +2193,39 @@
       "last_modified": null,
       "size": 5305,
       "sha256": "543d896210c9e3bf745e1bc21604fecf5e0679b7462d4364b0a943887a7159f1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/file-search/documents/delete-document": {
+      "url": "https://aistudio.google.com/api-reference/file-search/documents/delete-document.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1909,
+      "sha256": "8d585d031ad0dae0cb372116b84432bac10ed96cb62c7a2e5dd7c37a731be4c3",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/caching/create-cached-content": {
       "url": "https://aistudio.google.com/api-reference/caching/create-cached-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 67350,
-      "sha256": "756d7dcb9c3ab4ea0a36825901fc7fd008130f1340bcbac5289e56523c6ef756",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/caching/get-cached-content": {
-      "url": "https://aistudio.google.com/api-reference/caching/get-cached-content.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5044,
-      "sha256": "396400fd0c13ca3f5eb4d6c78cda52ee1e58e8e3afefd6e6c22ff4fc8b8a2132",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/caching/list-cached-contents": {
-      "url": "https://aistudio.google.com/api-reference/caching/list-cached-contents.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 57396,
-      "sha256": "41e60533e5cc664806f5420040072fbb58b53db6b35545143d39d9da73e9bcf9",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 68414,
+      "sha256": "0736756047ff4c2bfee4db4257aae43b804562f92020b73ea57573033ec9029c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/caching/update-cached-content": {
       "url": "https://aistudio.google.com/api-reference/caching/update-cached-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 57734,
-      "sha256": "ae2908997ae0a0f81dbaacd9a3e655d7e2e37c73456e3db433e04a5fde34c2b1",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 58798,
+      "sha256": "7dbc6625ea7af634e2d1809bf51ff2ad33558f0682a0e2b9f87b81a5d07ccbe8",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/caching/list-cached-contents": {
+      "url": "https://aistudio.google.com/api-reference/caching/list-cached-contents.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 58460,
+      "sha256": "3c3f697f388b9101df8158f72233ba8647b996240fff1e7c831eeb82e0213b15",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/caching/delete-cached-content": {
       "url": "https://aistudio.google.com/api-reference/caching/delete-cached-content.md",
@@ -2153,71 +2233,39 @@
       "last_modified": null,
       "size": 3681,
       "sha256": "c8e6563858daa24952f5b79a0a5515c34ab096c9b9c588f246abe91bf1530333",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/caching/get-cached-content": {
+      "url": "https://aistudio.google.com/api-reference/caching/get-cached-content.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 5044,
+      "sha256": "396400fd0c13ca3f5eb4d6c78cda52ee1e58e8e3afefd6e6c22ff4fc8b8a2132",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/embeddings/batch-embed-contents": {
       "url": "https://aistudio.google.com/api-reference/embeddings/batch-embed-contents.md",
       "etag": null,
       "last_modified": null,
-      "size": 25456,
-      "sha256": "3147eaa55181dce6cd214f0a4769b3602d472231a7852aa94279d664bedb2040",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/embeddings/embed-content": {
-      "url": "https://aistudio.google.com/api-reference/embeddings/embed-content.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 24355,
-      "sha256": "c189040122d9185b1bc5bf3684edad9326dd19bb5b9e6d2808dddac2cd74b9f6",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 25988,
+      "sha256": "85658239cd5322027227e7846de69e6f4629149f6872a2ec71cc4cf8754e0f2c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/embeddings/async-batch-embed-content": {
       "url": "https://aistudio.google.com/api-reference/embeddings/async-batch-embed-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 34201,
-      "sha256": "39a17f8c304d1a48bb119b1fbbbb7d23f47660b1e536875f6400dc1df7373ff5",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 34733,
+      "sha256": "1099f80207f74005df1ec045284346afc4fe9e8047d696d2561ba2e0ef7ab515",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/batch-api/batch-generate-content": {
-      "url": "https://aistudio.google.com/api-reference/batch-api/batch-generate-content.md",
+    "api-reference/embeddings/embed-content": {
+      "url": "https://aistudio.google.com/api-reference/embeddings/embed-content.md",
       "etag": null,
       "last_modified": null,
-      "size": 199628,
-      "sha256": "92169a2b15c0337459df3461cfe0e2cf414fede672db17ba6a06b33d7b52f03e",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/batch-api/update-generate-content-batch": {
-      "url": "https://aistudio.google.com/api-reference/batch-api/update-generate-content-batch.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 214439,
-      "sha256": "6f3971dece06dafd4b32498a700c13279446c882d1e2fc16696435587549588d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/batch-api/list-batches": {
-      "url": "https://aistudio.google.com/api-reference/batch-api/list-batches.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 4873,
-      "sha256": "f99c99fce0db549388c49fc0ea4a8ea25d73ab12c1449a42a5fb50b92140f0b9",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/batch-api/async-batch-embed-content": {
-      "url": "https://aistudio.google.com/api-reference/batch-api/async-batch-embed-content.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 58179,
-      "sha256": "c033684a2c39d4c281f269be6de4437b6d78cd249ad4a5936fa0e3451f096911",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/batch-api/cancel-batch": {
-      "url": "https://aistudio.google.com/api-reference/batch-api/cancel-batch.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 1813,
-      "sha256": "872ad72bb2a214752c419a9c7b108c3634c7ee651bdb682ee011e385cacd5168",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 24887,
+      "sha256": "82d0f157c27da57f527c6ef2e3988f26eebd3cb775bc8bf4fede37676d37fba0",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/batch-api/get-batch": {
       "url": "https://aistudio.google.com/api-reference/batch-api/get-batch.md",
@@ -2225,15 +2273,31 @@
       "last_modified": null,
       "size": 3695,
       "sha256": "600e838b8bd220b5528680fc198336124895be36db538a2d3a33dd9c5c0cdda2",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/batch-api/list-batches": {
+      "url": "https://aistudio.google.com/api-reference/batch-api/list-batches.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4873,
+      "sha256": "f99c99fce0db549388c49fc0ea4a8ea25d73ab12c1449a42a5fb50b92140f0b9",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/batch-api/update-embed-content-batch": {
       "url": "https://aistudio.google.com/api-reference/batch-api/update-embed-content-batch.md",
       "etag": null,
       "last_modified": null,
-      "size": 48142,
-      "sha256": "89c58433ddd787acdb6bf6fca03081e6fa92b9bd09facb447d1faabcb5aca5b3",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 49206,
+      "sha256": "3f993d5b1fb272a31d39a27bc614ce71745ab44f795efce1d2e274072d74c1fe",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/batch-api/update-generate-content-batch": {
+      "url": "https://aistudio.google.com/api-reference/batch-api/update-generate-content-batch.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 217631,
+      "sha256": "4e2d38c82a9474ccf96e48da524aa8437004d13a01e2cbc7e4ff1e936024195c",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/batch-api/delete-batch": {
       "url": "https://aistudio.google.com/api-reference/batch-api/delete-batch.md",
@@ -2241,15 +2305,39 @@
       "last_modified": null,
       "size": 1452,
       "sha256": "397dcfd7f71900db5337cd15cc916073eb31a5c173c5e895e0d4d07be18b5c5d",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/batch-api/async-batch-embed-content": {
+      "url": "https://aistudio.google.com/api-reference/batch-api/async-batch-embed-content.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 59243,
+      "sha256": "50b0b9638ca75fe4bbee1cc491f6aa9fd56032504520e97f2d6b4e9848e5e0cf",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/batch-api/cancel-batch": {
+      "url": "https://aistudio.google.com/api-reference/batch-api/cancel-batch.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 1813,
+      "sha256": "872ad72bb2a214752c419a9c7b108c3634c7ee651bdb682ee011e385cacd5168",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/batch-api/batch-generate-content": {
+      "url": "https://aistudio.google.com/api-reference/batch-api/batch-generate-content.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 202820,
+      "sha256": "374838c05029f1905d78287747ddd555e4e56f4fd4da4e7fb9ddb890f7f8f93b",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/tokens/count-tokens": {
       "url": "https://aistudio.google.com/api-reference/tokens/count-tokens.md",
       "etag": null,
       "last_modified": null,
-      "size": 113754,
-      "sha256": "e76cfdb4af30304aac84cda807c586ffd329ac0fda575656fef9d3e16e247cbe",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 115350,
+      "sha256": "eb0a7499023bcd0ebbe3416531f71ecee5b7adf637962c8164610dcaef0c4e02",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/voices/create-voice": {
       "url": "https://aistudio.google.com/api-reference/voices/create-voice.md",
@@ -2257,23 +2345,7 @@
       "last_modified": null,
       "size": 25407,
       "sha256": "d03140f2d3fa987a5f10fcab47c9b2ed807e833b5a151a5d4755fa18a688d3fd",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/voices/get-voice": {
-      "url": "https://aistudio.google.com/api-reference/voices/get-voice.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 12074,
-      "sha256": "4ca1c5bc330a2aa573e3887be23c8335933ddbe37281bcc11222340544788d91",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
-    },
-    "api-reference/voices/list-voices": {
-      "url": "https://aistudio.google.com/api-reference/voices/list-voices.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 16582,
-      "sha256": "8edf580a2de2e67e3e05fba9cb20feca17742ce2c96bf13d81b92da851ec2c85",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/voices/delete-voice": {
       "url": "https://aistudio.google.com/api-reference/voices/delete-voice.md",
@@ -2281,15 +2353,23 @@
       "last_modified": null,
       "size": 2328,
       "sha256": "c157eb69e9e4fa2fc68a72b0063f1dec1380d179ea5652d039be99825a68dbf5",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
-    "api-reference/models/get-model": {
-      "url": "https://aistudio.google.com/api-reference/models/get-model.md",
+    "api-reference/voices/get-voice": {
+      "url": "https://aistudio.google.com/api-reference/voices/get-voice.md",
       "etag": null,
       "last_modified": null,
-      "size": 4648,
-      "sha256": "c0f8a598a2712964c5698413b62ca6bc5e0d5e6fe8a406f2824b7350a474fc88",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "size": 12074,
+      "sha256": "4ca1c5bc330a2aa573e3887be23c8335933ddbe37281bcc11222340544788d91",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/voices/list-voices": {
+      "url": "https://aistudio.google.com/api-reference/voices/list-voices.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 16582,
+      "sha256": "8edf580a2de2e67e3e05fba9cb20feca17742ce2c96bf13d81b92da851ec2c85",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/models/list-models": {
       "url": "https://aistudio.google.com/api-reference/models/list-models.md",
@@ -2297,7 +2377,15 @@
       "last_modified": null,
       "size": 6187,
       "sha256": "3a9eba68442a80221401a1481033b6b2d84b573d388bb06a7d411caeb7dc9170",
-      "fetched_at": "2026-11-10T08:57:47+00:00"
+      "fetched_at": "2026-11-11T08:39:24+00:00"
+    },
+    "api-reference/models/get-model": {
+      "url": "https://aistudio.google.com/api-reference/models/get-model.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 4648,
+      "sha256": "c0f8a598a2712964c5698413b62ca6bc5e0d5e6fe8a406f2824b7350a474fc88",
+      "fetched_at": "2026-11-11T08:39:24+00:00"
     },
     "api-reference/models/predict": {
       "url": "https://aistudio.google.com/api-reference/models/predict.md",
@@ -2315,93 +2403,29 @@
       "sha256": "3098242d3b63d24f32f352655e5ecc5d4123731aee63089591c822f33b472047",
       "fetched_at": "2026-11-10T08:57:26+00:00"
     },
-    "docs/model-tuning": {
-      "url": "https://aistudio.google.com/docs/model-tuning.md",
+    "logs": {
+      "url": "https://aistudio.google.com/logs.md",
       "etag": null,
       "last_modified": null,
-      "size": 800,
-      "sha256": "45de708581545e4ba5fa2fa5b7a53f9d133ed5a46586fdaa482a2f59ced6cc3f",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fetched_at": "2026-11-11T08:38:24+00:00"
     },
-    "docs/whats-new-gemini-4-argon": {
-      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-argon.md",
+    "docs/whats-new-gemini-4-carbon": {
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md",
       "etag": null,
       "last_modified": null,
-      "size": 18114,
-      "sha256": "33dfbc7bc66547b0dee715b912ed8b5476ac14a802bfca25aceef7f0f15d93ce",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
+      "size": 21105,
+      "sha256": "2a5898f508792d615a1f40f20ab34c6aa0737d3b2c124abd64a916068825a511",
+      "fetched_at": "2026-11-11T08:39:27+00:00"
     },
-    "docs/aistudio-custom-domains": {
-      "url": "https://aistudio.google.com/docs/aistudio-custom-domains.md",
+    "docs/models/gemini-4-carbon": {
+      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon.md",
       "etag": null,
       "last_modified": null,
-      "size": 13914,
-      "sha256": "8ac1159018dfd285191564c168099cb1ca3d18d48e9e22b519ecfaff68b2fff0",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_04_03_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_04_03_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 14620,
-      "sha256": "2feb6d81851e9d19f4a3ecc706e0ce6b3ff12927f63dfa4f2fba0bc3d7d631e7",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_03_20_24": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_03_20_24.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5458,
-      "sha256": "43c50b35ff47db6f153657966a7a9ca3a3fb5a9a07a0f3714f1ff1f6802337e5",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_05_02_24": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_02_24.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 9421,
-      "sha256": "237395f4d5a442b22535937642723d2fada9ee0cacca6557684f7a2a9d87942d",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_02_15_24": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_02_15_24.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 5467,
-      "sha256": "aa018a08dc1c8a8478cf7d99b87fac339581ea717e3585f0f1e1e024275b66b0",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_05_10_23": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_10_23.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 3967,
-      "sha256": "29c9574f840d401e112aa6c6bb0a1e9ace9921944bd8a3963d1440bb333af871",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_05_14_24": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_14_24.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 9625,
-      "sha256": "0c2c6162487c3f8ed7c0edbf610105780f509055bc5dbf2a871043431ba9c30a",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_02_05_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_02_05_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 14776,
-      "sha256": "c3263509b35ad9d883fd2b9a70456a5f2cc2443b1587f9d567f33baf4d35d84c",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
-    },
-    "docs/terms-archive/terms_05_20_25": {
-      "url": "https://aistudio.google.com/docs/terms-archive/terms_05_20_25.md",
-      "etag": null,
-      "last_modified": null,
-      "size": 15844,
-      "sha256": "a48a9c60933ab6fdfdf63655b0af7430ab9b00e1825d49b66d13658dba15d941",
-      "fetched_at": "2026-11-10T08:57:48+00:00"
+      "size": 4846,
+      "sha256": "eaec9eeec2cc6762b304ef3e1e023c6fa3c719fbbab65667aae40ae0594d953b",
+      "fetched_at": "2026-11-11T08:39:27+00:00"
     }
   }
 }

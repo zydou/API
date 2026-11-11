@@ -82,21 +82,14 @@ of features and capabilities.
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Context caching**](/docs/caching)
 
   {% badge type="not-supported" /%}
 
@@ -124,6 +117,13 @@ of features and capabilities.
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation)
 
   {% badge type="not-supported" /%}
@@ -132,13 +132,6 @@ of features and capabilities.
 
   {% section %}
   [**Live API**](/docs/live-api)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search)
 
   {% badge type="supported" /%}
 
@@ -160,6 +153,38 @@ of features and capabilities.
 
   {% section %}
   [**URL context**](/docs/url-context)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+    {% /section %}
+
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+    {% /section %}
+
+  *     {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference)
 
   {% badge type="not-supported" /%}
 
@@ -224,7 +249,7 @@ the following:
   [Thinking levels and budgets](/docs/thinking?generate-content=true#levels-budgets).
 
 -   **Server events**: A single
-  [`BidiGenerateContentServerContent`](https://ai.google.dev/api/live#bidigeneratecontentservercontent)
+  [`BidiGenerateContentServerContent`](/api-reference/live#BidiGenerateContentServerContent)
   event can now contain multiple content parts simultaneously (for example,
   audio chunks and transcript). Update your code to process all parts in each
   event to avoid missing content.
@@ -232,16 +257,16 @@ the following:
 -     **Client content**: `send_client_content` is supported for appending text or
   structured context turns mid-session as well as seeding initial history
   (setting
-  [`initial_history_in_client_content`](https://ai.google.dev/api/live#HistoryConfig)
+  [`initial_history_in_client_content`](/api-reference/live#HistoryConfig)
   in
-  [`history_config`](https://ai.google.dev/api/live#BidiGenerateContentSetup)).
+  [`history_config`](/api-reference/live#BidiGenerateContentSetup)).
   You can also use
-  [`send_realtime_input`](https://ai.google.dev/api/live#bidigeneratecontentrealtimeinput)
+  [`send_realtime_input`](/api-reference/live#BidiGenerateContentRealtimeInput)
   to stream realtime text, audio, or video chunks. See
   [Incremental content updates](/docs/live-api/capabilities#incremental-updates).
 
 -   **Turn coverage**: Defaults to
-  [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](https://ai.google.dev/api/live#turncoverage) instead
+  [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig.TurnCoverage) instead
   of `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn now includes detected
   audio activity and all video frames. If your application currently sends a
   constant stream of video frames, you may want to update your application to

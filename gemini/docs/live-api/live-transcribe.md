@@ -57,7 +57,7 @@ The following examples demonstrate how to open a bidirectional streaming session
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   model = "gemini-3.5-transcribe-live"
   
   config = types.LiveConnectConfig(
@@ -87,7 +87,7 @@ The following examples demonstrate how to open a bidirectional streaming session
   ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.5-transcribe-live';
   
   const config = {
@@ -698,7 +698,7 @@ Create a constrained ephemeral token on your server before initiating the client
   import datetime
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   expire_time = datetime.datetime.now(tz=datetime.timezone.utc) + datetime.timedelta(minutes=30)
   
   token = client.auth_tokens.create(
@@ -724,7 +724,7 @@ Create a constrained ephemeral token on your server before initiating the client
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   
   const token = await client.authTokens.create({

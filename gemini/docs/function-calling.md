@@ -2488,7 +2488,7 @@ Control how the model uses tools using `tool_choice` in `generation_config`:
 ## Multi-tool use  {% id="native-tools" %}
 
 You can enable multiple tools, combining built-in tools with function calling in
-the same request. Gemini 3 models can combine built-in tools with function
+the same request. Gemini 4 and Gemini 3 models can combine built-in tools with function
 calling out-of-the-box in Interactions. Passing `previous_interaction_id`
 automatically circulates the built-in tool context.
 
@@ -3801,7 +3801,7 @@ Then the model will make two calls in the same step: the `update()` call that re
 
 ## Notes and limitations  {% id="limitations" %}
 
-* Only a [subset of the OpenAPI schema](https://ai.google.dev/api/rest/v1beta/cachedContents#FunctionDeclaration) is supported.
+* Only a [subset of the OpenAPI schema](/api-reference/generate-content#Resource:Tool) is supported.
 * For `any` mode, very large or deeply nested schemas may be rejected.
 * Supported parameter types in Python are limited.
 

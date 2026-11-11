@@ -330,7 +330,7 @@ classification.
 
 ## Next steps  {% id="next-steps" %}
 
-* See the [Interactions API reference](https://ai.google.dev/api/interactions-api)
+* See the [Interactions API reference](/api-reference/interactions-api)
   to learn more about the full API.
 * Review the [safety guidance](/docs/safety-guidance) for a general look at safety
   considerations when developing with LLMs.

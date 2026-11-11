@@ -119,6 +119,7 @@ models are supported:
 
 | Model | Contributor Tier |
 | --- | :---: |
+| [Gemini 4 Carbon](/docs/pricing#gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/pricing#gemini-4-argon) | ✔️ |
 | [Gemini 3.1 Pro Preview](/docs/pricing#gemini-3.1-pro-preview) | ✔️ |
 | [Gemini 3.8 Flash](/docs/pricing#gemini-3.8-flash) | ✔️ |

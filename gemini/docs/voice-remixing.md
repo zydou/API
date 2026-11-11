@@ -38,7 +38,7 @@ synthesizes speech with the remixed voice:
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # 1. Remix an existing base voice into a new stored custom voice
   remixed_voice = client.voices.create(
@@ -96,7 +96,7 @@ synthesizes speech with the remixed voice:
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "node:fs";
   
-  const client = new GoogleGenAI();
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // 1. Remix an existing base voice into a new stored custom voice
   const remixedVoice = await client.voices.create({
@@ -259,7 +259,7 @@ remixed voice and refining specific vocal traits step by step:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Start from an existing prompted voice ID (designed or previously remixed)
   source_voice_id = "voice_abc123..."
@@ -290,7 +290,7 @@ remixed voice and refining specific vocal traits step by step:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI();
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // Start from an existing prompted voice ID (designed or previously remixed)
   const sourceVoiceId = "voice_abc123...";
@@ -359,7 +359,7 @@ across your voice library. Calling `GetVoice` also returns `sample_audio`
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # List all custom prompted voices (both designed and remixed)
   response = client.voices.list(type_=["prompted"])
@@ -385,7 +385,7 @@ across your voice library. Calling `GetVoice` also returns `sample_audio`
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "node:fs";
   
-  const client = new GoogleGenAI();
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // List all custom prompted voices (both designed and remixed)
   const response = await client.voices.list({ type: ["prompted"] });

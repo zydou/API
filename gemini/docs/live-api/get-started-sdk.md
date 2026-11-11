@@ -47,7 +47,7 @@ Start a Live API session with an API key:
   import asyncio
   from google import genai
   
-  client = genai.Client(api_key="YOUR_API_KEY")
+  client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
   
   model = "gemini-3.8-live"
   config = {"response_modalities": ["AUDIO"]}
@@ -67,7 +67,7 @@ Start a Live API session with an API key:
   ```js
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY"});
+  const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
@@ -330,5 +330,5 @@ call, you must execute the function and send the response back.
 * Read the [Tool use](/docs/live-api/tools) guide to learn how to integrate Live API with tools and function calling.
 * Read the [Session management](/docs/live-api/session-management) guide for managing long running conversations.
 * Read the [Ephemeral tokens](/docs/live-api/ephemeral-tokens) guide for secure authentication in [client-to-server](/docs/live-api#implementation-approach) applications.
-* For more information about the underlying WebSockets API, see the [WebSockets API reference](https://ai.google.dev/api/live).
+* For more information about the underlying WebSockets API, see the [WebSockets API reference](/api-reference/live).
 

@@ -5,14 +5,15 @@
 
 # Gemini 4 Argon
 
-Gemini 4 Argon (`gemini-4-argon`) is our flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, autonomous multi-step agents, and long decode up to 1M tokens.
+Gemini 4 Argon (`gemini-4-argon`) is our efficient Gemini 4 frontier reasoning model. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/models/gemini-4-carbon) across complex coding, agentic, math, and science tasks. Like Carbon, it supports a unified 1M-token context window and [long decode](/docs/long-decode) up to 1M tokens.
 
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon" variant="ais" %}Try in Google AI Studio{% /button %}
 
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) page
-for full coverage of features, API changes, and migration guidance.
+for full coverage of features, API changes, and how to choose between Argon and
+[Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon).
 
 ## gemini-4-argon  {% id="gemini-4-argon" %}
 
@@ -76,22 +77,6 @@ for full coverage of features, API changes, and migration guidance.
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching)
-
-  {% badge label=Supported (Implicit only) type="supported" /%}
-
-  Note: Explicit caching is not supported.
-
-  {% /section %}
-
-  {% section %}
   [**Code execution**](/docs/code-execution)
 
   {% badge type="supported" /%}
@@ -106,14 +91,16 @@ for full coverage of features, API changes, and migration guidance.
   {% /section %}
 
   {% section %}
-  [**File search**](/docs/file-search)
+  [**Context caching**](/docs/caching)
 
-  {% badge type="supported" /%}
+  {% badge label=Supported (Implicit only) type="supported" /%}
+
+  Note: Explicit caching is not supported.
 
   {% /section %}
 
   {% section %}
-  [**Flex inference**](/docs/flex-inference)
+  [**File search**](/docs/file-search)
 
   {% badge type="supported" /%}
 
@@ -134,6 +121,13 @@ for full coverage of features, API changes, and migration guidance.
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation)
 
   {% badge type="not-supported" /%}
@@ -144,20 +138,6 @@ for full coverage of features, API changes, and migration guidance.
   [**Live API**](/docs/live-api)
 
   {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search)
-
-  {% badge type="supported" /%}
 
   {% /section %}
 
@@ -177,6 +157,38 @@ for full coverage of features, API changes, and migration guidance.
 
   {% section %}
   [**URL context**](/docs/url-context)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+    {% /section %}
+
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+    {% /section %}
+
+  *     {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference)
 
   {% badge type="supported" /%}
 

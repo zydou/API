@@ -146,21 +146,14 @@ models, update your requests for the Gemini 3.8 TTS schema:
   {% /section %}
 
   {% section %}
-  [**Batch API**](/docs/batch-api)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Caching**](/docs/caching)
+  [**Code execution**](/docs/code-execution)
 
   {% badge type="not-supported" /%}
 
   {% /section %}
 
   {% section %}
-  [**Code execution**](/docs/code-execution)
+  [**Context caching**](/docs/caching)
 
   {% badge type="not-supported" /%}
 
@@ -170,13 +163,6 @@ models, update your requests for the Gemini 3.8 TTS schema:
   [**File search**](/docs/file-search)
 
   {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
-
-  {% badge type="supported" /%}
 
   {% /section %}
 
@@ -195,6 +181,13 @@ models, update your requests for the Gemini 3.8 TTS schema:
   {% /section %}
 
   {% section %}
+  [**Grounding with Google Search**](/docs/google-search)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Image generation**](/docs/image-generation)
 
   {% badge type="not-supported" /%}
@@ -203,20 +196,6 @@ models, update your requests for the Gemini 3.8 TTS schema:
 
   {% section %}
   [**Live API**](/docs/live-api)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Search grounding**](/docs/google-search)
 
   {% badge type="not-supported" /%}
 
@@ -240,6 +219,38 @@ models, update your requests for the Gemini 3.8 TTS schema:
   [**URL context**](/docs/url-context)
 
   {% badge type="not-supported" /%}
+
+  {% /section %}
+
+    {% /section %}
+
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="speed" /%}Consumption options
+
+    {% /section %}
+
+  *     {% section class="three-column-grid" %}
+  {% section %}
+  [**Batch API**](/docs/batch-api)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Flex inference**](/docs/flex-inference)
+
+  {% badge type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Priority inference**](/docs/priority-inference)
+
+  {% badge type="supported" /%}
 
   {% /section %}
 

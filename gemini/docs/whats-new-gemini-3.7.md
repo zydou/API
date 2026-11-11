@@ -151,6 +151,8 @@ For current code samples and the latest default agent configuration, see the [An
 
 ## Other models  {% id="other-models" %}
 
+*   [Latest Gemini models](/docs/latest-model)
+*   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 *   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

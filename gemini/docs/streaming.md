@@ -239,7 +239,7 @@ Marks the beginning of a new step. Contains the step `type` and `index`. The ste
 | `function_call` | `arguments_delta` | A request for the client to execute a function. Sets interaction status to `requires_action`. |  |
 | Server-side tools | Varies by tool | Tools executed by the API (e.g., `google_search_call`, `google_search_result`, `code_execution_call`, `code_execution_result`). |  |
 
-See the [Interactions API reference](https://ai.google.dev/api/interactions-api) for the full list.
+See the [Interactions API reference](/api-reference/interactions-api) for the full list.
 
 ```none
 event: step.start
@@ -290,7 +290,7 @@ event: step.delta
 data: {"index": 0, "delta": {"type": "arguments_delta", "arguments": "{\"location\": \"San Francisco, CA\"}"}, "event_type": "step.delta"}
 ```
 
-These are some of the most common delta types. For the complete list of all delta types, see the [Interactions API reference](https://ai.google.dev/api/interactions-api).
+These are some of the most common delta types. For the complete list of all delta types, see the [Interactions API reference](/api-reference/interactions-api).
 
 ### `step.stop` {% id="event-step-stop" %}
 
@@ -1426,7 +1426,7 @@ The Interactions API supports agents like Deep Research. Agents use `background=
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   stream = client.interactions.create(
       agent="deep-research-preview-04-2026",
@@ -1457,7 +1457,7 @@ The Interactions API supports agents like Deep Research. Agents use `background=
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const stream = await client.interactions.create({
       agent: "deep-research-preview-04-2026",
@@ -1491,6 +1491,7 @@ The Interactions API supports agents like Deep Research. Agents use `background=
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Content;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.DeepResearchAgentConfig;
@@ -1512,7 +1513,7 @@ The Interactions API supports agents like Deep Research. Agents use `background=
   import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.utils.EventStream;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -1578,7 +1579,7 @@ The Interactions API supports agents like Deep Research. Agents use `background=
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -2015,5 +2016,5 @@ In accordance with the API's versioning policy, new event types and delta types 
 *   Explore [Function calling](/docs/function-calling) with tools.
 *   Learn about [Thinking](/docs/thinking) for enhanced reasoning.
 *   Try the [Deep Research agent](/docs/deep-research) for long-running tasks.
-*   See the [Interactions API reference](https://ai.google.dev/api/interactions-api) for all event types and delta types.
+*   See the [Interactions API reference](/api-reference/interactions-api) for all event types and delta types.
 

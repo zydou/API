@@ -129,7 +129,7 @@ The following example shows how to create a connection with an API key:
   import asyncio
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   model = "gemini-3.8-live"
   config = {"response_modalities": ["AUDIO"]}
@@ -149,7 +149,7 @@ The following example shows how to create a connection with an API key:
   ```js
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
@@ -231,7 +231,7 @@ Audio data in the Multimodal Live API is always raw, little-endian,
 16-bit PCM. Audio output always uses a sample rate of 24kHz. Input audio
 is natively 16kHz, but the Multimodal Live API will resample if needed
 so any sample rate can be sent. To convey the sample rate of input audio, set
-the MIME type of each audio-containing [Blob](https://ai.google.dev/api/caching#Blob) to a value
+the MIME type of each audio-containing [Blob](/api-reference/generate-content#Resource:Content) to a value
 like `audio/pcm;rate=16000`.
 
 ### Receiving audio  {% id="receive-audio" %}
@@ -335,7 +335,7 @@ interactions to represent the exact sequence of events:
    For Gemini 3.8 and 3.1 models, if you want to seed
   initial conversation history using `send_client_content` before starting a
   realtime stream, set
-  [`initial_history_in_client_content`](https://ai.google.dev/api/live#HistoryConfig)
+  [`initial_history_in_client_content`](/api-reference/live#HistoryConfig)
   to `true` in your session config's `history_config`. You can also use
   `send_client_content` mid-session to append structured text turns. 
 
@@ -399,7 +399,7 @@ inferred from the model's response.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   model = "gemini-3.8-live"
   
   config = {
@@ -431,7 +431,7 @@ inferred from the model's response.
   ```js
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   
   const config = {
@@ -528,7 +528,7 @@ To enable transcription of the model's audio input, send
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   model = "gemini-3.8-live"
   
   config = {
@@ -561,7 +561,7 @@ To enable transcription of the model's audio input, send
   import pkg from 'wavefile';
   const { WaveFile } = pkg;
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   
   const config = {
@@ -953,7 +953,7 @@ user to interrupt the model at any time.
 When VAD detects an interruption, the ongoing generation is canceled and
 discarded. Only the information already sent to the client is retained in the
 session history. The server then sends a
-[`BidiGenerateContentServerContent`](https://ai.google.dev/api/live#bidigeneratecontentservercontent)
+[`BidiGenerateContentServerContent`](/api-reference/live#BidiGenerateContentServerContent)
 message to report the interruption.
 
 The Gemini server then discards any pending function calls and sends a
@@ -994,12 +994,12 @@ The Gemini server then discards any pending function calls and sends a
 
 By default, the model automatically performs VAD on
 a continuous audio input stream. VAD can be configured with the
-[`realtimeInputConfig.automaticActivityDetection`](https://ai.google.dev/api/live#RealtimeInputConfig.AutomaticActivityDetection)
-field of the [setup configuration](https://ai.google.dev/api/live#BidiGenerateContentSetup).
+[`realtimeInputConfig.automaticActivityDetection`](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection)
+field of the [setup configuration](/api-reference/live#BidiGenerateContentSetup).
 
 When the audio stream is paused for more than a second (for example,
 because the user switched off the microphone), an
-[`audioStreamEnd`](https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.bool.BidiGenerateContentRealtimeInput.audio_stream_end)
+[`audioStreamEnd`](/api-reference/live#BidiGenerateContentRealtimeInput)
 event should be sent to flush any cached audio. The client can resume sending
 audio data at any time.
 
@@ -1014,7 +1014,7 @@ audio data at any time.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   model = "gemini-3.8-live"
   
   config = {"response_modalities": ["AUDIO"]}
@@ -1048,7 +1048,7 @@ audio data at any time.
   import { GoogleGenAI, Modality } from '@google/genai';
   import * as fs from "node:fs";
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
@@ -1150,7 +1150,7 @@ audio data at any time.
 ### Automatic VAD configuration  {% class="hide-from-toc" id="configure-automatic-vad" %}
 
 For more control over the VAD activity, you can configure the following
-parameters. See [API reference](https://ai.google.dev/api/live#automaticactivitydetection) for more
+parameters. See [API reference](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection) for more
 info.
 
 {% tabs %}
@@ -1208,7 +1208,7 @@ In this configuration:
 2. The client uses a **client-side VAD** to detect when the user stops
   speaking.
 3. When the client-side VAD detects the end of speech, it sends an
-  [`audio_stream_end`](https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.bool.BidiGenerateContentRealtimeInput.audio_stream_end)
+  [`audio_stream_end`](/api-reference/live#BidiGenerateContentRealtimeInput)
   signal to the server.
 4. The server treats the `audio_stream_end` signal as an immediate
   finalization prompt, bypassing the default server-side silence detection
@@ -1269,8 +1269,8 @@ Alternatively, the automatic VAD can be disabled by setting
 `realtimeInputConfig.automaticActivityDetection.disabled` to `true` in the setup
 message. In this configuration the client is responsible for detecting user
 speech and sending
-[`activityStart`](https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.BidiGenerateContentRealtimeInput.ActivityStart.BidiGenerateContentRealtimeInput.activity_start)
-and [`activityEnd`](https://ai.google.dev/api/live#BidiGenerateContentRealtimeInput.FIELDS.BidiGenerateContentRealtimeInput.ActivityEnd.BidiGenerateContentRealtimeInput.activity_end)
+[`activityStart`](/api-reference/live#BidiGenerateContentRealtimeInput)
+and [`activityEnd`](/api-reference/live#BidiGenerateContentRealtimeInput)
 messages at the appropriate times. An `audioStreamEnd` isn't sent in
 this configuration. Instead, any interruption of the stream is marked by
 an `activityEnd` message.
@@ -1379,7 +1379,7 @@ transcription and model response quality.
 ## Token count  {% id="token-count" %}
 
 You can find the total number of consumed tokens in the
-[usageMetadata](https://ai.google.dev/api/live#usagemetadata) field of the returned server message.
+[usageMetadata](/api-reference/live#UsageMetadata) field of the returned server message.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}

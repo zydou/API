@@ -473,7 +473,7 @@ Gemini API pricing is based on the following:
 - Cached token count
 - Cached token storage duration
 
-For pricing information, see the [Pricing page](https://ai.google.dev/pricing).
+For pricing information, see the [Pricing page](/docs/pricing).
 
 ### Where can I view my quota?  {% class="hide-from-toc" id="where-can-i-view-my-quota" %}
 
@@ -524,7 +524,7 @@ on each of your projects that you want to downgrade. Some projects may need
 
 ### How can I calculate the number of tokens I'm using?  {% class="hide-from-toc" id="count-tokens" %}
 
-Use the [`GenerativeModel.count_tokens`](https://ai.google.dev/api/python/google/generativeai/GenerativeModel#count_tokens)
+Use the [`countTokens`](/api-reference/tokens/count-tokens)
 method to count the number of tokens. Refer to the [Tokens guide](/docs/tokens) to learn more about tokens.
 
 ### If I sign up for my first Cloud Billing account through AI Studio, will I still get a Google Cloud Free Trial?  {% class="hide-from-toc" id="free-trial-through-ais" %}

@@ -24,7 +24,7 @@ pip install llama-index llama-index-utils-workflow llama-index-llms-google-genai
 
 The engine of any LlamaIndex agent is an LLM that handles reasoning and text
 processing. This example uses Gemini 3 Flash. Make sure you [set your API key as
-an environment variable](https://ai.google.dev/docs/api-key).
+an environment variable](/docs/api-key).
 
 ```python
 import os

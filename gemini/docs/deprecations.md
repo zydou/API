@@ -25,6 +25,29 @@ and **Deprecated agents** sections.
 
 {% /callout %}
 
+## Gemini 4 models  {% id="gemini-4-models" %}
+
+{% table %}
+  * Model
+  * Release date
+  * Shutdown date
+  * Recommended replacement
+
+  ---
+
+  * `gemini-4-carbon`
+  * November 10, 2026
+  * No shutdown date announced
+  * 
+
+  ---
+
+  * `gemini-4-argon`
+  * October 13, 2026
+  * No shutdown date announced
+  * 
+{% /table %}
+
 ## Gemini 3 models  {% id="gemini-3-models" %}
 
 {% table %}

@@ -31,12 +31,12 @@ connection ends, allowing you to take further actions.
 ## Context window compression  {% id="context-window-compression" %}
 
 To enable longer sessions, and avoid abrupt connection termination, you can
-enable context window compression by setting the [contextWindowCompression](https://ai.google.dev/api/live#BidiGenerateContentSetup.FIELDS.ContextWindowCompressionConfig.BidiGenerateContentSetup.context_window_compression)
+enable context window compression by setting the [contextWindowCompression](/api-reference/live#BidiGenerateContentSetup)
 field as part of the session configuration.
 
-In the [ContextWindowCompressionConfig](https://ai.google.dev/api/live#contextwindowcompressionconfig), you can configure a
-[sliding-window mechanism](https://ai.google.dev/api/live#ContextWindowCompressionConfig.FIELDS.ContextWindowCompressionConfig.SlidingWindow.ContextWindowCompressionConfig.sliding_window)
-and the [number of tokens](https://ai.google.dev/api/live#ContextWindowCompressionConfig.FIELDS.int64.ContextWindowCompressionConfig.trigger_tokens)
+In the [ContextWindowCompressionConfig](/api-reference/live#ContextWindowCompressionConfig), you can configure a
+[sliding-window mechanism](/api-reference/live#ContextWindowCompressionConfig)
+and the [number of tokens](/api-reference/live#ContextWindowCompressionConfig)
 that triggers compression.
 
 {% tabs %}
@@ -72,13 +72,13 @@ that triggers compression.
 ## Session resumption  {% id="session-resumption" %}
 
 To prevent session termination when the server periodically resets the WebSocket
-connection, configure the [sessionResumption](https://ai.google.dev/api/live#BidiGenerateContentSetup.FIELDS.SessionResumptionConfig.BidiGenerateContentSetup.session_resumption)
-field within the [setup configuration](https://ai.google.dev/api/live#BidiGenerateContentSetup).
+connection, configure the [sessionResumption](/api-reference/live#BidiGenerateContentSetup)
+field within the [setup configuration](/api-reference/live#BidiGenerateContentSetup).
 
 Passing this configuration causes the
-server to send [SessionResumptionUpdate](https://ai.google.dev/api/live#SessionResumptionUpdate)
+server to send [SessionResumptionUpdate](/api-reference/live#SessionResumptionUpdate)
 messages, which can be used to resume the session by passing the last resumption
-token as the [`SessionResumptionConfig.handle`](https://ai.google.dev/api/live#SessionResumptionConfig.FIELDS.string.SessionResumptionConfig.handle)
+token as the [`SessionResumptionConfig.handle`](/api-reference/live#SessionResumptionConfig)
 of the subsequent connection.
 
 Resumption tokens are valid for 2 hr after the last sessions termination.
@@ -90,7 +90,7 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   model = "gemini-3.8-live"
   
   async def main():
@@ -137,7 +137,7 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
   ```js
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.8-live';
   
   async function live() {
@@ -223,8 +223,8 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
 
 ## Receiving a message before the session disconnects  {% id="goaway-message" %}
 
-The server sends a [GoAway](https://ai.google.dev/api/live#GoAway) message that signals that the current
-connection will soon be terminated. This message includes the [timeLeft](https://ai.google.dev/api/live#GoAway.FIELDS.google.protobuf.Duration.GoAway.time_left),
+The server sends a [GoAway](/api-reference/live#GoAway) message that signals that the current
+connection will soon be terminated. This message includes the [timeLeft](/api-reference/live#GoAway),
 indicating the remaining time and lets you take further action before the
 connection will be terminated as ABORTED.
 
@@ -256,7 +256,7 @@ connection will be terminated as ABORTED.
 
 ## Receiving a message when the generation is complete  {% id="generation-complete-message" %}
 
-The server sends a [generationComplete](https://ai.google.dev/api/live#BidiGenerateContentServerContent.FIELDS.bool.BidiGenerateContentServerContent.generation_complete)
+The server sends a [generationComplete](/api-reference/live#BidiGenerateContentServerContent)
 message that signals that the model finished generating the response.
 
 {% tabs %}

@@ -300,7 +300,7 @@ Due to its improved performance and reasoning, the [Antigravity agent](/docs/ant
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
@@ -322,7 +322,7 @@ Due to its improved performance and reasoning, the [Antigravity agent](/docs/ant
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const interaction = await client.interactions.create({
     agent: "antigravity-preview-09-2026",
@@ -338,6 +338,7 @@ Due to its improved performance and reasoning, the [Antigravity agent](/docs/ant
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
@@ -345,7 +346,7 @@ Due to its improved performance and reasoning, the [Antigravity agent](/docs/ant
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   CreateAgentInteraction params =
       CreateAgentInteraction.builder()
@@ -383,7 +384,7 @@ Due to its improved performance and reasoning, the [Antigravity agent](/docs/ant
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
       if err != nil {
           log.Fatal(err)
       }
@@ -458,7 +459,9 @@ Take advantage of introductory pricing across Google AI Studio and Gemini Enterp
 
 ## Other models  {% id="other-models" %}
 
-*   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
+* [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
+* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)
 

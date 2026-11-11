@@ -1010,6 +1010,7 @@ The following models support Grounding with Google Maps:
 
 | Model | Grounding with Google Maps |
 | --- | :---: |
+| [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
@@ -1025,7 +1026,7 @@ The following models support Grounding with Google Maps:
 
 You can use Grounding with Google Maps with other built-in tools like
 [Grounding with Google Search](/docs/google-search) (supported on Gemini 3.5
-Flash and later models) to power more complex use cases. Gemini 3 models also
+Flash and later models) to power more complex use cases. Gemini 4 and Gemini 3 models also
 support combining these built-in tools with custom tools (function calling).
 Learn more on the [tool combinations](/docs/tool-combination) page.
 

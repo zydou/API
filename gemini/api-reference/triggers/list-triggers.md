@@ -127,7 +127,9 @@ Lists triggers for a project.
               "allowlist": "..."
             },
             "environment_id": "string",
-            "env": {}
+            "env": {},
+            "mode": "on_demand",
+            "custom_config": {}
           },
           "environment_id": "string",
           "service_tier": "flex",
@@ -216,6 +218,7 @@ A trigger configuration that is scheduled to run an agent.
   - `deep-research-preview-04-2026`: Gemini Deep Research Agent
   - `deep-research-max-preview-04-2026`: Gemini Deep Research Max Agent
   - `antigravity-preview-05-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
+  - `antigravity-preview-09-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
 
   {% /details %}
 
@@ -1049,6 +1052,25 @@ A trigger configuration that is scheduled to run an agent.
   {% /details %}
 
   {% /details %}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
   {% /details %}
 

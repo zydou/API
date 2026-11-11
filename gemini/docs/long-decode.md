@@ -5,7 +5,7 @@
 
 # Long decode
 
-By default, Gemini 4 Argon generates up to 64K tokens (65,536) of thinking and output per response. Long decode lets you raise `max_output_tokens` past 64K for hard reasoning, math, and coding tasks, up to the unified 1M-token context window (1,048,576 tokens shared across input, thinking, and output). On the Interactions API, you can run long decode with [background execution](/docs/background-execution) so our servers run every hop for you, or in the foreground with [client-side continuation](/docs/long-decode#client-side-continuation).
+By default, Gemini 4 models (`gemini-4-carbon` and `gemini-4-argon`) generate up to 64K tokens (65,536) of thinking and output per response. Long decode lets you raise `max_output_tokens` past 64K for hard reasoning, math, and coding tasks, up to the unified 1M-token context window (1,048,576 tokens shared across input, thinking, and output). On the Interactions API, you can run long decode with [background execution](/docs/background-execution) so our servers run every hop for you, or in the foreground with [client-side continuation](/docs/long-decode#client-side-continuation).
 
 ## How long decode works  {% id="how-long-decode-works" %}
 
@@ -29,7 +29,7 @@ To run continuation hops from your client instead, see [Choose how to run long d
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-4-argon",
+      model="gemini-4-carbon",
       input="Write a complete, rigorous proof of the prime number theorem.",
       background=True,
       generation_config={
@@ -64,7 +64,7 @@ To run continuation hops from your client instead, see [Choose how to run long d
   const client = new GoogleGenAI({});
   
   let interaction = await client.interactions.create({
-    model: "gemini-4-argon",
+    model: "gemini-4-carbon",
     input: "Write a complete, rigorous proof of the prime number theorem.",
     background: true,
     generation_config: {
@@ -99,7 +99,7 @@ To run continuation hops from your client instead, see [Choose how to run long d
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "gemini-4-argon",
+      "model": "gemini-4-carbon",
       "input": "Write a complete, rigorous proof of the prime number theorem.",
       "background": true,
       "generation_config": {"max_output_tokens": 262144, "thinking_level": "high"}
@@ -193,7 +193,7 @@ When `max_output_tokens` exceeds the single-hop limit, the Google GenAI SDK runs
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-4-argon",
+      model="gemini-4-carbon",
       input="Write a complete, rigorous proof of the prime number theorem.",
       generation_config={
           "max_output_tokens": 262144,
@@ -215,7 +215,7 @@ When `max_output_tokens` exceeds the single-hop limit, the Google GenAI SDK runs
   const client = new GoogleGenAI({});
   
   const interaction = await client.interactions.create({
-    model: "gemini-4-argon",
+    model: "gemini-4-carbon",
     input: "Write a complete, rigorous proof of the prime number theorem.",
     generation_config: {
       max_output_tokens: 262144,
@@ -250,7 +250,7 @@ To call REST directly or manage retries, backoff, and logging between hops yours
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-4-argon",
+      model="gemini-4-carbon",
       input="Write a complete, rigorous proof of the prime number theorem.",
       automatic_continuation=False,
       generation_config={
@@ -262,7 +262,7 @@ To call REST directly or manage retries, backoff, and logging between hops yours
   
   while interaction.status == "requires_continuation":
       interaction = client.interactions.create(
-          model="gemini-4-argon",
+          model="gemini-4-carbon",
           previous_interaction_id=interaction.id,
           continuation_token=interaction.continuation_token,
           automatic_continuation=False,
@@ -285,7 +285,7 @@ To call REST directly or manage retries, backoff, and logging between hops yours
   const client = new GoogleGenAI({});
   
   let interaction = await client.interactions.create({
-    model: "gemini-4-argon",
+    model: "gemini-4-carbon",
     input: "Write a complete, rigorous proof of the prime number theorem.",
     automatic_continuation: false,
     generation_config: {
@@ -297,7 +297,7 @@ To call REST directly or manage retries, backoff, and logging between hops yours
   
   while (interaction.status === "requires_continuation") {
     interaction = await client.interactions.create({
-      model: "gemini-4-argon",
+      model: "gemini-4-carbon",
       previous_interaction_id: interaction.id,
       continuation_token: interaction.continuation_token,
       automatic_continuation: false,
@@ -320,7 +320,7 @@ To call REST directly or manage retries, backoff, and logging between hops yours
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "gemini-4-argon",
+      "model": "gemini-4-carbon",
       "input": "Write a complete, rigorous proof of the prime number theorem.",
       "generation_config": {"max_output_tokens": 262144, "thinking_level": "high"}
     }')
@@ -333,7 +333,7 @@ To call REST directly or manage retries, backoff, and logging between hops yours
       -H "x-goog-api-key: $GEMINI_API_KEY" \
       -H "Content-Type: application/json" \
       -d "{
-        \"model\": \"gemini-4-argon\",
+        \"model\": \"gemini-4-carbon\",
         \"previous_interaction_id\": \"$PREV_ID\",
         \"continuation_token\": \"$TOKEN\",
         \"generation_config\": {\"max_output_tokens\": 262144, \"thinking_level\": \"high\"}

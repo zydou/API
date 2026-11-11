@@ -52,7 +52,7 @@ Live API with a translation configuration.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   model = "gemini-3.5-live-translate-preview"
   config = types.LiveConnectConfig(
@@ -92,7 +92,7 @@ Live API with a translation configuration.
   ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const model = 'gemini-3.5-live-translate-preview';
   const config = {
       responseModalities: [Modality.AUDIO],
@@ -336,7 +336,7 @@ translation constraints.
   
   now = datetime.datetime.now(tz=datetime.timezone.utc)
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   token = client.auth_tokens.create(
       config = {
@@ -361,7 +361,7 @@ translation constraints.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({});
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   
   const token = await client.authTokens.create({

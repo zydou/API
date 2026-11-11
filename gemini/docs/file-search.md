@@ -28,7 +28,7 @@ Search Tool both easier and more cost-effective to build and scale with. See
 ## Directly upload to File Search store  {% id="upload" %}
 
 This example shows how to directly upload a file to the
-[file search store](https://ai.google.dev/api/file-search/file-search-stores#method:-media.uploadtofilesearchstore):
+[file search store](/api-reference/file-search/file-search-stores/upload-to-file-search-store):
 
 {% tabs %}
   {% tab label="Python" %}
@@ -327,11 +327,11 @@ This example shows how to directly upload a file to the
 
 {% /tabs %}
 
-Check the API reference for [`uploadToFileSearchStore`](https://ai.google.dev/api/file-search/file-search-stores#method:-media.uploadtofilesearchstore) for more information.
+Check the API reference for [`uploadToFileSearchStore`](/api-reference/file-search/file-search-stores/upload-to-file-search-store) for more information.
 
 ## Importing files  {% id="importing-files" %}
 
-Alternatively, you can upload an existing file and [import it to your file search store](https://ai.google.dev/api/file-search/file-search-stores#method:-filesearchstores.importfile):
+Alternatively, you can upload an existing file and [import it to your file search store](/api-reference/file-search/file-search-stores/import-file):
 
 {% tabs %}
   {% tab label="Python" %}
@@ -590,14 +590,14 @@ Alternatively, you can upload an existing file and [import it to your file searc
 
 {% /tabs %}
 
-Check the API reference for [`importFile`](https://ai.google.dev/api/file-search/file-search-stores#method:-filesearchstores.importfile) for more information.
+Check the API reference for [`importFile`](/api-reference/file-search/file-search-stores/import-file) for more information.
 
 ## Chunking configuration  {% id="chunking-configuration" %}
 
 When you import a file into a File Search store, it's automatically broken down
 into chunks, embedded, indexed, and uploaded to your File Search store. If you
 need more control over the chunking strategy, you can specify a
-[`chunking_config`](https://ai.google.dev/api/file-search/file-search-stores#request-body_5) setting
+[`chunking_config`](/api-reference/file-search/file-search-stores/upload-to-file-search-store#request-body) setting
 to set a maximum number of tokens per chunk and maximum number of overlapping
 tokens.
 
@@ -956,7 +956,7 @@ Here are some examples of how to manage your File Search stores:
 ## File Search documents  {% id="file-search-documents" %}
 
 You can manage individual documents in your file stores with the
-[File Search Documents](https://ai.google.dev/api/file-search/documents) API to `list` each document
+[File Search Documents](/api-reference/file-search/documents) API to `list` each document
 in a file search store, `get` information about a document, and `delete` a
 document by name.
 
@@ -1611,7 +1611,7 @@ the `model_output` step's `content` blocks of the response.
 {% /tabs %}
 
 For detailed information on the structure of the citations, see the
-[API reference for Interactions](https://ai.google.dev/api/interactions-api#Resource:FileCitation).
+[API reference for Interactions](/api-reference/interactions-api).
 
 ### Page numbers  {% id="page-numbers" %}
 
@@ -2435,6 +2435,7 @@ The following models support File Search:
 
 | Model | File Search |
 | --- | :---: |
+| [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
@@ -2500,5 +2501,5 @@ The File Search API has the following limits to enforce service stability:
 
 ## What's next  {% id="whats-next" %}
 
-* Visit the API reference for [File Search Stores](https://ai.google.dev/api/file-search/file-search-stores) and File Search [Documents](https://ai.google.dev/api/file-search/documents).
+* Visit the API reference for [File Search Stores](/api-reference/file-search/file-search-stores) and File Search [Documents](/api-reference/file-search/documents).
 

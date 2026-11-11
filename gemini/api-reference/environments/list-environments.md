@@ -19,6 +19,23 @@ Lists environments.
 ## Parameters  {% class="hide-from-toc" id="parameters" %}
 
   {% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  Optional. Filter environments by compute lifecycle mode.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`
+  - `self_hosted`
+
+  {% /details %}
+
+  {% hr /%}
+
   **page_size**: `integer`
 
   Optional. Maximum number of environments to return. If unspecified, defaults to 50. Maximum is 1000.
@@ -326,6 +343,35 @@ An execution environment for an agent.
   **size_bytes**: `string`
 
   Output only. The total size of the environment files in bytes, output only.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  Output only. The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: Output only. The compute lifecycle mode for this environment.
+  - `self_hosted`: Output only. The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **custom_config**: `object`
+
+  Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
+
+  {% hr /%}
+
+  **environment_key**: `string`
+
+  Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned in the CreateEnvironment response; omitted from subsequent GetEnvironment and ListEnvironments calls.
 
 {% /section %}
 

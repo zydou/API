@@ -206,7 +206,7 @@ configuration management across different API calls.
   from google import genai
   
   # Create a single client object
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Access API methods through services on the client object
   response = client.models.generate_content(...)
@@ -222,7 +222,7 @@ configuration management across different API calls.
   import { GoogleGenAI } from "@google/genai";
   
   // Create a single client object
-  const ai = new GoogleGenAI({apiKey: "GEMINI_API_KEY"});
+  const ai = new GoogleGenAI({ apiKey: "GEMINI_API_KEY", httpOptions: { apiVersion: "v1beta" } });
   
   // Access API methods through services on the client object
   const response = await ai.models.generateContent(...);
@@ -237,13 +237,14 @@ configuration management across different API calls.
   ```java
   import com.google.genai.Chat;
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.types.CachedContent;
   import com.google.genai.types.CreateCachedContentConfig;
   import com.google.genai.types.File;
   import com.google.genai.types.GenerateContentResponse;
   
   // Create a single client object
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Access API methods through services on the client object
   GenerateContentResponse response =
@@ -261,7 +262,7 @@ configuration management across different API calls.
   import "google.golang.org/genai"
   
   // Create a single client object
-  client, err := genai.NewClient(ctx, nil)
+  client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
   
   // Access API methods through services on the client object
   result, err := client.Models.GenerateContent(...)
@@ -2358,6 +2359,7 @@ the cost.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.types.CachedContent;
   import com.google.genai.types.Content;
   import com.google.genai.types.CreateCachedContentConfig;
@@ -2367,7 +2369,7 @@ the cost.
   import com.google.genai.types.Part;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   File uploadResult = client.files.upload("path/to/a11.txt", null);
   
@@ -2407,7 +2409,7 @@ the cost.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Check which models support caching.
   for m in client.models.list():
@@ -2450,7 +2452,7 @@ the cost.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({ apiKey: "GEMINI_API_KEY" });
+  const ai = new GoogleGenAI({ apiKey: "GEMINI_API_KEY", httpOptions: { apiVersion: "v1beta" } });
   const filePath = path.join(media, "a11.txt");
   const document = await ai.files.upload({
     file: filePath,
@@ -2485,6 +2487,7 @@ the cost.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.types.CachedContent;
   import com.google.genai.types.Content;
   import com.google.genai.types.CreateCachedContentConfig;
@@ -2494,7 +2497,7 @@ the cost.
   import com.google.genai.types.Part;
   import java.util.Arrays;
   
-  Client client = new Client();
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   File document = client.files.upload("a11.txt", null);
   String modelName = "gemini-3.8-flash";

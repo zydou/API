@@ -66,7 +66,7 @@ This example saves the output audio from the model in a WAV file:
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -101,7 +101,7 @@ This example saves the output audio from the model in a WAV file:
   import * as fs from 'node:fs';
   
   async function main() {
-     const client = new GoogleGenAI({});
+     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
      const interaction = await client.interactions.create({
         model: 'gemini-3.8-flash-tts',
@@ -186,7 +186,7 @@ generation and an object (`{"speakers": [...]}`) for multi-speaker generation:
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -236,7 +236,7 @@ generation and an object (`{"speakers": [...]}`) for multi-speaker generation:
   import * as fs from 'node:fs';
   
   async function main() {
-     const client = new GoogleGenAI({});
+     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
      const interaction = await client.interactions.create({
         model: 'gemini-3.8-flash-tts',
@@ -357,7 +357,7 @@ comprehensive best practices.
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -407,7 +407,7 @@ comprehensive best practices.
   import {GoogleGenAI} from '@google/genai';
   
   async function main() {
-     const client = new GoogleGenAI({});
+     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
      const interaction = await client.interactions.create({
         model: 'gemini-3.8-flash-tts',
@@ -519,7 +519,7 @@ headers.
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   stream = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -556,7 +556,7 @@ headers.
   import {GoogleGenAI} from '@google/genai';
   
   async function main() {
-     const client = new GoogleGenAI({});
+     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
      const stream = await client.interactions.create({
         model: 'gemini-3.8-flash-tts',
@@ -664,7 +664,7 @@ The following example requests headerless raw 16-bit PCM (`audio/l16`) at
   import base64
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   interaction = client.interactions.create(
       model="gemini-3.8-flash-tts",
@@ -703,7 +703,7 @@ The following example requests headerless raw 16-bit PCM (`audio/l16`) at
   import * as fs from 'node:fs';
   
   async function main() {
-     const client = new GoogleGenAI({});
+     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
      const interaction = await client.interactions.create({
         model: 'gemini-3.8-flash-tts',
@@ -906,7 +906,7 @@ returned (`OR`), while distinct filter parameters combine with `AND`:
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Filter the Voice Library by language, gender, pitch, domain context, and keyword
   response = client.voices.list(
@@ -933,7 +933,7 @@ returned (`OR`), while distinct filter parameters combine with `AND`:
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const ai = new GoogleGenAI();
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   // Filter the Voice Library by language, gender, pitch, domain context, and keyword
   const response = await ai.voices.list({
