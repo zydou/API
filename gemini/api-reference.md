@@ -15,6 +15,13 @@ For client libraries and editor tooling, see
 [Gemini API libraries](/docs/libraries), or
 [Coding agent setup](/docs/coding-agents).
 
+{% callout type="note" %}
+  The latest Gemini API SDKs default to API version `v1`. Some features, such as
+  the Live API and speech generation, are only available in `v1beta`. See
+  [API versions](/api-reference/api-versions).
+
+{% /callout %}
+
 ## Base URL and authentication  {% id="authentication" %}
 
 {% two-column-layout %}
@@ -72,14 +79,15 @@ For client libraries and editor tooling, see
 
   {% tab label="Agents" %}
   ```bash
-  # To set up your agent with Gemini API docs tooling
-  # Connect the Gemini Docs MCP server
+  # Set up your coding agent with these tools
+  
+  # Search live docs with the MCP server
   npx add-mcp "https://gemini-api-docs-mcp.dev"
   
-  # Install Gemini API agent skills
+  # Add skills for current SDK syntax and rules
   npx skills add google-gemini/gemini-skills --skill gemini-api-dev
   
-  # Or install the Antigravity plugin (MCP + skills)
+  # In Antigravity, install both with one plugin
   agy plugin install https://github.com/google-gemini/gemini-skills
   
   # Fetch any reference page as clean Markdown

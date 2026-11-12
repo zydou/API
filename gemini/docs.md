@@ -12,13 +12,6 @@
     work to a managed agent. Stream voice and video with the Live API, or generate
     images with Nano Banana, video with Gemini Omni, and music with Lyria.
 
-  {% callout type="note" %}
-  The latest Gemini API SDKs default to API version `v1`. Some features, such as
-      the Live API and speech generation, are only available in `v1beta`. See
-      [API versions](/api-reference/api-versions).
-
-  {% /callout %}
-
   {% button href="/docs/get-started" size="large" variant="ais" %}Get Started{% /button %} {% button href="https://aistudio.google.com/apikey" size="large" variant="primary" %}Create API Key{% /button %}
 
   {% /left-column %}
@@ -27,16 +20,18 @@
   {% tabs %}
   {% tab label="Agents" %}
   ```bash
-  # Connect the Gemini Docs MCP server
+  # Set up your coding agent with these tools
+  
+  # Search live docs with the MCP server
   npx add-mcp "https://gemini-api-docs-mcp.dev"
   
-  # Install Gemini API agent skills
+  # Add skills for current SDK syntax and rules
   npx skills add google-gemini/gemini-skills --skill gemini-api-dev
   
-  # Or install the Antigravity plugin (MCP + skills)
+  # In Antigravity, install both with one plugin
   agy plugin install https://github.com/google-gemini/gemini-skills
   
-  # Install the experimental Gemini API CLI on macOS and Linux
+  # Let your agent call the API from the terminal
   curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
   ```
 
@@ -146,6 +141,13 @@
           fmt.Println(*res.Interaction.OutputText)
       }
   }
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api generate "Explain how AI works in a few words" -m gemini-4-argon
   ```
 
   {% /tab %}
@@ -460,6 +462,87 @@
   {% /section %}
 
   {% button href="/docs/live-api" tooltip="Read Live API docs" variant="ais" %}Read docs{% /button %}
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+  {% /tab %}
+
+  {% tab label="Decisions" %}
+  {% two-column-layout class="capability-panel" %}
+  {% left-column %}
+  {% tabs %}
+  {% tab filename="decisions.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  result = client.decisions.create(
+      model="gemini-decision-1",
+      input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
+      questions={
+          "is_damaged": {
+              "type": "noul",
+              "instructions": "Did the item arrive damaged?",
+          },
+      },
+  )
+  
+  answer = result.answers["is_damaged"]
+  print(f"P(damaged)={answer.noul:.2f} confidence={answer.confidence:.2f}")
+  ```
+
+  {% /tab %}
+
+  {% tab filename="decisions.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+  
+  const result = await ai.decisions.create({
+    model: "gemini-decision-1",
+    input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
+    questions: {
+      is_damaged: {
+        type: "noul",
+        instructions: "Did the item arrive damaged?",
+      },
+    },
+  });
+  
+  const answer = result.answers?.is_damaged;
+  if (answer?.type === "noul") {
+    console.log(`P(damaged)=${answer.noul} confidence=${answer.confidence}`);
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /left-column %}
+
+  {% right-column class="capability-details" %}
+### Calibrated decisions
+
+  Evaluate typed yes/no, single-select, and rubric score questions over text,
+        images, video, audio, and PDFs with [Gemini Decision](/docs/models/gemini-decision-1)
+        and zero output tokens.
+
+  {% section class="capability-highlights" %}
+  *   {% icon name="check" /%} **Calibrated probabilities** across yes/no, choice,
+            and ordered score rubrics
+  *   {% icon name="check" /%} **Up to 1,000 independent questions** over shared
+            input in a single prefill pass
+  *   {% icon name="check" /%} **Zero output tokens** across text, image, audio,
+            video, and PDF inputs
+
+  {% /section %}
+
+  {% button href="/docs/decisions-api" tooltip="Read Decisions API docs" variant="ais" %}Read docs{% /button %}
 
   {% /right-column %}
 
@@ -1125,6 +1208,15 @@
           fmt.Println(*res.Interaction.OutputText)
       }
   }
+  ```
+
+  {% /tab %}
+
+  {% tab filename="agent.sh" label="CLI" %}
+  ```bash
+  gemini-api agent run "Research the top 5 sustainable fashion brands, compare their materials and pricing tiers, and build an interactive dashboard in analysis.html." \
+    --agent antigravity-preview-09-2026 \
+    --body '{"environment":"remote"}'
   ```
 
   {% /tab %}

@@ -7,6 +7,16 @@
 
 This page documents updates to the Gemini API.
 
+## November 11, 2026  {% id="11-11-2026" %}
+
+*   **Gemini Decision and the Decisions API**: Released
+  [Gemini Decision](/docs/models/gemini-decision-1) (`gemini-decision-1`) and
+  the [Decisions API](/docs/decisions-api) for fast, calibrated binary,
+  categorical, and rubric decisions across text, images, audio, video, and
+  PDFs with zero output tokens. View [pricing](/docs/pricing#gemini-decision)
+  and [rate limits](/docs/rate-limits#gemini-decision), or see the
+  [Decisions API guide](/docs/decisions-api) to get started.
+
 ## November 10, 2026  {% id="11-10-2026" %}
 
 *   **Gemini 4 Carbon (`gemini-4-carbon`) generally available (GA)**: Released

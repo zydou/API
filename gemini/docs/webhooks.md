@@ -180,6 +180,16 @@ to verify signatures later. If you lose the signing secret, you'll have to
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api webhooks create \
+    --name MyBatchWebhook \
+    --uri https://my-api.com/gemini-callback \
+    --subscribed-events '["batch.succeeded","batch.failed"]'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 For details on setting up your server to receive data, see the
@@ -289,6 +299,13 @@ Retrieve details about a specific webhook by its resource name.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api webhooks get YOUR_WEBHOOK_ID
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### List webhooks  {% id="list-webhooks" %}
@@ -390,6 +407,13 @@ List all configured webhooks for the current project, with optional pagination.
   curl -X GET \
     "https://generativelanguage.googleapis.com/v1beta/webhooks" \
     -H "x-goog-api-key: $GEMINI_API_KEY"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api webhooks list
   ```
 
   {% /tab %}
@@ -532,6 +556,14 @@ subscribed events.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api webhooks update YOUR_WEBHOOK_ID \
+    --subscribed-events '["batch.succeeded","batch.failed","batch.expired"]'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Delete a webhook  {% id="delete-webhook" %}
@@ -622,6 +654,13 @@ to that endpoint.
   curl -X DELETE \
     "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
     -H "x-goog-api-key: $GEMINI_API_KEY"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api webhooks delete YOUR_WEBHOOK_ID
   ```
 
   {% /tab %}
@@ -757,6 +796,14 @@ time. Store it securely before updating your verification logic.
     -d '{
       "revocation_behavior": "revoke_previous_secrets_after_h24"
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api webhooks rotate-signing-secret YOUR_WEBHOOK_ID \
+    --revocation-behavior revoke_previous_secrets_after_h24
   ```
 
   {% /tab %}
@@ -1200,6 +1247,19 @@ Batch).
         "user_metadata": {"job_group": "nightly-eval", "priority": "high"}
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent run "Tell me a short joke about programming." \
+    -m gemini-3.8-flash \
+    --background --stream=false \
+    --body '{"webhook_config": {
+      "uris": ["https://my-api.com/gemini-webhook-dynamic"],
+      "user_metadata": {"job_group": "nightly-eval", "priority": "high"}
+    }}'
   ```
 
   {% /tab %}

@@ -211,6 +211,18 @@ and poll for results.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  INTERACTION_ID=$(gemini-api agent run "Research the history of Google TPUs." \
+    --agent deep-research-preview-04-2026 --background --stream=false --jq '.id')
+  echo "Research started: $INTERACTION_ID"
+  # Re-run until the status is "completed", then print the report
+  gemini-api agent status "$INTERACTION_ID" --jq '.status'
+  gemini-api agent status "$INTERACTION_ID" --jq '[.steps[]? | select(.type == "model_output") | .content[]? | select(.type == "text") | .text] | join("")'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Supported Versions  {% id="supported-models" %}
@@ -415,6 +427,18 @@ returns a research plan instead of a full report.
       },
       "background": true
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  PLAN_ID=$(gemini-api agent run "Do some research on Google TPUs." \
+    --agent deep-research-preview-04-2026 --background --stream=false \
+    --body '{"agent_config":{"type":"deep-research","thinking_summaries":"auto","collaborative_planning":true}}' \
+    --jq '.id')
+  # Once the status is "completed", print the proposed plan
+  gemini-api agent status "$PLAN_ID" --jq '[.steps[]? | select(.type == "model_output") | .content[]? | select(.type == "text") | .text] | join("")'
   ```
 
   {% /tab %}
@@ -1178,6 +1202,15 @@ Explicitly enable Google Search as the only tool:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent run "What are the latest developments in quantum computing?" \
+    --agent deep-research-preview-04-2026 --background --stream=false \
+    --body '{"tools":[{"type":"google_search"}]}' --jq '.id'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### URL Context  {% id="url-context" %}
@@ -1840,6 +1873,18 @@ Define the desired output format explicitly in your input text.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent run "Research the competitive landscape of EV batteries.
+  Format the output as a technical report with the following structure:
+  1. Executive Summary
+  2. Key Players (Must include a data table comparing capacity and chemistry)
+  3. Supply Chain Risks" \
+    --agent deep-research-preview-04-2026 --background --stream=false --jq '.id'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Multimodal inputs  {% id="multimodal-inputs" %}
@@ -2093,6 +2138,17 @@ contextualized by the provided inputs.
   # curl -X GET "https://generativelanguage.googleapis.com/v1beta/interactions/INTERACTION_ID" \
   # -H "Api-Revision: 2026-05-20" \
   # -H "x-goog-api-key: $GEMINI_API_KEY"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  curl -sL -o watering_hole.jpg \
+    "https://storage.googleapis.com/generativeai-downloads/images/generated_elephants_giraffes_zebras_sunset.jpg"
+  gemini-api agent run "Analyze the interspecies dynamics and behavioral risks present in the provided image of the African watering hole. Specifically, investigate the symbiotic relationship between the avian species and the pachyderms shown, and conduct a risk assessment for the reticulated giraffes based on their drinking posture relative to the specific predator visible in the foreground." \
+    --agent deep-research-preview-04-2026 -i watering_hole.jpg \
+    --background --stream=false --jq '.id'
   ```
 
   {% /tab %}
@@ -2624,6 +2680,18 @@ resume from where it left off.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  # Print every event as JSON; save the interaction ID and the last event_id you see
+  gemini-api agent run "Research the history of Google TPUs." \
+    --agent deep-research-preview-04-2026 --background --stream -o json \
+    --body '{"agent_config":{"type":"deep-research","thinking_summaries":"auto"}}'
+  # If the connection drops, resume the stream from your saved IDs
+  gemini-api agent status INTERACTION_ID --stream --last-event-id LAST_EVENT_ID -o json
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Follow-up questions and interactions  {% id="follow-up-questions-and-interactions" %}
@@ -2741,6 +2809,14 @@ restarting the entire task.
       "model": "gemini-4-carbon",
       "previous_interaction_id": "COMPLETED_INTERACTION_ID"
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api generate "Can you elaborate on the second point in the report?" \
+    -m gemini-4-argon --previous-interaction-id COMPLETED_INTERACTION_ID
   ```
 
   {% /tab %}

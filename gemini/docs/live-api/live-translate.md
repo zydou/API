@@ -420,6 +420,14 @@ translation constraints.
 * **Voice Replication**: Voice replication can be inconsistent. Voices might
   shift after long pauses, assign the wrong gender based on how the speech
   starts, or get stuck on one voice during rapid multi-speaker conversations.
+
+{% callout type="note" %}
+  As a reminder, developers are responsible for obtaining consent from all
+  parties, where required. Developers cannot use the API in a manner that
+  violates applicable law, regulation, or third party rights.
+
+{% /callout %}
+
 * **Language Detection**: Language detection struggles with heavy accents,
   similar languages (e.g., Spanish vs. Portuguese), or rapid language switches.
   **Note:** This should only impact the input transcript. Language codes and the

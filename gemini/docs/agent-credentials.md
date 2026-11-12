@@ -103,6 +103,17 @@ first:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials create --body '{
+    "id": "github-production",
+    "type": "bearer_token",
+    "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 Then attach it to the domain it authenticates:
@@ -209,6 +220,23 @@ Then attach it to the domain it authenticates:
           }
       }
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent run "Triage the open issues in my-org/my-repo." \
+    --agent antigravity-preview-09-2026 \
+    --body '{
+      "environment": {
+        "type": "remote",
+        "network": {"allowlist": [
+          {"domain": "api.github.com", "credential": "github-production"},
+          {"domain": "*"}
+        ]}
+      }
+    }'
   ```
 
   {% /tab %}
@@ -661,6 +689,20 @@ Bind an `environment_variable` credential to a variable name under
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent run "Run the sync script and check notifications." \
+    --agent antigravity-preview-09-2026 \
+    --body '{
+      "environment": {
+        "type": "remote",
+        "env": {"NODE_ENV": "production", "SLACK_BOT_TOKEN": {"credential": "slack-bot-token"}}
+      }
+    }'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 `env` accepts literal strings and credential references side by side. A literal
@@ -762,6 +804,17 @@ A bearer token credential needs only `token`:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials create --body '{
+    "id": "github-production",
+    "type": "bearer_token",
+    "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  }'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 The response returns metadata only, never the token:
@@ -856,6 +909,19 @@ By default the proxy sends `Authorization: Bearer <token>`. Override
       "token": "key_xxxxxxxxxxxx",
       "header_name": "x-goog-api-key",
       "prefix": ""
+  }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials create --body '{
+    "id": "my-api-key",
+    "type": "bearer_token",
+    "token": "key_xxxxxxxxxxxx",
+    "header_name": "x-goog-api-key",
+    "prefix": ""
   }'
   ```
 
@@ -964,6 +1030,21 @@ and `token_url`. The `scopes` field is optional:
       "token_url": "https://auth.atlassian.com/oauth/token",
       "refresh_token": "rt_xxxxxxxxxxxxxxxxxxxx",
       "scopes": ["read:jira-work", "write:jira-work"]
+  }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials create --body '{
+    "id": "jira-oauth",
+    "type": "oauth2",
+    "client_id": "my-client-id",
+    "client_secret": "my-client-secret",
+    "token_url": "https://auth.atlassian.com/oauth/token",
+    "refresh_token": "rt_xxxxxxxxxxxxxxxxxxxx",
+    "scopes": ["read:jira-work", "write:jira-work"]
   }'
   ```
 
@@ -1078,6 +1159,19 @@ An `environment_variable` credential requires `value` and `injection_location`:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials create --body '{
+    "id": "slack-bot-token",
+    "type": "environment_variable",
+    "value": "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
+    "trusted_domains": ["*.slack.com", "slack.com"],
+    "injection_location": "header"
+  }'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 The `injection_location` field tells the proxy where in the outbound request to
@@ -1180,6 +1274,13 @@ control the response batch size.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials list --page-size 10
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 The response contains metadata only:
@@ -1272,6 +1373,13 @@ Retrieve metadata for a specific credential by its ID.
   ```shell
   curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
   -H "x-goog-api-key: $GEMINI_API_KEY"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials get github-production
   ```
 
   {% /tab %}
@@ -1384,6 +1492,13 @@ Rotate a bearer token:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials update github-production --body '{"type": "bearer_token", "token": "ghp_new_xxxxxxxxxxxxxxxxxxxx"}'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 Rotate an OAuth2 refresh token:
@@ -1460,6 +1575,13 @@ Rotate an OAuth2 refresh token:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials update jira-oauth --body '{"type": "oauth2", "refresh_token": "rt_new_xxxxxxxxxxxxxxxxxxxx"}'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 The response reflects the new `update_time`:
@@ -1530,6 +1652,13 @@ Delete a credential and its stored secret when it is no longer needed.
   ```shell
   curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
   -H "x-goog-api-key: $GEMINI_API_KEY"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api credentials delete github-production
   ```
 
   {% /tab %}

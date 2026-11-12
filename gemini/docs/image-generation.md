@@ -198,6 +198,14 @@ All generated images include a [SynthID watermark](https://ai.google.dev/respons
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme" \
+    --out generated_image.png
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 You can retrieve generated image data by using the `interaction.output_image`
@@ -434,6 +442,15 @@ understanding](/docs/image-understanding) page.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Create a picture of my cat eating a nano-banana in a fancy restaurant under the Gemini constellation" \
+    -i /path/to/cat_image.png \
+    --out generated_image.png
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Multi-turn image editing  {% id="multi-turn-image-editing" %}
@@ -592,6 +609,16 @@ example shows a prompt to generate an infographic about photosynthesis.
       ],
       "tools": [{"type": "google_search"}]
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  ID=$(gemini-api image "Create a vibrant infographic that explains photosynthesis as if it were a recipe for a plant's favorite food. Show the \"ingredients\" (sunlight, water, CO2) and the \"finished dish\" (sugar/energy). The style should be like a page from a colorful kids' cookbook, suitable for a 4th grader." \
+    --body '{"tools":[{"type":"google_search"}]}' \
+    --out photosynthesis.png \
+    --jq '.response_id')
   ```
 
   {% /tab %}
@@ -802,6 +829,18 @@ graphic to Spanish.
         "image_size": "2K"
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Update this infographic to be in Spanish. Do not change any other elements of the image." \
+    --previous-interaction-id "$ID" \
+    --output-mime-type image/jpeg \
+    --aspect-ratio 16:9 \
+    --image-size 2K \
+    --out photosynthesis_spanish.jpg
   ```
 
   {% /tab %}
@@ -1131,6 +1170,17 @@ can include the following:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "An office group photo of these people, they are making funny faces." \
+    -i person1.png -i person2.png -i person3.png -i person4.png -i person5.png \
+    --aspect-ratio 5:4 \
+    --image-size 2K \
+    --out office.png
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ![AI-generated office group photo](https://www.gstatic.com/cloud-cms/e4b16a85c6cedde829bc7532c456fe5a.jpeg)### Grounding with Google Search  {% id="use-with-grounding" %}
@@ -1338,6 +1388,17 @@ excluded from the response (see [Grounding with Google Image Search](/docs/image
         "aspect_ratio": "16:9"
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Visualize the current weather forecast for the next 5 days in San Francisco as a clean, modern weather chart. Add a visual on what I should wear each day" \
+    --body '{"tools":[{"type":"google_search"}]}' \
+    --output-mime-type image/jpeg \
+    --aspect-ratio 16:9 \
+    --out weather.jpg
   ```
 
   {% /tab %}
@@ -1813,6 +1874,16 @@ directly in your API request or upload local video files using the
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Generate a poster image that captures the key themes of this video." \
+    -i "https://www.youtube.com/watch?v=UTdfxFyOQTI" \
+    --aspect-ratio 16:9 \
+    --out video_poster.png
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ![AI-generated infographic from a youtube video](https://www.gstatic.com/cloud-cms/f0d79a97f2742cf79b96cc961e8625bb.jpg)### Generate images up to 4K resolution  {% id="generate-4k-images" %}
@@ -2019,6 +2090,17 @@ parameters (e.g., 1k) will be rejected.
         "image_size": "1K"
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Da Vinci style anatomical sketch of a dissected Monarch butterfly. Detailed drawings of the head, wings, and legs on textured parchment with notes in English." \
+    --output-mime-type image/jpeg \
+    --aspect-ratio 1:1 \
+    --image-size 1K \
+    --out butterfly.jpg
   ```
 
   {% /tab %}
@@ -2538,6 +2620,15 @@ and latency:
         "thinking_level": "high"
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "A futuristic city built inside a giant glass bottle floating in space" \
+    --body '{"generation_config":{"thinking_level":"high"}}' \
+    --out bottle_city.png
   ```
 
   {% /tab %}
@@ -6182,6 +6273,15 @@ pass an array of format entries to `response_format` instead.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Write a short poem about a starry night and generate an image of it." \
+    --body '{"response_format":[{"type":"text"},{"type":"image"}]}' \
+    --raw-response -o json
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Aspect ratios and image size  {% id="aspect-ratios-and-image-size" %}
@@ -6321,6 +6421,16 @@ size of the output image using the `aspect_ratio` and `image_size` fields under
         "image_size": "2K"
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api image "Create a picture of a nano banana dish in a fancy restaurant with a Gemini theme" \
+    --aspect-ratio 16:9 \
+    --image-size 2K \
+    --out generated_image.png
   ```
 
   {% /tab %}

@@ -1169,11 +1169,11 @@ Configure transcription by setting fields within the `transcription_config` obje
 *   **Provide clean audio:** Ensure audio recordings have clear voice separation and avoid severe clipping.
 *   **Provide language hints when known:** If you know the audio language in advance, specify `language_codes` to maximize accuracy.
 *   **Target custom vocabulary:** Include only distinct domain terms, brand names, or proper nouns in `custom_vocabulary` rather than common everyday words.
-*   **Use the Files API for large recordings:** For files longer than a few seconds, upload the file using `client.files.upload` and pass the returned file URI to the model.
+*   **Choose the right file input method:** Upload local recordings with `client.files.upload`, or skip the upload step by passing [external HTTP or signed URLs](/docs/file-input-methods#external-urls) (up to 15 MB), [registered Google Cloud Storage URIs](/docs/file-input-methods#registration) (up to 2 GB), or [inline base64 audio](/docs/file-input-methods#inline-data). See [File input methods](/docs/file-input-methods) for details.
 
 ## Limitations  {% id="limitations" %}
 
-*   **Audio duration:** Standard unary requests support audio files up to 1 hour. Audio processing is limited to 30 minutes when features like speaker diarization or word-level timestamps are enabled.
+*   **Audio duration:** Standard unary requests support audio files up to 1 hour. Audio processing is limited to 30 minutes when features like speaker diarization or word-level timestamps are enabled. Audio exceeding these limits is truncated at the limit while still returning `status: "completed"`, so split longer recordings into chunks of 30 minutes or less before sending requests.
 *   **Word-level timestamps:** Enabling word-level timestamps may degrade overall transcription accuracy.
 *   **Speaker diarization:** Speaker diarization supports up to 8 speakers. Speaker attribution for 3 or more speakers is experimental.
 *   **Custom vocabulary:** You can provide up to 1,000 terms in `custom_vocabulary`, but best results are typically achieved with up to 100 terms. You cannot combine `custom_vocabulary` with speaker diarization or word-level timestamps; the API rejects requests that specify `custom_vocabulary` alongside either feature.
@@ -1185,5 +1185,5 @@ Configure transcription by setting fields within the `transcription_config` obje
 *   Explore [Audio understanding](/docs/audio) to analyze, summarize, or query audio content.
 *   Learn how to synthesize audio from text using [Text-to-speech](/docs/speech-generation).
 *   Check the [Pricing page](/docs/pricing#gemini-3.5-transcribe) for model pricing and token limits.
-*   Check the [Files API](/docs/files) guide for details on uploading and managing media files.
+*   Compare [File input methods](/docs/file-input-methods) and the [Files API](/docs/files) guide for passing and managing audio files.
 

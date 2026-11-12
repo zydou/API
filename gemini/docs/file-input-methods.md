@@ -199,6 +199,13 @@ input types and limits.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api analyze -m gemini-3.8-flash -i my_local_file.pdf "Summarize this document"
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Input method comparison  {% id="method-comparison" %}
@@ -475,6 +482,14 @@ input.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  curl -sL -o base64_pdf.pdf "https://discovery.ucl.ac.uk/id/eprint/10089234/1/343019_3_art_0_py4t4l_convrt.pdf"
+  gemini-api analyze -m gemini-3.8-flash -i base64_pdf.pdf "Summarize this document"
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Gemini File API  {% id="file-api" %}
@@ -690,6 +705,14 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  FILE=$(gemini-api files upload path/to/your/sample.pdf --wait)
+  gemini-api analyze -m gemini-3.8-flash -i "$FILE" "Summarize this document"
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Register Google Cloud Storage files  {% id="registration" %}
@@ -789,7 +812,7 @@ service account file is in the current directory, named
 
   {% /tab %}
 
-  {% tab label="CLI" %}
+  {% tab label="gcloud CLI" %}
   ```bash
   gcloud auth application-default login \
     --client-id-file=service-account.json \
@@ -869,7 +892,7 @@ service account file is in the current directory, named
 
   {% /tab %}
 
-  {% tab label="CLI" %}
+  {% tab label="gcloud CLI" %}
   This is an interactive command. For services like Compute Engine you can attach
     scopes to the running service at the config level. See the
     [user-managed service docs](https://docs.cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#using)
@@ -1033,7 +1056,7 @@ service account file is in the current directory, named
 
   {% /tab %}
 
-  {% tab label="CLI" %}
+  {% tab label="REST" %}
   ```bash
   access_token=$(gcloud auth application-default print-access-token)
   project_id=$(gcloud config get-value project)
@@ -1042,6 +1065,16 @@ service account file is in the current directory, named
       -H "Authorization: Bearer ${access_token}" \
       -H "x-goog-user-project: ${project_id}" \
       -d '{"uris": ["gs://bucket/object1", "gs://bucket/object2"]}'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api files register \
+    --uris '["gs://my_bucket/some_object.pdf", "gs://bucket2/object2.txt"]' \
+    --access-token "$(gcloud auth application-default print-access-token)" \
+    --user-project "$(gcloud config get-value project)"
   ```
 
   {% /tab %}
@@ -1236,6 +1269,18 @@ to 15 MB. For larger files, use the
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api generate -m gemini-3.8-flash --body '{
+    "input": [
+      {"type": "document", "uri": "https://ontheline.trincoll.edu/images/bookdown/sample-local-pdf.pdf", "mime_type": "application/pdf"},
+      {"type": "text", "text": "Summarize this file"}
+    ]
+  }'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Accessibility  {% id="accessibility" %}
@@ -1280,6 +1325,22 @@ only supports publicly accessible URLs.
 * `image/jpeg`
 * `image/png`
 * `image/webp`
+
+#### Audio file types  {% id="audio-file-types" %}
+
+* `audio/wav`
+* `audio/mp3`
+* `audio/aiff`
+* `audio/aac`
+* `audio/ogg`
+* `audio/flac`
+* `audio/mpeg`
+* `audio/m4a`
+* `audio/l16`
+* `audio/opus`
+* `audio/alaw`
+* `audio/mulaw`
+* `audio/webm`
 
 #### Video file types  {% id="video-file-types" %}
 

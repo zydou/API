@@ -367,6 +367,23 @@ See the [Gemini Credentials API reference](/api-reference/credentials) for reque
 
 {% /table %}
 
+## Gemini Decisions API  {% id="decisions" %}
+
+See the [Gemini Decisions API reference](/api-reference/decisions) for request and response details.
+
+{% table %}
+  * Method
+  * HTTP request
+
+  ---
+
+  * [`CreateDecision`](/api-reference/decisions/create-decision)
+  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/decisions`
+
+    Evaluates a batch of structured decision questions against a shared input.
+
+{% /table %}
+
 ## Generating content  {% id="generate-content" %}
 
 See the [Generating content reference](/api-reference/generate-content) for request and response details.

@@ -126,6 +126,14 @@ To start a background interaction, set the `background` parameter to `true` when
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent run "Write a guide on space exploration." -m gemini-3.8-flash \
+    --background --stream=false --jq '.id'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## How background execution works  {% id="how-background-execution-works" %}
@@ -312,6 +320,13 @@ Polling checks the interaction status periodically using non-blocking GET reques
   curl -X GET "https://generativelanguage.googleapis.com/v1beta/interactions/YOUR_INTERACTION_ID" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent status YOUR_INTERACTION_ID -o json
   ```
 
   {% /tab %}
@@ -526,6 +541,13 @@ If a network interruption disconnects a stream, streaming can resume from the la
   curl -N -X GET "https://generativelanguage.googleapis.com/v1beta/interactions/YOUR_INTERACTION_ID?stream=true&last_event_id=YOUR_LAST_EVENT_ID" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent status YOUR_INTERACTION_ID --stream --last-event-id YOUR_LAST_EVENT_ID
   ```
 
   {% /tab %}
@@ -756,6 +778,19 @@ The following examples show how to chain interactions:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  FIRST_ID=$(gemini-api agent run "Create a folder named project/ and write hello.py inside." \
+    --agent antigravity-preview-09-2026 --body '{"environment": "remote"}' \
+    --background --stream=false --jq '.id')
+  # Wait until `gemini-api agent status "$FIRST_ID" --jq '.status'` returns "completed".
+  gemini-api agent run "List all files in the project/ directory." \
+    --agent antigravity-preview-09-2026 --previous-interaction-id "$FIRST_ID" \
+    --body '{"environment": "remote"}' --background --stream=false --jq '.id'
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Cancellation and deletion  {% id="cancellation-and-deletion" %}
@@ -861,6 +896,14 @@ Control running executions and manage storage using cancel and delete requests:
   curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/interactions/YOUR_INTERACTION_ID" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20"
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api agent cancel YOUR_INTERACTION_ID
+  gemini-api agent delete-interaction YOUR_INTERACTION_ID
   ```
 
   {% /tab %}

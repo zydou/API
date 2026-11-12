@@ -165,6 +165,14 @@ This example saves the output audio from the model in a WAV file:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  # Note: tts does not send speech_metadata style annotations.
+  gemini-api tts 'Have a wonderful day!' --voice Kore --out out.wav
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 In the Python and JavaScript SDKs, you can retrieve generated audio data by
@@ -327,6 +335,15 @@ generation and an object (`{"speakers": [...]}`) for multi-speaker generation:
       }
     }
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  # Note: tts does not send per-turn speech_metadata style annotations.
+  gemini-api tts "Joe: How's it going today Jane? Jane: Not too bad, how about you? Ready to test these new voices?" \
+    --multi-speaker "Joe=Puck,Jane=Kore" --out out.wav
   ```
 
   {% /tab %}

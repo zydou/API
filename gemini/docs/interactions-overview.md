@@ -202,6 +202,13 @@ you are creating a new `Interaction` resource:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api generate "Tell me a short story about a time-traveling lighthouse."
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Server-side state management  {% id="server-side-state" %}
@@ -365,6 +372,14 @@ resend the entire chat history:
       "input": "What is my name?",
       "previous_interaction_id": "PREVIOUS_INTERACTION_ID"
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  TURN1_ID=$(gemini-api generate "Hi, my name is Phil." --stream=false --jq '.id')
+  gemini-api generate "What is my name?" --previous-interaction-id "$TURN1_ID"
   ```
 
   {% /tab %}

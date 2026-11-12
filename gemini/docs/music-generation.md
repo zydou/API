@@ -184,6 +184,15 @@ the `steps` schema.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api music "A short instrumental acoustic guitar piece." \
+    -m lyria-3-clip-preview \
+    --out music.mp3
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 You can retrieve generated music data by using the `interaction.output_audio`
@@ -303,6 +312,15 @@ using [timestamps](/docs/music-generation#timing) to define the structure.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api music "An epic cinematic orchestral piece about a journey home. Starts with a solo piano intro, builds through sweeping strings, and climaxes with a massive wall of sound." \
+    -m lyria-3.5 \
+    --out song.mp3
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Select output format  {% id="output-format" %}
@@ -416,6 +434,16 @@ By default, the Lyria 3.5 models generate audio in **MP3** format. For Lyria
           "type": "audio"
       }
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api music "A beautiful piano melody." \
+    -m lyria-3.5 \
+    --body '{"response_format":{"mime_type":"audio/wav"}}' \
+    --out output.wav
   ```
 
   {% /tab %}
@@ -1107,6 +1135,31 @@ structure:
       "model": "lyria-3.5",
       "input": "Create a dreamy indie pop song with the following lyrics: ..."
     }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  cat > lyrics.txt <<'EOF'
+  Create a dreamy indie pop song with the following lyrics:
+  [Verse 1]
+  Walking through the neon glow,
+  city lights reflect below,
+  every shadow tells a story,
+  every corner, fading glory.
+  [Chorus]
+  We are the echoes in the night,
+  burning brighter than the light,
+  hold on tight, don't let me go,
+  we are the echoes down below.
+  [Verse 2]
+  Footsteps lost on empty streets,
+  rhythms sync to heartbeats,
+  whispers carried by the breeze,
+  dancing through the autumn leaves.
+  EOF
+  gemini-api music -f lyrics.txt --out song.mp3
   ```
 
   {% /tab %}

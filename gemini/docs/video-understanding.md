@@ -300,6 +300,15 @@ summarize the video.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
+  gemini-api analyze "Summarize this video. Then create a quiz with an answer key based on the information in this video." \
+    -i "$FILE"
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 To optimize token efficiency and performance, consider using
@@ -514,6 +523,13 @@ Here's an example of providing inline video data:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api analyze "Please summarize the video in 3 sentences." -i /path/to/your/video.mp4
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Pass YouTube URLs  {% id="youtube" %}
@@ -671,6 +687,14 @@ follows:
         }
       ]
     }' 2> /dev/null
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api analyze "Please summarize the video in 3 sentences." \
+    -i "https://www.youtube.com/watch?v=9hE5-98ZeCg"
   ```
 
   {% /tab %}
@@ -838,6 +862,18 @@ the [background execution](/docs/background-execution) guide.
   done
   
   echo "$interaction" | jq '.'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  FILE=$(gemini-api files upload path/to/lecture.mp4 --wait)
+  ID=$(gemini-api agent run -m gemini-3.8-flash --background --stream=false --jq '.id' --body '{"input": [
+    {"type": "video", "uri": "'"$FILE"'", "processing": "agentic"},
+    {"type": "text", "text": "What are the three main arguments presented?"}
+  ]}')
+  gemini-api agent status "$ID" --stream
   ```
 
   {% /tab %}
@@ -1248,6 +1284,18 @@ You can clip video by setting `start_offset` and `end_offset` in the `processing
         {"type": "text", "text": "Summarize this section of the video."}
       ]
     }' 2> /dev/null
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
+  gemini-api generate -m gemini-3.8-flash --body '{"input": [
+    {"type": "video", "uri": "'"$FILE"'",
+     "processing": {"type": "static", "start_offset": "1200s", "end_offset": "1500s"}},
+    {"type": "text", "text": "Summarize this section of the video."}
+  ]}'
   ```
 
   {% /tab %}

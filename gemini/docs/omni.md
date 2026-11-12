@@ -165,6 +165,15 @@ camera movement, lighting and mood for best results.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "A marble rolling fast on a chain reaction style track, continuous smooth shot." \
+    -m gemini-omni-1.2-flash \
+    --out marble.mp4
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 {% video id="6DRkXO9nM7g" title=Watch video (Reference) /%}
@@ -362,6 +371,16 @@ is the default.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "A futuristic city with neon lights and flying cars, cyberpunk style" \
+    -m gemini-omni-1.2-flash \
+    --aspect-ratio 9:16 \
+    --out example.mp4
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ### Output resolution  {% id="output-resolution" %}
@@ -526,6 +545,16 @@ parameter in `response_format`. The default resolution is 720p.
      "resolution": "1080p"
    }
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "A drone shot of a mountain landscape at sunrise." \
+    -m gemini-omni-1.2-flash \
+    --resolution 1080p \
+    --out hires.mp4
   ```
 
   {% /tab %}
@@ -706,6 +735,16 @@ duration over 15 seconds returns an invalid argument error.
      "duration": "15s"
    }
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "A single unbroken tracking shot following a paper airplane gliding through a bustling library." \
+    -m gemini-omni-1.2-flash \
+    --body '{"response_format":{"duration":"15s"}}' \
+    --out library_flight.mp4
   ```
 
   {% /tab %}
@@ -901,6 +940,16 @@ To generate a realistic video of the drawing.
      {"type": "text", "text": "turn this into realistic footage, using the drawing only as a guide for movement, do not show the drawing in the final video"}
    ]
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "turn this into realistic footage, using the drawing only as a guide for movement, do not show the drawing in the final video" \
+    -m gemini-omni-1.2-flash \
+    -i drawing.jpg \
+    --out clownfish.mp4
   ```
 
   {% /tab %}
@@ -1132,6 +1181,17 @@ ending frame.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "A smooth cinematic transition from a lush green forest at sunrise to a snowy forest under a starry night sky." \
+    -m gemini-omni-1.2-flash \
+    -i first_frame.jpg \
+    -i last_frame.jpg \
+    --out interpolation.mp4
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 {% video src="https://storage.googleapis.com/generativeai-downloads/videos/omni_keyframe_interpolation.mp4" type="video/mp4" /%}
@@ -1332,6 +1392,17 @@ the yarn.
      {"type": "text", "text": "A cat playfully batting at a ball of yarn."}
    ]
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "A cat playfully batting at a ball of yarn." \
+    -m gemini-omni-1.2-flash \
+    -i cat.png \
+    -i yarn.png \
+    --out cat.mp4
   ```
 
   {% /tab %}
@@ -1578,6 +1649,17 @@ to video example.
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  gemini-api video "turn this into realistic footage, using the drawing only as a guide for movement, do not show the drawing in the final video" \
+    -m gemini-omni-1.2-flash \
+    -i drawing.jpg \
+    --body '{"generation_config":{"video_config":{"task":"image_to_video"}}}' \
+    --out example.mp4
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Stateful video editing  {% id="stateful-video-editing" %}
@@ -1756,6 +1838,14 @@ The following example demonstrates how to generate a first video then edit it:
    "previous_interaction_id": "'"$PREVIOUS_ID"'",
    "input": "Make the violin invisible."
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  ID=$(gemini-api video "A woman playing violin outdoors." -m gemini-omni-1.2-flash --out violin.mp4 --jq '.response_id')
+  gemini-api video "Make the violin invisible." -m gemini-omni-1.2-flash --previous-interaction-id "$ID" --out example.mp4
   ```
 
   {% /tab %}
@@ -2038,6 +2128,17 @@ The following example shows how to edit the following original video:
     "response_format": { "type": "video" }
   }
   EOF
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  VIDEO=$(gemini-api files upload Video.mp4 --wait)
+  gemini-api video "When the person touches the mirror, make the mirror ripple beautifully like liquid, and the person's arm turns into reflective mirror material" \
+    -m gemini-omni-1.2-flash \
+    -i "$VIDEO" \
+    --out example.mp4
   ```
 
   {% /tab %}
@@ -2544,6 +2645,14 @@ You can extend:
 
   {% /tab %}
 
+  {% tab label="CLI" %}
+  ```bash
+  VIDEO=$(gemini-api files upload my_video.mp4 --wait)
+  gemini-api video "Continue the scene." -m gemini-omni-1.2-flash -i "$VIDEO" --out extended.mp4
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 {% video src="https://storage.googleapis.com/generativeai-downloads/videos/omni_scene_extension_base.mp4" type="video/mp4" /%}
@@ -2756,6 +2865,19 @@ introduce new characters or elements into the extended video:
      {"type": "text", "text": "Extend this video: have the character shown in the reference image enter the scene and wave."}
    ]
   }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="CLI" %}
+  ```bash
+  VIDEO=$(gemini-api files upload my_video.mp4 --wait)
+  IMAGE=$(gemini-api files upload character.png --wait)
+  gemini-api video "Extend this video: have the character shown in the reference image enter the scene and wave." \
+    -m gemini-omni-1.2-flash \
+    -i "$VIDEO" \
+    -i "$IMAGE" \
+    --out extended_with_character.mp4
   ```
 
   {% /tab %}
