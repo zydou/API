@@ -51,7 +51,7 @@ Lists all Agents.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   response = client.agents.list()
   for agent in response.agents or []:
     print(agent.id)
@@ -63,7 +63,7 @@ Lists all Agents.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const agents = await ai.agents.list();
   for (const agent of agents.agents ?? []) {
     console.log(agent.id);
@@ -77,9 +77,11 @@ Lists all Agents.
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.gaos.models.agents.AgentListResponse;
   import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.operations.ListAgentsResponse;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   ListAgentsResponse response = client.agents.list().call();
   List<Agent> agents =
       response.agentListResponse().flatMap(AgentListResponse::agents).orElse(List.of());
@@ -104,7 +106,9 @@ Lists all Agents.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

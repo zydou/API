@@ -66,7 +66,7 @@ Lists environments.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   response = client.environments.list()
   for environment in response.environments or []:
     print(environment.id)
@@ -78,7 +78,7 @@ Lists environments.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const response = await ai.environments.list();
   for (const env of response.environments ?? []) {
     console.log(env.id);
@@ -91,9 +91,11 @@ Lists environments.
   ```java
   import com.google.genai.Client;
   import com.google.genai.gaos.models.environments.Environment;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.operations.ListEnvironmentsResponse;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   ListEnvironmentsResponse response = client.environments.listEnvironmentsDirect();
   for (com.google.genai.gaos.models.environments.Environment env :
       response.listEnvironmentsResponse().flatMap(res -> res.environments()).orElse(List.of())) {
@@ -117,7 +119,9 @@ Lists environments.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

@@ -43,7 +43,7 @@ Deletes an environment.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   
   client.environments.delete(id=created.id)
@@ -56,7 +56,7 @@ Deletes an environment.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   
   
   await ai.environments.delete(created.id);
@@ -69,8 +69,10 @@ Deletes an environment.
   ```java
   import com.google.genai.Client;
   import com.google.genai.gaos.models.environments.Environment;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   
   client.environments.deleteEnvironment(envId);
@@ -94,7 +96,9 @@ Deletes an environment.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

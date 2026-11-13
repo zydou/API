@@ -377,6 +377,7 @@ guide](/docs/model-tuning) for details.
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 
@@ -2658,7 +2659,7 @@ guide](/docs/model-tuning) for details.
   from google import genai
   from google.genai import types
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   document = client.files.upload(file=media / "a11.txt")
   model_name = "gemini-3.8-flash"
   
@@ -2685,7 +2686,10 @@ guide](/docs/model-tuning) for details.
   ```javascript
   // Make sure to include the following import:
   // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
+  const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    apiVersion: 'v1beta',
+  });
   const filePath = path.join(media, 'a11.txt');
   const document = await ai.files.upload({
     file: filePath,
@@ -2721,8 +2725,9 @@ guide](/docs/model-tuning) for details.
   ```go
   ctx := context.Background()
   client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:  os.Getenv("GEMINI_API_KEY"),
-      Backend: genai.BackendGeminiAPI,
+      APIKey:      os.Getenv("GEMINI_API_KEY"),
+      Backend:     genai.BackendGeminiAPI,
+      HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
   })
   if err != nil {
       log.Fatal(err)

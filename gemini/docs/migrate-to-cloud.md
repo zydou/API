@@ -50,7 +50,7 @@ services through the `google-genai` library (`>= 2.3.0`). See the
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Explain how AI works in a few words",
   )
   print(interaction.output_text)
@@ -67,7 +67,7 @@ services through the `google-genai` library (`>= 2.3.0`). See the
   )
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Explain how AI works in a few words",
   )
   print(interaction.output_text)
@@ -92,7 +92,7 @@ services through the `@google/genai` library (`>= 2.3.0`). See the
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Explain how AI works in a few words",
   });
   console.log(interaction.output_text);
@@ -111,7 +111,7 @@ services through the `@google/genai` library (`>= 2.3.0`). See the
   });
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Explain how AI works in a few words",
   });
   console.log(interaction.output_text);
@@ -143,7 +143,7 @@ services through the `google-genai` library. See the
   client = genai.Client()
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash", contents="Explain how AI works in a few words"
+      model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
   )
   print(response.text)
   ```
@@ -161,7 +161,7 @@ services through the `google-genai` library. See the
   )
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash", contents="Explain how AI works in a few words"
+      model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
   )
   print(response.text)
   ```
@@ -189,7 +189,7 @@ for instructions on how to install `@google/genai`.
   
   async function main() {
     const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       contents: "Explain how AI works in a few words",
     });
     console.log(response.text);
@@ -213,7 +213,7 @@ for instructions on how to install `@google/genai`.
   
    async function main() {
      const response = await ai.models.generateContent({
-       model: "gemini-3.8-flash",
+       model: "gemini-4-hydrogen",
        contents: "Explain how AI works in a few words",
      });
      console.log(response.text);
@@ -259,7 +259,7 @@ services through `google.golang.org/genai` library. See
     }
   
     // Call the GenerateContent method.
-    result, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", genai.Text("Tell me about New York?"), nil)
+    result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
   
   }
   ```
@@ -294,7 +294,7 @@ services through `google.golang.org/genai` library. See
     })
   
     // Call the GenerateContent method.
-    result, err := client.Models.GenerateContent(ctx, "gemini-3.8-flash", genai.Text("Tell me about New York?"), nil)
+    result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
   
   }
   ```

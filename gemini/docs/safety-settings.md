@@ -36,7 +36,7 @@ probability of being hate speech:
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Some potentially unsafe prompt.",
       safety_settings=[
           {
@@ -59,7 +59,7 @@ probability of being hate speech:
   
   async function main() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Some potentially unsafe prompt.",
       safety_settings: [
         {
@@ -99,7 +99,7 @@ probability of being hate speech:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Some potentially unsafe prompt."))
           .safetySettings(List.of(hateSpeechSafety))
           .build();
@@ -135,7 +135,7 @@ probability of being hate speech:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Some potentially unsafe prompt."),
               SafetySettings: []interactions.SafetySetting{
                   {
@@ -164,7 +164,7 @@ probability of being hate speech:
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Some potentially unsafe prompt.",
       "safety_settings": [
         {"type": "hate_speech", "threshold": "block_low_and_above"}

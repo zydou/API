@@ -630,7 +630,7 @@ or Cloud Storage.
       base_agent="antigravity-preview-09-2026",
       agent_config={
           "type": "antigravity",
-          "model": "gemini-3.8-flash",
+          "model": "gemini-4-hydrogen",
       },
       system_instruction="You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
       base_environment={
@@ -662,7 +662,7 @@ or Cloud Storage.
       base_agent: "antigravity-preview-09-2026",
       agent_config: {
           type: "antigravity",
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
       },
       system_instruction: "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
       base_environment: {
@@ -722,7 +722,7 @@ or Cloud Storage.
       .baseAgent("antigravity-preview-09-2026")
       .agentConfig(AgentConfig.of(
           AntigravityAgentConfig.builder()
-              .model("gemini-3.8-flash")
+              .model("gemini-4-hydrogen")
               .build()
       ))
       .systemInstruction("You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.")
@@ -777,7 +777,7 @@ or Cloud Storage.
               ID:        genai.Ptr("fibonacci-analyst"),
               BaseAgent: genai.Ptr("antigravity-preview-09-2026"),
               AgentConfig: genai.Ptr(agents.NewAgentConfig(interactions.AntigravityAgentConfig{
-                  Model: genai.Ptr("gemini-3.8-flash"),
+                  Model: genai.Ptr("gemini-4-hydrogen"),
               })),
               SystemInstruction: genai.Ptr("You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports."),
               BaseEnvironment:   genai.Ptr(agents.NewBaseEnvironment(env)),
@@ -803,7 +803,7 @@ or Cloud Storage.
       "base_agent": "antigravity-preview-09-2026",
       "agent_config": {
           "type": "antigravity",
-          "model": "gemini-3.8-flash"
+          "model": "gemini-4-hydrogen"
       },
       "system_instruction": "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
       "base_environment": {

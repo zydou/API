@@ -34,7 +34,7 @@ complex diagram and low resolution for a simple contextual image.
   myfile = client.files.upload(file="path/to/image.jpg")
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": "Describe this image:"},
           {
@@ -63,7 +63,7 @@ complex diagram and low resolution for a simple contextual image.
     });
   
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: [
         { type: "text", text: "Describe this image:" },
         {
@@ -110,7 +110,7 @@ complex diagram and low resolution for a simple contextual image.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -150,7 +150,7 @@ complex diagram and low resolution for a simple contextual image.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.TextContent{
                       Text: "Describe the details in this high-resolution image.",
@@ -182,7 +182,7 @@ complex diagram and low resolution for a simple contextual image.
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {"type": "text", "text": "Describe this image:"},
         {

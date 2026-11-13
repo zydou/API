@@ -104,7 +104,7 @@ followed by prebuilt system voices from Google's voice catalog.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   response = client.voices.list()
   for voice in response.voices or []:
     print(voice.id, voice.display_name)
@@ -116,7 +116,7 @@ followed by prebuilt system voices from Google's voice catalog.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const response = await ai.voices.list();
   for (const voice of response.voices ?? []) {
     console.log(voice.id, voice.display_name);
@@ -139,7 +139,9 @@ followed by prebuilt system voices from Google's voice catalog.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

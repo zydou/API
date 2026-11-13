@@ -1095,7 +1095,7 @@ cron schedule.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   trigger = client.triggers.create(
       schedule="0 9 * * *",
       time_zone="America/New_York",
@@ -1114,7 +1114,7 @@ cron schedule.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const trigger = await ai.triggers.create({
     schedule: '0 9 * * *',
     time_zone: 'America/New_York',
@@ -1136,11 +1136,13 @@ cron schedule.
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
   import com.google.genai.gaos.models.operations.CreateTriggerResponse;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.triggers.Trigger;
   import com.google.genai.gaos.models.triggers.TriggerCreateParams;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   CreateAgentInteraction interaction =
       CreateAgentInteraction.builder()
           .agent(AgentOption.of("antigravity-preview-09-2026"))

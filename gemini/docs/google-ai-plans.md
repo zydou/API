@@ -29,7 +29,7 @@ experience before you transition to production with Cloud Billing.
 
 | Plan | AI Studio usage | Model access and benefits |
 | :--- | :--- | :--- |
-| **Free** | Modest quota | Basic limits and access, with the option to upgrade for more. |
+| **Free** | Modest quota | Basic limits and access, including [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), with the option to upgrade for more. |
 | **AI Pro** | Higher quota | Access to premium models like [Gemini 4 Argon](/docs/models/gemini-4-argon), Gemini Pro, [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1), and [Lyria 3.5](/docs/models/lyria-3.5). |
 | **AI Ultra** | Highest quota | Highest limits for prototyping, development, and advanced frontier models like [Gemini 4 Carbon](/docs/models/gemini-4-carbon) and [Gemini 4 Argon](/docs/models/gemini-4-argon). |
 
@@ -59,7 +59,7 @@ eligible) or a Google Cloud project with Gemini API keys.
 *   **AI Studio UI only:** Google AI plan benefits for developer usage apply only within the Google AI Studio web interface. Google bills and manages Gemini API usage (such as using API keys or external applications) separately. You can, however, use your subscription across other Google products (see [Google AI Plans](https://one.google.com/about/google-ai-plans/)).
 *   **Different from API billing:** Google AI plans for AI Studio are separate from [Gemini API usage tiers](/docs/billing), which cover development and production API usage.
 *   **Google One credits:** [Google One AI credits](https://support.google.com/googleone/answer/16287445) are a separate credit system that isn't supported within AI Studio and don't overlap with Google Cloud credits.
-*   **Gemini 4 access:** [Gemini 4 Carbon](/docs/models/gemini-4-carbon) requires an AI Ultra plan in AI Studio (not available on the Free or AI Pro plans). [Gemini 4 Argon](/docs/models/gemini-4-argon) is available on AI Pro and AI Ultra (not available on the Free plan).
+*   **Gemini 4 access:** [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) is available on all plans, including the Free plan. [Gemini 4 Carbon](/docs/models/gemini-4-carbon) requires an AI Ultra plan in AI Studio (not available on the Free or AI Pro plans). [Gemini 4 Argon](/docs/models/gemini-4-argon) is available on AI Pro and AI Ultra (not available on the Free plan).
 *   **Agent access:** Google AI plans don't include access to agents like Deep Research or Antigravity Preview. These features require a [paid API key](/docs/billing#setup-billing).
 
 ## What's next  {% id="whats-next" %}

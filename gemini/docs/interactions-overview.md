@@ -101,7 +101,7 @@ you are creating a new `Interaction` resource:
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Tell me a short story about a time-traveling lighthouse."
   )
   
@@ -117,7 +117,7 @@ you are creating a new `Interaction` resource:
   const client = new GoogleGenAI();
   
   const interaction = await client.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Tell me a short story about a time-traveling lighthouse.",
   });
   
@@ -139,7 +139,7 @@ you are creating a new `Interaction` resource:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Tell me a short story about a time-traveling lighthouse."))
           .build();
   
@@ -174,7 +174,7 @@ you are creating a new `Interaction` resource:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse."),
           }),
       })
@@ -195,7 +195,7 @@ you are creating a new `Interaction` resource:
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Tell me a short story about a time-traveling lighthouse."
     }'
   ```
@@ -227,13 +227,13 @@ resend the entire chat history:
   
   # 1. First turn
   turn1 = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Hi, my name is Phil."
   )
   
   # 2. Second turn (chained using previous_interaction_id)
   turn2 = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What is my name?",
       previous_interaction_id=turn1.id
   )
@@ -251,13 +251,13 @@ resend the entire chat history:
   
   // 1. First turn
   const turn1 = await client.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Hi, my name is Phil.",
   });
   
   // 2. Second turn (chained using previous_interaction_id)
   const turn2 = await client.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "What is my name?",
     previous_interaction_id: turn1.id,
   });
@@ -285,7 +285,7 @@ resend the entire chat history:
           .create(
               CreateInteractionRequestBody.of(
                   CreateModelInteraction.builder()
-                      .model(Model.of("gemini-3.8-flash"))
+                      .model(Model.of("gemini-4-hydrogen"))
                       .input(InteractionsInput.of("Hi, my name is Phil."))
                       .build()))
           .interaction()
@@ -298,7 +298,7 @@ resend the entire chat history:
           .create(
               CreateInteractionRequestBody.of(
                   CreateModelInteraction.builder()
-                      .model(Model.of("gemini-3.8-flash"))
+                      .model(Model.of("gemini-4-hydrogen"))
                       .input(InteractionsInput.of("What is my name?"))
                       .previousInteractionId(turn1.id().get())
                       .build()))
@@ -334,7 +334,7 @@ resend the entire chat history:
       // 1. First turn
       turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Hi, my name is Phil."),
           }),
       })
@@ -345,7 +345,7 @@ resend the entire chat history:
       // 2. Second turn (chained using PreviousInteractionID)
       turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-3.8-flash"),
+              Model:                 interactions.Model("gemini-4-hydrogen"),
               Input:                 interactions.NewInteractionsInput("What is my name?"),
               PreviousInteractionID: turn1.Interaction.ID,
           }),
@@ -368,7 +368,7 @@ resend the entire chat history:
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "What is my name?",
       "previous_interaction_id": "PREVIOUS_INTERACTION_ID"
     }'
@@ -458,6 +458,7 @@ guide](/docs/logs-datasets) for more.
 | :--- | :--- | :--- |
 | Gemini 4 Carbon | Model | `gemini-4-carbon` |
 | Gemini 4 Argon | Model | `gemini-4-argon` |
+| Gemini 4 Hydrogen | Model | `gemini-4-hydrogen` |
 | Gemini 3.8 Flash | Model | `gemini-3.8-flash` |
 | Gemini 3.6 Flash | Model | `gemini-3.6-flash` |
 | Gemini 3.1 Pro Preview | Model | `gemini-3.1-pro-preview` |

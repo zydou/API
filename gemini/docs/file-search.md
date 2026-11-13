@@ -59,7 +59,7 @@ This example shows how to directly upload a file to the
       operation = client.operations.get(operation)
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Can you tell me about [insert question]",
       tools=[{
           "type": "file_search",
@@ -109,7 +109,7 @@ This example shows how to directly upload a file to the
     }
   
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Can you tell me about [insert question]",
       tools: [{
         type: "file_search",
@@ -184,7 +184,7 @@ This example shows how to directly upload a file to the
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Can you tell me about [insert question]"))
           .tools(
               Arrays.asList(
@@ -280,7 +280,7 @@ This example shows how to directly upload a file to the
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -361,7 +361,7 @@ Alternatively, you can upload an existing file and [import it to your file searc
       operation = client.operations.get(operation)
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Can you tell me about [insert question]",
       tools=[{
           "type": "file_search",
@@ -408,7 +408,7 @@ Alternatively, you can upload an existing file and [import it to your file searc
     }
   
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Can you tell me about [insert question]",
       tools: [{
         type: "file_search",
@@ -476,7 +476,7 @@ Alternatively, you can upload an existing file and [import it to your file searc
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Can you tell me about [insert question]"))
           .tools(
               Arrays.asList(
@@ -560,7 +560,7 @@ Alternatively, you can upload an existing file and [import it to your file searc
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -1184,7 +1184,7 @@ to search only a subset of them.
   {% tab label="Python" %}
   ```python
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Tell me about the book 'I, Claudius'",
       tools=[{
           "type": "file_search",
@@ -1205,7 +1205,7 @@ to search only a subset of them.
   {% tab label="JavaScript" %}
   ```javascript
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Tell me about the book 'I, Claudius'",
     tools: [{
       type: "file_search",
@@ -1246,7 +1246,7 @@ to search only a subset of them.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Tell me about the book 'I, Claudius'"))
           .tools(
               Arrays.asList(
@@ -1302,7 +1302,7 @@ to search only a subset of them.
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Tell me about the book 'I, Claudius'"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -1339,7 +1339,7 @@ to search only a subset of them.
       -H "Api-Revision: 2026-05-20" \
       -X POST \
       -d '{
-              "model": "gemini-3.8-flash",
+              "model": "gemini-4-hydrogen",
               "input": [{"type": "text", "text": "Tell me about the book I, Claudius"}],
               "tools": [{
                   "type": "file_search",
@@ -1523,7 +1523,7 @@ the `model_output` step's `content` blocks of the response.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Can you tell me about [insert question]"))
           .tools(
               Arrays.asList(
@@ -1580,7 +1580,7 @@ the `model_output` step's `content` blocks of the response.
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -1674,7 +1674,7 @@ You can access this information through the `page_number` attribute of a
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Can you tell me about [insert question]"))
           .tools(
               Arrays.asList(
@@ -1738,7 +1738,7 @@ You can access this information through the `page_number` attribute of a
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -1862,7 +1862,7 @@ download the media:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Can you tell me about [insert question]"))
           .tools(
               Arrays.asList(
@@ -1928,7 +1928,7 @@ download the media:
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Can you tell me about [insert question]"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -1988,7 +1988,7 @@ documents to your application logic. Each citation annotation of type
   {% tab label="Python" %}
   ```python
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Tell me about [insert question]",
       tools=[{
           "type": "file_search",
@@ -2009,7 +2009,7 @@ documents to your application logic. Each citation annotation of type
   {% tab label="JavaScript" %}
   ```javascript
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Tell me about [insert question]",
     tools: [{
       type: "file_search",
@@ -2052,7 +2052,7 @@ documents to your application logic. Each citation annotation of type
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Tell me about [insert question]"))
           .tools(
               Arrays.asList(
@@ -2111,7 +2111,7 @@ documents to your application logic. Each citation annotation of type
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Tell me about [insert question]"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -2149,7 +2149,7 @@ documents to your application logic. Each citation annotation of type
     -H "Api-Revision: 2026-05-20" \
     -X POST \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Tell me about [insert question]",
       "tools": [{
         "type": "file_search",
@@ -2208,7 +2208,7 @@ Starting with Gemini 3 models, you can combine file search tool with
       currency: str = Field(description="The currency of amount.")
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What is the minimum hourly wage in Tokyo right now?",
       tools=[{
           "type": "file_search",
@@ -2243,7 +2243,7 @@ Starting with Gemini 3 models, you can combine file search tool with
   
   async function run() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "What is the minimum hourly wage in Tokyo right now?",
       tools: [{
         type: "file_search",
@@ -2311,7 +2311,7 @@ Starting with Gemini 3 models, you can combine file search tool with
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What is the minimum hourly wage in Tokyo right now?"))
           .tools(
               Arrays.asList(
@@ -2375,7 +2375,7 @@ Starting with Gemini 3 models, you can combine file search tool with
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("What is the minimum hourly wage in Tokyo right now?"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.FileSearch{
@@ -2404,7 +2404,7 @@ Starting with Gemini 3 models, you can combine file search tool with
     -H "Api-Revision: 2026-05-20" \
     -X POST \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "What is the minimum hourly wage in Tokyo right now?",
       "tools": [{
         "type": "file_search",
@@ -2437,6 +2437,7 @@ The following models support File Search:
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
+| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |

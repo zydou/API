@@ -1813,7 +1813,7 @@ Updates CachedContent resource (only expiration is updatable).
   from google.genai import types
   import datetime
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   document = client.files.upload(file=media / "a11.txt")
   model_name = "gemini-3.8-flash"
   
@@ -1854,7 +1854,10 @@ Updates CachedContent resource (only expiration is updatable).
   ```javascript
   // Make sure to include the following import:
   // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
+  const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    apiVersion: 'v1beta',
+  });
   const filePath = path.join(media, 'a11.txt');
   const document = await ai.files.upload({
     file: filePath,
@@ -1900,8 +1903,9 @@ Updates CachedContent resource (only expiration is updatable).
   ```go
   ctx := context.Background()
   client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:  os.Getenv("GEMINI_API_KEY"),
-      Backend: genai.BackendGeminiAPI,
+      APIKey:      os.Getenv("GEMINI_API_KEY"),
+      Backend:     genai.BackendGeminiAPI,
+      HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
   })
   if err != nil {
       log.Fatal(err)

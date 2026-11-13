@@ -31,7 +31,7 @@ input types and limits.
   
   prompt = "Summarize this document"
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": prompt},
           {"type": "document", "data": base64.b64encode(filepath.read_bytes()).decode('utf-8'), "mime_type": "application/pdf"}
@@ -54,7 +54,7 @@ input types and limits.
       const filePath = 'my_local_file.pdf';
   
       const interaction = await client.interactions.create({
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
           input: [
               { type: "text", text: prompt },
               {
@@ -108,7 +108,7 @@ input types and limits.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -152,7 +152,7 @@ input types and limits.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.TextContent{
                       Text: prompt,
@@ -185,7 +185,7 @@ input types and limits.
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {"type": "text", "text": "Summarize this document"},
         {
@@ -201,7 +201,7 @@ input types and limits.
 
   {% tab label="CLI" %}
   ```bash
-  gemini-api analyze -m gemini-3.8-flash -i my_local_file.pdf "Summarize this document"
+  gemini-api analyze -m gemini-4-hydrogen -i my_local_file.pdf "Summarize this document"
   ```
 
   {% /tab %}
@@ -280,7 +280,7 @@ input.
   prompt = "Summarize this document"
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "document", "data": base64.b64encode(doc_data).decode('utf-8'), "mime_type": "application/pdf"},
           {"type": "text", "text": prompt}
@@ -304,7 +304,7 @@ input.
         .then((response) => response.arrayBuffer());
   
       const interaction = await client.interactions.create({
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
           input: [
               { type: "text", text: prompt },
               {
@@ -363,7 +363,7 @@ input.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -414,7 +414,7 @@ input.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.DocumentContent{
                       Data:     genai.Ptr(base64Pdf),
@@ -459,7 +459,7 @@ input.
     # Create JSON payload file
     cat <payload.json
   {
-    "model": "gemini-3.8-flash",
+    "model": "gemini-4-hydrogen",
     "input": [
       {"type": "document", "data": "${ENCODED_PDF}", "mime_type": "application/pdf"},
       {"type": "text", "text": "${PROMPT}"}
@@ -485,7 +485,7 @@ input.
   {% tab label="CLI" %}
   ```bash
   curl -sL -o base64_pdf.pdf "https://discovery.ucl.ac.uk/id/eprint/10089234/1/343019_3_art_0_py4t4l_convrt.pdf"
-  gemini-api analyze -m gemini-3.8-flash -i base64_pdf.pdf "Summarize this document"
+  gemini-api analyze -m gemini-4-hydrogen -i base64_pdf.pdf "Summarize this document"
   ```
 
   {% /tab %}
@@ -513,7 +513,7 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
   prompt = "Summarize this document"
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": prompt},
           {"type": "document", "uri": doc_file.uri, "mime_type": doc_file.mime_type}
@@ -540,7 +540,7 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
     });
   
     const interaction = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: [
           { type: "text", text: prompt },
           { type: "document", uri: myfile.uri, mime_type: myfile.mimeType }
@@ -591,7 +591,7 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -634,7 +634,7 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.TextContent{
                       Text: prompt,
@@ -695,7 +695,7 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
       -H 'Content-Type: application/json' \
       -H "Api-Revision: 2026-05-20" \
       -d '{
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "input": [
           {"type": "text", "text": "Summarize this document"},
           {"type": "document", "uri": '$file_uri', "mime_type": "'${MIME_TYPE}'"}
@@ -708,7 +708,7 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
   {% tab label="CLI" %}
   ```bash
   FILE=$(gemini-api files upload path/to/your/sample.pdf --wait)
-  gemini-api analyze -m gemini-3.8-flash -i "$FILE" "Summarize this document"
+  gemini-api analyze -m gemini-4-hydrogen -i "$FILE" "Summarize this document"
   ```
 
   {% /tab %}
@@ -931,7 +931,7 @@ service account file is in the current directory, named
   for f in registered_gcs_files.files:
     print(f.name)
     interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
         {"type": "text", "text": prompt},
         {"type": "document", "uri": f.uri, "mime_type": f.mime_type}
@@ -958,7 +958,7 @@ service account file is in the current directory, named
       for (const file of registeredGcsFiles.files || []) {
           console.log(file.name);
           const interaction = await ai.interactions.create({
-              model: "gemini-3.8-flash",
+              model: "gemini-4-hydrogen",
               input: [
                   { type: "text", text: prompt },
                   { type: "document", uri: file.uri, mime_type: file.mimeType }
@@ -1023,7 +1023,7 @@ service account file is in the current directory, named
   
     CreateModelInteraction params =
         CreateModelInteraction.builder()
-            .model(Model.of("gemini-3.8-flash"))
+            .model(Model.of("gemini-4-hydrogen"))
             .input(InteractionsInput.ofContent(Arrays.asList(textContent, docContent)))
             .build();
   
@@ -1105,7 +1105,7 @@ to 15 MB. For larger files, use the
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "document", "uri": uri, "mime_type": "application/pdf"},
           {"type": "text", "text": prompt}
@@ -1147,7 +1147,7 @@ to 15 MB. For larger files, use the
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -1199,7 +1199,7 @@ to 15 MB. For larger files, use the
           fmt.Println(f.Name)
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput([]interactions.Content{
                       interactions.NewContent(interactions.TextContent{
                           Text: prompt,
@@ -1233,7 +1233,7 @@ to 15 MB. For larger files, use the
   
   async function main() {
     const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: [
         { type: "document", uri: uri, mime_type: "application/pdf" },
         { type: "text", text: "summarize this file" }
@@ -1255,7 +1255,7 @@ to 15 MB. For larger files, use the
         -H 'Content-Type: application/json' \
         -H "Api-Revision: 2026-05-20" \
         -d '{
-            "model": "gemini-3.8-flash",
+            "model": "gemini-4-hydrogen",
             "input": [
               {"type": "text", "text": "Summarize this pdf"},
               {
@@ -1271,7 +1271,7 @@ to 15 MB. For larger files, use the
 
   {% tab label="CLI" %}
   ```bash
-  gemini-api generate -m gemini-3.8-flash --body '{
+  gemini-api generate -m gemini-4-hydrogen --body '{
     "input": [
       {"type": "document", "uri": "https://ontheline.trincoll.edu/images/bookdown/sample-local-pdf.pdf", "mime_type": "application/pdf"},
       {"type": "text", "text": "Summarize this file"}

@@ -461,7 +461,7 @@ Creates a new Agent (Typed version for SDK).
   import uuid
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   agent = client.agents.create(
       id=f"research-assistant-{uuid.uuid4().hex[:8]}",
       base_agent="antigravity-preview-09-2026",
@@ -479,7 +479,7 @@ Creates a new Agent (Typed version for SDK).
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const agentId = `research-assistant-${crypto.randomUUID().slice(0, 8)}`;
   const agent = await ai.agents.create({
     id: agentId,
@@ -504,8 +504,10 @@ Creates a new Agent (Typed version for SDK).
   import com.google.genai.Client;
   import com.google.genai.gaos.models.operations.CreateAgentResponse;
   import com.google.genai.gaos.models.interactions.GoogleSearch;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String agentId = "research-assistant-" + UUID.randomUUID().toString().substring(0, 8);
   Agent agent =
       Agent.builder()
@@ -539,7 +541,9 @@ Creates a new Agent (Typed version for SDK).
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }
@@ -611,7 +615,7 @@ Creates a new Agent (Typed version for SDK).
   import uuid
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   agent = client.agents.create(
       id=f"data-analyst-{uuid.uuid4().hex[:8]}",
       base_agent="antigravity-preview-09-2026",
@@ -647,7 +651,7 @@ Creates a new Agent (Typed version for SDK).
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const agentId = `data-analyst-${crypto.randomUUID().slice(0, 8)}`;
   const agent = await ai.agents.create({
     id: agentId,
@@ -683,10 +687,12 @@ Creates a new Agent (Typed version for SDK).
   import com.google.genai.Client;
   import com.google.genai.gaos.models.operations.CreateAgentResponse;
   import com.google.genai.gaos.models.environments.Environment;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Source;
   import com.google.genai.gaos.models.interactions.SourceType;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String agentId = "data-analyst-" + UUID.randomUUID().toString().substring(0, 8);
   com.google.genai.gaos.models.interactions.Environment env =
       com.google.genai.gaos.models.interactions.Environment.builder()
@@ -736,7 +742,9 @@ Creates a new Agent (Typed version for SDK).
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }
@@ -817,7 +825,7 @@ Creates a new Agent (Typed version for SDK).
   import uuid
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   # Step 1: Set up the environment interactively.
   interaction = client.interactions.create(
@@ -846,7 +854,7 @@ Creates a new Agent (Typed version for SDK).
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   
   // Step 1: Set up the environment interactively.
   const interaction = await ai.interactions.create({
@@ -880,11 +888,13 @@ Creates a new Agent (Typed version for SDK).
   import com.google.genai.gaos.models.operations.CreateAgentResponse;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.Step;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   // Step 1: Set up the environment interactively.
   CreateAgentInteraction params =
@@ -936,7 +946,9 @@ Creates a new Agent (Typed version for SDK).
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

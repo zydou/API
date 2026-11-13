@@ -53,14 +53,14 @@ You can count tokens in the following ways:
   
   # Count tokens before sending
   total_tokens = client.models.count_tokens(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=prompt
   )
   print("total_tokens:", total_tokens.total_tokens)
   
   # Get usage from interaction
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=prompt
   )
   print(interaction.usage)
@@ -78,14 +78,14 @@ You can count tokens in the following ways:
   
   // Count tokens before sending
   const countResponse = await client.models.countTokens({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       contents: prompt,
   });
   console.log(countResponse.totalTokens);
   
   // Get usage from interaction
   const interaction = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: prompt,
   });
   console.log(interaction.usage);
@@ -108,13 +108,13 @@ You can count tokens in the following ways:
   
   // Count tokens before sending
   CountTokensResponse countResponse =
-      client.models.countTokens("gemini-3.8-flash", prompt, null);
+      client.models.countTokens("gemini-4-hydrogen", prompt, null);
   System.out.println("total_tokens: " + countResponse.totalTokens().orElse(0));
   
   // Get usage from interaction
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of(prompt))
           .build();
   
@@ -144,7 +144,7 @@ You can count tokens in the following ways:
           log.Fatal(err)
       }
   
-      modelInfo, err := client.Models.Get(ctx, "gemini-3.8-flash", nil)
+      modelInfo, err := client.Models.Get(ctx, "gemini-4-hydrogen", nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -159,7 +159,7 @@ You can count tokens in the following ways:
   {% tab label="REST" %}
   ```shell
   # Specifies the API revision to avoid breaking changes when they become default
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:countTokens" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -H "Api-Revision: 2026-05-20" \
@@ -180,13 +180,13 @@ Count tokens across conversation history using `previous_interaction_id`:
   # This will only work for SDK newer than 2.0.0
   # First interaction
   interaction1 = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Hi, my name is Bob"
   )
   
   # Second interaction continues the conversation
   interaction2 = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What's my name?",
       previous_interaction_id=interaction1.id
   )
@@ -204,13 +204,13 @@ Count tokens across conversation history using `previous_interaction_id`:
   // This will only work for SDK newer than 2.0.0
   // First interaction
   const interaction1 = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Hi, my name is Bob"
   });
   
   // Second interaction continues the conversation
   const interaction2 = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "What's my name?",
       previous_interaction_id: interaction1.id
   });
@@ -236,7 +236,7 @@ Count tokens across conversation history using `previous_interaction_id`:
   // First interaction
   CreateModelInteraction params1 =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Hi, my name is Bob"))
           .build();
   
@@ -246,7 +246,7 @@ Count tokens across conversation history using `previous_interaction_id`:
   // Second interaction continues the conversation
   CreateModelInteraction params2 =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What's my name?"))
           .previousInteractionId(interaction1.id().orElse(""))
           .build();
@@ -289,7 +289,7 @@ Count tokens across conversation history using `previous_interaction_id`:
       prompt := "The quick brown fox jumps over the lazy dog."
   
       // Count input tokens before sending
-      totalTokens, err := client.Models.CountTokens(ctx, "gemini-3.8-flash", genai.Text(prompt), nil)
+      totalTokens, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", genai.Text(prompt), nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -298,7 +298,7 @@ Count tokens across conversation history using `previous_interaction_id`:
       // Create the interaction and inspect the returned usage metadata
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput(prompt),
           }),
       })
@@ -356,14 +356,14 @@ Key points about tokenization:
   
   # Count tokens for image + text
   total_tokens = client.models.count_tokens(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=["Tell me about this image", uploaded_file]
   )
   print(f"Total tokens: {total_tokens}")
   
   # Generate with image
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": "Tell me about this image"},
           {"type": "image", "uri": uploaded_file.uri, "mime_type": uploaded_file.mime_type}
@@ -384,7 +384,7 @@ Key points about tokenization:
   
   // Count tokens
   const countResponse = await client.models.countTokens({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       contents: [
           { text: "Tell me about this image" },
           { fileData: { fileUri: uploadedFile.uri, mimeType: uploadedFile.mimeType } }
@@ -423,7 +423,7 @@ Key points about tokenization:
   // Count tokens for image + text
   CountTokensResponse countResponse =
       client.models.countTokens(
-          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           Arrays.asList(
               Content.fromParts(
                   Part.fromText("Tell me about this image"),
@@ -435,7 +435,7 @@ Key points about tokenization:
   // Generate with image
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.ofContent(
                   Arrays.asList(
@@ -477,7 +477,7 @@ Key points about tokenization:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:  interactions.Model("gemini-3.8-flash"),
+              Model:  interactions.Model("gemini-4-hydrogen"),
               Input:  interactions.NewInteractionsInput("Explain the history of the internet in 3 paragraphs."),
               Stream: genai.Ptr(true),
           }),
@@ -524,7 +524,7 @@ Key points about tokenization:
       image_bytes = f.read()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": "Describe this image"},
           {
@@ -562,7 +562,7 @@ Key points about tokenization:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.ofContent(
                   Arrays.asList(
@@ -624,14 +624,14 @@ To check actual token usage for a request, inspect `interaction.usage`. Agentic 
   
   # A 60-second video is approximately 100 * 60 = 6,000 tokens
   total_tokens = client.models.count_tokens(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=["Summarize this video", video_file]
   )
   print(f"Total tokens: {total_tokens}")
   
   # Generate with video
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": "Summarize this video"},
           {"type": "video", "uri": video_file.uri, "mime_type": video_file.mime_type}
@@ -678,7 +678,7 @@ To check actual token usage for a request, inspect `interaction.usage`. Agentic 
   // A 60-second video is approximately 100 * 60 = 6,000 tokens
   CountTokensResponse countResponse =
       client.models.countTokens(
-          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           Arrays.asList(
               Content.fromParts(
                   Part.fromText("Summarize this video"),
@@ -690,7 +690,7 @@ To check actual token usage for a request, inspect `interaction.usage`. Agentic 
   // Generate with video
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.ofContent(
                   Arrays.asList(
@@ -720,14 +720,14 @@ To check actual token usage for a request, inspect `interaction.usage`. Agentic 
   
   # A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
   total_tokens = client.models.count_tokens(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=["Transcribe this audio", audio_file]
   )
   print(f"Total tokens: {total_tokens}")
   
   # Generate with audio
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "text", "text": "Transcribe this audio"},
           {"type": "audio", "uri": audio_file.uri, "mime_type": audio_file.mime_type}
@@ -766,7 +766,7 @@ To check actual token usage for a request, inspect `interaction.usage`. Agentic 
   // A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
   CountTokensResponse countResponse =
       client.models.countTokens(
-          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           Arrays.asList(
               Content.fromParts(
                   Part.fromText("Transcribe this audio"),
@@ -778,7 +778,7 @@ To check actual token usage for a request, inspect `interaction.usage`. Agentic 
   // Generate with audio
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.ofContent(
                   Arrays.asList(
@@ -807,7 +807,7 @@ System instructions are counted as part of the input tokens:
   ```python
   # This will only work for SDK newer than 2.0.0
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Hello!",
       system_instruction="You are a helpful assistant who speaks like a pirate."
   )
@@ -831,7 +831,7 @@ System instructions are counted as part of the input tokens:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Hello!"))
           .systemInstruction("You are a helpful assistant who speaks like a pirate.")
           .build();
@@ -873,7 +873,7 @@ Tools (functions, code execution, Google Search) are also counted:
   ]
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What's the weather in Tokyo?",
       tools=tools
   )
@@ -920,7 +920,7 @@ Tools (functions, code execution, Google Search) are also counted:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What's the weather in Tokyo?"))
           .tools(Arrays.asList(weatherTool))
           .build();
@@ -943,7 +943,7 @@ Tools (functions, code execution, Google Search) are also counted:
 
 Each Gemini model has a maximum number of tokens it can handle.
 
-* **Gemini 4 models (`gemini-4-carbon` and `gemini-4-argon`):** Share a single 1M-token context window (`1,048,576` tokens) across input, thinking, and output tokens. By default, synchronous responses (`background=False`, streaming or non-streaming) are capped at `65,536` output tokens, or you can generate up to `1,048,576` tokens using [long decode](/docs/long-decode). If your input tokens plus `max_output_tokens` exceed 1,048,576 tokens, the API automatically caps the output limit to the remaining space in the context window (`1,048,576` minus your input tokens).
+* **Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, and `gemini-4-hydrogen`):** Share a single 1M-token context window (`1,048,576` tokens) across input, thinking, and output tokens. By default, synchronous responses (`background=False`, streaming or non-streaming) are capped at `65,536` output tokens, or you can generate up to `1,048,576` tokens using [long decode](/docs/long-decode). If your input tokens plus `max_output_tokens` exceed 1,048,576 tokens, the API automatically caps the output limit to the remaining space in the context window (`1,048,576` minus your input tokens).
 * **Gemini 3 and 2.5 models:** Use separate input (`1,048,576` tokens) and output (`65,536` tokens) budgets.
 
 ### Get context window size programmatically  {% id="get-context-window" %}
@@ -952,7 +952,7 @@ Each Gemini model has a maximum number of tokens it can handle.
   {% tab label="Python" %}
   ```python
   # This will only work for SDK newer than 2.0.0
-  model_info = client.models.get(model="gemini-3.8-flash")
+  model_info = client.models.get(model="gemini-4-hydrogen")
   print(f"Input token limit: {model_info.input_token_limit}")
   print(f"Output token limit: {model_info.output_token_limit}")
   ```
@@ -962,7 +962,7 @@ Each Gemini model has a maximum number of tokens it can handle.
   {% tab label="JavaScript" %}
   ```javascript
   // This will only work for SDK newer than 2.0.0
-  const modelInfo = await client.models.get({ model: "gemini-3.8-flash" });
+  const modelInfo = await client.models.get({ model: "gemini-4-hydrogen" });
   console.log(`Input token limit: ${modelInfo.inputTokenLimit}`);
   console.log(`Output token limit: ${modelInfo.outputTokenLimit}`);
   ```
@@ -976,7 +976,7 @@ Each Gemini model has a maximum number of tokens it can handle.
   
   Client client = new Client();
   
-  Model modelInfo = client.models.get("gemini-3.8-flash", null);
+  Model modelInfo = client.models.get("gemini-4-hydrogen", null);
   System.out.println("Input token limit: " + modelInfo.inputTokenLimit().orElse(0));
   System.out.println("Output token limit: " + modelInfo.outputTokenLimit().orElse(0));
   ```
@@ -1018,7 +1018,7 @@ Each Gemini model has a maximum number of tokens it can handle.
           genai.NewPartFromText(prompt),
           genai.NewPartFromBytes(imageBytes, "image/jpeg"),
       }
-      totalTokens, err := client.Models.CountTokens(ctx, "gemini-3.8-flash", []*genai.Content{
+      totalTokens, err := client.Models.CountTokens(ctx, "gemini-4-hydrogen", []*genai.Content{
           genai.NewContentFromParts(parts, genai.RoleUser),
       }, nil)
       if err != nil {
@@ -1029,7 +1029,7 @@ Each Gemini model has a maximum number of tokens it can handle.
       // Create the multimodal interaction and inspect the usage metadata
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.TextContent{
                       Text: prompt,

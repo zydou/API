@@ -7,7 +7,7 @@
 
 The Antigravity agent is a general-purpose managed agent on the Gemini API. A single API call gives you an agent that reasons, executes code, manages files, and browses the web inside your own secure Linux sandbox, hosted by Google.
 
-It is built with Gemini 3.8 Flash and uses the same harness as the Antigravity IDE. You can configure the underlying Gemini model using `agent_config`. Available through the [Interactions API](/docs/interactions-overview) and [Google AI Studio](https://aistudio.google.com).
+It is built with Gemini 4 Hydrogen and uses the same harness as the Antigravity IDE. You can configure the underlying Gemini model using `agent_config`. Available through the [Interactions API](/docs/interactions-overview) and [Google AI Studio](https://aistudio.google.com).
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -1064,7 +1064,7 @@ When registering an MCP server, you must specify the following fields in the `to
 
 ## Model selection  {% id="model-selection" %}
 
-For `antigravity-preview-09-2026`, the default model is **Gemini 3.8 Flash** (`gemini-3.8-flash`). If you omit `agent_config`, the agent defaults to `gemini-3.8-flash`.
+For `antigravity-preview-09-2026`, the default model is **Gemini 4 Hydrogen** (`gemini-4-hydrogen`). If you omit `agent_config`, the agent defaults to `gemini-4-hydrogen`.
 
 You can configure the underlying Gemini model using `agent_config` to optimize for speed, cost, or reasoning capability. For example, set `model` to **Gemini 4 Carbon** (`gemini-4-carbon`) for complex software engineering and reasoning tasks:
 
@@ -1208,9 +1208,10 @@ The supported values for `agent_config.model` are:
 
 | Model | Value in `agent_config.model` | Description |
 | :--- | :--- | :--- |
-| **Gemini 3.8 Flash** (default) | `gemini-3.8-flash` | Default balanced model for reasoning, coding, and tool use. |
+| **Gemini 4 Hydrogen** (default) | `gemini-4-hydrogen` | Default Gemini 4 model bringing cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows. |
 | **Gemini 4 Carbon** | `gemini-4-carbon` | Most capable frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
 | **Gemini 4 Argon** | `gemini-4-argon` | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across software engineering and agentic tasks. |
+| **Gemini 3.8 Flash** | `gemini-3.8-flash` | Balanced Gemini 3.8 Flash model for reasoning, coding, and tool use. |
 | **Gemini 3.6 Flash** | `gemini-3.6-flash` | Balanced Flash model for general agentic workflows. |
 | **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | Lightweight model optimized for low latency and cost-sensitive tasks. |
 

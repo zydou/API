@@ -412,6 +412,7 @@ Gemini 4 Argon is not available on the Free tier. For complete pricing tiers, se
 ## Other models  {% id="other-models" %}
 
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

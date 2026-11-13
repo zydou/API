@@ -9,15 +9,18 @@ Generative models produce text for people to read. When your code needs a
 judgment to branch on, generating and parsing text adds latency and brittle
 parsing logic.
 
-The Decisions API evaluates typed questions against your data using
-[Gemini Decision 1](/docs/models/gemini-decision-1) and returns calibrated
-probabilities. It generates zero text tokens, so output token usage is always 0.
-Your code can branch, sort, and route on the response directly.
+The Decisions API evaluates typed questions over text, PDFs, audio, images, and
+video. It uses [Gemini Decision 1](/docs/models/gemini-decision-1) and returns
+calibrated probabilities. It generates zero text tokens, so output token usage
+is always 0. Your code can branch, sort, and route on the response directly.
 
 ## How it works  {% id="how-it-works" %}
 
 Each call sends [shared input](/docs/decisions-api#input) and a map of
-questions, and returns one typed answer per question:
+questions, and returns one typed answer per question. Shared input can combine
+text, JSON, [PDF documents](/docs/decisions-api#documents),
+[audio](/docs/decisions-api#audio), [images](/docs/decisions-api#media), and
+[video](/docs/decisions-api#video):
 
 ![](https://www.gstatic.com/cloud-cms/55bb56725305bef6dd99ace3e16515c1.png)
 
@@ -749,10 +752,139 @@ question instructions, refer to JSON fields by their key path:
 state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_days": 14}})
 ```
 
+### Documents (PDF)  {% id="documents" %}
+
+Pass a PDF up to 50 MB as inline base64 bytes. For larger or reusable files,
+upload them with the [Files API](/docs/files). The model reads text, tables,
+charts, and page layouts together. This example checks an invoice PDF for a
+purchase order number and routes it to an expense category:
+
+{% tabs %}
+  {% tab filename="decisions.py" label="Python" %}
+  ```python
+  import base64
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  with open("invoice.pdf", "rb") as f:
+      pdf_b64 = base64.b64encode(f.read()).decode("utf-8")
+  
+  result = client.decisions.create(
+      model="gemini-decision-1",
+      input=[
+          {
+              "type": "document",
+              "data": pdf_b64,
+              "mime_type": "application/pdf",
+          },
+      ],
+      questions={
+          "has_po_number": {
+              "type": "noul",
+              "instructions": "Does the invoice include a purchase order (PO) number?",
+          },
+          "expense_category": {
+              "type": "choice",
+              "instructions": "Which expense category fits this invoice?",
+              "criteria": {
+                  "cloud_infrastructure": "Servers, GPU compute, hosting, or storage.",
+                  "software_licenses": "SaaS subscriptions or seat licenses.",
+                  "travel": "Flights, hotels, meals, or ground transport.",
+                  "other": "Anything outside these categories.",
+              },
+          },
+      },
+  )
+  
+  po = result.answers["has_po_number"]
+  category = result.answers["expense_category"]
+  print(po.noul, category.choice, category.confidence)
+  ```
+
+  {% /tab %}
+
+  {% tab filename="decisions.mjs" label="JavaScript" %}
+  ```javascript
+  import { readFileSync } from "node:fs";
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+  const pdfB64 = readFileSync("invoice.pdf").toString("base64");
+  
+  const result = await ai.decisions.create({
+    model: "gemini-decision-1",
+    input: [
+      {
+        type: "document",
+        data: pdfB64,
+        mime_type: "application/pdf",
+      },
+    ],
+    questions: {
+      has_po_number: {
+        type: "noul",
+        instructions: "Does the invoice include a purchase order (PO) number?",
+      },
+      expense_category: {
+        type: "choice",
+        instructions: "Which expense category fits this invoice?",
+        criteria: {
+          cloud_infrastructure: "Servers, GPU compute, hosting, or storage.",
+          software_licenses: "SaaS subscriptions or seat licenses.",
+          travel: "Flights, hotels, meals, or ground transport.",
+          other: "Anything outside these categories.",
+        },
+      },
+    },
+  });
+  
+  const po = result.answers?.has_po_number;
+  const category = result.answers?.expense_category;
+  if (po?.type === "noul" && category?.type === "choice") {
+    console.log(po.noul, category.choice, category.confidence);
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab filename="decisions.sh" label="REST" %}
+  ```bash
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "model": "gemini-decision-1",
+      "input": [
+        { "type": "document", "data": "<BASE64_PDF_DATA>", "mime_type": "application/pdf" }
+      ],
+      "questions": {
+        "has_po_number": {
+          "type": "noul",
+          "instructions": "Does the invoice include a purchase order (PO) number?"
+        },
+        "expense_category": {
+          "type": "choice",
+          "instructions": "Which expense category fits this invoice?",
+          "criteria": {
+            "cloud_infrastructure": "Servers, GPU compute, hosting, or storage.",
+            "software_licenses": "SaaS subscriptions or seat licenses.",
+            "travel": "Flights, hotels, meals, or ground transport.",
+            "other": "Anything outside these categories."
+          }
+        }
+      }
+    }'
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
 ### Images  {% id="media" %}
 
-Read a local file and pass base64-encoded bytes inline. The same pattern works
-for local audio, video, and PDF files. This example checks a product photo for
+Pass local image bytes as base64 or pass a URI, and set resolution to trade
+visual detail against token cost. This example checks a product photo for
 damage:
 
 {% tabs %}
@@ -847,12 +979,15 @@ damage:
 
 {% /tabs %}
 
-### Audio and video  {% id="audio-and-video" %}
+### Audio  {% id="audio" %}
 
-Pass a [Files API](/docs/files) URI, a public or signed HTTPS URL, or inline
-base64 bytes in your input block.
+Pass a public or signed HTTPS URL, upload local recordings with the
+[Files API](/docs/files), or send inline base64 bytes. The model evaluates
+spoken words, pacing, and vocal tone without a separate transcription step,
+making it suitable for call triage, QA, and speech evaluation.
 
-This example checks a short MP3 clip for spaceflight discussion:
+This example checks a speech recording for its topic and scores the speaker's
+delivery:
 
 {% tabs %}
   {% tab filename="decisions.py" label="Python" %}
@@ -866,19 +1001,28 @@ This example checks a short MP3 clip for spaceflight discussion:
       input=[
           {
               "type": "audio",
-              "uri": "https://storage.googleapis.com/generativeai-downloads/data/Apollo-11_Day-01-Highlights-10s.mp3",
-              "mime_type": "audio/mp3",
+              "uri": "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
+              "mime_type": "audio/wav",
           },
       ],
       questions={
           "mentions_launch": {
               "type": "noul",
-              "instructions": "Is the speaker talking about spaceflight or a rocket launch?",
+              "instructions": "Is the speaker talking about a product campaign launch?",
+          },
+          "delivery": {
+              "type": "score",
+              "instructions": "How fluent and prepared does the speaker sound?",
+              "criteria": [
+                  "Hesitant, searching for notes, or self-correcting.",
+                  "Mostly steady with minor pauses.",
+                  "Polished, fluent, and confident throughout.",
+              ],
           },
       },
   )
   
-  print(result.answers["mentions_launch"].noul)
+  print(result.answers["mentions_launch"].noul, result.answers["delivery"].score)
   ```
 
   {% /tab %}
@@ -894,20 +1038,32 @@ This example checks a short MP3 clip for spaceflight discussion:
     input: [
       {
         type: "audio",
-        uri: "https://storage.googleapis.com/generativeai-downloads/data/Apollo-11_Day-01-Highlights-10s.mp3",
-        mime_type: "audio/mp3",
+        uri: "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
+        mime_type: "audio/wav",
       },
     ],
     questions: {
       mentions_launch: {
         type: "noul",
-        instructions: "Is the speaker talking about spaceflight or a rocket launch?",
+        instructions: "Is the speaker talking about a product campaign launch?",
+      },
+      delivery: {
+        type: "score",
+        instructions: "How fluent and prepared does the speaker sound?",
+        criteria: [
+          "Hesitant, searching for notes, or self-correcting.",
+          "Mostly steady with minor pauses.",
+          "Polished, fluent, and confident throughout.",
+        ],
       },
     },
   });
   
-  const answer = result.answers?.mentions_launch;
-  if (answer?.type === "noul") console.log(answer.noul);
+  const launch = result.answers?.mentions_launch;
+  const delivery = result.answers?.delivery;
+  if (launch?.type === "noul" && delivery?.type === "score") {
+    console.log(launch.noul, delivery.score);
+  }
   ```
 
   {% /tab %}
@@ -922,14 +1078,23 @@ This example checks a short MP3 clip for spaceflight discussion:
       "input": [
         {
           "type": "audio",
-          "uri": "https://storage.googleapis.com/generativeai-downloads/data/Apollo-11_Day-01-Highlights-10s.mp3",
-          "mime_type": "audio/mp3"
+          "uri": "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
+          "mime_type": "audio/wav"
         }
       ],
       "questions": {
         "mentions_launch": {
           "type": "noul",
-          "instructions": "Is the speaker talking about spaceflight or a rocket launch?"
+          "instructions": "Is the speaker talking about a product campaign launch?"
+        },
+        "delivery": {
+          "type": "score",
+          "instructions": "How fluent and prepared does the speaker sound?",
+          "criteria": [
+            "Hesitant, searching for notes, or self-correcting.",
+            "Mostly steady with minor pauses.",
+            "Polished, fluent, and confident throughout."
+          ]
         }
       }
     }'
@@ -938,6 +1103,21 @@ This example checks a short MP3 clip for spaceflight discussion:
   {% /tab %}
 
 {% /tabs %}
+
+For local files or recordings larger than 15 MB, upload once with the
+[Files API](/docs/files) and pass the returned URI (the same pattern works for
+PDFs, images, and video):
+
+```python
+uploaded = client.files.upload(file="support_call.wav")
+audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_type}
+```
+
+### Video  {% id="video" %}
+
+Pass video through the [Files API](/docs/files), a public or signed HTTPS URL,
+or inline base64 bytes. Set resolution to low when fine visual detail isn't
+needed.
 
 This example checks an MP4 video clip at low resolution:
 

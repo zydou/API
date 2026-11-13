@@ -15,7 +15,7 @@ When creating an Interaction, you can set `stream: true` to incrementally stream
   client = genai.Client()
   
   stream = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Count from 1 to 25.",
       stream=True,
   )
@@ -34,7 +34,7 @@ When creating an Interaction, you can set `stream: true` to incrementally stream
   const client = new GoogleGenAI({});
   
   const stream = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Count from 1 to 25.",
       stream: true,
   });
@@ -68,7 +68,7 @@ When creating an Interaction, you can set `stream: true` to incrementally stream
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Count from 1 to 25."))
           .stream(true)
           .build();
@@ -114,7 +114,7 @@ When creating an Interaction, you can set `stream: true` to incrementally stream
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:  interactions.Model("gemini-3.8-flash"),
+              Model:  interactions.Model("gemini-4-hydrogen"),
               Input:  interactions.NewInteractionsInput("Explain quantum computing in simple terms."),
               Stream: genai.Ptr(true),
           }),
@@ -148,7 +148,7 @@ When creating an Interaction, you can set `stream: true` to incrementally stream
     -H "Content-Type: application/json" \
     --no-buffer \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Count from 1 to 25.",
       "stream": true
     }'
@@ -160,7 +160,7 @@ When creating an Interaction, you can set `stream: true` to incrementally stream
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}
@@ -189,7 +189,7 @@ event: step.stop
 data: {"index":1,"event_type":"step.stop"}
 
 event: interaction.completed
-data: {"interaction":{"id":"v1_...","status":"completed","usage":{"total_tokens":346,"total_input_tokens":11,"input_tokens_by_modality":[{"modality":"text","tokens":11}],"total_cached_tokens":0,"total_output_tokens":90,"total_tool_use_tokens":0,"total_thought_tokens":245},"created":"2026-05-12T18:44:51Z","updated":"2026-05-12T18:44:51Z","service_tier":"standard","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.completed"}
+data: {"interaction":{"id":"v1_...","status":"completed","usage":{"total_tokens":346,"total_input_tokens":11,"input_tokens_by_modality":[{"modality":"text","tokens":11}],"total_cached_tokens":0,"total_output_tokens":90,"total_tool_use_tokens":0,"total_thought_tokens":245},"created":"2026-05-12T18:44:51Z","updated":"2026-05-12T18:44:51Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
 
 event: done
 data: [DONE]
@@ -216,7 +216,7 @@ Sent when the interaction is first created. Contains the interaction ID, model, 
 
 ```none
 event: interaction.created
-data: {"interaction": {"id": "...", "model": "gemini-3.8-flash", "status": "in_progress", "object": "interaction"}, "event_type": "interaction.created"}
+data: {"interaction": {"id": "...", "model": "gemini-4-hydrogen", "status": "in_progress", "object": "interaction"}, "event_type": "interaction.created"}
 ```
 
 ### `interaction.status_update` {% id="event-interaction-status-update" %}
@@ -381,7 +381,7 @@ conversation:
   
   # Turn 1: Request function call
   stream = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       tools=[weather_tool],
       input="What is the weather in Paris right now?",
       stream=True,
@@ -412,7 +412,7 @@ conversation:
       }
   
       stream2 = client.interactions.create(
-          model="gemini-3.8-flash",
+          model="gemini-4-hydrogen",
           previous_interaction_id=first_interaction_id,
           input=[{
               "type": "function_result",
@@ -455,7 +455,7 @@ conversation:
   
   // Turn 1: Request function call
   const stream = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       tools: [
       {
         type: "function",
@@ -502,7 +502,7 @@ conversation:
       };
   
       const stream2 = await client.interactions.create({
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
           previous_interaction_id: firstInteractionId,
           input: [{
               type: "function_result",
@@ -577,7 +577,7 @@ conversation:
   // Turn 1: Request function call
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .tools(Arrays.asList(weatherTool))
           .input(InteractionsInput.of("What is the weather in Paris right now?"))
           .stream(true)
@@ -625,7 +625,7 @@ conversation:
   
     CreateModelInteraction params2 =
         CreateModelInteraction.builder()
-            .model(Model.of("gemini-3.8-flash"))
+            .model(Model.of("gemini-4-hydrogen"))
             .previousInteractionId(firstInteractionId)
             .input(InteractionsInput.ofStep(Arrays.asList(resultStep)))
             .stream(true)
@@ -719,7 +719,7 @@ conversation:
     -H "Content-Type: application/json" \
     --no-buffer \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "What is the weather in Paris right now?",
       "stream": true,
       "tools": [
@@ -750,7 +750,7 @@ conversation:
     -H "Content-Type: application/json" \
     --no-buffer \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "previous_interaction_id": "v1_ChdGUVFJYXBXVUdLVEF4TjhQ...",
       "stream": true,
       "input": [
@@ -807,7 +807,7 @@ The following example uses both a `function` tool and `google_search` in one req
   ]
   
   stream = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       tools=tools,
       input="Search what is the largest mountain in Europe and what the weather is there right now?",
       stream=True,
@@ -845,7 +845,7 @@ The following example uses both a `function` tool and `google_search` in one req
   const client = new GoogleGenAI({});
   
   const stream = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       tools: [
           { type: "google_search" },
           {
@@ -955,7 +955,7 @@ The following example uses both a `function` tool and `google_search` in one req
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .tools(tools)
           .input(
               InteractionsInput.of(
@@ -1049,7 +1049,7 @@ The following example uses both a `function` tool and `google_search` in one req
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:  interactions.Model("gemini-3.8-flash"),
+              Model:  interactions.Model("gemini-4-hydrogen"),
               Input:  interactions.NewInteractionsInput("What is the weather in Tokyo and Paris?"),
               Tools:  []interactions.Tool{weatherTool},
               Stream: genai.Ptr(true),
@@ -1098,7 +1098,7 @@ The following example uses both a `function` tool and `google_search` in one req
     -H "Content-Type: application/json" \
     --no-buffer \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Search what is the largest mountain in Europe and what the weather is there right now?",
       "stream": true,
       "tools": [
@@ -1128,7 +1128,7 @@ The following example uses both a `function` tool and `google_search` in one req
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}
@@ -1170,7 +1170,7 @@ event: step.stop
 data: {"index":3,"event_type":"step.stop"}
 
 event: interaction.completed
-data: {"interaction":{"id":"v1_...","status":"requires_action","usage":{"total_tokens":299,"total_input_tokens":138,"input_tokens_by_modality":[{"modality":"text","tokens":138}],"total_cached_tokens":0,"total_output_tokens":20,"total_tool_use_tokens":0,"total_thought_tokens":141},"created":"2026-05-12T17:24:26Z","updated":"2026-05-12T17:24:26Z","service_tier":"standard","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.completed"}
+data: {"interaction":{"id":"v1_...","status":"requires_action","usage":{"total_tokens":299,"total_input_tokens":138,"input_tokens_by_modality":[{"modality":"text","tokens":138}],"total_cached_tokens":0,"total_output_tokens":20,"total_tool_use_tokens":0,"total_thought_tokens":141},"created":"2026-05-12T17:24:26Z","updated":"2026-05-12T17:24:26Z","service_tier":"standard","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.completed"}
 
 event: done
 data: [DONE]
@@ -1188,7 +1188,7 @@ When the model uses thinking, you'll receive `thought` steps with two distinct d
   client = genai.Client()
   
   stream = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What is the greatest common divisor of 1071 and 462?",
       generation_config={
           "thinking_summaries": "auto"
@@ -1215,7 +1215,7 @@ When the model uses thinking, you'll receive `thought` steps with two distinct d
   const client = new GoogleGenAI({});
   
   const stream = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "What is the greatest common divisor of 1071 and 462?",
       generation_config: {
           thinking_summaries: "auto",
@@ -1265,7 +1265,7 @@ When the model uses thinking, you'll receive `thought` steps with two distinct d
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What is the greatest common divisor of 1071 and 462?"))
           .generationConfig(
               GenerationConfig.builder().thinkingSummaries(ThinkingSummaries.AUTO).build())
@@ -1323,7 +1323,7 @@ When the model uses thinking, you'll receive `thought` steps with two distinct d
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("What are the top news stories in AI today, and calculate 2^64 - 1?"),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.GoogleSearch{}),
@@ -1379,7 +1379,7 @@ When the model uses thinking, you'll receive `thought` steps with two distinct d
     -H "Content-Type: application/json" \
     --no-buffer \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "What is the greatest common divisor of 1071 and 462?",
       "stream": true,
       "generation_config": {
@@ -1394,7 +1394,7 @@ When the model uses thinking, you'll receive `thought` steps with two distinct d
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-4-hydrogen"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}

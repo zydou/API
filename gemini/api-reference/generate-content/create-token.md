@@ -285,6 +285,7 @@ BidiGenerateContent session.
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 

@@ -1096,7 +1096,7 @@ Batch).
   client = genai.Client(http_options={"api_version": "v1beta"})
   
   response = client.interactions.create(
-      model='gemini-3.8-flash',
+      model='gemini-4-hydrogen',
       input='Tell me a short joke about programming.',
       background=True, # Required when webhook_config is specified
       webhook_config={
@@ -1120,7 +1120,7 @@ Batch).
   
   async function createInteractionWithWebhook() {
     const response = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Tell me a short joke about programming.",
       background: true, // Required when webhook_config is specified
       webhook_config: {
@@ -1166,7 +1166,7 @@ Batch).
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(InteractionsInput.of("Tell me a short joke about programming."))
           .background(true) // Required when webhookConfig is specified
           .webhookConfig(webhookConfig)
@@ -1205,7 +1205,7 @@ Batch).
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:      interactions.Model("gemini-3.8-flash"),
+              Model:      interactions.Model("gemini-4-hydrogen"),
               Input:      interactions.NewInteractionsInput("Tell me a short joke about programming."),
               Background: genai.Ptr(true), // Required when WebhookConfig is specified
               WebhookConfig: &interactions.WebhookConfig{
@@ -1239,7 +1239,7 @@ Batch).
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Tell me a short joke about programming.",
       "background": true,
       "webhook_config": {
@@ -1254,7 +1254,7 @@ Batch).
   {% tab label="CLI" %}
   ```bash
   gemini-api agent run "Tell me a short joke about programming." \
-    -m gemini-3.8-flash \
+    -m gemini-4-hydrogen \
     --background --stream=false \
     --body '{"webhook_config": {
       "uris": ["https://my-api.com/gemini-webhook-dynamic"],

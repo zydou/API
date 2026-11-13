@@ -35,7 +35,7 @@ the Gemini model to use Google Maps data.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What are the best Italian restaurants within a 15-minute walk from here?",
       tools=[{
           "type": "google_maps",
@@ -68,7 +68,7 @@ the Gemini model to use Google Maps data.
   
   async function main() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "What are the best Italian restaurants within a 15-minute walk from here?",
       tools: [{
         type: "google_maps",
@@ -123,7 +123,7 @@ the Gemini model to use Google Maps data.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.of(
                   "What are the best Italian restaurants within a 15-minute walk from here?"))
@@ -190,7 +190,7 @@ the Gemini model to use Google Maps data.
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("What are the best Italian restaurants within a 15-minute walk from here?"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleMaps{
@@ -245,7 +245,7 @@ the Gemini model to use Google Maps data.
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "What are the best Italian restaurants within a 15-minute walk from here?",
       "tools": [{
         "type": "google_maps",
@@ -334,7 +334,7 @@ user reviews and other Maps data.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Is there a cafe near the corner of 1st and Main that has outdoor seating?",
       tools=[{
           "type": "google_maps",
@@ -366,7 +366,7 @@ user reviews and other Maps data.
   
   async function main() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Is there a cafe near the corner of 1st and Main that has outdoor seating?",
       tools: [{
         type: "google_maps",
@@ -420,7 +420,7 @@ user reviews and other Maps data.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.of(
                   "Is there a cafe near the corner of 1st and Main that has outdoor seating?"))
@@ -486,7 +486,7 @@ user reviews and other Maps data.
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleMaps{
@@ -548,7 +548,7 @@ area.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Which family-friendly restaurants near here have the best playground reviews?",
       tools=[{
           "type": "google_maps",
@@ -580,7 +580,7 @@ area.
   
   async function main() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Which family-friendly restaurants near here have the best playground reviews?",
       tools: [{
         type: "google_maps",
@@ -634,7 +634,7 @@ area.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.of(
                   "Which family-friendly restaurants near here have the best playground reviews?"))
@@ -699,7 +699,7 @@ area.
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput("Which family-friendly restaurants near here have the best playground reviews?"),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleMaps{
@@ -763,7 +763,7 @@ locations, perfect for travel applications.
   prompt = "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner."
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=prompt,
       tools=[{
           "type": "google_maps",
@@ -785,7 +785,7 @@ locations, perfect for travel applications.
   
   async function main() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
       tools: [{
         type: "google_maps",
@@ -818,7 +818,7 @@ locations, perfect for travel applications.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of(prompt))
           .tools(
               Arrays.asList(GoogleMaps.builder().latitude(37.78193).longitude(-122.40476).build()))
@@ -859,7 +859,7 @@ locations, perfect for travel applications.
       resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(
               interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-3.8-flash"),
+                  Model: interactions.Model("gemini-4-hydrogen"),
                   Input: interactions.NewInteractionsInput(prompt),
                   Tools: []interactions.Tool{
                       interactions.NewTool(interactions.GoogleMaps{
@@ -889,7 +889,7 @@ locations, perfect for travel applications.
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
       "tools": [{
         "type": "google_maps",
@@ -1012,6 +1012,7 @@ The following models support Grounding with Google Maps:
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
+| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |

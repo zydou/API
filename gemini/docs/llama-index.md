@@ -33,7 +33,7 @@ from llama_index.llms.google_genai import GoogleGenAI
 # Set your API key in the environment elsewhere, or with os.environ['GEMINI_API_KEY'] = '...'
 assert 'GEMINI_API_KEY' in os.environ
 
-llm = GoogleGenAI(model="gemini-3.8-flash")
+llm = GoogleGenAI(model="gemini-4-hydrogen")
 ```
 
 ## Build tools  {% id="tools" %}
@@ -52,7 +52,7 @@ google_search_tool = types.Tool(
 )
 
 llm_with_search = GoogleGenAI(
-    model="gemini-3.8-flash",
+    model="gemini-4-hydrogen",
     generation_config=types.GenerateContentConfig(tools=[google_search_tool])
 )
 ```

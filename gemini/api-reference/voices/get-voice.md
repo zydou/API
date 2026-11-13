@@ -45,7 +45,7 @@ Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   voice = client.voices.get(id="voice_abc123")
   print(voice.id, voice.display_name)
   ```
@@ -56,7 +56,7 @@ Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const voice = await ai.voices.get('voice_abc123');
   console.log(voice.id, voice.display_name);
   ```
@@ -77,7 +77,9 @@ Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be retrieved via
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

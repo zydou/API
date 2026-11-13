@@ -222,7 +222,7 @@ if you cannot use environment variables.
   client = genai.Client(api_key="YOUR_API_KEY")
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Explain how AI works in a few words"
   )
   print(interaction.output_text)
@@ -238,7 +238,7 @@ if you cannot use environment variables.
   
   async function main() {
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Explain how AI works in a few words",
     });
     console.log(interaction.output_text);
@@ -262,7 +262,7 @@ if you cannot use environment variables.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Explain how AI works in a few sentences."))
           .build();
   
@@ -299,7 +299,7 @@ if you cannot use environment variables.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Explain how AI works in a few sentences."),
           }),
       })
@@ -322,7 +322,7 @@ if you cannot use environment variables.
     -H "Api-Revision: 2026-05-20" \
     -X POST \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Explain how AI works in a few words"
     }'
   ```

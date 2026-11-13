@@ -55,7 +55,7 @@ summarize the video.
       myfile = client.files.get(name=myfile.name)
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "video", "uri": myfile.uri, "mime_type": myfile.mime_type},
           {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
@@ -94,7 +94,7 @@ summarize the video.
     }
   
     const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: [
         { type: "video", uri: myfile.uri, mime_type: myfile.mimeType },
         { type: "text", text: "Summarize this video. Then create a quiz with an answer key based on the information in this video." }
@@ -154,7 +154,7 @@ summarize the video.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -216,7 +216,7 @@ summarize the video.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput(contents),
           }),
       })
@@ -288,7 +288,7 @@ summarize the video.
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {"type": "video", "uri": "'${file_uri}'", "mime_type": "'${MIME_TYPE}'"},
         {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
@@ -341,7 +341,7 @@ Here's an example of providing inline video data:
   
   client = genai.Client()
   interaction = client.interactions.create(
-      model='gemini-3.8-flash',
+      model='gemini-4-hydrogen',
       input=[
           {"type": "text", "text": "Please summarize the video in 3 sentences."},
           {
@@ -367,7 +367,7 @@ Here's an example of providing inline video data:
   });
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       { type: "text", text: "Please summarize the video in 3 sentences." },
       {
@@ -418,7 +418,7 @@ Here's an example of providing inline video data:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -472,7 +472,7 @@ Here's an example of providing inline video data:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput(contents),
           }),
       })
@@ -509,7 +509,7 @@ Here's an example of providing inline video data:
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {"type": "text", "text": "Please summarize the video in 3 sentences."},
         {
@@ -550,7 +550,7 @@ follows:
   
   client = genai.Client()
   interaction = client.interactions.create(
-      model='gemini-3.8-flash',
+      model='gemini-4-hydrogen',
       input=[
           {"type": "text", "text": "Please summarize the video in 3 sentences."},
           {
@@ -571,7 +571,7 @@ follows:
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       { type: "text", text: "Please summarize the video in 3 sentences." },
       {
@@ -612,7 +612,7 @@ follows:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.ofContent(contents))
           .build();
   
@@ -656,7 +656,7 @@ follows:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput(contents),
           }),
       })
@@ -678,7 +678,7 @@ follows:
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {"type": "text", "text": "Please summarize the video in 3 sentences."},
         {
@@ -711,7 +711,7 @@ follows:
 ## Agentic video understanding  {% id="agentic-video-understanding" %}
 
 By default, video inputs use static processing (extracting frames at 1 FPS) across all models, including Gemini 4.
-Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
+Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
 **agentic video understanding**, an opt-in mode where the model dynamically explores the video
 timeline, selectively inspecting transcripts and adaptively adjusting frame
 rates and resolution on the fly based on the prompt.
@@ -719,7 +719,7 @@ rates and resolution on the fly based on the prompt.
 | **Mode** | **Description** | **Supported models** |
 | --- | --- | --- |
 | **Static** (default) | Extracts frames at a fixed rate (1 FPS) and places them into context in a single pass. Default for all Gemini models, including Gemini 4. | All Gemini models |
-| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
+| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
 
 ### Choose a processing mode  {% id="when-to-use" %}
 
@@ -768,7 +768,7 @@ the [background execution](/docs/background-execution) guide.
   
   # Use agentic processing with background execution
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {
               "type": "video",
@@ -809,7 +809,7 @@ the [background execution](/docs/background-execution) guide.
   
   // Use agentic processing with background execution
   let interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       {
         type: "video",
@@ -839,7 +839,7 @@ the [background execution](/docs/background-execution) guide.
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {
           "type": "video",
@@ -869,7 +869,7 @@ the [background execution](/docs/background-execution) guide.
   {% tab label="CLI" %}
   ```bash
   FILE=$(gemini-api files upload path/to/lecture.mp4 --wait)
-  ID=$(gemini-api agent run -m gemini-3.8-flash --background --stream=false --jq '.id' --body '{"input": [
+  ID=$(gemini-api agent run -m gemini-4-hydrogen --background --stream=false --jq '.id' --body '{"input": [
     {"type": "video", "uri": "'"$FILE"'", "processing": "agentic"},
     {"type": "text", "text": "What are the three main arguments presented?"}
   ]}')
@@ -981,7 +981,7 @@ Set different processing modes for each video in the same request:
   
   # Use agentic processing with background execution
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {
               "type": "video",
@@ -1026,7 +1026,7 @@ Set different processing modes for each video in the same request:
   
   // Use agentic processing with background execution
   let interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       {
         type: "video",
@@ -1062,7 +1062,7 @@ Set different processing modes for each video in the same request:
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {
           "type": "video",
@@ -1220,7 +1220,7 @@ You can clip video by setting `start_offset` and `end_offset` in the `processing
   {% tab label="Python" %}
   ```python
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {
               "type": "video",
@@ -1243,7 +1243,7 @@ You can clip video by setting `start_offset` and `end_offset` in the `processing
   {% tab label="JavaScript" %}
   ```javascript
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       {
         type: "video",
@@ -1269,7 +1269,7 @@ You can clip video by setting `start_offset` and `end_offset` in the `processing
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {
           "type": "video",
@@ -1291,7 +1291,7 @@ You can clip video by setting `start_offset` and `end_offset` in the `processing
   {% tab label="CLI" %}
   ```bash
   FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
-  gemini-api generate -m gemini-3.8-flash --body '{"input": [
+  gemini-api generate -m gemini-4-hydrogen --body '{"input": [
     {"type": "video", "uri": "'"$FILE"'",
      "processing": {"type": "static", "start_offset": "1200s", "end_offset": "1500s"}},
     {"type": "text", "text": "Summarize this section of the video."}
@@ -1310,7 +1310,7 @@ You can set custom frame rate sampling by passing an `fps` argument in the `proc
   {% tab label="Python" %}
   ```python
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {
               "type": "video",
@@ -1332,7 +1332,7 @@ You can set custom frame rate sampling by passing an `fps` argument in the `proc
   {% tab label="JavaScript" %}
   ```javascript
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       {
         type: "video",
@@ -1357,7 +1357,7 @@ You can set custom frame rate sampling by passing an `fps` argument in the `proc
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": [
         {
           "type": "video",

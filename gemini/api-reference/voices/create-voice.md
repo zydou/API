@@ -67,7 +67,7 @@ Creates a custom voice from a natural-language prompt
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   voice = client.voices.create(
       store=True,
       voice={
@@ -88,7 +88,7 @@ Creates a custom voice from a natural-language prompt
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   const voice = await ai.voices.create({
     store: true,
     voice: {
@@ -120,7 +120,9 @@ Creates a custom voice from a natural-language prompt
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

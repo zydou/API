@@ -43,7 +43,7 @@ The following example shows how to compare two recipes from different websites.
   url2 = "https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/"
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=f"Compare the ingredients and cooking times from the recipes at {url1} and {url2}",
       tools=[{"type": "url_context"}]
   )
@@ -72,7 +72,7 @@ The following example shows how to compare two recipes from different websites.
   
   async function main() {
     const interaction = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
       tools: [{ type: "url_context" }]
     });
@@ -128,7 +128,7 @@ The following example shows how to compare two recipes from different websites.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput(
                   fmt.Sprintf("Compare the ingredients and cooking times from the recipes at %s and %s", url1, url2),
               ),
@@ -172,7 +172,7 @@ The following example shows how to compare two recipes from different websites.
   -H "Content-Type: application/json" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
       "tools": [{"type": "url_context"}]
   }'
@@ -218,7 +218,7 @@ prompts that require both broad searching and deep analysis of specific pages.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
       tools=[
           {"type": "url_context"},
@@ -244,7 +244,7 @@ prompts that require both broad searching and deep analysis of specific pages.
   
   async function main() {
     const interaction = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
       tools: [
         { type: "url_context" },
@@ -289,7 +289,7 @@ prompts that require both broad searching and deep analysis of specific pages.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute."),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.URLContext{}),
@@ -323,7 +323,7 @@ prompts that require both broad searching and deep analysis of specific pages.
     -H "Content-Type: application/json" \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "input": "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
         "tools": [
             {"type": "url_context"},
@@ -381,6 +381,7 @@ Price per token depends on the model used, see the
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
+| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |

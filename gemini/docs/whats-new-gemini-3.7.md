@@ -5,10 +5,6 @@
 
 # What's new in Gemini 3.7 Flash
 
-{% button href="/docs/latest-model" variant="ais" %}Latest model{% /button %}
-
-{% button href="/docs/whats-new-gemini-3.7#other-models" variant="ais" %}Other models{% /button %}
-
 {% callout type="caution" %}
    **Deprecated:** Gemini 3.7 Flash
   (`gemini-3.7-flash`) is deprecated and has been replaced by
@@ -152,6 +148,7 @@ For current code samples and the latest default agent configuration, see the [An
 ## Other models  {% id="other-models" %}
 
 *   [Latest Gemini models](/docs/latest-model)
+*   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 *   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 *   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)

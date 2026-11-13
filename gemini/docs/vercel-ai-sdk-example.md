@@ -196,7 +196,7 @@ import { generateText } from "ai";
 
 async function main() {
   const { text } = await generateText({
-    model: google("gemini-3.8-flash"),
+    model: google("gemini-4-hydrogen"),
     prompt: 'What is plant-based milk?',
   });
 
@@ -253,7 +253,7 @@ import { generateText } from "ai";
 async function main() {
   // Step 1: Search market trends
   const { text: marketTrends, sources } = await generateText({
-    model: google("gemini-3.8-flash"),
+    model: google("gemini-4-hydrogen"),
     tools: {
       google_search: google.tools.googleSearch({}),
     },
@@ -319,7 +319,7 @@ function createChartConfig({labels, data, label, type, colors,}: {
 async function main() {
   // Step 1: Search market trends
   const { text: marketTrends, sources } = await generateText({
-    model: google("gemini-3.8-flash"),
+    model: google("gemini-4-hydrogen"),
     tools: {
       google_search: google.tools.googleSearch({}),
     },
@@ -332,7 +332,7 @@ async function main() {
 
   // Step 2: Extract chart data
   const { object: chartData } = await generateObject({
-    model: google("gemini-3.8-flash"),
+    model: google("gemini-4-hydrogen"),
     schema: z.object({
       chartConfigurations: z
         .array(

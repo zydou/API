@@ -48,7 +48,7 @@ Here's an example that enables built-in and custom tool combinations with
   # The Interactions API manages context automatically across tool calls.
   # The model will first use Google Search, then call getWeather.
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What is the northernmost city in the United States? What's the weather like there today?",
       tools=[
           {"type": "google_search"},
@@ -76,7 +76,7 @@ Here's an example that enables built-in and custom tool combinations with
   // The Interactions API manages context automatically across tool calls.
   // The model will first use Google Search, then call getWeather.
   const interaction = await client.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "What is the northernmost city in the United States? What's the weather like there today?",
       tools: [
           { type: "google_search" },
@@ -133,7 +133,7 @@ Here's an example that enables built-in and custom tool combinations with
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What is the weather like where I am right now?"))
           .tools(Arrays.asList(customFunc, new GoogleSearch()))
           .build();
@@ -177,7 +177,7 @@ Here's an example that enables built-in and custom tool combinations with
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("What is the weather like where I am right now?"),
               Tools: []interactions.Tool{
                   customFunc,
@@ -204,7 +204,7 @@ Here's an example that enables built-in and custom tool combinations with
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-3.8-flash",
+    "model": "gemini-4-hydrogen",
     "input": "What is the northernmost city in the United States? What'\''s the weather like there today?",
     "tools": [
       { "type": "google_search" },

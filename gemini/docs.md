@@ -8,9 +8,10 @@
 # Welcome to Gemini API  {% class="h0" %}
 
   Go from a quick prompt to production apps and agents with the Gemini API.
-    Tackle complex coding and multimodal reasoning with Gemini, or hand multi-step
-    work to a managed agent. Stream voice and video with the Live API, or generate
-    images with Nano Banana, video with Gemini Omni, and music with Lyria.
+    Tackle complex coding and multimodal reasoning with Gemini, score calibrated
+    decisions with the Decisions API, or hand multi-step work to a managed agent.
+    Stream voice and video with the Live API, or generate images with Nano Banana,
+    video with Gemini Omni, and music with Lyria.
 
   {% button href="/docs/get-started" size="large" variant="ais" %}Get Started{% /button %} {% button href="https://aistudio.google.com/apikey" size="large" variant="primary" %}Create API Key{% /button %}
 
@@ -147,7 +148,7 @@
 
   {% tab label="CLI" %}
   ```bash
-  gemini-api generate "Explain how AI works in a few words" -m gemini-4-argon
+  gemini-api generate "Explain how AI works in a few words" -m gemini-4-carbon
   ```
 
   {% /tab %}
@@ -177,33 +178,33 @@
 
   {% /card %}
 
-  {% card description="Our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows." title="Gemini 3.8 Flash" variant="model-card" %}
+  {% card description="Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Hydrogen" variant="model-card" %}
   {% section class="model-specs" %}
-  *   *Model code* **gemini-3.8-flash**
+  *   *Model code* **gemini-4-hydrogen**
   *   *Context* **1M tokens**
-  *   *Max output* **65K tokens**
+  *   *Max output* **65K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, PDF**
 
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash" tooltip="Try Gemini 3.8 Flash in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-3.8-flash" icon="arrow_forward" tooltip="View Gemini 3.8 Flash model details" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen" tooltip="Try Gemini 4 Hydrogen in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-hydrogen" icon="arrow_forward" tooltip="View Gemini 4 Hydrogen model details" variant="icon-primary" /%}
 
   {% /section %}
 
   {% /card %}
 
-  {% card description="Default Live API model for low-latency, bidirectional voice and video agent experiences without reasoning delays." title="Gemini 3.8 Live" variant="model-card" %}
+  {% card description="Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens." title="Gemini Decision 1" variant="model-card" %}
   {% section class="model-specs" %}
-  *   *Model code* **gemini-3.8-live**
-  *   *Context* **128K tokens**
-  *   *Max output* **8K tokens**
-  *   *Modalities* **Audio, Video, Text → Audio, Text**
+  *   *Model code* **gemini-decision-1**
+  *   *Context* **262K tokens**
+  *   *Max output* **0 tokens (1,000 questions)**
+  *   *Modalities* **Text, Image, Audio, Video, PDF**
 
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/live" tooltip="Try Gemini 3.8 Live in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-3.8-live" icon="arrow_forward" tooltip="View Gemini 3.8 Live model details" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground" tooltip="Try Gemini Decision 1 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-decision-1" icon="arrow_forward" tooltip="View Gemini Decision 1 model details" variant="icon-primary" /%}
 
   {% /section %}
 
@@ -225,17 +226,17 @@
 
   {% /card %}
 
-  {% card description="State-of-the-art image generation and editing model for studio-quality precision, accurate text rendering, and complex visual creation." title="Nano Banana Pro" variant="model-card" %}
+  {% card description="High-efficiency image generation and editing model with improved visual quality, typography, and multi-turn consistency." title="Nano Banana 2.1" variant="model-card" %}
   {% section class="model-specs" %}
-  *   *Model code* **gemini-3-pro-image**
-  *   *Context* **65K tokens**
+  *   *Model code* **gemini-nano-banana-2.1**
+  *   *Context* **128K tokens**
   *   *Max output* **32K tokens**
-  *   *Modalities* **Text, Image → Image, Text**
+  *   *Modalities* **Text, Image, Video, PDF → Image, Text**
 
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3-pro-image" tooltip="Try Nano Banana Pro in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-3-pro-image" icon="arrow_forward" tooltip="View Nano Banana Pro model details" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-2.1" tooltip="Try Nano Banana 2.1 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-nano-banana-2.1" icon="arrow_forward" tooltip="View Nano Banana 2.1 model details" variant="icon-primary" /%}
 
   {% /section %}
 
@@ -257,10 +258,10 @@
   import base64
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.1-flash-image-preview",
+      model="gemini-nano-banana-2.1",
       input="Generate an image of a nano banana dish in a fancy restaurant",
       response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "2K"},
   )
@@ -276,10 +277,10 @@
   import { GoogleGenAI } from "@google/genai";
   import * as fs from "node:fs";
   
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.1-flash-image-preview",
+    model: "gemini-nano-banana-2.1",
     input: "Generate an image of a nano banana dish in a fancy restaurant",
     response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
   });
@@ -529,7 +530,7 @@
 ### Calibrated decisions
 
   Evaluate typed yes/no, single-select, and rubric score questions over text,
-        images, video, audio, and PDFs with [Gemini Decision](/docs/models/gemini-decision-1)
+        images, video, audio, and PDFs with [Gemini Decision 1](/docs/models/gemini-decision-1)
         and zero output tokens.
 
   {% section class="capability-highlights" %}
@@ -561,7 +562,7 @@
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Find the flaw in this distributed lock protocol and fix it.",
       generation_config={
           "thinking_level": "high",
@@ -585,7 +586,7 @@
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Find the flaw in this distributed lock protocol and fix it.",
     generation_config: {
       thinking_level: "high",
@@ -612,12 +613,12 @@
   {% right-column class="capability-details" %}
 ### Adaptive thinking
 
-  Control how deeply Gemini reasons before responding—from zero-latency `minimal`
-        thinking to deep multi-step `high` reasoning.
+  Control how deeply Gemini reasons before responding—from low-latency `low`
+        thinking to deep multi-step `xhigh` reasoning.
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Configurable thinking levels** (minimal, low,
-            medium, high)
+            medium, high, xhigh)
   *   {% icon name="check" /%} **Transparent thought summaries** streamed in real
             time
   *   {% icon name="check" /%} **Interleaved reasoning** across tool calls and
@@ -644,7 +645,7 @@
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Who won the latest F1 Grand Prix and what were the lap times?",
       tools=[{"type": "google_search"}, {"type": "code_execution"}],
   )
@@ -661,7 +662,7 @@
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Who won the latest F1 Grand Prix and what were the lap times?",
     tools: [{ type: "google_search" }, { type: "code_execution" }],
   });
@@ -715,7 +716,7 @@
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="The new dashboard is fast, but exporting CSVs fails on mobile.",
       response_format={
           "type": "text",
@@ -743,7 +744,7 @@
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "The new dashboard is fast, but exporting CSVs fails on mobile.",
     response_format: {
       type: "text",
@@ -797,7 +798,7 @@
   uploaded_file = client.files.upload(file="full_codebase_archive.txt")
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {"type": "file", "file_uri": uploaded_file.uri},
           {
@@ -823,7 +824,7 @@
   });
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       { type: "file", fileUri: uploadedFile.uri },
       {
@@ -893,7 +894,7 @@
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
       tools=[schedule_meeting],
   )
@@ -928,7 +929,7 @@
   };
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: "Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
     tools: [scheduleMeeting],
   });
@@ -984,7 +985,7 @@
       pdf_base64 = base64.b64encode(f.read()).decode("utf-8")
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {
               "type": "document",
@@ -1015,7 +1016,7 @@
   });
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     input: [
       {
         type: "document",

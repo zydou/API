@@ -38,7 +38,7 @@ Here's a minimal example of initializing the client and sending a prompt to the 
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Search for 'Gemini API' on Google.",
       tools=[{"type": "computer_use", "environment": "browser"}]
   )
@@ -55,7 +55,7 @@ Here's a minimal example of initializing the client and sending a prompt to the 
   const ai = new GoogleGenAI();
   
   const interaction = await ai.interactions.create({
-    model: 'gemini-3.8-flash',
+    model: 'gemini-4-hydrogen',
     input: "Search for 'Gemini API' on Google.",
     tools: [{ type: "computer_use", environment: "browser" }]
   });
@@ -80,7 +80,7 @@ Here's a minimal example of initializing the client and sending a prompt to the 
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(InteractionsInput.of("Search for 'Gemini API' on Google."))
           .tools(
               Arrays.asList(
@@ -118,7 +118,7 @@ Here's a minimal example of initializing the client and sending a prompt to the 
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Search for 'Gemini API' on Google."),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.ComputerUse{
@@ -250,7 +250,7 @@ Initialize the client library and configure the Computer Use tool. Note that the
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model='gemini-3.8-flash',
+      model='gemini-4-hydrogen',
       input="Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
       tools=[
           {
@@ -275,7 +275,7 @@ Initialize the client library and configure the Computer Use tool. Note that the
   const ai = new GoogleGenAI();
   
   const interaction = await ai.interactions.create({
-    model: 'gemini-3.8-flash',
+    model: 'gemini-4-hydrogen',
     input: "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
     tools: [
       {
@@ -306,7 +306,7 @@ Initialize the client library and configure the Computer Use tool. Note that the
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(
               InteractionsInput.of(
                   "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"))
@@ -349,7 +349,7 @@ Initialize the client library and configure the Computer Use tool. Note that the
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.ComputerUse{
@@ -378,7 +378,7 @@ Initialize the client library and configure the Computer Use tool. Note that the
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Find me a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th. Start by navigating directly to flights.google.com",
       "tools": [
         {
@@ -938,7 +938,7 @@ model responses and your function responses to the history at each step.
   
       # First interaction
       interaction = client.interactions.create(
-          model='gemini-3.8-flash',
+          model='gemini-4-hydrogen',
           input=[
               {"type": "text", "text": USER_PROMPT},
               {"type": "image", "data": base64.b64encode(initial_screenshot).decode("utf-8"), "mime_type": "image/png"}
@@ -975,7 +975,7 @@ model responses and your function responses to the history at each step.
   
           # Continue conversation with function responses
           interaction = client.interactions.create(
-              model='gemini-3.8-flash',
+              model='gemini-4-hydrogen',
               previous_interaction_id=interaction.id,
               input=function_responses,
               tools=[{
@@ -1030,7 +1030,7 @@ model responses and your function responses to the history at each step.
   
       // First interaction
       let interaction = await ai.interactions.create({
-          model: 'gemini-3.8-flash',
+          model: 'gemini-4-hydrogen',
           input: [
               { type: 'text', text: USER_PROMPT },
               { type: 'image', data: initialScreenshotBase64, mime_type: 'image/png' }
@@ -1071,7 +1071,7 @@ model responses and your function responses to the history at each step.
   
           // Continue conversation with function responses
           interaction = await ai.interactions.create({
-              model: 'gemini-3.8-flash',
+              model: 'gemini-4-hydrogen',
               previous_interaction_id: interaction.id,
               input: functionResponses,
               tools: [{
@@ -1132,7 +1132,7 @@ model responses and your function responses to the history at each step.
   
   CreateModelInteraction initialParams =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(
               InteractionsInput.ofContent(
                   Arrays.asList(
@@ -1177,7 +1177,7 @@ model responses and your function responses to the history at each step.
   
     CreateModelInteraction nextParams =
         CreateModelInteraction.builder()
-            .model("gemini-3.8-flash")
+            .model("gemini-4-hydrogen")
             .previousInteractionId(interaction.id().get())
             .input(InteractionsInput.ofStep(functionResponses))
             .tools(Arrays.asList(computerUseTool))
@@ -1232,7 +1232,7 @@ model responses and your function responses to the history at each step.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.TextContent{Text: userPrompt}),
                   interactions.NewContent(interactions.ImageContent{
@@ -1281,7 +1281,7 @@ model responses and your function responses to the history at each step.
   
           nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-3.8-flash"),
+                  Model:                 interactions.Model("gemini-4-hydrogen"),
                   PreviousInteractionID: interaction.ID,
                   Input:                 interactions.NewInteractionsInput(functionResponses),
                   Tools:                 []interactions.Tool{computerUseTool},
@@ -1402,7 +1402,7 @@ You can extend the functionality of the model by including custom user-defined f
   }
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Click the submit button. If you need a second factor authentication code, ask me.",
       tools=[
           {
@@ -1426,7 +1426,7 @@ You can extend the functionality of the model by including custom user-defined f
   const ai = new GoogleGenAI();
   
   const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Click the submit button. If you need a second factor authentication code, ask me.",
       tools: [
           {
@@ -1494,7 +1494,7 @@ You can extend the functionality of the model by including custom user-defined f
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(
               InteractionsInput.of(
                   "Click the submit button. If you need a second factor authentication code, ask me."))
@@ -1550,7 +1550,7 @@ You can extend the functionality of the model by including custom user-defined f
   
       _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Click the submit button. If you need a second factor authentication code, ask me."),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.ComputerUse{
@@ -1612,7 +1612,7 @@ You can override select policies by passing overrides:
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Clean up the local folder by archiving old logs.",
       tools=[
           {
@@ -1635,7 +1635,7 @@ You can override select policies by passing overrides:
   const ai = new GoogleGenAI();
   
   const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Clean up the local folder by archiving old logs.",
       tools: [
           {
@@ -1667,7 +1667,7 @@ You can override select policies by passing overrides:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(InteractionsInput.of("Clean up the local folder by archiving old logs."))
           .tools(
               Arrays.asList(
@@ -1706,7 +1706,7 @@ You can override select policies by passing overrides:
   
       _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Clean up the local folder by archiving old logs."),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.ComputerUse{
@@ -1748,7 +1748,7 @@ in your Computer Use tool configuration:
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Search for flight deals and summarize top results.",
       tools=[
           {
@@ -1769,7 +1769,7 @@ in your Computer Use tool configuration:
   const ai = new GoogleGenAI();
   
   const interaction = await ai.interactions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       input: "Search for flight deals and summarize top results.",
       tools: [
           {
@@ -1798,7 +1798,7 @@ in your Computer Use tool configuration:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .input(InteractionsInput.of("Search for flight deals and summarize top results."))
           .tools(
               Arrays.asList(
@@ -1836,7 +1836,7 @@ in your Computer Use tool configuration:
   
       _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Search for flight deals and summarize top results."),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.ComputerUse{
@@ -1859,7 +1859,7 @@ in your Computer Use tool configuration:
   curl "https://generativelanguage.googleapis.com/v1/interactions?key=${GEMINI_API_KEY}" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-3.8-flash",
+    "model": "gemini-4-hydrogen",
     "input": "Search for flight deals and summarize top results.",
     "tools": [
       {
@@ -2029,7 +2029,7 @@ data and systems:
               """
   
               interaction = client.interactions.create(
-                  model="gemini-3.8-flash",
+                  model="gemini-4-hydrogen",
                   system_instruction=system_instruction,
                   input="Prepare a draft but do not send.",
                   tools=[{
@@ -2136,7 +2136,7 @@ data and systems:
               `;
   
               const interaction = await ai.interactions.create({
-                  model: "gemini-3.8-flash",
+                  model: "gemini-4-hydrogen",
                   system_instruction: systemInstruction,
                   input: "Prepare a draft but do not send.",
                   tools: [{
@@ -2172,7 +2172,7 @@ data and systems:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-3.8-flash")
+          .model("gemini-4-hydrogen")
           .systemInstruction(systemInstruction)
           .input(InteractionsInput.of("Prepare a draft but do not send."))
           .tools(
@@ -2216,7 +2216,7 @@ data and systems:
   
       _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:             interactions.Model("gemini-3.8-flash"),
+              Model:             interactions.Model("gemini-4-hydrogen"),
               SystemInstruction: genai.Ptr(systemInstruction),
               Input:             interactions.NewInteractionsInput("Prepare a draft but do not send."),
               Tools: []interactions.Tool{
@@ -2267,8 +2267,9 @@ You can use Computer Use with the following models:
 
 * [**Gemini 4 Carbon**](/docs/models/gemini-4-carbon) (`gemini-4-carbon`): Our most capable reasoning model, supporting computer use for complex reasoning and agentic UI workflows.
 * [**Gemini 4 Argon**](/docs/models/gemini-4-argon) (`gemini-4-argon`): Our efficient Gemini 4 frontier reasoning model, supporting computer use with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/models/gemini-4-carbon).
-* [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash) (`gemini-3.8-flash`): The recommended model for
-  computer use, featuring high-accuracy UI interaction and reliable tool calling.
+* [**Gemini 4 Hydrogen**](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`): Brings cutting-edge intelligence with speed and efficiency for everyday coding, computer use, and agentic UI workflows.
+* [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash) (`gemini-3.8-flash`): Previous-generation Flash model supporting
+  computer use, featuring UI interaction and reliable tool calling.
 * [**Gemini 3.5 Flash-Lite**](/docs/models/gemini-3.5-flash-lite) (`gemini-3.5-flash-lite`): A low-latency, cost-effective model supporting
   computer use.
 * [**Gemini 3 Flash Preview**](/docs/models/gemini-3-flash-preview) (`gemini-3-flash-preview`): Preview model

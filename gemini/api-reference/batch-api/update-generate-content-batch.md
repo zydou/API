@@ -2098,6 +2098,7 @@ Updates a batch of GenerateContent requests for batch processing.
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 
@@ -4554,6 +4555,7 @@ Updates a batch of GenerateContent requests for batch processing.
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 

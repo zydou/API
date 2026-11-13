@@ -44,7 +44,7 @@ Gets a specific Agent.
   import uuid
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   
   agent = client.agents.get(agent_id)
@@ -57,7 +57,7 @@ Gets a specific Agent.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   
   
   const agent = await ai.agents.get(agentId);
@@ -74,8 +74,10 @@ Gets a specific Agent.
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.Client;
   import com.google.genai.gaos.models.operations.GetAgentResponse;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   
   GetAgentResponse response = client.agents.get(agentId);
@@ -99,7 +101,9 @@ Gets a specific Agent.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

@@ -44,7 +44,7 @@ Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be deleted.
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   client.voices.delete(id="voice_abc123")
   ```
 
@@ -54,7 +54,7 @@ Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be deleted.
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   await ai.voices.delete('voice_abc123');
   ```
 
@@ -73,7 +73,9 @@ Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be deleted.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }

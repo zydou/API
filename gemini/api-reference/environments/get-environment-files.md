@@ -57,7 +57,7 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   
   response = client.environments.files.list(
@@ -74,7 +74,7 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   
   
   const response = await ai.environments.files.list({
@@ -94,8 +94,10 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   import com.google.genai.gaos.models.environments.EnvironmentFile;
   import com.google.genai.gaos.models.operations.GetEnvironmentFilesRequest;
   import com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   
   com.google.genai.gaos.models.operations.GetEnvironmentFilesResponse response =
@@ -131,7 +133,9 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }
@@ -185,7 +189,7 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   
   response = client.environments.files.get(
@@ -202,7 +206,7 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   ```javascript
   import {GoogleGenAI} from '@google/genai';
   
-  const ai = new GoogleGenAI({});
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
   
   
   const response = await ai.environments.files.list({
@@ -222,8 +226,10 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   import com.google.genai.gaos.models.environments.EnvironmentFile;
   import com.google.genai.gaos.models.operations.GetEnvironmentFilesRequest;
   import com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse;
+  import com.google.genai.types.HttpOptions;
   
-  Client client = new Client();
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   
   
   com.google.genai.gaos.models.operations.GetEnvironmentFilesResponse response =
@@ -254,7 +260,9 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
       if err != nil {
           log.Fatal(err)
       }
@@ -305,7 +313,7 @@ Retrieves file metadata or directory contents from an environment's snapshot. To
   ```python
   from google import genai
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   
   
   content = client.environments.files.download(

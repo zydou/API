@@ -373,6 +373,7 @@ from the model given an input [`GenerateContentRequest`](/api-reference/generate
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 

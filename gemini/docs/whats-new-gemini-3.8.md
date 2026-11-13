@@ -5,8 +5,6 @@
 
 # What's new in Gemini 3.8 Flash
 
-{% button href="/docs/latest-model" variant="ais" %}Latest model{% /button %} {% button href="/docs/whats-new-gemini-3.8#other-models" variant="ais" %}Other models{% /button %}
-
 Gemini 3.8 Flash (`gemini-3.8-flash`) is our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows.
 
 This guide explains what's new in Gemini 3.8 Flash, API changes, code examples, and migration guidance.
@@ -460,6 +458,7 @@ Take advantage of introductory pricing across Google AI Studio and Gemini Enterp
 ## Other models  {% id="other-models" %}
 
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)

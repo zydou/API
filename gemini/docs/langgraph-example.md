@@ -122,8 +122,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 # Create LLM class
 llm = ChatGoogleGenerativeAI(
-    model= "gemini-3.8-flash",
-    temperature=1.0,
+    model="gemini-4-hydrogen",
     max_retries=2,
     google_api_key=api_key,
 )

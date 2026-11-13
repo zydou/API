@@ -7,10 +7,25 @@
 
 This page documents updates to the Gemini API.
 
+## November 12, 2026  {% id="11-12-2026" %}
+
+*   **Gemini 4 Hydrogen (`gemini-4-hydrogen`) generally available (GA)**: Released
+  [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`),
+  bringing cutting-edge intelligence to everyone, with speed and efficiency
+  for everyday coding and agentic workflows.
+  Available on the free tier and at paid-tier
+  [pricing](/docs/pricing#gemini-4-hydrogen) of $1.50 per 1M input tokens and
+  $7.50 per 1M output tokens, `gemini-4-hydrogen` introduces a fourth
+  [`xhigh`](/docs/thinking#understanding-thinking-levels) thinking level alongside `low`,
+  `medium`, and default `high`, and is now the default model for the
+  [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents. See
+  [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) for API
+  changes and migration guidance from Gemini 3.8 Flash.
+
 ## November 11, 2026  {% id="11-11-2026" %}
 
-*   **Gemini Decision and the Decisions API**: Released
-  [Gemini Decision](/docs/models/gemini-decision-1) (`gemini-decision-1`) and
+*   **Gemini Decision 1 and the Decisions API**: Released
+  [Gemini Decision 1](/docs/models/gemini-decision-1) (`gemini-decision-1`) and
   the [Decisions API](/docs/decisions-api) for fast, calibrated binary,
   categorical, and rubric decisions across text, images, audio, video, and
   PDFs with zero output tokens. View [pricing](/docs/pricing#gemini-decision)

@@ -36,9 +36,9 @@ from conversational real-time agent interactions.
 | :--- | :--- |
 | **The model acts as an assistant.** It listens, reasons, and takes actions on your behalf. | **The model acts as an interpreter.** It behaves as a real-time translator pipeline. |
 | **Uses turn-based interactions.** Relies on pauses, intent detection, and handles interruptions. | **Uses continuous stream processing.** Translates as the speaker talks without waiting for turns. |
-| **Supports tools and agents.** Native support for function calling, Google Search, and instructions. | **Supports translation only.** Pure low-latency translation; no support for tools or instructions. |
+| **Supports tools and agents.** Native support for function calling, Google Search, and instructions. | **Supports translation only.** Pure low-latency translation; supports system instructions to guide translation, with no support for tools. |
 | **Fully multimodal.** Supports text, audio, video, and image inputs. | **Audio restricted.** Input is limited to audio to ensure strict real-time latency thresholds. |
-| **Granular configuration.** Uses generation, speech, tools, and system instructions. | **Simplified configuration.** Set `target_language_code` and toggles like `echo_target_language`. |
+| **Granular configuration.** Uses generation, speech, tools, and system instructions. | **Simplified configuration.** Set `target_language_code`, toggles like `echo_target_language`, and optional `system_instruction`. |
 
 ## Get started  {% id="get-started" %}
 
@@ -155,10 +155,10 @@ Live API with a translation configuration.
     const setupMessage = {
       setup: {
         model: `models/${MODEL_NAME}`,
+        inputAudioTranscription: {},
+        outputAudioTranscription: {},
         generationConfig: {
           responseModalities: ['AUDIO'],
-          inputAudioTranscription: {},
-          outputAudioTranscription: {},
           translationConfig: {
             targetLanguageCode: 'pl',
             echoTargetLanguage: true
@@ -269,7 +269,9 @@ To enable translation, you must specify the `translationConfig` within the
 
 ### Setup message configuration  {% id="setup-message-configuration" %}
 
-The `generationConfig` supports the following fields to enable transcripts:
+The `setup` message supports [`systemInstruction`](/docs/live-api/live-translate#system-instructions) to provide custom translation context (such as glossaries, terminology, and register) at the start of the session.
+
+The `setup` message also supports the following fields to enable transcripts:
 
 * **`inputAudioTranscription`**: An object that, when present, enables the
   model to send text transcripts of the input audio.
@@ -290,21 +292,134 @@ The `translationConfig` supports the following fields:
 Here is an example of the setup message structure:
 
 ```json
-"setup": {
+{
+  "setup": {
     "model": "models/gemini-3.5-live-translate-preview",
+    "systemInstruction": {
+      "parts": [
+        {
+          "text": "Translate for a conference audience using formal Spanish (usted/ustedes). Always translate 'deployment pipeline' as 'canalización de despliegue' and keep product names like 'Cloud Run' untranslated."
+        }
+      ]
+    },
+    "inputAudioTranscription": {},
+    "outputAudioTranscription": {},
     "generationConfig": {
       "responseModalities": [
         "AUDIO"
       ],
-      "inputAudioTranscription": {},
-      "outputAudioTranscription": {},
       "translationConfig": {
-        "targetLanguageCode": "pl",
-        "echoTargetLanguage": true
+        "targetLanguageCode": "es",
+        "echoTargetLanguage": false
       }
     }
+  }
 }
 ```
+
+### System instructions  {% id="system-instructions" %}
+
+You can pass `system_instruction` (`systemInstruction` in WebSockets) during
+session setup to guide how the model translates speech. Use system instructions
+to specify:
+
+* **Custom terminology and glossaries**: Define how specific industry terms,
+  brand names, or technical jargon should be translated (for example,
+  translating `"deployment pipeline"` as `"canalización de despliegue"` or
+  keeping product names like `"Cloud Run"` untranslated).
+* **Formality and register**: Specify the target tone, pronoun form, or
+  audience setting (for example, using formal singular or plural address in a
+  presentation).
+* **Speaker and addressee context**: Provide context about the setting and
+  participants so the model preserves direct address accurately.
+
+{% callout type="note" %}
+  System instructions can only be set in the initial `setup` message. Updating
+  system instructions mid-session (including via `clientContent` or
+  `realtimeInput` text messages) is not supported; to change system instructions,
+  start a new session. Additionally, only instructions that guide translation
+  behavior and match `target_language_code` are supported—instructions that
+  conflict with `target_language_code`, alter output formatting, or ask the model
+  to perform non-translation tasks are unsupported and may be ignored or degrade
+  translation output.
+
+{% /callout %}
+
+{% tabs %}
+  {% tab filename="live_translate_si.py" label="Python" %}
+  ```python
+  config = types.LiveConnectConfig(
+      response_modalities=["AUDIO"],
+      system_instruction=(
+          "You are translating a live conference presentation into Spanish. "
+          "Use formal address (usted/ustedes), always translate "
+          "'deployment pipeline' as 'canalización de despliegue', and keep "
+          "product names like 'Cloud Run' untranslated."
+      ),
+      input_audio_transcription=types.AudioTranscriptionConfig(),
+      output_audio_transcription=types.AudioTranscriptionConfig(),
+      translation_config=types.TranslationConfig(
+          target_language_code="es",
+          echo_target_language=False,
+      ),
+  )
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_translate_si.js" label="JavaScript" %}
+  ```javascript
+  const config = {
+    responseModalities: [Modality.AUDIO],
+    systemInstruction:
+      "You are translating a live conference presentation into Spanish. " +
+      "Use formal address (usted/ustedes), always translate " +
+      "'deployment pipeline' as 'canalización de despliegue', and keep " +
+      "product names like 'Cloud Run' untranslated.",
+    inputAudioTranscription: {},
+    outputAudioTranscription: {},
+    translationConfig: {
+      targetLanguageCode: 'es',
+      echoTargetLanguage: false,
+    },
+  };
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_translate_si_ws.js" label="WebSockets" %}
+  ```javascript
+  const setupMessage = {
+    setup: {
+      model: `models/${MODEL_NAME}`,
+      systemInstruction: {
+        parts: [
+          {
+            text:
+              "You are translating a live conference presentation into Spanish. " +
+              "Use formal address (usted/ustedes), always translate " +
+              "'deployment pipeline' as 'canalización de despliegue', and keep " +
+              "product names like 'Cloud Run' untranslated.",
+          },
+        ],
+      },
+      inputAudioTranscription: {},
+      outputAudioTranscription: {},
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        translationConfig: {
+          targetLanguageCode: 'es',
+          echoTargetLanguage: false,
+        },
+      },
+    },
+  };
+  websocket.send(JSON.stringify(setupMessage));
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
 
 ## Use ephemeral tokens in client-side applications  {% id="ephemeral-tokens-for-client-side-applications" %}
 
@@ -314,14 +429,17 @@ When using ephemeral tokens with Live Translation:
 
 1. You must use the `v1beta` endpoint.
 2. **Locking configuration:** By default, you should specify the
-  `translationConfig` in the token creation constraints on your server. This
-  ensures the translation configuration is locked and cannot be tampered with
-  by the client.
-3. **Unlocking configuration:** If you want to be able to set the
-  `translationConfig` on the client-side (for example, to let a user choose
-  their own target language), you must omit it from the token creation request
-  and set `"lock_additional_fields": []` instead. This will unlock
-  `translationConfig` to be set on the client-side.
+  `translationConfig` (and optional `systemInstruction`) in the token creation
+  constraints on your server. When `live_connect_constraints` is set without
+  `lock_additional_fields`, the server locks the entire `setup` configuration
+  and ignores any `system_instruction` or `translationConfig` fields passed by
+  the client at connection time.
+3. **Unlocking configuration:** If you want to set `translationConfig` or
+  `system_instruction` on the client-side (for example, to let a user choose
+  their own target language or custom terminology), omit those fields from the
+  token creation request and set `"lock_additional_fields": []` instead. This
+  locks only the fields specified on the server and unlocks the remaining
+  fields to be set on the client-side.
 
 ### Create a constrained ephemeral token  {% id="creating-a-constrained-ephemeral-token" %}
 
@@ -394,12 +512,12 @@ translation constraints.
     -d '{
       "uses": 1,
       "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-      "liveConnectConstraints": {
+      "bidiGenerateContentSetup": {
         "model": "models/gemini-3.5-live-translate-preview",
-        "config": {
+        "inputAudioTranscription": {},
+        "outputAudioTranscription": {},
+        "generationConfig": {
           "responseModalities": ["AUDIO"],
-          "inputAudioTranscription": {},
-          "outputAudioTranscription": {},
           "translationConfig": {
             "targetLanguageCode": "pl",
             "echoTargetLanguage": true
@@ -417,6 +535,14 @@ translation constraints.
 
 * **Input Modalities**: Only audio input is supported for translation. Text
   input is not supported.
+* **System Instructions**: System instructions can only be set in the initial
+  `setup` message. Updating system instructions mid-session (including via
+  `clientContent` or `realtimeInput` text messages) is not supported; start a
+  new session to change instructions. Only instructions that guide translation
+  behavior and match `target_language_code` are supported—instructions that
+  conflict with `target_language_code`, alter output formatting, or request
+  non-translation tasks are unsupported and may be ignored or degrade
+  translation output.
 * **Voice Replication**: Voice replication can be inconsistent. Voices might
   shift after long pauses, assign the wrong gender based on how the speech
   starts, or get stuck on one voice during rapid multi-speaker conversations.

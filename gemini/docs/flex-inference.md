@@ -29,7 +29,7 @@ default, requests use the standard tier if this field is omitted.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Analyze this dataset for trends...",
       service_tier='flex'
   )
@@ -46,7 +46,7 @@ default, requests use the standard tier if this field is omitted.
   
   async function main() {
       const interaction = await client.interactions.create({
-          model: 'gemini-3.8-flash',
+          model: 'gemini-4-hydrogen',
           input: 'Analyze this dataset for trends...',
           service_tier: 'flex'
       });
@@ -71,7 +71,7 @@ default, requests use the standard tier if this field is omitted.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Analyze this dataset for trends..."))
           .serviceTier(ServiceTier.FLEX)
           .build();
@@ -107,7 +107,7 @@ default, requests use the standard tier if this field is omitted.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:       interactions.Model("gemini-3.8-flash"),
+              Model:       interactions.Model("gemini-4-hydrogen"),
               Input:       interactions.NewInteractionsInput("Analyze this dataset for trends..."),
               ServiceTier: interactions.ServiceTierFlex.ToPointer(),
           }),
@@ -130,7 +130,7 @@ default, requests use the standard tier if this field is omitted.
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-        "model": "gemini-3.8-flash",
+        "model": "gemini-4-hydrogen",
         "input": "Analyze this dataset for trends...",
         "service_tier": "flex"
     }'
@@ -217,7 +217,7 @@ milliseconds.
   client = genai.Client(http_options={"timeout": 900000})
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="why is the sky blue?",
       service_tier="flex",
   )
@@ -233,7 +233,7 @@ milliseconds.
   
   async function main() {
       const interaction = await client.interactions.create({
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
           input: "why is the sky blue?",
           service_tier: "flex",
       }, {timeout: 900000});
@@ -262,7 +262,7 @@ milliseconds.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("why is the sky blue?"))
           .serviceTier(ServiceTier.FLEX)
           .build();
@@ -300,7 +300,7 @@ milliseconds.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:       interactions.Model("gemini-3.8-flash"),
+              Model:       interactions.Model("gemini-4-hydrogen"),
               Input:       interactions.NewInteractionsInput("why is the sky blue?"),
               ServiceTier: interactions.ServiceTierFlex.ToPointer(),
           }),
@@ -333,7 +333,7 @@ optionally implementing retry logic to continue with failed requests:
       for attempt in range(max_retries):
           try:
               return client.interactions.create(
-                  model="gemini-3.8-flash",
+                  model="gemini-4-hydrogen",
                   input="Analyze this batch statement.",
                   service_tier="flex",
               )
@@ -345,7 +345,7 @@ optionally implementing retry logic to continue with failed requests:
               else:
                   print("Flex exhausted, falling back to Standard...")
                   return client.interactions.create(
-                      model="gemini-3.8-flash",
+                      model="gemini-4-hydrogen",
                       input="Analyze this batch statement."
                   )
   
@@ -370,7 +370,7 @@ optionally implementing retry logic to continue with failed requests:
       try {
         console.log(`Attempt ${attempt + 1}: Calling Flex tier...`);
         const interaction = await ai.interactions.create({
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
           input: "Analyze this batch statement.",
           service_tier: 'flex',
         });
@@ -383,7 +383,7 @@ optionally implementing retry logic to continue with failed requests:
         } else {
           console.log("Flex exhausted, falling back to Standard...");
           return await ai.interactions.create({
-            model: "gemini-3.8-flash",
+            model: "gemini-4-hydrogen",
             input: "Analyze this batch statement.",
           });
         }
@@ -422,7 +422,7 @@ optionally implementing retry logic to continue with failed requests:
     try {
       CreateModelInteraction flexParams =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-3.8-flash"))
+              .model(Model.of("gemini-4-hydrogen"))
               .input(InteractionsInput.of("Analyze this batch statement."))
               .serviceTier(ServiceTier.FLEX)
               .build();
@@ -438,7 +438,7 @@ optionally implementing retry logic to continue with failed requests:
         System.out.println("Flex exhausted, falling back to Standard...");
         CreateModelInteraction standardParams =
             CreateModelInteraction.builder()
-                .model(Model.of("gemini-3.8-flash"))
+                .model(Model.of("gemini-4-hydrogen"))
                 .input(InteractionsInput.of("Analyze this batch statement."))
                 .build();
         interaction =
@@ -487,7 +487,7 @@ optionally implementing retry logic to continue with failed requests:
       for attempt := 0; attempt < maxRetries; attempt++ {
           res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
               Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:       interactions.Model("gemini-3.8-flash"),
+                  Model:       interactions.Model("gemini-4-hydrogen"),
                   Input:       interactions.NewInteractionsInput("Analyze this batch statement."),
                   ServiceTier: interactions.ServiceTierFlex.ToPointer(),
               }),
@@ -505,7 +505,7 @@ optionally implementing retry logic to continue with failed requests:
               fmt.Println("Flex exhausted, falling back to Standard...")
               stdRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-3.8-flash"),
+                      Model: interactions.Model("gemini-4-hydrogen"),
                       Input: interactions.NewInteractionsInput("Analyze this batch statement."),
                   }),
               })
@@ -539,6 +539,7 @@ The following models support Flex inference:
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
+| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |

@@ -5,10 +5,6 @@
 
 # What's new in Gemini 3.6 Flash and 3.5 Flash-Lite
 
-{% button href="/docs/latest-model" variant="ais" %}Latest model{% /button %}
-
-{% button href="/docs/whats-new-gemini-3.6#other-models" variant="ais" %}Other models{% /button %}
-
 Gemini 3.6 Flash (`gemini-3.6-flash`) and Gemini 3.5 Flash-Lite
 (`gemini-3.5-flash-lite`) are previous-generation releases in the Gemini 3
 series and remain available for production use. For our newest Flash model, see
@@ -291,6 +287,7 @@ interaction = client.interactions.create(
 ## Other models  {% id="other-models" %}
 
 *   [Latest Gemini models](/docs/latest-model)
+*   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 *   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 *   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)

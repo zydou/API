@@ -2156,6 +2156,7 @@ A resource representing a batch of `GenerateContent` requests.
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 

@@ -21,7 +21,7 @@ executes code, manages files, and browses the web autonomously.
 ## Available managed agents  {% id="managed-agents" %}
 
 *   **[Antigravity agent](/docs/antigravity-agent)**: General-purpose
-  managed agent built with Gemini 3.8 Flash. Runs code, manages files, and
+  managed agent built with Gemini 4 Hydrogen. Runs code, manages files, and
   searches the web inside a secure Linux sandbox hosted by Google. You can
   extend it with your own instructions, skills, and data to
   [build a custom agent](/docs/custom-agents).

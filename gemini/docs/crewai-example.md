@@ -40,9 +40,8 @@ from crewai import LLM
 gemini_api_key = os.getenv("GEMINI_API_KEY")
 
 gemini_llm = LLM(
-    model='gemini/gemini-3.8-flash',
+    model='gemini/gemini-4-hydrogen',
     api_key=gemini_api_key,
-    temperature=1.0 # Use the Gemini 3 recommended temperature
 )
 ```
 

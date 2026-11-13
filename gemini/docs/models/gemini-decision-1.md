@@ -3,14 +3,14 @@
 > Use this file to discover all available pages.
 > For the full documentation in a single file, fetch: https://aistudio.google.com/llms-full.txt
 
-# Gemini Decision
+# Gemini Decision 1
 
-Gemini Decision is a specialized multimodal model built for the
+Gemini Decision 1 is a specialized multimodal model built for the
 [Decisions API](/docs/decisions-api). It evaluates typed questions over text,
 images, video, audio, and PDFs in a single prefill pass and returns calibrated
 outcome probabilities with zero output tokens.
 
-Use Gemini Decision for request routing, policy checks across many rules at
+Use Gemini Decision 1 for request routing, policy checks across many rules at
 once, candidate scoring against a rubric, tool selection, and low-latency
 classification over live media streams. A single request can evaluate up to
 1,000 independent questions over shared input up to 262,144 tokens:
@@ -138,7 +138,7 @@ criteria design, multimodal inputs, and calibration details. See
 
 ## Sample apps  {% id="sample-apps" %}
 
-Explore interactive sample apps in Google AI Studio built with Gemini Decision:
+Explore interactive sample apps in Google AI Studio built with Gemini Decision 1:
 
 *   [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true):
   Test yes/no, choice, and score questions interactively on custom text and

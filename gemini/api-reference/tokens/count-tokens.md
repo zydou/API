@@ -2594,6 +2594,7 @@ to learn more about tokens.
   - `LOW`: Low thinking level.
   - `MEDIUM`: Medium thinking level.
   - `HIGH`: High thinking level.
+  - `XHIGH`: XHigh thinking level.
 
   {% /details %}
 
@@ -3524,7 +3525,7 @@ to learn more about tokens.
   from google.genai import types
   import time
   
-  client = genai.Client()
+  client = genai.Client(http_options={"api_version": "v1beta"})
   your_file = client.files.upload(file=media / "a11.txt")
   
   cache = client.caches.create(
@@ -3561,7 +3562,10 @@ to learn more about tokens.
   ```javascript
   // Make sure to include the following import:
   // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
+  const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    apiVersion: 'v1beta',
+  });
   const textFile = await ai.files.upload({
     file: path.join(media, 'a11.txt'),
     config: {mimeType: 'text/plain'},
@@ -3602,8 +3606,9 @@ to learn more about tokens.
   ```go
   ctx := context.Background()
   client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:  os.Getenv("GEMINI_API_KEY"),
-      Backend: genai.BackendGeminiAPI,
+      APIKey:      os.Getenv("GEMINI_API_KEY"),
+      Backend:     genai.BackendGeminiAPI,
+      HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
   })
   if err != nil {
       log.Fatal(err)

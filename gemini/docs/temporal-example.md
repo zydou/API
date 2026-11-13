@@ -229,7 +229,7 @@ class AgentWorkflow:
         client = TemporalAsyncClient()
 
         response = await client.models.generate_content(
-            model="gemini-3.8-flash",
+            model="gemini-4-hydrogen",
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTIONS,

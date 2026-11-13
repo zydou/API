@@ -163,7 +163,7 @@ Retrieves the full details of a single interaction based on its `Interaction.id`
   {
     "created": "2025-11-26T12:25:15Z",
     "id": "v1_ChdPU0F4YWFtNkFwS2kxZThQZ05lbXdROBIXT1NBeGFhbTZBcEtpMWU4UGdOZW13UTg",
-    "model": "gemini-3.6-flash",
+    "model": "gemini-3.8-flash",
     "object": "interaction",
     "status": "completed",
     "steps": [
@@ -278,6 +278,7 @@ The Interaction resource.
   - `gemini-3.8-flash`: Gemini 3.8 Flash - Our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows.
   - `gemini-4-argon`: Gemini 4 Argon - Our new frontier model, built to solve the hardest problems with depth and precision across real-world software engineering and knowledge work.
   - `gemini-4-carbon`: Gemini 4 Carbon - Our most capable reasoning model, built for sustained agentic coding, multimodal knowledge work, scientific discovery, and cybersecurity defense.
+  - `gemini-4-hydrogen`: Gemini 4 Hydrogen - A model with frontier-level intelligence, built for fast, dependable execution across coding, agentic workflows, and multimodal knowledge work.
   - `gemini-3.8-flash-tts`: Gemini 3.8 Flash TTS - Flagship TTS model for Voice Design and dual-speaker screenplay control. Prompt custom vocal personas, direct line-by-line delivery, and add vocal bursts.
   - `gemini-3.8-flash-lite-tts`: Gemini 3.8 Flash Lite TTS - High-speed and cost-efficient, ideal for rapid dubbing, media localization, and high-throughput voice agents. Direct replacement for gemini-3.1-flash-tts-preview.
   - `gemini-3.5-transcribe`: Gemini 3.5 Transcribe - Low-latency speech-to-text model with utterance-based language detection, speaker diarization, word-level timestamps, and custom vocabulary biasing.
@@ -392,6 +393,7 @@ The Interaction resource.
   - `low`: Low thinking level.
   - `medium`: Medium thinking level.
   - `high`: High thinking level.
+  - `xhigh`: Extra high thinking level, above `high`.
 
   {% /details %}
 
@@ -1337,7 +1339,7 @@ The Interaction resource.
   {
     "created": "2025-12-04T15:01:45Z",
     "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
-    "model": "gemini-3.6-flash",
+    "model": "gemini-3.8-flash",
     "object": "interaction",
     "status": "completed",
     "steps": [
@@ -2281,7 +2283,7 @@ A tool that can be used by the model.
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "gemini-2.5-computer-use-preview-10-2025",
+      "model": "gemini-3.8-flash",
       "tools": [{
         "type": "computer_use"
       }],
@@ -2297,7 +2299,7 @@ A tool that can be used by the model.
   
   client = genai.Client()
   response = client.interactions.create(
-      model="gemini-2.5-computer-use-preview-10-2025",
+      model="gemini-3.8-flash",
       tools=[{"type": "computer_use"}],
       input="Find a flight to Tokyo",
   )
@@ -2312,7 +2314,7 @@ A tool that can be used by the model.
   
   const ai = new GoogleGenAI({});
   const interaction = await ai.interactions.create({
-    model: 'gemini-2.5-computer-use-preview-10-2025',
+    model: 'gemini-3.8-flash',
     tools: [{type: 'computer_use'}],
     input: 'Find a flight to Tokyo',
   });
@@ -2334,7 +2336,7 @@ A tool that can be used by the model.
   Client client = new Client();
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model("gemini-2.5-computer-use-preview-10-2025")
+          .model("gemini-3.8-flash")
           .tools(List.of(new ComputerUse()))
           .input(InteractionsInput.of("Find a flight to Tokyo"))
           .build();
@@ -2370,7 +2372,7 @@ A tool that can be used by the model.
       tool := gaos_interactions.NewTool(gaos_interactions.ComputerUse{})
   
       body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
-          Model: gaos_interactions.Model("gemini-2.5-computer-use-preview-10-2025"),
+          Model: gaos_interactions.Model("gemini-3.8-flash"),
           Input: genai.Ptr(gaos_interactions.NewInteractionsInput("Find a flight to Tokyo")),
           Tools: []gaos_interactions.Tool{tool},
       })

@@ -59,7 +59,7 @@ response structure wraps the output in a list of `candidates`, each containing
   client = genai.Client()
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash", contents="Tell me a joke."
+      model="gemini-4-hydrogen", contents="Tell me a joke."
   )
   print(response.text)
   ```
@@ -73,7 +73,7 @@ response structure wraps the output in a list of `candidates`, each containing
   const ai = new GoogleGenAI({});
   
   const response = await ai.models.generateContent({
-    model: "gemini-3.8-flash",
+    model: "gemini-4-hydrogen",
     contents: "Tell me a joke.",
   });
   console.log(response.text);
@@ -132,7 +132,7 @@ response structure wraps the output in a list of `candidates`, each containing
   {% tab label="REST" %}
   ```json
   # Request
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -191,7 +191,7 @@ multimodal responses, you must manually iterate over `steps` instead.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash", input="Tell me a joke."
+      model="gemini-4-hydrogen", input="Tell me a joke."
   )
   
   print(interaction.output_text)
@@ -206,7 +206,7 @@ multimodal responses, you must manually iterate over `steps` instead.
   const client = new GoogleGenAI({});
   
   let interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: 'Tell me a joke.'
   });
   
@@ -228,7 +228,7 @@ multimodal responses, you must manually iterate over `steps` instead.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Tell me a joke."))
           .build();
   
@@ -263,7 +263,7 @@ multimodal responses, you must manually iterate over `steps` instead.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Tell me a joke."),
           }),
       })
@@ -285,7 +285,7 @@ multimodal responses, you must manually iterate over `steps` instead.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": "Tell me a joke."{{ '**' }}
   }'
   
@@ -341,7 +341,7 @@ In `generateContent`, you must manually manage conversation history using the
   
   client = genai.Client()
   
-  chat = client.chats.create(model="gemini-3.8-flash")
+  chat = client.chats.create(model="gemini-4-hydrogen")
   response1 = chat.send_message("Hi, my name is Phil.")
   print(response1.text)
   
@@ -358,7 +358,7 @@ In `generateContent`, you must manually manage conversation history using the
   client = genai.Client()
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=[
           types.Content(
               role="user", parts=[types.Part.from_text("Hi, my name is Phil.")]
@@ -385,7 +385,7 @@ In `generateContent`, you must manually manage conversation history using the
   
   const client = new GoogleGenAI({});
   
-  const chat = client.chats.create({ model: 'gemini-3.8-flash' });
+  const chat = client.chats.create({ model: 'gemini-4-hydrogen' });
   let response = await chat.sendMessage({ message: 'Hi, my name is Phil.' });
   console.log(response.text);
   
@@ -401,7 +401,7 @@ In `generateContent`, you must manually manage conversation history using the
   const client = new GoogleGenAI({});
   
   const response = await client.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: [
           { role: 'user', parts: [{ text: 'Hi, my name is Phil.' }] },
           { role: 'model', parts: [{ text: 'Hi Phil, how can I help you?' }] },
@@ -510,7 +510,7 @@ In `generateContent`, you must manually manage conversation history using the
   {% tab label="REST" %}
   ```json
   # Request (the second turn requires sending the entire history)
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -557,12 +557,12 @@ referencing the `previous_interaction_id`.
   client = genai.Client()
   
   interaction1 = client.interactions.create(
-      model="gemini-3.8-flash", input="Hi, my name is Phil."
+      model="gemini-4-hydrogen", input="Hi, my name is Phil."
   )
   print("Response 1:", interaction1.output_text)
   
   interaction2 = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       previous_interaction_id=interaction1.id,
       input="What is my name?",
   )
@@ -578,13 +578,13 @@ referencing the `previous_interaction_id`.
   const client = new GoogleGenAI({});
   
   let interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: 'Hi, my name is Phil.'
   });
   console.log("Response 1:", interaction.output_text);
   
   interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       previous_interaction_id: interaction.id,
       input: 'What is my name?'
   });
@@ -606,7 +606,7 @@ referencing the `previous_interaction_id`.
   
   CreateModelInteraction req1 =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Hi, my name is Phil."))
           .build();
   
@@ -616,7 +616,7 @@ referencing the `previous_interaction_id`.
   
   CreateModelInteraction req2 =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .previousInteractionId(interaction1.id().orElse(""))
           .input(InteractionsInput.of("What is my name?"))
           .build();
@@ -651,7 +651,7 @@ referencing the `previous_interaction_id`.
   
       res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Hi, my name is Phil."),
           }),
       })
@@ -664,7 +664,7 @@ referencing the `previous_interaction_id`.
   
       res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-3.8-flash"),
+              Model:                 interactions.Model("gemini-4-hydrogen"),
               PreviousInteractionID: res1.Interaction.ID,
               Input:                 interactions.NewInteractionsInput("What is my name?"),
           }),
@@ -687,7 +687,7 @@ referencing the `previous_interaction_id`.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": "Hi, my name is Phil."{{ '**' }}
   }'
   
@@ -696,7 +696,7 @@ referencing the `previous_interaction_id`.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"previous_interaction_id": "int_123",
       "input": "What is my name?"{{ '**' }}
   }'
@@ -754,7 +754,7 @@ The response returns output in the `parts` of the first candidate.
       image_bytes = f.read()
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=[
           types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"),
           "Describe this image.",
@@ -834,7 +834,7 @@ The response returns output in the `parts` of the first candidate.
   {% tab label="REST" %}
   ```json
   # Request
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -890,7 +890,7 @@ output content by finding the `model_output` step in the timeline.
       image_bytes = f.read()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input=[
           {
               "type": "image",
@@ -915,7 +915,7 @@ output content by finding the `model_output` step in the timeline.
   const imageBytes = fs.readFileSync('sample.jpg').toString('base64');
   
   const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: [
           {
               type: 'image',
@@ -956,7 +956,7 @@ output content by finding the `model_output` step in the timeline.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(
               InteractionsInput.ofContent(
                   Arrays.asList(
@@ -1005,7 +1005,7 @@ output content by finding the `model_output` step in the timeline.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.ImageContent{
                       MimeType: interactions.ImageContentMimeType("image/jpeg").ToPointer(),
@@ -1035,7 +1035,7 @@ output content by finding the `model_output` step in the timeline.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": [
           {
               "type": "image",
@@ -1308,7 +1308,7 @@ format objects when you request more than one output type.
       ingredients: list[str]
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Give me a recipe for chocolate chip cookies.",
       response_format={
           "type": "text",
@@ -1329,7 +1329,7 @@ format objects when you request more than one output type.
   const client = new GoogleGenAI({});
   
   const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: 'Give me a recipe for chocolate chip cookies.',
       response_format: {
           type: 'text',
@@ -1381,7 +1381,7 @@ format objects when you request more than one output type.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Give me a recipe for chocolate chip cookies."))
           .responseFormat(
               CreateModelInteractionResponseFormat.of(
@@ -1434,7 +1434,7 @@ format objects when you request more than one output type.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Give me a recipe for chocolate chip cookies."),
               ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
                   interactions.NewResponseFormat(interactions.TextResponseFormat{
@@ -1462,7 +1462,7 @@ format objects when you request more than one output type.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": "Give me a recipe for chocolate chip cookies.",
       "response_format": {
           "type": "text",
@@ -1595,7 +1595,7 @@ segments back to web sources in `groundingChunks`.
   client = genai.Client()
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents="Who won Euro 2024?",
       config=types.GenerateContentConfig(
           tools=[{"google_search": {}}]
@@ -1619,7 +1619,7 @@ segments back to web sources in `groundingChunks`.
   const client = new GoogleGenAI({});
   
   const response = await client.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: 'Who won Euro 2024?',
       config: {
           tools: [{ googleSearch: {} }]
@@ -1736,7 +1736,7 @@ segments back to web sources in `groundingChunks`.
   {% tab label="REST" %}
   ```json
   # Request
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -1813,7 +1813,7 @@ contains its own `annotations` array linking directly to the source.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Who won Euro 2024?",
       tools=[{"type": "google_search"}],
   )
@@ -1837,7 +1837,7 @@ contains its own `annotations` array linking directly to the source.
   const client = new GoogleGenAI({});
   
   const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: 'Who won Euro 2024?',
       tools: [{ type: 'google_search' }]
   });
@@ -1890,7 +1890,7 @@ contains its own `annotations` array linking directly to the source.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Who won Euro 2024?"))
           .tools(Arrays.asList(GoogleSearch.builder().build()))
           .build();
@@ -1948,7 +1948,7 @@ contains its own `annotations` array linking directly to the source.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Who won Euro 2024?"),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.GoogleSearch{}),
@@ -1991,7 +1991,7 @@ contains its own `annotations` array linking directly to the source.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": "Who won Euro 2024?",
       "tools": [{{ '{' }}"type": "google_search"{{ '}' }}]{{ '**' }}
   }'
@@ -2064,7 +2064,7 @@ In `generateContent`, the response returns function calls within the candidates.
   client = genai.Client()
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents="What's the weather in Boston?",
       config=types.GenerateContentConfig(tools=[weather_tool]),
   )
@@ -2075,7 +2075,7 @@ In `generateContent`, the response returns function calls within the candidates.
   result = "52°F and rain"
   
   response = client.models.generate_content(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents=[
           types.Content(
               role="user",
@@ -2108,7 +2108,7 @@ In `generateContent`, the response returns function calls within the candidates.
   const client = new GoogleGenAI({});
   
   let response = await client.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: "What's the weather in Boston?",
       config: { tools: [weatherTool] }
   });
@@ -2123,7 +2123,7 @@ In `generateContent`, the response returns function calls within the candidates.
   
   if (candidateContent && functionCall) {
       response = await client.models.generateContent({
-          model: 'gemini-3.8-flash',
+          model: 'gemini-4-hydrogen',
           contents: [
               { role: 'user', parts: [{ text: "What's the weather in Boston?" }] },
               candidateContent,
@@ -2284,7 +2284,7 @@ In `generateContent`, the response returns function calls within the candidates.
   {% tab label="REST" %}
   ```json
   # Request
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -2358,7 +2358,7 @@ Tool calls and results are now distinct steps in the timeline.
   }
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What's the weather in Boston?",
       tools=[weather_tool],
   )
@@ -2370,7 +2370,7 @@ Tool calls and results are now distinct steps in the timeline.
           result = "52°F and rain"
   
           interaction = client.interactions.create(
-              model="gemini-3.8-flash",
+              model="gemini-4-hydrogen",
               previous_interaction_id=interaction.id,
               input=[
                   {
@@ -2393,7 +2393,7 @@ Tool calls and results are now distinct steps in the timeline.
   const client = new GoogleGenAI({});
   
   const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: "What's the weather in Boston?",
       tools: [
           {
@@ -2418,7 +2418,7 @@ Tool calls and results are now distinct steps in the timeline.
           const result = "52°F and rain";
   
           const nextInteraction = await client.interactions.create({
-              model: 'gemini-3.8-flash',
+              model: 'gemini-4-hydrogen',
               previous_interaction_id: interaction.id,
               input: [
                   {
@@ -2475,7 +2475,7 @@ Tool calls and results are now distinct steps in the timeline.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What's the weather in Boston?"))
           .tools(Arrays.asList(weatherTool))
           .build();
@@ -2505,7 +2505,7 @@ Tool calls and results are now distinct steps in the timeline.
   
       CreateModelInteraction nextRequest =
           CreateModelInteraction.builder()
-              .model(Model.of("gemini-3.8-flash"))
+              .model(Model.of("gemini-4-hydrogen"))
               .previousInteractionId(interaction.id().orElse(""))
               .input(InteractionsInput.ofStep(Arrays.asList(funcResult)))
               .build();
@@ -2554,7 +2554,7 @@ Tool calls and results are now distinct steps in the timeline.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("What's the weather in Boston?"),
               Tools: []interactions.Tool{weatherTool},
           }),
@@ -2578,7 +2578,7 @@ Tool calls and results are now distinct steps in the timeline.
   
               nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
                   Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-3.8-flash"),
+                      Model:                 interactions.Model("gemini-4-hydrogen"),
                       PreviousInteractionID: res.Interaction.ID,
                       Input:                 interactions.NewInteractionsInput([]interactions.Step{funcResult}),
                   }),
@@ -2603,7 +2603,7 @@ Tool calls and results are now distinct steps in the timeline.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": "What's the weather in Boston?",
       "tools": [{
           "type": "function",
@@ -2646,7 +2646,7 @@ Tool calls and results are now distinct steps in the timeline.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"previous_interaction_id": "int_001",
       "input": {
           "type": "function_result",
@@ -2704,7 +2704,7 @@ With `generateContent`, you consume a stream of response chunks.
   {% tab label="Python" %}
   ```python
   response = client.models.generate_content_stream(
-      model="gemini-3.8-flash", contents="Tell me a story"
+      model="gemini-4-hydrogen", contents="Tell me a story"
   )
   for chunk in response:
       print(chunk.text, end="")
@@ -2715,7 +2715,7 @@ With `generateContent`, you consume a stream of response chunks.
   {% tab label="JavaScript" %}
   ```javascript
   const responseStream = await client.models.generateContentStream({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: 'Tell me a story',
   });
   for await (const chunk of responseStream) {
@@ -2781,7 +2781,7 @@ With `generateContent`, you consume a stream of response chunks.
   {% tab label="REST" %}
   ```json
   # Request
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:streamGenerateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:streamGenerateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -2824,7 +2824,7 @@ delta types to represent execution steps as they happen.
   client = genai.Client()
   
   stream = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Tell me a story",
       stream=True,
   )
@@ -2846,7 +2846,7 @@ delta types to represent execution steps as they happen.
   const client = new GoogleGenAI({});
   
   const stream = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: 'Tell me a story',
       stream: true,
   });
@@ -2882,7 +2882,7 @@ delta types to represent execution steps as they happen.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Tell me a story"))
           .stream(true)
           .build();
@@ -2931,7 +2931,7 @@ delta types to represent execution steps as they happen.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:  interactions.Model("gemini-3.8-flash"),
+              Model:  interactions.Model("gemini-4-hydrogen"),
               Input:  interactions.NewInteractionsInput("Tell me a story"),
               Stream: genai.Ptr(true),
           }),
@@ -3006,7 +3006,7 @@ handler simply checked for a complete `functionCall` object.
   client = genai.Client()
   
   stream = client.models.generate_content_stream(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       contents="What's the weather in Boston?",
       config=types.GenerateContentConfig(tools=[weather_tool]),
   )
@@ -3028,7 +3028,7 @@ handler simply checked for a complete `functionCall` object.
   const client = new GoogleGenAI({});
   
   const stream = await client.models.generateContentStream({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: "What's the weather in Boston?",
       config: { tools: [weatherTool] }
   });
@@ -3151,7 +3151,7 @@ handler simply checked for a complete `functionCall` object.
 
   {% tab label="REST" %}
   ```json
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:streamGenerateContent" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:streamGenerateContent" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
@@ -3180,7 +3180,7 @@ output - plays out as a series of distinct steps.
   client = genai.Client()
   
   stream = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="What's the weather in Boston?",
       tools=[get_weather_tool],
       stream=True,
@@ -3208,7 +3208,7 @@ output - plays out as a series of distinct steps.
   const client = new GoogleGenAI({});
   
   const stream = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: "What's the weather in Boston?",
       tools: [getWeatherTool],
       stream: true,
@@ -3274,7 +3274,7 @@ output - plays out as a series of distinct steps.
   
   CreateModelInteraction request =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("What's the weather in Boston?"))
           .tools(Arrays.asList(getWeatherTool))
           .stream(true)
@@ -3346,7 +3346,7 @@ output - plays out as a series of distinct steps.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:  interactions.Model("gemini-3.8-flash"),
+              Model:  interactions.Model("gemini-4-hydrogen"),
               Input:  interactions.NewInteractionsInput("What's the weather in Boston?"),
               Tools:  []interactions.Tool{getWeatherTool},
               Stream: genai.Ptr(true),
@@ -3388,7 +3388,7 @@ output - plays out as a series of distinct steps.
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       {{ '**' }}"input": "What'\''s the weather in Boston?",
       "tools": [{"type": "function", "name": "get_weather", "parameters": {"type": "object", "properties": {"location": {"type": "string"}}}}],
       "stream": true{{ '**' }}

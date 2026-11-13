@@ -30,7 +30,7 @@ To use the Priority tier, set the `service_tier` field in your request to
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Triage this critical customer support ticket immediately.",
       service_tier='priority'
   )
@@ -47,7 +47,7 @@ To use the Priority tier, set the `service_tier` field in your request to
   
   async function main() {
       const interaction = await ai.interactions.create({
-          model: "gemini-3.8-flash",
+          model: "gemini-4-hydrogen",
           input: "Triage this critical customer support ticket immediately.",
           service_tier: "priority"
       });
@@ -73,7 +73,7 @@ To use the Priority tier, set the `service_tier` field in your request to
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Perform a priority inference task."))
           .serviceTier(ServiceTier.PRIORITY)
           .build();
@@ -109,7 +109,7 @@ To use the Priority tier, set the `service_tier` field in your request to
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:       interactions.Model("gemini-3.8-flash"),
+              Model:       interactions.Model("gemini-4-hydrogen"),
               Input:       interactions.NewInteractionsInput("Perform a priority inference task."),
               ServiceTier: interactions.ServiceTierPriority.ToPointer(),
           }),
@@ -132,7 +132,7 @@ To use the Priority tier, set the `service_tier` field in your request to
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.8-flash",
+      "model": "gemini-4-hydrogen",
       "input": "Triage this critical customer support ticket immediately.",
       "service_tier": "priority"
     }'
@@ -224,6 +224,7 @@ The following models support Priority inference:
 | --- | :---: |
 | [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | ✔️ |
 | [Gemini 4 Argon](/docs/models/gemini-4-argon) | ✔️ |
+| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |

@@ -81,7 +81,7 @@ the `store` property:
   client = genai.Client()
   
   response = client.models.generate_content(
-      model='gemini-3.8-flash',
+      model='gemini-4-hydrogen',
       contents='Explain quantum entanglement in simple terms.',
       config={'store': True} # Set to False to disable logging of this request
   )
@@ -98,7 +98,7 @@ the `store` property:
   const client = new GoogleGenAI({});
   
   const response = await client.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       contents: 'Explain quantum entanglement in simple terms.',
       config: {
           store: true // Set to false to disable logging of this request
@@ -120,7 +120,7 @@ the `store` property:
   
   GenerateContentResponse response =
       client.models.generateContent(
-          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           "Explain quantum entanglement in simple terms.",
           GenerateContentConfig.builder()
               .store(true) // Set to false to disable logging of this request
@@ -152,7 +152,7 @@ the `store` property:
   
       response, err := client.Models.GenerateContent(
           ctx,
-          "gemini-3.8-flash",
+          "gemini-4-hydrogen",
           genai.Text("Explain quantum entanglement in simple terms."),
           &genai.GenerateContentConfig{
               Store: genai.Ptr(true), // Set to false to disable logging of this request
@@ -179,7 +179,7 @@ the `store` property:
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.8-flash",
+      model="gemini-4-hydrogen",
       input="Explain quantum entanglement in simple terms.",
       store=True # Set to False to disable logging of this request
   )
@@ -196,7 +196,7 @@ the `store` property:
   const client = new GoogleGenAI({});
   
   const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-4-hydrogen',
       input: 'Explain quantum entanglement in simple terms.',
       store: true // Set to false to disable logging of this request
   });
@@ -219,7 +219,7 @@ the `store` property:
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.8-flash"))
+          .model(Model.of("gemini-4-hydrogen"))
           .input(InteractionsInput.of("Explain quantum entanglement in simple terms."))
           .store(true) // Set to false to disable logging of this request
           .build();
@@ -255,7 +255,7 @@ the `store` property:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.8-flash"),
+              Model: interactions.Model("gemini-4-hydrogen"),
               Input: interactions.NewInteractionsInput("Explain quantum entanglement in simple terms."),
               Store: genai.Ptr(true), // Set to false to disable logging of this request
           }),
