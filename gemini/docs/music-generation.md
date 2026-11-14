@@ -1547,7 +1547,7 @@ To learn how to craft effective prompts for music genres, instruments, song stru
   artist voices or the generation of copyrighted lyrics.
 
 *     **Watermarking**: All generated audio includes a [SynthID audio
-  watermark](https://ai.google.dev/responsible/docs/safeguards/synthid) for
+  watermark](https://deepmind.google/technologies/synthid/) for
   identification. This watermark is imperceptible to the human ear and does
   not affect the listening experience.
 

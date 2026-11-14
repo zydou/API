@@ -110,6 +110,9 @@ You can also build agents with Gemini using these frameworks and SDKs:
   open-source framework for building and orchestrating interoperable AI
   agents.
 
+*     [**Genkit**](https://genkit.dev): Build full-stack AI apps and agents in
+  TypeScript, Go, Python, and Dart.
+
 *   [**Antigravity SDK**](https://antigravity.google/product/antigravity-sdk): Build
   autonomous AI agents using the same tools, agent loop, and context
   management that power Google Antigravity, programmable in Python.

@@ -56,7 +56,7 @@ Voice replication supports two storage modes when calling `voices.create`
   the stored voice profile and its conditioning data from your project.
 *   **Watermarking and provenance:** All synthesized audio includes an
   imperceptible
-  [SynthID audio watermark](https://ai.google.dev/responsible/docs/safeguards/synthid).
+  [SynthID audio watermark](https://deepmind.google/technologies/synthid/).
   Input `source_audio` and `consent_audio` must be authentic human recordings;
   synthetic speech or audio containing existing SynthID or C2PA watermarks is
   rejected during verification.

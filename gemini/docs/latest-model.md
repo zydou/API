@@ -93,11 +93,11 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All four 
 Read the What's new guides for new features, API changes, code examples, and migration steps.
 
 {% card-grid columns="4" %}
-  {% card description="Cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows, featuring four thinking levels up to xhigh." href="/docs/whats-new-gemini-4-hydrogen" icon="spark" title="What's new in Gemini 4 Hydrogen" variant="stacked-icon" /%}
-
   {% card description="Our strongest reasoning model for agentic coding, multimodal precision, scientific and security reasoning, and choosing between Carbon and Argon." href="/docs/whats-new-gemini-4-carbon" icon="spark" title="What's new in Gemini 4 Carbon" variant="stacked-icon" /%}
 
   {% card description="Our efficient Gemini 4 frontier reasoning model, with faster responses and lower token spend per turn compared to Carbon, unified 1M context, and long decode." href="/docs/whats-new-gemini-4-argon" icon="psychology" title="What's new in Gemini 4 Argon" variant="stacked-icon" /%}
+
+  {% card description="Cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows, featuring four thinking levels up to xhigh." href="/docs/whats-new-gemini-4-hydrogen" icon="spark" title="What's new in Gemini 4 Hydrogen" variant="stacked-icon" /%}
 
   {% card description="Fastest, lowest-cost Flash-Lite model for high-throughput subagents, routing, and step-by-step migration from Gemini 2.5." href="/docs/whats-new-gemini-3.6" icon="bolt" title="What's new in Gemini 3.6 and 3.5 Flash-Lite" variant="stacked-icon" /%}
 

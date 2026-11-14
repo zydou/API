@@ -166,7 +166,7 @@
   {% section class="model-specs" %}
   *   *Model code* **gemini-4-carbon**
   *   *Context* **1M tokens**
-  *   *Max output* **65K / 1M tokens**
+  *   *Max output* **64K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, PDF**
 
   {% /section %}
@@ -182,7 +182,7 @@
   {% section class="model-specs" %}
   *   *Model code* **gemini-4-hydrogen**
   *   *Context* **1M tokens**
-  *   *Max output* **65K / 1M tokens**
+  *   *Max output* **64K / 1M tokens**
   *   *Modalities* **Text, Image, Audio, Video, PDF**
 
   {% /section %}

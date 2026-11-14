@@ -45,7 +45,7 @@ Nano Banana refers to the following models available in the Gemini API:
   and lower pricing.
 
 
-All generated images include a [SynthID watermark](https://ai.google.dev/responsible/docs/safeguards/synthid).
+All generated images include a [SynthID watermark](https://deepmind.google/technologies/synthid/).
 
 ## Image generation (text-to-image)  {% id="image-generation-text-to-image" %}
 
@@ -6130,7 +6130,7 @@ perspective`.
 
 *   `gemini-nano-banana-2.1` and `gemini-3.1-flash-image` Grounding with Google Search do not support using real-world images of people from web search at this time.
 
-*   All generated images include a [SynthID watermark](https://ai.google.dev/responsible/docs/safeguards/synthid).
+*   All generated images include a [SynthID watermark](https://deepmind.google/technologies/synthid/).
 
 
 ## Optional configurations  {% id="optional-configurations" %}

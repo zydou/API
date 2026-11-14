@@ -382,7 +382,7 @@ Gemini 4 Hydrogen uses the same Gemini 4 API design as Carbon and Argon. Review 
 * **Account for the unified 1M context window:** Gemini 3.8 Flash separates 1M input and 64K output budgets. Hydrogen shares one 1,048,576-token window across input, thinking, and output tokens while keeping the 65,536 single-request default and cap across both streaming and non-streaming calls. Remove hardcoded low `max_output_tokens` caps or raise them to 65,536.
 * **Configure `thinking_level`:** Hydrogen defaults to `high` rather than `medium`, adds `xhigh`, and rejects `minimal` with an error. Test `medium` and `high` on your evaluation suite to balance speed and cost.
 * **Move off explicit context caching:** Gemini 4 Hydrogen does not support explicit caching (`cachedContents` and `caches.create`). Remove `cached_content` fields from requests. [Implicit caching](/docs/caching) runs by default on prompts of at least 4,096 tokens and discounts cached input tokens by 95% on cache hits.
-* **Remove sampling parameters:** Remove `temperature`, `top_p`, and `top_k` from requests. The server ignores custom values if sent.
+* **Remove sampling parameters:** Remove `temperature`, `top_p`, and `top_k` from requests. The server ignores in-range custom values if sent. Out-of-range values return a `400` validation error.
 * **Declare native tools or structured output schemas:** Do not prompt the model via system instructions to emit custom raw-text JSON tool calls with zero declared tools, which can return `MALFORMED_FUNCTION_CALL`. Always declare tools natively with [function calling](/docs/function-calling) or constrain JSON responses with [structured outputs](/docs/structured-output).
 * **Preserve conversation state and thought signatures:** Use `previous_interaction_id` in the Interactions API for multi-turn and tool-calling sessions. In client-managed `generateContent` histories, return prior model turns and thought signatures unchanged across every turn. Do not copy a thought signature across parallel `functionCall` parts.
 * **Use background execution for outputs past 64K:** Set `background` to `true` and `max_output_tokens` above 65,536 for responses longer than 64K tokens (or use client-side continuation in the latest SDKs).
@@ -402,8 +402,8 @@ If you run `gemini-4-carbon` or `gemini-4-argon` today, adding or switching to `
 Gemini 4 Hydrogen is available on the free tier of the Gemini API and in Google AI Studio, and uses flat standard pricing on the paid tier across the full 1M context window:
 
 * **Free tier:** Free of charge (rate-limited; see [rate limits](/docs/rate-limits))
-* **Input tokens:** $1.50 per 1M tokens
-* **Cached input tokens:** $0.075 per 1M tokens via implicit caching (95% discount)
+* **Input tokens:** $1.50 per 1M tokens  *   **Cached input tokens:** Implicit caching discounts cached input by 95%, to $0.075 per 1M tokens.
+
 * **Output tokens, including thinking tokens:** $7.50 per 1M tokens
 
 We count and bill every token the model processes, including thinking tokens and internal tool system instructions and function declarations when using grounding. Grounding with Google Search remains billed per query.
