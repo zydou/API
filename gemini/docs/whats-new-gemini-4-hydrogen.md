@@ -402,7 +402,8 @@ If you run `gemini-4-carbon` or `gemini-4-argon` today, adding or switching to `
 Gemini 4 Hydrogen is available on the free tier of the Gemini API and in Google AI Studio, and uses flat standard pricing on the paid tier across the full 1M context window:
 
 * **Free tier:** Free of charge (rate-limited; see [rate limits](/docs/rate-limits))
-* **Input tokens:** $1.50 per 1M tokens  *   **Cached input tokens:** Implicit caching discounts cached input by 95%, to $0.075 per 1M tokens.
+* **Input tokens:** $1.50 per 1M tokens
+  *   **Cached input tokens:** Implicit caching discounts cached input by 95%, to $0.075 per 1M tokens.
 
 * **Output tokens, including thinking tokens:** $7.50 per 1M tokens
 

@@ -22,11 +22,11 @@ the interaction active.
 This architecture changes the conversational lifecycle in two key ways:
 
 -   **Conversational fillers**: The model speaks intermediate updates (such as
-  "Checking flight options now") while executing tools in the background.
+    "Checking flight options now") while executing tools in the background.
 -   **Interaction status tracking**: Because the model can speak multiple times
-  during a single request, the server emits `interaction_status:
-"IN_PROGRESS"` during background processing and `interaction_status: "IDLE"`
-  when the overall task completes.
+    during a single request, the server emits `interaction_status:
+    "IN_PROGRESS"` during background processing and `interaction_status: "IDLE"`
+    when the overall task completes.
 
 The following diagram compares the interaction lifecycles between standard Live
 voice sessions and Thinking with background reasoning:
@@ -45,12 +45,12 @@ Use `gemini-3.8-live` for low-latency conversational voice agents where
 immediate turn-taking is essential and tasks are direct.
 
 -   **Conversational voice assistants**: Customer service triage, language
-  practice, voice search, and interactive storytelling.
+    practice, voice search, and interactive storytelling.
 -   **Fast tool execution**: Workflows where external tools return within
-  milliseconds (such as reading sensor values or controlling smart devices).
+    milliseconds (such as reading sensor values or controlling smart devices).
 -   **Simple client logic**: Applications where each user turn receives a single
-  model response, and `turnComplete: true` reliably signals when the session
-  is idle.
+    model response, and `turnComplete: true` reliably signals when the session
+    is idle.
 
 ### When to use Gemini 3.8 Live Extended Thinking  {% id="when-to-use-thinking" %}
 
@@ -58,13 +58,13 @@ Use `gemini-3.8-live-extended-thinking` when your agent must evaluate complex
 data, plan multiple steps, or handle tools that take several seconds to run.
 
 -   **Multi-step diagnostics and support**: Technical support agents diagnosing
-  system issues across multiple logs, error codes, and configuration checks.
+    system issues across multiple logs, error codes, and configuration checks.
 -   **Coordinated data retrieval**: Travel and booking agents that search
-  flights, query hotels, and compare prices across parallel API calls.
+    flights, query hotels, and compare prices across parallel API calls.
 -   **STEM and code tutoring**: Educational agents that verify formulas, debug
-  code, or work through multi-step logic before speaking an explanation.
+    code, or work through multi-step logic before speaking an explanation.
 -   **Masking tool latency**: Voice experiences where long-running functions
-  would otherwise create awkward silence for the listener.
+    would otherwise create awkward silence for the listener.
 
 ### Key differences summary  {% id="key-differences" %}
 
@@ -139,10 +139,10 @@ The turn lifecycle and `turnComplete` signals remain identical.
 To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
 
 1.  **Track `interaction_status` instead of `turnComplete`**: In Thinking
-  sessions, the model can emit intermediate conversational fillers while
-  reasoning. Inspect the `interaction_status` field on incoming server
-  messages to manage UI state. Only return to idle when `interaction_status`
-  is `IDLE`.
+    sessions, the model can emit intermediate conversational fillers while
+    reasoning. Inspect the `interaction_status` field on incoming server
+    messages to manage UI state. Only return to idle when `interaction_status`
+    is `IDLE`.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -174,9 +174,9 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
 {% /tabs %}
 
 1. **Declare non-blocking functions**: Set `"behavior": "NON_BLOCKING"` on all
-  function declarations. Thinking models run tools asynchronously in the
-  background while streaming verbal updates. Synchronous blocking tools return
-  an error.
+   function declarations. Thinking models run tools asynchronously in the
+   background while streaming verbal updates. Synchronous blocking tools return
+   an error.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -218,8 +218,8 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
 {% /tabs %}
 
 1. **Configure reasoning depth**: Set `thinking_config` in your session
-  configuration to adjust reasoning levels (`low`, `medium`, or `high`;
-  `MINIMAL` is not supported).
+   configuration to adjust reasoning levels (`low`, `medium`, or `high`;
+   `MINIMAL` is not supported).
 
 {% tabs %}
   {% tab label="Python" %}
@@ -265,11 +265,11 @@ wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.
 
 -   **Identical**: WebSocket URL and API key authentication.
 -   **Model string**: `gemini-3.8-live` versus
-  `gemini-3.8-live-extended-thinking`.
+    `gemini-3.8-live-extended-thinking`.
 -   **Thinking configuration**: Thinking adds `thinkingConfig` to adjust
-  reasoning depth.
+    reasoning depth.
 -   **Tool behavior**: Thinking requires `"behavior": "NON_BLOCKING"` on
-  function declarations.
+    function declarations.
 
 {% tabs %}
   {% tab label="Gemini 3.8 Live" %}
@@ -366,7 +366,7 @@ lifecycle management differs:
 
 1.  The server streams audio chunks for the turn.
 2.  The server sends `turnComplete: true`, indicating the model is finished
-  speaking and the session is idle.
+    speaking and the session is idle.
 
 ```json
 // 1. Audio stream chunks
@@ -396,14 +396,14 @@ lifecycle management differs:
 #### Gemini 3.8 Live Extended Thinking response flow
 
 1.  **Spoken filler**: The model emits intermediate speech (such as *"Checking
-  flights to Seattle..."*) with `turnComplete: true` and `interactionStatus:
-"IN_PROGRESS"`.
+    flights to Seattle..."*) with `turnComplete: true` and `interactionStatus:
+    "IN_PROGRESS"`.
 2.  **Asynchronous tool call**: The server emits the tool call while
-  `interactionStatus` remains `"IN_PROGRESS"`, indicating that the server is
-  actively processing the multi-step turn and waiting for the tool response.
+    `interactionStatus` remains `"IN_PROGRESS"`, indicating that the server is
+    actively processing the multi-step turn and waiting for the tool response.
 3.  **Tool response**: The client executes the function and returns the output.
 4.  **Final response**: The server delivers the complete answer with
-  `turnComplete: true` and `interactionStatus: "IDLE"`.
+    `turnComplete: true` and `interactionStatus: "IDLE"`.
 
 ```json
 // 1. Spoken verbal filler while background reasoning proceeds
@@ -626,11 +626,11 @@ The following examples show how to configure Thinking and handle
 ## What's next  {% id="whats-next" %}
 
 -   Read the [Gemini 3.8 Live](/docs/models/gemini-3.8-live) and
-  [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking) model pages.
+    [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking) model pages.
 -   Check the [Model comparison](/docs/live-api/capabilities#model-comparison) table for detailed feature
-  comparisons across all Live API models.
+    comparisons across all Live API models.
 -   Learn more about function calling in the [Live API Tool use](/docs/live-api/tools)
-  guide.
+    guide.
 -   Review [Session management](/docs/live-api/session-management) to handle session resumption
-  and context lifecycle.
+    and context lifecycle.
 

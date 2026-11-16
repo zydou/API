@@ -157,28 +157,32 @@ To build an agent with the Computer Use model, you need to set up a
 continuous loop between your application and the API. Here is what your code
 will do at each step:
 
-1. [**Send a request to the model**](/docs/computer-use#send-request)  *  Your application sends an API request containing the Computer Use tool,
-    your configuration settings (like the target environment), the user's
-    prompt, and a screenshot of the current screen.
+1. [**Send a request to the model**](/docs/computer-use#send-request)
+   *  Your application sends an API request containing the Computer Use tool,
+      your configuration settings (like the target environment), the user's
+      prompt, and a screenshot of the current screen.
 
-2. [**Receive the model response**](/docs/computer-use#model-response)  *  The model analyzes the screen and the prompt, returning a response
-    which includes a suggested `function_call` representing a UI action (such
-    as a click, scroll, or keystroke).
-  *    For **Gemini 4 and Gemini 3.x models**, the response also includes a
-    reasoning `intent` explaining why the model chose that action.
-  *  The response may also include a `safety_decision` from an internal safety
-    system that classifies the action as regular/allowed,
-    `require_confirmation` (requiring user approval), or blocked.
+2. [**Receive the model response**](/docs/computer-use#model-response)
+   *  The model analyzes the screen and the prompt, returning a response
+      which includes a suggested `function_call` representing a UI action (such
+      as a click, scroll, or keystroke).
+   *    For **Gemini 4 and Gemini 3.x models**, the response also includes a
+        reasoning `intent` explaining why the model chose that action.
+   *  The response may also include a `safety_decision` from an internal safety
+      system that classifies the action as regular/allowed,
+      `require_confirmation` (requiring user approval), or blocked.
 
-3. [**Execute the received action**](/docs/computer-use#execute-actions)  *  If the action is allowed (or the user confirms it), your client-side
-    code parses the `function_call`, scales the normalized coordinates to match
-    your viewport, and executes the action in your target environment using
-    automation tools (such as Playwright). If the action is blocked, your
-    client should halt the execution or handle the interruption.
+3. [**Execute the received action**](/docs/computer-use#execute-actions)
+   *  If the action is allowed (or the user confirms it), your client-side
+      code parses the `function_call`, scales the normalized coordinates to match
+      your viewport, and executes the action in your target environment using
+      automation tools (such as Playwright). If the action is blocked, your
+      client should halt the execution or handle the interruption.
 
-4. [**Capture the new environment state**](/docs/computer-use#capture-state)  *  After the action finishes executing, your application captures a new
-    screenshot and sends it back to the model in a `function_result` to
-    request the next step.
+4. [**Capture the new environment state**](/docs/computer-use#capture-state)
+   *  After the action finishes executing, your application captures a new
+      screenshot and sends it back to the model in a `function_result` to
+      request the next step.
 
 
 This process then repeats from step 2, continually soliciting the next action
@@ -1928,9 +1932,10 @@ on a user's behalf might encounter untrusted content on screens or make errors
 in executing actions. Implement the following best practices to protect user
 data and systems:
 
-1. **Human-in-the-Loop (HITL):**  *  **Enforce user confirmation:** When the safety response indicates
-    `require_confirmation`, prompt the user for approval.
-  *  **Provide custom safety instructions:** Implement a custom system instruction to define and enforce your own safety boundaries. For example:
+1. **Human-in-the-Loop (HITL):**
+   *  **Enforce user confirmation:** When the safety response indicates
+      `require_confirmation`, prompt the user for approval.
+   *  **Provide custom safety instructions:** Implement a custom system instruction to define and enforce your own safety boundaries. For example:
 
 
 {% tabs %}
@@ -2237,29 +2242,29 @@ data and systems:
 {% /tabs %}
 
 1. **Secure execution environment:** Run your agent in a secure, sandboxed
-  environment to limit its potential impact. This can be a sandboxed virtual
-  machine (VM), a container (e.g., Docker), or a dedicated browser profile
-  with limited permissions. See the
-  [GitHub reference implementation](https://github.com/google/computer-use-preview/)
-  for sandbox setup guidance using Docker.
+   environment to limit its potential impact. This can be a sandboxed virtual
+   machine (VM), a container (e.g., Docker), or a dedicated browser profile
+   with limited permissions. See the
+   [GitHub reference implementation](https://github.com/google/computer-use-preview/)
+   for sandbox setup guidance using Docker.
 2. **Input sanitization:** Sanitize all user-generated text in prompts to
-  mitigate the risk of unintended instructions or prompt injection. This is a
-  helpful layer of security, but not a replacement for a secure execution
-  environment.
+   mitigate the risk of unintended instructions or prompt injection. This is a
+   helpful layer of security, but not a replacement for a secure execution
+   environment.
 3. **Content guardrails:** Use guardrails and content safety APIs to evaluate
-  user inputs, tool inputs and outputs, and the agent's responses for appropriateness,
-  prompt injection, and jailbreak detection.
+   user inputs, tool inputs and outputs, and the agent's responses for appropriateness,
+   prompt injection, and jailbreak detection.
 4. **Allowlists and blocklists:** Implement filtering mechanisms to control
-  where the model can navigate and what it can do. A blocklist of prohibited
-  websites is a good starting point, while a more restrictive allowlist is
-  even more secure.
+   where the model can navigate and what it can do. A blocklist of prohibited
+   websites is a good starting point, while a more restrictive allowlist is
+   even more secure.
 5. **Observability and logging:** Maintain detailed logs for debugging,
-  auditing, and incident response. Your client should log prompts,
-  screenshots, model-suggested actions (`function_call`), safety responses, and
-  all actions ultimately executed by the client.
+   auditing, and incident response. Your client should log prompts,
+   screenshots, model-suggested actions (`function_call`), safety responses, and
+   all actions ultimately executed by the client.
 6. **Environment management:** Ensure the GUI environment is consistent.
-  Unexpected pop-ups, notifications, or changes in layout can confuse the
-  model. Start from a known, clean state for each new task if possible.
+   Unexpected pop-ups, notifications, or changes in layout can confuse the
+   model. Start from a known, clean state for each new task if possible.
 
 ## Model versions  {% id="model-versions" %}
 
@@ -2279,7 +2284,8 @@ You can use Computer Use with the following models:
 
 * Experiment with Computer Use in the [Browserbase demo environment](http://gemini.browserbase.com).
 * Check out the [Reference implementation](https://github.com/google/computer-use-preview) for example code.
-* Learn about other Gemini API tools:  *   [Function calling](/docs/function-calling)
+* Learn about other Gemini API tools:
+  *   [Function calling](/docs/function-calling)
   *   [Grounding with Google Search](/docs/google-search)
 
 

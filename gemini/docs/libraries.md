@@ -30,61 +30,61 @@ or visit their GitHub repos for further engagement:
 
 {% tabs %}
   {% tab label="Python" %}
-  *   Library: [`google-genai`](https://pypi.org/project/google-genai)
+  * Library: [`google-genai`](https://pypi.org/project/google-genai)
 
-  *   GitHub Repository: [googleapis/python-genai](https://github.com/googleapis/python-genai)
+  * GitHub Repository: [googleapis/python-genai](https://github.com/googleapis/python-genai)
 
-  *   Installation: `pip install google-genai`
+  * Installation: `pip install google-genai`
 
 
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  *   Library: [`@google/genai`](https://www.npmjs.com/package/@google/genai)
+  * Library: [`@google/genai`](https://www.npmjs.com/package/@google/genai)
 
-  *   GitHub Repository: [googleapis/js-genai](https://github.com/googleapis/js-genai)
+  * GitHub Repository: [googleapis/js-genai](https://github.com/googleapis/js-genai)
 
-  *   Installation: `npm install @google/genai`
+  * Installation: `npm install @google/genai`
 
 
   {% /tab %}
 
   {% tab label="Go" %}
-  *   Library: [`google.golang.org/genai`](https://pkg.go.dev/google.golang.org/genai)
+  * Library: [`google.golang.org/genai`](https://pkg.go.dev/google.golang.org/genai)
 
-  *   GitHub Repository: [googleapis/go-genai](https://github.com/googleapis/go-genai)
+  * GitHub Repository: [googleapis/go-genai](https://github.com/googleapis/go-genai)
 
-  *   Installation: `go get google.golang.org/genai`
+  * Installation: `go get google.golang.org/genai`
 
 
   {% /tab %}
 
   {% tab label="Java" %}
-  *   Library: `google-genai`
+  * Library: `google-genai`
 
-  *   GitHub Repository: [googleapis/java-genai](https://github.com/googleapis/java-genai)
+  * GitHub Repository: [googleapis/java-genai](https://github.com/googleapis/java-genai)
 
-  *   Installation: If you're using Maven, add the following to your dependencies:
+  * Installation: If you're using Maven, add the following to your dependencies:
 
-  ```xml
-  <dependencies>
-    <dependency>
-      <groupId>com.google.genai</groupId>
-      <artifactId>google-genai</artifactId>
-      <version>1.0.0</version>
-    </dependency>
-  </dependencies>
-  ```
+    ```xml
+    <dependencies>
+      <dependency>
+        <groupId>com.google.genai</groupId>
+        <artifactId>google-genai</artifactId>
+        <version>1.0.0</version>
+      </dependency>
+    </dependencies>
+    ```
 
 
   {% /tab %}
 
   {% tab label=C# (.NET) %}
-  *   Library: `Google.GenAI`
+  * Library: `Google.GenAI`
 
-  *   GitHub Repository: [googleapis/dotnet-genai](https://googleapis.github.io/dotnet-genai/)
+  * GitHub Repository: [googleapis/dotnet-genai](https://googleapis.github.io/dotnet-genai/)
 
-  *   Installation: `dotnet add package Google.GenAI`
+  * Installation: `dotnet add package Google.GenAI`
 
 
   {% /tab %}

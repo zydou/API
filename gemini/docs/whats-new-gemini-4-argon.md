@@ -401,7 +401,8 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
 Gemini 4 Argon is available at introductory pricing through November 30, 2026:
 
-* **Input tokens:** $2.00 per 1M tokens ($4.00 starting December 1, 2026)  *   **Cached input tokens:** Implicit caching discounts cached input by 95%, to $0.10 per 1M tokens ($0.20 starting December 1, 2026).
+* **Input tokens:** $2.00 per 1M tokens ($4.00 starting December 1, 2026)
+  *   **Cached input tokens:** Implicit caching discounts cached input by 95%, to $0.10 per 1M tokens ($0.20 starting December 1, 2026).
 
 * **Output tokens, including thinking tokens:** $10.00 per 1M tokens ($20.00 starting December 1, 2026)
 

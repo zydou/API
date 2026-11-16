@@ -13,16 +13,16 @@ and enhance its response.
 
 The URL context tool is useful for tasks like the following:
 
-*   **Extract Data**: Pull specific info like prices, names, or key
+* **Extract Data**: Pull specific info like prices, names, or key
   findings from multiple URLs.
 
-*   **Compare Documents**: Analyze multiple reports, articles, or PDFs to
+* **Compare Documents**: Analyze multiple reports, articles, or PDFs to
   identify differences and track trends.
 
-*   **Synthesize & Create Content**: Combine information from several source
+* **Synthesize & Create Content**: Combine information from several source
   URLs to generate accurate summaries, blog posts, or reports.
 
-*   **Analyze Code & Docs**: Point to a GitHub repository or technical
+* **Analyze Code & Docs**: Point to a GitHub repository or technical
   documentation to explain code, generate setup instructions, or answer
   questions.
 
@@ -394,25 +394,25 @@ Price per token depends on the model used, see the
 
 ## Best Practices  {% id="best-practices" %}
 
-*   **Provide specific URLs**: For the best results, provide direct URLs to the
+* **Provide specific URLs**: For the best results, provide direct URLs to the
   content you want the model to analyze. The model will only retrieve content
   from the URLs you provide, not any content from nested links.
 
-*   **Check for accessibility**: Verify that the URLs you provide don't lead to
+* **Check for accessibility**: Verify that the URLs you provide don't lead to
   pages that require a login or are behind a paywall.
 
-*   **Use the complete URL**: Provide the full URL, including the protocol
+* **Use the complete URL**: Provide the full URL, including the protocol
   (e.g., https://www.google.com instead of just google.com).
 
 
 ## Limitations  {% id="limitations" %}
 
-*   Request limit: The tool can process up to 20 URLs per request.
+* Request limit: The tool can process up to 20 URLs per request.
 
-*   URL content size: The maximum size for content retrieved from a single
+* URL content size: The maximum size for content retrieved from a single
   URL is 34MB.
 
-*   Public accessibility: The URLs must be publicly accessible on the web.
+* Public accessibility: The URLs must be publicly accessible on the web.
   Localhost addresses (e.g., localhost, 127.0.0.1), private networks, and
   tunneling services (e.g., ngrok, pinggy) are not supported.
 
@@ -421,24 +421,24 @@ Price per token depends on the model used, see the
 
 The tool can extract content from URLs with the following content types:
 
-*     Text (text/html, application/json, text/plain, text/xml, text/css,
-  text/javascript , text/csv, text/rtf)
+*   Text (text/html, application/json, text/plain, text/xml, text/css,
+    text/javascript , text/csv, text/rtf)
 
-*     Image (image/png, image/jpeg, image/bmp, image/webp)
+*   Image (image/png, image/jpeg, image/bmp, image/webp)
 
-*     PDF (application/pdf)
+*   PDF (application/pdf)
 
 
 The following content types are **not** supported:
 
-*     Paywalled content
+*   Paywalled content
 
-*     YouTube videos (See
-  [video understanding](/docs/video-understanding#youtube) to learn
-  how to process YouTube URLs)
+*   YouTube videos (See
+    [video understanding](/docs/video-understanding#youtube) to learn
+    how to process YouTube URLs)
 
-*     Google workspace files like Google docs or spreadsheets
+*   Google workspace files like Google docs or spreadsheets
 
-*     Video and audio files
+*   Video and audio files
 
 

@@ -60,9 +60,9 @@ Both APIs store requests by default (`store=true`):
 
 *   **[Interactions API](/docs/interactions-overview):** Stores requests by default to simplify server-side state management.
 *   **Generate Content API (`generateContent`, `streamGenerateContent`, and
-  `batchGenerateContent`):** Stores requests by default for projects created
-  on or after October 26, 2026. Projects created before that date don't store
-  requests by default (`store=false`) unless logging is enabled in AI Studio.
+    `batchGenerateContent`):** Stores requests by default for projects created
+    on or after October 26, 2026. Projects created before that date don't store
+    requests by default (`store=false`) unless logging is enabled in AI Studio.
 
 The request-level `store` property takes precedence over the project-level
 setting. Setting `store` on Generate Content API requests requires

@@ -255,22 +255,22 @@ The `AgentWorkflow` is a great way to get started with multi-agent systems. But
 what if you need more control? You can build a workflow from scratch. Here are
 some reasons why you might want to build your own workflow:
 
-*   **More control over the process**: You can decide the exact path your agents
+* **More control over the process**: You can decide the exact path your agents
   take. This includes creating loops, making decisions at certain points, or
   having agents work in parallel on different tasks.
 
-*   **Use complex data**: Go beyond plain text. Custom workflows let you use
+* **Use complex data**: Go beyond plain text. Custom workflows let you use
   more structured data, like JSON objects or custom classes, for your inputs
   and outputs.
 
-*   **Work with different media**: Build agents that can understand and process
+* **Work with different media**: Build agents that can understand and process
   not just text, but also images, audio, and video.
 
-*   **Smarter planning**: You can design a workflow that first creates a
+* **Smarter planning**: You can design a workflow that first creates a
   detailed plan before the agents start working. This is useful for complex
   tasks that require multiple steps.
 
-*   **Enable self-correction**: Create agents that can review their own work. If
+* **Enable self-correction**: Create agents that can review their own work. If
   the output isn't good enough, the agent can try again, creating a loop of
   improvement until the result is perfect.
 

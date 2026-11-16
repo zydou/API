@@ -316,21 +316,21 @@ for other platforms and use cases.
 
 When you migrate:
 
-*     You'll need to use Google Cloud service accounts to authenticate. See the
-  [Gemini platform documentation](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/docs/overview)
-  for more information.
+*   You'll need to use Google Cloud service accounts to authenticate. See the
+    [Gemini platform documentation](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/docs/overview)
+    for more information.
 
-*   You can use your existing Google Cloud project
+* You can use your existing Google Cloud project
   (the same one you used to generate your API key) or you can
   [create a new Google Cloud project](https://cloud.google.com/resource-manager/docs/creating-managing-projects).
 
-*     Supported regions may differ between the Gemini Developer API and the
-  Gemini platform API. During Preview, the
-  [Interactions API on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/)
-  only supports the `global` endpoint (`location="global"`). See the list of
-  [supported regions for generative AI on Google Cloud](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/docs/learn/locations-genai).
+*   Supported regions may differ between the Gemini Developer API and the
+    Gemini platform API. During Preview, the
+    [Interactions API on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/)
+    only supports the `global` endpoint (`location="global"`). See the list of
+    [supported regions for generative AI on Google Cloud](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/docs/learn/locations-genai).
 
-*   Any models you created in Google AI Studio need to be retrained in Gemini platform.
+* Any models you created in Google AI Studio need to be retrained in Gemini platform.
 
 
 If you no longer need to use your Gemini API key for the Gemini Developer API,
@@ -338,18 +338,18 @@ then follow security best practices and delete it.
 
 To delete an API key:
 
-1.   Open the
-  [Google Cloud API Credentials](https://console.cloud.google.com/apis/credentials)
-  page.
+1. Open the
+   [Google Cloud API Credentials](https://console.cloud.google.com/apis/credentials)
+   page.
 
-2.   Find the API key you want to delete and click the **Actions** icon.
+2. Find the API key you want to delete and click the **Actions** icon.
 
-3.   Select **Delete API key**.
+3. Select **Delete API key**.
 
-4.   In the **Delete credential** modal, select **Delete**.
+4. In the **Delete credential** modal, select **Delete**.
 
-  Deleting an API key takes a few minutes to propagate. After
-  propagation completes, any traffic using the deleted API key is rejected.
+   Deleting an API key takes a few minutes to propagate. After
+   propagation completes, any traffic using the deleted API key is rejected.
 
 
 Important: If you have deleted a key that is still used in production and need
@@ -359,8 +359,8 @@ to recover it, see
 ## Next steps  {% id="next-steps" %}
 
 *   Explore the
-  [Interactions API on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/)
-  developer guide.
+    [Interactions API on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/)
+    developer guide.
 * See the
   [Generative AI on Gemini platform overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview)
   to learn more about generative AI solutions on Gemini platform.

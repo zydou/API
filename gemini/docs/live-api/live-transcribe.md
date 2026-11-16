@@ -451,10 +451,11 @@ Provide a list of up to 1,000 phrases, proper nouns, brand names, or technical t
 Configure transcription output formatting using the `mode` parameter in `input_audio_transcription`:
 
 *   **`VERBATIM` (default)**: Produces an exact literal transcript of everything spoken, preserving raw filler words ("um", "uh", "like"), repetitions, and false starts.
-*   **`SMART` (Smart transcription)**: Cleans up and structures the transcript for readability:  *   **Disfluency removal**: Removes filler words, stuttering, and false starts.
-  *   **Inline self-corrections**: Resolves spoken corrections naturally.
-  *   **Structured formatting**: Automatically formats lists, bullet points, numbers, dates, and paragraph breaks.
-  *   **Grammar & casing**: Applies natural capitalization and punctuation polish.
+*   **`SMART` (Smart transcription)**: Cleans up and structures the transcript for readability:
+    *   **Disfluency removal**: Removes filler words, stuttering, and false starts.
+    *   **Inline self-corrections**: Resolves spoken corrections naturally.
+    *   **Structured formatting**: Automatically formats lists, bullet points, numbers, dates, and paragraph breaks.
+    *   **Grammar & casing**: Applies natural capitalization and punctuation polish.
 
 
 {% tabs %}

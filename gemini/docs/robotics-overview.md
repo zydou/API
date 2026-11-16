@@ -27,13 +27,13 @@ pointing, and spatial reasoning.
 The Gemini Robotics ER 2 model introduces two model endpoints:
 
 *   **`gemini-robotics-er-2-preview`**: The standard ER 2 model. Builds on
-  Gemini 3.5 Flash with improved spatial reasoning, video moment finding,
-  video progress classification, multi-robot orchestration, and multi-step
-  tool use.
+    Gemini 3.5 Flash with improved spatial reasoning, video moment finding,
+    video progress classification, multi-robot orchestration, and multi-step
+    tool use.
 *   **`gemini-robotics-er-2-streaming-preview`**: Optimized for real-time
-  streaming using the [Live API](/docs/live-api/get-started-sdk). Use this
-  model for low-latency robot agents that process continuous audio and video
-  input.
+    streaming using the [Live API](/docs/live-api/get-started-sdk). Use this
+    model for low-latency robot agents that process continuous audio and video
+    input.
 
 Gemini Robotics ER 1.6 was
 [deprecated on August 31, 2026](/docs/deprecations#robotics-models). If you are
@@ -381,17 +381,17 @@ visit the
 
 ## Best practices  {% id="best-practices" %}
 
-1.    Use plain, natural language. Describe what you want the robot to do as you
-  would to a person. If a term isn't working, try a common synonym.
+1.  Use plain, natural language. Describe what you want the robot to do as you
+    would to a person. If a term isn't working, try a common synonym.
 
-2.    Optimize visual input. Crop or zoom into small or unclear objects before
-  sending the image. Lighting and low color contrast can affect detection.
+2.  Optimize visual input. Crop or zoom into small or unclear objects before
+    sending the image. Lighting and low color contrast can affect detection.
 
-3.    Break complex tasks into steps. Send each step as a separate prompt to
-  keep the model focused and improve accuracy.
+3.  Break complex tasks into steps. Send each step as a separate prompt to
+    keep the model focused and improve accuracy.
 
-4.    Query multiple times and average results for high-precision tasks. This
-  consensus approach reduces variance on spatial outputs.
+4.  Query multiple times and average results for high-precision tasks. This
+    consensus approach reduces variance on spatial outputs.
 
 
 ## Limitations  {% id="limitations" %}
@@ -399,24 +399,25 @@ visit the
 Consider the following limitations when developing with Gemini Robotics ER:
 
 *   **API key restrictions:** The Gemini API does not accept requests from
-  unrestricted API keys and returns a `403 Forbidden` error. Secure your API
-  key by adding restrictions in [AI Studio](https://aistudio.google.com/api-keys).
-  See [Secure unrestricted API keys](/docs/api-key#secure-unrestricted-keys)
-  for details.
+    unrestricted API keys and returns a `403 Forbidden` error. Secure your API
+    key by adding restrictions in [AI Studio](https://aistudio.google.com/api-keys).
+    See [Secure unrestricted API keys](/docs/api-key#secure-unrestricted-keys)
+    for details.
 *   **Latency vs performance:** Complex queries, high-resolution inputs or high
-  thinking levels can lead to increased processing times. For thinking level
-  use medium for a good balance between latency and performance.
+    thinking levels can lead to increased processing times. For thinking level
+    use medium for a good balance between latency and performance.
 *   **Hallucinations:** Like all large language models, Gemini Robotics ER models
-  can occasionally "hallucinate" or provide incorrect information, especially
-  for ambiguous prompts or out-of-distribution inputs.
+    can occasionally "hallucinate" or provide incorrect information, especially
+    for ambiguous prompts or out-of-distribution inputs.
 *   **Dependence on prompt quality:** Output quality depends on the clarity
-  of the input prompt. Use specific, well-structured prompts.
+    of the input prompt. Use specific, well-structured prompts.
 *   **Computational cost:** Running the model, especially with video inputs or
-  high `thinking_budget`, consumes computational resources and incurs costs.
-  See the [Thinking](/docs/thinking) page for more details.
-*   **Input types:** See the following topics for details on limitations for each mode.  * [Image inputs](/docs/image-understanding#technical-details-image)
-  * [Video inputs](/docs/video-understanding#supported-formats)
-  * [Audio inputs](/docs/audio#supported-formats)
+    high `thinking_budget`, consumes computational resources and incurs costs.
+    See the [Thinking](/docs/thinking) page for more details.
+*   **Input types:** See the following topics for details on limitations for each mode.
+    * [Image inputs](/docs/image-understanding#technical-details-image)
+    * [Video inputs](/docs/video-understanding#supported-formats)
+    * [Audio inputs](/docs/audio#supported-formats)
 
 
 ## Privacy Notice  {% id="privacy-notice" %}
@@ -990,5 +991,5 @@ For detailed information on pricing and available regions, refer to the
 *   [Robotics with streaming](/docs/robotics-streaming) — real-time bidirectional streaming (Gemini Robotics ER 2 only).
 *   [Video understanding](/docs/robotics-video-progress) — moment finding and progress classification (Gemini Robotics ER 2 only).
 *   [Gemini Robotics safety](https://deepmind.google/models/gemini-robotics/safety)
-  — safety research behind the model family.
+    — safety research behind the model family.
 

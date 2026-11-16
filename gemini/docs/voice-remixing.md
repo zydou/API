@@ -210,17 +210,17 @@ Voice remixing uses the same `POST /v1beta/voices` endpoint (`type="prompted"`,
 `prompted.base_voice` field to anchor generation on an existing voice:
 
 1.  **Select a base voice and describe relative edits:** Call
-  `client.voices.create()` (`POST /v1beta/voices`) with `type="prompted"`,
-  `store=True`, `prompted.base_voice` set to an existing voice name or ID, and
-  `prompted.input` describing how to modify that voice.
+    `client.voices.create()` (`POST /v1beta/voices`) with `type="prompted"`,
+    `store=True`, `prompted.base_voice` set to an existing voice name or ID, and
+    `prompted.input` describing how to modify that voice.
 2.  **Generate and store a new independent voice (`voice_...`):** The model
-  applies your relative instructions to the acoustic profile of `base_voice`,
-  stores a new custom voice resource in your project without mutating the
-  original `base_voice`, and returns its `id` (`voice_...`) along with a
-  24kHz WAV `sample_audio` preview (`mime_type: "audio/wav"`).
+    applies your relative instructions to the acoustic profile of `base_voice`,
+    stores a new custom voice resource in your project without mutating the
+    original `base_voice`, and returns its `id` (`voice_...`) along with a
+    24kHz WAV `sample_audio` preview (`mime_type: "audio/wav"`).
 3.  **Synthesize speech or iterate further:** Pass the new `voice_...` ID in
-  `speech_config` for single-speaker synthesis, or pass it as `base_voice` in
-  subsequent `CreateVoice` calls to refine the voice step by step.
+    `speech_config` for single-speaker synthesis, or pass it as `base_voice` in
+    subsequent `CreateVoice` calls to refine the voice step by step.
 
 | Parameter | Type | Description |
 | :--- | :--- | :--- |
@@ -235,11 +235,11 @@ Voice remixing uses the same `POST /v1beta/voices` endpoint (`type="prompted"`,
 You can pass any of the following voice identifiers in `prompted.base_voice`:
 
 *   **Prebuilt and Extended Voice Library voices:** Pass any of the 30 prebuilt
-  studio voice names (such as `"Puck"`, `"Kore"`, or `"Zephyr"`) or any
-  catalog voice ID returned by `client.voices.list()` (`GET /v1beta/voices`).
+    studio voice names (such as `"Puck"`, `"Kore"`, or `"Zephyr"`) or any
+    catalog voice ID returned by `client.voices.list()` (`GET /v1beta/voices`).
 *   **Designed or previously remixed voices (`voice_...`):** Pass the `id` of
-  any stored `"prompted"` voice owned by your project to fine-tune a custom
-  persona without regenerating it from scratch.
+    any stored `"prompted"` voice owned by your project to fine-tune a custom
+    persona without regenerating it from scratch.
 
 {% callout type="note" %}
   Remixing always creates a new, standalone `voice_...` resource. It never
@@ -346,12 +346,12 @@ across your voice library. Calling `GetVoice` also returns `sample_audio`
 (`audio/wav`) so you can replay the preview audio at any time.
 
 *   **Quota tier requirement:** Voice remixing requires a **Paid Tier (Tier 1 or
-  higher)** Gemini API project (see [Rate limits](/docs/rate-limits)).
+    higher)** Gemini API project (see [Rate limits](/docs/rate-limits)).
 *   **Project quota:** Up to **200 stateful voices (`store=True`) per project**,
-  shared across designed, remixed, and stored replicated voices.
+    shared across designed, remixed, and stored replicated voices.
 *   **Retention (TTL):** **1 year from last use (`expire_time`)**. Each time you
-  synthesize speech with a stored voice or reference it as `base_voice` in a
-  new remix request, its 1-year expiration window resets automatically.
+    synthesize speech with a stored voice or reference it as `base_voice` in a
+    new remix request, its 1-year expiration window resets automatically.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -433,20 +433,20 @@ across your voice library. Calling `GetVoice` also returns `sample_audio`
 ## Prompting best practices for Voice remixing  {% id="prompting-best-practices" %}
 
 *   **Describe relative adjustments instead of repeating the full persona:**
-  Because the model anchors on the acoustic profile of `base_voice`, focus
-  `prompted.input` on the specific traits you want to change—such as age,
-  timbre, pitch, pacing, or vocal energy.
+    Because the model anchors on the acoustic profile of `base_voice`, focus
+    `prompted.input` on the specific traits you want to change—such as age,
+    timbre, pitch, pacing, or vocal energy.
 *   **Rely on default language and accent preservation:** Relative remix prompts
-  preserve the baseline language and regional accent of the `base_voice`
-  unless you explicitly specify a new language or accent in `prompted.input`.
+    preserve the baseline language and regional accent of the `base_voice`
+    unless you explicitly specify a new language or accent in `prompted.input`.
 *   **Modify one or two traits per step when chaining remixes:** When refining a
-  voice across multiple iterations, adjust a focused set of attributes per
-  call and audition the `sample_audio` preview before chaining the next edit.
+    voice across multiple iterations, adjust a focused set of attributes per
+    call and audition the `sample_audio` preview before chaining the next edit.
 *   **Use Voice remixing for permanent vocal traits and `speech_metadata.style`
-  for turn-level acting:** Use Voice remixing to permanently shift a
-  character's baseline voice (such as age, accent, pitch, or default persona).
-  Use `speech_metadata.style` during TTS synthesis for temporary, turn-by-turn
-  delivery cues (such as `"whispering"` or `"excited"`).
+    for turn-level acting:** Use Voice remixing to permanently shift a
+    character's baseline voice (such as age, accent, pitch, or default persona).
+    Use `speech_metadata.style` during TTS synthesis for temporary, turn-by-turn
+    delivery cues (such as `"whispering"` or `"excited"`).
 
 | Remix goal | Example `base_voice` | Example `prompted.input` |
 | :--- | :--- | :--- |
@@ -458,13 +458,13 @@ across your voice library. Calling `GetVoice` also returns `sample_audio`
 ## What's next  {% id="whats-next" %}
 
 *   Create custom vocal personas from scratch in
-  [Voice design](/docs/voice-design).
+    [Voice design](/docs/voice-design).
 *   Replicate a speaker's voice from reference audio in
-  [Voice replication](/docs/voice-replication).
+    [Voice replication](/docs/voice-replication).
 *   Explore turn-level styling, inline vocal tags, and multi-speaker dialogue in
-  the [Text-to-speech guide](/docs/speech-generation).
+    the [Text-to-speech guide](/docs/speech-generation).
 *   Compare model specifications on the
-  [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) and
-  [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) model
-  pages.
+    [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) and
+    [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) model
+    pages.
 

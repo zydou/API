@@ -25,19 +25,19 @@ services, consistent with the
 To make informed decisions about our models and features, we collect certain
 data when you submit feedback in Google AI Studio:
 
-*     **Prompts and Responses:** We record the prompts and responses, including
-  any uploaded files or media, from the interaction or conversation you
-  submitted feedback about. When you participate in comparative preference
-  evaluations, we also record the multiple response options presented so we
-  can understand the context of your choice.
+*   **Prompts and Responses:** We record the prompts and responses, including
+    any uploaded files or media, from the interaction or conversation you
+    submitted feedback about. When you participate in comparative preference
+    evaluations, we also record the multiple response options presented so we
+    can understand the context of your choice.
 
-*     **Your Rating, Vote, or Comments:** We record the rating you gave (such as
-  thumbs up or thumbs down), the response you preferred in a vote, any
-  feedback categories selected, and any written comments you submitted.
+*   **Your Rating, Vote, or Comments:** We record the rating you gave (such as
+    thumbs up or thumbs down), the response you preferred in a vote, any
+    feedback categories selected, and any written comments you submitted.
 
-*     **Usage Details:** This includes technical and operational details from your
-  interaction or conversation, such as information about which model generated
-  the response, model parameters, and system metadata.
+*   **Usage Details:** This includes technical and operational details from your
+    interaction or conversation, such as information about which model generated
+    the response, model parameters, and system metadata.
 
 
 ### Feedback by surface  {% id="feedback-by-surface" %}
@@ -45,24 +45,24 @@ data when you submit feedback in Google AI Studio:
 Feedback can be submitted across different surfaces in Google AI Studio, with
 slight differences in the context captured:
 
-*     **AI Studio Playground:** In the Playground, feedback can be submitted via
-  response ratings (thumbs up or down), or side-by-side Inline Preference
-  Voting. Recorded data includes the conversation history, prompts, model
-  responses, uploaded media or files, parameter settings, feedback and usage
-  details.
+*   **AI Studio Playground:** In the Playground, feedback can be submitted via
+    response ratings (thumbs up or down), or side-by-side Inline Preference
+    Voting. Recorded data includes the conversation history, prompts, model
+    responses, uploaded media or files, parameter settings, feedback and usage
+    details.
 
-*     **AI Studio Build:** In Build (including Build Arena), feedback can be
-  submitted on generated code, app outputs, and comparative model evaluations.
-  Recorded data includes the build instructions and prompts, generated
-  application code and outputs, comparative votes or ratings, any accompanying
-  comments and usage details.
+*   **AI Studio Build:** In Build (including Build Arena), feedback can be
+    submitted on generated code, app outputs, and comparative model evaluations.
+    Recorded data includes the build instructions and prompts, generated
+    application code and outputs, comparative votes or ratings, any accompanying
+    comments and usage details.
 
-*     **Gemini API Logs:** In the Logs and Datasets viewer, feedback can be
-  submitted on individual Gemini API request logs. Recorded data includes the
-  specific API log entry (including request payload, model response,
-  parameters, and metadata) along with any feedback and usage details. For
-  more details on log data storage and dataset sharing, see the
-  [Data Logging and Sharing](/docs/logs-policy) policy.
+*   **Gemini API Logs:** In the Logs and Datasets viewer, feedback can be
+    submitted on individual Gemini API request logs. Recorded data includes the
+    specific API log entry (including request payload, model response,
+    parameters, and metadata) along with any feedback and usage details. For
+    more details on log data storage and dataset sharing, see the
+    [Data Logging and Sharing](/docs/logs-policy) policy.
 
 
 ## Inline Preference Voting  {% id="inline-preference-voting" %}

@@ -29,11 +29,11 @@ files, and other non-text modalities.
 
 You can count tokens in the following ways:
 
-*   **Call `count_tokens` with the input of the request.** Returns the total
+* **Call `count_tokens` with the input of the request.** Returns the total
   number of tokens in *the input only*. Make this call before sending input
   to check the size of your requests.
 
-*   **Use the `usage` on the interaction response.** Returns token
+* **Use the `usage` on the interaction response.** Returns token
   counts for input (`total_input_tokens`), output (`total_output_tokens`),
   thinking (`total_thought_tokens`), cached content
   (`total_cached_tokens`), tool use (`total_tool_use_tokens`),
@@ -336,14 +336,14 @@ Count tokens across conversation history using `previous_interaction_id`:
 All input to the Gemini API is tokenized, including images, video, and audio.
 Key points about tokenization:
 
-*   **Images**: Images ≤384 pixels in both dimensions count as 258 tokens. Larger
+* **Images**: Images ≤384 pixels in both dimensions count as 258 tokens. Larger
   images are tiled into 768x768 pixel tiles, each counting as 258 tokens.
 
-*   **Video**: 263 tokens per second (applies to static processing). For agentic
+* **Video**: 263 tokens per second (applies to static processing). For agentic
   processing, token usage varies. See
   [Video token usage by processing mode](/docs/tokens#video).
 
-*   **Audio**: 32 tokens per second
+* **Audio**: 32 tokens per second
 
 
 #### Image tokens  {% id="images" %}

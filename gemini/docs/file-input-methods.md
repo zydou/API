@@ -720,21 +720,21 @@ temporarily (48 hours) and processed for efficient retrieval by the model.
 If your data is already in Google Cloud Storage, you don't need to
 download and re-upload it. You can register it directly with the File API.
 
-1.   Grant **Service Agent** access to each bucket
+1. Grant **Service Agent** access to each bucket
 
-2.     Enable the Gemini API in your Google Cloud project.
+2.   Enable the Gemini API in your Google Cloud project.
 
-3.     Create the Service Agent:
+3.   Create the Service Agent:
 
 
 `gcloud beta services identity create --service=generativelanguage.googleapis.com --project=<your_project>`
 
-1.     **Grant the Gemini API Service Agent permissions** to read your storage
-  buckets.
+1.   **Grant the Gemini API Service Agent permissions** to read your storage
+     buckets.
 
-  The user needs to assign the `Storage Object Viewer`
-  [IAM role](https://docs.cloud.google.com/storage/docs/access-control/iam-roles#storage.objectViewer)
-  to this service agent on the specific storage buckets they intend to use.
+     The user needs to assign the `Storage Object Viewer`
+     [IAM role](https://docs.cloud.google.com/storage/docs/access-control/iam-roles#storage.objectViewer)
+     to this service agent on the specific storage buckets they intend to use.
 
 
 This access doesn't expire by default, but can be changed at any time. You can
@@ -742,12 +742,12 @@ also use the
 [Google Cloud Storage IAM SDK](https://cloud.google.com/iam/docs/write-policy-client-libraries)
 commands to grant permissions.
 
-1.   Authenticate your service
+1. Authenticate your service
 
-  **Prerequisites**
+   **Prerequisites**
 
-  * Enable API
-  * Create a service account or agent with appropriate permissions.
+   * Enable API
+   * Create a service account or agent with appropriate permissions.
 
 
 You first need to authenticate as the service that has storage object viewer
@@ -764,7 +764,7 @@ following steps:
 2.   Select the relevant service account
 3.   Select the **Keys** tab and choose **Add key, Create new key**
 4.   Choose the **JSON** key type, and note where the file was downloaded to on
-  your machine.
+     your machine.
 
 For more details, see the official Google Cloud documentation on
 [service account key management](https://docs.cloud.google.com/iam/docs/keys-create-delete).
@@ -910,10 +910,10 @@ service account file is in the current directory, named
 
 {% /tabs %}
 
-1.   File registration (Files API)
+1. File registration (Files API)
 
-  Use the Files API to register files and produce a Files API path that can
-  directly be used in the Gemini API.
+   Use the Files API to register files and produce a Files API path that can
+   directly be used in the Gemini API.
 
 
 {% tabs %}
@@ -1356,37 +1356,37 @@ only supports publicly accessible URLs.
 
 ## Best practices  {% id="best-practices" %}
 
-*   **Choose the right method:** Use inline data for small, transient files.
+* **Choose the right method:** Use inline data for small, transient files.
   Use the File API for larger or frequently used files. Use external URLs
   for data already hosted online.
 
-*   **Specify MIME Types:** Always provide the correct MIME type for the file
+* **Specify MIME Types:** Always provide the correct MIME type for the file
   data to ensure proper processing.
 
-*   **Handle Errors:** Implement error handling in your code to manage
+* **Handle Errors:** Implement error handling in your code to manage
   potential issues like network failures, file access problems, or API
   errors.
 
 
 ## Limitations  {% id="limitations" %}
 
-*   File size limits vary by method (see [comparison table](/docs/file-input-methods#method-comparison))
+* File size limits vary by method (see [comparison table](/docs/file-input-methods#method-comparison))
   and file type.
 
-*   Inline data increases request payload size.
+* Inline data increases request payload size.
 
-*   File API uploads are temporary and expire after 48 hours.
+* File API uploads are temporary and expire after 48 hours.
 
-*   External URL fetching is limited to 15 MB per file and supports specific
+* External URL fetching is limited to 15 MB per file and supports specific
   content types.
 
 
 ## What's next  {% id="whats-next" %}
 
-*   Try writing your own multimodal prompts using
+* Try writing your own multimodal prompts using
   [Google AI Studio](http://aistudio.google.com/).
 
-*   For information on including files in your prompts, see the
+* For information on including files in your prompts, see the
   [Vision](/docs/image-understanding),
   [Audio](/docs/audio), and
   [Document processing](/docs/document-processing)

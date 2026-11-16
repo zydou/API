@@ -80,18 +80,18 @@ throughput queues with a target turnaround time of 24 hours.
 [Context caching](/docs/caching) is used when a substantial initial
 context is referenced repeatedly by shorter requests.
 
-*   **Implicit caching:** Automatically enabled on Gemini 2.5 and newer models.
+* **Implicit caching:** Automatically enabled on Gemini 2.5 and newer models.
   The system passes on cost savings if your request hits existing caches based on
   common prompt prefixes.
 
-*   **Explicit Caching:** You can manually create a cache object with a specific
+* **Explicit Caching:** You can manually create a cache object with a specific
   Time-To-Live (TTL). Once created, you refer to the cached tokens for subsequent
   requests to avoid passing the same corpus payload repeatedly. Explicit caching
   is not supported for Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, and `gemini-4-hydrogen`).
 
-*   **Price:** Billed based on cache token count and storage duration (TTL).
+* **Price:** Billed based on cache token count and storage duration (TTL).
 
-*   **Best For:** Chatbots with extensive system instructions, repetitive analysis
+* **Best For:** Chatbots with extensive system instructions, repetitive analysis
   of lengthy video files, or queries against large document sets.
 
 

@@ -40,7 +40,7 @@ To complete this quickstart, you first need to setup your Cloud project.
 
 Before using Google APIs, you need to turn them on in a Google Cloud project.
 
-*   In the Google Cloud console, enable the Google Generative Language API.
+* In the Google Cloud console, enable the Google Generative Language API.
 
   {% button href="https://console.cloud.google.com/flows/enableapi?apiid=generativelanguage.googleapis.com" variant="primary" %}Enable the API{% /button %}
 
@@ -52,31 +52,31 @@ user. If you've already completed this step for your Cloud project, skip to the
 next section.
 
 1. In the Google Cloud console, go to **Menu** >
-  **Google Auth platform** > **Overview**.
+   **Google Auth platform** > **Overview**.
 
 {% button href="https://console.developers.google.com/auth/overview" variant="primary" %}Go to the Google Auth platform{% /button %}
 
-1.   Complete the project configuration form and set the user type to **External**
-  in the **Audience** section.
+1. Complete the project configuration form and set the user type to **External**
+   in the **Audience** section.
 
-2.   Complete the rest of the form, accept the User Data Policy terms, and then
-  click **Create**.
+2. Complete the rest of the form, accept the User Data Policy terms, and then
+   click **Create**.
 
-3.   For now, you can skip adding scopes and click **Save and Continue**. In the
-  future, when you create an app for use outside of your Google Workspace
-  organization, you must add and verify the authorization scopes that your
-  app requires.
+3. For now, you can skip adding scopes and click **Save and Continue**. In the
+   future, when you create an app for use outside of your Google Workspace
+   organization, you must add and verify the authorization scopes that your
+   app requires.
 
-4.   Add test users:
+4. Add test users:
 
-  1.      Navigate to the
-    [Audience page](https://console.developers.google.com/auth/audience) of the
-    Google Auth platform.
+   1.  Navigate to the
+       [Audience page](https://console.developers.google.com/auth/audience) of the
+       Google Auth platform.
 
-  2.      Under **Test users**, click **Add users**.
+   2.  Under **Test users**, click **Add users**.
 
-  3.      Enter your email address and any other authorized test users, then
-    click **Save**.
+   3.  Enter your email address and any other authorized test users, then
+       click **Save**.
 
 
 
@@ -88,26 +88,26 @@ single app to Google's OAuth servers. If your app runs on multiple platforms,
 you must create a separate client ID for each platform.
 
 1. In the Google Cloud console, go to **Menu** > **Google Auth platform** >
-  **Clients**.
+   **Clients**.
 
 {% button href="https://console.developers.google.com/auth/clients" variant="primary" %}Go to Credentials{% /button %}
 
-1.   Click **Create Client**.
+1. Click **Create Client**.
 
-2.   Click **Application type** > **Desktop app**.
+2. Click **Application type** > **Desktop app**.
 
-3.   In the **Name** field, type a name for the credential. This name is only
-  shown in the Google Cloud console.
+3. In the **Name** field, type a name for the credential. This name is only
+   shown in the Google Cloud console.
 
-4.   Click **Create**. The OAuth client created screen appears, showing your new
-  Client ID and Client secret.
+4. Click **Create**. The OAuth client created screen appears, showing your new
+   Client ID and Client secret.
 
-5.   Click **OK**. The newly created credential appears under **OAuth 2.0 Client
-  IDs.**
+5. Click **OK**. The newly created credential appears under **OAuth 2.0 Client
+   IDs.**
 
-6.   Click the download button to save the JSON file. It will be saved as
-  `client_secret_<identifier>.json`, and rename it to `client_secret.json`
-  and move it to your working directory.
+6. Click the download button to save the JSON file. It will be saved as
+   `client_secret_<identifier>.json`, and rename it to `client_secret.json`
+   and move it to your working directory.
 
 
 ## Set up Application Default Credentials  {% id="set-application-default" %}
@@ -271,8 +271,8 @@ The first time you run the script, it opens a browser window and prompts you
 to authorize access.
 
 1. If you're not already signed in to your Google Account, you're prompted to
-  sign in. If you're signed in to multiple accounts, **be sure to select the
-  account you set as a "Test Account" when configuring your project.**
+   sign in. If you're signed in to multiple accounts, **be sure to select the
+   account you set as a "Test Account" when configuring your project.**
 
 {% callout type="note" %}
   Note: The simplified project setup in this tutorial triggers a **"Google
@@ -281,7 +281,7 @@ to authorize access.
 {% /callout %}
 
 1. Authorization information is stored in the file system, so the next time you
-  run the sample code, you aren't prompted for authorization.
+   run the sample code, you aren't prompted for authorization.
 
 You have successfully setup authentication.
 

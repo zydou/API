@@ -774,22 +774,22 @@ however, are deleted after 48 hours.
 Here's a breakdown of the process for using the File Search
 `uploadToFileSearchStore` API:
 
-1.   **Create a File Search store**: A File Search store contains the processed
-  data from your files. It's the persistent container for the embeddings that the
-  semantic search will operate on.
+1. **Create a File Search store**: A File Search store contains the processed
+   data from your files. It's the persistent container for the embeddings that the
+   semantic search will operate on.
 
-2.   **Upload a file and import into a File Search store**: Simultaneously upload
-  a file and import the results into your File Search store. This creates a
-  temporary `File` object, which is a reference to your raw document. That data is
-  then chunked, converted into File Search embeddings, and indexed. The `File`
-  object gets deleted after 48 hours, while the data imported into the File Search
-  store will be stored indefinitely until you choose to delete it.
+2. **Upload a file and import into a File Search store**: Simultaneously upload
+   a file and import the results into your File Search store. This creates a
+   temporary `File` object, which is a reference to your raw document. That data is
+   then chunked, converted into File Search embeddings, and indexed. The `File`
+   object gets deleted after 48 hours, while the data imported into the File Search
+   store will be stored indefinitely until you choose to delete it.
 
-3.   **Query with File Search**: Finally, you use the `FileSearch` tool in a
-  `generateContent` call. In the tool configuration, you specify a
-  `FileSearchRetrievalResource`, which points to the `FileSearchStore` you want to
-  search. This tells the model to perform a semantic search on that specific
-  File Search store to find relevant information to ground its response.
+3. **Query with File Search**: Finally, you use the `FileSearch` tool in a
+   `generateContent` call. In the tool configuration, you specify a
+   `FileSearchRetrievalResource`, which points to the `FileSearchStore` you want to
+   search. This tells the model to perform a semantic search on that specific
+   File Search store to find relevant information to ground its response.
 
 
 ![The indexing and querying process of File Search](https://www.gstatic.com/cloud-cms/def39b91d11c6d080f235056ad4d90ee.png)In this diagram, the dotted line from *Documents* to *Embedding model*
@@ -2460,10 +2460,10 @@ sections.
 
 ## Limitations  {% id="limitations" %}
 
-*   **Live API:** File Search is not supported in the
+* **Live API:** File Search is not supported in the
   [Live API](/docs/live-api).
 
-*   **Tool incompatibility:** File Search cannot be combined with other tools
+* **Tool incompatibility:** File Search cannot be combined with other tools
   like [Grounding with Google Search](/docs/google-search),
   [URL Context](/docs/url-context), etc. at this time.
 
@@ -2473,7 +2473,8 @@ sections.
 The File Search API has the following limits to enforce service stability:
 
 * **Maximum file size / per document limit**: 100 MB
-* **Total size of project File Search stores** (based on user tier):  * **Free**: 1 GB
+* **Total size of project File Search stores** (based on user tier):
+  * **Free**: 1 GB
   * **Tier 1**: 10 GB
   * **Tier 2**: 100 GB
   * **Tier 3**: 1 TB
@@ -2489,14 +2490,14 @@ The File Search API has the following limits to enforce service stability:
 
 ## Pricing  {% id="pricing" %}
 
-*   You are charged for embeddings at indexing time based on existing
+* You are charged for embeddings at indexing time based on existing
   [embeddings pricing](/docs/pricing#gemini-embedding-2).
 
-*   Storage is free of charge.
+* Storage is free of charge.
 
-*   Query time embeddings are free of charge.
+* Query time embeddings are free of charge.
 
-*   Retrieved document tokens are charged as regular
+* Retrieved document tokens are charged as regular
   [context tokens](/docs/tokens).
 
 

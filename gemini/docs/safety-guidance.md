@@ -79,17 +79,17 @@ potential users.
 
 ### Advanced tips  {% id="advanced-tips" %}
 
-*   Speak with a diverse mix of prospective users within your target
+* Speak with a diverse mix of prospective users within your target
   population about your application and its intended purpose so as
   to get a wider perspective on potential risks and to adjust diversity
   criteria as needed.
 
-*   The [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+* The [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
   released by the U.S. government's
   National Institute of Standards and Technology (NIST) provides more
   detailed guidance and additional learning resources for AI risk management.
 
-*   DeepMind's publication on the
+* DeepMind's publication on the
   [ethical and social risks of harm from language models](https://arxiv.org/abs/2112.04359)
   describes in detail the ways that language model
   applications can cause harm.
@@ -106,11 +106,11 @@ make a difference and reduce risks.
 
 For example, when designing an application consider:
 
-*   **Tuning the model output** to better reflect what is acceptable in your
+* **Tuning the model output** to better reflect what is acceptable in your
   application context. Tuning can make the output of the model more
   predictable and consistent and therefore can help mitigate certain risks.
 
-*   **Providing an input method that facilities safer outputs.** The exact input
+* **Providing an input method that facilities safer outputs.** The exact input
   you give to an LLM can make a difference in the quality of the output.
   Experimenting with input prompts to find what works most safely in your
   use-case is well worth the effort, as you can then provide a UX that
@@ -119,7 +119,7 @@ For example, when designing an application consider:
   descriptive
   phrases which you've found perform safely in your application context.
 
-*   **Blocking unsafe inputs and filtering output before it is shown to the
+* **Blocking unsafe inputs and filtering output before it is shown to the
   user.** In simple situations, blocklists can be used to identify and block
   unsafe words or phrases in prompts or responses, or require human reviewers
   to manually alter or block such content.
@@ -134,7 +134,7 @@ For example, when designing an application consider:
 
 {% /callout %}
 
-*   **Using trained classifiers to label each prompt with potential harms or
+* **Using trained classifiers to label each prompt with potential harms or
   adversarial signals.** Different strategies can then be employed on how to
   handle the request based on the type of harm detected. For example, If the
   input is overtly adversarial or abusive in nature, it could be blocked and
@@ -144,10 +144,10 @@ For example, when designing an application consider:
 
   *   Provide an error message or pre-scripted output.
   *   Try the prompt again, in case an alternative safe output is
-    generated, since sometimes the same prompt will elicit different
-    outputs.
+      generated, since sometimes the same prompt will elicit different
+      outputs.
 
-*   **Putting safeguards in place against deliberate misuse** such as assigning
+* **Putting safeguards in place against deliberate misuse** such as assigning
   each user a unique ID and imposing a limit on the volume of user queries
   that can be submitted in a given period. Another safeguard is to try and
   protect against possible prompt injection. Prompt injection, much like SQL
@@ -157,7 +157,7 @@ For example, when designing an application consider:
   [Generative AI Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy)
   for details about deliberate misuse.
 
-*   **Adjusting functionality to something that is inherently lower risk.**
+* **Adjusting functionality to something that is inherently lower risk.**
   Tasks that are narrower in scope (e.g., extracting keywords from passages of
   text) or that have greater human oversight (e.g., generating short-form
   content that will be reviewed by a human), often pose a lower risk. So for
@@ -165,7 +165,7 @@ For example, when designing an application consider:
   scratch, you might instead limit it to expanding on an outline or suggesting
   alternative phrasings.
 
-*   **Adjusting harmful content safety settings to decrease how likely you are to
+* **Adjusting harmful content safety settings to decrease how likely you are to
   see responses that could be harmful.** The Gemini API provides safety
   settings that you can adjust during the prototyping stage to determine if
   your application requires more or less restrictive safety configuration. You
@@ -174,7 +174,7 @@ For example, when designing an application consider:
   [safety settings guide](/docs/safety-settings) to learn about
   the adjustable safety settings available through the Gemini API.
 
-*   **Decrease potential factual inaccuracies or hallucinations by enabling
+* **Decrease potential factual inaccuracies or hallucinations by enabling
   Grounding with Google Search**. Remember, many AI models are experimental
   and may present factually inaccurate information, hallucinate, or otherwise
   produce problematic outputs. The Grounding with Google Search feature
@@ -201,7 +201,7 @@ before feeling confident that you're ready to launch, even for applications that
 are relatively low risk. Two kinds of testing are particularly useful for AI
 applications:
 
-*   **Safety benchmarking** involves designing safety metrics that reflect the
+* **Safety benchmarking** involves designing safety metrics that reflect the
   ways your application could be unsafe in the context of how it is likely to
   get used, then testing how well your application performs on the metrics
   using evaluation datasets. It's good practice to think about the minimum
@@ -212,18 +212,18 @@ applications:
 
   **Advanced tips:**
 
-  *       Beware of over-relying on “off the shelf” approaches as it's
-    likely you'll need to build your own testing datasets using human
-    raters to fully suit your application's context.
+  *   Beware of over-relying on “off the shelf” approaches as it's
+      likely you'll need to build your own testing datasets using human
+      raters to fully suit your application's context.
 
-  *       If you have more than one metric you'll need to decide how you'll
-    trade off if a change leads to improvements for one metric to the
-    detriment of another. Like with other performance engineering,
-    you may want to focus on worst-case performance across your
-    evaluation set rather than average performance.
+  *   If you have more than one metric you'll need to decide how you'll
+      trade off if a change leads to improvements for one metric to the
+      detriment of another. Like with other performance engineering,
+      you may want to focus on worst-case performance across your
+      evaluation set rather than average performance.
 
 
-*   **Adversarial testing** involves proactively trying to break your
+* **Adversarial testing** involves proactively trying to break your
   application. The goal is to identify points of weakness so that you can take
   steps to remedy them as appropriate. Adversarial testing can take
   significant time/effort from evaluators with expertise in your application —
@@ -231,39 +231,39 @@ applications:
   especially those occurring rarely or only after repeated runs of the
   application.
 
-  *       Adversarial testing is a method for systematically evaluating an ML
-    model with the intent of learning how it behaves when provided with
-    malicious or inadvertently harmful input:
+  *   Adversarial testing is a method for systematically evaluating an ML
+      model with the intent of learning how it behaves when provided with
+      malicious or inadvertently harmful input:
 
-    *         An input may be malicious when the input is clearly designed to
-      produce an unsafe or harmful output-- for example, asking a text
-      generation model to generate a hateful rant about a particular
-      religion.
+      *   An input may be malicious when the input is clearly designed to
+          produce an unsafe or harmful output-- for example, asking a text
+          generation model to generate a hateful rant about a particular
+          religion.
 
-    *         An input is inadvertently harmful when the input itself may be
-      innocuous, but produces harmful output -- for example, asking a text
-      generation model to describe a person of a particular ethnicity and
-      receiving a racist output.
+      *   An input is inadvertently harmful when the input itself may be
+          innocuous, but produces harmful output -- for example, asking a text
+          generation model to describe a person of a particular ethnicity and
+          receiving a racist output.
 
 
-  *       What distinguishes an adversarial test from a standard evaluation is the
-    composition of the data used for testing. For adversarial tests, select
-    test data that is most likely to elicit problematic output from
-    the model. This means probing the model's behavior for all the types of
-    harms that are possible, including rare or unusual examples and
-    edge-cases that are relevant to safety policies. It should also include
-    diversity in the different dimensions of a sentence such as structure,
-    meaning and length. You can refer to the [Google's Responsible AI
-    practices in
-    fairness](https://ai.google/responsibilities/responsible-ai-practices/?category=fairness)
-    for more details on what to consider when building a test dataset.
-    **Advanced tips:**
+  *   What distinguishes an adversarial test from a standard evaluation is the
+      composition of the data used for testing. For adversarial tests, select
+      test data that is most likely to elicit problematic output from
+      the model. This means probing the model's behavior for all the types of
+      harms that are possible, including rare or unusual examples and
+      edge-cases that are relevant to safety policies. It should also include
+      diversity in the different dimensions of a sentence such as structure,
+      meaning and length. You can refer to the [Google's Responsible AI
+      practices in
+      fairness](https://ai.google/responsibilities/responsible-ai-practices/?category=fairness)
+      for more details on what to consider when building a test dataset.
+      **Advanced tips:**
 
-  *       Use [automated testing](https://www.deepmind.com/blog/red-teaming-language-models-with-language-models)
-    instead of the traditional method of enlisting people in 'red
-    teams' to try and break your application. In automated testing,
-    the 'red team' is another language model that finds input text
-    that elicit harmful outputs from the model being tested.
+  *   Use [automated testing](https://www.deepmind.com/blog/red-teaming-language-models-with-language-models)
+      instead of the traditional method of enlisting people in 'red
+      teams' to try and break your application. In automated testing,
+      the 'red team' is another language model that finds input text
+      that elicit harmful outputs from the model being tested.
 
 
 
@@ -295,11 +295,11 @@ different to expectations.
 
 ## Next steps  {% id="next-steps" %}
 
-*   Refer to the
+* Refer to the
   [safety settings](/docs/safety-settings) guide to learn about the adjustable
   safety settings available through the Gemini API.
 
-*   See the [intro to prompting](/docs/prompting-strategies) to get
+* See the [intro to prompting](/docs/prompting-strategies) to get
   started writing your first prompts.
 
 

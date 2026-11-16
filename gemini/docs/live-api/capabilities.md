@@ -22,9 +22,9 @@ overview and sample code for common use cases.
   This will introduce you to the fundamental principles of the Live API, how it
   works, and the different [implementation approaches](/docs/live-api#implementation-approach).
 -   **Try the Live API in AI Studio:** You may find it useful to try the
-  Multimodal Live API in
-  [Google AI Studio](https://aistudio.google.com/app/live-api) before you
-  start building. To use the Live API in Google AI Studio, select **Stream**.
+    Multimodal Live API in
+    [Google AI Studio](https://aistudio.google.com/app/live-api) before you
+    start building. To use the Live API in Google AI Studio, select **Stream**.
 
 ## Model comparison  {% id="model-comparison" %}
 
@@ -1203,18 +1203,18 @@ Hybrid VAD combines the benefits of automatic VAD (robust speech start detection
 In this configuration:
 
 1. **Automatic VAD remains enabled** on the server. The server automatically
-  detects the start of user speech, using prefix padding to avoid clipping
-  the beginning of utterances.
+   detects the start of user speech, using prefix padding to avoid clipping
+   the beginning of utterances.
 2. The client uses a **client-side VAD** to detect when the user stops
-  speaking.
+   speaking.
 3. When the client-side VAD detects the end of speech, it sends an
-  [`audio_stream_end`](/api-reference/live#BidiGenerateContentRealtimeInput)
-  signal to the server.
+   [`audio_stream_end`](/api-reference/live#BidiGenerateContentRealtimeInput)
+   signal to the server.
 4. The server treats the `audio_stream_end` signal as an immediate
-  finalization prompt, bypassing the default server-side silence detection
-  delay and returning the transcript and model response with minimal latency.
+   finalization prompt, bypassing the default server-side silence detection
+   delay and returning the transcript and model response with minimal latency.
 5. If the client-side VAD fails to trigger, the server-side VAD acts as a
-  fallback to detect the end of speech.
+   fallback to detect the end of speech.
 
 Note that if the client-side VAD threshold is set too aggressively, it may cause
 speech cutoffs. However, this approach prevents front-truncation issues which
@@ -1364,12 +1364,12 @@ signals from your own client-side voice detection, be aware that the
 server's built-in audio buffering mechanisms are bypassed. This means:
 
 1. **No pre-speech buffer:** The server no longer prepends audio before
-  the detected speech start. Your client should include sufficient audio
-  context before sending `activityStart`.
+   the detected speech start. Your client should include sufficient audio
+   context before sending `activityStart`.
 2. **No silence tolerance:** The server acts immediately on your
-  `activityEnd` signal with no additional wait. If your client-side VAD
-  uses an aggressive end-of-speech threshold (e.g., 200ms of silence),
-  speech may be cut off mid-sentence during natural pauses.
+   `activityEnd` signal with no additional wait. If your client-side VAD
+   uses an aggressive end-of-speech threshold (e.g., 200ms of silence),
+   speech may be cut off mid-sentence during natural pauses.
 
 To preserve audio quality with manual VAD, use an end-of-speech silence
 threshold of at least **500ms** in your client's voice activity detector.
@@ -1556,14 +1556,14 @@ Multimodal Live API supports the following 99 languages.
 ## What's next  {% id="whats-next" %}
 
 -   Read the [Thinking in the Live API](/docs/live-api/thinking),
-  [Tool Use](/docs/live-api/tools), and
-  [Session Management](/docs/live-api/session-management) guides for essential
-  information on using the Live API effectively.
+    [Tool Use](/docs/live-api/tools), and
+    [Session Management](/docs/live-api/session-management) guides for essential
+    information on using the Live API effectively.
 - Try the Multimodal Live API in [Google AI Studio](https://aistudio.google.com/app/live).
 -   For more info about the Live API models, see
-  [Gemini 3.8 Live](/docs/models/gemini-3.8-live) and
-  [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking)
-  on the Models page.
+    [Gemini 3.8 Live](/docs/models/gemini-3.8-live) and
+    [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking)
+    on the Models page.
 - Try more examples in the [Live API cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.ipynb),
   the [Live API Tools cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI_tools.ipynb),
   and the [Live API Get Started script](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.py).

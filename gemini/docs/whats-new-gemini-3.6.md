@@ -23,33 +23,33 @@ your code, and how to migrate.
 
 {% tabs %}
   {% tab title="Gemini 3.6 Flash" %}
-  1.   Install the skill:
+  1. Install the skill:
 
-  ```bash
-  npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
-  ```
+     ```bash
+     npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
+     ```
 
-  2.   Apply the skill:
+  2. Apply the skill:
 
-  ```bash
-  /gemini-interactions-api migrate my app to Gemini 3.6 Flash
-  ```
+     ```bash
+     /gemini-interactions-api migrate my app to Gemini 3.6 Flash
+     ```
 
 
   {% /tab %}
 
   {% tab title="Gemini 3.5 Flash-Lite" %}
-  1.   Install the skill:
+  1. Install the skill:
 
-  ```bash
-  npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
-  ```
+     ```bash
+     npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
+     ```
 
-  2.   Apply the skill:
+  2. Apply the skill:
 
-  ```bash
-  /gemini-interactions-api migrate my app to Gemini 3.5 Flash-Lite
-  ```
+     ```bash
+     /gemini-interactions-api migrate my app to Gemini 3.5 Flash-Lite
+     ```
 
 
   {% /tab %}
@@ -229,33 +229,33 @@ interaction = client.interactions.create(
 
 {% tabs %}
   {% tab title="Gemini 3.6 Flash" %}
-  1.   Install the skill:
+  1. Install the skill:
 
-  ```bash
-  npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
-  ```
+     ```bash
+     npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
+     ```
 
-  2.   Apply the skill:
+  2. Apply the skill:
 
-  ```bash
-  /gemini-interactions-api migrate my app to Gemini 3.6 Flash
-  ```
+     ```bash
+     /gemini-interactions-api migrate my app to Gemini 3.6 Flash
+     ```
 
 
   {% /tab %}
 
   {% tab title="Gemini 3.5 Flash-Lite" %}
-  1.   Install the skill:
+  1. Install the skill:
 
-  ```bash
-  npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
-  ```
+     ```bash
+     npx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global
+     ```
 
-  2.   Apply the skill:
+  2. Apply the skill:
 
-  ```bash
-  /gemini-interactions-api migrate my app to Gemini 3.5 Flash-Lite
-  ```
+     ```bash
+     /gemini-interactions-api migrate my app to Gemini 3.5 Flash-Lite
+     ```
 
 
   {% /tab %}
@@ -267,22 +267,24 @@ interaction = client.interactions.create(
 * **Update Model ID:** Change your target model string to `gemini-3.6-flash`.
 * **Apply parameter updates:** Remove deprecated sampling parameters (`temperature`, `top_p`, `top_k`), `candidate_count` (unsupported in Gemini 3 and later), and prefilled model turns as detailed in [API changes and parameter updates](/docs/whats-new-gemini-3.6#api-changes-and-parameter-updates).
 * **Configure thinking level:** Replace `thinking_budget` with `thinking_level` (`"medium"` or `"high"`).
-* **Audit function calling:**  * Place multimodal assets inside the response payload.
+* **Audit function calling:**
+  * Place multimodal assets inside the response payload.
   * Format inline instructions using `\n\n`.
   * If you see `Malformed_Function_Call` errors tied to pre-tool text, see [Workarounds for pre-tool text requirements](/docs/function-calling#workarounds-for-pre-tool-text-requirements).
 
 *   **Baseline Gemini 3.x requirements:** For SDK updates and thought signature
-  preservation, see [Thought signatures](/docs/thinking#signatures).
+    preservation, see [Thought signatures](/docs/thinking#signatures).
 
 ### Migrate to gemini-3.5-flash-lite  {% id="migrate-to-gemini-3-5-flash-lite" %}
 
 * **Update Model ID:** Change your target model string to `gemini-3.5-flash-lite`.
-* **Configure thinking effort level:**  * For high-volume extraction, routing, or classification: leave `thinking_level` at `"minimal"` (default) for maximum throughput.
+* **Configure thinking effort level:**
+  * For high-volume extraction, routing, or classification: leave `thinking_level` at `"minimal"` (default) for maximum throughput.
   * For autonomous subagents with tool calls, code execution, or multi-step reasoning: set `thinking_level` to `"medium"` or `"high"` to prevent premature tool termination.
 
 * **Remove deprecated parameters and validate function calling:** Apply the [same rules as 3.6 Flash](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-6-flash).
 *   **Baseline Gemini 3.x requirements:** Refer to
-  [Thought signatures](/docs/thinking#signatures).
+    [Thought signatures](/docs/thinking#signatures).
 
 ## Other models  {% id="other-models" %}
 

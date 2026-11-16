@@ -27,38 +27,38 @@ you match most closely will help you choose the right integration path.
 
 #### Ecosystem framework  {% id="ecosystem-framework" %}
 
-*   **Who you are:** Maintainer of an open-source framework (e.g., LangChain,
+* **Who you are:** Maintainer of an open-source framework (e.g., LangChain,
   LlamaIndex, Spring AI) or language-specific clients.
 
-*   **Your goal:** Broad compatibility. You want your library to work in any
+* **Your goal:** Broad compatibility. You want your library to work in any
   environment your user chooses without forcing conflicts.
 
 
 #### Runtime and edge platform  {% id="runtime-and-edge-platform" %}
 
-*   **Who you are:** SaaS platforms, AI Gateways, or cloud infrastructure
+* **Who you are:** SaaS platforms, AI Gateways, or cloud infrastructure
   providers (e.g., Vercel, Cloudflare, Zapier) where code execution happens in
   restricted environments.
 
-*   **Your goal:** Performance. You need low latency, minimal bundle size, and
+* **Your goal:** Performance. You need low latency, minimal bundle size, and
   rapid cold starts.
 
 
 #### Aggregator  {% id="aggregator" %}
 
-*   **Who you are:** Platforms, proxies, or internal "Model Gardens" that
+* **Who you are:** Platforms, proxies, or internal "Model Gardens" that
   normalize access across many different LLM providers (e.g. OpenAI,
   Anthropic, Google) into a single interface.
 
-*   **Your goal:** Portability and uniformity.
+* **Your goal:** Portability and uniformity.
 
 
 #### Enterprise gateway  {% id="enterprise-gateway" %}
 
-*   **Who you are:** Internal Platform Engineering teams at large companies
+* **Who you are:** Internal Platform Engineering teams at large companies
   building "Golden Paths" for hundreds of internal developers.
 
-*   **Your goal:** Standardization, governance, and unified authentication.
+* **Your goal:** Standardization, governance, and unified authentication.
 
 
 ## Comparison at a glance  {% id="comparison" %}
@@ -118,22 +118,22 @@ policies.
 
 **Benefits:**
 
-*   **Unified interface for Gemini Enterprise Agent Platform migration:** Internal
+* **Unified interface for Gemini Enterprise Agent Platform migration:** Internal
   developers often prototype using API Keys (Gemini API) and deploy to Gemini
   Enterprise Agent Platform (IAM) for production compliance. The SDK abstracts
   these authentication differences. Similarly for frameworks, you can implement
   one codepath and support two sets of users.
 
-*   **Client-side helpers:** The SDK includes idiomatic utilities that reduce
+* **Client-side helpers:** The SDK includes idiomatic utilities that reduce
   boilerplate for complex tasks.
 
   *   *Examples:* Supporting `PIL` image objects directly in prompts,
-    automatic function calling, and comprehensive types.
+      automatic function calling, and comprehensive types.
 
-*   **Day-zero feature access:** New API features are available at launch-time
+* **Day-zero feature access:** New API features are available at launch-time
   through the SDKs.
 
-*   **Improved code generation support:** Local SDK installation exposes type
+* **Improved code generation support:** Local SDK installation exposes type
   definitions and docstrings to coding assistants (e.g., Cursor, Copilot).
   This context improves code generation accuracy compared to generating raw
   REST requests.
@@ -141,19 +141,19 @@ policies.
 
 **The trade-off:**
 
-*   **Dependency weight & complexity:** The SDKs have their own dependencies,
+* **Dependency weight & complexity:** The SDKs have their own dependencies,
   which can increase bundle size and potentially supply-chain risk.
 
-*   **Versioning:** New API features are often pinned to minimum SDK versions.
+* **Versioning:** New API features are often pinned to minimum SDK versions.
   You may need to push updates to users to access new features or models,
   which in some cases may require changes in transitive dependencies that
   affect your users.
 
-*   **Protocol limits:** The SDKs only support HTTPS for the main API and
+* **Protocol limits:** The SDKs only support HTTPS for the main API and
   WebSockets (WSS) for the Live API. gRPC is not supported using the
   high-level SDK clients.
 
-*   **Language support:** The SDKs support *current* language versions. If you
+* **Language support:** The SDKs support *current* language versions. If you
   need to support EOL versions (e.g., Python 3.9), you would need to maintain
   a fork.
 
@@ -172,32 +172,32 @@ REST or gRPC.
 
 **Benefits:**
 
-*   **Full feature access:** Unlike the OpenAI compatibility layer, using the
+* **Full feature access:** Unlike the OpenAI compatibility layer, using the
   API directly enables Gemini-specific features, such as uploading to the File
   API, creating content caching and using the bi-directional Live API.
 
-*   **Minimal dependencies:** In an environment where dependencies are
+* **Minimal dependencies:** In an environment where dependencies are
   sensitive due to size or auditing costs. Using the API directly through a
   standard library like `fetch` or through a wrapper like `httpx` ensures your
   library remains lightweight.
 
-*   **Language agnostic:** This is the only path for languages not covered by
+* **Language agnostic:** This is the only path for languages not covered by
   the SDKs, such as Rust, PHP, and Ruby, as there are no language
   restrictions.
 
-*   **Performance:** The Direct API has zero initialization overhead, minimizing
+* **Performance:** The Direct API has zero initialization overhead, minimizing
   cold starts in serverless functions.
 
 
 **The trade-off:**
 
-*   **Manual Gemini Enterprise Agent Platform implementation:** Unlike the SDK,
+* **Manual Gemini Enterprise Agent Platform implementation:** Unlike the SDK,
   using the API directly does not automatically handle the authentication
   differences between AI Studio (API Key) and Gemini Enterprise Agent Platform
   (IAM). You must implement separate auth handlers if you want to support both
   environments.
 
-*   **No native types or helpers:** You do not get code completions or compile-
+* **No native types or helpers:** You do not get code completions or compile-
   time checks for request objects unless you implement them yourself. There
   are no client "helpers" (e.g., function-to-schema converters), so you must
   manually write this logic yourself.
@@ -218,23 +218,23 @@ Completions) over model-specific features, this is your fastest route.
 
 **Benefits:**
 
-*   **Low friction:** You can often add Gemini support by changing the `baseURL`
+* **Low friction:** You can often add Gemini support by changing the `baseURL`
   and `apiKey`. This is a fast way to integrate "Bring Your Own Key"
   implementations, adding Gemini support without writing new code.
 
-*   **Constraints:** This path is only recommended if you are restricted to the
+* **Constraints:** This path is only recommended if you are restricted to the
   OpenAI SDK and don't require advanced Gemini features like the File API,
   or manually adding support for tools like Grounding with Google Search.
 
 
 **The trade-off:**
 
-*   **Feature limitations:** The compatibility layer provides limitations to
+* **Feature limitations:** The compatibility layer provides limitations to
   core Gemini capabilities. The available server-side tools differ between
   platforms, and may require manual handling to work with the Gemini API
   tools.
 
-*   **Translation overhead:** Because the OpenAI schema does
+* **Translation overhead:** Because the OpenAI schema does
   not map 1:1 to Gemini's architecture, relying on the compatibility layer
   introduces some complexities that require extra implementation work to
   solve, such as mapping a user "search" tool to the right platform tool.
@@ -311,11 +311,11 @@ Use the format `company-product/version` (e.g., `acme-framework/1.2.0`).
 
 ## Next steps  {% id="next" %}
 
-*   Visit the [library overview](/docs/libraries) to learn about
+* Visit the [library overview](/docs/libraries) to learn about
   the GenAI SDKs
 
-*   Browse the [API reference](/api-reference)
+* Browse the [API reference](/api-reference)
 
-*   Read the [OpenAI compatibility guide](/docs/openai)
+* Read the [OpenAI compatibility guide](/docs/openai)
 
 

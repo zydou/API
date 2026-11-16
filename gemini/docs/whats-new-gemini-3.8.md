@@ -444,7 +444,8 @@ The underlying Gemini model [can be configured](/docs/antigravity-agent#model-se
 * **Configure thinking level:** Replace `thinking_budget` with the string enum `thinking_level`. Note that `minimal` is not supported on Gemini 3.8 Flash; choose `low`, `medium` (default), or `high`.
 * **Apply Gemini 3 API parameter changes:** Remove deprecated sampling parameters (`temperature`, `top_p`, `top_k`), `candidate_count` (unsupported in Gemini 3 and later), and prefilled model turns. See [Gemini 3.6 API changes and parameter updates](/docs/whats-new-gemini-3.6#api-changes-and-parameter-updates).
 * **Enforce turn validation rules:** Standardize multi-turn conversations on server-side `previous_interaction_id` and remove prefilled model turns.
-* **Audit function calling:**  * Place multimodal assets inside the response payload.
+* **Audit function calling:**
+  * Place multimodal assets inside the response payload.
   * Format inline instructions using `\n\n`.
   * If you see `Malformed_Function_Call` errors tied to pre-tool text, see [Workarounds for pre-tool text requirements](/docs/function-calling#workarounds-for-pre-tool-text-requirements).
   * Only if using generateContent API: Ensure all `FunctionResponse` objects include `call_id` and `name`.

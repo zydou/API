@@ -12,12 +12,14 @@ high-volume developer use cases.
 
 **Key updates:**
 
-* New output resolution options:  * New support for 0.5K, 2K and 4K, default 1K
+* New output resolution options:
+  * New support for 0.5K, 2K and 4K, default 1K
 
-* New Image Search Grounding:  *     Integration of both text and image search results to inform generation with
+* New Image Search Grounding:
+  * Integration of both text and image search results to inform generation with
     real-time web data
 
-  *     Supported with Thinking on or off
+  * Supported with Thinking on or off
 
 
 * New 1:4, 4:1, 1:8 and 8:1 aspect ratios

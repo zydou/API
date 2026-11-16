@@ -16,11 +16,11 @@ API keys provide access to the Gemini API, but their security characteristics
 differ. The Gemini API is transitioning from standard API keys to authorization
 keys to improve security:
 
-*   **Standard API keys**: Associate requests with a Google Cloud project for
+* **Standard API keys**: Associate requests with a Google Cloud project for
   billing and quota purposes. Standard keys don't identify a caller, which
   limits the granularity of permissions and access control they can support.
 
-*   **Authorization (auth) keys**: Bound directly to a Google Cloud service
+* **Authorization (auth) keys**: Bound directly to a Google Cloud service
   account. When you use an authorization key, your requests are processed
   under the identity of that bound service account, enabling granular access
   control. Authorization keys are restricted to the Generative Language API
@@ -30,10 +30,10 @@ keys to improve security:
 
 To ensure secure usage, Gemini API will move from standard keys to auth keys:
 
-*   **Auth keys default**: Starting May 28, 2026, all new API keys created in
+* **Auth keys default**: Starting May 28, 2026, all new API keys created in
   Google AI Studio are automatically created as auth keys.
 
-*   **Unrestricted keys rejected**: The Gemini API rejects requests
+* **Unrestricted keys rejected**: The Gemini API rejects requests
   from **unrestricted standard keys**. Standard API keys that have explicit
   restrictions applied continue to work. This restriction prevents the
   unauthorized use of keys that might be shared publicly or linked to other
@@ -56,12 +56,12 @@ Every Gemini API key is associated with a [Google Cloud project](https://cloud.g
 Google Cloud projects manage billing, collaborators, and permissions. Google AI
 Studio provides a lightweight interface to access these projects.
 
-*   **Default project**: If you are a new user, Google AI Studio automatically
+* **Default project**: If you are a new user, Google AI Studio automatically
   creates a default Google Cloud project and API key after you accept the
   Terms of Service. You can rename this project by navigating to the
   **Projects** view in your dashboard.
 
-*   **Existing projects**: If you already have a Google Cloud account, AI
+* **Existing projects**: If you already have a Google Cloud account, AI
   Studio does not create a default project. Instead, you must import your
   existing projects.
 
@@ -71,17 +71,17 @@ Studio provides a lightweight interface to access these projects.
 By default, Google AI Studio does not display all of your Google Cloud
 projects. You must import the projects you want to use:
 
-1.   Go to [Google AI Studio](https://aistudio.google.com).
+1. Go to [Google AI Studio](https://aistudio.google.com).
 
-2.   Open the **Dashboard** from the left panel and select **Projects**.
+2. Open the **Dashboard** from the left panel and select **Projects**.
 
-3.   Click the **Import projects** button.
+3. Click the **Import projects** button.
 
-4.   Search for and select the Google Cloud project you want to import, then
-  click **Import**.
+4. Search for and select the Google Cloud project you want to import, then
+   click **Import**.
 
-5.   Once imported, navigate to the **API Keys** page in the dashboard to
-  create a key in that project.
+5. Once imported, navigate to the **API Keys** page in the dashboard to
+   create a key in that project.
 
 
 Imported projects may need [project verification](/docs/verification) before
@@ -97,16 +97,16 @@ required IAM permissions.
 Ask your Google Cloud project or organization administrator to grant you a role
 containing the following permissions (such as Project Editor):
 
-*   `resourcemanager.projects.get`: Allows AI Studio to look up the project.
+* `resourcemanager.projects.get`: Allows AI Studio to look up the project.
 
-*   `apikeys.keys.create`: Allows key generation.
+* `apikeys.keys.create`: Allows key generation.
 
-*   `serviceusage.services.enable`: Ensures the Generative Language API is
+* `serviceusage.services.enable`: Ensures the Generative Language API is
   enabled.
 
-*   `iam.serviceAccounts.create`: Required to create the linked service account.
+* `iam.serviceAccounts.create`: Required to create the linked service account.
 
-*   `iam.serviceAccountApiKeyBindings.create`: Binds the service account to the
+* `iam.serviceAccountApiKeyBindings.create`: Binds the service account to the
   API key.
 
 
@@ -339,10 +339,10 @@ resources.
 
 ### Critical security rules  {% id="critical-security-rules" %}
 
-*   **Keep keys confidential**: Never check API keys into source control systems
+* **Keep keys confidential**: Never check API keys into source control systems
   like Git.
 
-*   **Never expose keys client-side in production**: Do not hardcode API keys
+* **Never expose keys client-side in production**: Do not hardcode API keys
   directly in web or mobile apps. Keys compiled in client-side code can be
   extracted by users. To secure client-side apps, run a backend proxy
   server to make the actual API calls.
@@ -350,13 +350,13 @@ resources.
 
 ### Secret management best practices  {% id="secret-management" %}
 
-*   **Environment variables**: Read keys from environment variables rather than
+* **Environment variables**: Read keys from environment variables rather than
   configuration files.
 
-*   **Secret Manager**: For production, store your keys in a secure secret store
+* **Secret Manager**: For production, store your keys in a secure secret store
   such as [Google Cloud Secret Manager](https://cloud.google.com/secret-manager).
 
-*   **Billing alerts**: Set up billing alerts in the Google Cloud console to
+* **Billing alerts**: Set up billing alerts in the Google Cloud console to
   notify you if usage or costs spike.
 
 
@@ -364,17 +364,17 @@ resources.
 
 If you suspect your API key has been leaked:
 
-1.   **Generate a new key**: Create a replacement key in Google AI Studio or the
-  Cloud console.
+1. **Generate a new key**: Create a replacement key in Google AI Studio or the
+   Cloud console.
 
-2.   **Update your application**: Deploy your code using the new key.
+2. **Update your application**: Deploy your code using the new key.
 
-3.   **Disable or delete the compromised key**: Disable the leaked key in the
-  Cloud console once the new key is verified. Do not delete the old key until
-  the new key is fully active to avoid application downtime.
+3. **Disable or delete the compromised key**: Disable the leaked key in the
+   Cloud console once the new key is verified. Do not delete the old key until
+   the new key is fully active to avoid application downtime.
 
-4.   **Audit usage**: Check billing logs and API usage in the Google Cloud
-  console to identify unauthorized activity.
+4. **Audit usage**: Check billing logs and API usage in the Google Cloud
+   console to identify unauthorized activity.
 
 
 ## Restricting and securing your keys  {% id="restricting-keys" %}
@@ -387,14 +387,14 @@ compromised.
 Origin restrictions limit which IP addresses, websites, or applications can use
 your key.
 
-1.   Go to the [Google Cloud console credentials page](https://console.cloud.google.com/apis/credentials).
+1. Go to the [Google Cloud console credentials page](https://console.cloud.google.com/apis/credentials).
 
-2.   Select your project, and click the name of the API key you want to restrict.
+2. Select your project, and click the name of the API key you want to restrict.
 
-3.   Under **Application restrictions**, select **IP addresses** (or the
-  appropriate restriction type for your environment).
+3. Under **Application restrictions**, select **IP addresses** (or the
+   appropriate restriction type for your environment).
 
-4.   Specify the allowed IP addresses or ranges, then click **Save**.
+4. Specify the allowed IP addresses or ranges, then click **Save**.
 
 
 ### Securing unrestricted standard API keys  {% id="secure-unrestricted-keys" %}
@@ -405,14 +405,14 @@ To continue using the Gemini API, you must secure any unrestricted keys.
 
 If you only use the key for the Gemini API, secure it directly in AI Studio:
 
-1.   On the **API Keys** page in [Google AI Studio](https://aistudio.google.com/api-keys), locate keys marked with the
-  **Unrestricted** label.
+1. On the **API Keys** page in [Google AI Studio](https://aistudio.google.com/api-keys), locate keys marked with the
+   **Unrestricted** label.
 
-2.   Hover over the label and click **Add restrictions** in the dialog.
+2. Hover over the label and click **Add restrictions** in the dialog.
 
-3.   Select **Restrict to Gemini API only**.
+3. Select **Restrict to Gemini API only**.
 
-4.   Click **Restrict key** to confirm.
+4. Click **Restrict key** to confirm.
 
 
 {% callout type="note" %}
@@ -428,17 +428,17 @@ If the key is shared with other Google APIs (not recommended), restrict it in
 the Cloud console. **Note: Gemini API requests using this key will fail after
 these restrictions are applied.**
 
-1.   Visit the [Google Cloud console credentials page](https://console.cloud.google.com/apis/credentials).
+1. Visit the [Google Cloud console credentials page](https://console.cloud.google.com/apis/credentials).
 
-2.   Select the project and the API key.
+2. Select the project and the API key.
 
-3.   Under **API restrictions**, select **Restrict key**.
+3. Under **API restrictions**, select **Restrict key**.
 
-4.   From the drop-down, select the APIs you want this key to access. Do not
-  select the **Generative Language API**.
+4. From the drop-down, select the APIs you want this key to access. Do not
+   select the **Generative Language API**.
 
-5.   Click **Save**. Create a separate, restricted key in AI Studio to continue
-  using the Gemini API.
+5. Click **Save**. Create a separate, restricted key in AI Studio to continue
+   using the Gemini API.
 
 
 ### Blocked dormant keys  {% id="blocked-keys" %}
@@ -452,21 +452,21 @@ continue.
 
 Follow these steps to create a new auth API key and update your applications:
 
-1.   Go to the [AI Studio API Keys page](https://aistudio.google.com/api-keys).
+1. Go to the [AI Studio API Keys page](https://aistudio.google.com/api-keys).
 
-2.   Check the **Key Type** column to identify any keys listed as **Standard**.
+2. Check the **Key Type** column to identify any keys listed as **Standard**.
 
-3.   Click **Create API key** to generate a new key. All new keys created in
-  AI Studio are automatically created as auth keys.
+3. Click **Create API key** to generate a new key. All new keys created in
+   AI Studio are automatically created as auth keys.
 
-4.   Copy the new auth API key.
+4. Copy the new auth API key.
 
-5.   Update your application code, environment variables, and any deployment
-  configurations to use the new auth API key.
+5. Update your application code, environment variables, and any deployment
+   configurations to use the new auth API key.
 
-6.   Test your application to confirm it works correctly with the new key.
+6. Test your application to confirm it works correctly with the new key.
 
-7.   Once verified, delete or revoke your old traffic key to prevent misuse.
+7. Once verified, delete or revoke your old traffic key to prevent misuse.
 
 
 {% callout type="note" %}
@@ -480,13 +480,13 @@ Follow these steps to create a new auth API key and update your applications:
 
 Google AI Studio imposes the following project and key management limitations:
 
-*   You can create a maximum of 10 projects at a time from the Google AI Studio
+* You can create a maximum of 10 projects at a time from the Google AI Studio
   **Projects** page.
 
-*   The **API keys** and **Projects** pages display a maximum of 100 keys and 50
+* The **API keys** and **Projects** pages display a maximum of 100 keys and 50
   projects.
 
-*   Only API keys that are unrestricted or restricted specifically to the
+* Only API keys that are unrestricted or restricted specifically to the
   Generative Language API (Gemini API) are displayed.
 
 

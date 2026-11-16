@@ -16,7 +16,7 @@ two capabilities:
 
 *   Moment finding: identifies the precise timestamp where a key event occurs.
 *   Progress classification: assigns each video to one of five completion
-  brackets (0–20%, 20–40%, 40–60%, 60–80%, 80–100%).
+    brackets (0–20%, 20–40%, 40–60%, 60–80%, 80–100%).
 
 ## Moment finding  {% id="moment-finding" %}
 

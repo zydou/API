@@ -33,14 +33,14 @@ management](/docs/aistudio-agents#safety-and-cost-management) section for more d
 Under the Agent settings in the Playground, you can toggle access to the
 following built-in tools:
 
-*   **Google Search:** Access the open web for real-time information grounding.
+* **Google Search:** Access the open web for real-time information grounding.
 
-*   **URL Context:** Fetch and parse the text content of specific web page URLs.
+* **URL Context:** Fetch and parse the text content of specific web page URLs.
 
-*   **Code Execution:** Run Bash and Python commands directly within the
+* **Code Execution:** Run Bash and Python commands directly within the
   isolated sandbox environment.
 
-*   **Filesystem Tools:** Read, write, list, and delete files inside the
+* **Filesystem Tools:** Read, write, list, and delete files inside the
   workspace.
 
 
@@ -155,14 +155,15 @@ or package managers, you must explicitly declare them:
 
 1. Go to the Environments panel in AI Studio.
 2. Select the **rules** button next to **Network**.
-3. In the **Network configuration** panel, click **Add to allowlist** and fill in the relevant details:  *  **Domain Restriction:** Only the specific domains or wildcard patterns
-    added to the list can be accessed by the agent's virtual machine. For
-    example, you can input exact domains like `api.github.com` or broad
-    patterns like `*.googleapis.com`.
-  *  **Add HTTP Header and Token Injection:** Use the **Add HTTP header**
-    option to securely inject required credentials (such as an API token) for
-    a specific domain. These credentials pass safely through an egress proxy
-    and are never exposed directly as raw text inside the agent sandbox.
+3. In the **Network configuration** panel, click **Add to allowlist** and fill in the relevant details:
+   *  **Domain Restriction:** Only the specific domains or wildcard patterns
+      added to the list can be accessed by the agent's virtual machine. For
+      example, you can input exact domains like `api.github.com` or broad
+      patterns like `*.googleapis.com`.
+   *  **Add HTTP Header and Token Injection:** Use the **Add HTTP header**
+      option to securely inject required credentials (such as an API token) for
+      a specific domain. These credentials pass safely through an egress proxy
+      and are never exposed directly as raw text inside the agent sandbox.
 
 
 Always exercise caution when adding domains to your allowlist. Granting the
@@ -183,18 +184,18 @@ If your workflow requires the agent to authenticate with external services, you
 are responsible for provisioning and scoping those credentials. Follow these
 guidelines to reduce risk:
 
-*   **Use least-privilege credentials:** Create service accounts or API keys
+* **Use least-privilege credentials:** Create service accounts or API keys
   with only the permissions your agent needs. Avoid passing credentials with
   broad or administrative access.
 
-*   **Prefer short-lived tokens:** Where possible, use time-limited credentials
+* **Prefer short-lived tokens:** Where possible, use time-limited credentials
   or tokens that expire rather than long-lived API keys.
 
-*   **Assume full access:** The agent may use any credential it has access to in
+* **Assume full access:** The agent may use any credential it has access to in
   order to complete the task you have given it. Only provide credentials whose
   full scope of access you are willing to grant.
 
-*   **Rotate credentials regularly:** Treat credentials shared with the agent
+* **Rotate credentials regularly:** Treat credentials shared with the agent
   the same way you would treat any programmatic credential; rotate them on a
   regular schedule.
 
@@ -204,14 +205,14 @@ guidelines to reduce risk:
 You can connect external tools and APIs (such as Model Context Protocol / MCP
 servers) to extend the agent's capabilities. When doing so:
 
-*   Only connect tools from sources you trust. A malicious or poorly written
+* Only connect tools from sources you trust. A malicious or poorly written
   tool could expose data or perform unintended actions.
 
-*   Configure tools with the minimum permissions required for your use case. If
+* Configure tools with the minimum permissions required for your use case. If
   a tool supports read-only mode, prefer that unless writes are strictly
   necessary.
 
-*   Before connecting a tool to a production data source, test it against sample
+* Before connecting a tool to a production data source, test it against sample
   or synthetic data to verify the agent uses it as expected.
 
 

@@ -18,33 +18,33 @@ conversational rules, and guardrails, in this order.
 
 For best results, separate each agent into a distinct SI.
 
-1.   **Specify the agent persona:** Provide detail on the agent's name, role, and
-  any preferred characteristics. If you want to specify the accent, be sure to
-  also specify the preferred output language (such as a British accent for an
-  English speaker).
+1. **Specify the agent persona:** Provide detail on the agent's name, role, and
+   any preferred characteristics. If you want to specify the accent, be sure to
+   also specify the preferred output language (such as a British accent for an
+   English speaker).
 
-2.   **Specify the conversational rules:** Put these rules in the order you expect
-  the model to follow. Delineate between one-time elements of the conversation
-  and conversational loops. For example:
+2. **Specify the conversational rules:** Put these rules in the order you expect
+   the model to follow. Delineate between one-time elements of the conversation
+   and conversational loops. For example:
 
-  *  **One-time element:** Gather a customer's details once (such as name,
-    location, loyalty card number).
-  *  **Conversational loop:** The user can discuss recommendations, pricing,
-    returns, and delivery, and may want to go from topic to topic. Let the
-    model know that it's OK to engage in this conversational loop for as
-    long as the user wants.
+   *  **One-time element:** Gather a customer's details once (such as name,
+      location, loyalty card number).
+   *  **Conversational loop:** The user can discuss recommendations, pricing,
+      returns, and delivery, and may want to go from topic to topic. Let the
+      model know that it's OK to engage in this conversational loop for as
+      long as the user wants.
 
-3.   **Specify tool calls within a flow in distinct sentences:** For example, if a
-  one-time step to gather a customer's details requires invoking a `get_user_info`
-  function, you might say: *Your first step is to gather user information. First,
-  ask the user to provide their name, location, and loyalty card number. Then
-  invoke `get_user_info` with these details.*
+3. **Specify tool calls within a flow in distinct sentences:** For example, if a
+   one-time step to gather a customer's details requires invoking a `get_user_info`
+   function, you might say: *Your first step is to gather user information. First,
+   ask the user to provide their name, location, and loyalty card number. Then
+   invoke `get_user_info` with these details.*
 
-4.   **Add any necessary guardrails:** Provide any general conversational
-  guardrails you don't want the model to do. Feel free to provide specific
-  examples of if *x* happens, you want the model to do *y*. If you're still not
-  getting the preferred level of precision, use the word
-  *unmistakably* to guide the model to be precise.
+4. **Add any necessary guardrails:** Provide any general conversational
+   guardrails you don't want the model to do. Feel free to provide specific
+   examples of if *x* happens, you want the model to do *y*. If you're still not
+   getting the preferred level of precision, use the word
+   *unmistakably* to guide the model to be precise.
 
 
 ## Define tools precisely  {% id="tool-definitions" %}
@@ -56,12 +56,12 @@ the example section.
 
 ## Craft effective prompts  {% id="prompt-design" %}
 
-*   **Use clear prompts:** Provide examples of what the models should and
+* **Use clear prompts:** Provide examples of what the models should and
   shouldn't do in the prompts, and try to limit prompts to one prompt per persona
   or role at a time. Instead of lengthy, multi-page prompts, consider using prompt
   chaining instead. The model performs best on tasks with single function calls.
 
-*   **Provide starting commands and information:** Live API expects
+* **Provide starting commands and information:** Live API expects
   user input before it responds. To have Live API initiate the
   conversation, include a prompt asking it to greet the user or begin the
   conversation. Include information about the user to have Live API
@@ -83,9 +83,9 @@ When implementing real-time audio, follow these best practices:
 
 *   **Chunk Size and Latency**: Send audio in chunks of 20ms to 40ms.
 *   **Interruption Handling**: When the user speaks while the model is replying,
-  the server sends a `server_content` message with `"interrupted": true`. You
-  must immediately discard your client-side audio buffer to prevent the agent
-  from continuing to talk over the user.
+    the server sends a `server_content` message with `"interrupted": true`. You
+    must immediately discard your client-side audio buffer to prevent the agent
+    from continuing to talk over the user.
 
 ## Context management  {% id="context-management" %}
 
@@ -108,26 +108,26 @@ Follow these guidelines to handle session lifecycle and ensure a reliable user
 experience:
 
 *   **Enable context window compression:** Audio tokens accumulate at
-  approximately 25 tokens per second. Without compression, audio-only sessions
-  are limited to 15 minutes and audio-video sessions to 2 minutes. Enable
-  [context window compression](/docs/live-api/session-management#context-window-compression)
-  to extend sessions to an unlimited duration.
+    approximately 25 tokens per second. Without compression, audio-only sessions
+    are limited to 15 minutes and audio-video sessions to 2 minutes. Enable
+    [context window compression](/docs/live-api/session-management#context-window-compression)
+    to extend sessions to an unlimited duration.
 *   **Implement session resumption:** The server may periodically reset the
-  WebSocket connection. Use
-  [session resumption](/docs/live-api/session-management#session-resumption)
-  to seamlessly reconnect without losing context. Retain the latest resumption
-  token from `SessionResumptionUpdate` messages and pass it as the handle when
-  reconnecting. Resumption tokens are valid for 2 hours after the last session
-  terminates.
+    WebSocket connection. Use
+    [session resumption](/docs/live-api/session-management#session-resumption)
+    to seamlessly reconnect without losing context. Retain the latest resumption
+    token from `SessionResumptionUpdate` messages and pass it as the handle when
+    reconnecting. Resumption tokens are valid for 2 hours after the last session
+    terminates.
 *   **Handle GoAway messages:** The server sends a
-  [GoAway](/docs/live-api/session-management#goaway-message) message
-  before terminating a connection. Listen for this message and use the
-  `timeLeft` field to gracefully wrap up or reconnect before the connection
-  closes.
+    [GoAway](/docs/live-api/session-management#goaway-message) message
+    before terminating a connection. Listen for this message and use the
+    `timeLeft` field to gracefully wrap up or reconnect before the connection
+    closes.
 *   **Handle generationComplete signals:** Use the
-  [`generationComplete`](/docs/live-api/session-management#generation-complete-message)
-  message to know when the model has finished generating a response, so your
-  application can update its UI or proceed with the next action.
+    [`generationComplete`](/docs/live-api/session-management#generation-complete-message)
+    message to know when the model has finished generating a response, so your
+    application can update its UI or proceed with the next action.
 
 For implementation details, see
 [Session management](/docs/live-api/session-management).
@@ -311,9 +311,9 @@ By setting a compression trigger (e.g., 25,000 tokens) and a sliding window (e.g
 When Proactive Audio Mode is enabled, input tokens are charged the entire time the Live API is listening, while output tokens are only charged when the API responds.
 
 *   **Note for Gemini 3.8 and 3.1:** Proactive Audio Mode is supported on
-  `gemini-3.8-live` and `gemini-3.8-live-extended-thinking`. It is not
-  supported on `gemini-3.1-flash-live-preview`; for that model, you are only
-  billed for audio when actively streaming input.
+    `gemini-3.8-live` and `gemini-3.8-live-extended-thinking`. It is not
+    supported on `gemini-3.1-flash-live-preview`; for that model, you are only
+    billed for audio when actively streaming input.
 
 For detailed pricing information, see the [Gemini API pricing page](/docs/pricing).
 

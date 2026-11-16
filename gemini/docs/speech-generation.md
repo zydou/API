@@ -357,13 +357,13 @@ control delivery without having stage directions read aloud, split your
 instructions by scope:
 
 *   **Sustained turn-level delivery (`speech_metadata.style`):** Put emotions,
-  delivery style, prosody, pacing, and volume that apply across an entire turn
-  in the `style` field (for example, `"style": "whispered urgently"`,
-  `"style": "out of breath"`, or `"style": "warm and enthusiastic"`).
+    delivery style, prosody, pacing, and volume that apply across an entire turn
+    in the `style` field (for example, `"style": "whispered urgently"`,
+    `"style": "out of breath"`, or `"style": "warm and enthusiastic"`).
 *   **Point-in-time events (inline tags):** Place momentary non-speech vocal
-  bursts or pauses directly inside the transcript using angle brackets (for
-  example, `"Wait... <short pause> did you hear that? <sigh>"` or
-  `"Excuse me <cough> as I was saying..."`).
+    bursts or pauses directly inside the transcript using angle brackets (for
+    example, `"Wait... <short pause> did you hear that? <sigh>"` or
+    `"Excuse me <cough> as I was saying..."`).
 
 See the [Prompting guide](/docs/speech-generation#prompting-guide) for
 comprehensive best practices.
@@ -652,13 +652,13 @@ Gemini 3.8 TTS models use different default audio formats depending on whether
 the request is unary or streaming:
 
 *   **Unary requests (`stream=False`):** Return complete **WAV (`audio/wav`)**
-  audio with a RIFF header (24 kHz, mono, 16-bit signed little-endian PCM).
-  You can write the decoded base64 bytes directly to a `.wav` file without
-  manually adding a WAV container.
+    audio with a RIFF header (24 kHz, mono, 16-bit signed little-endian PCM).
+    You can write the decoded base64 bytes directly to a `.wav` file without
+    manually adding a WAV container.
 *   **Streaming requests (`stream=True`):** Return **headerless raw Linear PCM
-  (`audio/l16`)** chunks (24 kHz, mono, 16-bit signed little-endian PCM) by
-  default so chunks can be streamed or concatenated continuously without
-  container headers on each chunk.
+    (`audio/l16`)** chunks (24 kHz, mono, 16-bit signed little-endian PCM) by
+    default so chunks can be streamed or concatenated continuously without
+    container headers on each chunk.
 
 You can override the output audio encoding and sample rate in `response_format`:
 
@@ -798,25 +798,25 @@ Gemini 3.8 TTS supports five ways to select or create voices:
 
 1.  **Prebuilt studio voices:** 30 curated voices listed in the following table.
 2.  **Extended Voice Library:** Hundreds of additional voices across languages,
-  accents, and character archetypes accessible using `client.voices.list()`
-  (`GET /v1beta/voices`).
+    accents, and character archetypes accessible using `client.voices.list()`
+    (`GET /v1beta/voices`).
 3.  **[Voice design](/docs/voice-design):** Generate a custom vocal persona from
-  a natural-language description in
-  [Google AI Studio](https://aistudio.google.com/generate-speech) or using
-  `POST /v1beta/voices` (`type="prompted"`, which returns a persistent
-  `voice_...` ID and a `sample_audio` WAV preview in `CreateVoice` and
-  `GetVoice`).
+    a natural-language description in
+    [Google AI Studio](https://aistudio.google.com/generate-speech) or using
+    `POST /v1beta/voices` (`type="prompted"`, which returns a persistent
+    `voice_...` ID and a `sample_audio` WAV preview in `CreateVoice` and
+    `GetVoice`).
 4.  **[Voice replication](/docs/voice-replication):** Replicate a speaker's
-  voice from reference and consent audio in
-  [Google AI Studio](https://aistudio.google.com/generate-speech) or using
-  `POST /v1beta/voices` (`type="replicated"`, persistent `store=True` by
-  default or optional stateless `store=False`).
+    voice from reference and consent audio in
+    [Google AI Studio](https://aistudio.google.com/generate-speech) or using
+    `POST /v1beta/voices` (`type="replicated"`, persistent `store=True` by
+    default or optional stateless `store=False`).
 5.  **[Voice remixing](/docs/voice-remixing):** Modify a prebuilt or designed
-  `base_voice` using natural-language instructions in
-  [Google AI Studio](https://aistudio.google.com/generate-speech) or using
-  `POST /v1beta/voices` (`type="prompted"`, `prompted.base_voice`, which
-  stores a new independent `voice_...` resource and returns a `sample_audio`
-  WAV preview).
+    `base_voice` using natural-language instructions in
+    [Google AI Studio](https://aistudio.google.com/generate-speech) or using
+    `POST /v1beta/voices` (`type="prompted"`, `prompted.base_voice`, which
+    stores a new independent `voice_...` resource and returns a `sample_audio`
+    WAV preview).
 
 ### Custom voice limits and TTL  {% id="custom-voice-limits" %}
 
@@ -1148,17 +1148,17 @@ Both Gemini 3.8 TTS models share the exact same API schema and prompting format,
 allowing you to switch between them with a single parameter change:
 
 *   **Use [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
-  (`gemini-3.8-flash-tts`)** when maximum acoustic fidelity, nuanced acting,
-  and expressive control are top priority. It is ideal for studio-grade
-  creative work, complex multi-speaker dialogue, heavy vocal-burst tags,
-  difficult pronunciations, regional or minority dialects, and long-form
-  narrations requiring rock-solid voice and room-tone stability.
+    (`gemini-3.8-flash-tts`)** when maximum acoustic fidelity, nuanced acting,
+    and expressive control are top priority. It is ideal for studio-grade
+    creative work, complex multi-speaker dialogue, heavy vocal-burst tags,
+    difficult pronunciations, regional or minority dialects, and long-form
+    narrations requiring rock-solid voice and room-tone stability.
 *   **Use [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
-  (`gemini-3.8-flash-lite-tts`)** as your fast, cost-efficient workhorse
-  replacement for `gemini-3.1-flash-tts-preview`. It is optimized for
-  high-volume bulk production, conversational voice agent cascades, read-aloud
-  features, reliable voice replication, and everyday single-speaker speech
-  across major languages.
+    (`gemini-3.8-flash-lite-tts`)** as your fast, cost-efficient workhorse
+    replacement for `gemini-3.1-flash-tts-preview`. It is optimized for
+    high-volume bulk production, conversational voice agent cascades, read-aloud
+    features, reliable voice replication, and everyday single-speaker speech
+    across major languages.
 
 ### Migration guide  {% id="migration" %}
 
@@ -1167,32 +1167,32 @@ When upgrading from earlier preview models (`gemini-3.1-flash-tts-preview` or
 `gemini-3.8-flash-lite-tts`), review these five key changes:
 
 1.  **Separate style from transcript:** Move sustained acting, tone, prosody,
-  and pacing instructions (such as `"whispering"`, `"out of breath"`, or
-  `"speaking slowly"`) out of plain text and into `speech_metadata.style`.
-  Keep `text` strictly as the verbatim transcript plus inline vocal tags.
+    and pacing instructions (such as `"whispering"`, `"out of breath"`, or
+    `"speaking slowly"`) out of plain text and into `speech_metadata.style`.
+    Keep `text` strictly as the verbatim transcript plus inline vocal tags.
 2.  **Design personas upfront with Voice design:** Replace multi-paragraph
-  `"Audio Profile"` or `"Director's Notes"` blocks with a custom voice created
-  in [Voice design](/docs/voice-design), then carry that `voice_...` ID
-  through your TTS requests with minimal or empty `style` strings.
+    `"Audio Profile"` or `"Director's Notes"` blocks with a custom voice created
+    in [Voice design](/docs/voice-design), then carry that `voice_...` ID
+    through your TTS requests with minimal or empty `style` strings.
 3.  **Use structured dialogue turns:** For multi-speaker dialogue, pass one
-  `content` item per speaker turn with `speech_metadata.speaker` instead of
-  embedding `Speaker: ...` prefixes inside a single text block.
+    `content` item per speaker turn with `speech_metadata.speaker` instead of
+    embedding `Speaker: ...` prefixes inside a single text block.
 4.  **Use angle brackets for inline vocal tags:** Use angle brackets (`<laugh>`,
-  `<sigh>`, `<cough>`, `<breath>`, `<short pause>`) for point-in-time human
-  vocalizations and pauses. Avoid non-vocal sound-effect tags (such as
-  applause or thuds).
+    `<sigh>`, `<cough>`, `<breath>`, `<short pause>`) for point-in-time human
+    vocalizations and pauses. Avoid non-vocal sound-effect tags (such as
+    applause or thuds).
 5.  **Account for default WAV (`audio/wav`) output on unary requests:** Unlike
-  `gemini-3.1-flash-tts-preview` (which returned headerless raw PCM
-  `audio/l16` by default), Gemini 3.8 TTS models return complete **WAV
-  (`audio/wav`)** audio with a RIFF header (24 kHz, mono, 16-bit PCM) on unary
-  requests. You can write decoded audio bytes directly to a `.wav` file
-  without manually wrapping them with Python's `wave` module or Node's `wav`
-  package. If your existing pipeline expects headerless raw PCM, mu-law, or
-  A-law audio, explicitly set `response_format.mime_type` to `"audio/l16"`,
-  `"audio/mulaw"`, or `"audio/alaw"` (for example, `{"response_format":
-{"type": "audio", "mime_type": "audio/l16"}}` in the Interactions API, or
-  `AUDIO_L16` in `generateContent`; see
-  [Audio output formats](/docs/speech-generation#audio-output-formats)).
+    `gemini-3.1-flash-tts-preview` (which returned headerless raw PCM
+    `audio/l16` by default), Gemini 3.8 TTS models return complete **WAV
+    (`audio/wav`)** audio with a RIFF header (24 kHz, mono, 16-bit PCM) on unary
+    requests. You can write decoded audio bytes directly to a `.wav` file
+    without manually wrapping them with Python's `wave` module or Node's `wav`
+    package. If your existing pipeline expects headerless raw PCM, mu-law, or
+    A-law audio, explicitly set `response_format.mime_type` to `"audio/l16"`,
+    `"audio/mulaw"`, or `"audio/alaw"` (for example, `{"response_format":
+    {"type": "audio", "mime_type": "audio/l16"}}` in the Interactions API, or
+    `AUDIO_L16` in `generateContent`; see
+    [Audio output formats](/docs/speech-generation#audio-output-formats)).
 
 ## Prompting guide  {% id="prompting-guide" %}
 
@@ -1206,17 +1206,17 @@ text, Gemini 3.8 TTS separates sustained turn-level directions
 Split your performance instructions by scope:
 
 *   **Turn-level delivery (`speech_metadata.style`):** Put sustained delivery
-  attributes—such as emotion, prosody, overall pace, or delivery style (like
-  `"whispering"`, `"out of breath"`, `"muttering"`, or `"sarcastic"`)—into the
-  `style` field of `speech_metadata`. To create a stable character and
-  performance across turns, design the persona upfront in
-  [Voice design](/docs/voice-design) and use `style` only for optional
-  turn-level tweaks.
+    attributes—such as emotion, prosody, overall pace, or delivery style (like
+    `"whispering"`, `"out of breath"`, `"muttering"`, or `"sarcastic"`)—into the
+    `style` field of `speech_metadata`. To create a stable character and
+    performance across turns, design the persona upfront in
+    [Voice design](/docs/voice-design) and use `style` only for optional
+    turn-level tweaks.
 *   **Point-in-time events (inline tags):** Put momentary non-speech vocal
-  bursts, breaths, or pauses inline inside the transcript using angle brackets
-  (`<cough>`, `<breath>`, `<sigh>`, `<short pause>`). Use angle brackets
-  (`<...>`) for highest audio quality, and stick to human vocalizations rather
-  than non-vocal sound effects.
+    bursts, breaths, or pauses inline inside the transcript using angle brackets
+    (`<cough>`, `<breath>`, `<sigh>`, `<short pause>`). Use angle brackets
+    (`<...>`) for highest audio quality, and stick to human vocalizations rather
+    than non-vocal sound effects.
 
 | Scope | Where to place | Examples |
 | :--- | :--- | :--- |
@@ -1227,19 +1227,19 @@ Split your performance instructions by scope:
 
 You can control rhythm and silence at three levels of granularity:
 
-*     **Punctuation and ellipses:** Use commas, dashes (`--`), and ellipses
-  (`...`) for natural conversational hesitation.
+*   **Punctuation and ellipses:** Use commas, dashes (`--`), and ellipses
+    (`...`) for natural conversational hesitation.
 
-*     **Inline pause tags:** Insert `<short pause>` or `<long pause>` at exact
-  points in the script where a speaker should pause:
+*   **Inline pause tags:** Insert `<short pause>` or `<long pause>` at exact
+    points in the script where a speaker should pause:
 
-  ```text
-  Hold on, let me think... <short pause> Alright, I've got it.
-  ```
+    ```text
+    Hold on, let me think... <short pause> Alright, I've got it.
+    ```
 
-*     **Turn-level pace:** Set `"style": "speaking rapidly"` or `"style":
-"speaking slowly"` in `speech_metadata` to control the speaking rate across
-  the whole turn.
+*   **Turn-level pace:** Set `"style": "speaking rapidly"` or `"style":
+    "speaking slowly"` in `speech_metadata` to control the speaking rate across
+    the whole turn.
 
 
 ### Prosody and pitch  {% id="prosody-and-pitch" %}
@@ -1339,20 +1339,22 @@ In multi-speaker dialogue, wrap listener reactions in pipe characters
 overlapping speech without breaking into a separate turn per reaction.
 
 *   **Short backchannel exchanges:** Layer brief listener reactions (`|oh hmm|`,
-  `|oh really?|`, `|absolutely|`) inside the active speaker's turn:  *   **Turn 1 (Speaker A):** `"So the launch is Thursday |oh hmm| Are we
-actually ready?"`
-  *   **Turn 2 (Speaker B):** `"Ready enough |oh really?| The last blocker
-cleared this morning."`
-  *   **Turn 3 (Speaker A):** `"Then let's ship it |absolutely| and watch the
-dashboards."`
+    `|oh really?|`, `|absolutely|`) inside the active speaker's turn:
+    *   **Turn 1 (Speaker A):** `"So the launch is Thursday |oh hmm| Are we
+        actually ready?"`
+    *   **Turn 2 (Speaker B):** `"Ready enough |oh really?| The last blocker
+        cleared this morning."`
+    *   **Turn 3 (Speaker A):** `"Then let's ship it |absolutely| and watch the
+        dashboards."`
 
 *   **Overlapping and interleaved speech:** Use multiple pipe segments to
-  simulate simultaneous or interleaved speech between two speakers (works best
-  with `gemini-3.8-flash-tts`):  *   **Simultaneous countdown/chorus:** `"Let's surprise him on three |ok|
-ready?"` followed by `"one. two. three. |happy| happy |birthday|
-birthday!"`
-  *   **Full speaker overlap:** `"Hello |oh| there |my| it |goodness| must
-|gracious| be |would| almost |you| time |look| for |at that| dinner"`
+    simulate simultaneous or interleaved speech between two speakers (works best
+    with `gemini-3.8-flash-tts`):
+    *   **Simultaneous countdown/chorus:** `"Let's surprise him on three |ok|
+        ready?"` followed by `"one. two. three. |happy| happy |birthday|
+        birthday!"`
+    *   **Full speaker overlap:** `"Hello |oh| there |my| it |goodness| must
+        |gracious| be |would| almost |you| time |look| for |at that| dinner"`
 
 
 ### Consistency across generations and what to avoid  {% id="consistency-and-what-to-avoid" %}
@@ -1360,38 +1362,38 @@ birthday!"`
 Follow these guidelines to keep vocal identity stable across turns:
 
 *   **Design personas upfront in Voice design instead of long style blocks:**
-  Long-form `"Audio Profile"` paragraphs and multi-bullet `"Director's Notes"`
-  carried over from earlier models are the most common cause of voice drift.
-  Use that same creative intuition upfront in
-  [Voice design](/docs/voice-design) to generate a persistent custom
-  `voice_...` persona, then carry that voice ID through your TTS calls.
+    Long-form `"Audio Profile"` paragraphs and multi-bullet `"Director's Notes"`
+    carried over from earlier models are the most common cause of voice drift.
+    Use that same creative intuition upfront in
+    [Voice design](/docs/voice-design) to generate a persistent custom
+    `voice_...` persona, then carry that voice ID through your TTS calls.
 *   **Rely on the voice reference for stability (omit meta-instructions):**
-  Gemini 3.8 TTS models are trained to anchor on the audio reference first. Do
-  not include instructions telling the model to hold the voice steady (such as
-  `"do not switch speaker identity"` or `"maintain identical timbre"`)—extra
-  prompt text increases drift. Drop unnecessary style instructions and let the
-  model vary naturally around the stable point provided by the voice
-  reference.
+    Gemini 3.8 TTS models are trained to anchor on the audio reference first. Do
+    not include instructions telling the model to hold the voice steady (such as
+    `"do not switch speaker identity"` or `"maintain identical timbre"`)—extra
+    prompt text increases drift. Drop unnecessary style instructions and let the
+    model vary naturally around the stable point provided by the voice
+    reference.
 *   **Do not try to change immutable speaker traits in `style`:** Avoid putting
-  age, gender, names, or permanent accent changes in `speech_metadata.style`.
-  Instead, pick a regional voice from the Extended Voice Library or create one
-  with [Voice design](/docs/voice-design).
+    age, gender, names, or permanent accent changes in `speech_metadata.style`.
+    Instead, pick a regional voice from the Extended Voice Library or create one
+    with [Voice design](/docs/voice-design).
 
 ### Recommended workflow  {% id="recommended-workflow" %}
 
 1.  **Build the character once:** Create your character in
-  [Voice design](/docs/voice-design) or select a regional voice from the
-  Extended Voice Library that matches your target language and persona.
+    [Voice design](/docs/voice-design) or select a regional voice from the
+    Extended Voice Library that matches your target language and persona.
 2.  **Write natural spoken transcripts with disfluencies:** For maximum
-  naturalness, write the `text` as a real spoken transcript—including natural
-  conversational disfluencies and hesitations (for example, `"Oh uh yeah I
-think... hm, so that's interesting"`).
+    naturalness, write the `text` as a real spoken transcript—including natural
+    conversational disfluencies and hesitations (for example, `"Oh uh yeah I
+    think... hm, so that's interesting"`).
 3.  **Test plain TTS first:** Synthesize your transcript with an empty `style`
-  field first—most requests need no `style` instruction at all.
+    field first—most requests need no `style` instruction at all.
 4.  **Add short `style` prompts only for tweaks:** Add a concise `style` string
-  (such as `"casual, friendly"` or `"muttering, then reassuring"`) only for
-  turns that need a specific delivery adjustment, and reuse that exact short
-  string across turns when you want a consistent baseline.
+    (such as `"casual, friendly"` or `"muttering, then reassuring"`) only for
+    turns that need a specific delivery adjustment, and reuse that exact short
+    string across turns when you want a consistent baseline.
 
 ### Multi-turn dialogue and voice agents  {% id="multi-turn-and-voice-agents" %}
 
@@ -1399,43 +1401,44 @@ When building real-time conversational voice agents or multi-turn applications:
 
 *   Make **one TTS call per turn** as LLM text chunks arrive.
 *   Let the configured `voice` (prebuilt, designed `voice_...`, or replicated
-  `voice_...` / `voicekey_...`) carry the speaker's identity across
-  turns—never re-send a long character persona on each turn.
+    `voice_...` / `voicekey_...`) carry the speaker's identity across
+    turns—never re-send a long character persona on each turn.
 *   Leave the per-turn `style` field empty, or send one short constant string
-  (such as `"casual, friendly"`) for the whole conversation.
+    (such as `"casual, friendly"`) for the whole conversation.
 *   Split long agent responses into shorter turns rather than reaching for
-  stronger style prompts.
+    stronger style prompts.
 
 ## Limitations  {% id="limitations" %}
 
 *   TTS models accept text-only inputs and generate audio-only outputs.
 *   Single-request multi-speaker generation (`speech_config.speakers`) supports
-  up to 2 speakers using prebuilt voices. To combine custom designed
-  (`voice_...`) or replicated (`voice_...` / `voicekey_...`) voices in
-  multi-character dialogue, synthesize each speaker's turn individually.
-  Because unary requests return `audio/wav` with a 44-byte RIFF header by
-  default, request raw PCM (`{"type": "audio", "mime_type": "audio/l16"}`) or
-  strip the WAV header from each turn before concatenating the 24kHz PCM
-  audio frames.
-*   **Custom voice storage limits and TTL:**  *   **Stateful voices (`store=True`, prompted or replicated):** Maximum of
-    **200 voices per project** with a **1-year TTL** (time-to-live).
-  *   **Stateless voice keys (`store=False`, `voicekey_...`):** **7-day TTL**
-    (time-to-live).
+    up to 2 speakers using prebuilt voices. To combine custom designed
+    (`voice_...`) or replicated (`voice_...` / `voicekey_...`) voices in
+    multi-character dialogue, synthesize each speaker's turn individually.
+    Because unary requests return `audio/wav` with a 44-byte RIFF header by
+    default, request raw PCM (`{"type": "audio", "mime_type": "audio/l16"}`) or
+    strip the WAV header from each turn before concatenating the 24kHz PCM
+    audio frames.
+*   **Custom voice storage limits and TTL:**
+    *   **Stateful voices (`store=True`, prompted or replicated):** Maximum of
+        **200 voices per project** with a **1-year TTL** (time-to-live).
+    *   **Stateless voice keys (`store=False`, `voicekey_...`):** **7-day TTL**
+        (time-to-live).
 
 *   Review the [Supported languages](/docs/speech-generation#languages) section
-  for language coverage.
+    for language coverage.
 
 ## What's next  {% id="whats-next" %}
 
 *   Create custom vocal personas from natural language with
-  [Voice design](/docs/voice-design).
+    [Voice design](/docs/voice-design).
 *   Replicate an existing speaker's voice in
-  [Voice replication](/docs/voice-replication).
+    [Voice replication](/docs/voice-replication).
 *   Edit and refine prebuilt or custom voices with
-  [Voice remixing](/docs/voice-remixing).
+    [Voice remixing](/docs/voice-remixing).
 *   Compare model specifications on the
-  [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) and
-  [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) model
-  pages.
+    [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) and
+    [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) model
+    pages.
 *   Explore interactive bidirectional audio with the [Live API](/docs/live-api).
 

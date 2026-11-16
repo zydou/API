@@ -20,13 +20,13 @@ executes code, manages files, and browses the web autonomously.
 
 ## Available managed agents  {% id="managed-agents" %}
 
-*   **[Antigravity agent](/docs/antigravity-agent)**: General-purpose
+* **[Antigravity agent](/docs/antigravity-agent)**: General-purpose
   managed agent built with Gemini 4 Hydrogen. Runs code, manages files, and
   searches the web inside a secure Linux sandbox hosted by Google. You can
   extend it with your own instructions, skills, and data to
   [build a custom agent](/docs/custom-agents).
 
-*   **[Deep Research](/docs/deep-research)**: Autonomous research agent
+* **[Deep Research](/docs/deep-research)**: Autonomous research agent
   that plans, executes, and synthesizes multi-step research tasks for use
   cases like market analysis, due diligence, and literature reviews.
 
@@ -93,27 +93,27 @@ Managed agents use a [pay-as-you-go model](/docs/pricing#pricing-for-agents) bas
 
 You can also build agents with Gemini using these frameworks and SDKs:
 
-*   [**LangChain / LangGraph**](/docs/langgraph-example): Build
+* [**LangChain / LangGraph**](/docs/langgraph-example): Build
   stateful, complex application flows and multi-agent systems using graph
   structures.
 
-*   [**LlamaIndex**](/docs/llama-index): Connect Gemini agents to
+* [**LlamaIndex**](/docs/llama-index): Connect Gemini agents to
   your private data for RAG-enhanced workflows.
 
-*   [**CrewAI**](/docs/crewai-example): Orchestrate collaborative,
+* [**CrewAI**](/docs/crewai-example): Orchestrate collaborative,
   role-playing autonomous AI agents.
 
-*   [**Vercel AI SDK**](/docs/vercel-ai-sdk-example): Build
+* [**Vercel AI SDK**](/docs/vercel-ai-sdk-example): Build
   AI-powered user interfaces and agents in JavaScript/TypeScript.
 
-*   [**Google ADK**](https://google.github.io/adk-docs/get-started/python/): An
+* [**Google ADK**](https://google.github.io/adk-docs/get-started/python/): An
   open-source framework for building and orchestrating interoperable AI
   agents.
 
-*     [**Genkit**](https://genkit.dev): Build full-stack AI apps and agents in
-  TypeScript, Go, Python, and Dart.
+*   [**Genkit**](https://genkit.dev): Build full-stack AI apps and agents in
+    TypeScript, Go, Python, and Dart.
 
-*   [**Antigravity SDK**](https://antigravity.google/product/antigravity-sdk): Build
+* [**Antigravity SDK**](https://antigravity.google/product/antigravity-sdk): Build
   autonomous AI agents using the same tools, agent loop, and context
   management that power Google Antigravity, programmable in Python.
 

@@ -32,10 +32,10 @@ Here's how ephemeral tokens work at a high level:
 
 1.  Your client (e.g. web app) authenticates with your backend.
 2.  Your backend requests an ephemeral token from Gemini API's provisioning
-  service.
+    service.
 3.  Gemini API issues a short-lived token.
 4.  Your backend sends the token to the client for WebSocket connections to Live
-  API. You can do this by swapping your API key with an ephemeral token.
+    API. You can do this by swapping your API key with an ephemeral token.
 5.  The client then uses the token as if it were an API key.
 
 ![](https://www.gstatic.com/cloud-cms/e24bc6220f8251c4ac104a19e823e452.png)
@@ -257,9 +257,9 @@ See [Get started with Live API](/docs/live-api) for more examples.
 *   Set a short expiration duration using the `expire_time` parameter.
 *   Tokens expire, requiring re-initiation of the provisioning process.
 *   Verify secure authentication for your own backend. Ephemeral tokens will
-  only be as secure as your backend authentication method.
+    only be as secure as your backend authentication method.
 *   Generally, avoid using ephemeral tokens for backend-to-Gemini connections,
-  as this path is typically considered secure.
+    as this path is typically considered secure.
 
 ## Limitations  {% id="limitations" %}
 
@@ -268,5 +268,5 @@ Ephemeral tokens are only compatible with [Live API](/docs/live-api) at this tim
 ## What's next  {% id="whats-next" %}
 
 *   Read the Live API [reference](/api-reference/live#ephemeral-auth-tokens)
-  on ephemeral tokens for more information.
+    on ephemeral tokens for more information.
 

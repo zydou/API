@@ -159,17 +159,17 @@ the request.
 
 ### Key benefits  {% id="benefits" %}
 
-*   **Low latency**: Designed for second response times for interactive,
+* **Low latency**: Designed for second response times for interactive,
   user-facing AI tools.
 
-*   **High reliability**: Traffic is treated with the highest criticality and is
+* **High reliability**: Traffic is treated with the highest criticality and is
   strictly non-sheddable.
 
-*   **Graceful degradation**: Traffic spikes exceeding dynamic limits are
+* **Graceful degradation**: Traffic spikes exceeding dynamic limits are
   automatically downgraded to the Standard tier for processing instead of failing,
   preventing service outages.
 
-*   **Low friction**: Uses the same synchronous `create` method as the
+* **Low friction**: Uses the same synchronous `create` method as the
   standard and Flex tiers.
 
 
@@ -178,13 +178,13 @@ the request.
 Priority processing is ideal for business-critical workflows where performance
 and reliability are paramount.
 
-*   **Interactive AI applications**: Customer service chatbots and copilots where
+* **Interactive AI applications**: Customer service chatbots and copilots where
   users pay a premium and expect fast, consistent responses.
 
-*   **Real-time decision engines**: Systems requiring highly reliable, low-latency
+* **Real-time decision engines**: Systems requiring highly reliable, low-latency
   outcomes, such as live ticket triaging or fraud detection.
 
-*   **Premium customer features**: Developers who need to guarantee higher service
+* **Premium customer features**: Developers who need to guarantee higher service
   level objectives (SLOs) for paying customers.
 
 
@@ -203,11 +203,11 @@ rate, not the Priority premium rate.
 
 ### Client responsibility  {% id="client" %}
 
-*   **Response monitoring**: Developers should monitor the `x-gemini-service-tier`
+* **Response monitoring**: Developers should monitor the `x-gemini-service-tier`
   header in the API response to detect if requests are being frequently
   downgraded to `standard`.
 
-*   **Retries**: Clients must implement retry logic/exponential backoff for
+* **Retries**: Clients must implement retry logic/exponential backoff for
   standard errors, such as `DEADLINE_EXCEEDED`.
 
 

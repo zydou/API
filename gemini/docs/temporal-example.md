@@ -23,12 +23,12 @@ tool calls are incorrectly repeated.
 The architecture consists of three parts:
 
 *   **Workflow:** A single `generate_content` call. The Gemini SDK's automatic
-  function calling (AFC) loop runs *inside* the Workflow, and Temporal makes
-  every step of it durable.
+    function calling (AFC) loop runs *inside* the Workflow, and Temporal makes
+    every step of it durable.
 *   **Activities:** Individual units of work that Temporal makes durable. The
-  Gemini API calls become Activities automatically.
+    Gemini API calls become Activities automatically.
 *   **Worker:** The process that executes the Workflows and Activities, and the
-  only place your API key lives.
+    only place your API key lives.
 
 In this example, you will place all three of these pieces in a single file
 (`durable_agent_worker.py`). In a real-world implementation, you would separate
@@ -40,12 +40,12 @@ prompts to the agent with the Temporal CLI, so there is no client code to write.
 To complete this guide, you'll need:
 
 *   A Gemini API key. You can create one for free in
-  [Google AI Studio](https://aistudio.google.com/apikey).
+    [Google AI Studio](https://aistudio.google.com/apikey).
 *   [Python](https://www.python.org/downloads/) version 3.10 or later.
 *   [uv](https://docs.astral.sh/uv/getting-started/installation/) for dependency
-  management.
+    management.
 *   The [Temporal CLI](https://docs.temporal.io/cli) for running a local
-  development server and starting Workflows.
+    development server and starting Workflows.
 
 ## Setup  {% id="setup" %}
 
@@ -251,13 +251,13 @@ class AgentWorkflow:
 A few things to note:
 
 *   Construct `TemporalAsyncClient` **inside** the Workflow. It carries no
-  credentials; it only knows how to turn API calls into Activity invocations.
+    credentials; it only knows how to turn API calls into Activity invocations.
 *   `activity_config` must set `start_to_close_timeout` or
-  `schedule_to_close_timeout`. Temporal requires a timeout and there is no
-  default for tool Activities.
+    `schedule_to_close_timeout`. Temporal requires a timeout and there is no
+    default for tool Activities.
 *   The Gemini API Activities default to a 60-second `start_to_close_timeout`.
-  Override it with `TemporalAsyncClient(activity_config=...)` if your model
-  calls need longer.
+    Override it with `TemporalAsyncClient(activity_config=...)` if your model
+    calls need longer.
 
 The agent is fully durable. If the worker crashes after several turns, Temporal
 picks up exactly where it left off without re-invoking already executed LLM
@@ -353,10 +353,10 @@ if __name__ == "__main__":
 The plugin removes three pieces of boilerplate you would otherwise need here:
 
 *   No `data_converter=pydantic_data_converter`—the plugin installs the Pydantic
-  payload converter itself.
+    payload converter itself.
 *   No `activity_executor=ThreadPoolExecutor`—every Activity is async.
 *   No Gemini Activities in the `activities` list—the plugin registers them.
-  You only register your own tools.
+    You only register your own tools.
 
 ## Run the agent  {% id="run-agent" %}
 
@@ -433,24 +433,24 @@ In this test, you'll temporarily disable your computer's internet connection,
 submit a Workflow, watch Temporal automatically retry, and then restore the
 network to see it recover.
 
-1.    Disconnect your machine from the internet (for example, turn off your
-  Wi-Fi).
+1.  Disconnect your machine from the internet (for example, turn off your
+    Wi-Fi).
 
-2.    Submit a Workflow:
+2.  Submit a Workflow:
 
-  ```posix-terminal
-  temporal workflow execute --type AgentWorkflow --task-queue gemini-agent \
-      --input '"tell me a joke"'
-  ```
+    ```posix-terminal
+    temporal workflow execute --type AgentWorkflow --task-queue gemini-agent \
+        --input '"tell me a joke"'
+    ```
 
-3.    Check the Temporal UI (`http://localhost:8233`). You will see the Gemini API
-  Activity failing and Temporal automatically managing the retries in the
-  background.
+3.  Check the Temporal UI (`http://localhost:8233`). You will see the Gemini API
+    Activity failing and Temporal automatically managing the retries in the
+    background.
 
-4.    Reconnect to the internet.
+4.  Reconnect to the internet.
 
-5.    The next automated retry will successfully reach the Gemini API, and your
-  terminal will print the final result.
+5.  The next automated retry will successfully reach the Gemini API, and your
+    terminal will print the final result.
 
 
 ### Surviving a worker crash  {% id="worker-crash" %}
@@ -459,38 +459,38 @@ In this test, you kill the worker mid-execution and restart it. Temporal replays
 the Workflow history (event sourcing) and resumes from the last completed
 Activity—already-completed LLM invocations and tool calls are not repeated.
 
-1.    To give yourself time to kill the worker, open `durable_agent_worker.py` and
-  uncomment the durable timer in `AgentWorkflow.run`:
+1.  To give yourself time to kill the worker, open `durable_agent_worker.py` and
+    uncomment the durable timer in `AgentWorkflow.run`:
 
-  ```python
-  await workflow.sleep(timedelta(seconds=10))
-  ```
+    ```python
+    await workflow.sleep(timedelta(seconds=10))
+    ```
 
-  `workflow.sleep` is a Temporal timer, not a local one. It is recorded in
-  history and survives the restart, which is what makes this test reliable.
+    `workflow.sleep` is a Temporal timer, not a local one. It is recorded in
+    history and survives the restart, which is what makes this test reliable.
 
-2.    Restart the worker:
+2.  Restart the worker:
 
-  ```posix-terminal
-  uv run durable_agent_worker.py
-  ```
+    ```posix-terminal
+    uv run durable_agent_worker.py
+    ```
 
-3.    Submit a query that triggers several tools:
+3.  Submit a query that triggers several tools:
 
-  ```posix-terminal
-  temporal workflow execute --type AgentWorkflow --task-queue gemini-agent \
-      --input '"are there any weather alerts where I am?"'
-  ```
+    ```posix-terminal
+    temporal workflow execute --type AgentWorkflow --task-queue gemini-agent \
+        --input '"are there any weather alerts where I am?"'
+    ```
 
-4.    Once the tool calls have completed and the timer is running, kill the worker
-  process (`Ctrl-C` in the worker terminal, or `kill %1` if running in the
-  background).
+4.  Once the tool calls have completed and the timer is running, kill the worker
+    process (`Ctrl-C` in the worker terminal, or `kill %1` if running in the
+    background).
 
-5.    Restart the worker:
+5.  Restart the worker:
 
-  ```posix-terminal
-  uv run durable_agent_worker.py
-  ```
+    ```posix-terminal
+    uv run durable_agent_worker.py
+    ```
 
 
 Temporal replays the Workflow history. The LLM calls and tool invocations that
@@ -505,16 +505,16 @@ The integration supports more than this tutorial covers. See the
 for details:
 
 *   **Streaming.** Use `generate_content_stream` as usual. To let an external
-  consumer (a chat UI) observe chunks in real time while the Workflow runs
-  durably, set `TemporalAsyncClient(streaming_topic=...)` and host a
-  `WorkflowStream` in the Workflow.
+    consumer (a chat UI) observe chunks in real time while the Workflow runs
+    durably, set `TemporalAsyncClient(streaming_topic=...)` and host a
+    `WorkflowStream` in the Workflow.
 *   **MCP.** Register a client-side MCP server on the worker with
-  `GoogleGenAIPlugin(mcp_servers={...})` and reference it by name in the
-  Workflow with `TemporalMcpClientSession`. Tool discovery and calls run as
-  Activities against a pooled worker-side connection.
+    `GoogleGenAIPlugin(mcp_servers={...})` and reference it by name in the
+    Workflow with `TemporalMcpClientSession`. Tool discovery and calls run as
+    Activities against a pooled worker-side connection.
 *   **Vertex AI.** Pass `vertexai=True` to both the worker-side `genai.Client`
-  and the Workflow-side `TemporalAsyncClient`, setting `project` and
-  `location` explicitly on the Workflow side so replay stays deterministic.
+    and the Workflow-side `TemporalAsyncClient`, setting `project` and
+    `location` explicitly on the Workflow side so replay stays deterministic.
 
 ## Further resources  {% id="further-resources" %}
 

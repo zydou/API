@@ -14,11 +14,11 @@ service with a shareable URL.
 When you publish an app from AI Studio Build mode, requirements depend on the
 project tier you use:
 
-*   [**Google Cloud Starter Tier**](https://docs.cloud.google.com/docs/starter-tier):
+* [**Google Cloud Starter Tier**](https://docs.cloud.google.com/docs/starter-tier):
   Lets eligible accounts publish up to 2 full-stack apps without setting up a
   Google Cloud project or billing account.
 
-*   **Paid Google Cloud project**: Requires a Google Cloud project linked to your
+* **Paid Google Cloud project**: Requires a Google Cloud project linked to your
   AI Studio account with Cloud Billing enabled.
 
 
@@ -59,7 +59,7 @@ After building your app in Build mode, publish it with the Starter Tier:
 
 1. Click **Publish** in the top-right corner.
 2. Click **Get started** (if shown), then confirm your project and click
-  **Continue**.
+   **Continue**.
 3. Click **Continue with free URL** (if shown), then click **Publish your app**.
 
 After publishing finishes, AI Studio provides a public URL where anyone can open
@@ -94,10 +94,10 @@ for anyone to claim.
 To set an `ai.studio` subdomain when publishing:
 
 1. Open your app in Google AI Studio **Build** mode and click **Publish** in the
-  top-right corner.
+   top-right corner.
 2. Confirm your project and click **Continue** (if prompted). Expand **Free
-  .ai.studio URL** and enter your preferred subdomain, or keep the suggested
-  URL.
+   .ai.studio URL** and enter your preferred subdomain, or keep the suggested
+   URL.
 3. Click **Continue with free URL** (if shown), then click **Publish your app**.
 
 To move an `ai.studio` subdomain to another app, unpublish or delete the current
@@ -144,10 +144,10 @@ To delete an app in Google AI Studio:
 
 1. Open your [Apps page](https://aistudio.google.com/apps) in Google AI Studio.
 2. Hold the pointer over the app you want to delete and click the trash can icon
-  on the right.
+   on the right.
 3. Confirm deletion. If a
-  [custom domain](/docs/aistudio-custom-domains#manage-domain) is connected,
-  choose whether to cancel or keep your domain subscription first.
+   [custom domain](/docs/aistudio-custom-domains#manage-domain) is connected,
+   choose whether to cancel or keep your domain subscription first.
 
 ## What's next  {% id="whats-next" %}
 

@@ -26,12 +26,12 @@ With logging enabled, you can help us build AI systems that continue to be
 valuable for developers across various fields and use cases by choosing to
 contribute the following data for product improvements and model training:
 
-*   **Datasets:** Use the Logs and Datasets interface of Google AI Studio to
+* **Datasets:** Use the Logs and Datasets interface of Google AI Studio to
   choose logs (requests, responses, metadata etc.) of interest from
   supported Gemini API calls; contributed through inclusion in datasets, with the
   option to opt-out during dataset creation.
 
-*   **Feedback:** When reviewing logs, you can provide feedback; including thumbs
+* **Feedback:** When reviewing logs, you can provide feedback; including thumbs
   up and down ratings and any written comments you provide.
 
 
@@ -125,8 +125,8 @@ models are supported:
 **Data Use:**
 
 *   By enabling the Contributor Tier for a project, your data from participating
-  model use in your project will be used in accordance with our terms for
-  "[Unpaid Services](/docs/terms#unpaid-services)." Because your data will be
-  used to improve Google products and machine learning technologies, please
-  don't submit sensitive or personal information.
+    model use in your project will be used in accordance with our terms for
+    "[Unpaid Services](/docs/terms#unpaid-services)." Because your data will be
+    used to improve Google products and machine learning technologies, please
+    don't submit sensitive or personal information.
 

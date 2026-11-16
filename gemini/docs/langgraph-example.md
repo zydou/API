@@ -139,13 +139,13 @@ print(res)
 The last step before you can run your agent is to define your nodes and edges.
 In this example, you have two nodes and one edge.
 
--   `call_tool` node that executes your tool method. LangGraph has a prebuilt node
+- `call_tool` node that executes your tool method. LangGraph has a prebuilt node
   for this called
   [ToolNode](https://langchain-ai.github.io/langgraph/how-tos/tool-calling/).
 
--   `call_model` node that uses the `model_with_tools` to call the model.
+- `call_model` node that uses the `model_with_tools` to call the model.
 
--   `should_continue` edge that decides whether to call the tool or the model.
+- `should_continue` edge that decides whether to call the tool or the model.
 
 
 The number of nodes and edges is not fixed. You can add as many nodes and edges

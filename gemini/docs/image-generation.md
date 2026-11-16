@@ -16,30 +16,30 @@ iterate on visuals with unprecedented control.
 
 Nano Banana refers to the following models available in the Gemini API:
 
-*   **Nano Banana 2.1**: The [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1)
+* **Nano Banana 2.1**: The [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1)
   model (`gemini-nano-banana-2.1`). An update to Nano Banana 2, serving as the
   primary high-efficiency workhorse model for image generation and
   conversational editing. It maintains Flash-level speed and cost efficiency
   while delivering improved visual quality, text rendering, multi-turn
   consistency, and Google Search grounding across 1K, 2K, and 4K resolutions.
 
-*   **Nano Banana 2 Lite**: The [Gemini 3.1 Flash Lite Image](/docs/models/gemini-3.1-flash-lite-image)
+* **Nano Banana 2 Lite**: The [Gemini 3.1 Flash Lite Image](/docs/models/gemini-3.1-flash-lite-image)
   model (`gemini-3.1-flash-lite-image`). The fastest and cheapest Gemini image
   model, engineered for velocity and scale where speed and cost are primary
   constraints. Not optimized for multiple reference inputs or multi-turn
   sequential editing.
 
-*   **Nano Banana 2**: The [Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image)
+* **Nano Banana 2**: The [Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image)
   model (`gemini-3.1-flash-image`). The previous-generation high-efficiency
   workhorse model, optimized for speed, 4K generation, and multiple reference
   image consistency. Recommended for all new projects to use Nano Banana 2.1.
 
-*   **Nano Banana Pro**: The [Gemini 3 Pro Image](/docs/models/gemini-3-pro-image) model
+* **Nano Banana Pro**: The [Gemini 3 Pro Image](/docs/models/gemini-3-pro-image) model
   (`gemini-3-pro-image`). The premium choice for complex visual tasks,
   utilizing advanced reasoning ("Thinking") to follow complex instructions,
   maintain brand consistency, and render high-fidelity text.
 
-*   **Nano Banana**: The [Gemini 2.5 Flash Image](/docs/models/gemini-2.5-flash-image) model
+* **Nano Banana**: The [Gemini 2.5 Flash Image](/docs/models/gemini-2.5-flash-image) model
   (`gemini-2.5-flash-image`). The legacy model of the Nano Banana series. Recommended
   migration path is Nano Banana 2 Lite for higher quality, faster speeds,
   and lower pricing.
@@ -856,29 +856,29 @@ asset production.
 Designed to tackle the most challenging workflows through advanced reasoning,
 they excel at complex, multi-turn creation and modification tasks.
 
--   **High-resolution output**: Built-in generation capabilities for 1K, 2K, and 4K visuals.
+- **High-resolution output**: Built-in generation capabilities for 1K, 2K, and 4K visuals.
 
   - **Gemini 3.1 Flash Image** adds the smaller 512px (0.5K) resolution (not supported on Gemini Nano Banana 2.1).
 
--   **Advanced text rendering**: Capable of generating legible, stylized text for
+- **Advanced text rendering**: Capable of generating legible, stylized text for
   infographics, menus, diagrams, and marketing assets.
 
--   **Grounding with Google Search**: The model can use Google Search as a tool to
+- **Grounding with Google Search**: The model can use Google Search as a tool to
   verify facts and generate imagery based on real-time data (e.g., current
   weather maps, stock charts, recent events).
 
   - **Gemini Nano Banana 2.1 and Gemini 3.1 Flash Image** add the integration of Google Image Search
     Grounding alongside Web Search.
 
--   **Thinking mode**: The model utilizes a "thinking" process to reason through
+- **Thinking mode**: The model utilizes a "thinking" process to reason through
   complex prompts. It generates interim "thought images" (visible in the backend
   but not charged) to refine the composition before producing the final
   high-quality output.
 
--   **Up to 14 reference images**: Mix up to 14 reference images to
+- **Up to 14 reference images**: Mix up to 14 reference images to
   produce the final image.
 
--   **New aspect ratios**: Gemini Nano Banana 2.1 and Gemini 3.1 Flash Image add 1:4, 4:1, 1:8, and
+- **New aspect ratios**: Gemini Nano Banana 2.1 and Gemini 3.1 Flash Image add 1:4, 4:1, 1:8, and
   8:1 [aspect ratios](/docs/image-generation#aspect-ratios-and-image-size).
 
 
@@ -1408,10 +1408,10 @@ excluded from the response (see [Grounding with Google Image Search](/docs/image
 ![AI-generated five day weather chart for San Francisco](https://www.gstatic.com/cloud-cms/3444f386f283ac68b9d97cfe37c2f588.png)The response includes `google_search_call` and `google_search_result` steps,
 along with inline `url_citation` annotations on the text step:
 
--   **`google_search_result`**: Contains `search_suggestions`, an HTML snippet
+- **`google_search_result`**: Contains `search_suggestions`, an HTML snippet
   for rendering search suggestions in your UI.
 
--   **`url_citation` annotations**: Inline citations on the text step linking
+- **`url_citation` annotations**: Inline citations on the text step linking
   parts of the response to their web sources.
 
 
@@ -1583,10 +1583,10 @@ requirements are detailed in the
 For grounded responses using image search, the API returns inline citations
 and attribution metadata as part of the response steps:
 
-*   **`url_citation` annotations**: Inline citations on the text content block
+* **`url_citation` annotations**: Inline citations on the text content block
   within `model_output`, linking the generated content to its source.
 
-*   **`google_search_result`**: Contains `search_suggestions`, an HTML
+* **`google_search_result`**: Contains `search_suggestions`, an HTML
   snippet for rendering search suggestions in your UI.
 
 
@@ -2644,9 +2644,9 @@ the process or not.
 Although Nano Banana image generation models are recommended for most use cases,
 you can also explore dedicated image generation models:
 
-*   **Imagen**: Google's legacy text-to-image models (shut down).
+* **Imagen**: Google's legacy text-to-image models (shut down).
 
-*   **[Veo](/docs/video)**: Google's video generation model.
+* **[Veo](/docs/video)**: Google's video generation model.
 
 
 ## Generate images in batch  {% id="batch-api" %}
@@ -6079,58 +6079,58 @@ reference image of the selected pose.
 To elevate your results from good to great, incorporate these professional
 strategies into your workflow.
 
-*   **Be Hyper-Specific:** The more detail you provide, the more control you
+* **Be Hyper-Specific:** The more detail you provide, the more control you
   have. Instead of "fantasy armor," describe it: "ornate elven plate armor, etched
   with silver leaf patterns, with a high collar and pauldrons shaped like falcon
   wings."
 
-*   **Provide Context and Intent:** Explain the *purpose* of the image. The
+* **Provide Context and Intent:** Explain the *purpose* of the image. The
   model's understanding of context will influence the final output. For example,
   "Create a logo for a high-end, minimalist skincare brand" will yield better
   results than just "Create a logo."
 
-*   **Iterate and Refine:** Don't expect a perfect image on the first try. Use
+* **Iterate and Refine:** Don't expect a perfect image on the first try. Use
   the conversational nature of the model to make small changes. Follow up with
   prompts like, "That's great, but can you make the lighting a bit warmer?" or
   "Keep everything the same, but change the character's expression to be more
   serious."
 
-*   **Use Step-by-Step Instructions:** For complex scenes with many elements,
+* **Use Step-by-Step Instructions:** For complex scenes with many elements,
   break your prompt into steps. "First, create a background of a serene, misty
   forest at dawn. Then, in the foreground, add a moss-covered ancient stone altar.
   Finally, place a single, glowing sword on top of the altar."
 
-*   **Use "Semantic Negative Prompts":** Instead of saying "no cars," describe
+* **Use "Semantic Negative Prompts":** Instead of saying "no cars," describe
   the intended scene positively: "an empty, deserted street with no signs of
   traffic."
 
-*   **Control the Camera:** Use photographic and cinematic language to control
+* **Control the Camera:** Use photographic and cinematic language to control
   the composition. Terms like `wide-angle shot`, `macro shot`, `low-angle
-perspective`.
+  perspective`.
 
 
 ## Limitations  {% id="limitations" %}
 
-*   For best performance, use the following languages: EN, ar-EG, de-DE, es-MX,
+* For best performance, use the following languages: EN, ar-EG, de-DE, es-MX,
   fr-FR, hi-IN, id-ID, it-IT, ja-JP, ko-KR, pt-BR, ru-RU, ua-UA, vi-VN, zh-CN.
 
-*   Image generation does not support audio inputs. Video inputs are only supported for Gemini Nano Banana 2.1, Gemini 3.1 Flash Image, and Gemini 3.1 Flash Lite Image.
+* Image generation does not support audio inputs. Video inputs are only supported for Gemini Nano Banana 2.1, Gemini 3.1 Flash Image, and Gemini 3.1 Flash Lite Image.
 
-*   The model won't always follow the exact number of image outputs that the
+* The model won't always follow the exact number of image outputs that the
   user explicitly asks for.
 
-*   `gemini-2.5-flash-image` works best with up to 3 images as input, while
+* `gemini-2.5-flash-image` works best with up to 3 images as input, while
   `gemini-3-pro-image` supports 5 images with high fidelity, and up to
   14 images in total. `gemini-nano-banana-2.1` and `gemini-3.1-flash-image` support character
   resemblance of up to 4 characters and the fidelity of up to 10 objects in a
   single workflow.
 
-*   When generating text for an image, Gemini works best if you first generate
+* When generating text for an image, Gemini works best if you first generate
   the text and then ask for an image with the text.
 
-*   `gemini-nano-banana-2.1` and `gemini-3.1-flash-image` Grounding with Google Search do not support using real-world images of people from web search at this time.
+* `gemini-nano-banana-2.1` and `gemini-3.1-flash-image` Grounding with Google Search do not support using real-world images of people from web search at this time.
 
-*   All generated images include a [SynthID watermark](https://deepmind.google/technologies/synthid/).
+* All generated images include a [SynthID watermark](https://deepmind.google/technologies/synthid/).
 
 
 ## Optional configurations  {% id="optional-configurations" %}
@@ -6972,9 +6972,9 @@ Imagen is shut down and no longer available through the Gemini API. Use Nano Ban
 
 ## What's next  {% id="what-is-next" %}
 
-*   Check out the [Veo guide](/docs/video) to learn how to generate
+* Check out the [Veo guide](/docs/video) to learn how to generate
   videos with the Gemini API.
 
-*   To learn more about Gemini models, see [Gemini models](/docs/models).
+* To learn more about Gemini models, see [Gemini models](/docs/models).
 
 

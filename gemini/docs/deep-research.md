@@ -3002,12 +3002,14 @@ determines how much reading and searching is necessary to answer your prompt.
 
 * **Deep Research** (`deep-research-preview-04-2026`): For a typical query
   requiring moderate analysis, the agent might use ~80 search queries, ~250k
-  input tokens (~50-70% cached), and ~60k output tokens.  *   **Estimated total:** ~$1.00 - $3.00 per task
+  input tokens (~50-70% cached), and ~60k output tokens.
+  *   **Estimated total:** ~$1.00 - $3.00 per task
 
 * **Deep Research Max** (`deep-research-max-preview-04-2026`): For deep
   competitive landscape analysis or extensive due diligence, the agent might use
   up to ~160 search queries, ~900k input tokens (~50-70% cached), and ~80k
-  output tokens.  *   **Estimated total:** ~$3.00 - $7.00 per task
+  output tokens.
+  *   **Estimated total:** ~$3.00 - $7.00 per task
 
 
 {% callout type="note" %}
@@ -3021,53 +3023,53 @@ determines how much reading and searching is necessary to answer your prompt.
 Giving an agent access to the web and your private files requires careful
 consideration of safety risks.
 
-*   **Prompt injection using files:** The agent reads the contents of the files
+* **Prompt injection using files:** The agent reads the contents of the files
   you provide. Ensure that uploaded documents (PDFs, text files) come from
   trusted sources. A malicious file could contain hidden text designed to
   manipulate the agent's output.
 
-*   **Web content risks:** The agent searches the public web. While we implement
+* **Web content risks:** The agent searches the public web. While we implement
   robust safety filters, there is a risk that the agent may encounter and
   process malicious web pages. We recommend reviewing the `citations` provided
   in the response to verify the sources.
 
-*   **Exfiltration:** Be cautious when asking the agent to summarize sensitive
+* **Exfiltration:** Be cautious when asking the agent to summarize sensitive
   internal data if you are also allowing it to browse the web.
 
 
 ## Best practices  {% id="best-practices" %}
 
-*   **Prompt for unknowns:** Instruct the agent on how to handle missing data.
+* **Prompt for unknowns:** Instruct the agent on how to handle missing data.
   For example, add *"If specific figures for 2025 are not available,
   explicitly state they are projections or unavailable rather than
   estimating"* to your prompt.
 
-*   **Provide context:** Ground the agent's research by providing background
+* **Provide context:** Ground the agent's research by providing background
   information or constraints directly in the input prompt.
 
-*   **Use collaborative planning:** For complex queries, enable collaborative
+* **Use collaborative planning:** For complex queries, enable collaborative
   planning to review and refine the research plan before execution.
 
-*   **Multimodal inputs:** Deep Research agent supports multi-modal inputs.
+* **Multimodal inputs:** Deep Research agent supports multi-modal inputs.
   Use cautiously, as this increases costs and risks context window overflow.
 
 
 ## Limitations  {% id="limitations" %}
 
-*   **Custom tools:** You cannot currently provide custom Function Calling tools
+* **Custom tools:** You cannot currently provide custom Function Calling tools
   but you can use remote MCP (Model Context Protocol) servers with the Deep
   Research agent.
 
-*   **Structured output:** The Deep Research agent currently
+* **Structured output:** The Deep Research agent currently
   doesn't support structured outputs.
 
-*   **Max research time:** The Deep Research agent has a maximum research time
+* **Max research time:** The Deep Research agent has a maximum research time
   of 60 minutes. Most tasks should complete within 20 minutes.
 
-*   **Store requirement:** Agent execution using `background=True` requires
+* **Store requirement:** Agent execution using `background=True` requires
   `store=True`.
 
-*   **Google search:** [Google
+* **Google search:** [Google
   Search](/docs/google-search) is enabled by
   default and [specific
   restrictions](/docs/terms#use-restrictions2)

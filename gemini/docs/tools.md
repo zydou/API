@@ -76,33 +76,33 @@ by you).
 For built-in tools (Google Search, Google Maps, URL Context, File Search,
 Code Execution), the entire process happens within one API call:
 
-1.   **You** send a prompt: "What is the square root of the latest stock price of
-  GOOG?"
+1. **You** send a prompt: "What is the square root of the latest stock price of
+   GOOG?"
 
-2.   **Gemini** decides it needs tools and executes them on Google's servers
-  (e.g., searches for the stock price, then runs Python code to calculate the
-  square root).
+2. **Gemini** decides it needs tools and executes them on Google's servers
+   (e.g., searches for the stock price, then runs Python code to calculate the
+   square root).
 
-3.   **Gemini** sends back the final answer grounded in the tool results.
+3. **Gemini** sends back the final answer grounded in the tool results.
 
 
 ### Custom tool flow (Function calling)  {% id="custom-tool-flow-function-calling" %}
 
 For custom tools and Computer Use, your application handles the execution:
 
-1.   **You** send a prompt along with functions (tools) declarations.
+1. **You** send a prompt along with functions (tools) declarations.
 
-2.   **Gemini** might send back structured JSON to call a specific function
-  (for example, `{"name": "get_order_status", "args": {"order_id": "123"}}`),
-  always with a unique `id`.
+2. **Gemini** might send back structured JSON to call a specific function
+   (for example, `{"name": "get_order_status", "args": {"order_id": "123"}}`),
+   always with a unique `id`.
 
-3.   **You** execute the function in your application or environment.
+3. **You** execute the function in your application or environment.
 
-4.   **You** send the function results, with the same `id` as the function call,
-  back to Gemini.
+4. **You** send the function results, with the same `id` as the function call,
+   back to Gemini.
 
-5.   **Gemini** uses the results to generate a final response or another tool
-  call.
+5. **Gemini** uses the results to generate a final response or another tool
+   call.
 
 
 {% callout type="note" %}
@@ -126,29 +126,29 @@ For requests that combine built-in tools and custom tools (function calls), the
 model uses [tool context circulation](/docs/tool-combination) to
 coordinate execution across different environments:
 
-1.   **You** send a prompt and declare the built-in tools and custom functions you
-  want to enable, setting a flag to turn on combination support.
+1. **You** send a prompt and declare the built-in tools and custom functions you
+   want to enable, setting a flag to turn on combination support.
 
-2.   **Gemini** executes built-in tools and yields to the user if any
-  client-side function calls are generated (which executes first depends on the
-  prompt and what the model decides). It sends back a response with:
+2. **Gemini** executes built-in tools and yields to the user if any
+   client-side function calls are generated (which executes first depends on the
+   prompt and what the model decides). It sends back a response with:
 
-  *        Confirmation of the tool call
+   *    Confirmation of the tool call
 
-  *        Results of the tool response (this may come after the JSON if the model
-    generated two parallel function calls)
+   *    Results of the tool response (this may come after the JSON if the model
+        generated two parallel function calls)
 
-  *        Structured JSON to call your function
+   *    Structured JSON to call your function
 
-  *        Encrypted thought signatures to preserve context
+   *    Encrypted thought signatures to preserve context
 
 
-3.   **You** execute the function in your application or environment.
+3. **You** execute the function in your application or environment.
 
-4.   **You** return all parts of Gemini's response, plus your function call
-  results.
+4. **You** return all parts of Gemini's response, plus your function call
+   results.
 
-5.   **Gemini** generates the final response using all combined context.
+5. **Gemini** generates the final response using all combined context.
 
 
 Read the [Tool combination guide](/docs/tool-combination) to learn

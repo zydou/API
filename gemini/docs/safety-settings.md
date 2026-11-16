@@ -188,7 +188,7 @@ The error `code` tells you why the request was blocked:
 
 *   `safety`: The input or response was blocked by a safety filter.
 *   `jailbreak`, `prohibited_content`, or `blocklist`: The input was blocked
-  for that reason. The error `message` starts with `Input blocked:`.
+    for that reason. The error `message` starts with `Input blocked:`.
 
 For example:
 

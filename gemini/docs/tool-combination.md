@@ -248,11 +248,11 @@ interaction.
 In an interaction response, the API returns separate steps for built-in tool
 calls and function (custom tool) calls:
 
-*     **Built-in tool steps**: The API manages these automatically, preserving
-  context across turns.
+*   **Built-in tool steps**: The API manages these automatically, preserving
+    context across turns.
 
-*     **Function call steps**: The API returns `function_call` steps for your
-  custom functions. You execute the function and provide the result back.
+*   **Function call steps**: The API returns `function_call` steps for your
+    custom functions. You execute the function and provide the result back.
 
 
 ### Critical fields in returned steps  {% id="critical-fields" %}
@@ -337,10 +337,10 @@ Read the [Tokens](/docs/tokens) page for more information.
 
 ## Limitations  {% id="limitations" %}
 
-*   Default to `validated` mode (`auto` mode is not supported) when
+* Default to `validated` mode (`auto` mode is not supported) when
   tool context circulation is enabled.
 
-*   Built-in tools like `google_search` rely on location and current time
+* Built-in tools like `google_search` rely on location and current time
   information, so if your `system_instruction` or
   `function_declaration.description` has conflicting location and time
   information, the tool combination feature might not work well.
@@ -366,7 +366,8 @@ and also have built-in solutions to context circulation.
 ## What's next  {% id="whats-next" %}
 
 * Learn more about [Function calling](/docs/function-calling) in the Gemini API.
-* Explore the supported tools:  * [Google Search](/docs/google-search)
+* Explore the supported tools:
+  * [Google Search](/docs/google-search)
   * [Google Maps](/docs/maps-grounding)
   * [URL Context](/docs/url-context)
   * [File Search](/docs/file-search)

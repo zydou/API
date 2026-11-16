@@ -202,9 +202,10 @@ Each server-sent event includes a named `event_type` and associated JSON data. T
 Each stream follows this event flow:
 
 1. `interaction.created`: The interaction is created, includes metadata (ID, model, status).
-2. A series of **steps**, each consisting of:  - A `step.start` event, indicating the step type (e.g., `model_output`, `thought`, `function_call`).
-  - One or more `step.delta` events with incremental data for that step.
-  - A `step.stop` event marking the step as complete.
+2. A series of **steps**, each consisting of:
+   - A `step.start` event, indicating the step type (e.g., `model_output`, `thought`, `function_call`).
+   - One or more `step.delta` events with incremental data for that step.
+   - A `step.stop` event marking the step as complete.
 
 3. An `interaction.completed` event with final `usage` statistics.
 
@@ -347,14 +348,14 @@ To perform function calling with streaming, the client must handle a multi-turn
 conversation:
 
 1. **Turn 1 (Function Request):** Call `interactions.create` with `stream: true`
-  and your defined `tools`. The API will stream a `function_call` step. You
-  must accumulate the incremental argument JSON strings (`arguments_delta`) from
-  `step.delta` events until the interaction completes with the status
-  `requires_action`.
+   and your defined `tools`. The API will stream a `function_call` step. You
+   must accumulate the incremental argument JSON strings (`arguments_delta`) from
+   `step.delta` events until the interaction completes with the status
+   `requires_action`.
 2. **Turn 2 (Sending Result):** Call `interactions.create` again, passing the
-  `previous_interaction_id` (matching the ID of the first interaction) and
-  sending a `function_result` block within the `input` array. This resumes the
-  stream, allowing the model to generate its final response.
+   `previous_interaction_id` (matching the ID of the first interaction) and
+   sending a `function_result` block within the `input` array. This resumes the
+   stream, allowing the model to generate its final response.
 
 {% tabs %}
   {% tab label="Python" %}

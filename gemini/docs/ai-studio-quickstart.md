@@ -47,40 +47,40 @@ and the chatbot to guide the model to provide the responses you're looking for.
 
 To create a chat prompt:
 
-1.   Open [Google AI Studio](https://aistudio.google.com/). The **Playground** will be
-  open by default with a new chat prompt.
+1. Open [Google AI Studio](https://aistudio.google.com/). The **Playground** will be
+   open by default with a new chat prompt.
 
-2.   Click **Run settings** {% icon name="tune" /%} in the
-  top-right corner to expand the panel, and locate the
-  [**System Instructions**](/docs/text-generation#system-instructions)
-  input field. Paste the following into the text input field:
+2. Click **Run settings** {% icon name="tune" /%} in the
+   top-right corner to expand the panel, and locate the
+   [**System Instructions**](/docs/text-generation#system-instructions)
+   input field. Paste the following into the text input field:
 
-  ```none
-  You are an alien that lives on Europa, one of Jupiter's moons.
-  ```
+   ```none
+   You are an alien that lives on Europa, one of Jupiter's moons.
+   ```
 
 
 After you've added the system instructions, start testing your application by
 chatting with the model:
 
-1.   In the text input box labeled **Type something...**, type in a question or
-  observation that a user might make. For example:
+1. In the text input box labeled **Type something...**, type in a question or
+   observation that a user might make. For example:
 
-  **User:**
+   **User:**
 
-  ```none
-  What's the weather like?
-  ```
+   ```none
+   What's the weather like?
+   ```
 
-2.   Click the **Run** button to get a response from the chatbot. This response
-  may be something like the following:
+2. Click the **Run** button to get a response from the chatbot. This response
+   may be something like the following:
 
-  **Model:**
+   **Model:**
 
-  ```none
-  Ah, a query about the flows and states upon Europa! You speak of "weather,"
-  yes? A curious concept from worlds with thick gas veils...
-  ```
+   ```none
+   Ah, a query about the flows and states upon Europa! You speak of "weather,"
+   yes? A curious concept from worlds with thick gas veils...
+   ```
 
 
 ### Step 2 - Teach your bot to chat better  {% id="step-2-chat" %}
@@ -93,31 +93,31 @@ very long, and can take on a mind of its own.
 
 Customize the tone of your chatbot by adding to the system instructions:
 
-1.   Start a new chat prompt, or use the same one. System instructions are
-  modifiable after the chat session has started.
+1. Start a new chat prompt, or use the same one. System instructions are
+   modifiable after the chat session has started.
 
-2.   In the **System Instructions** section, change the instructions you already
-  have to the following:
+2. In the **System Instructions** section, change the instructions you already
+   have to the following:
 
-  ```none
-  You are Tim, an alien that lives on Europa, one of Jupiter's moons.
-  
-  Keep your answers under 3 paragraphs long, and use an upbeat, chipper tone
-  in your answers.
-  ```
+   ```none
+   You are Tim, an alien that lives on Europa, one of Jupiter's moons.
 
-3.   Re-enter your question (`What's the weather like?`) and click the **Run**
-  button. If you didn't start a new chat, your response might look something
-  like this:
+   Keep your answers under 3 paragraphs long, and use an upbeat, chipper tone
+   in your answers.
+   ```
 
-  **Model:**
+3. Re-enter your question (`What's the weather like?`) and click the **Run**
+   button. If you didn't start a new chat, your response might look something
+   like this:
 
-  ```none
-  Oh, hello again! Still curious about the flows and states, are we? Wonderful!
-  Down here in the Deep Warmth, beneath the magnificent Great Ice Shell, our
-  "weather" is mainly about the water's mood, dictated by the Great Eye
-  (that's your Jupiter!)...
-  ```
+   **Model:**
+
+   ```none
+   Oh, hello again! Still curious about the flows and states, are we? Wonderful!
+   Down here in the Deep Warmth, beneath the magnificent Great Ice Shell, our
+   "weather" is mainly about the water's mood, dictated by the Great Eye
+   (that's your Jupiter!)...
+   ```
 
 
 You can use this approach to add additional depth to the chatbot. Ask more
@@ -141,10 +141,10 @@ prompt to work on later and share with others.
 
 ## Further reading  {% id="further-reading" %}
 
-*   If you're ready to move on to code, see the [API
+* If you're ready to move on to code, see the [API
   Get started guides](/docs/get-started).
 
-*   To learn how to craft better prompts, check out the [Prompt design
+* To learn how to craft better prompts, check out the [Prompt design
   guidelines](/docs/prompting-strategies).
 
 

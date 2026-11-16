@@ -29,15 +29,15 @@ Voice replication supports two storage modes when calling `voices.create`
 (`POST /v1beta/voices`), with stateful storage enabled by default:
 
 *   **Stateful storage (`store=True`, recommended default):** Google stores your
-  verified voice profile in your project and returns a lightweight, persistent
-  `voice_id` (`replicated_voice.id`, such as `voice_abc123...`). You can pass
-  this `voice_id` across requests and manage it with `voices.list()`,
-  `voices.get()`, and `voices.delete()`.
+    verified voice profile in your project and returns a lightweight, persistent
+    `voice_id` (`replicated_voice.id`, such as `voice_abc123...`). You can pass
+    this `voice_id` across requests and manage it with `voices.list()`,
+    `voices.get()`, and `voices.delete()`.
 *   **Stateless client-managed keys (`store=False`, optional):** For workloads
-  requiring zero server-side persistence of biometric voice profiles, set
-  `store=False`. The API returns an encrypted, self-contained `voice_key`
-  (`replicated_voice.key`, starting with `voicekey_...`) that your application
-  stores locally and passes directly in synthesis requests.
+    requiring zero server-side persistence of biometric voice profiles, set
+    `store=False`. The API returns an encrypted, self-contained `voice_key`
+    (`replicated_voice.key`, starting with `voicekey_...`) that your application
+    stores locally and passes directly in synthesis requests.
 
 | Storage mode | Identifier | Project limit | Retention (TTL) |
 | :--- | :--- | :--- | :--- |
@@ -45,21 +45,21 @@ Voice replication supports two storage modes when calling `voices.create`
 | **Stateless voice keys** (`store=False`) | `voicekey_...` | Client-managed | **7 days from creation** (fixed `expire_time`; renew using `voices.create`) |
 
 *   **Quota tier and regional availability:** Voice replication requires a
-  **Paid Tier (Tier 1 or higher)** Gemini API project (see
-  [Rate limits](/docs/rate-limits)); no separate allowlist is required. It is
-  available in all [supported Gemini API regions](/docs/available-regions),
-  including the European Economic Area (EEA/EU), the United Kingdom, and
-  Switzerland.
+    **Paid Tier (Tier 1 or higher)** Gemini API project (see
+    [Rate limits](/docs/rate-limits)); no separate allowlist is required. It is
+    available in all [supported Gemini API regions](/docs/available-regions),
+    including the European Economic Area (EEA/EU), the United Kingdom, and
+    Switzerland.
 *   **Data storage and deletion (`store=True`):** Stateful storage persists
-  extracted vocal conditioning features in your project rather than the full
-  raw `consent_audio` recording. Calling `voices.delete()` immediately removes
-  the stored voice profile and its conditioning data from your project.
+    extracted vocal conditioning features in your project rather than the full
+    raw `consent_audio` recording. Calling `voices.delete()` immediately removes
+    the stored voice profile and its conditioning data from your project.
 *   **Watermarking and provenance:** All synthesized audio includes an
-  imperceptible
-  [SynthID audio watermark](https://deepmind.google/technologies/synthid/).
-  Input `source_audio` and `consent_audio` must be authentic human recordings;
-  synthetic speech or audio containing existing SynthID or C2PA watermarks is
-  rejected during verification.
+    imperceptible
+    [SynthID audio watermark](https://deepmind.google/technologies/synthid/).
+    Input `source_audio` and `consent_audio` must be authentic human recordings;
+    synthetic speech or audio containing existing SynthID or C2PA watermarks is
+    rejected during verification.
 
 ## Audio and consent requirements  {% id="audio-and-consent-requirements" %}
 
@@ -67,12 +67,12 @@ Every `CreateVoice` replication request requires two real human audio recordings
 from the **same adult speaker** (24kHz mono 16-bit WAV recommended):
 
 1.  **Reference audio (`source_audio`):** A 10–30 second clip of clean, natural
-  speech from the speaker whose voice you want to replicate.
+    speech from the speaker whose voice you want to replicate.
 2.  **Consent audio (`consent_audio`):** A recording of the same speaker clearly
-  reciting the mandatory consent statement in one of the
-  [supported languages](/docs/voice-replication#consent-phrases-by-language)
-  (for example, in English):  > *"I am the owner of this voice and I consent to Google using this voice to
-  >   create a synthetic voice model."*
+    reciting the mandatory consent statement in one of the
+    [supported languages](/docs/voice-replication#consent-phrases-by-language)
+    (for example, in English):> *"I am the owner of this voice and I consent to Google using this voice to
+    > create a synthetic voice model."*
 
 
 ## Create a replicated voice (stateful default)  {% id="create-a-replicated-voice" %}
@@ -374,13 +374,13 @@ project, along with its `expire_time`, that you store client-side and pass
 directly anywhere a `voice` ID is accepted.
 
 *   **7-day key expiration and renewal:** Stateless `voicekey_...` tokens have a
-  fixed **7-day** lifetime from creation (`replicated_voice.expire_time`);
-  using an expired key in synthesis returns `400 INVALID_ARGUMENT`. To renew a
-  stateless key before or after it expires, call `voices.create`
-  (`POST /v1beta/voices`) again with `store=False` using the **same stored
-  `source_audio` and `consent_audio` recordings**—the speaker does not need to
-  record new audio. The service re-verifies the recordings and returns a new
-  `voicekey_...` with a fresh 7-day `expire_time`.
+    fixed **7-day** lifetime from creation (`replicated_voice.expire_time`);
+    using an expired key in synthesis returns `400 INVALID_ARGUMENT`. To renew a
+    stateless key before or after it expires, call `voices.create`
+    (`POST /v1beta/voices`) again with `store=False` using the **same stored
+    `source_audio` and `consent_audio` recordings**—the speaker does not need to
+    record new audio. The service re-verifies the recordings and returns a new
+    `voicekey_...` with a fresh 7-day `expire_time`.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -548,19 +548,19 @@ The consent audio must clearly recite the exact statement in one of the 30 suppo
 ## Best practices for recording reference audio  {% id="best-practices" %}
 
 *   **Record in a quiet environment:** Minimize room echo, background noise,
-  music, and overlapping voices.
+    music, and overlapping voices.
 *   **Match recording conditions:** Record both `source_audio` and
-  `consent_audio` on the same microphone in the same acoustic setting so the
-  speaker verification check succeeds reliably.
+    `consent_audio` on the same microphone in the same acoustic setting so the
+    speaker verification check succeeds reliably.
 *   **Convert to 24kHz mono WAV:** For best results, resample input audio to
-  24kHz mono 16-bit PCM WAV before encoding.
+    24kHz mono 16-bit PCM WAV before encoding.
 
 ## What's next  {% id="whats-next" %}
 
 *   Learn how to create custom personas from text descriptions in
-  [Voice design](/docs/voice-design).
+    [Voice design](/docs/voice-design).
 *   Edit and refine prebuilt or designed voices in
-  [Voice remixing](/docs/voice-remixing).
+    [Voice remixing](/docs/voice-remixing).
 *   Explore turn-level styling, inline tags, and multi-speaker dialogue in the
-  [Text-to-speech guide](/docs/speech-generation).
+    [Text-to-speech guide](/docs/speech-generation).
 

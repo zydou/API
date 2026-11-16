@@ -429,17 +429,17 @@ When using ephemeral tokens with Live Translation:
 
 1. You must use the `v1beta` endpoint.
 2. **Locking configuration:** By default, you should specify the
-  `translationConfig` (and optional `systemInstruction`) in the token creation
-  constraints on your server. When `live_connect_constraints` is set without
-  `lock_additional_fields`, the server locks the entire `setup` configuration
-  and ignores any `system_instruction` or `translationConfig` fields passed by
-  the client at connection time.
+   `translationConfig` (and optional `systemInstruction`) in the token creation
+   constraints on your server. When `live_connect_constraints` is set without
+   `lock_additional_fields`, the server locks the entire `setup` configuration
+   and ignores any `system_instruction` or `translationConfig` fields passed by
+   the client at connection time.
 3. **Unlocking configuration:** If you want to set `translationConfig` or
-  `system_instruction` on the client-side (for example, to let a user choose
-  their own target language or custom terminology), omit those fields from the
-  token creation request and set `"lock_additional_fields": []` instead. This
-  locks only the fields specified on the server and unlocks the remaining
-  fields to be set on the client-side.
+   `system_instruction` on the client-side (for example, to let a user choose
+   their own target language or custom terminology), omit those fields from the
+   token creation request and set `"lock_additional_fields": []` instead. This
+   locks only the fields specified on the server and unlocks the remaining
+   fields to be set on the client-side.
 
 ### Create a constrained ephemeral token  {% id="creating-a-constrained-ephemeral-token" %}
 

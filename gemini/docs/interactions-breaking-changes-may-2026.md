@@ -21,10 +21,10 @@ before-and-after code examples to help you migrate. There are two categories
 of changes:
 
 1. [**Steps schema**](/docs/interactions-breaking-changes-may-2026#steps-schema): A new `steps` array replaces the
-  `outputs` array, providing a structured timeline of each interaction turn.
+   `outputs` array, providing a structured timeline of each interaction turn.
 2. [**Output format configuration**](/docs/interactions-breaking-changes-may-2026#output-format-config): A new polymorphic
-  `response_format` consolidates all output format controls and removes
-  `response_mime_type`.
+   `response_format` consolidates all output format controls and removes
+   `response_mime_type`.
 
 Follow the steps in [How to migrate to the new schema](/docs/interactions-breaking-changes-may-2026#how-to-migrate) to
 update your integration.

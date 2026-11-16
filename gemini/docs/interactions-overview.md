@@ -15,26 +15,26 @@ supported.
 
 ## Why use the Interactions API?  {% id="why-interactions" %}
 
-*     **New capabilities out of the box**: Optional server-side conversation state
-  using `previous_interaction_id`, observable execution steps for debugging
-  and UI rendering, and background execution for long-running tasks using
-  `background=true`.
+*   **New capabilities out of the box**: Optional server-side conversation state
+    using `previous_interaction_id`, observable execution steps for debugging
+    and UI rendering, and background execution for long-running tasks using
+    `background=true`.
 
-*     **Lower cost with higher cache hit rates**: Server-side state management
-  enables more efficient context caching across turns, reducing token costs
-  for multi-turn conversations.
+*   **Lower cost with higher cache hit rates**: Server-side state management
+    enables more efficient context caching across turns, reducing token costs
+    for multi-turn conversations.
 
-*     **Built for frontier models and agents**: Purpose-built for thinking models,
-  multi-step tool use, and complex reasoning flows — simplifying the process
-  of building, debugging, and orchestrating agentic applications.
+*   **Built for frontier models and agents**: Purpose-built for thinking models,
+    multi-step tool use, and complex reasoning flows — simplifying the process
+    of building, debugging, and orchestrating agentic applications.
 
-*     **Single API for models and agents**: One unified interface for calling
-  Gemini models and agents directly such as Deep Research and custom managed
-  agents — no separate endpoints or patterns to learn.
+*   **Single API for models and agents**: One unified interface for calling
+    Gemini models and agents directly such as Deep Research and custom managed
+    agents — no separate endpoints or patterns to learn.
 
-*     **Where new things launch**: Going forward, new models and capabilities
-  beyond the core mainline family, along with new agentic capabilities and
-  tools, will launch on the Interactions API.
+*   **Where new things launch**: Going forward, new models and capabilities
+    beyond the core mainline family, along with new agentic capabilities and
+    tools, will launch on the Interactions API.
 
 
 By default, the Interactions API stores requests so you can leverage the
@@ -45,17 +45,17 @@ details.
 
 ## Get started  {% id="get-started" %}
 
-*     **Set up your coding agent**: Connect to the **Gemini Docs MCP** and install
-  the `gemini-api-dev` skill to give your assistant direct access to the
-  latest developer docs and best practices. [Set up your coding agent
-  →](/docs/coding-agents)
+*   **Set up your coding agent**: Connect to the **Gemini Docs MCP** and install
+    the `gemini-api-dev` skill to give your assistant direct access to the
+    latest developer docs and best practices. [Set up your coding agent
+    →](/docs/coding-agents)
 
-*     **Migrate from `generateContent`**: If you have an existing integration,
-  follow the [Migration Guide](/docs/migrate-to-interactions) to transition to
-  the Interactions API.
+*   **Migrate from `generateContent`**: If you have an existing integration,
+    follow the [Migration Guide](/docs/migrate-to-interactions) to transition to
+    the Interactions API.
 
-*     **Get started**: Get started in the [Interactions API Get started
-  guide](/docs/get-started).
+*   **Get started**: Get started in the [Interactions API Get started
+    guide](/docs/get-started).
 
 
 ### Feature Guides  {% id="feature-guides" %}
@@ -440,17 +440,17 @@ guide](/docs/logs-datasets) for more.
 ## Best practices  {% id="best-practices" %}
 
 *   **Cache hit rate**: Implicit caching is supported in both stateful and
-  stateless modes (see
-  [Quickstart](/docs/get-started#4-multi-turn-conversations)). Using
-  `previous_interaction_id` (stateful) to continue conversations allows the
-  system to more easily utilize implicit caching for the conversation history,
-  which improves performance and reduces costs.
+    stateless modes (see
+    [Quickstart](/docs/get-started#4-multi-turn-conversations)). Using
+    `previous_interaction_id` (stateful) to continue conversations allows the
+    system to more easily utilize implicit caching for the conversation history,
+    which improves performance and reduces costs.
 *   **Mixing interactions**: You have the flexibility to mix and match Agent and
-  Model interactions within a conversation. For example, you can use a
-  specialized agent, like the Deep Research agent, for initial data
-  collection, and then use a standard Gemini model for follow-up tasks such as
-  summarizing or reformatting, linking these steps with the
-  `previous_interaction_id`.
+    Model interactions within a conversation. For example, you can use a
+    specialized agent, like the Deep Research agent, for initial data
+    collection, and then use a standard Gemini model for follow-up tasks such as
+    summarizing or reformatting, linking these steps with the
+    `previous_interaction_id`.
 
 ## Supported models & agents  {% id="supported-models-agents" %}
 
@@ -497,11 +497,11 @@ page.
 
 *   **Remote MCP**: Gemini 3 does not support remote MCP, this is coming soon.
 *   **Multi-turn model compatibility**: When mixing different models in a
-  conversation (either stateful or stateless), subsequent models must support
-  the output modalities of the previous models as input. For example, if you
-  generate an image using `gemini-3.1-flash-image`, you cannot continue that
-  conversation with a model that doesn't accept image inputs (such as a
-  text-only model or a music-generation model like Lyria).
+    conversation (either stateful or stateless), subsequent models must support
+    the output modalities of the previous models as input. For example, if you
+    generate an image using `gemini-3.1-flash-image`, you cannot continue that
+    conversation with a model that doesn't accept image inputs (such as a
+    text-only model or a music-generation model like Lyria).
 
 The following features are supported by the
 [`generateContent`](/docs/text-generation?generate-content=true) API but are **not
@@ -509,9 +509,10 @@ yet available** in the Interactions API:
 
 *   **[Batch API](/docs/batch-api)**
 *   **[Automatic function calling
-  (Python)](/docs/function-calling?example=meeting&generate-content=true#automatic_function_calling_python_only)**  *   **[Explicit caching](/docs/caching)**: Note that server-side implicit
-    caching is available in the Interactions API via
-    `previous_interaction_id`.
+    (Python)](/docs/function-calling?example=meeting&generate-content=true#automatic_function_calling_python_only)**
+    *   **[Explicit caching](/docs/caching)**: Note that server-side implicit
+        caching is available in the Interactions API via
+        `previous_interaction_id`.
 
 
 ## Feedback  {% id="feedback" %}
@@ -523,6 +524,7 @@ Forum](https://discuss.ai.google.dev/c/gemini-api/4).
 ## What's next  {% id="whats-next" %}
 
 *   Try the [Interactions API quickstart
-  notebook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_interactions_api.ipynb).  *   Learn more about the [Gemini Deep Research agent](/docs/deep-research).
+    notebook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_interactions_api.ipynb).
+    *   Learn more about the [Gemini Deep Research agent](/docs/deep-research).
 
 

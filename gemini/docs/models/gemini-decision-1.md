@@ -16,12 +16,12 @@ classification over live media streams. A single request can evaluate up to
 1,000 independent questions over shared input up to 262,144 tokens:
 
 *   **Yes/no:** Returns a calibrated probability from 0.01 to 0.99 and a
-  confidence score.
+    confidence score.
 *   **Single-select:** Evaluates 2 to 255 options and returns the top option,
-  per-option probabilities, and confidence.
+    per-option probabilities, and confidence.
 *   **Rubric rating:** Evaluates 2 to 255 ordered rubric levels and returns the
-  probability-weighted expected score, per-level probabilities, and
-  confidence.
+    probability-weighted expected score, per-level probabilities, and
+    confidence.
 
 {% button href="/docs/decisions-api" variant="primary" %}View documentation{% /button %}
 
@@ -141,13 +141,13 @@ criteria design, multimodal inputs, and calibration details. See
 Explore interactive sample apps in Google AI Studio built with Gemini Decision 1:
 
 *   [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true):
-  Test yes/no, choice, and score questions interactively on custom text and
-  media inputs.
+    Test yes/no, choice, and score questions interactively on custom text and
+    media inputs.
 *   [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true):
-  Classify delivery photos for package condition and placement using
-  calibrated probabilities.
+    Classify delivery photos for package condition and placement using
+    calibrated probabilities.
 *   [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true):
-  Evaluate visual attributes across scene candidates in a single pass.
+    Evaluate visual attributes across scene candidates in a single pass.
 
 ## gemini-decision-1  {% id="gemini-decision-1" %}
 

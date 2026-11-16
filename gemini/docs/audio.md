@@ -1448,12 +1448,12 @@ For the complete list of supported MIME types and parameter schemas, see the [In
 
 ## What's next  {% id="whats-next" %}
 
-*   [Files API](/docs/files): Upload and manage audio files
+* [Files API](/docs/files): Upload and manage audio files
 
-*   [System instructions](/docs/text-generation#system-instructions):
+* [System instructions](/docs/text-generation#system-instructions):
   Customize model behavior
 
-*   [Structured output](/docs/structured-output):
+* [Structured output](/docs/structured-output):
   Get transcription results in JSON format
 
 

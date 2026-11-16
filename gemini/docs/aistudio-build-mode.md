@@ -17,19 +17,19 @@ Compose — all through natural language prompting.
 Start vibe coding in Google AI Studio's [Build mode](https://aistudio.google.com/apps). You can
 start building in a few ways:
 
--   **Start with a prompt**: In Build mode, use the input box to enter a
+- **Start with a prompt**: In Build mode, use the input box to enter a
   description of what you want to build. Select AI Chips to add specific
   features like image generation or Google Maps data to your prompt. You can
   even say what you want using the speech-to-text button.
 
--   **"I'm Feeling Lucky" button**: If you need a creative spark, use the "I'm
+- **"I'm Feeling Lucky" button**: If you need a creative spark, use the "I'm
   Feeling Lucky" button, and Gemini will generate a prompt with a project idea
   to get you started.
 
--   **Remix a project from the gallery**: Open a project from the [App
+- **Remix a project from the gallery**: Open a project from the [App
   Gallery](https://aistudio.google.com/apps?source=showcase) and select **Copy App**.
 
--   **Import a project from GitHub**: In Build mode, select **Import from GitHub**
+- **Import a project from GitHub**: In Build mode, select **Import from GitHub**
   from the **Add files** (+ icon) menu in the prompt input box to import your
   existing code.
 
@@ -80,27 +80,27 @@ Key capabilities include:
 Google AI Studio unlocks the power of the modern web ecosystem, allowing you to
 build more than just client-side prototypes.
 
--   **Server-side runtime & npm**: Use the vast library of npm packages. The
+- **Server-side runtime & npm**: Use the vast library of npm packages. The
   agent will automatically identify and install packages as needed for your
   app (e.g., specific libraries for data visualization or API clients). You
   can also request specific packages if desired.
 
--   **Secrets management**: Securely store API keys and secrets in the
+- **Secrets management**: Securely store API keys and secrets in the
   **Settings** menu. These are accessible in your server-side code, keeping
   them safe from client-side exposure.
 
--   **Multiplayer**: Build real-time collaborative experiences directly within
+- **Multiplayer**: Build real-time collaborative experiences directly within
   AI Studio. The server-side runtime manages the state and connections
   required
   for users to interact together.
 
--   **Firebase Firestore and Authentication**: Automatically provision and set
+- **Firebase Firestore and Authentication**: Automatically provision and set
   up Firebase, including Firestore database (persistent data storage) and
   Firebase Authentication (sign-in flows, specifically "Sign in with
   Google"). The agent handles the entire setup process and even writes the
   code in your app for these services.
 
--   **Google Workspace integrations**: Connect your app to Google Workspace
+- **Google Workspace integrations**: Connect your app to Google Workspace
   APIs like Gmail, Sheets, Docs, Drive, Calendar, and more. AI Studio handles
   all the OAuth configuration automatically.
 
@@ -129,10 +129,10 @@ can continue refining it:
 
 ### Build in Google AI Studio  {% id="build-google" %}
 
--   **Iterate with Gemini**: Use the chat panel in **Build mode** to ask Gemini
+- **Iterate with Gemini**: Use the chat panel in **Build mode** to ask Gemini
   to make modifications, add new features, or change the styling.
 
--   **Edit the code directly**: Open the **Code tab** in the preview panel to
+- **Edit the code directly**: Open the **Code tab** in the preview panel to
   make live edits.
 
 
@@ -141,13 +141,13 @@ can continue refining it:
 For more advanced workflows, you can sync or export the code to work in your
 preferred environment:
 
--   **Sync with GitHub**: Connect your app to a GitHub repository to enable
+- **Sync with GitHub**: Connect your app to a GitHub repository to enable
   two-way sync. You can push changes prompted in AI Studio directly to your
   repository with AI-generated commit messages, or pull changes made locally
   in your IDE or by teammates back into AI Studio. Manage your sync status
   anytime in the **GitHub** tab in Settings.
 
--   **Download and develop locally**: Export the generated code as a **ZIP
+- **Download and develop locally**: Export the generated code as a **ZIP
   file** and import it into your code editor.
 
 
@@ -156,17 +156,17 @@ preferred environment:
 Google AI Studio includes several features to make the building process
 intuitive and visual:
 
--   **Create and iterate on full stack apps**: Create full stack apps with just
+- **Create and iterate on full stack apps**: Create full stack apps with just
   a prompt and iterate through chat or **annotation mode**. Annotation mode
   lets you highlight any part of your app's UI and describe the
   change you want.
 
--   **Share and deploy your app**: You can share your creations with others to
+- **Share and deploy your app**: You can share your creations with others to
   collaborate or showcase your work. When sharing, API calls count toward your
   usage limits. If you use paid models, costs may apply. Then when your app is
   ready, deploy to Cloud Run.
 
--   **App gallery**: The App Gallery provides a visual library of project ideas.
+- **App gallery**: The App Gallery provides a visual library of project ideas.
   You can browse what's possible with Gemini, preview applications instantly,
   and remix them to make them your own.
 
@@ -175,16 +175,16 @@ intuitive and visual:
 
 Once your app is ready, you can publish or export it:
 
--   **Cloud Run**: Publish your app as a scalable service.
+- **Cloud Run**: Publish your app as a scalable service.
   Pricing for [Google Cloud Run](https://cloud.google.com/run) may apply based
   on usage. To learn more, see
   [Publish your app in Google AI Studio](/docs/aistudio-deploying).
 
--     **Custom domains**: Buy and connect your own domain directly from the
-  **Publish** panel when publishing on a paid Google Cloud project. See
-  [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).
+-   **Custom domains**: Buy and connect your own domain directly from the
+    **Publish** panel when publishing on a paid Google Cloud project. See
+    [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).
 
--   **GitHub**: Sync your project with a new or existing GitHub repository to
+- **GitHub**: Sync your project with a new or existing GitHub repository to
   manage source code or collaborate with teammates.
 
 
@@ -198,13 +198,13 @@ When you create a new web app that uses the Gemini API, AI Studio automatically
 configures your Gemini API key as a secret in the app's server-side environment.
 You can view and manage this key in the **Secrets** panel.
 
--   **Automatic setup**: Your `GEMINI_API_KEY` is set up for you — no manual
+- **Automatic setup**: Your `GEMINI_API_KEY` is set up for you — no manual
   configuration is required to start building.
 
--   **Server-side only**: API keys are injected into the server-side runtime and
+- **Server-side only**: API keys are injected into the server-side runtime and
   are never included in client-side code.
 
--   **Existing apps**: For apps built before May 14, 2026, the agent will
+- **Existing apps**: For apps built before May 14, 2026, the agent will
   automatically upgrade your Gemini API integration to the recommended
   server-side approach the next time you modify the app's Gemini features.
 
@@ -217,11 +217,11 @@ instead of a raw API key, so credentials are never embedded in your APK.
 
 ### Deployment outside Google AI Studio  {% id="deployment-outside-google-ai-studio" %}
 
--   **Cloud Run**: When you deploy to Cloud Run from AI Studio, your API key is
+- **Cloud Run**: When you deploy to Cloud Run from AI Studio, your API key is
   included securely in the server-side environment. The deployed app will use
   your API key for all users' Gemini API calls.
 
--   **ZIP download**: If you download your app as a ZIP file to run it
+- **ZIP download**: If you download your app as a ZIP file to run it
   elsewhere, you will need to set up the `GEMINI_API_KEY` environment variable
   in your hosting environment. Since your app's Gemini API calls are made from
   server-side code, the key is not exposed to end users.
@@ -333,19 +333,19 @@ standard [policy-controlled features](https://github.com/w3c/webappsec-permissio
 
 AI Studio supports two-way sync with GitHub:
 
--   **Import a repository**: In Build mode, select **Import from GitHub**
+- **Import a repository**: In Build mode, select **Import from GitHub**
   from the **Add files** (+ icon) menu in the prompt input box to import
   existing code.
 
--   **Link a repository**: In Settings, open the **GitHub** tab to create a
+- **Link a repository**: In Settings, open the **GitHub** tab to create a
   new GitHub repository from your app or link to an existing one.
 
--   **Two-way sync**: Push changes prompted in AI Studio directly to your
+- **Two-way sync**: Push changes prompted in AI Studio directly to your
   repository with AI-generated commit messages, or pull changes made
   externally (such as local IDE edits or teammate pull requests) back into AI
   Studio.
 
--   **Resolve merge conflicts**: If changes conflict when syncing with
+- **Resolve merge conflicts**: If changes conflict when syncing with
   GitHub, AI Studio provides a **Resolve conflicts** dialog with a
   side-by-side diff viewer, allowing you to review differences and choose
   whether to keep the AI Studio or GitHub version for each conflicted file.
@@ -383,18 +383,18 @@ result in the termination of your access to AI Studio.
 As a reminder, as the owner of your application, you are responsible for
 its behavior and all data it handles. This includes:
 
--   **Legal Compliance and Third Party Rights:** Ensuring your app complies
+- **Legal Compliance and Third Party Rights:** Ensuring your app complies
   with all applicable laws and regulations and does not violate the rights
   of others, including intellectual property and privacy rights.
 
--   **Content Monitoring:** Compliance with additional terms may apply to
+- **Content Monitoring:** Compliance with additional terms may apply to
   other services used by your app. For example,
   [Google Cloud Terms of Service](https://cloud.google.com/terms),
   applicable to Firestore, require customers hosting third-party content to
   publish policies defining what content is prohibited (e.g., illegal
   content) and monitor for presence of that illegal content.
 
--   **Safe Implementation:** Implementing the necessary safeguards and
+- **Safe Implementation:** Implementing the necessary safeguards and
   moderation tools to prevent your application from being misused.
 
 

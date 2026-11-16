@@ -183,14 +183,17 @@ prompts = [
 
 ### Real-time steering strategies  {% id="steering-strategies" %}
 
-* **Blending genres**: Blend distinct styles by assigning balanced weights:  * `ambient synth pads (weight: 0.8)` + `lo-fi hip-hop drums (weight: 0.6)`
+* **Blending genres**: Blend distinct styles by assigning balanced weights:
+  * `ambient synth pads (weight: 0.8)` + `lo-fi hip-hop drums (weight: 0.6)`
   * `flamenco guitar (weight: 0.7)` + `deep house groove (weight: 0.5)`
 
-* **Dynamic transitions**: To transition the music smoothly, adjust prompt weights over time:  1. Start with `chill jazz piano (weight: 1.0)`.
+* **Dynamic transitions**: To transition the music smoothly, adjust prompt weights over time:
+  1. Start with `chill jazz piano (weight: 1.0)`.
   2. Gradually add `electronic breakbeat (weight: 0.3)`.
   3. Increase `electronic breakbeat` to `0.8` while lowering `chill jazz piano` to `0.3`.
 
-* **Layering elements**: Keep instrument tags and mood tags separate so you can adjust them independently:  * Prompt 1: `bossa nova guitar (weight: 0.9)`
+* **Layering elements**: Keep instrument tags and mood tags separate so you can adjust them independently:
+  * Prompt 1: `bossa nova guitar (weight: 0.9)`
   * Prompt 2: `warm acoustic bass (weight: 0.7)`
   * Prompt 3: `subtle vinyl crackle (weight: 0.3)`
 
@@ -199,15 +202,15 @@ prompts = [
 
 ### Lyria 3.5 examples
 
-* **Lo-Fi Study Beat**:  ```none
+* **Lo-Fi Study Beat**:```none
   A 30-second lofi hip hop beat with dusty vinyl crackle, mellow Rhodes piano chords, a relaxed boom-bap drum groove at 82 BPM, and a warm upright bassline. Instrumental only.
   ```
 
-* **Pop Anthem**:  ```none
+* **Pop Anthem**:```none
   An upbeat, feel-good indie-pop song in G major at 122 BPM. Bright acoustic guitar strumming, driving kick drum, handclaps, and warm female vocal harmonies. The lyrics describe an unforgettable summer road trip with friends.
   ```
 
-* **Cinematic Cyberpunk**:  ```none
+* **Cinematic Cyberpunk**:```none
   Dark, cinematic cyberpunk synthwave at 110 BPM in D minor. Heavy distorted bass, ominous arpeggiated analog synthesizers, distant metallic percussion, and an ethereal female vocalise swelling during the climax.
   ```
 

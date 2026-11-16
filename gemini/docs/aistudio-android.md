@@ -34,10 +34,10 @@ To start building an Android app:
 1. Go to [Build mode](https://aistudio.google.com/apps) in Google AI Studio using the left-hand navigation panel.
 2. Select **Android** from the platform picker.
 3. Enter a prompt describing the app you want to build (for example, *"Create a
-  daily task tracker with local storage"* or *"Build a recipe app that uses AI
-  to suggest meals from ingredients"*).
+   daily task tracker with local storage"* or *"Build a recipe app that uses AI
+   to suggest meals from ingredients"*).
 4. The agent generates the project and launches it in the browser-based
-  Android emulator.
+   Android emulator.
 
 You can then iterate on your app using the chat panel, just like the web
 experience. The agent manages all files in your Android project and propagates
@@ -53,24 +53,24 @@ agent to build features that require generative AI, a database, or sign-in, it
 can automatically provision and configure the following services in your
 Firebase project:
 
--   **[Firebase AI Logic](https://firebase.google.com/docs/ai-logic) and
+- **[Firebase AI Logic](https://firebase.google.com/docs/ai-logic) and
   [Firebase App Check](https://firebase.google.com/docs/ai-logic/app-check)**:
   Call Gemini models directly from your Android app without embedding raw API
   keys in the APK. AI Studio automatically configures App Check to verify that
   requests originate from an authentic instance of your app:
 
   -   **Testing and sharing (debug builds)**: Uses an App Check debug token
-    managed automatically by AI Studio when previewing in the browser-based
-    emulator, installing over USB, or sharing with testers.
+      managed automatically by AI Studio when previewing in the browser-based
+      emulator, installing over USB, or sharing with testers.
   -   **Publishing to Google Play (release builds)**: Automatically switches
-    to reCAPTCHA Enterprise using a pre-configured site key when building a
-    release version for Google Play.
+      to reCAPTCHA Enterprise using a pre-configured site key when building a
+      release version for Google Play.
 
--   **Cloud Firestore**: Store and sync data in a NoSQL cloud database,
+- **Cloud Firestore**: Store and sync data in a NoSQL cloud database,
   including automatically generated Firestore Security Rules
   (`firestore.rules`).
 
--   **Firebase Authentication**: Add "Sign in with Google" flows to authenticate
+- **Firebase Authentication**: Add "Sign in with Google" flows to authenticate
   users.
 
 
@@ -86,12 +86,12 @@ You don't need to install the Android SDK, Android Studio, or a local emulator.
 
 The emulator provides:
 
--   **Pixel-like device simulation**: tap, scroll, and interact with your app
+- **Pixel-like device simulation**: tap, scroll, and interact with your app
   just like on a real device.
 
--   **Rotation support**: toggle between portrait and landscape orientation.
+- **Rotation support**: toggle between portrait and landscape orientation.
 
--   **Live preview**: when the agent makes code changes, the app rebuilds and
+- **Live preview**: when the agent makes code changes, the app rebuilds and
   the emulator refreshes automatically.
 
 
@@ -116,13 +116,13 @@ is required.
 
 ### Prerequisites  {% id="prerequisites" %}
 
--   A Chrome or Edge browser that supports WebUSB.
+- A Chrome or Edge browser that supports WebUSB.
 
--   An Android device with
+- An Android device with
   [Developer Options and USB Debugging](https://developer.android.com/studio/debug/dev-options)
   enabled.
 
--   A USB cable connecting your device to your computer.
+- A USB cable connecting your device to your computer.
 
 
 ### Install the app on your device  {% id="install-the-app-on-your-device" %}
@@ -146,24 +146,24 @@ testing track, which lets you distribute the app to up to 100 testers.
 
 ### Prerequisites  {% id="prerequisites" %}
 
--   A [Google Play Developer account](https://play.google.com/console/signup)
+- A [Google Play Developer account](https://play.google.com/console/signup)
   (requires a one-time $25 registration fee).
 
--   A completed developer profile in the Play Console.
+- A completed developer profile in the Play Console.
 
 
 ### Publish your app  {% id="publish-your-app" %}
 
-1.   Open **Settings > Publish** in Google AI Studio.
+1. Open **Settings > Publish** in Google AI Studio.
 
-2.   Click **Publish to Play Store**.
+2. Click **Publish to Play Store**.
 
-3.   Authenticate with your Google Play Developer account.
+3. Authenticate with your Google Play Developer account.
 
-4.   AI Studio signs the APK, creates the app listing (or uploads a new version),
-  and publishes to the internal testing track.
+4. AI Studio signs the APK, creates the app listing (or uploads a new version),
+   and publishes to the internal testing track.
 
-5.   You receive a link to share with your testers.
+5. You receive a link to share with your testers.
 
 
 AI Studio manages APK signing automatically using a managed keystore. You can
@@ -181,19 +181,19 @@ Console.
 When you build an Android app, the agent generates a standard Gradle-based
 project with the following structure:
 
--   **Build configuration**: `build.gradle.kts` files (project and app level)
+- **Build configuration**: `build.gradle.kts` files (project and app level)
   using Kotlin DSL.
 
--   **UI layer**: [Jetpack Compose](https://developer.android.com/develop/ui/compose)
+- **UI layer**: [Jetpack Compose](https://developer.android.com/develop/ui/compose)
   components with [Material 3](https://m3.material.io/) theming.
 
--   **Architecture**: single-activity architecture with ViewModels and data
+- **Architecture**: single-activity architecture with ViewModels and data
   classes.
 
--   **Resources**: `AndroidManifest.xml`, drawables, strings, and other Android
+- **Resources**: `AndroidManifest.xml`, drawables, strings, and other Android
   resources.
 
--   **Firebase configuration** (when Firebase is enabled):
+- **Firebase configuration** (when Firebase is enabled):
   `google-services.json`, `firebase_applet_config.xml`, and `firestore.rules`.
 
 
@@ -210,19 +210,19 @@ Android app building in AI Studio has the following limitations:
 
 ### Platform limitations  {% id="platform-limitations" %}
 
--   **Client-side only**: Android apps don't include a server-side component.
+- **Client-side only**: Android apps don't include a server-side component.
   Features requiring a server runtime (secrets management, multiplayer, Google
   Workspace APIs) are not available.
 
--   **Single-activity architecture**: only single-activity, single-module
+- **Single-activity architecture**: only single-activity, single-module
   projects are supported.
 
--   **Jetpack Compose only**: apps use Kotlin and Jetpack Compose. Java and
+- **Jetpack Compose only**: apps use Kotlin and Jetpack Compose. Java and
   XML layouts are not supported.
 
--   **No NDK or native code**: C and C++ code is not supported.
+- **No NDK or native code**: C and C++ code is not supported.
 
--   **No Wear OS or Android TV**: only phone and tablet form factors are
+- **No Wear OS or Android TV**: only phone and tablet form factors are
   supported.
 
 

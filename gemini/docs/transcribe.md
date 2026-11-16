@@ -786,10 +786,11 @@ You can combine `diarization_mode` and `timestamp_granularities` in a single req
 Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
 
 *   **`verbatim` (default)**: Returns an exact word-for-word transcript of everything spoken, preserving raw filler words ("um", "uh", "like", "you know"), repetitions, pauses, and false starts. Required when using timestamps or speaker diarization.
-*   **`smart` (Smart transcription)**: Optimizes the transcript for reading by applying intelligent post-processing:  *   **Disfluency removal**: Strips conversational filler words, stuttering, and false starts.
-  *   **Inline self-corrections**: Resolves spoken corrections directly (for example, *"Let's meet on Tuesday, actually no, Wednesday at two"* becomes *"Let's meet on Wednesday at 2:00 PM"*).
-  *   **Automatic structured formatting**: Automatically structures spoken thoughts into paragraphs, numbered lists, bullet points, formatted dates, currencies, and numbers.
-  *   **Grammatical cleanup**: Applies natural punctuation, sentence casing, and flow.
+*   **`smart` (Smart transcription)**: Optimizes the transcript for reading by applying intelligent post-processing:
+    *   **Disfluency removal**: Strips conversational filler words, stuttering, and false starts.
+    *   **Inline self-corrections**: Resolves spoken corrections directly (for example, *"Let's meet on Tuesday, actually no, Wednesday at two"* becomes *"Let's meet on Wednesday at 2:00 PM"*).
+    *   **Automatic structured formatting**: Automatically structures spoken thoughts into paragraphs, numbered lists, bullet points, formatted dates, currencies, and numbers.
+    *   **Grammatical cleanup**: Applies natural punctuation, sentence casing, and flow.
 
 
 {% table %}

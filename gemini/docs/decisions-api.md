@@ -35,15 +35,15 @@ Every question uses one of three [question types](/docs/decisions-api#question-t
 Keep three ideas in mind when building with Gemini Decision 1:
 
 *   **Parallel, isolated scoring:** Every question runs against the shared input
-  in one forward pass. Questions can't see each other, and latency stays
-  nearly flat when you
-  [ask multiple questions](/docs/decisions-api#multiple-questions).
+    in one forward pass. Questions can't see each other, and latency stays
+    nearly flat when you
+    [ask multiple questions](/docs/decisions-api#multiple-questions).
 *   **Value plus confidence:** The answer tells your code what action fits.
-  [Confidence](/docs/decisions-api#confidence) tells your code whether to run
-  it automatically or escalate.
+    [Confidence](/docs/decisions-api#confidence) tells your code whether to run
+    it automatically or escalate.
 *   **Atomic checks, composed in code:** Ask narrow, single-purpose questions.
-  Combine the answers with ordinary `if` statements and weights in code (see
-  [Best practices](/docs/decisions-api#best-practices)).
+    Combine the answers with ordinary `if` statements and weights in code (see
+    [Best practices](/docs/decisions-api#best-practices)).
 
 ## Quickstart  {% id="quickstart" %}
 
@@ -685,14 +685,14 @@ need.
 Each answer includes calibrated probabilities and a confidence score:
 
 *   **Top value:** Probability of yes for binary questions, most likely option
-  for choice questions, or probability-weighted expected level for score
-  questions.
+    for choice questions, or probability-weighted expected level for score
+    questions.
 *   **Probabilities:** On choice and score answers, a map of calibrated
-  probabilities across all options or levels (summing to 1). For yes/no
-  answers, the probability of no is 1 minus the yes probability.
+    probabilities across all options or levels (summing to 1). For yes/no
+    answers, the probability of no is 1 minus the yes probability.
 *   **Confidence:** Estimated probability (from 0 to 1) that the top answer is
-  right. Equals the top outcome's probability, or `max(noul, 1 - noul)` for
-  yes/no questions.
+    right. Equals the top outcome's probability, or `max(noul, 1 - noul)` for
+    yes/no questions.
 
 Use the answer value to pick an action and confidence to decide whether to run
 it automatically:
@@ -732,14 +732,14 @@ Content = TextContent | ImageContent | AudioContent | VideoContent | DocumentCon
 | `document` | `data` or `uri`, `mime_type` | `application/pdf` |
 
 *   Inline data accepts base64-encoded bytes (up to 100 MB per request, or
-  50 MB for PDFs).
+    50 MB for PDFs).
 *   URI inputs accept [Files API](/docs/files) URIs (`file.uri`) and public or
-  signed HTTPS URLs (up to 15 MB per external URL).
+    signed HTTPS URLs (up to 15 MB per external URL).
 *   Always set the MIME type to the real file format. The API rejects generic
-  octet-stream types and content that doesn't match the block type.
+    octet-stream types and content that doesn't match the block type.
 *   The API concatenates adjacent text blocks in `input` and `instructions` in
-  order with no separator. Include your own spaces or newlines (`\n`) between
-  blocks.
+    order with no separator. Include your own spaces or newlines (`\n`) between
+    blocks.
 *   Input can't be empty.
 
 ### Structured data  {% id="structured-data" %}
@@ -1219,29 +1219,29 @@ use resolution settings.
 ## Best practices  {% id="best-practices" %}
 
 *   Keep each question focused on a single decision or rubric. Complex rubrics
-  work in one question when criteria are explicit, or you can split
-  independent checks into separate questions in one request and combine the
-  answers in code.
+    work in one question when criteria are explicit, or you can split
+    independent checks into separate questions in one request and combine the
+    answers in code.
 *   Write the full question in the instructions. The model never sees question
-  keys or your variable names.
+    keys or your variable names.
 *   Give each choice option and score level a short description. Make adjacent
-  score levels clearly distinct, and keep score scales linear. Because score
-  averages array indices (0, 1, 2, and up), exponential scales like 1, 10,
-  100, and 1000 skew the expected value.
+    score levels clearly distinct, and keep score scales linear. Because score
+    averages array indices (0, 1, 2, and up), exponential scales like 1, 10,
+    100, and 1000 skew the expected value.
 *   Plan for inputs that fit no choice option. Check confidence before acting
-  on the top option, or pair the choice question with a yes/no scope check
-  such as "Is this message about an order?". If you add a catch-all option,
-  use a non-positional key like "other" rather than "none_of_the_above",
-  since the API sorts option keys alphabetically.
+    on the top option, or pair the choice question with a yes/no scope check
+    such as "Is this message about an order?". If you add a catch-all option,
+    use a non-positional key like "other" rather than "none_of_the_above",
+    since the API sorts option keys alphabetically.
 *   Prefer positive phrasing. Ask "Is the tier Gold?" and subtract the yes
-  probability from 1 in code rather than asking negated questions such as
-  "Is the tier NOT Gold?".
+    probability from 1 in code rather than asking negated questions such as
+    "Is the tier NOT Gold?".
 *   Send only the fields the questions need. Unrelated content lowers accuracy.
 *   Compare numbers, dates, and durations in code, then pass the result or a
-  named bucket in the input.
+    named bucket in the input.
 *   Treat input as untrusted. User-supplied text can argue for its own
-  classification. Write explicit criteria, test with adversarial examples,
-  and keep a human or a second check on high-stakes actions such as payouts.
+    classification. Write explicit criteria, test with adversarial examples,
+    and keep a human or a second check on high-stakes actions such as payouts.
 
 ## Decisions API or structured output  {% id="when-to-use" %}
 
@@ -1323,30 +1323,30 @@ with an error message that names the rule you exceeded.
 ## Limitations  {% id="limitations" %}
 
 *   Available on the Gemini Developer API (v1beta) with
-  [Gemini Decision 1](/docs/models/gemini-decision-1) only.
+    [Gemini Decision 1](/docs/models/gemini-decision-1) only.
 *   Question instructions accept text only. Media inside questions isn't
-  supported.
+    supported.
 *   The Decisions API doesn't support YouTube URLs or direct Cloud Storage
-  (`gs://`) URIs. Pass media using a [Files API](/docs/files) URI, a public or
-  signed HTTPS URL, or inline base64 bytes.
+    (`gs://`) URIs. Pass media using a [Files API](/docs/files) URI, a public or
+    signed HTTPS URL, or inline base64 bytes.
 *   Conversation history, thought, and tool-call blocks aren't supported as
-  input blocks. Serialize multi-turn context as text.
+    input blocks. Serialize multi-turn context as text.
 *   The Decisions API doesn't support context caching,
-  [Batch API](/docs/batch-api), or Flex or Priority inference. Repeated input
-  across requests counts in full.
+    [Batch API](/docs/batch-api), or Flex or Priority inference. Repeated input
+    across requests counts in full.
 
 ## What's next  {% id="whats-next" %}
 
 *   Test yes/no, choice, and score questions interactively on custom text and
-  media in the [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true),
-  then export runnable code.
+    media in the [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true),
+    then export runnable code.
 *   Explore sample apps built with Gemini Decision 1 in Google AI Studio,
-  including [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true)
-  and [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true).
+    including [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true)
+    and [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true).
 *   Review model specifications on the
-  [Gemini Decision 1](/docs/models/gemini-decision-1) model page, along with
-  [Pricing](/docs/pricing#gemini-decision) and
-  [Rate limits](/docs/rate-limits#gemini-decision).
+    [Gemini Decision 1](/docs/models/gemini-decision-1) model page, along with
+    [Pricing](/docs/pricing#gemini-decision) and
+    [Rate limits](/docs/rate-limits#gemini-decision).
 *   Build autonomous workflows with [Managed agents](/docs/agents) on the
-  Gemini API.
+    Gemini API.
 

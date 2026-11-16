@@ -130,9 +130,9 @@ with `FREE_TIER_VERIFICATION_REQUIRED`, or if Google AI Studio asks you to
 verify your account after unusual activity, do one of the following:
 
 *   Follow [Project and account verification](/docs/verification) to verify
-  with a mobile device in Google AI Studio.
+    with a mobile device in Google AI Studio.
 *   [Set up billing](/docs/billing#setup-billing) to use the paid tier without
-  verifying a device.
+    verifying a device.
 
 ### Gemini API free tier unavailability  {% id="free-tier-unavailable" %}
 
@@ -140,14 +140,14 @@ Not all Google Cloud projects or accounts are eligible for the Gemini API free
 tier. If your project is restricted from using the free tier:
 
 *   **Creating a new API key in the same project won't resolve the error.**
-  Google evaluates eligibility at the Google Cloud project level.
+    Google evaluates eligibility at the Google Cloud project level.
 *   **To use the Gemini API with this project, you must upgrade to the paid
-  tier** by linking an active
-  [Cloud Billing account](https://aistudio.google.com/billing).
+    tier** by linking an active
+    [Cloud Billing account](https://aistudio.google.com/billing).
 *   Note: Upgrading a project to the paid tier doesn't unlock free-tier quota.
-  Google bills paid-tier usage according to
-  [Gemini API pricing](/docs/pricing), or deducts it from eligible Google
-  Cloud credits.
+    Google bills paid-tier usage according to
+    [Gemini API pricing](/docs/pricing), or deducts it from eligible Google
+    Cloud credits.
 
 ### Cloud Billing account payment required  {% id="payment-needed" %}
 
@@ -155,10 +155,10 @@ If your project is already linked to a Cloud Billing account and shows **Payment
 needed** (or returns `403 PERMISSION_DENIED` citing an outstanding balance):
 
 *   Visit the [AI Studio Billing page](https://aistudio.google.com/billing) or
-  the [Google Cloud Billing Console](https://console.cloud.google.com/billing)
-  to resolve any past-due balance or update your payment method.
+    the [Google Cloud Billing Console](https://console.cloud.google.com/billing)
+    to resolve any past-due balance or update your payment method.
 *   Once your billing account is back in good standing, your project regains
-  API access automatically.
+    API access automatically.
 
 ### Leaked or blocked API keys  {% id="api-key-leaked-or-blocked" %}
 
@@ -166,7 +166,7 @@ If the `403 PERMISSION_DENIED` error states that your API key was reported as
 leaked or blocked:
 
 *   Go to the [AI Studio API Keys page](https://aistudio.google.com/apikeys) to
-  generate a new API key and update your application credentials.
+    generate a new API key and update your application credentials.
 *   Never embed API keys directly in client-side code or public repositories.
 
 ### Project or billing account policy suspension  {% id="policy-suspension" %}

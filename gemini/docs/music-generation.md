@@ -1524,62 +1524,62 @@ To learn how to craft effective prompts for music genres, instruments, song stru
 
 ## Best practices  {% id="best-practices" %}
 
-*     **Iterate with Clip first.** Use the faster `lyria-3-clip-preview` model
-  to experiment with prompts before committing to a full-length generation
-  with `lyria-3.5`.
+*   **Iterate with Clip first.** Use the faster `lyria-3-clip-preview` model
+    to experiment with prompts before committing to a full-length generation
+    with `lyria-3.5`.
 
-*     **Be specific.** Vague prompts produce generic results. Mention instruments,
-  BPM, key, mood, and structure for the best output.
+*   **Be specific.** Vague prompts produce generic results. Mention instruments,
+    BPM, key, mood, and structure for the best output.
 
-*     **Match your language.** Prompt in the language you want the lyrics in.
+*   **Match your language.** Prompt in the language you want the lyrics in.
 
-*     **Use section tags.** `[Verse]`, `[Chorus]`, `[Bridge]` tags give the model
-  clear structure to follow.
+*   **Use section tags.** `[Verse]`, `[Chorus]`, `[Bridge]` tags give the model
+    clear structure to follow.
 
-*     **Separate lyrics from instructions.** When providing custom lyrics, clearly
-  separate them from your musical direction instructions.
+*   **Separate lyrics from instructions.** When providing custom lyrics, clearly
+    separate them from your musical direction instructions.
 
 
 ## Limitations  {% id="limitations" %}
 
-*     **Safety**: All prompts are checked by safety filters. Prompts that trigger
-  the filters will be blocked. This includes prompts that request specific
-  artist voices or the generation of copyrighted lyrics.
+*   **Safety**: All prompts are checked by safety filters. Prompts that trigger
+    the filters will be blocked. This includes prompts that request specific
+    artist voices or the generation of copyrighted lyrics.
 
-*     **Watermarking**: All generated audio includes a [SynthID audio
-  watermark](https://deepmind.google/technologies/synthid/) for
-  identification. This watermark is imperceptible to the human ear and does
-  not affect the listening experience.
+*   **Watermarking**: All generated audio includes a [SynthID audio
+    watermark](https://deepmind.google/technologies/synthid/) for
+    identification. This watermark is imperceptible to the human ear and does
+    not affect the listening experience.
 
-*     **Multi-turn editing**: Music generation is a single-turn process. Iterative
-  editing or refining a generated clip through multiple prompts is not
-  supported in the current version of Lyria 3.5.
+*   **Multi-turn editing**: Music generation is a single-turn process. Iterative
+    editing or refining a generated clip through multiple prompts is not
+    supported in the current version of Lyria 3.5.
 
-*     **Length**: The Clip model always generates 30-second clips. The Pro model
-  generates songs that last a couple of minutes; exact duration can be
-  influenced through your prompt.
+*   **Length**: The Clip model always generates 30-second clips. The Pro model
+    generates songs that last a couple of minutes; exact duration can be
+    influenced through your prompt.
 
-*     **Determinism**: Results may vary between calls, even with the same prompt.
+*   **Determinism**: Results may vary between calls, even with the same prompt.
 
 
 ## What's next  {% id="next-steps" %}
 
-*     See the [Lyria prompt guide](/docs/lyria-prompt-guide) for in-depth prompting strategies and keyword vocabularies,
+*   See the [Lyria prompt guide](/docs/lyria-prompt-guide) for in-depth prompting strategies and keyword vocabularies,
 
-*     Check [pricing](/docs/pricing) for Lyria 3.5 models,
+*   Check [pricing](/docs/pricing) for Lyria 3.5 models,
 
-*     Try [real-time, streaming music generation](/docs/realtime-music-generation)
-  with Lyria RealTime,
+*   Try [real-time, streaming music generation](/docs/realtime-music-generation)
+    with Lyria RealTime,
 
-*     Generate multi-speaker conversations with the [TTS
-  models](/docs/speech-generation),
+*   Generate multi-speaker conversations with the [TTS
+    models](/docs/speech-generation),
 
-*     Discover how to generate [images](/docs/image-generation) or
-  [videos](/docs/video),
+*   Discover how to generate [images](/docs/image-generation) or
+    [videos](/docs/video),
 
-*     Find out how Gemini can [understand audio files](/docs/audio),
+*   Find out how Gemini can [understand audio files](/docs/audio),
 
-*     Have a real-time conversation with Gemini using the [Live
-  API](/docs/live-api).
+*   Have a real-time conversation with Gemini using the [Live
+    API](/docs/live-api).
 
 

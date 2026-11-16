@@ -268,7 +268,8 @@ Lyria RealTime uses weighted prompts to blend musical genres, instruments, and m
 * Client applications must implement robust audio buffering to ensure smooth
   playback. This helps account for network jitter and slight variations in
   generation latency.
-* Effective prompting:  * Be descriptive. Use adjectives describing mood, genre, and instrumentation.
+* Effective prompting:
+  * Be descriptive. Use adjectives describing mood, genre, and instrumentation.
   * Iterate and steer gradually. Rather than completely changing the prompt,
     try adding or modifying elements to morph the music more smoothly.
   * Experiment with weight on `WeightedPrompt` to influence how strongly a new
@@ -296,7 +297,8 @@ Music generation can be influenced in real time by sending messages containing:
   Lyria Realtime.
 * `MusicGenerationConfig`: Configuration for the music generation process,
   influencing the characteristics of the output audio.). Parameters
-  include:  * `guidance`: (float) Range: `[0.0, 6.0]`. Default: `4.0`.
+  include:
+  * `guidance`: (float) Range: `[0.0, 6.0]`. Default: `4.0`.
     Controls how strictly the model follows the prompts. Higher guidance
     improves adherence to the prompt, but makes transitions more abrupt.
   * `bpm`: (int) Range: `[60, 200]`.

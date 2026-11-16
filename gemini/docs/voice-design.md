@@ -133,14 +133,14 @@ output-only `sample_audio` field (`mime_type: "audio/wav"`, base64-encoded
 ## How Voice design works  {% id="how-voice-design-works" %}
 
 1.  **Create a prompted voice:** Call `voices.create` (`POST /v1beta/voices`)
-  with `type="prompted"` and `store=True`.
+    with `type="prompted"` and `store=True`.
 2.  **Receive a persistent `voice_id` and `sample_audio` preview:** The API
-  generates the vocal identity, stores it in your project, and returns a
-  permanent ID (for example, `voice_abc123...`) along with `sample_audio`
-  (`mime_type: "audio/wav"`, base64-encoded `data`) containing the generated
-  preview audio for the voice.
+    generates the vocal identity, stores it in your project, and returns a
+    permanent ID (for example, `voice_abc123...`) along with `sample_audio`
+    (`mime_type: "audio/wav"`, base64-encoded `data`) containing the generated
+    preview audio for the voice.
 3.  **Synthesize speech:** Pass the `voice_id` anywhere a voice name is accepted
-  in your synthesis requests.
+    in your synthesis requests.
 
 ## Synthesize speech with your designed voice  {% id="synthesize-speech-with-your-designed-voice" %}
 
@@ -260,13 +260,13 @@ the Voices API (see
 for all filter parameters).
 
 *   **Storage limits and TTL:** Stateful voices (`store=True`, shared across
-  prompted and replicated voices) have a limit of **200 voices per project**
-  and a **1-year TTL** (time-to-live).
+    prompted and replicated voices) have a limit of **200 voices per project**
+    and a **1-year TTL** (time-to-live).
 *   **`sample_audio` availability:** `voices.create()` (`CreateVoice`) and
-  `voices.get()` (`GetVoice`) populate `sample_audio` (`mime_type:
-"audio/wav"`, base64-encoded `data`) for `"prompted"` voices. To keep
-  listing lightweight, `voices.list()` (`ListVoices`) omits `sample_audio`
-  (and `sample_audio` is unset for `"replicated"` and `"prebuilt"` voices).
+    `voices.get()` (`GetVoice`) populate `sample_audio` (`mime_type:
+    "audio/wav"`, base64-encoded `data`) for `"prompted"` voices. To keep
+    listing lightweight, `voices.list()` (`ListVoices`) omits `sample_audio`
+    (and `sample_audio` is unset for `"replicated"` and `"prebuilt"` voices).
 
 {% tabs %}
   {% tab label="Python" %}
@@ -341,23 +341,23 @@ for all filter parameters).
 ## Prompting best practices for Voice design  {% id="prompting-best-practices-for-voice-design" %}
 
 *   **Put permanent vocal traits in Voice design, not `style`:** Define
-  immutable characteristics—such as age, gender, timbre, vocal texture, and
-  regional accent—when creating the voice in `voices.create`.
+    immutable characteristics—such as age, gender, timbre, vocal texture, and
+    regional accent—when creating the voice in `voices.create`.
 *   **Reserve `speech_metadata.style` for situational emotion:** Once your
-  custom voice is created, use short `style` prompts (for example,
-  `"whispered urgently"` or `"cheerful and energetic"`) to steer turn-by-turn
-  acting without altering the speaker's core identity.
+    custom voice is created, use short `style` prompts (for example,
+    `"whispered urgently"` or `"cheerful and energetic"`) to steer turn-by-turn
+    acting without altering the speaker's core identity.
 *   **Be specific and concise:** A clear 1–2 sentence description (such as
-  *"A crisp, energetic sports announcer in her 30s with a slight Midwestern
-  accent"*) produces cleaner, more consistent results than contradictory or
-  overly long paragraphs.
+    *"A crisp, energetic sports announcer in her 30s with a slight Midwestern
+    accent"*) produces cleaner, more consistent results than contradictory or
+    overly long paragraphs.
 
 ## What's next  {% id="whats-next" %}
 
 *   Learn how to replicate an existing speaker's voice in
-  [Voice replication](/docs/voice-replication).
+    [Voice replication](/docs/voice-replication).
 *   Edit and refine prebuilt or custom voices with natural-language instructions
-  in [Voice remixing](/docs/voice-remixing).
+    in [Voice remixing](/docs/voice-remixing).
 *   Explore turn-level styling, inline tags, and multi-speaker dialogue in the
-  [Text-to-speech guide](/docs/speech-generation).
+    [Text-to-speech guide](/docs/speech-generation).
 

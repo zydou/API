@@ -23,22 +23,22 @@ Before you purchase or attach a custom domain, confirm your project meets these
 three requirements:
 
 1. **Paid Google Cloud project**: Custom domains require a
-  [paid Google Cloud project](/docs/aistudio-deploying#standard-deployment)
-  with an active Cloud Billing account. Custom domains are not available on the
-  [Google Cloud Starter Tier](/docs/aistudio-deploying#about-the-starter-tier).
-  If your app uses Starter Tier, click **Upgrade to continue** on the **Custom
-  domains** card in the **Publish** panel to attach a billing account.
+   [paid Google Cloud project](/docs/aistudio-deploying#standard-deployment)
+   with an active Cloud Billing account. Custom domains are not available on the
+   [Google Cloud Starter Tier](/docs/aistudio-deploying#about-the-starter-tier).
+   If your app uses Starter Tier, click **Upgrade to continue** on the **Custom
+   domains** card in the **Publish** panel to attach a billing account.
 2. **IAM permissions**: Your Google Account needs **Owner** (`roles/owner`) or
-  **Editor** (`roles/editor`) on the project. Alternatively, grant **Cloud
-  Domains Admin** (`roles/domains.admin`), **DNS Administrator**
-  (`roles/dns.admin`), and **Cloud Run Admin** (`roles/run.admin`). If the
-  Cloud Domains, Cloud DNS, and Cloud Run APIs aren't enabled, grant **Service
-  Usage Admin** (`roles/serviceusage.serviceUsageAdmin`) or
-  `serviceusage.services.enable`.
+   **Editor** (`roles/editor`) on the project. Alternatively, grant **Cloud
+   Domains Admin** (`roles/domains.admin`), **DNS Administrator**
+   (`roles/dns.admin`), and **Cloud Run Admin** (`roles/run.admin`). If the
+   Cloud Domains, Cloud DNS, and Cloud Run APIs aren't enabled, grant **Service
+   Usage Admin** (`roles/serviceusage.serviceUsageAdmin`) or
+   `serviceusage.services.enable`.
 3. **Available domain registration quota**: Each Google Cloud project has a
-  default limit on active domain registrations, which varies by project
-  history. If you reach your project limit,
-  [request additional domain quota](/docs/aistudio-custom-domains#request-additional-domains).
+   default limit on active domain registrations, which varies by project
+   history. If you reach your project limit,
+   [request additional domain quota](/docs/aistudio-custom-domains#request-additional-domains).
 
 {% callout type="note" %}
   Attaching a Cloud Billing account upgrades a Starter Tier project to a standard
@@ -73,33 +73,34 @@ one to an already published app. The following sections also cover email
 verification and SSL provisioning.
 
 1. Open your web app in [Build mode](https://aistudio.google.com/apps) and click
-  **Publish** in the top-right corner.
-2. Start the custom domain flow:  * **Unpublished app**: Confirm your Google Cloud project and billing account,
-    click **Continue**, and click **Purchase a domain** on the **Custom
-    domains** card.
-  * **Published app**: Next to **App URL**, click **+** (**Add custom domain**)
-    and select **Buy a new domain**. To replace a connected domain, open the
-    three-dot **Custom domain options** menu and select
-    **Change custom domain > Purchase a domain**.
+   **Publish** in the top-right corner.
+2. Start the custom domain flow:
+   * **Unpublished app**: Confirm your Google Cloud project and billing account,
+     click **Continue**, and click **Purchase a domain** on the **Custom
+     domains** card.
+   * **Published app**: Next to **App URL**, click **+** (**Add custom domain**)
+     and select **Buy a new domain**. To replace a connected domain, open the
+     three-dot **Custom domain options** menu and select
+     **Change custom domain > Purchase a domain**.
 
 3. Enter the domain name you want in **Search for a domain** and press **Enter**
-  or click the search button. AI Studio displays available domains and their
-  annual registration prices.
+   or click the search button. AI Studio displays available domains and their
+   annual registration prices.
 4. Click **Select** next to the domain you want. Click **Cost breakdown** to
-  review the domain registration cost and base Cloud DNS fees.
+   review the domain registration cost and base Cloud DNS fees.
 5. Check the box acknowledging the
-  [Squarespace Terms of Service](https://www.squarespace.com/terms-of-service)
-  and [Google Cloud Terms](https://cloud.google.com/terms) (shown on the first
-  domain purchase in a project), then click **Continue**.
+   [Squarespace Terms of Service](https://www.squarespace.com/terms-of-service)
+   and [Google Cloud Terms](https://cloud.google.com/terms) (shown on the first
+   domain purchase in a project), then click **Continue**.
 6. Fill out your registrant contact details. Enter your name, email, phone
-  number (for example, `+1 888 555 0123`), and mailing address. Your contact
-  information is private by default and hidden from public WHOIS lookups.
+   number (for example, `+1 888 555 0123`), and mailing address. Your contact
+   information is private by default and hidden from public WHOIS lookups.
 7. Click **Purchase domain for `<price>`+ /year** (for example, **Purchase
-  domain for $14.40+ /year**). Some Cloud Run regions don't support domain
-  mappings. If needed, AI Studio asks before moving your service to a supported
-  region.
+   domain for $14.40+ /year**). Some Cloud Run regions don't support domain
+   mappings. If needed, AI Studio asks before moving your service to a supported
+   region.
 8. After the confirmation banner appears, click **Continue** (and **Publish your
-  app** if you are publishing for the first time) to connect the domain.
+   app** if you are publishing for the first time) to connect the domain.
 
 ### Email verification  {% id="verify-email" %}
 
@@ -121,9 +122,9 @@ status spinner next to your domain under **App URL(s)**:
 
 1. **Purchasing domain**: Registers the domain in Cloud Domains.
 2. **Connecting domain to your app**: Creates the Cloud DNS managed zone, sets
-  DNS records, and maps the domain to your Cloud Run service.
+   DNS records, and maps the domain to your Cloud Run service.
 3. **Provisioning SSL certificate**: Issues a Google-managed SSL certificate so
-  your domain serves HTTPS traffic.
+   your domain serves HTTPS traffic.
 
 DNS and SSL setup takes 15 to 30 minutes. DNS changes can take longer to
 propagate. Your app stays accessible at its `ai.studio` URL while setup
@@ -138,11 +139,11 @@ is attached to another AI Studio app.
 
 1. Open the **Publish** panel on the target app.
 2. Select **Use a domain I own** on the **Custom domains** card (or click **+**
-  next to **App URL** and select **Use a domain you own** on a published app).
+   next to **App URL** and select **Use a domain you own** on a published app).
 3. Select the domain from the list. If it's attached to another app, confirm the
-  **Move domain** prompt.
+   **Move domain** prompt.
 4. Click **Continue**. Then click **Publish your app** (on first publish) or
-  **Finish** (when replacing a domain).
+   **Finish** (when replacing a domain).
 
 AI Studio detaches moved domains from the previous app and routes traffic to the
 new app. The previous app stays accessible at its `ai.studio` URL.
@@ -163,7 +164,8 @@ and click the three-dot **Custom domain options** menu next to the domain under
   subscription for the domain being replaced.
 * **Remove custom domain**: Detaches the custom domain so your app uses its
   built-in `ai.studio` URL, then prompts you to choose what happens to your
-  domain billing:  * **Cancel domain subscription**: Turns off annual auto-renewal. The domain
+  domain billing:
+  * **Cancel domain subscription**: Turns off annual auto-renewal. The domain
     remains yours until its current 1-year term ends and then expires without
     renewing. Canceling doesn't delete the domain's
     [Cloud DNS managed zone](https://console.cloud.google.com/net-services/dns/zones).
@@ -196,17 +198,17 @@ account. Your Google Account also needs `serviceusage.quotas.update` or
 To request a higher domain limit:
 
 1. Open the
-  [Domain registrations quota](https://console.cloud.google.com/iam-admin/quotas?service=domains.googleapis.com&metric=domain-registrations)
-  page in the Google Cloud console.
+   [Domain registrations quota](https://console.cloud.google.com/iam-admin/quotas?service=domains.googleapis.com&metric=domain-registrations)
+   page in the Google Cloud console.
 2. In the project picker at the top of the console, select the Google Cloud
-  project linked to your AI Studio app.
+   project linked to your AI Studio app.
 3. Check the box next to **Domain registrations** (under **Cloud Domains API**),
-  then click **Edit** (pencil icon). If prompted, click **Apply for higher
-  quota**.
+   then click **Edit** (pencil icon). If prompted, click **Apply for higher
+   quota**.
 4. Enter the total domains needed in **New value**, describe your use case in
-  **Request description**, and click **Done**.
+   **Request description**, and click **Done**.
 5. Click **Next**, confirm your contact details if prompted, and click **Submit
-  request**.
+   request**.
 
 Requests on newer Google Cloud projects undergo manual review and take 1 to 2
 business days. Google Cloud Support emails you after reviewing your request.

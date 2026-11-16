@@ -12,10 +12,10 @@ applications. When a user query has a context related to Maps data, the Gemini
 model leverages Google Maps to provide factually accurate and fresh answers that
 are relevant to the user's specified location or general area.
 
-*   **Accurate, location-aware responses:** Leverage Google Maps' extensive and
+* **Accurate, location-aware responses:** Leverage Google Maps' extensive and
   current data for geographically specific queries.
 
-*   **Enhanced personalization:** Tailor recommendations and information based
+* **Enhanced personalization:** Tailor recommendations and information based
   on user-provided locations.
 
 
@@ -269,27 +269,27 @@ data relevant to the provided location.
 
 The process typically involves:
 
-1.   **User query:** A user submits a query to your application, potentially
-  including geographical context (e.g., "coffee shops near me," "museums in
-  San Francisco").
+1. **User query:** A user submits a query to your application, potentially
+   including geographical context (e.g., "coffee shops near me," "museums in
+   San Francisco").
 
-2.   **Tool invocation:** The Gemini model, recognizing the geographical intent,
-  invokes the Grounding with Google Maps tool. This tool can optionally be
-  provided with the user's `latitude` and `longitude`. The tool is a textual
-  search tool and behaves similarly to searching on Maps, in that local
-  queries ("near me") will use the coordinates, while specific or non-local
-  queries are unlikely to be influenced by the explicit location.
+2. **Tool invocation:** The Gemini model, recognizing the geographical intent,
+   invokes the Grounding with Google Maps tool. This tool can optionally be
+   provided with the user's `latitude` and `longitude`. The tool is a textual
+   search tool and behaves similarly to searching on Maps, in that local
+   queries ("near me") will use the coordinates, while specific or non-local
+   queries are unlikely to be influenced by the explicit location.
 
-3.   **Data retrieval:** The Grounding with Google Maps service queries Google
-  Maps for relevant information (e.g., places, reviews, photos, addresses,
-  opening hours).
+3. **Data retrieval:** The Grounding with Google Maps service queries Google
+   Maps for relevant information (e.g., places, reviews, photos, addresses,
+   opening hours).
 
-4.   **Grounded generation:** The retrieved Maps data is used to inform the
-  Gemini model's response, ensuring factual accuracy and relevance.
+4. **Grounded generation:** The retrieved Maps data is used to inform the
+   Gemini model's response, ensuring factual accuracy and relevance.
 
-5.   **Response & annotations:** The model returns a text response with inline
-  annotations linking to Google Maps sources, allowing developers to
-  display citations.
+5. **Response & annotations:** The model returns a text response with inline
+   annotations linking to Google Maps sources, allowing developers to
+   display citations.
 
 
 ## Why and when to use Grounding with Google Maps  {% id="why-use" %}
@@ -301,14 +301,14 @@ database of over 250 million places worldwide.
 
 You should use Grounding with Google Maps when your application needs to:
 
-*   Provide complete and accurate responses to geo-specific questions.
+* Provide complete and accurate responses to geo-specific questions.
 
-*   Build conversational trip planners and local guides.
+* Build conversational trip planners and local guides.
 
-*   Recommend points of interest based on
+* Recommend points of interest based on
   location and user preferences like restaurants or shops.
 
-*   Create location-aware experiences for social, retail, or food delivery
+* Create location-aware experiences for social, retail, or food delivery
   services.
 
 
@@ -920,11 +920,11 @@ following metadata is returned:
 When presenting results from Grounding with Google Maps, you must specify the
 associated Google Maps sources, and inform your users of the following:
 
-*   The Google Maps sources must immediately follow the generated content that
+* The Google Maps sources must immediately follow the generated content that
   the sources support. This generated content is also referred to as Google
   Maps Grounded Result.
 
-*   The Google Maps sources must be viewable within one user interaction.
+* The Google Maps sources must be viewable within one user interaction.
 
 
 ### Display Google Maps sources with Google Maps links  {% id="display-sources" %}
@@ -932,23 +932,24 @@ associated Google Maps sources, and inform your users of the following:
 For each source annotation, a link preview must
 be generated following these requirements:
 
-*   Attribute each source to Google Maps following the Google Maps text
+* Attribute each source to Google Maps following the Google Maps text
   [attribution guidelines](/docs/maps-grounding#maps-attribution-guidelines).
 
-*   Display the source name provided in the response.
+* Display the source name provided in the response.
 
-*   Link to the source using the `url` from the annotation.
+* Link to the source using the `url` from the annotation.
 
 
 ### Google Maps text attribution guidelines  {% id="maps-attribution-guidelines" %}
 
 When you attribute sources to Google Maps in text, follow these guidelines:
 
-* Don't modify the text Google Maps in any way:  *   Don't change the capitalization of Google Maps.
+* Don't modify the text Google Maps in any way:
+  *   Don't change the capitalization of Google Maps.
   *   Don't wrap Google Maps onto multiple lines.
   *   Don't localize Google Maps into another language.
   *   Prevent browsers from translating Google Maps by using the HTML
-    attribute translate="no".
+      attribute translate="no".
 
 
 For more information about some of our Google Maps data providers and their
@@ -956,31 +957,31 @@ license terms, see the [Google Maps and Google Earth legal notices](https://www.
 
 ## Best practices  {% id="best-practices" %}
 
-*   **Provide user location:** For the most relevant and personalized responses,
+* **Provide user location:** For the most relevant and personalized responses,
   always include the `latitude` and `longitude` in your `google_maps` tool
   configuration when the user's location is known.
 
-*   **Inform End-Users:** Clearly inform your end-users that Google Maps
+* **Inform End-Users:** Clearly inform your end-users that Google Maps
   data is being used to answer their queries, especially when the tool is
   enabled.
 
-*   **Toggle Off When Not Needed:** Grounding with Google Maps is off by
+* **Toggle Off When Not Needed:** Grounding with Google Maps is off by
   default. Only enable it (`"tools": [{"type": "google_maps"}]`) when a query
   has a clear geographical context, to optimize performance and cost.
 
 
 ## Limitations  {% id="limitations" %}
 
-*   Grounding with Google Maps currently only supports English language prompts
+* Grounding with Google Maps currently only supports English language prompts
   and responses.
 
-*   The tool may not be available in all regions.
+* The tool may not be available in all regions.
 
-*   Results may vary based on location accuracy and available Maps data.
+* Results may vary based on location accuracy and available Maps data.
 
-*   **Geographical Scope:** Grounding with Google Maps is globally available.
+* **Geographical Scope:** Grounding with Google Maps is globally available.
 
-*   **Default State:** The Grounding with Google Maps tool is off by default.
+* **Default State:** The Grounding with Google Maps tool is off by default.
   You must explicitly enable it in your API requests.
 
 
@@ -989,16 +990,16 @@ license terms, see the [Google Maps and Google Earth legal notices](https://www.
 Grounding with Google Maps pricing differs depending on the model generation:
 
 *   **Gemini 3 and newer models:** Your project is billed for each search query
-  that the model decides to execute, with 5,000 free requests per month shared
-  across all Gemini 3 and newer models, and then **$14 per 1,000 search
-  queries**. A single search prompt (your API request to the model) might
-  result in the model executing multiple search queries to find the necessary
-  information. Each of these queries counts as a billable use of the tool.
+    that the model decides to execute, with 5,000 free requests per month shared
+    across all Gemini 3 and newer models, and then **$14 per 1,000 search
+    queries**. A single search prompt (your API request to the model) might
+    result in the model executing multiple search queries to find the necessary
+    information. Each of these queries counts as a billable use of the tool.
 *   **Gemini 2.5 and older models:** Your project is billed per search prompt
-  ($25 per 1,000 grounded prompts). A request is only billed if the prompt
-  successfully returns at least one Google Maps grounded result, regardless of
-  how many individual search queries the model performed internally to get
-  that result.
+    ($25 per 1,000 grounded prompts). A request is only billed if the prompt
+    successfully returns at least one Google Maps grounded result, regardless of
+    how many individual search queries the model performed internally to get
+    that result.
 
 The quota for Grounding with Google Maps typically aligns with the underlying
 Gemini model rate limits. For detailed pricing information, see the [Gemini API

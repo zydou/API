@@ -173,15 +173,15 @@ Gemini 3.5 Flash is deprecated and automatically routed to
 and capability requirements, we recommend the following models:
 
 *   **Gemini 3.8 Flash**: Our latest and most intelligent Flash model for
-  complex coding and agentic workflows. See the
-  [Gemini 3.8 Flash guide](/docs/latest-model).
+    complex coding and agentic workflows. See the
+    [Gemini 3.8 Flash guide](/docs/latest-model).
 *   **Gemini 3.6 Flash**: Direct replacement for Gemini 3.5 Flash with reduced
-  token usage and lower output pricing. See the
-  [Gemini 3.6 Flash and 3.5 Flash-Lite guide](/docs/whats-new-gemini-3.6).
+    token usage and lower output pricing. See the
+    [Gemini 3.6 Flash and 3.5 Flash-Lite guide](/docs/whats-new-gemini-3.6).
 *   **Gemini 3.5 Flash-Lite / Gemini 3.1 Flash-Lite**: For low-cost, high-volume
-  tasks that don't require full Flash reasoning depth, use
-  [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) or
-  [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite).
+    tasks that don't require full Flash reasoning depth, use
+    [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) or
+    [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite).
 
 ## Behavioral changes  {% id="behavioral-changes" %}
 
@@ -945,16 +945,16 @@ newlines.
 
 If you experience an overuse of tool calls, two techniques help minimize them:
 
-1.    **Start by reducing the thinking level** (`medium`, `low`, or `minimal`):
-  Higher thinking levels encourage the model to use more tools to explore and
-  verify, so lowering the level can reduce tool calls.
+1.  **Start by reducing the thinking level** (`medium`, `low`, or `minimal`):
+    Higher thinking levels encourage the model to use more tools to explore and
+    verify, so lowering the level can reduce tool calls.
 
-2.    **Add a system instruction:** If overuse persists after adjusting the
-  thinking level, consider a prompt that restricts tool usage. For example:
+2.  **Add a system instruction:** If overuse persists after adjusting the
+    thinking level, consider a prompt that restricts tool usage. For example:
 
-  ```text
-  You have a limited action budget of <n> tool calls. Use them efficiently.
-  ```
+    ```text
+    You have a limited action budget of <n> tool calls. Use them efficiently.
+    ```
 
 
 {% callout type="caution" %}
@@ -978,26 +978,26 @@ Features introduced in Gemini 3 that carry forward:
 *   [**Combined tool use**](/docs/tool-combination)**:** Use built-in tools and custom function calling in the same request.
 *   [**Media resolution**](/docs/media-resolution)**:** Fine-grained control over token allocation for image, video, and PDF inputs. Gemini 3 models support per-content-item resolution settings (`low`, `medium`, `high`, `ultra_high`) for mixed-fidelity prompts.
 *   [**Thought signatures**](/docs/thinking#signatures)**:** Encrypted
-  representations of the model's internal reasoning. Required for multi-turn
-  function calling in stateless mode; managed automatically by the
-  Interactions API and the official SDKs.
+    representations of the model's internal reasoning. Required for multi-turn
+    function calling in stateless mode; managed automatically by the
+    Interactions API and the official SDKs.
 
 ## Prompting best practices  {% id="prompting-best-practices" %}
 
 Gemini 3.x models are reasoning models, which changes how you should prompt.
 
 *   **Precise instructions:** Be concise. Gemini 3.x responds best to direct,
-  clear instructions. Verbose or complex prompt engineering techniques
-  designed for older models may cause the model to over-analyze.
+    clear instructions. Verbose or complex prompt engineering techniques
+    designed for older models may cause the model to over-analyze.
 *   **Output verbosity:** By default, Gemini 3 and 3.1 is less verbose and
-  prefers direct, efficient answers. If your use case requires a
-  conversational tone, steer the model explicitly in your prompt (for example,
-  "Explain this as a friendly, talkative assistant").
+    prefers direct, efficient answers. If your use case requires a
+    conversational tone, steer the model explicitly in your prompt (for example,
+    "Explain this as a friendly, talkative assistant").
 *   **Context management:** When working with large datasets (such as entire
-  books, codebases, or long videos), place your specific instructions or
-  questions at the end of the prompt, after the data context. Anchor the
-  model's reasoning by starting your question with a phrase like, "Based on
-  the preceding information...".
+    books, codebases, or long videos), place your specific instructions or
+    questions at the end of the prompt, after the data context. Anchor the
+    model's reasoning by starting your question with a phrase like, "Based on
+    the preceding information...".
 
 Learn more about prompt design strategies in the
 [prompt engineering guide](/docs/prompting-strategies).
@@ -1005,32 +1005,32 @@ Learn more about prompt design strategies in the
 ## Limitations  {% id="limitations" %}
 
 *   Image segmentation is not supported in Gemini 3.x. For segmentation
-  workloads, continue using Gemini 2.5 Flash with thinking off, or
-  [Gemini Robotics-ER 1.6](/docs/robotics-overview).
+    workloads, continue using Gemini 2.5 Flash with thinking off, or
+    [Gemini Robotics-ER 1.6](/docs/robotics-overview).
 
 ## FAQ  {% id="faq" %}
 
 1.  **What is the knowledge cutoff for Gemini 3.5 Flash?** Gemini 3.5 Flash has
-  a knowledge cutoff of January 2025. For more recent information, use the
-  [Search Grounding](/docs/google-search) tool.
+    a knowledge cutoff of January 2025. For more recent information, use the
+    [Search Grounding](/docs/google-search) tool.
 2.  **What are the context window limits?** Gemini 3.5 Flash supports a 1
-  million token input context window and up to 65k output tokens.
+    million token input context window and up to 65k output tokens.
 3.  **Will my old `thinking_budget` code still work?** Yes, `thinking_budget` is
-  still supported for backward compatibility, but we recommend migrating to
-  `thinking_level` for more predictable performance. Don't use both in the
-  same request.
+    still supported for backward compatibility, but we recommend migrating to
+    `thinking_level` for more predictable performance. Don't use both in the
+    same request.
 4.  **Does Gemini 3.5 Flash support the Batch API?** Yes. See the
-  [Batch API](/docs/batch-api) guide for details.
+    [Batch API](/docs/batch-api) guide for details.
 5.  **Is Context Caching supported?** Yes, [Context Caching](/docs/caching) is
-  supported.
+    supported.
 6.  **Which tools are supported?** Gemini 3.5 Flash supports
-  [Google Search](/docs/google-search),
-  [Grounding with Google Maps](/docs/maps-grounding),
-  [File Search](/docs/file-search), [Code Execution](/docs/code-execution),
-  [URL Context](/docs/url-context), and standard
-  [Function Calling](/docs/function-calling), including
-  [combined tool use](/docs/tool-combination), and
-  [Computer Use](/docs/computer-use).
+    [Google Search](/docs/google-search),
+    [Grounding with Google Maps](/docs/maps-grounding),
+    [File Search](/docs/file-search), [Code Execution](/docs/code-execution),
+    [URL Context](/docs/url-context), and standard
+    [Function Calling](/docs/function-calling), including
+    [combined tool use](/docs/tool-combination), and
+    [Computer Use](/docs/computer-use).
 
 ## Other models  {% id="other-models" %}
 
@@ -1045,8 +1045,8 @@ Learn more about prompt design strategies in the
 ## What's next  {% id="whats-next" %}
 
 *   Learn more about prompt design strategies in the
-  [prompt engineering guide](/docs/prompting-strategies).
+    [prompt engineering guide](/docs/prompting-strategies).
 *   Get started with the
-  [Gemini 3 Cookbook](https://github.com/google-gemini/cookbook)
+    [Gemini 3 Cookbook](https://github.com/google-gemini/cookbook)
 *   Learn about [Gemini API optimization and inference](/docs/optimization)
 

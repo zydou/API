@@ -25,11 +25,11 @@ reactive responses to the environment.
 ## Use cases  {% id="use-cases" %}
 
 *   **Multi-robot coordination**: Multiple robots that communicate task state
-  and delegate subtasks through a shared session.
+    and delegate subtasks through a shared session.
 *   **Continuous monitoring**: Robots that observe a scene and trigger actions
-  when specific events occur, such as a container reaching a fill level.
+    when specific events occur, such as a container reaching a fill level.
 *   **Warehouse and logistics**: Pick-and-pack agents that verify items
-  visually, track packing progress, and recover from errors.
+    visually, track packing progress, and recover from errors.
 
 ## Technical specifications  {% id="technical-specifications" %}
 
@@ -46,17 +46,17 @@ The following table outlines the technical specifications for the Live API:
 Every robotics agent built on the Live API follows three steps:
 
 1.  **Declare robot capabilities as tools.** Each action the robot can perform —
-  navigate, grasp, speak — becomes a function declaration with a name,
-  description, and parameter schema. Physical actions must use
-  `"behavior": "BLOCKING"` so the model waits for the robot to finish before
-  choosing the next step.
+    navigate, grasp, speak — becomes a function declaration with a name,
+    description, and parameter schema. Physical actions must use
+    `"behavior": "BLOCKING"` so the model waits for the robot to finish before
+    choosing the next step.
 2.  **Stream multimodal input into a persistent session.** Open a `live.connect`
-  session and keep it open for the life of the task. Send video frames, audio,
-  or text as they arrive from your robot's sensors.
+    session and keep it open for the life of the task. Send video frames, audio,
+    or text as they arrive from your robot's sensors.
 3.  **Handle tool calls in a receive loop.** Each time the model selects an
-  action, it sends a `tool_call` message. Your receive loop executes the
-  function against your robot SDK and sends back a `tool_response`. The session
-  stays open, and the model picks the next action based on the result.
+    action, it sends a `tool_call` message. Your receive loop executes the
+    function against your robot SDK and sends back a `tool_response`. The session
+    stays open, and the model picks the next action based on the result.
 
 {% callout type="note" %}
   Only blocking function calls are supported when using the Live API for

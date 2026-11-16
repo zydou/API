@@ -304,7 +304,7 @@
   *   {% icon name="check" /%} **Up to 4K resolution** with flexible aspect ratios
   *   {% icon name="check" /%} **Multi-turn editing** and character consistency
   *   {% icon name="check" /%} **Search-grounded** visual accuracy and text
-            rendering
+      rendering
 
   {% /section %}
 
@@ -373,9 +373,9 @@
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Native audio & dialogue** synchronized to motion
   *   {% icon name="check" /%} **Frame interpolation** with first and last frame
-            control
+      control
   *   {% icon name="check" /%} **Reference images** to preserve character and
-            style
+      style
 
   {% /section %}
 
@@ -454,11 +454,11 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Real-time WebSocket streaming** for audio and
-            video
+      video
   *   {% icon name="check" /%} **Natural voice activity detection** and
-            interruption handling
+      interruption handling
   *   {% icon name="check" /%} **Expressive multilingual voices** with affective
-            dialogue
+      dialogue
 
   {% /section %}
 
@@ -535,11 +535,11 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Calibrated probabilities** across yes/no, choice,
-            and ordered score rubrics
+      and ordered score rubrics
   *   {% icon name="check" /%} **Up to 1,000 independent questions** over shared
-            input in a single prefill pass
+      input in a single prefill pass
   *   {% icon name="check" /%} **Zero output tokens** across text, image, audio,
-            video, and PDF inputs
+      video, and PDF inputs
 
   {% /section %}
 
@@ -618,11 +618,11 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Configurable thinking levels** (minimal, low,
-            medium, high, xhigh)
+      medium, high, xhigh)
   *   {% icon name="check" /%} **Transparent thought summaries** streamed in real
-            time
+      time
   *   {% icon name="check" /%} **Interleaved reasoning** across tool calls and
-            code execution
+      code execution
 
   {% /section %}
 
@@ -684,10 +684,10 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Google Search & URL Context** for live web
-            grounding
+      grounding
   *   {% icon name="check" /%} **Code Execution** in a secure Python sandbox
   *   {% icon name="check" /%} **Custom Function Calling** for parallel multi-tool
-            orchestration
+      orchestration
 
   {% /section %}
 
@@ -770,10 +770,10 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Guaranteed JSON Schema** compliance on every
-            response
+      response
   *   {% icon name="check" /%} **Native Pydantic & Zod** schema integration
   *   {% icon name="check" /%} **Compatible with tools** like Google Search and
-            Code Execution
+      Code Execution
 
   {% /section %}
 
@@ -851,11 +851,11 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **1M+ token context window** (~50,000 lines of code
-            or 8 novels)
+      or 8 novels)
   *   {% icon name="check" /%} **Near-perfect recall** across long multimodal
-            inputs
+      inputs
   *   {% icon name="check" /%} **Context caching** to reduce cost and latency on
-            repeated prompts
+      repeated prompts
 
   {% /section %}
 
@@ -955,10 +955,10 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Parallel & compositional** multi-step function
-            calls
+      calls
   *   {% icon name="check" /%} **Strict schema adherence** for tool arguments
   *   {% icon name="check" /%} **Seamless integration** with built-in tools and
-            thinking
+      thinking
 
   {% /section %}
 
@@ -1047,11 +1047,11 @@
 
   {% section class="capability-highlights" %}
   *   {% icon name="check" /%} **Native vision-based PDF parsing** beyond plain
-            OCR
+      OCR
   *   {% icon name="check" /%} **Up to 1,000 pages** per document in a single
-            request
+      request
   *   {% icon name="check" /%} **Structured extraction** of complex tables, forms,
-            and figures
+      and figures
 
   {% /section %}
 

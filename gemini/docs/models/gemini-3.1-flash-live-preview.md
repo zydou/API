@@ -239,33 +239,33 @@ Gemini 3.1 Flash Live Preview is optimized for low-latency, real-time dialogue.
 When migrating from `gemini-2.5-flash-native-audio-preview-12-2025`, consider
 the following:
 
--   **Model string**: Update your model string from
+- **Model string**: Update your model string from
   `gemini-2.5-flash-native-audio-preview-12-2025` to
   `gemini-3.1-flash-live-preview`.
 
--   **Thinking configuration**: Gemini 3.1 uses `thinkingLevel` (with settings
+- **Thinking configuration**: Gemini 3.1 uses `thinkingLevel` (with settings
   like `minimal`, `low`, `medium`, and `high`) instead of `thinkingBudget`.
   The default is `minimal` to optimize for lowest latency. See
   [Thinking levels and budgets](/docs/thinking?generate-content=true#levels-budgets).
 
--   **Server events**: A single
+- **Server events**: A single
   [`BidiGenerateContentServerContent`](/api-reference/live#BidiGenerateContentServerContent)
   event can now contain multiple content parts simultaneously (for example,
   audio chunks and transcript). Update your code to process all parts in each
   event to avoid missing content.
 
--     **Client content**: `send_client_content` is supported for appending text or
-  structured context turns mid-session as well as seeding initial history
-  (setting
-  [`initial_history_in_client_content`](/api-reference/live#HistoryConfig)
-  in
-  [`history_config`](/api-reference/live#BidiGenerateContentSetup)).
-  You can also use
-  [`send_realtime_input`](/api-reference/live#BidiGenerateContentRealtimeInput)
-  to stream realtime text, audio, or video chunks. See
-  [Incremental content updates](/docs/live-api/capabilities#incremental-updates).
+-   **Client content**: `send_client_content` is supported for appending text or
+    structured context turns mid-session as well as seeding initial history
+    (setting
+    [`initial_history_in_client_content`](/api-reference/live#HistoryConfig)
+    in
+    [`history_config`](/api-reference/live#BidiGenerateContentSetup)).
+    You can also use
+    [`send_realtime_input`](/api-reference/live#BidiGenerateContentRealtimeInput)
+    to stream realtime text, audio, or video chunks. See
+    [Incremental content updates](/docs/live-api/capabilities#incremental-updates).
 
--   **Turn coverage**: Defaults to
+- **Turn coverage**: Defaults to
   [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig.TurnCoverage) instead
   of `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn now includes detected
   audio activity and all video frames. If your application currently sends a
@@ -273,12 +273,12 @@ the following:
   only send video frames when there is audio activity to avoid incurring
   additional costs.
 
--   **Async function calling**: Not yet supported. Function calling is
+- **Async function calling**: Not yet supported. Function calling is
   synchronous only. The model will not start responding until you've sent
   the tool response. See
   [Async function calling](/docs/live-api/tools#async-function-calling).
 
--   **Proactive audio and affective dialogue**: These features are not yet
+- **Proactive audio and affective dialogue**: These features are not yet
   supported in Gemini 3.1 Flash Live. Remove any configuration for these
   features from your code. See
   [Proactive audio](/docs/live-api/capabilities#proactive-audio) and

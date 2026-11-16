@@ -15,13 +15,13 @@ real-time multiplayer experiences.
 Google AI Studio applications can now include a server-side component (Node.js).
 This lets you:
 
--   **Execute server-side logic**: Run code that shouldn't be exposed to the
+- **Execute server-side logic**: Run code that shouldn't be exposed to the
   client.
 
--   **Access npm packages**: The [Antigravity Agent](https://antigravity.google/docs/agent)
+- **Access npm packages**: The [Antigravity Agent](https://antigravity.google/docs/agent)
   can install and use packages from the vast npm ecosystem.
 
--   **Handle secrets**: Securely use API keys and credentials.
+- **Handle secrets**: Securely use API keys and credentials.
 
 
 ### Use npm packages  {% id="use-npm-packages" %}
@@ -49,10 +49,10 @@ it is never exposed in the browser.
 
 For other services, you can add API keys manually:
 
--   **Third-party APIs**: Connect to services like Stripe, SendGrid, or custom
+- **Third-party APIs**: Connect to services like Stripe, SendGrid, or custom
   REST APIs.
 
--   **Databases**: Connect to external databases (e.g., via Supabase, Firebase,
+- **Databases**: Connect to external databases (e.g., via Supabase, Firebase,
   or MongoDB Atlas) to persist data beyond the session.
 
 
@@ -60,14 +60,14 @@ When building real-world apps, you often need to connect to third-party services
 (like Twilio, Slack, or databases) that require API keys. You can add keys
 manually with the following steps:
 
-1.   **Add a secret**: Go to the **Settings** menu in Google AI Studio and look
-  for the Secrets section.
+1. **Add a secret**: Go to the **Settings** menu in Google AI Studio and look
+   for the Secrets section.
 
-2.   **Store your key**: Add your API keys or secret tokens here.
+2. **Store your key**: Add your API keys or secret tokens here.
 
-3.   **Access in code**: The Agent can write server-side code that accesses these
-  secrets securely (typically via environment variables), ensuring they are
-  never exposed to the client-side browser.
+3. **Access in code**: The Agent can write server-side code that accesses these
+   secrets securely (typically via environment variables), ensuring they are
+   never exposed to the client-side browser.
 
 
 When needed, the agent will
@@ -82,10 +82,10 @@ app through a
 The Antigravity Agent can provision and set up the following services for you
 automatically:
 
--   **Firestore database**: a flexible, scalable NoSQL cloud database to store
+- **Firestore database**: a flexible, scalable NoSQL cloud database to store
   and sync data for client- and server-side development.
 
--   **Firebase Authentication**: allow your users to securely sign in to your
+- **Firebase Authentication**: allow your users to securely sign in to your
   application using "Sign in with Google" flows.
 
 
@@ -122,7 +122,7 @@ When you add a Workspace app, AI Studio automatically:
 1. Wires up the necessary Google API for your app.
 2. Generates the server-side code to call the API.
 3. Adds a secure "Sign in with Google" flow so end users of your app can
-  authorize access to their own data.
+   authorize access to their own data.
 
 ### Supported apps  {% id="workspace-apps" %}
 
@@ -158,13 +158,13 @@ data of the person using it. Each user authorizes access to their own account.
 
 Here are a few ideas to get started with Workspace integrations:
 
--   *"Build an app that reads my Google Calendar and drafts prep emails in
+- *"Build an app that reads my Google Calendar and drafts prep emails in
   Gmail for each meeting."*
 
--   *"Create a tool that takes a Google Doc and generates a 5-slide summary
+- *"Create a tool that takes a Google Doc and generates a 5-slide summary
   presentation in Google Slides."*
 
--   *"Make an expense tracker where I upload a receipt, Gemini extracts the
+- *"Make an expense tracker where I upload a receipt, Gemini extracts the
   details, and it logs a new row in my Google Sheet."*
 
 
@@ -182,10 +182,10 @@ panel.
 
 The full-stack runtime enables real-time collaboration features.
 
--   **Real-time state**: You can ask the Agent to build features like "a live
+- **Real-time state**: You can ask the Agent to build features like "a live
   chat," "a collaborative whiteboard," or "a multiplayer game."
 
--   **Synced sessions**: The server manages the state, allowing multiple users
+- **Synced sessions**: The server manages the state, allowing multiple users
   to interact with the same application instance in real-time.
 
 
@@ -196,29 +196,29 @@ other's cursors."
 
 You can test multiplayer mode in two ways before deploying your app.
 
-1.   Open your app in Google AI Studio Build mode in multiple tabs. When
-  developing in Build mode, your app is in a dev container. Opening the
-  app in multiple tabs will let you simulate multiple players using your app.
+1. Open your app in Google AI Studio Build mode in multiple tabs. When
+   developing in Build mode, your app is in a dev container. Opening the
+   app in multiple tabs will let you simulate multiple players using your app.
 
-2.   Share the app with others using the **Share** menu at the top right.
-  then use the **Shared URL** from the **Integrations**
-  tab of the **Share** menu to use the app with the players that you've shared
-  your app with.
+2. Share the app with others using the **Share** menu at the top right.
+   then use the **Shared URL** from the **Integrations**
+   tab of the **Share** menu to use the app with the players that you've shared
+   your app with.
 
 
 ## Best practices  {% id="best-practices" %}
 
--   **Gemini API calls**: Your `GEMINI_API_KEY` is automatically configured as a
+- **Gemini API calls**: Your `GEMINI_API_KEY` is automatically configured as a
   server-side secret. Make Gemini API calls from your server-side code using
   this key. You can view it in the **Secrets** panel.
 
--   **Secrets security**: Always use the Secrets manager for sensitive keys.
+- **Secrets security**: Always use the Secrets manager for sensitive keys.
   Never hardcode them in your files.
 
--   **Separation of concerns**: Keep your UI logic in the client-side framework
+- **Separation of concerns**: Keep your UI logic in the client-side framework
   (React/Angular) and your business logic/data handling on the server side.
 
--   **Error handling**: Ensure your server-side code robustly handles errors
+- **Error handling**: Ensure your server-side code robustly handles errors
   from external API calls to prevent the app from crashing.
 
 

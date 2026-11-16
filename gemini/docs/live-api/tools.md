@@ -317,13 +317,13 @@ continue interacting with the model.
 Then you need to tell the model how to behave when it receives the
 `FunctionResponse` using the `scheduling` parameter. It can either:
 
-*   Interrupt what it's doing and tell you about the response it got right away
+* Interrupt what it's doing and tell you about the response it got right away
   (`scheduling="INTERRUPT"`),
 
-*   Wait until it's finished with what it's currently doing
+* Wait until it's finished with what it's currently doing
   (`scheduling="WHEN_IDLE"`),
 
-*   Or do nothing and use that knowledge later on in the discussion
+* Or do nothing and use that knowledge later on in the discussion
   (`scheduling="SILENT"`)
 
 
@@ -589,10 +589,10 @@ increasing your application's capabilities even more:
 
 ## What's next  {% id="whats-next" %}
 
-*   Check out more examples of using tools with the Live API in the
+* Check out more examples of using tools with the Live API in the
   [Tool use cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI_tools.ipynb).
 
-*   Get the full story on features and configurations from the
+* Get the full story on features and configurations from the
   [Live API Capabilities guide](/docs/live-api/capabilities).
 
 

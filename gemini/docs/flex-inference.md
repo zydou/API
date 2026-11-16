@@ -188,14 +188,14 @@ return standard error codes:
 
 ### Client responsibility  {% id="client" %}
 
-*   **No server-side fallback**: To prevent unexpected charges, the system won't
+* **No server-side fallback**: To prevent unexpected charges, the system won't
   automatically upgrade a Flex request to the Standard tier if Flex capacity is
   full.
 
-*   **Retries**: You must implement your own client-side retry logic with
+* **Retries**: You must implement your own client-side retry logic with
   exponential backoff.
 
-*   **Timeouts**: Because Flex requests may sit in a queue, we recommend
+* **Timeouts**: Because Flex requests may sit in a queue, we recommend
   increasing client-side timeouts to 10 minutes or more to avoid premature
   connection closure.
 

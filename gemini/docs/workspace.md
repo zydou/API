@@ -28,12 +28,12 @@ Important: This section is intended for Google Workspace administrators.
 
 As a Google Workspace administrator, you can control who uses AI Studio:
 
-*   AI Studio is turned on by default for all editions.
+* AI Studio is turned on by default for all editions.
 
-*   You can turn AI Studio off or on for sets of users across or within
+* You can turn AI Studio off or on for sets of users across or within
   organizational units.
 
-*   Google Workspace for Education editions: Users under the age of 18 are
+* Google Workspace for Education editions: Users under the age of 18 are
   restricted from using AI Studio with their Google Workspace for
   Education accounts. This is true even when the AI Studio setting is
   on. For details, go to [Control access to Google services by
@@ -54,13 +54,13 @@ If you don't want to turn on AI Studio for everyone, you can turn it on for
 just the group of users who manage billing for the Gemini API.
 
 1.  [Create a group](https://support.google.com/a/answer/167160) at
-  [admin.google.com/ac/groups](https://admin.google.com/ac/groups) and add
-  the users who manage Gemini API billing.
+    [admin.google.com/ac/groups](https://admin.google.com/ac/groups) and add
+    the users who manage Gemini API billing.
 2.  Turn on the **Security** label for the group. For details, go to
-  [Control access to sensitive data with security groups](https://support.google.com/a/answer/9468710).
+    [Control access to sensitive data with security groups](https://support.google.com/a/answer/9468710).
 3.  In the Admin console, go to
-  [Additional Google services](https://admin.google.com/ac/appslist/additional)
-  and click **AI Studio** and then **Service status**.
+    [Additional Google services](https://admin.google.com/ac/appslist/additional)
+    and click **AI Studio** and then **Service status**.
 4.  On the left, under **Groups**, search for and select the group you created.
 5.  Check the **ON** box.
 6.  Click **Save**.

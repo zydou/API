@@ -3422,34 +3422,34 @@ Caution: The legacy `/files/environment-{id}:download` endpoint is deprecated. U
 
 To migrate existing code to the environment files API:
 
-*     **Python**: Replace legacy file download requests with:
+*   **Python**: Replace legacy file download requests with:
 
-  ```py
-  archive = client.environments.files.download(
-      environment="YOUR_ENVIRONMENT_ID",
-      path="workspace",
-  )
-  with open("snapshot.tar", "wb") as f:
-      f.write(archive)
-  ```
+    ```py
+    archive = client.environments.files.download(
+        environment="YOUR_ENVIRONMENT_ID",
+        path="workspace",
+    )
+    with open("snapshot.tar", "wb") as f:
+        f.write(archive)
+    ```
 
-*     **JavaScript**: Replace legacy file download requests with:
+*   **JavaScript**: Replace legacy file download requests with:
 
-  ```javascript
-  const bytes = await client.environments.files.download({
-      environment: "YOUR_ENVIRONMENT_ID",
-      path: "workspace",
-  });
-  fs.writeFileSync("snapshot.tar", Buffer.from(bytes));
-  ```
+    ```javascript
+    const bytes = await client.environments.files.download({
+        environment: "YOUR_ENVIRONMENT_ID",
+        path: "workspace",
+    });
+    fs.writeFileSync("snapshot.tar", Buffer.from(bytes));
+    ```
 
-*     **REST**: Replace `GET /v1beta/files/environment-$ENV_ID:download?alt=media` with:
+*   **REST**: Replace `GET /v1beta/files/environment-$ENV_ID:download?alt=media` with:
 
-  ```shell
-  curl -L -X GET "https://generativelanguage.googleapis.com/v1beta/environments/$ENV_ID/files?alt=media" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -o snapshot.tar
-  ```
+    ```shell
+    curl -L -X GET "https://generativelanguage.googleapis.com/v1beta/environments/$ENV_ID/files?alt=media" \
+      -H "x-goog-api-key: $GEMINI_API_KEY" \
+      -o snapshot.tar
+    ```
 
 
 ## Self-hosted environments  {% id="self-hosted-environments" %}
@@ -3463,12 +3463,12 @@ ports.
 To connect a self-hosted environment:
 
 1.  Call `POST /v1beta/environments` with `{"mode": "self_hosted"}` to get an
-  environment `id` and a one-time `environment_key`.
+    environment `id` and a one-time `environment_key`.
 2.  Run `gemini-api environments connect` (from
-  [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli))
-  inside your sandbox with that `environment_key`.
+    [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli))
+    inside your sandbox with that `environment_key`.
 3.  Pass the environment `id` in `environment` when calling
-  `interactions.create`.
+    `interactions.create`.
 
 **Note:** Hosted-sandbox options (`sources`, `network`, `env`, and `/files`
 snapshots) apply only to Google-hosted environments. Self-hosted environments

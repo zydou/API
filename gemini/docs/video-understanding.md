@@ -1393,34 +1393,38 @@ Gemini supports the following video format MIME types:
 
 ## Technical details about videos  {% id="technical-details-video" %}
 
-- **Supported models and context**: All Gemini models can process video data.  -   Models with a 1M context window can process videos up to 3 hours long by
-    default (at low media resolution), or up to 1 hour long at high media
-    resolution.
+- **Supported models and context**: All Gemini models can process video data.
+  -   Models with a 1M context window can process videos up to 3 hours long by
+      default (at low media resolution), or up to 1 hour long at high media
+      resolution.
 
 - **Processing modes**: Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite,
-  and later models support two video processing modes:  -   **Static**: Frames are extracted at 1 FPS and placed into context (default
-    for all models). Audio is processed at 1Kbps (single channel).
-    Timestamps are added every second. Best for short clips or when every frame
-    matters (such as frame-by-frame inspection). Note that fast action sequences
-    might lose detail due to the 1 FPS sampling rate.
+  and later models support two video processing modes:
+  -   **Static**: Frames are extracted at 1 FPS and placed into context (default
+      for all models). Audio is processed at 1Kbps (single channel).
+      Timestamps are added every second. Best for short clips or when every frame
+      matters (such as frame-by-frame inspection). Note that fast action sequences
+      might lose detail due to the 1 FPS sampling rate.
   -   **Agentic**: The model dynamically navigates the video, loading
-    transcript and/or frames and/or audio on demand. This uses up to 88%
-    fewer tokens for long-form content, though navigation may increase Time to First Token (TTFT) and total token usage on short clips (<5 minutes) or broad queries due to
-    internal reasoning and tool round-trips. Best
-    for long-form videos and targeted queries to optimize token costs and response quality.
-    Supported on Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
-    See [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) for details.
+      transcript and/or frames and/or audio on demand. This uses up to 88%
+      fewer tokens for long-form content, though navigation may increase Time to First Token (TTFT) and total token usage on short clips (<5 minutes) or broad queries due to
+      internal reasoning and tool round-trips. Best
+      for long-form videos and targeted queries to optimize token costs and response quality.
+      Supported on Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
+      See [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) for details.
 
 - **Token calculation (static mode)**: Each second of video is tokenized as
-  follows:  -   Individual frames (sampled at 1 FPS):    -   If `media_resolution` is set to low, frames are tokenized at 66
-      tokens per frame.
-    -   Otherwise, frames are tokenized at 258 tokens per frame.
+  follows:
+  -   Individual frames (sampled at 1 FPS):
+      -   If `media_resolution` is set to low, frames are tokenized at 66
+          tokens per frame.
+      -   Otherwise, frames are tokenized at 258 tokens per frame.
 
   -   Audio: 32 tokens per second.
   -   Metadata is also included.
   -   Total: Approximately 100 tokens per second of video at default (low) media
-    resolution, or approximately 300 tokens per second of video at high media
-    resolution.
+      resolution, or approximately 300 tokens per second of video at high media
+      resolution.
 
 - **Token calculation (agentic mode)**: Token usage varies based on content
   complexity and the model's navigation strategy. Navigation reasoning tokens

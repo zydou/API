@@ -1637,7 +1637,8 @@ Input video limitations:
 * Videos are stored for 2 days, but if a video is referenced for extension,
   its 2-day storage timer resets. You can only extend videos that were generated
   or referenced in the last two days.
-* Input videos are expected to have a certain length, aspect ratio, and dimensions:  *   Aspect ratio: 9:16 or 16:9
+* Input videos are expected to have a certain length, aspect ratio, and dimensions:
+  *   Aspect ratio: 9:16 or 16:9
   *   Resolution: 720p
   *   Video length: 141 seconds or less
 
@@ -2564,9 +2565,9 @@ of creative concepts, or apps that need to quickly produce social media content.
 
 ## What's next  {% id="whats-next" %}
 
-*   Get started with the Veo 3.1 API by experimenting in the [Veo Quickstart Colab](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Veo.ipynb)
+* Get started with the Veo 3.1 API by experimenting in the [Veo Quickstart Colab](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Veo.ipynb)
   and the [Veo 3.1 applet](https://aistudio.google.com/apps/bundled/veo_studio).
 
-*   Learn how to write even better prompts with our [Introduction to prompt design](/docs/prompting-strategies).
+* Learn how to write even better prompts with our [Introduction to prompt design](/docs/prompting-strategies).
 
 

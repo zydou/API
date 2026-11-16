@@ -53,46 +53,46 @@ Upgrading from the Free Tier to the Paid Tier means linking a billing account
 and [prepaying](/docs/billing#prepay) to add a minimum of $5 (or equivalent in other
 currencies) of credits to your account.
 
-1.   Go to the AI Studio [API keys](https://aistudio.google.com/api-keys) page,
-  [Projects](https://aistudio.google.com/projects) page, or anywhere you see
-  **Set up billing** button in AI Studio.
+1. Go to the AI Studio [API keys](https://aistudio.google.com/api-keys) page,
+   [Projects](https://aistudio.google.com/projects) page, or anywhere you see
+   **Set up billing** button in AI Studio.
 
-  *     New users will have a [project and API key](/docs/api-key#google-cloud-projects) created for them by default.
+   * New users will have a [project and API key](/docs/api-key#google-cloud-projects) created for them by default.
 
-  *     If you need a new key, click [**Create API key**](https://aistudio.google.com/api-keys)
-    and follow the dialog to add a key-project pair to the table.
-
-
-2.   Find the Free Tier project you want to upgrade to the Paid Tier, and click
-  **Set up billing** under the *Billing Tier* column.
-
-3.   If you've never set up a Google billing account before:
-
-  * You'll be asked to select your country to agree to the Terms of Service.
-  * Then, fill in or confirm your contact information and payment method to continue.
-
-4.   If you have set up Google billing accounts in the past:
-
-  * You'll be asked to choose from your existing billing accounts.
-  * If you don't want to use any of your existing accounts, click **Add new
-    billing account** and fill in or confirm your contact information and
-    payment method to continue.
-
-5.   Next, you will either be:
-
-  *     Asked to prepay a minimum of $5 to complete billing
-    setup (meaning your account is auto-assigned to the [Prepay](/docs/billing#prepay)
-    billing plan),
-
-  *     Given the choice between [Prepay](/docs/billing#prepay) and [Postpay](/docs/billing#postpay)
-    billing plans for your account.
-
-  *     Assigned to a [Postpay](/docs/billing#postpay) billing plan for an intermediary period
-    until the new Prepay system propagates to all users (starting March 23,
-    2026).
+   * If you need a new key, click [**Create API key**](https://aistudio.google.com/api-keys)
+     and follow the dialog to add a key-project pair to the table.
 
 
-6.   After prepaying or selecting Postpay, your account setup is complete.
+2. Find the Free Tier project you want to upgrade to the Paid Tier, and click
+   **Set up billing** under the *Billing Tier* column.
+
+3. If you've never set up a Google billing account before:
+
+   * You'll be asked to select your country to agree to the Terms of Service.
+   * Then, fill in or confirm your contact information and payment method to continue.
+
+4. If you have set up Google billing accounts in the past:
+
+   * You'll be asked to choose from your existing billing accounts.
+   * If you don't want to use any of your existing accounts, click **Add new
+     billing account** and fill in or confirm your contact information and
+     payment method to continue.
+
+5. Next, you will either be:
+
+   * Asked to prepay a minimum of $5 to complete billing
+     setup (meaning your account is auto-assigned to the [Prepay](/docs/billing#prepay)
+     billing plan),
+
+   * Given the choice between [Prepay](/docs/billing#prepay) and [Postpay](/docs/billing#postpay)
+     billing plans for your account.
+
+   * Assigned to a [Postpay](/docs/billing#postpay) billing plan for an intermediary period
+     until the new Prepay system propagates to all users (starting March 23,
+     2026).
+
+
+6. After prepaying or selecting Postpay, your account setup is complete.
 
 
 ### Upgrade to the next paid tier  {% id="request-an-upgrade" %}
@@ -115,12 +115,12 @@ see your project's tier and billing plan under the *Billing Tier* column. Any
 billing status actions you may need to take for a project display in the
 *Billing Tier* or *Status* columns:
 
-*   "***Set up billing***" if the project doesn't have a billing account attached.
+* "***Set up billing***" if the project doesn't have a billing account attached.
 
-*   "***Set up Prepay***" if the project does have a billing account attached, but
+* "***Set up Prepay***" if the project does have a billing account attached, but
   is required to use a [Prepay](/docs/billing#prepay) billing plan that needs to be set up.
 
-*   "***No credits***" if the billing account is required to purchase
+* "***No credits***" if the billing account is required to purchase
   credits but the Prepay payments account isn't set up or the available credit
   balance is depleted.
 
@@ -143,17 +143,17 @@ assigned billing plan and manage payment methods on the
 Important: Prepay and Postpay billing plans start taking effect
 **March 23, 2026**.
 
-*    Accounts that predate the introduction of Prepay and Postpay billing plans
-  will be evaluated and assigned a plan or offered the choice between plans.
+*  Accounts that predate the introduction of Prepay and Postpay billing plans
+   will be evaluated and assigned a plan or offered the choice between plans.
 
-*    Accounts created after the effective date might not be immediately affected;
-  you may be assigned a Postpay account initially, and be switched to Prepay
-  once the new billing plan system is fully released. See
-  [Migrate to prepay](/docs/billing#migrate-to-prepay) for details.
+*  Accounts created after the effective date might not be immediately affected;
+   you may be assigned a Postpay account initially, and be switched to Prepay
+   once the new billing plan system is fully released. See
+   [Migrate to prepay](/docs/billing#migrate-to-prepay) for details.
 
-*    If you have a prepay billing account, you must add funds to your account
-  before you can use promotional Cloud Credits. After adding funds, your
-  promotional credits will be consumed first before your prepaid funds.
+*  If you have a prepay billing account, you must add funds to your account
+   before you can use promotional Cloud Credits. After adding funds, your
+   promotional credits will be consumed first before your prepaid funds.
 
 
 ### Prepay  {% id="prepay" %}
@@ -290,11 +290,11 @@ Switch to Prepay and add credits before the cutover date in your account notice 
 
 To switch an existing Postpay account to Prepay:
 
-1.   Go to the [AI Studio Billing](https://aistudio.google.com/billing) page.
+1. Go to the [AI Studio Billing](https://aistudio.google.com/billing) page.
 
-2.   Select **Switch to Prepay** for your billing account.
+2. Select **Switch to Prepay** for your billing account.
 
-3.   [Purchase credits](/docs/billing#buy-credits) (minimum $5) to load your starting balance.
+3. [Purchase credits](/docs/billing#buy-credits) (minimum $5) to load your starting balance.
 
 
 To prevent service interruptions after switching, configure [auto-reload](/docs/billing#auto-reload) to top up your credit balance when it runs low.
@@ -360,39 +360,39 @@ To evaluate your historical monthly spending to determine if the new [Billing
 Account tier spend caps](/docs/billing#tier-spend-caps) will impact your ongoing projects,
 follow these steps:
 
-1.   In the Google Cloud console, view your [Cloud Billing account Reports](https://console.cloud.google.com/billing/reports) page.
+1. In the Google Cloud console, view your [Cloud Billing account Reports](https://console.cloud.google.com/billing/reports) page.
 
-  * If you have more than one billing account, at the prompt, choose the Cloud
-    Billing account for which you'd like to view cost reports.
+   * If you have more than one billing account, at the prompt, choose the Cloud
+     Billing account for which you'd like to view cost reports.
 
-2.   The report defaults to "Group by Service" in the "Current month". You will
-  see **Gemini API** in the **Service** column and total spend in the **Usage
-  cost** column of the table.
+2. The report defaults to "Group by Service" in the "Current month". You will
+   see **Gemini API** in the **Service** column and total spend in the **Usage
+   cost** column of the table.
 
-3.   To see granular costs limited to Gemini API usage, set the **Group by**
-  filter to group by **SKU**, and the **Services** filter to **Gemini API**.
+3. To see granular costs limited to Gemini API usage, set the **Group by**
+   filter to group by **SKU**, and the **Services** filter to **Gemini API**.
 
-4.   Adjust the **Time range by usage date** filter to your desired range to
-  evaluate your historical spend in a period.
+4. Adjust the **Time range by usage date** filter to your desired range to
+   evaluate your historical spend in a period.
 
 
 ## Processing times  {% id="processing-times" %}
 
 Billing signals and updates don't always happen in real time.
 
-*   **Credit usage**: Usage costs are typically drawn down from your balance
+* **Credit usage**: Usage costs are typically drawn down from your balance
   within minutes.
 
-*   **Payment confirmation**: While most card payments are instant, some forms
+* **Payment confirmation**: While most card payments are instant, some forms
   of payment (like bank transfers) may take several days to clear. Services
   only resume or upgrade after the purchase of credits is officially
   confirmed.
 
-*   **Tier upgrades**: After a successful payment, or when you meet the
+* **Tier upgrades**: After a successful payment, or when you meet the
   [upgrade criteria](/docs/billing#about-billing), tier upgrades usually reflect within 10
   minutes.
 
-*   **Total Cost breakdown graphs**: The graphs showing your total cost
+* **Total Cost breakdown graphs**: The graphs showing your total cost
   breakdown on both the [Billing](https://aistudio.google.com/billing) page
   and the [Spend](https://aistudio.google.com/spend) page can take up to 24
   hours to update.

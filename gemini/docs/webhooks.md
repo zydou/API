@@ -25,11 +25,11 @@ listener URL immediately upon an event trigger.
 
 The Gemini API supports two ways to configure webhooks:
 
-*   [**Static webhooks**](/docs/webhooks#static-webhooks): Project-level endpoints configured
+* [**Static webhooks**](/docs/webhooks#static-webhooks): Project-level endpoints configured
   with the Gemini [WebhookService API](/api-reference/webhooks). Good for global integrations
   (e.g., notifying Slack, syncing a database).
 
-*   [**Dynamic webhooks**](/docs/webhooks#dynamic-webhooks): Request-level overrides passing a
+* [**Dynamic webhooks**](/docs/webhooks#dynamic-webhooks): Request-level overrides passing a
   webhook URL in the configuration payload of a specific jobs call. Ideal for
   routing specific jobs to dedicated endpoints.
 
@@ -1606,15 +1606,15 @@ The following events are triggered for supporting jobs:
 
 To ensure reliable, scalable operation:
 
-*   **Strict replay protection check**: All requests carry a `webhook-timestamp`
+* **Strict replay protection check**: All requests carry a `webhook-timestamp`
   header. Always validate this timestamp on your server configuration layer to
   reject payloads older than **5 minutes** (to mitigate replay attacks).
 
-*   **Process asynchronously**: Respond with `2xx OK` immediately upon valid
+* **Process asynchronously**: Respond with `2xx OK` immediately upon valid
   signature detection, and queue parsing operations internally. Prolonged listener
   hold times will trigger a delivery retry cycle.
 
-*   **Deduplication handling**: Standard webhooks deliver "At-least-once". Use the
+* **Deduplication handling**: Standard webhooks deliver "At-least-once". Use the
   consistent `webhook-id` header to handle potential duplicates in higher
   congestion flows.
 
