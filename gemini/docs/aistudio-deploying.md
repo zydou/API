@@ -1,7 +1,7 @@
 > ## AI Agent Context
-> Get the complete documentation index at: https://aistudio.google.com/llms.txt
-> Use this file to discover all available pages.
-> For the full documentation in a single file, fetch: https://aistudio.google.com/llms-full.txt
+> - Full documentation index: https://aistudio.google.com/llms.txt
+> - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
+> - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 
 # Publish your app in Google AI Studio
 
@@ -149,6 +149,26 @@ To delete an app in Google AI Studio:
    [custom domain](/docs/aistudio-custom-domains#manage-domain) is connected,
    choose whether to cancel or keep your domain subscription first.
 
+## Keep your published app secure  {% id="keep-app-secure" %}
+
+Security for apps published from AI Studio is a shared responsibility. Google
+manages and secures the Cloud Run infrastructure that hosts your app. You're
+responsible for your app's code and its dependencies, including code and
+packages that AI Studio generates for you.
+
+Security researchers regularly discover new vulnerabilities in open source
+packages. To protect your app against known vulnerabilities, do the following:
+
+* Regularly update your app's dependencies, such as npm packages, to versions
+  that include the latest security fixes.
+* Republish your app after you update its dependencies so that the live version
+  of your app includes the fixes.
+* Respond quickly to security notifications about your app or its dependencies.
+
+For more information about how responsibilities are divided between you and
+Google, see
+[Shared responsibilities and shared fate on Google Cloud](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate).
+
 ## What's next  {% id="whats-next" %}
 
 * Buy and connect your own domain in
@@ -156,4 +176,6 @@ To delete an app in Google AI Studio:
 * Learn more about the
   [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier).
 * Read about [Billing](/docs/billing) in Gemini API.
+* Learn about
+  [shared responsibilities and shared fate on Google Cloud](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate).
 

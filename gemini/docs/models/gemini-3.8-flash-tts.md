@@ -1,7 +1,7 @@
 > ## AI Agent Context
-> Get the complete documentation index at: https://aistudio.google.com/llms.txt
-> Use this file to discover all available pages.
-> For the full documentation in a single file, fetch: https://aistudio.google.com/llms-full.txt
+> - Full documentation index: https://aistudio.google.com/llms.txt
+> - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
+> - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 
 # Gemini 3.8 Flash TTS
 
@@ -35,6 +35,15 @@ Gemini 3.8 Flash TTS sets a new benchmark for expressive audio generation:
 
 Visit the [Text-to-speech](/docs/speech-generation) guide for full coverage of
 features, prompting best practices, and code examples.
+
+{% callout type="note" %}
+  **`v1beta` required:** This model uses speech generation features that are
+  currently only available in the `v1beta` API. The latest Google Gen AI SDKs use
+  `v1` by default, so set the API version to `v1beta` when you create your client
+  or call the REST API. See
+  [Configure the API version](/docs/api-versions#configure-api-version).
+
+{% /callout %}
 
 ## When to use which TTS model  {% id="when-to-use-which-tts-model" %}
 
