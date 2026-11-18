@@ -3,7 +3,7 @@
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 
-# Logs and datasets
+# Logs
 
 In this guide you'll learn how to
 view logs from Gemini API usage in the Google AI Studio dashboard

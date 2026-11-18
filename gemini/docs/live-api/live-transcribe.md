@@ -43,7 +43,7 @@ While both use the Live API bidirectional streaming connection, Live Transcripti
 | **Primary role** | Conversational assistant that listens, reasons, and speaks back. | Real-time speech-to-text pipeline that transcribes incoming audio. |
 | **Response modality** | Spoken audio and text (`response_modalities=["AUDIO"]`). | Streaming text transcriptions (`response_modalities=["TEXT"]`). |
 | **Interaction style** | Turn-based dialogue with pause detection and interruptions. | Continuous stream processing as the speaker talks. |
-| **Supported features** | Function calling, Google Search, system instructions, input audio transcription with speech biasing (`custom_vocabulary`) on `gemini-3.8-live`. | Speech biasing (`custom_vocabulary`), language detection, manual & hybrid VAD, Smart transcription. |
+| **Supported features** | Function calling, Google Search, system instructions, input audio transcription with speech biasing (`custom_vocabulary`) on `gemini-3.8-live`. | Speech biasing (`custom_vocabulary`), language detection, manual & hybrid VAD, Smart transcription, voice editing (`source_text`). |
 | **Input stream** | Multimodal: audio, video, images, text. | Audio input (raw 16-bit PCM). |
 
 ## Get started  {% id="get-started" %}
@@ -163,7 +163,7 @@ The following examples demonstrate how to open a bidirectional streaming session
 As audio streams into the Live API, the server emits two complementary transcription fields within `server_content`:
 
 *   **`interim_input_transcription`**: low-latency, speculative partial hypotheses updated while the speaker is actively talking. These partial updates occur rapidly with minimal delay. Use `interim_input_transcription` to render responsive live UI subtitles or preview captions.
-*   **`input_transcription`**: the finalized transcript emitted when the speaker pauses, the turn completes, or speech is finalized. Once emitted, this text represents the model's authoritative transcription of that speech segment. In smart transcription mode, this will include the cleaned, formatted response.
+*   **`input_transcription`**: the finalized transcript emitted when the speaker pauses, the turn completes, or speech is finalized. In `"VERBATIM"` mode, this text represents the model's authoritative transcription of that speech segment (which callers append to their transcript buffer). In `"SMART"` mode, this returns the cumulative, cleaned, and formatted transcript for the session so far (which replaces the client's active transcript buffer).
 
 The following example demonstrates how to display streaming interim partials and commit final transcripts:
 
@@ -201,8 +201,8 @@ The following example demonstrates how to display streaming interim partials and
     }
   
     if (content.inputTranscription) {
-      // Append final committed transcript to chat history
-      commitFinalTranscript(content.inputTranscription.text);
+      // Replace active transcript buffer in SMART mode, or append in VERBATIM mode
+      commitFinalTranscript(content.inputTranscription.text ?? '');
     }
   };
   ```
@@ -456,6 +456,7 @@ Configure transcription output formatting using the `mode` parameter in `input_a
     *   **Inline self-corrections**: Resolves spoken corrections naturally.
     *   **Structured formatting**: Automatically formats lists, bullet points, numbers, dates, and paragraph breaks.
     *   **Grammar & casing**: Applies natural capitalization and punctuation polish.
+    *   **Voice editing (enabled by default)**: Applies spoken editing, rewriting, and formatting commands across turns, optionally seeded with existing `source_text`.
 
 
 {% tabs %}
@@ -497,6 +498,332 @@ Configure transcription output formatting using the `mode` parameter in `input_a
     },
   };
   websocket.send(JSON.stringify(setupMessage));
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% callout type="warning" %}
+  When switching to `mode: "SMART"`, `server_content.input_transcription.text` returns the **entire cumulative session transcript so far** on each turn rather than a per-segment delta. Update your client to **replace** its active transcript buffer with each finalized `input_transcription` instead of appending, or earlier turns will be duplicated.
+
+{% /callout %}
+
+### Voice editing  {% id="voice-editing" %}
+
+Voice editing is enabled by default whenever Smart transcription mode (`mode: "SMART"`) is active in `input_audio_transcription`. Across a session, the server maintains an active text context and applies spoken editing, formatting, or rewriting instructions to that text, emitting the complete replacement text in `server_content.input_transcription`.
+
+You can start a voice editing session from an empty text box (by setting only `mode: "SMART"`) or pre-populate existing reference text using the optional `source_text` field (up to 64 KiB). Note that `interim_input_transcription` streams the literal spoken instruction while the user is talking; wait for `input_transcription` before updating your document buffer, and treat an unset `input_transcription.text` (e.g., after `"Delete everything"`) as `""`.
+
+#### Enable voice editing  {% id="enable-voice-editing" %}
+
+Setting `mode` to `"SMART"` in `input_audio_transcription` enables voice editing by default across turns. If you want the user's spoken instructions to edit pre-existing text from the first turn, pass that text in `source_text` (up to 64 KiB) during session setup.
+
+{% callout type="tip" %}
+  Pair voice editing with [Manual VAD (Push-to-Talk)](/docs/live-api/live-transcribe#manual-vad-push-to-talk) (`automatic_activity_detection.disabled = True` with explicit `activity_start` and `activity_end` signals) so natural pauses while thinking through an edit instruction do not split the turn early.
+
+{% /callout %}
+
+{% tabs %}
+  {% tab filename="live_transcribe_voice_edit.py" label="Python" %}
+  ```python
+  config = types.LiveConnectConfig(
+      response_modalities=["TEXT"],
+      realtime_input_config=types.RealtimeInputConfig(
+          automatic_activity_detection=types.AutomaticActivityDetection(
+              disabled=True
+          )
+      ),
+      input_audio_transcription=types.AudioTranscriptionConfig(
+          mode="SMART",  # Voice editing is enabled by default in SMART mode
+          # Optional: pre-populate existing text to edit on the first turn
+          source_text="The meeting is at 2:00 PM tomorrow in building 42.",
+      ),
+  )
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_transcribe_voice_edit.js" label="JavaScript" %}
+  ```javascript
+  const config = {
+    responseModalities: [Modality.TEXT],
+    realtimeInputConfig: {
+      automaticActivityDetection: {
+        disabled: true,
+      },
+    },
+    inputAudioTranscription: {
+      mode: 'SMART', // Voice editing is enabled by default in SMART mode
+      // Optional: pre-populate existing text to edit on the first turn
+      sourceText: 'The meeting is at 2:00 PM tomorrow in building 42.',
+    },
+  };
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_transcribe_voice_edit_ws.js" label="WebSockets" %}
+  ```javascript
+  const setupMessage = {
+    setup: {
+      model: 'models/gemini-3.5-transcribe-live',
+      generationConfig: {
+        responseModalities: ['TEXT'],
+      },
+      realtimeInputConfig: {
+        automaticActivityDetection: {
+          disabled: true,
+        },
+      },
+      inputAudioTranscription: {
+        mode: 'SMART', // Voice editing is enabled by default in SMART mode
+        // Optional: pre-populate existing text to edit on the first turn
+        sourceText: 'The meeting is at 2:00 PM tomorrow in building 42.',
+      },
+    },
+  };
+  websocket.send(JSON.stringify(setupMessage));
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+#### Voice edit prompt examples  {% id="voice-edit-prompt-examples" %}
+
+Voice editing supports targeted replacements, tone adjustments, list formatting, appending new dictated text, and deletions:
+
+{% table %}
+  * Edit type
+  * Active `source_text`
+  * Spoken audio prompt
+  * Output (`input_transcription.text`)
+
+  ---
+
+  * **Targeted replacement**
+  * "The meeting is at 2:00 PM tomorrow in building 42."
+  * "Change the time to 3:30 PM and mention video conferencing is available."
+  * "The meeting is at 3:30 PM tomorrow in building 42, with video conferencing available."
+
+  ---
+
+  * **Tone and style transfer**
+  * "The new park downtown is finally open, and I've heard it has some really cool features."
+  * "Make it sound more formal."
+  * "The new downtown park has officially opened and reportedly features several impressive amenities."
+
+  ---
+
+  * **Structural formatting**
+  * "We need to review the Q3 budget, finalize the launch timeline, and send the recap email."
+  * "Format the action items as a numbered list."
+  * We need to:    1. Review the Q3 budget
+    2. Finalize the launch timeline
+    3. Send the recap email
+
+
+  ---
+
+  * **Appending dictation**
+  * "Hi Alex, thanks for sending over the design doc."
+  * "Add a sentence asking if we can review the latency numbers tomorrow morning."
+  * "Hi Alex, thanks for sending over the design doc. Can we review the latency numbers tomorrow morning?"
+
+  ---
+
+  * **Deletion**
+  * "Let's schedule the sync for Monday afternoon. We also need to invite the security team."
+  * "Delete the second sentence."
+  * "Let's schedule the sync for Monday afternoon."
+{% /table %}
+
+#### Multi-turn voice editing  {% id="multi-turn-voice-editing" %}
+
+When `mode` is set to `"SMART"`, Live transcription sessions maintain and propagate the active text context across turns by default—both when starting from an empty text box (`source_text` omitted) and when seeding initial text with `source_text`:
+
+1.  **Session setup**: Set `mode: "SMART"` in `input_audio_transcription`. Optionally provide initial `source_text` if the user is editing pre-existing text; if `source_text` is omitted, the session starts with an empty text context by default.
+2.  **First turn**: If `source_text` was omitted, the first spoken turn dictates initial text (and applies any inline edits). If `source_text` was provided, the first spoken turn edits that initial `source_text`. In either case, the server emits the complete resulting text in `server_content.input_transcription`.
+3.  **Subsequent turns**: After each finalized turn, the server automatically advances the active text context to the previous turn's finalized `input_transcription`. Each new spoken turn in the same session edits or appends to the latest text without reconnecting or resending `source_text`. Note that `source_text` is only accepted during session setup—if a user makes manual keyboard edits mid-session, reconnect with the updated `source_text` to sync state.
+
+For example, across a multi-turn session seeded with `source_text`:
+
+*   **Initial `source_text` in setup**: `"The new park downtown is finally open, and I've heard it has some really cool features."` (Or if `source_text` was omitted in setup, the user dictates this sentence in an initial turn.)
+*   **Turn 1 spoken audio**: `"Make it more professional."`
+    *   **Turn 1 `input_transcription.text`**: `"The new downtown park has officially opened and features several impressive amenities."`
+
+*   **Turn 2 spoken audio**: `"Add a sentence inviting the team to visit on Friday."`
+    *   **Turn 2 `input_transcription.text`**: `"The new downtown park has officially opened and features several impressive amenities. Please join the team for a visit this Friday."`
+
+
+{% tabs %}
+  {% tab filename="live_transcribe_voice_edit_multiturn.py" label="Python" %}
+  ```python
+  config = types.LiveConnectConfig(
+      response_modalities=["TEXT"],
+      realtime_input_config=types.RealtimeInputConfig(
+          automatic_activity_detection=types.AutomaticActivityDetection(
+              disabled=True
+          )
+      ),
+      input_audio_transcription=types.AudioTranscriptionConfig(
+          mode="SMART",
+          source_text="The new park downtown is finally open, and I've heard it has some really cool features.",
+      ),
+  )
+  
+  async with client.aio.live.connect(model=model, config=config) as session:
+      # Turn 1: edits the initial source_text ("Make it more professional.")
+      await session.send_realtime_input(activity_start=types.ActivityStart())
+      for chunk in turn1_pcm_chunks:
+          await session.send_realtime_input(
+              audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000")
+          )
+      await session.send_realtime_input(activity_end=types.ActivityEnd())
+  
+      async for response in session.receive():
+          sc = response.server_content
+          if sc and sc.input_transcription:
+              print("Turn 1 result:", sc.input_transcription.text or "")
+          if sc and (sc.generation_complete or sc.turn_complete):
+              break
+  
+      # Turn 2: automatically edits Turn 1's finalized output
+      # ("Add a sentence inviting the team to visit on Friday.")
+      await session.send_realtime_input(activity_start=types.ActivityStart())
+      for chunk in turn2_pcm_chunks:
+          await session.send_realtime_input(
+              audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000")
+          )
+      await session.send_realtime_input(activity_end=types.ActivityEnd())
+  
+      async for response in session.receive():
+          sc = response.server_content
+          if sc and sc.input_transcription:
+              print("Turn 2 result:", sc.input_transcription.text or "")
+          if sc and (sc.generation_complete or sc.turn_complete):
+              break
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_transcribe_voice_edit_multiturn.js" label="JavaScript" %}
+  ```javascript
+  let resolveTurnDone;
+  const waitForTurn = () => new Promise((resolve) => { resolveTurnDone = resolve; });
+  
+  const session = await ai.live.connect({
+    model,
+    config: {
+      responseModalities: [Modality.TEXT],
+      realtimeInputConfig: {
+        automaticActivityDetection: {
+          disabled: true,
+        },
+      },
+      inputAudioTranscription: {
+        mode: 'SMART',
+        sourceText:
+          "The new park downtown is finally open, and I've heard it has some really cool features.",
+      },
+    },
+    callbacks: {
+      onmessage: (message) => {
+        const sc = message.serverContent;
+        if (sc?.inputTranscription) {
+          console.log('Result:', sc.inputTranscription.text ?? '');
+        }
+        if (sc?.generationComplete || sc?.turnComplete) {
+          resolveTurnDone?.();
+        }
+      },
+    },
+  });
+  
+  // Turn 1: edits the initial sourceText ("Make it more professional.")
+  let turnDone = waitForTurn();
+  session.sendRealtimeInput({ activityStart: {} });
+  for (const chunkBase64 of turn1Chunks) {
+    session.sendRealtimeInput({
+      audio: { data: chunkBase64, mimeType: 'audio/pcm;rate=16000' },
+    });
+  }
+  session.sendRealtimeInput({ activityEnd: {} });
+  await turnDone;
+  
+  // Turn 2: after Turn 1 completes, Turn 2 automatically edits Turn 1's
+  // finalized transcript without resending sourceText
+  turnDone = waitForTurn();
+  session.sendRealtimeInput({ activityStart: {} });
+  for (const chunkBase64 of turn2Chunks) {
+    session.sendRealtimeInput({
+      audio: { data: chunkBase64, mimeType: 'audio/pcm;rate=16000' },
+    });
+  }
+  session.sendRealtimeInput({ activityEnd: {} });
+  await turnDone;
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_transcribe_voice_edit_multiturn_ws.js" label="WebSockets" %}
+  ```javascript
+  let resolveTurnDone;
+  const waitForTurn = () => new Promise((resolve) => { resolveTurnDone = resolve; });
+  
+  websocket.onmessage = (event) => {
+    const sc = JSON.parse(event.data).serverContent;
+    if (sc?.inputTranscription) {
+      console.log('Result:', sc.inputTranscription.text ?? '');
+    }
+    if (sc?.generationComplete || sc?.turnComplete) {
+      resolveTurnDone?.();
+    }
+  };
+  
+  // 1. Seed initial sourceText once in the setup message
+  websocket.send(JSON.stringify({
+    setup: {
+      model: 'models/gemini-3.5-transcribe-live',
+      generationConfig: {
+        responseModalities: ['TEXT'],
+      },
+      realtimeInputConfig: {
+        automaticActivityDetection: {
+          disabled: true,
+        },
+      },
+      inputAudioTranscription: {
+        mode: 'SMART',
+        sourceText:
+          "The new park downtown is finally open, and I've heard it has some really cool features.",
+      },
+    },
+  }));
+  
+  // 2. Turn 1: edits the initial sourceText
+  let turnDone = waitForTurn();
+  websocket.send(JSON.stringify({ realtimeInput: { activityStart: {} } }));
+  websocket.send(JSON.stringify({
+    realtimeInput: {
+      audio: { data: turn1ChunkBase64, mimeType: 'audio/pcm;rate=16000' },
+    },
+  }));
+  websocket.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+  await turnDone;
+  
+  // 3. Turn 2: after Turn 1 completes, the next spoken turn
+  // automatically operates on Turn 1's finalized output
+  turnDone = waitForTurn();
+  websocket.send(JSON.stringify({ realtimeInput: { activityStart: {} } }));
+  websocket.send(JSON.stringify({
+    realtimeInput: {
+      audio: { data: turn2ChunkBase64, mimeType: 'audio/pcm;rate=16000' },
+    },
+  }));
+  websocket.send(JSON.stringify({ realtimeInput: { activityEnd: {} } }));
+  await turnDone;
   ```
 
   {% /tab %}
@@ -828,15 +1155,16 @@ Configure live transcription using fields in `input_audio_transcription` and `re
 | :--- | :--- | :--- |
 | `language_codes` | Array of strings | BCP-47 language codes (e.g., `["en-US"]`). If omitted or empty (`[]`), the model automatically detects the language and handles multilingual speech. |
 | `custom_vocabulary` | Array of strings | Up to 1,000 custom terms, acronyms, brand names, or proper nouns to bias speech recognition. |
-| `mode` | String | Transcription mode: `"VERBATIM"` (default) or `"SMART"` (Smart transcription). When set to `"SMART"`, the model removes filler words, formats lists, and corrects disfluencies. |
+| `mode` | String | Transcription mode: `"VERBATIM"` (default) or `"SMART"` (Smart transcription). When set to `"SMART"`, the model removes filler words, formats lists, corrects disfluencies, and enables voice editing across turns by default. |
+| `source_text` | String | *(Smart mode only)* Optional initial reference text (up to 64 KiB) to edit, rewrite, or format using spoken voice instructions. Requires `mode` to be set to `"SMART"`. Automatically updates to the previous turn's finalized transcript across multi-turn sessions. |
 | `automatic_activity_detection.disabled` | Boolean | Set to `true` to disable automatic voice activity detection and manually send `activityStart` and `activityEnd` signals. |
 
 ### Server response fields  {% id="server-response-fields" %}
 
 | Field | Description |
 | :--- | :--- |
-| `server_content.interim_input_transcription` | Low-latency, interim partial transcription hypothesis emitted continuously while the user is actively speaking. |
-| `server_content.input_transcription` | Finalized, authoritative input transcript emitted when a speech turn finishes. |
+| `server_content.interim_input_transcription` | Low-latency, interim partial transcription hypothesis emitted continuously while the user is actively speaking. In `"SMART"` mode, streams the literal spoken instruction rather than the edited document, so do not overwrite your active document buffer with interim text. |
+| `server_content.input_transcription` | Finalized, authoritative input transcript emitted when a speech turn finishes. In `"SMART"` mode, contains the complete updated replacement text for the session so far (replacing prior turns' text, unlike `"VERBATIM"` which emits only the current speech segment). If a voice edit clears all text, `text` is unset (treat as `""`). |
 
 ## Limitations  {% id="limitations" %}
 
@@ -845,6 +1173,7 @@ Configure live transcription using fields in `input_audio_transcription` and `re
 *   **Word-level timestamps:** Word-level timestamps are not supported over the Live API. The Live API emits utterance-level timestamps (`interim_input_transcription` and `input_transcription`).
 *   **Custom vocabulary:** You can provide up to 1,000 terms in `custom_vocabulary`, but best results are typically achieved with up to 100 terms.
 *   **Mode compatibility:** Smart transcription (`"mode": "SMART"`) removes filler words and formats intent-aware text, but cannot be combined with word annotations.
+*   **Voice editing (`source_text`):** Voice editing across turns is enabled by default when `mode` is set to `"SMART"`. Passing initial `source_text` is supported only on `input_audio_transcription` when `mode` is explicitly set to `"SMART"`, with a maximum `source_text` size of 64 KiB (65,536 bytes).
 
 ## What's next  {% id="whats-next" %}
 

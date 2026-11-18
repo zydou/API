@@ -57,7 +57,7 @@ slight differences in the context captured:
     application code and outputs, comparative votes or ratings, any accompanying
     comments and usage details.
 
-*   **Gemini API Logs:** In the Logs and Datasets viewer, feedback can be
+*   **Gemini API Logs:** In the Logs viewer, feedback can be
     submitted on individual Gemini API request logs. Recorded data includes the
     specific API log entry (including request payload, model response,
     parameters, and metadata) along with any feedback and usage details. For

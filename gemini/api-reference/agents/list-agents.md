@@ -74,11 +74,12 @@ Lists all Agents.
 
   {% tab label="Java" %}
   ```java
+  import com.google.genai.Client;
   import com.google.genai.gaos.models.agents.Agent;
   import com.google.genai.gaos.models.agents.AgentListResponse;
-  import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.operations.ListAgentsResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.util.List;
   
   Client client =
       Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();

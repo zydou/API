@@ -67,6 +67,50 @@ Each question is answered independently, and the response contains one calibrate
 
   {% details %}
   {% summary %}
+  **processing**: `AudioMediaProcessing` or `string enum`
+
+  How the model processes this audio for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **AudioMediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  **start_offset**: `string`
+
+  Optional. Segment start time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative.
+
+  **end_offset**: `string`
+
+  Optional. Segment end time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be positive and greater than `start_offset` if `start_offset` is set.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: All audio placed in context.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
   **mime_type**: `string enum`
 
   The mime type of the audio.
@@ -112,6 +156,126 @@ Each question is answered independently, and the response contains one calibrate
   **uri**: `string`
 
   The URI of the document.
+
+  {% details %}
+  {% summary %}
+  **resolution**: `MediaResolution`
+
+  The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `low`: Low resolution.
+  - `medium`: Medium resolution.
+  - `high`: High resolution.
+  - `ultra_high`: Ultra high resolution.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **processing**: `DocumentMediaProcessing` or `string enum`
+
+  How the model processes this document for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **DocumentMediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  {% details %}
+  {% summary %}
+  **page_options**: `PageProcessingOptions`
+
+  Options for paginated documents. Only valid for paginated document MIME types (e.g. PDF, Office documents, and presentations).
+
+  {% /summary %}
+
+  **start_page**: `integer`
+
+  Optional. 1-indexed start page, inclusive.
+
+  **end_page**: `integer`
+
+  Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from a paginated document.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `page_image`: A rendered image of the page.
+  - `page_text`: The text of the page.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **spreadsheet_options**: `SpreadsheetProcessingOptions`
+
+  Options for spreadsheets. Only valid for spreadsheet MIME types (.xlsx, .xls, .ods).
+
+  {% /summary %}
+
+  **visible_cells**: `string`
+
+  Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+
+  **sheet_index**: `integer`
+
+  Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from a spreadsheet.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `visual`: A rendered image of the sheet.
+  - `data`: Cell values, merges, and formats.
+  - `formulas`: Formula expressions and their computed results.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: All extracted pages placed in context.
+
+  {% /details %}
+
+  {% /details %}
 
   {% details %}
   {% summary %}
@@ -499,6 +663,22 @@ Each question is answered independently, and the response contains one calibrate
 
   Optional. Video frame-rate sampling density.
 
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from the video.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `frames`: Frames of the video.
+  - `audio`: Audio of the video.
+  - `transcript`: Transcript of the audio track.
+
+  {% /details %}
+
   {% /details %}
 
   {% details %}
@@ -677,16 +857,16 @@ Each question is answered independently, and the response contains one calibrate
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.decisions.Answer;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.decisions.Answer;
   import com.google.genai.gaos.models.decisions.CreateDecisionRequest;
-  import com.google.genai.gaos.models.operations.CreateDecisionResponse;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.decisions.Input;
   import com.google.genai.gaos.models.decisions.NoulAnswer;
   import com.google.genai.gaos.models.decisions.NoulCriteria;
   import com.google.genai.gaos.models.decisions.NoulQuestion;
   import com.google.genai.gaos.models.decisions.NoulQuestionInstructions;
+  import com.google.genai.gaos.models.operations.CreateDecisionResponse;
+  import com.google.genai.types.HttpOptions;
   
   Client client =
       Client.builder()
@@ -898,15 +1078,15 @@ Each question is answered independently, and the response contains one calibrate
 
   {% tab label="Java" %}
   ```java
+  import com.google.genai.Client;
   import com.google.genai.gaos.models.decisions.Answer;
   import com.google.genai.gaos.models.decisions.ChoiceAnswer;
   import com.google.genai.gaos.models.decisions.ChoiceQuestion;
   import com.google.genai.gaos.models.decisions.ChoiceQuestionInstructions;
-  import com.google.genai.Client;
   import com.google.genai.gaos.models.decisions.CreateDecisionRequest;
+  import com.google.genai.gaos.models.decisions.Input;
   import com.google.genai.gaos.models.operations.CreateDecisionResponse;
   import com.google.genai.types.HttpOptions;
-  import com.google.genai.gaos.models.decisions.Input;
   
   Client client =
       Client.builder()
@@ -1110,15 +1290,16 @@ Each question is answered independently, and the response contains one calibrate
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.decisions.Answer;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.decisions.Answer;
   import com.google.genai.gaos.models.decisions.CreateDecisionRequest;
-  import com.google.genai.gaos.models.operations.CreateDecisionResponse;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.decisions.Input;
   import com.google.genai.gaos.models.decisions.ScoreAnswer;
   import com.google.genai.gaos.models.decisions.ScoreQuestion;
   import com.google.genai.gaos.models.decisions.ScoreQuestionInstructions;
+  import com.google.genai.gaos.models.operations.CreateDecisionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.util.List;
   
   Client client =
       Client.builder()
@@ -1365,14 +1546,12 @@ Each question is answered independently, and the response contains one calibrate
 
   {% tab label="Java" %}
   ```java
+  import com.google.genai.Client;
   import com.google.genai.gaos.models.decisions.Answer;
   import com.google.genai.gaos.models.decisions.ChoiceAnswer;
   import com.google.genai.gaos.models.decisions.ChoiceQuestion;
   import com.google.genai.gaos.models.decisions.ChoiceQuestionInstructions;
-  import com.google.genai.Client;
   import com.google.genai.gaos.models.decisions.CreateDecisionRequest;
-  import com.google.genai.gaos.models.operations.CreateDecisionResponse;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.decisions.Input;
   import com.google.genai.gaos.models.decisions.NoulAnswer;
   import com.google.genai.gaos.models.decisions.NoulQuestion;
@@ -1380,6 +1559,9 @@ Each question is answered independently, and the response contains one calibrate
   import com.google.genai.gaos.models.decisions.ScoreAnswer;
   import com.google.genai.gaos.models.decisions.ScoreQuestion;
   import com.google.genai.gaos.models.decisions.ScoreQuestionInstructions;
+  import com.google.genai.gaos.models.operations.CreateDecisionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.util.List;
   
   Client client =
       Client.builder()

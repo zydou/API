@@ -18,7 +18,7 @@ purposes.
 Logging is on by default for Interactions API calls, and for Generate Content
 API calls in projects created on or after October 26, 2026. As a project owner,
 you can turn logging on or off at any time from the
-[Logs and Datasets](/logs) page in AI Studio. Logs are for your own use, and you
+[Logs](/logs) page in AI Studio. Logs are for your own use, and you
 can choose to share them with Google as feedback to help us continually improve
 our models.
 
@@ -26,7 +26,7 @@ With logging enabled, you can help us build AI systems that continue to be
 valuable for developers across various fields and use cases by choosing to
 contribute the following data for product improvements and model training:
 
-* **Datasets:** Use the Logs and Datasets interface of Google AI Studio to
+* **Datasets:** Use the Logs page in Google AI Studio to
   choose logs (requests, responses, metadata etc.) of interest from
   supported Gemini API calls; contributed through inclusion in datasets, with the
   option to opt-out during dataset creation.

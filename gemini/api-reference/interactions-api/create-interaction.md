@@ -930,11 +930,11 @@ Creates a new interaction.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   
   Client client = new Client();
   CreateModelInteraction params =
@@ -1073,8 +1073,6 @@ Creates a new interaction.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
@@ -1082,6 +1080,9 @@ Creates a new interaction.
   import com.google.genai.gaos.models.interactions.Step;
   import com.google.genai.gaos.models.interactions.TextContent;
   import com.google.genai.gaos.models.interactions.UserInputStep;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   List<Step> conversation =
@@ -1245,14 +1246,15 @@ Creates a new interaction.
   ```java
   import com.google.genai.Client;
   import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.ImageContent;
   import com.google.genai.gaos.models.interactions.ImageContentMimeType;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   List<Content> content =
@@ -1427,13 +1429,14 @@ Creates a new interaction.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Function;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.Step;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   Map<String, Object> parameters =
@@ -1583,14 +1586,14 @@ Creates a new interaction.
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionStatus;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   
   Client client = new Client();
   CreateAgentInteraction params =
@@ -1707,15 +1710,15 @@ Creates a new interaction.
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.types.HttpOptions;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
   
   Client client =
       Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
@@ -1866,17 +1869,17 @@ Creates a new interaction.
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.environments.Environment;
+  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.Step;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
   
   Client client =
       Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
@@ -2068,18 +2071,19 @@ Creates a new interaction.
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.environments.Environment;
+  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.Source;
   import com.google.genai.gaos.models.interactions.SourceType;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.util.List;
   
   Client client =
       Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
@@ -2289,21 +2293,22 @@ Creates a new interaction.
 
   {% tab label="Java" %}
   ```java
-  import com.google.genai.gaos.models.agents.Agent;
-  import com.google.genai.gaos.models.interactions.AgentOption;
-  import com.google.genai.gaos.models.agents.BaseEnvironment;
   import com.google.genai.Client;
+  import com.google.genai.gaos.models.agents.Agent;
+  import com.google.genai.gaos.models.agents.BaseEnvironment;
+  import com.google.genai.gaos.models.environments.Environment;
+  import com.google.genai.gaos.models.interactions.AgentOption;
   import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
   import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.Source;
   import com.google.genai.gaos.models.interactions.SourceType;
   import com.google.genai.gaos.models.interactions.Step;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.util.List;
   
   Client client =
       Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
@@ -2402,6 +2407,1288 @@ Creates a new interaction.
           Agent:       gaos_interactions.AgentOption(agentID),
           Input:       genai.Ptr(gaos_interactions.NewInteractionsInput("Review the latest changes in /workspace/repo/src and file a summary.")),
           Environment: genai.Ptr(gaos_interactions.NewCreateAgentInteractionEnvironment("remote")),
+      })
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil && res.Interaction.OutputText != nil {
+          fmt.Println(*res.Interaction.OutputText)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /tab %}
+
+  {% tab label="Document" %}
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  # Write the request to a file: inline base64 data can exceed the shell's
+  # argument size limit.
+  cat > request.json <<EOF
+  {
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Summarize this document."},
+      {
+        "type": "document",
+        "mime_type": "application/pdf",
+        "data": "$(base64 -w0 report.pdf)"
+      }
+    ]
+  }
+  EOF
+  
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @request.json
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  import pathlib
+  from google import genai
+  
+  
+  client = genai.Client()
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {"type": "text", "text": "Summarize this document."},
+          {
+              "type": "document",
+              "data": pathlib.Path("report.pdf"),
+              "mime_type": "application/pdf",
+          },
+      ],
+  )
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  import * as fs from 'fs';
+  
+  const ai = new GoogleGenAI({});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: [
+      {type: 'text', text: 'Summarize this document.'},
+      {
+        type: 'document',
+        data: fs.readFileSync('report.pdf', 'base64'),
+        mime_type: 'application/pdf',
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.Content;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.DocumentContent;
+  import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.Base64;
+  import java.util.List;
+  
+  Client client = new Client();
+  Path path = Path.of("report.pdf");
+  
+  
+  String data = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+  List<Content> content =
+      List.of(
+          TextContent.builder().text("Summarize this document.").build(),
+          DocumentContent.builder()
+              .data(data)
+              .mimeType(DocumentContentMimeType.APPLICATION_PDF)
+              .build());
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .input(InteractionsInput.ofContent(content))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  System.out.println(interaction.outputText().orElse(""));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "encoding/base64"
+      "fmt"
+      "log"
+      "os"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, nil)
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+  
+      data, err := os.ReadFile("report.pdf")
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      contents := []gaos_interactions.Content{
+          gaos_interactions.NewContent(gaos_interactions.TextContent{
+              Text: "Summarize this document.",
+          }),
+          gaos_interactions.NewContent(gaos_interactions.DocumentContent{
+              Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),
+              MimeType: gaos_interactions.DocumentContentMimeTypeApplicationPdf.ToPointer(),
+          }),
+      }
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-4-hydrogen"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
+      })
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil && res.Interaction.OutputText != nil {
+          fmt.Println(*res.Interaction.OutputText)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /tab %}
+
+  {% tab label="Document Page Range" %}
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  # Only send pages 2 through 3 (1-indexed, inclusive).
+  cat > request.json <<EOF
+  {
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Summarize these pages."},
+      {
+        "type": "document",
+        "mime_type": "application/pdf",
+        "data": "$(base64 -w0 report.pdf)",
+        "processing": {
+          "type": "static",
+          "page_options": {"start_page": 2, "end_page": 3}
+        }
+      }
+    ]
+  }
+  EOF
+  
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @request.json
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  import pathlib
+  from google import genai
+  
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {"type": "text", "text": "Summarize these pages."},
+          {
+              "type": "document",
+              "data": pathlib.Path("report.pdf"),
+              "mime_type": "application/pdf",
+              # Only send pages 2 through 3 (1-indexed, inclusive).
+              "processing": {
+                  "type": "static",
+                  "page_options": {"start_page": 2, "end_page": 3},
+              },
+          },
+      ],
+  )
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  import * as fs from 'fs';
+  
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: [
+      {type: 'text', text: 'Summarize these pages.'},
+      {
+        type: 'document',
+        data: fs.readFileSync('report.pdf', 'base64'),
+        mime_type: 'application/pdf',
+        // Only send pages 2 through 3 (1-indexed, inclusive).
+        processing: {
+          type: 'static',
+          page_options: {start_page: 2, end_page: 3},
+        },
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.Content;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.DocumentContent;
+  import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
+  import com.google.genai.gaos.models.interactions.DocumentMediaProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.PageProcessingOptions;
+  import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.Base64;
+  import java.util.List;
+  
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Path path = Path.of("report.pdf");
+  
+  
+  String data = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+  List<Content> content =
+      List.of(
+          TextContent.builder().text("Summarize these pages.").build(),
+          DocumentContent.builder()
+              .data(data)
+              .mimeType(DocumentContentMimeType.APPLICATION_PDF)
+              // Only send pages 2 through 3 (1-indexed, inclusive).
+              .processing(
+                  DocumentProcessing.of(
+                      DocumentMediaProcessing.of(
+                          DocumentStaticMediaProcessing.builder()
+                              .pageOptions(
+                                  PageProcessingOptions.builder().startPage(2).endPage(3).build())
+                              .build())))
+              .build());
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .input(InteractionsInput.ofContent(content))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  System.out.println(interaction.outputText().orElse(""));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "encoding/base64"
+      "fmt"
+      "log"
+      "os"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+  
+      data, err := os.ReadFile("report.pdf")
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      contents := []gaos_interactions.Content{
+          gaos_interactions.NewContent(gaos_interactions.TextContent{
+              Text: "Summarize these pages.",
+          }),
+          gaos_interactions.NewContent(gaos_interactions.DocumentContent{
+              Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),
+              MimeType: gaos_interactions.DocumentContentMimeTypeApplicationPdf.ToPointer(),
+              // Only send pages 2 through 3 (1-indexed, inclusive).
+              Processing: genai.Ptr(gaos_interactions.NewDocumentProcessing(
+                  gaos_interactions.NewDocumentMediaProcessing(gaos_interactions.DocumentStaticMediaProcessing{
+                      PageOptions: &gaos_interactions.PageProcessingOptions{
+                          StartPage: genai.Ptr(2),
+                          EndPage:   genai.Ptr(3),
+                      },
+                  }),
+              )),
+          }),
+      }
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-4-hydrogen"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
+      })
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil && res.Interaction.OutputText != nil {
+          fmt.Println(*res.Interaction.OutputText)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /tab %}
+
+  {% tab label="Document Text Only" %}
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  # Send the extracted page text, without page images.
+  cat > request.json <<EOF
+  {
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "List the section headings."},
+      {
+        "type": "document",
+        "mime_type": "application/pdf",
+        "data": "$(base64 -w0 report.pdf)",
+        "processing": {
+          "type": "static",
+          "page_options": {"content_layers": ["page_text"]}
+        }
+      }
+    ]
+  }
+  EOF
+  
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @request.json
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  import pathlib
+  from google import genai
+  
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {"type": "text", "text": "List the section headings."},
+          {
+              "type": "document",
+              "data": pathlib.Path("report.pdf"),
+              "mime_type": "application/pdf",
+              # Send the extracted page text, without page images.
+              "processing": {
+                  "type": "static",
+                  "page_options": {"content_layers": ["page_text"]},
+              },
+          },
+      ],
+  )
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  import * as fs from 'fs';
+  
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: [
+      {type: 'text', text: 'List the section headings.'},
+      {
+        type: 'document',
+        data: fs.readFileSync('report.pdf', 'base64'),
+        mime_type: 'application/pdf',
+        // Send the extracted page text, without page images.
+        processing: {
+          type: 'static',
+          page_options: {content_layers: ['page_text']},
+        },
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.Content;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.DocumentContent;
+  import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
+  import com.google.genai.gaos.models.interactions.DocumentMediaProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.PageProcessingOptions;
+  import com.google.genai.gaos.models.interactions.PageProcessingOptionsContentLayer;
+  import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.Base64;
+  import java.util.List;
+  
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Path path = Path.of("report.pdf");
+  
+  
+  String data = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+  List<Content> content =
+      List.of(
+          TextContent.builder().text("List the section headings.").build(),
+          DocumentContent.builder()
+              .data(data)
+              .mimeType(DocumentContentMimeType.APPLICATION_PDF)
+              // Send the extracted page text, without page images.
+              .processing(
+                  DocumentProcessing.of(
+                      DocumentMediaProcessing.of(
+                          DocumentStaticMediaProcessing.builder()
+                              .pageOptions(
+                                  PageProcessingOptions.builder()
+                                      .contentLayers(
+                                          List.of(PageProcessingOptionsContentLayer.PAGE_TEXT))
+                                      .build())
+                              .build())))
+              .build());
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .input(InteractionsInput.ofContent(content))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  System.out.println(interaction.outputText().orElse(""));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "encoding/base64"
+      "fmt"
+      "log"
+      "os"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+  
+      data, err := os.ReadFile("report.pdf")
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      contents := []gaos_interactions.Content{
+          gaos_interactions.NewContent(gaos_interactions.TextContent{
+              Text: "List the section headings.",
+          }),
+          gaos_interactions.NewContent(gaos_interactions.DocumentContent{
+              Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),
+              MimeType: gaos_interactions.DocumentContentMimeTypeApplicationPdf.ToPointer(),
+              // Send the extracted page text, without page images.
+              Processing: genai.Ptr(gaos_interactions.NewDocumentProcessing(
+                  gaos_interactions.NewDocumentMediaProcessing(gaos_interactions.DocumentStaticMediaProcessing{
+                      PageOptions: &gaos_interactions.PageProcessingOptions{
+                          ContentLayers: []gaos_interactions.PageProcessingOptionsContentLayer{
+                              gaos_interactions.PageProcessingOptionsContentLayerPageText,
+                          },
+                      },
+                  }),
+              )),
+          }),
+      }
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-4-hydrogen"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
+      })
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil && res.Interaction.OutputText != nil {
+          fmt.Println(*res.Interaction.OutputText)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /tab %}
+
+  {% tab label="Document Resolution" %}
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  # Skim the page images at low resolution.
+  cat > request.json <<EOF
+  {
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Which pages contain tables?"},
+      {
+        "type": "document",
+        "mime_type": "application/pdf",
+        "data": "$(base64 -w0 report.pdf)",
+        "resolution": "low",
+        "processing": {
+          "type": "static",
+          "page_options": {"content_layers": ["page_image"]}
+        }
+      }
+    ]
+  }
+  EOF
+  
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @request.json
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  import pathlib
+  from google import genai
+  
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {"type": "text", "text": "Which pages contain tables?"},
+          {
+              "type": "document",
+              "data": pathlib.Path("report.pdf"),
+              "mime_type": "application/pdf",
+              # Skim the page images at low resolution.
+              "resolution": "low",
+              "processing": {
+                  "type": "static",
+                  "page_options": {"content_layers": ["page_image"]},
+              },
+          },
+      ],
+  )
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  import * as fs from 'fs';
+  
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: [
+      {type: 'text', text: 'Which pages contain tables?'},
+      {
+        type: 'document',
+        data: fs.readFileSync('report.pdf', 'base64'),
+        mime_type: 'application/pdf',
+        // Skim the page images at low resolution.
+        resolution: 'low',
+        processing: {
+          type: 'static',
+          page_options: {content_layers: ['page_image']},
+        },
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.Content;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.DocumentContent;
+  import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
+  import com.google.genai.gaos.models.interactions.DocumentMediaProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.MediaResolution;
+  import com.google.genai.gaos.models.interactions.PageProcessingOptions;
+  import com.google.genai.gaos.models.interactions.PageProcessingOptionsContentLayer;
+  import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.Base64;
+  import java.util.List;
+  
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Path path = Path.of("report.pdf");
+  
+  
+  String data = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+  List<Content> content =
+      List.of(
+          TextContent.builder().text("Which pages contain tables?").build(),
+          DocumentContent.builder()
+              .data(data)
+              .mimeType(DocumentContentMimeType.APPLICATION_PDF)
+              // Skim the page images at low resolution.
+              .resolution(MediaResolution.LOW)
+              .processing(
+                  DocumentProcessing.of(
+                      DocumentMediaProcessing.of(
+                          DocumentStaticMediaProcessing.builder()
+                              .pageOptions(
+                                  PageProcessingOptions.builder()
+                                      .contentLayers(
+                                          List.of(PageProcessingOptionsContentLayer.PAGE_IMAGE))
+                                      .build())
+                              .build())))
+              .build());
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .input(InteractionsInput.ofContent(content))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  System.out.println(interaction.outputText().orElse(""));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "encoding/base64"
+      "fmt"
+      "log"
+      "os"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+  
+      data, err := os.ReadFile("report.pdf")
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      contents := []gaos_interactions.Content{
+          gaos_interactions.NewContent(gaos_interactions.TextContent{
+              Text: "Which pages contain tables?",
+          }),
+          gaos_interactions.NewContent(gaos_interactions.DocumentContent{
+              Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),
+              MimeType: gaos_interactions.DocumentContentMimeTypeApplicationPdf.ToPointer(),
+              // Skim the page images at low resolution.
+              Resolution: gaos_interactions.MediaResolutionLow.ToPointer(),
+              Processing: genai.Ptr(gaos_interactions.NewDocumentProcessing(
+                  gaos_interactions.NewDocumentMediaProcessing(gaos_interactions.DocumentStaticMediaProcessing{
+                      PageOptions: &gaos_interactions.PageProcessingOptions{
+                          ContentLayers: []gaos_interactions.PageProcessingOptionsContentLayer{
+                              gaos_interactions.PageProcessingOptionsContentLayerPageImage,
+                          },
+                      },
+                  }),
+              )),
+          }),
+      }
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-4-hydrogen"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
+      })
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil && res.Interaction.OutputText != nil {
+          fmt.Println(*res.Interaction.OutputText)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /tab %}
+
+  {% tab label="Document Office" %}
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  cat > request.json <<EOF
+  {
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Summarize the first page."},
+      {
+        "type": "document",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "data": "$(base64 -w0 demo.docx)",
+        "processing": {
+          "type": "static",
+          "page_options": {"start_page": 1, "end_page": 1}
+        }
+      }
+    ]
+  }
+  EOF
+  
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @request.json
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  import pathlib
+  from google import genai
+  
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {"type": "text", "text": "Summarize the first page."},
+          {
+              "type": "document",
+              "data": pathlib.Path("demo.docx"),
+              "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "processing": {
+                  "type": "static",
+                  "page_options": {"start_page": 1, "end_page": 1},
+              },
+          },
+      ],
+  )
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  import * as fs from 'fs';
+  
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: [
+      {type: 'text', text: 'Summarize the first page.'},
+      {
+        type: 'document',
+        data: fs.readFileSync('demo.docx', 'base64'),
+        mime_type:
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        processing: {
+          type: 'static',
+          page_options: {start_page: 1, end_page: 1},
+        },
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.Content;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.DocumentContent;
+  import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
+  import com.google.genai.gaos.models.interactions.DocumentMediaProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.PageProcessingOptions;
+  import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.Base64;
+  import java.util.List;
+  
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Path path = Path.of("demo.docx");
+  
+  
+  String data = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+  List<Content> content =
+      List.of(
+          TextContent.builder().text("Summarize the first page.").build(),
+          DocumentContent.builder()
+              .data(data)
+              .mimeType(
+                  DocumentContentMimeType
+                      .APPLICATION_VND_OPENXMLFORMATS_OFFICEDOCUMENT_WORDPROCESSINGML_DOCUMENT)
+              .processing(
+                  DocumentProcessing.of(
+                      DocumentMediaProcessing.of(
+                          DocumentStaticMediaProcessing.builder()
+                              .pageOptions(
+                                  PageProcessingOptions.builder().startPage(1).endPage(1).build())
+                              .build())))
+              .build());
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .input(InteractionsInput.ofContent(content))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  System.out.println(interaction.outputText().orElse(""));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "encoding/base64"
+      "fmt"
+      "log"
+      "os"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+  
+      data, err := os.ReadFile("demo.docx")
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      contents := []gaos_interactions.Content{
+          gaos_interactions.NewContent(gaos_interactions.TextContent{
+              Text: "Summarize the first page.",
+          }),
+          gaos_interactions.NewContent(gaos_interactions.DocumentContent{
+              Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),
+              MimeType: gaos_interactions.DocumentContentMimeTypeApplicationVndOpenxmlformatsOfficedocumentWordprocessingmlDocument.ToPointer(),
+              Processing: genai.Ptr(gaos_interactions.NewDocumentProcessing(
+                  gaos_interactions.NewDocumentMediaProcessing(gaos_interactions.DocumentStaticMediaProcessing{
+                      PageOptions: &gaos_interactions.PageProcessingOptions{
+                          StartPage: genai.Ptr(1),
+                          EndPage:   genai.Ptr(1),
+                      },
+                  }),
+              )),
+          }),
+      }
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-4-hydrogen"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
+      })
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil && res.Interaction.OutputText != nil {
+          fmt.Println(*res.Interaction.OutputText)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /tab %}
+
+  {% tab label="Document Spreadsheet" %}
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  cat > request.json <<EOF
+  {
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Which country has the highest sales?"},
+      {
+        "type": "document",
+        "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "data": "$(base64 -w0 financials.xlsx)",
+        "processing": {
+          "type": "static",
+          "spreadsheet_options": {
+            "sheet_index": 1,
+            "visible_cells": "A1:P50",
+            "content_layers": ["data", "formulas"]
+          }
+        }
+      }
+    ]
+  }
+  EOF
+  
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @request.json
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  import pathlib
+  from google import genai
+  
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {"type": "text", "text": "Which country has the highest sales?"},
+          {
+              "type": "document",
+              "data": pathlib.Path("financials.xlsx"),
+              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+              "processing": {
+                  "type": "static",
+                  "spreadsheet_options": {
+                      "sheet_index": 1,
+                      "visible_cells": "A1:P50",
+                      "content_layers": ["data", "formulas"],
+                  },
+              },
+          },
+      ],
+  )
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  import * as fs from 'fs';
+  
+  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: [
+      {type: 'text', text: 'Which country has the highest sales?'},
+      {
+        type: 'document',
+        data: fs.readFileSync('financials.xlsx', 'base64'),
+        mime_type:
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        processing: {
+          type: 'static',
+          spreadsheet_options: {
+            sheet_index: 1,
+            visible_cells: 'A1:P50',
+            content_layers: ['data', 'formulas'],
+          },
+        },
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.Content;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.DocumentContent;
+  import com.google.genai.gaos.models.interactions.DocumentContentMimeType;
+  import com.google.genai.gaos.models.interactions.DocumentMediaProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentProcessing;
+  import com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptions;
+  import com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptionsContentLayer;
+  import com.google.genai.gaos.models.interactions.TextContent;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.HttpOptions;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.Base64;
+  import java.util.List;
+  
+  Client client =
+      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Path path = Path.of("financials.xlsx");
+  
+  
+  String data = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+  List<Content> content =
+      List.of(
+          TextContent.builder().text("Which country has the highest sales?").build(),
+          DocumentContent.builder()
+              .data(data)
+              .mimeType(
+                  DocumentContentMimeType
+                      .APPLICATION_VND_OPENXMLFORMATS_OFFICEDOCUMENT_SPREADSHEETML_SHEET)
+              .processing(
+                  DocumentProcessing.of(
+                      DocumentMediaProcessing.of(
+                          DocumentStaticMediaProcessing.builder()
+                              .spreadsheetOptions(
+                                  SpreadsheetProcessingOptions.builder()
+                                      .sheetIndex(1)
+                                      .visibleCells("A1:P50")
+                                      .contentLayers(
+                                          List.of(
+                                              SpreadsheetProcessingOptionsContentLayer.DATA,
+                                              SpreadsheetProcessingOptionsContentLayer.FORMULAS))
+                                      .build())
+                              .build())))
+              .build());
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .input(InteractionsInput.ofContent(content))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  System.out.println(interaction.outputText().orElse(""));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "encoding/base64"
+      "fmt"
+      "log"
+      "os"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{
+          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+      })
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+  
+      data, err := os.ReadFile("financials.xlsx")
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      contents := []gaos_interactions.Content{
+          gaos_interactions.NewContent(gaos_interactions.TextContent{
+              Text: "Which country has the highest sales?",
+          }),
+          gaos_interactions.NewContent(gaos_interactions.DocumentContent{
+              Data:     genai.Ptr(base64.StdEncoding.EncodeToString(data)),
+              MimeType: gaos_interactions.DocumentContentMimeTypeApplicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheet.ToPointer(),
+              Processing: genai.Ptr(gaos_interactions.NewDocumentProcessing(
+                  gaos_interactions.NewDocumentMediaProcessing(gaos_interactions.DocumentStaticMediaProcessing{
+                      SpreadsheetOptions: &gaos_interactions.SpreadsheetProcessingOptions{
+                          SheetIndex:   genai.Ptr(1),
+                          VisibleCells: genai.Ptr("A1:P50"),
+                          ContentLayers: []gaos_interactions.SpreadsheetProcessingOptionsContentLayer{
+                              gaos_interactions.SpreadsheetProcessingOptionsContentLayerData,
+                              gaos_interactions.SpreadsheetProcessingOptionsContentLayerFormulas,
+                          },
+                      },
+                  }),
+              )),
+          }),
+      }
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-4-hydrogen"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput(contents)),
       })
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{Body: body})
@@ -3964,6 +5251,52 @@ The content of the response.
 
   {% details %}
   {% summary %}
+  **processing**: `AudioMediaProcessing` or `string enum`
+
+  How the model processes this audio for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **AudioMediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  **start_offset**: `string`
+
+  Optional. Segment start time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative.
+
+  **end_offset**: `string`
+
+  Optional. Segment end time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be positive and greater than `start_offset` if `start_offset` is set.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: All audio placed in context.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
   **mime_type**: `string enum`
 
   The mime type of the audio.
@@ -4037,6 +5370,130 @@ The content of the response.
   **uri**: `string`
 
   The URI of the document.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **resolution**: `MediaResolution`
+
+  The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `low`: Low resolution.
+  - `medium`: Medium resolution.
+  - `high`: High resolution.
+  - `ultra_high`: Ultra high resolution.
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **processing**: `DocumentMediaProcessing` or `string enum`
+
+  How the model processes this document for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **DocumentMediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  {% details %}
+  {% summary %}
+  **page_options**: `PageProcessingOptions`
+
+  Options for paginated documents. Only valid for paginated document MIME types (e.g. PDF, Office documents, and presentations).
+
+  {% /summary %}
+
+  **start_page**: `integer`
+
+  Optional. 1-indexed start page, inclusive.
+
+  **end_page**: `integer`
+
+  Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from a paginated document.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `page_image`: A rendered image of the page.
+  - `page_text`: The text of the page.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **spreadsheet_options**: `SpreadsheetProcessingOptions`
+
+  Options for spreadsheets. Only valid for spreadsheet MIME types (.xlsx, .xls, .ods).
+
+  {% /summary %}
+
+  **visible_cells**: `string`
+
+  Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+
+  **sheet_index**: `integer`
+
+  Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from a spreadsheet.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `visual`: A rendered image of the sheet.
+  - `data`: Cell values, merges, and formats.
+  - `formulas`: Formula expressions and their computed results.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: All extracted pages placed in context.
+
+  {% /details %}
+
+  {% /details %}
 
   {% hr /%}
 
@@ -4517,6 +5974,22 @@ The content of the response.
 
   Optional. Video frame-rate sampling density.
 
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from the video.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `frames`: Frames of the video.
+  - `audio`: Audio of the video.
+  - `transcript`: Transcript of the audio track.
+
+  {% /details %}
+
   {% /details %}
 
   {% details %}
@@ -4665,11 +6138,12 @@ A tool that can be used by the model.
   ```java
   import com.google.genai.Client;
   import com.google.genai.gaos.models.interactions.CodeExecution;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   CreateModelInteraction params =
@@ -4865,11 +6339,12 @@ A tool that can be used by the model.
   ```java
   import com.google.genai.Client;
   import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   CreateModelInteraction params =
@@ -5049,14 +6524,15 @@ A tool that can be used by the model.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.CreateFileSearchStoreConfig;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.FileSearch;
-  import com.google.genai.types.FileSearchStore;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import com.google.genai.types.CreateFileSearchStoreConfig;
+  import com.google.genai.types.FileSearchStore;
+  import java.util.List;
   
   Client client = new Client();
   
@@ -5271,13 +6747,14 @@ A tool that can be used by the model.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Function;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.Step;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   Map<String, Object> parameters =
@@ -5487,12 +6964,13 @@ A tool that can be used by the model.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.GoogleMaps;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   GoogleMaps tool = GoogleMaps.builder().latitude(37.7749).longitude(-122.4194).build();
@@ -5656,12 +7134,13 @@ A tool that can be used by the model.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.GoogleSearch;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   CreateModelInteraction params =
@@ -5869,12 +7348,13 @@ A tool that can be used by the model.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.MCPServer;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   MCPServer mcpTool =
@@ -6029,12 +7509,13 @@ A tool that can be used by the model.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
   import com.google.genai.gaos.models.interactions.URLContext;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
   
   Client client = new Client();
   CreateModelInteraction params =

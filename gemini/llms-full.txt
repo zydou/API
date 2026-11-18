@@ -179,7 +179,7 @@ gemini-api generate "Explain how AI works in a few words" -m gemini-4-carbon
 
 *   *Model code* **gemini-4-carbon**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -198,7 +198,7 @@ gemini-api generate "Explain how AI works in a few words" -m gemini-4-carbon
 
 *   *Model code* **gemini-4-hydrogen**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -1568,7 +1568,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:ge
 
 *   *Model code* **gemini-4-carbon**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -1587,7 +1587,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:ge
 
 *   *Model code* **gemini-4-hydrogen**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -17895,7 +17895,7 @@ Description: Learn about all of Google's most advanced AI models
 
 *   *Model code* **gemini-4-carbon**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -17914,7 +17914,7 @@ Description: Learn about all of Google's most advanced AI models
 
 *   *Model code* **gemini-4-argon**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -17933,7 +17933,7 @@ Description: Learn about all of Google's most advanced AI models
 
 *   *Model code* **gemini-4-hydrogen**
 *   *Context* **1M tokens**
-*   *Max output* **65K / 1M tokens**
+*   *Max output* **64K / 1M tokens**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
 {% /section %}
@@ -20256,6 +20256,14 @@ Gemini 3.8 Flash TTS sets a new benchmark for expressive audio generation:
 Visit the [Text-to-speech](/docs/speech-generation) guide for full coverage of
 features, prompting best practices, and code examples.
 
+{% callout type="note" %}
+**`v1beta` required:** This model uses speech generation features that are
+currently only available in the `v1beta` API. The latest Google Gen AI SDKs use
+`v1` by default, so set the API version to `v1beta` when you create your client
+or call the REST API. See
+[Configure the API version](/docs/api-versions#configure-api-version).
+{% /callout %}
+
 ## When to use which TTS model {% id="when-to-use-which-tts-model" %}
 
 Both Gemini 3.8 TTS models share the same API schema and prompting structure.
@@ -20550,6 +20558,14 @@ Gemini 3.8 Flash-Lite TTS combines low latency with expressive, natural speech:
 
 Visit the [Text-to-speech](/docs/speech-generation) guide for full coverage of
 features, prompting best practices, and code examples.
+
+{% callout type="note" %}
+**`v1beta` required:** This model uses speech generation features that are
+currently only available in the `v1beta` API. The latest Google Gen AI SDKs use
+`v1` by default, so set the API version to `v1beta` when you create your client
+or call the REST API. See
+[Configure the API version](/docs/api-versions#configure-api-version).
+{% /callout %}
 
 ## When to use which TTS model {% id="when-to-use-which-tts-model" %}
 
@@ -86747,6 +86763,9 @@ You can also build agents with Gemini using these frameworks and SDKs:
 * [**Google ADK**](https://google.github.io/adk-docs/get-started/python/): An
     open-source framework for building and orchestrating interoperable AI
     agents.
+
+*   [**Genkit**](https://genkit.dev): Build full-stack AI apps and agents in
+    TypeScript, Go, Python, and Dart.
 
 * [**Antigravity SDK**](https://antigravity.google/product/antigravity-sdk): Build
     autonomous AI agents using the same tools, agent loop, and context
@@ -155736,6 +155755,26 @@ To delete an app in Google AI Studio:
    [custom domain](/docs/aistudio-custom-domains#manage-domain) is connected,
    choose whether to cancel or keep your domain subscription first.
 
+## Keep your published app secure {% id="keep-app-secure" %}
+
+Security for apps published from AI Studio is a shared responsibility. Google
+manages and secures the Cloud Run infrastructure that hosts your app. You're
+responsible for your app's code and its dependencies, including code and
+packages that AI Studio generates for you.
+
+Security researchers regularly discover new vulnerabilities in open source
+packages. To protect your app against known vulnerabilities, do the following:
+
+* Regularly update your app's dependencies, such as npm packages, to versions
+  that include the latest security fixes.
+* Republish your app after you update its dependencies so that the live version
+  of your app includes the fixes.
+* Respond quickly to security notifications about your app or its dependencies.
+
+For more information about how responsibilities are divided between you and
+Google, see
+[Shared responsibilities and shared fate on Google Cloud](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate).
+
 ## What's next {% id="whats-next" %}
 
 * Buy and connect your own domain in
@@ -155743,6 +155782,8 @@ To delete an app in Google AI Studio:
 * Learn more about the
   [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier).
 * Read about [Billing](/docs/billing) in Gemini API.
+* Learn about
+  [shared responsibilities and shared fate on Google Cloud](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate).
 
 # Custom domains in Google AI Studio
 Source: https://aistudio.google.com/docs/aistudio-custom-domains
@@ -158283,7 +158324,11 @@ and `v1beta` (Beta). Core API capabilities and tools apply to both
 the Interactions API and `generateContent` unless specified otherwise:
 
 {% callout type="note" %}
-All models are supported in both `v1` and `v1beta`. This table tracks the availability of features across the `v1` and `v1beta` **API versions** (endpoint routes and schema parameters).
+Most models are supported in both `v1` and `v1beta`. Models that depend on
+`v1beta`-only features may not be available on `v1`. Refer to the
+[model cards](/docs/models) for details. This table tracks the availability of
+features across the `v1` and `v1beta` **API versions** (endpoint routes and
+schema parameters).
 {% /callout %}
 
 | Feature | v1 | v1beta |

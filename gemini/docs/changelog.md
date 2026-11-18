@@ -7,6 +7,15 @@
 
 This page documents updates to the Gemini API.
 
+## November 17, 2026  {% id="11-17-2026" %}
+
+*   **Voice editing in Gemini 3.5 Transcribe**:
+    [`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe) and
+    `gemini-3.5-transcribe-live` now support voice-driven editing, rewriting,
+    and formatting of dictated speech or pre-existing text (`source_text`). See
+    the [Audio transcription](/docs/transcribe#voice-editing) and
+    [Live transcription](/docs/live-api/live-transcribe#voice-editing) guides.
+
 ## November 12, 2026  {% id="11-12-2026" %}
 
 *   **Gemini 4 Hydrogen (`gemini-4-hydrogen`) generally available (GA)**: Released

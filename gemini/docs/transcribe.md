@@ -139,6 +139,7 @@ Key capabilities include:
 *   **Speaker diarization:** Distinguishes between multiple speakers and attributes spoken segments to distinct labels.
 *   **Word-level timestamps:** Generates precise start and end time offsets for each recognized word.
 *   **Smart transcription:** Cleans up disfluencies, filler words, repetitions, and applies structured formatting.
+*   **Voice editing:** Enabled by default in Smart transcription mode. Edits, rewrites, or formats dictated speech or existing reference text (`source_text`) using spoken instructions.
 *   **Formatting and normalization:** Applies capitalization, punctuation, and inverse text normalization, such as converting "twenty six million dollars" to "$26M".
 
 For general audio reasoning or question answering over audio content, use [Audio understanding](/docs/audio). For text-to-speech audio synthesis, use [Text-to-speech](/docs/speech-generation).
@@ -791,6 +792,7 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
     *   **Inline self-corrections**: Resolves spoken corrections directly (for example, *"Let's meet on Tuesday, actually no, Wednesday at two"* becomes *"Let's meet on Wednesday at 2:00 PM"*).
     *   **Automatic structured formatting**: Automatically structures spoken thoughts into paragraphs, numbered lists, bullet points, formatted dates, currencies, and numbers.
     *   **Grammatical cleanup**: Applies natural punctuation, sentence casing, and flow.
+    *   **Voice editing (enabled by default)**: Applies spoken editing, rewriting, and formatting commands to dictated speech or existing reference text (`source_text`).
 
 
 {% table %}
@@ -839,14 +841,20 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
   ```javascript
   const response = await ai.interactions.create({
     model: "gemini-3.5-transcribe",
-    input: [audioFile],
-    generationConfig: {
-      transcriptionConfig: {
+    input: [
+      {
+        type: "audio",
+        uri: audioFile.uri,
+        mime_type: audioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
         mode: "smart",
       },
     },
   });
-  console.log(response.outputText);
+  console.log(response.output_text);
   ```
 
   {% /tab %}
@@ -897,7 +905,9 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
           log.Fatal(err)
       }
   
-      fmt.Println(res.Interaction.GetOutputText())
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
   }
   ```
 
@@ -930,6 +940,350 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
 
 {% callout type="note" %}
   Smart transcription (`"smart"`) is incompatible with `timestamp_granularities` and `diarization_mode`. If you need word timestamps or speaker diarization, use verbatim mode (default).
+
+{% /callout %}
+
+### Voice editing  {% id="voice-editing" %}
+
+Voice editing is enabled by default whenever Smart transcription mode (`mode: "smart"`) is active. Speakers can dictate text and give spoken editing instructions within the same recording, or pass existing text in the optional `source_text` field to edit, rewrite, or format that text using voice commands. Instead of only transcribing spoken words verbatim, the model applies the spoken instructions and returns the complete updated text in `response.output_text` (or `steps[0].content[0].text` in raw REST responses).
+
+#### Enable voice editing  {% id="enable-voice-editing" %}
+
+Setting `"mode": "smart"` enables voice editing by default for new dictation. To edit or rewrite pre-existing text, set `mode` in `transcription_config` to an object with `"type": "smart"` and provide the text to modify in `"source_text"` (up to 64 KiB):
+
+{% tabs %}
+  {% tab filename="transcribe_voice_edit.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  audio_file = client.files.upload(file="path/to/edit_command.mp3")
+  
+  response = client.interactions.create(
+      model="gemini-3.5-transcribe",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
+      generation_config={
+          "transcription_config": {
+              "mode": {
+                  "type": "smart",
+                  "source_text": "The meeting is at 2:00 PM tomorrow in building 42.",
+              }
+          }
+      },
+  )
+  
+  print(response.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab filename="transcribe_voice_edit.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const audioFile = await ai.files.upload({
+    file: "path/to/edit_command.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  
+  const response = await ai.interactions.create({
+    model: "gemini-3.5-transcribe",
+    input: [
+      {
+        type: "audio",
+        uri: audioFile.uri,
+        mime_type: audioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
+        mode: {
+          type: "smart",
+          source_text: "The meeting is at 2:00 PM tomorrow in building 42.",
+        },
+      },
+    },
+  });
+  
+  console.log(response.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab label="Go" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "fmt"
+      "log"
+  
+      "google.golang.org/genai"
+      "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/edit_command.mp3", nil)
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+              Model: interactions.Model("gemini-3.5-transcribe"),
+              Input: interactions.NewInteractionsInput([]interactions.Content{
+                  interactions.NewContent(interactions.AudioContent{
+                      URI:      genai.Ptr(audioFile.URI),
+                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                  }),
+              }),
+              GenerationConfig: &interactions.GenerationConfig{
+                  TranscriptionConfig: &interactions.TranscriptionConfig{
+                      Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.SmartTranscriptionMode{
+                          SourceText: genai.Ptr("The meeting is at 2:00 PM tomorrow in building 42."),
+                      }))),
+                  },
+              },
+          }),
+      })
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab filename="transcribe_voice_edit.sh" label="REST" %}
+  ```bash
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "model": "gemini-3.5-transcribe",
+      "input": [
+        {
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
+        }
+      ],
+      "generation_config": {
+        "transcription_config": {
+          "mode": {
+            "type": "smart",
+            "source_text": "The meeting is at 2:00 PM tomorrow in building 42."
+          }
+        }
+      }
+    }'
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+#### Voice edit prompt examples  {% id="voice-edit-prompt-examples" %}
+
+Voice editing supports targeted word replacements, tone adjustments, structural formatting, appending new dictated text, and deletions:
+
+{% table %}
+  * Edit type
+  * `source_text`
+  * Spoken audio prompt
+  * Output (`output_text`)
+
+  ---
+
+  * **Targeted replacement**
+  * "The meeting is at 2:00 PM tomorrow in building 42."
+  * "Change the time to 3:30 PM and mention video conferencing is available."
+  * "The meeting is at 3:30 PM tomorrow in building 42, with video conferencing available."
+
+  ---
+
+  * **Tone and style transfer**
+  * "The new park downtown is finally open, and I've heard it has some really cool features."
+  * "Make it sound more formal."
+  * "The new downtown park has officially opened and reportedly features several impressive amenities."
+
+  ---
+
+  * **Structural formatting**
+  * "We need to review the Q3 budget, finalize the launch timeline, and send the recap email."
+  * "Format the action items as a numbered list."
+  * We need to:    1. Review the Q3 budget
+    2. Finalize the launch timeline
+    3. Send the recap email
+
+
+  ---
+
+  * **Appending dictation**
+  * "Hi Alex, thanks for sending over the design doc."
+  * "Add a sentence asking if we can review the latency numbers tomorrow morning."
+  * "Hi Alex, thanks for sending over the design doc. Can we review the latency numbers tomorrow morning?"
+
+  ---
+
+  * **Deletion**
+  * "Let's schedule the sync for Monday afternoon. We also need to invite the security team."
+  * "Delete the second sentence."
+  * "Let's schedule the sync for Monday afternoon."
+{% /table %}
+
+#### Multi-turn voice editing  {% id="multi-turn-voice-editing" %}
+
+Because each unary `interactions.create` request is independent, `source_text` is not persisted automatically between separate unary API calls. To apply sequential voice edits across multiple turns, pass the `output_text` returned from each turn as the `source_text` in the next request:
+
+{% tabs %}
+  {% tab filename="transcribe_voice_edit_multiturn.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  current_text = "The new park downtown is finally open, and I've heard it has some really cool features."
+  
+  # Turn 1: Spoken instruction "Make it more professional."
+  turn1_audio = client.files.upload(file="path/to/turn1_edit.mp3")
+  turn1_response = client.interactions.create(
+      model="gemini-3.5-transcribe",
+      input=[
+          {
+              "type": "audio",
+              "uri": turn1_audio.uri,
+              "mime_type": turn1_audio.mime_type,
+          }
+      ],
+      generation_config={
+          "transcription_config": {
+              "mode": {
+                  "type": "smart",
+                  "source_text": current_text,
+              }
+          }
+      },
+  )
+  current_text = turn1_response.output_text
+  print("After Turn 1:", current_text)
+  
+  # Turn 2: Pass Turn 1's output_text as source_text for the next spoken edit
+  # Spoken instruction "Add a sentence inviting the team to visit on Friday."
+  turn2_audio = client.files.upload(file="path/to/turn2_edit.mp3")
+  turn2_response = client.interactions.create(
+      model="gemini-3.5-transcribe",
+      input=[
+          {
+              "type": "audio",
+              "uri": turn2_audio.uri,
+              "mime_type": turn2_audio.mime_type,
+          }
+      ],
+      generation_config={
+          "transcription_config": {
+              "mode": {
+                  "type": "smart",
+                  "source_text": current_text,
+              }
+          }
+      },
+  )
+  current_text = turn2_response.output_text
+  print("After Turn 2:", current_text)
+  ```
+
+  {% /tab %}
+
+  {% tab filename="transcribe_voice_edit_multiturn.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  let currentText =
+    "The new park downtown is finally open, and I've heard it has some really cool features.";
+  
+  // Turn 1: Spoken instruction "Make it more professional."
+  const turn1AudioFile = await ai.files.upload({
+    file: "path/to/turn1_edit.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  const turn1Response = await ai.interactions.create({
+    model: "gemini-3.5-transcribe",
+    input: [
+      {
+        type: "audio",
+        uri: turn1AudioFile.uri,
+        mime_type: turn1AudioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
+        mode: {
+          type: "smart",
+          source_text: currentText,
+        },
+      },
+    },
+  });
+  currentText = turn1Response.output_text;
+  console.log("After Turn 1:", currentText);
+  
+  // Turn 2: Pass Turn 1's output_text as source_text for the next spoken edit
+  const turn2AudioFile = await ai.files.upload({
+    file: "path/to/turn2_edit.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  const turn2Response = await ai.interactions.create({
+    model: "gemini-3.5-transcribe",
+    input: [
+      {
+        type: "audio",
+        uri: turn2AudioFile.uri,
+        mime_type: turn2AudioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
+        mode: {
+          type: "smart",
+          source_text: currentText,
+        },
+      },
+    },
+  });
+  currentText = turn2Response.output_text;
+  console.log("After Turn 2:", currentText);
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% callout type="note" %}
+  In bidirectional streaming sessions using the [Live API](/docs/live-api/live-transcribe#voice-editing), multi-turn voice editing is enabled by default in Smart mode (`mode: "SMART"`). You can start dictating from an empty text box or provide initial `source_text` once during session setup, and the server automatically updates the active source text to the latest finalized transcript after each turn.
 
 {% /callout %}
 
@@ -1160,8 +1514,9 @@ Configure transcription by setting fields within the `transcription_config` obje
 | :--- | :--- | :--- |
 | `language_codes` | Array of strings | BCP-47 language codes (e.g., `["en-US"]`). If omitted or empty (`[]`), the model automatically detects the language and handles code-switching. |
 | `custom_vocabulary` | Array of strings | Up to 1,000 custom terms, acronyms, or proper names to bias speech recognition. Incompatible with speaker diarization and word-level timestamps. |
-| `mode` | Object or String | Transcription mode configuration. Accepts `"smart"` or a verbatim mode object (`{"type": "verbatim", ...}`). Defaults to verbatim transcription. |
-| `mode.type` | String | *(Verbatim mode only)* Mode identifier. Always set to `"verbatim"`. |
+| `mode` | Object or String | Transcription mode configuration. Accepts `"smart"` (enables Smart transcription and voice editing by default), a smart mode object (`{"type": "smart", ...}`), or a verbatim mode object (`{"type": "verbatim", ...}`). Defaults to verbatim transcription. |
+| `mode.type` | String | Mode identifier when `mode` is an object. Set to `"smart"` or `"verbatim"`. |
+| `mode.source_text` | String | *(Smart mode only)* Optional pre-existing reference text (up to 64 KiB) to edit, rewrite, or format using spoken voice instructions. |
 | `mode.timestamp_granularities` | Array of strings | *(Verbatim mode only)* Granularity of timestamps to return. Pass `["word"]` to enable word start and end offsets. Incompatible with custom vocabulary. |
 | `mode.diarization_mode` | String | *(Verbatim mode only)* Diarization mode. Pass `"speaker"` to identify and label distinct speakers. Incompatible with custom vocabulary. |
 
@@ -1179,6 +1534,7 @@ Configure transcription by setting fields within the `transcription_config` obje
 *   **Speaker diarization:** Speaker diarization supports up to 8 speakers. Speaker attribution for 3 or more speakers is experimental.
 *   **Custom vocabulary:** You can provide up to 1,000 terms in `custom_vocabulary`, but best results are typically achieved with up to 100 terms. You cannot combine `custom_vocabulary` with speaker diarization or word-level timestamps; the API rejects requests that specify `custom_vocabulary` alongside either feature.
 *   **Mode compatibility:** Smart transcription (`"smart"`) cannot be combined with `timestamp_granularities` or `diarization_mode`.
+*   **Voice editing (`source_text`):** Voice editing is enabled by default in `"smart"` mode. Passing pre-existing `source_text` requires setting `mode` to a smart mode object (`{"type": "smart", "source_text": "..."}`), with a maximum `source_text` size of 64 KiB (65,536 bytes).
 
 ## What's next  {% id="whats-next" %}
 

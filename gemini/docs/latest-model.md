@@ -7,7 +7,7 @@
 
 Build with Google's latest models for reasoning, coding, and native media generation through one unified API. Start with `gemini-4-hydrogen` for fast, dependable coding, agentic workflows, and multimodal knowledge work. Use `gemini-4-carbon` or `gemini-4-argon` for deep frontier reasoning, or pick a specialized model below.
 
-{% button href="/docs/thinking" variant="ais" %}Choosing a model{% /button %} {% button href="/docs/models" variant="primary" %}View all models{% /button %}
+{% button href="/docs/whats-new-gemini-4-hydrogen#choosing-between-models" variant="ais" %}Choosing a model{% /button %} {% button href="/docs/models" variant="primary" %}View all models{% /button %}
 
 ## Compare Gemini models  {% class="hide-from-toc" id="compare-models" %}
 
