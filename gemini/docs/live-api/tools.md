@@ -135,7 +135,7 @@ more.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   import * as fs from "node:fs";
   import pkg from 'wavefile'; // npm install wavefile
@@ -295,7 +295,7 @@ function definitions:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality, Behavior } from '@google/genai';
   
   // Non-blocking function definitions
@@ -344,7 +344,7 @@ Then you need to tell the model how to behave when it receives the
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality, Behavior, FunctionResponseScheduling } from '@google/genai';
   
   // for a non-blocking function definition, apply scheduling in the function response:
@@ -418,7 +418,7 @@ learn more.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   import * as fs from "node:fs";
   import pkg from 'wavefile'; // npm install wavefile
@@ -561,7 +561,7 @@ increasing your application's capabilities even more:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const prompt = `Hey, I need you to do two things for me.
   
   1. Use Google Search to look up information about the largest earthquake in California the week of Dec 5 2024?

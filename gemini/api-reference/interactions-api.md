@@ -4002,8 +4002,8 @@ A tool that can be used by the model.
   {% right-column class="sticky" %}
   **Example**
 
-  {% tabs %}
-  {% tab label="Interaction Completed" %}
+  **Interaction Completed**
+
   ```json
   {
     "event_id": "evt_123",
@@ -4017,28 +4017,6 @@ A tool that can be used by the model.
     }
   }
   ```
-
-  {% /tab %}
-
-  {% tab label="Interaction Completed" %}
-  ```json
-  {
-    "event_id": "evt_123",
-    "event_type": "interaction.completed",
-    "interaction": {
-      "created": "2025-12-04T15:01:45Z",
-      "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
-      "model": "gemini-3-flash-preview",
-      "object": "interaction",
-      "status": "completed",
-      "updated": "2025-12-04T15:01:45Z"
-    }
-  }
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
 
   {% /right-column %}
 
@@ -4348,8 +4326,8 @@ A tool that can be used by the model.
   {% right-column class="sticky" %}
   **Example**
 
-  {% tabs %}
-  {% tab label="Interaction Created" %}
+  **Interaction Created**
+
   ```json
   {
     "event_id": "evt_123",
@@ -4363,26 +4341,6 @@ A tool that can be used by the model.
     }
   }
   ```
-
-  {% /tab %}
-
-  {% tab label="Interaction Created" %}
-  ```json
-  {
-    "event_id": "evt_123",
-    "event_type": "interaction.created",
-    "interaction": {
-      "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
-      "model": "gemini-3-flash-preview",
-      "object": "interaction",
-      "status": "in_progress"
-    }
-  }
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
 
   {% /right-column %}
 

@@ -161,6 +161,8 @@
 
 ## Meet the models  {% class="hide-from-toc" id="meet-the-models" %}
 
+Compare reasoning depth, latency, and cost across our lineup in [Choosing a model](/docs/choosing-a-model).
+
 {% card-grid columns="3" %}
   {% card description="Our most capable reasoning model with a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Carbon" variant="model-card" %}
   {% section class="model-specs" %}
@@ -173,6 +175,22 @@
 
   {% section class="card-actions" %}
   {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" tooltip="Try Gemini 4 Carbon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-carbon" icon="arrow_forward" tooltip="View Gemini 4 Carbon model details" variant="icon-primary" /%}
+
+  {% /section %}
+
+  {% /card %}
+
+  {% card description="Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Neon" variant="model-card" %}
+  {% section class="model-specs" %}
+  *   *Model code* **gemini-4-neon**
+  *   *Context* **1M tokens**
+  *   *Max output* **64K / 1M tokens**
+  *   *Modalities* **Text, Image, Audio, Video, PDF**
+
+  {% /section %}
+
+  {% section class="card-actions" %}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon" tooltip="Try Gemini 4 Neon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-neon" icon="arrow_forward" tooltip="View Gemini 4 Neon model details" variant="icon-primary" /%}
 
   {% /section %}
 
@@ -205,22 +223,6 @@
 
   {% section class="card-actions" %}
   {% button href="https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground" tooltip="Try Gemini Decision 1 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-decision-1" icon="arrow_forward" tooltip="View Gemini Decision 1 model details" variant="icon-primary" /%}
-
-  {% /section %}
-
-  {% /card %}
-
-  {% card description="Flagship creative text-to-speech model for studio-grade voice fidelity, expressive acting, Voice design, and Voice replication." title="Gemini 3.8 Flash TTS" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-3.8-flash-tts**
-  *   *Context* **8K tokens**
-  *   *Max output* **16K tokens**
-  *   *Modalities* **Text → Audio**
-
-  {% /section %}
-
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash-tts" tooltip="Try Gemini 3.8 Flash TTS in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-3.8-flash-tts" icon="arrow_forward" tooltip="View Gemini 3.8 Flash TTS model details" variant="icon-primary" /%}
 
   {% /section %}
 

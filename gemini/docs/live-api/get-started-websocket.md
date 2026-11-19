@@ -111,7 +111,7 @@ endpoint. The first message sent over the WebSocket must be a
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const API_KEY = "YOUR_API_KEY";
   const MODEL_NAME = "gemini-3.8-live";
   const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
@@ -177,7 +177,7 @@ To send text input, construct a [`BidiGenerateContentRealtimeInput`](/api-refere
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   function sendTextMessage(text) {
     if (websocket.readyState === WebSocket.OPEN) {
       const textMessage = {
@@ -229,7 +229,7 @@ Audio needs to be sent as raw PCM data (raw 16-bit PCM audio, 16kHz, little-endi
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'chunk' is a Buffer of raw PCM audio
   function sendAudioChunk(chunk) {
     if (websocket.readyState === WebSocket.OPEN) {
@@ -286,7 +286,7 @@ audio, use `realtimeInput` with a `Blob`, specifying the correct `mimeType`.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'frame' is a Buffer of JPEG-encoded image data
   function sendVideoFrame(frame, mimeType = 'image/jpeg') {
     if (websocket.readyState === WebSocket.OPEN) {
@@ -352,7 +352,7 @@ The WebSocket will send back [`BidiGenerateContentServerMessage`](/api-reference
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   websocket.onmessage = (event) => {
     const response = JSON.parse(event.data);
     console.log('Received:', response);
@@ -444,7 +444,7 @@ message.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Placeholder for your tool function
   function myToolFunction(args) {
     console.log(`Executing tool with args:`, args);

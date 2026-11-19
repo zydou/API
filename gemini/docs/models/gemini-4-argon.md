@@ -12,8 +12,7 @@ Gemini 4 Argon (`gemini-4-argon`) is our efficient Gemini 4 frontier reasoning m
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) page
-for full coverage of features, API changes, and how to choose between Argon and
-[Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon).
+for full coverage of features and API changes, or read [Choosing a model](/docs/choosing-a-model) to compare our latest Gemini models.
 
 ## gemini-4-argon  {% id="gemini-4-argon" %}
 

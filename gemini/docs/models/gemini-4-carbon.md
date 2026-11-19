@@ -12,7 +12,7 @@ Gemini 4 Carbon (`gemini-4-carbon`) is our most capable reasoning model, built f
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) page
-for full coverage of features, API changes, and migration guidance.
+for full coverage of features, API changes, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Carbon against Neon, Hydrogen, and Flash-Lite.
 
 ## gemini-4-carbon  {% id="gemini-4-carbon" %}
 

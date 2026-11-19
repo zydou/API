@@ -7,7 +7,7 @@
 
 Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.
 
-Gemini 4 Hydrogen is available on both the free and paid tiers in Google AI Studio and the Gemini API (across both GenerateContent and the Interactions API). Like [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) and [Gemini 4 Argon](/docs/whats-new-gemini-4-argon), it features a unified 1M-token context window and long decode up to 1M tokens. It also adds a fourth thinking level, [`xhigh`](/docs/thinking#understanding-thinking-levels), alongside `low`, `medium`, and the default `high`.
+Gemini 4 Hydrogen is available on both the free and paid tiers in Google AI Studio and the Gemini API (across both GenerateContent and the Interactions API). Like the other Gemini 4 models ([Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) and [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)), it features a unified 1M-token context window and long decode up to 1M tokens. It also adds a fourth thinking level, [`xhigh`](/docs/thinking#understanding-thinking-levels), alongside `low`, `medium`, and the default `high`.
 
 {% card-grid %}
   {% card description="View token limits, supported capabilities, and full specifications." href="/docs/models/gemini-4-hydrogen" icon="id_card" title="Model card" /%}
@@ -85,21 +85,16 @@ Send a request to `gemini-4-hydrogen` using the Interactions API. By default, th
 
 * **Fast agentic execution:** Writes cleaner code, cuts fabricated claims by more than 5x compared to [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8) by flagging missing context instead of guessing, batches read and search tool calls in parallel, and better adapts when tool calls fail.
 * **Four configurable thinking levels:** Supports `low`, `medium`, `high` (default), and a new `xhigh` level, giving you finer control over latency and cost and deeper reasoning when tasks need it. See the [thinking levels](/docs/whats-new-gemini-4-hydrogen#understanding-thinking-levels) section for details.
-* **Built for multi-model orchestration:** Works standalone for coding and agentic work, or pairs with Carbon and Argon to power parallel worker and verifier agents at lower latency without driving up token cost.
+* **Built for multi-model orchestration:** Works standalone for coding and agentic work, or pairs with Carbon and Neon to power parallel worker and verifier agents at lower latency without driving up token cost.
 * **Stronger multimodal reasoning:** Reads and synthesizes tables, charts, dense PDFs, images, audio, and video with higher accuracy, and uses [agentic video understanding](/docs/video-understanding#agentic-video-understanding) to inspect specific frames and visual details.
 * **Unified 1M context window and long decode:** Input, thinking, and output tokens share one 1,048,576-token window. Responses can run past 64K up to 1M tokens using background execution or client-side continuation. See [Long decode](/docs/long-decode).
 * **Default model for Managed Agents:** The [Antigravity agent](/docs/antigravity-agent) now uses Gemini 4 Hydrogen (`gemini-4-hydrogen`) by default.
 
-## Choosing between Hydrogen, Carbon, Argon, and other models  {% id="choosing-between-models" %}
+## Choosing between Hydrogen, Carbon, Neon, and other models  {% id="choosing-between-models" %}
 
-Gemini 4 Hydrogen, [Gemini 4 Argon](/docs/whats-new-gemini-4-argon), and [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) share the same 1M unified context window, long decode architecture, and built-in tools. Pick the model that matches your reasoning depth, latency, and cost target:
+Gemini 4 Hydrogen is our default general-purpose model for everyday coding, interactive web apps, tool-using agents, multimodal document workflows, and parallel subagent execution, and is the recommended upgrade from [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8) and earlier Gemini 3 and 2.5 models. Use [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) for hard architecture, debugging, science, and security verification, or [Gemini 4 Neon](/docs/whats-new-gemini-4-neon) for frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows. Keep [Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6) for high-volume classification, routing, and sub-second latency targets.
 
-* **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Fast and efficient while handling complex agentic workflows, at $1.50 per 1M input tokens and $7.50 per 1M output tokens. Use it for everyday coding, interactive web apps, tool-using agents, multimodal document workflows, and parallel subagent execution. **Recommended upgrade from Gemini 3.8 Flash and earlier Gemini 3 and 2.5 models.**
-* **Gemini 4 Carbon (`gemini-4-carbon`):** Our strongest frontier model. Carbon spends more thinking tokens per turn to test hypotheses and verify edge cases on hard architecture, debugging, science, and security audits.
-* **Gemini 4 Argon (`gemini-4-argon`):** Use Argon when you want a model that can handle the majority of advanced long-horizon tasks with lower token use than Carbon.
-* **Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`):** Our fastest, lowest-cost model. Keep Flash-Lite for high-volume classification, routing, and sub-second latency targets.
-
-You can also pair Carbon and Hydrogen in one workflow. Have Carbon plan system interfaces or resolve hard roadblocks, then delegate code edits, parallel subagent tasks, and test runs to Hydrogen. For a full comparison, see [Latest Gemini models](/docs/latest-model#compare-models).
+You can also pair Carbon and Hydrogen in one workflow by having Carbon plan system interfaces or resolve hard roadblocks and delegating code edits, parallel subagent tasks, and test runs to Hydrogen. For side-by-side comparisons, specialized model recommendations, and multi-model code examples, see [Choosing a model](/docs/choosing-a-model).
 
 ## Understanding thinking levels  {% id="understanding-thinking-levels" %}
 
@@ -388,14 +383,14 @@ Gemini 4 Hydrogen uses the same Gemini 4 API design as Carbon and Argon. Review 
 * **Use background execution for outputs past 64K:** Set `background` to `true` and `max_output_tokens` above 65,536 for responses longer than 64K tokens (or use client-side continuation in the latest SDKs).
 * **Review token billing estimates:** We count and bill every token the model processes, including thinking tokens and internal grounding system instructions and function declarations.
 
-### Migrate from or pair with Gemini 4 Carbon and Argon  {% id="migrate-from-gemini-4-argon" %}
+### Migrate from or pair with other Gemini 4 models  {% id="migrate-from-gemini-4-argon" %}
 
-If you run `gemini-4-carbon` or `gemini-4-argon` today, adding or switching to `gemini-4-hydrogen` requires no request schema changes:
+If you run `gemini-4-carbon`, `gemini-4-neon`, or `gemini-4-argon` today, adding or switching to `gemini-4-hydrogen` requires no request schema changes:
 
 * **Update model ID:** Set `model` to `gemini-4-hydrogen` for standalone requests or subagent turns.
-* **Check default thinking level:** Hydrogen defaults to `high` and supports `xhigh`, whereas Carbon and Argon default to `medium` and cap at `high`. Set `thinking_level` when you want `medium` or `xhigh` behavior.
-* **64K non-streaming hops:** Hydrogen supports up to 65,536 tokens per non-streaming hop across REST and SDK calls, compared to 32,768 tokens per non-streaming REST hop on Carbon and Argon.
-* **Switch models across turns:** Route planning turns to `gemini-4-carbon` and execution turns to `gemini-4-hydrogen` in one multi-turn session using `previous_interaction_id` (or by preserving [thought steps in stateless mode](/docs/thinking#stateless-mode); see [multi-turn model compatibility](/docs/interactions-overview#limitations)).
+* **Check default thinking level:** Hydrogen and Neon default to `high` and support `xhigh`, whereas Carbon and Argon default to `medium` and cap at `high`. Set `thinking_level` when you want `medium` or `xhigh` behavior.
+* **64K non-streaming hops:** Hydrogen and Neon support up to 65,536 tokens per non-streaming hop across REST and SDK calls, compared to 32,768 tokens per non-streaming REST hop on Carbon and Argon.
+* **Switch models across turns:** Route planning turns to `gemini-4-carbon` and execution turns to `gemini-4-hydrogen` in one multi-turn session using `previous_interaction_id` (see [Pair models in multi-step workflows](/docs/choosing-a-model#pair-models), or preserve [thought steps in stateless mode](/docs/thinking#stateless-mode); see [multi-turn model compatibility](/docs/interactions-overview#limitations)).
 
 ## Pricing  {% id="pricing" %}
 
@@ -413,9 +408,11 @@ For complete tier details and rate limits, see the [pricing page](/docs/pricing#
 
 ## Other models  {% id="other-models" %}
 
+* [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
+* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)

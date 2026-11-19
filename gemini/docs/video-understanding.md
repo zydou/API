@@ -711,7 +711,7 @@ follows:
 ## Agentic video understanding  {% id="agentic-video-understanding" %}
 
 By default, video inputs use static processing (extracting frames at 1 FPS) across all models, including Gemini 4.
-Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
+Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
 **agentic video understanding**, an opt-in mode where the model dynamically explores the video
 timeline, selectively inspecting transcripts and adaptively adjusting frame
 rates and resolution on the fly based on the prompt.
@@ -719,7 +719,7 @@ rates and resolution on the fly based on the prompt.
 | **Mode** | **Description** | **Supported models** |
 | --- | --- | --- |
 | **Static** (default) | Extracts frames at a fixed rate (1 FPS) and places them into context in a single pass. Default for all Gemini models, including Gemini 4. | All Gemini models |
-| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
+| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
 
 ### Choose a processing mode  {% id="when-to-use" %}
 
@@ -1208,13 +1208,15 @@ changes.
 
 ## Customize video processing  {% id="customize-video-processing" %}
 
-You can customize video processing in the Gemini API by setting clipping
-intervals or providing custom frame rate sampling. These customization options
-are only supported when processing the video in `"static"` mode.
+In `"static"` mode, you can clip video intervals, set custom frame sampling
+rates (`fps` in `(0, 24]`), and choose `content_layers`. Gemini bills tokens
+only for the clipped interval and selected layers.
 
 ### Set clipping intervals  {% id="clipping-intervals" %}
 
-You can clip video by setting `start_offset` and `end_offset` in the `processing` configuration object. Specify each offset as a string of seconds ending with `"s"`, such as `"1200s"` or `"10.5s"`.
+Set `start_offset` and `end_offset` as second strings ending in `"s"` (such as
+`"1200s"` or `"10.5s"`). An `end_offset` past the video length clamps to the
+end. A `start_offset` past the video length returns `400 INVALID_ARGUMENT`.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -1377,6 +1379,187 @@ You can set custom frame rate sampling by passing an `fps` argument in the `proc
 
 {% /tabs %}
 
+### Select video content layers  {% id="video-content-layers" %}
+
+By default, `"static"` mode includes sampled frames and audio
+(`content_layers: ["frames", "audio"]`). Pass `content_layers` to pick any
+combination:
+
+*   `"frames"`: Sampled visual frames, billed by `resolution` and `fps`.
+*   `"audio"`: Raw audio track, billed at standard audio token rates.
+*   `"transcript"`: Timestamped text transcript, billed as text tokens.
+
+For long videos, request `"transcript"` first to find timestamps at low cost,
+then inspect that clip with `"frames"`:
+
+{% tabs %}
+  {% tab filename="video_layers.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  video_file = client.files.upload(file="keynote_recording.mp4")
+  
+  # 1. Scan the transcript first at low token cost.
+  transcript_turn = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {
+              "type": "video",
+              "uri": video_file.uri,
+              "mime_type": video_file.mime_type,
+              "processing": {
+                  "type": "static",
+                  "content_layers": ["transcript"],
+              },
+          },
+          {
+              "type": "text",
+              "text": "Find the timestamps where the speaker demos the architecture diagram.",
+          },
+      ],
+  )
+  print(transcript_turn.output_text)
+  
+  # 2. Zoom into the matching clip with frames.
+  detail_turn = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input=[
+          {
+              "type": "video",
+              "uri": video_file.uri,
+              "mime_type": video_file.mime_type,
+              "processing": {
+                  "type": "static",
+                  "start_offset": "420s",
+                  "end_offset": "465s",
+                  "fps": 2.0,
+                  "content_layers": ["frames"],
+              },
+          },
+          {
+              "type": "text",
+              "text": "Describe the architecture diagram in this clip and summarize the explanation.",
+          },
+      ],
+  )
+  
+  print(detail_turn.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab filename="video_layers.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({});
+  
+  const videoFile = await ai.files.upload({
+    file: "keynote_recording.mp4",
+    config: { mimeType: "video/mp4" },
+  });
+  
+  // 1. Scan the transcript first at low token cost.
+  const transcriptTurn = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: [
+      {
+        type: "video",
+        uri: videoFile.uri,
+        mime_type: videoFile.mimeType,
+        processing: {
+          type: "static",
+          content_layers: ["transcript"],
+        },
+      },
+      {
+        type: "text",
+        text: "Find the timestamps where the speaker demos the architecture diagram.",
+      },
+    ],
+  });
+  console.log(transcriptTurn.output_text);
+  
+  // 2. Zoom into the matching clip with frames.
+  const detailTurn = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: [
+      {
+        type: "video",
+        uri: videoFile.uri,
+        mime_type: videoFile.mimeType,
+        processing: {
+          type: "static",
+          start_offset: "420s",
+          end_offset: "465s",
+          fps: 2.0,
+          content_layers: ["frames"],
+        },
+      },
+      {
+        type: "text",
+        text: "Describe the architecture diagram in this clip and summarize the explanation.",
+      },
+    ],
+  });
+  
+  console.log(detailTurn.output_text);
+  ```
+
+  {% /tab %}
+
+  {% tab filename="video_layers.sh" label="REST" %}
+  ```shell
+  # 1. Scan the transcript first at low token cost.
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "input": [
+        {
+          "type": "video",
+          "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
+          "mime_type": "video/mp4",
+          "processing": {
+            "type": "static",
+            "content_layers": ["transcript"]
+          }
+        },
+        {"type": "text", "text": "Find the timestamps where the speaker demos the architecture diagram."}
+      ]
+    }'
+  
+  # 2. Zoom into the matching clip with frames.
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "input": [
+        {
+          "type": "video",
+          "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
+          "mime_type": "video/mp4",
+          "processing": {
+            "type": "static",
+            "start_offset": "420s",
+            "end_offset": "465s",
+            "fps": 2.0,
+            "content_layers": ["frames"]
+          }
+        },
+        {"type": "text", "text": "Describe the architecture diagram in this clip and summarize the explanation."}
+      ]
+    }'
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
 ## Supported video formats  {% id="supported-formats" %}
 
 Gemini supports the following video format MIME types:
@@ -1398,7 +1581,7 @@ Gemini supports the following video format MIME types:
       default (at low media resolution), or up to 1 hour long at high media
       resolution.
 
-- **Processing modes**: Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite,
+- **Processing modes**: Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite,
   and later models support two video processing modes:
   -   **Static**: Frames are extracted at 1 FPS and placed into context (default
       for all models). Audio is processed at 1Kbps (single channel).
@@ -1410,7 +1593,7 @@ Gemini supports the following video format MIME types:
       fewer tokens for long-form content, though navigation may increase Time to First Token (TTFT) and total token usage on short clips (<5 minutes) or broad queries due to
       internal reasoning and tool round-trips. Best
       for long-form videos and targeted queries to optimize token costs and response quality.
-      Supported on Gemini 4 Carbon, Gemini 4 Argon, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
+      Supported on Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
       See [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) for details.
 
 - **Token calculation (static mode)**: Each second of video is tokenized as

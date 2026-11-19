@@ -96,7 +96,7 @@ This example saves the output audio from the model in a WAV file:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import {GoogleGenAI} from '@google/genai';
   import * as fs from 'node:fs';
   
@@ -239,7 +239,7 @@ generation and an object (`{"speakers": [...]}`) for multi-speaker generation:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import {GoogleGenAI} from '@google/genai';
   import * as fs from 'node:fs';
   
@@ -419,7 +419,7 @@ comprehensive best practices.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import * as fs from 'node:fs';
   import {GoogleGenAI} from '@google/genai';
   
@@ -569,7 +569,7 @@ headers.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import {GoogleGenAI} from '@google/genai';
   
   async function main() {
@@ -715,7 +715,7 @@ The following example requests headerless raw 16-bit PCM (`audio/l16`) at
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import {GoogleGenAI} from '@google/genai';
   import * as fs from 'node:fs';
   

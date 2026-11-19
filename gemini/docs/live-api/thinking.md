@@ -159,7 +159,7 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   if (message.interactionStatus === 'IDLE') {
     // Ready for user input
     setUiState('listening');
@@ -198,7 +198,7 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const searchFlights = {
     name: 'search_flights',
     description: 'Searches for available flights.',
@@ -236,7 +236,7 @@ To adopt `gemini-3.8-live-extended-thinking`, update three integration points:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const config = {
     responseModalities: [Modality.AUDIO],
     thinkingConfig: {
@@ -555,7 +555,7 @@ The following examples show how to configure Thinking and handle
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });

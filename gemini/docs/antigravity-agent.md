@@ -1066,7 +1066,7 @@ When registering an MCP server, you must specify the following fields in the `to
 
 For `antigravity-preview-09-2026`, the default model is **Gemini 4 Hydrogen** (`gemini-4-hydrogen`). If you omit `agent_config`, the agent defaults to `gemini-4-hydrogen`.
 
-You can configure the underlying Gemini model using `agent_config` to optimize for speed, cost, or reasoning capability. For example, set `model` to **Gemini 4 Carbon** (`gemini-4-carbon`) for complex software engineering and reasoning tasks:
+You can configure the underlying Gemini model using `agent_config` to optimize for speed, cost, or reasoning capability (see [Choosing a model](/docs/choosing-a-model) for trade-offs across Hydrogen, Neon, and Carbon). For example, set `model` to **Gemini 4 Carbon** (`gemini-4-carbon`) for complex software engineering and reasoning tasks:
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -1211,6 +1211,7 @@ The supported values for `agent_config.model` are:
 | **Gemini 4 Hydrogen** (default) | `gemini-4-hydrogen` | Default Gemini 4 model bringing cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows. |
 | **Gemini 4 Carbon** | `gemini-4-carbon` | Most capable frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
 | **Gemini 4 Argon** | `gemini-4-argon` | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across software engineering and agentic tasks. |
+| **Gemini 4 Neon** | `gemini-4-neon` | Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows. |
 | **Gemini 3.8 Flash** | `gemini-3.8-flash` | Balanced Gemini 3.8 Flash model for reasoning, coding, and tool use. |
 | **Gemini 3.6 Flash** | `gemini-3.6-flash` | Balanced Flash model for general agentic workflows. |
 | **Gemini 3.5 Flash-Lite** | `gemini-3.5-flash-lite` | Lightweight model optimized for low latency and cost-sensitive tasks. |

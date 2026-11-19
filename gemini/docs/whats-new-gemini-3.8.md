@@ -458,7 +458,9 @@ Take advantage of introductory pricing across Google AI Studio and Gemini Enterp
 
 ## Other models  {% id="other-models" %}
 
+* [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)

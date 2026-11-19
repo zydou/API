@@ -228,7 +228,7 @@ The following examples show how to send audio chunks to the session.
   {% /tab %}
 
   {% tab filename="live_translate.js" label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'chunk' is a Buffer of raw PCM audio
   session.sendRealtimeInput({
     audio: {

@@ -64,7 +64,7 @@ Start a Live API session with an API key:
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
@@ -119,7 +119,7 @@ Text can be sent using `send_realtime_input` (Python) or `sendRealtimeInput`
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   session.sendRealtimeInput({
     text: 'Hello, how are you?'
   });
@@ -149,7 +149,7 @@ little-endian).
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'chunk' is a Buffer of raw PCM audio
   session.sendRealtimeInput({
     audio: {
@@ -186,7 +186,7 @@ frame rate (max 1 frame per second).
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'frame' is a Buffer of JPEG-encoded image data
   session.sendRealtimeInput({
     video: {
@@ -221,7 +221,7 @@ The model's audio responses are received as chunks of data.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Inside the onmessage callback
   const content = response.serverContent;
   if (content?.modelTurn?.parts) {
@@ -260,7 +260,7 @@ content.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Inside the onmessage callback
   const content = response.serverContent;
   if (content?.inputTranscription) {
@@ -304,7 +304,7 @@ call, you must execute the function and send the response back.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   // Inside the onmessage callback
   if (response.toolCall) {
     const functionResponses = [];

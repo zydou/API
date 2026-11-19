@@ -146,7 +146,7 @@ The following example shows how to create a connection with an API key:
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
@@ -211,7 +211,7 @@ Audio needs to be sent as raw PCM data (raw 16-bit PCM audio, 16kHz, little-endi
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'chunk' is a Buffer of raw PCM audio
   session.sendRealtimeInput({
     audio: {
@@ -252,7 +252,7 @@ The model's audio responses are received as chunks of data.
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   // Inside the onmessage callback
   const content = response.serverContent;
   if (content?.modelTurn?.parts) {
@@ -282,7 +282,7 @@ Text can be sent using `send_realtime_input` (Python) or `sendRealtimeInput` (Ja
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   session.sendRealtimeInput({
     text: 'Hello, how are you?'
   });
@@ -311,7 +311,7 @@ Video frames are sent as individual images (e.g., JPEG or PNG) at a specific fra
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   // Assuming 'frame' is a Buffer of JPEG-encoded image data
   session.sendRealtimeInput({
     video: {
@@ -359,7 +359,7 @@ interactions to represent the exact sequence of events:
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   let inputTurns = [
     { "role": "user", "parts": [{ "text": "What is the capital of France?" }] },
     { "role": "model", "parts": [{ "text": "Paris" }] },
@@ -428,7 +428,7 @@ inferred from the model's response.
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
@@ -555,7 +555,7 @@ To enable transcription of the model's audio input, send
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   import * as fs from "node:fs";
   import pkg from 'wavefile';
@@ -688,7 +688,7 @@ are typically achieved with up to 100 terms. For more details, see
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const config = {
     responseModalities: [Modality.AUDIO],
     inputAudioTranscription: {
@@ -724,7 +724,7 @@ of the session configuration:
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const config = {
     responseModalities: [Modality.AUDIO],
     speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
@@ -784,7 +784,7 @@ see [Thinking in the Live API](/docs/live-api/thinking).
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const model = 'gemini-3.8-live-extended-thinking';
   const config = {
     responseModalities: [Modality.AUDIO],
@@ -839,7 +839,7 @@ info:
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const model = 'gemini-3.8-live-extended-thinking';
   const config = {
     responseModalities: [Modality.AUDIO],
@@ -883,7 +883,7 @@ To use affective dialog, set the api version to `v1beta` and set
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const ai = new GoogleGenAI({ httpOptions: {"apiVersion": "v1beta"} });
   
   const config = {
@@ -925,7 +925,7 @@ field in the setup message and set `proactive_audio` to `true`:
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const ai = new GoogleGenAI({ httpOptions: {"apiVersion": "v1beta"} });
   
   const config = {
@@ -973,7 +973,7 @@ The Gemini server then discards any pending function calls and sends a
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const turns = await handleTurn();
   
   for (const turn of turns) {
@@ -1041,7 +1041,7 @@ audio data at any time.
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   // example audio file to try:
   // URL = "https://storage.googleapis.com/generativeai-downloads/data/hello_are_you_there.pcm"
   // !wget -q $URL -O sample.pcm
@@ -1175,7 +1175,7 @@ info.
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality, StartSensitivity, EndSensitivity } from '@google/genai';
   
   const config = {
@@ -1241,7 +1241,7 @@ might occur with manual VAD.
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   // Set up with automatic VAD enabled (default)
   const config = {
     responseModalities: [Modality.AUDIO],
@@ -1296,7 +1296,7 @@ an `activityEnd` message.
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const config = {
     responseModalities: [Modality.AUDIO],
     realtimeInputConfig: {
@@ -1400,7 +1400,7 @@ You can find the total number of consumed tokens in the
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   const turns = await handleTurn();
   
   for (const turn of turns) {
@@ -1437,7 +1437,7 @@ You can specify the media resolution for the input media by setting the
   {% /tab %}
 
   {% tab filename="sample.js" label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality, MediaResolution } from '@google/genai';
   
   const config = {

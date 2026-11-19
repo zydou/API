@@ -12,7 +12,7 @@ Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to ever
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) page
-for full coverage of features, API changes from Gemini 3.8 Flash, and migration guidance.
+for full coverage of features, API changes from Gemini 3.8 Flash, and migration guidance, or read [Choosing a model](/docs/choosing-a-model) to compare Hydrogen against Carbon, Neon, and Flash-Lite.
 
 ## gemini-4-hydrogen  {% id="gemini-4-hydrogen" %}
 

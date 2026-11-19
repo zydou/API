@@ -18,7 +18,7 @@ Gemini 4 Carbon is available on the paid tier of the Gemini API and in Google AI
 
 {% /card-grid %}
 
-This guide explains what's new in Gemini 4 Carbon, how to choose between Carbon and Argon, API changes, code examples, and migration guidance.
+This guide explains what's new in Gemini 4 Carbon, how to choose between Gemini 4 models, API changes, code examples, and migration guidance.
 
 ## New model  {% id="new-model" %}
 
@@ -89,14 +89,15 @@ Use the following example to send a request to `gemini-4-carbon` with the recomm
 * **Unified 1M context window and long decode:** Input, thinking, and output tokens share one 1,048,576-token window, and a single response can now go past 64K tokens, up to 1M tokens minus your input. See [Long decode](/docs/long-decode).
 * **Supported in Managed Agents:** The [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents now supports `gemini-4-carbon`.
 
-## Choosing between Carbon, Argon, and other models  {% id="choosing-between-models" %}
+## Choosing between Carbon, Neon, Hydrogen, and other models  {% id="choosing-between-models" %}
 
-Gemini 4 Carbon and [Gemini 4 Argon](/docs/whats-new-gemini-4-argon) share the same 1M unified context window, built-in tools, and per-token pricing. The main difference is how many thinking tokens each model spends per turn:
+Gemini 4 Carbon, [Gemini 4 Neon](/docs/whats-new-gemini-4-neon), and [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) share the same 1M unified context window, long decode architecture, and built-in tools:
 
-* **Gemini 4 Carbon (`gemini-4-carbon`):** Built for tasks that push the limits of reasoning depth. Carbon spends more thinking tokens per turn to explore thoroughly and verify its work, which increases per-turn token use and latency compared to Argon. Use it for complex root-cause debugging, architectural design, dense multimodal synthesis, scientific proofs, and security auditing.
-* **Gemini 4 Argon (`gemini-4-argon`):** Our efficient Gemini 4 frontier reasoning model, ideal for most advanced software engineering and knowledge work tasks. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to Carbon on interactive coding, day-to-day feature work, and fast production loops.
+* **Gemini 4 Carbon (`gemini-4-carbon`):** Built for tasks that push the limits of reasoning depth. Carbon spends more thinking tokens per turn to explore thoroughly and verify its work, which increases per-turn token use and latency. Use it for complex root-cause debugging, architectural design, dense multimodal synthesis, scientific proofs, and security auditing.
+* **Gemini 4 Neon (`gemini-4-neon`):** Brings frontier-level intelligence with fast end-to-end task completion ($3.00 / $15.00 per 1M tokens, paid tier only) across complex software engineering, knowledge work, and science workflows.
+* **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Fast and cost-efficient ($1.50 / $7.50 per 1M tokens, plus a Free tier) for everyday coding, interactive apps, multimodal documents, and parallel subagent execution.
 
-For more guidance on model selection, see [Latest Gemini models](/docs/latest-model#compare-models).
+For side-by-side comparisons and multi-model orchestration examples, see [Choosing a model](/docs/choosing-a-model) and [Latest Gemini models](/docs/latest-model#compare-models).
 
 ## Understanding thinking levels  {% id="understanding-thinking-levels" %}
 
@@ -390,7 +391,7 @@ If you already run `gemini-4-argon`, upgrading to `gemini-4-carbon` requires no 
 
 * **Update model ID:** Change your model string from `gemini-4-argon` to `gemini-4-carbon`.
 * **Account for longer thinking:** Carbon spends more thinking tokens per turn than Argon on complex tasks. Keep `thinking_level` at `medium` (default) unless a workload needs `high`, and make sure your `max_output_tokens` and HTTP timeouts allow for longer reasoning passes.
-* **Keep Argon where speed matters:** Retain [`gemini-4-argon`](/docs/whats-new-gemini-4-argon) when you want faster responses and lower token spend per turn compared to Carbon on interactive coding, day-to-day feature work, and fast production loops.
+* **Use Neon or Hydrogen where speed matters:** Use [`gemini-4-neon`](/docs/whats-new-gemini-4-neon) for complex software engineering, knowledge work, and science workflows with faster end-to-end task completion, or [`gemini-4-hydrogen`](/docs/whats-new-gemini-4-hydrogen) for everyday coding and interactive loops.
 
 ### Migrate from Gemini 3 and earlier  {% id="migrate-to-gemini-4-carbon" %}
 
@@ -419,7 +420,9 @@ Gemini 4 Carbon is not available on the Free tier. For complete pricing tiers, s
 
 ## Other models  {% id="other-models" %}
 
+* [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)

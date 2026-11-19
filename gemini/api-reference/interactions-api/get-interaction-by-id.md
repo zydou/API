@@ -154,6 +154,8 @@ Retrieves the full details of a single interaction based on its `Interaction.id`
 
   Returns [`Interaction`](/api-reference/interactions-api/get-interaction-by-id#Resource:Interaction) resources.
 
+  When streaming, returns a stream of [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) (`text/event-stream`) instead, each with an [`InteractionSseEvent`](/api-reference/interactions-api/get-interaction-by-id#Resource:InteractionSseEvent) as its `data`.
+
   {% /left-column %}
 
   {% right-column class="sticky" %}
@@ -3754,6 +3756,2711 @@ A tool that can be used by the model.
   {% /tab %}
 
   {% /tabs %}
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+### InteractionSseEvent  {% class="hide-from-toc" id="Resource:InteractionSseEvent" %}
+
+**Polymorphic Types:**
+
+{% details %}
+  {% summary %}
+  **ErrorEvent**
+
+  {% /summary %}
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `error`
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **error**: `Error`
+
+  {% /summary %}
+
+  **code**: `string`
+
+  A URI that identifies the error type.
+
+  **message**: `string`
+
+  A human-readable error message.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Error Event**
+
+  ```json
+  {
+    "error": {
+      "code": "not_found",
+      "message": "Failed to get completed interaction: Result not found."
+    },
+    "event_type": "error"
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **InteractionCompletedEvent**
+
+  {% /summary %}
+
+  Signals that the Interaction completed. Sent when the Interaction receives
+  Complete/Cancel or naturally terminates. No more input can be sent to the
+  Interaction after this.
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **interaction**: {% mark %}required{% /mark %} `InteractionSseEventInteraction`
+
+  Partial completed interaction resource emitted at the end of the stream.
+
+  {% /summary %}
+
+  **id**: {% mark %}required{% /mark %} `string`
+
+  Output only. A unique identifier for the interaction completion.
+
+  {% details %}
+  {% summary %}
+  **status**: {% mark %}required{% /mark %} `string enum`
+
+  Output only. The status of the interaction.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `in_progress`: The interaction is in progress.
+  - `requires_action`: The interaction requires action/input from the user.
+  - `completed`: The interaction is completed.
+  - `failed`: The interaction failed.
+  - `cancelled`: The interaction was cancelled.
+  - `incomplete`: The interaction is completed, but contains incomplete results (e.g. hitting max_tokens).
+
+  {% /details %}
+
+  **model**: `string`
+
+  The model that will complete your prompt.
+
+  **created**: `string`
+
+  Output only. The time at which the response was created in ISO 8601 format.
+
+  **updated**: `string`
+
+  Output only. The time at which the response was last updated in ISO 8601 format.
+
+  {% details %}
+  {% summary %}
+  **usage**: `Usage`
+
+  Output only. Statistics on the interaction request's token usage.
+
+  {% /summary %}
+
+  **total_input_tokens**: `integer`
+
+  Number of tokens in the prompt (context).
+
+  **initial_input_tokens**: `integer`
+
+  Number of input tokens used in the first turn of this interaction.
+
+  {% details %}
+  {% summary %}
+  **input_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of input token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_cached_tokens**: `integer`
+
+  Number of tokens in the cached part of the prompt (the cached content).
+
+  {% details %}
+  {% summary %}
+  **cached_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of cached token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_output_tokens**: `integer`
+
+  Total number of tokens across all the generated responses.
+
+  {% details %}
+  {% summary %}
+  **output_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of output token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_tool_use_tokens**: `integer`
+
+  Number of tokens present in tool-use prompt(s).
+
+  {% details %}
+  {% summary %}
+  **tool_use_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of tool-use token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_thought_tokens**: `integer`
+
+  Number of tokens of thoughts for thinking models.
+
+  **total_tokens**: `integer`
+
+  Total token count for the interaction request (prompt + responses + other internal tokens).
+
+  {% details %}
+  {% summary %}
+  **grounding_tool_count**: `GroundingToolCount array`
+
+  Grounding tool count.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  The grounding tool type associated with the count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+  - `google_maps`: Grounding with Google Maps.
+
+  {% /details %}
+
+  **count**: `integer`
+
+  The number of grounding tool counts.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **service_tier**: `ServiceTier`
+
+  The service tier for the interaction.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `flex`: Flex service tier.
+  - `standard`: Standard service tier.
+  - `priority`: Priority service tier.
+
+  {% /details %}
+
+  **steps**: [`Step`](/api-reference/interactions-api/get-interaction-by-id#Resource:Step) `array`
+
+  Output only. The steps that make up the interaction, if included in this event.
+
+  **continuation_token**: `string`
+
+  Opaque token to resume a long decode. Output: set when status is INCOMPLETE and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+
+  **agent**: `string`
+
+  The agent to interact with.
+
+  **object**: `string`
+
+  Output only. The resource type.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `interaction.completed`
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Interaction Completed**
+
+  ```json
+  {
+    "event_id": "evt_123",
+    "event_type": "interaction.completed",
+    "interaction": {
+      "created": "2025-12-04T15:01:45Z",
+      "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
+      "model": "gemini-3.8-flash",
+      "status": "completed",
+      "updated": "2025-12-04T15:01:45Z"
+    }
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **InteractionCreatedEvent**
+
+  {% /summary %}
+
+  Server response confirming that a new interaction was created.
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **interaction**: {% mark %}required{% /mark %} `InteractionSseEventInteraction`
+
+  Partial interaction resource emitted when the stream is created.
+
+  {% /summary %}
+
+  **id**: {% mark %}required{% /mark %} `string`
+
+  Output only. A unique identifier for the interaction completion.
+
+  {% details %}
+  {% summary %}
+  **status**: {% mark %}required{% /mark %} `string enum`
+
+  Output only. The status of the interaction.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `in_progress`: The interaction is in progress.
+  - `requires_action`: The interaction requires action/input from the user.
+  - `completed`: The interaction is completed.
+  - `failed`: The interaction failed.
+  - `cancelled`: The interaction was cancelled.
+  - `incomplete`: The interaction is completed, but contains incomplete results (e.g. hitting max_tokens).
+
+  {% /details %}
+
+  **model**: `string`
+
+  The model that will complete your prompt.
+
+  **created**: `string`
+
+  Output only. The time at which the response was created in ISO 8601 format.
+
+  **updated**: `string`
+
+  Output only. The time at which the response was last updated in ISO 8601 format.
+
+  {% details %}
+  {% summary %}
+  **usage**: `Usage`
+
+  Output only. Statistics on the interaction request's token usage.
+
+  {% /summary %}
+
+  **total_input_tokens**: `integer`
+
+  Number of tokens in the prompt (context).
+
+  **initial_input_tokens**: `integer`
+
+  Number of input tokens used in the first turn of this interaction.
+
+  {% details %}
+  {% summary %}
+  **input_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of input token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_cached_tokens**: `integer`
+
+  Number of tokens in the cached part of the prompt (the cached content).
+
+  {% details %}
+  {% summary %}
+  **cached_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of cached token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_output_tokens**: `integer`
+
+  Total number of tokens across all the generated responses.
+
+  {% details %}
+  {% summary %}
+  **output_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of output token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_tool_use_tokens**: `integer`
+
+  Number of tokens present in tool-use prompt(s).
+
+  {% details %}
+  {% summary %}
+  **tool_use_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of tool-use token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_thought_tokens**: `integer`
+
+  Number of tokens of thoughts for thinking models.
+
+  **total_tokens**: `integer`
+
+  Total token count for the interaction request (prompt + responses + other internal tokens).
+
+  {% details %}
+  {% summary %}
+  **grounding_tool_count**: `GroundingToolCount array`
+
+  Grounding tool count.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  The grounding tool type associated with the count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+  - `google_maps`: Grounding with Google Maps.
+
+  {% /details %}
+
+  **count**: `integer`
+
+  The number of grounding tool counts.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **service_tier**: `ServiceTier`
+
+  The service tier for the interaction.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `flex`: Flex service tier.
+  - `standard`: Standard service tier.
+  - `priority`: Priority service tier.
+
+  {% /details %}
+
+  **steps**: [`Step`](/api-reference/interactions-api/get-interaction-by-id#Resource:Step) `array`
+
+  Output only. The steps that make up the interaction, if included in this event.
+
+  **continuation_token**: `string`
+
+  Opaque token to resume a long decode. Output: set when status is INCOMPLETE and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+
+  **agent**: `string`
+
+  The agent to interact with.
+
+  **object**: `string`
+
+  Output only. The resource type.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `interaction.created`
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Interaction Created**
+
+  ```json
+  {
+    "event_id": "evt_123",
+    "event_type": "interaction.created",
+    "interaction": {
+      "created": "2025-12-04T15:01:45Z",
+      "id": "v1_ChdXS0l4YWZXTk9xbk0xZThQczhEcmlROBIXV0tJeGFmV05PcW5NMWU4UHM4RHJpUTg",
+      "model": "gemini-3.8-flash",
+      "status": "in_progress",
+      "updated": "2025-12-04T15:01:45Z"
+    }
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **InteractionStatusUpdate**
+
+  {% /summary %}
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  **interaction_id**: {% mark %}required{% /mark %} `string`
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **status**: {% mark %}required{% /mark %} `string enum`
+
+  {% /summary %}
+
+  Possible values:
+
+  - `in_progress`: The interaction is in progress.
+  - `requires_action`: The interaction requires action/input from the user.
+  - `completed`: The interaction is completed.
+  - `failed`: The interaction failed.
+  - `cancelled`: The interaction was cancelled.
+  - `incomplete`: The interaction is completed, but contains incomplete results (e.g. hitting max_tokens).
+  - `requires_continuation`: The interaction requires at least one more request for it to be completed. The next request should set the continuation_token to the one returned by this request.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `interaction.status_update`
+
+  {% hr /%}
+
+  **continuation_token**: `string`
+
+  An optional opaque continuation token used to resume decoding from the latest checkpoint after a disconnected stream.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **usage**: `Usage`
+
+  Model usage statistics up to this checkpoint.
+
+  {% /summary %}
+
+  **total_input_tokens**: `integer`
+
+  Number of tokens in the prompt (context).
+
+  **initial_input_tokens**: `integer`
+
+  Number of input tokens used in the first turn of this interaction.
+
+  {% details %}
+  {% summary %}
+  **input_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of input token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_cached_tokens**: `integer`
+
+  Number of tokens in the cached part of the prompt (the cached content).
+
+  {% details %}
+  {% summary %}
+  **cached_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of cached token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_output_tokens**: `integer`
+
+  Total number of tokens across all the generated responses.
+
+  {% details %}
+  {% summary %}
+  **output_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of output token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_tool_use_tokens**: `integer`
+
+  Number of tokens present in tool-use prompt(s).
+
+  {% details %}
+  {% summary %}
+  **tool_use_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of tool-use token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_thought_tokens**: `integer`
+
+  Number of tokens of thoughts for thinking models.
+
+  **total_tokens**: `integer`
+
+  Total token count for the interaction request (prompt + responses + other internal tokens).
+
+  {% details %}
+  {% summary %}
+  **grounding_tool_count**: `GroundingToolCount array`
+
+  Grounding tool count.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  The grounding tool type associated with the count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+  - `google_maps`: Grounding with Google Maps.
+
+  {% /details %}
+
+  **count**: `integer`
+
+  The number of grounding tool counts.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Interaction Status Update**
+
+  ```json
+  {
+    "event_type": "interaction.status_update",
+    "interaction_id": "v1_ChdTMjQ0YWJ5TUF1TzcxZThQdjRpcnFRcxIXUzI0NGFieU1BdU83MWU4UHY0aXJxUXM",
+    "status": "in_progress"
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **StepDelta**
+
+  {% /summary %}
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  **index**: {% mark %}required{% /mark %} `integer`
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **delta**: {% mark %}required{% /mark %} `StepDeltaData`
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **ArgumentsDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `arguments_delta`
+
+  **arguments**: `string`
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **AudioDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `audio`
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  {% /summary %}
+
+  Possible values:
+
+  - `audio/wav`: WAV audio format
+  - `audio/mp3`: MP3 audio format
+  - `audio/aiff`: AIFF audio format
+  - `audio/aac`: AAC audio format
+  - `audio/ogg`: OGG audio format
+  - `audio/flac`: FLAC audio format
+  - `audio/mpeg`: MPEG audio format
+  - `audio/m4a`: M4A audio format
+  - `audio/l16`: L16 audio format
+  - `audio/opus`: OPUS audio format
+  - `audio/alaw`: ALAW audio format
+  - `audio/mulaw`: MULAW audio format
+  - `audio/webm`: WEBM audio format
+
+  {% /details %}
+
+  **data**: `string`
+
+  **uri**: `string`
+
+  **sample_rate**: `integer`
+
+  The sample rate of the audio.
+
+  **channels**: `integer`
+
+  The number of audio channels.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **CodeExecutionCallDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **arguments**: {% mark %}required{% /mark %} `CodeExecutionCallArguments`
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **language**: `string enum`
+
+  Programming language of the `code`.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `python`: Python >= 3.10, with numpy and simpy available.
+  - `bash`: Bash. Only available for Gemini 3.0 model or above.
+
+  {% /details %}
+
+  **code**: `string`
+
+  The code to be executed.
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `code_execution_call`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **CodeExecutionResultDelta**
+
+  {% /summary %}
+
+  **result**: {% mark %}required{% /mark %} `string`
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `code_execution_result`
+
+  **is_error**: `boolean`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **DocumentDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `document`
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  {% /summary %}
+
+  Possible values:
+
+  - `application/pdf`: PDF document format
+  - `text/csv`: CSV document format
+  - `application/vnd.openxmlformats-officedocument.presentationml.presentation`: PPTX presentation format
+  - `application/vnd.ms-powerpoint`: PPT presentation format
+  - `application/vnd.oasis.opendocument.presentation`: ODP presentation format
+  - `application/vnd.openxmlformats-officedocument.wordprocessingml.document`: DOCX document format
+  - `application/msword`: DOC document format
+  - `application/vnd.openxmlformats-officedocument.wordprocessingml.template`: DOTX document template format
+  - `application/vnd.oasis.opendocument.text`: ODT document format
+  - `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`: XLSX spreadsheet format
+  - `application/vnd.ms-excel`: XLS spreadsheet format
+  - `application/vnd.oasis.opendocument.spreadsheet`: ODS spreadsheet format
+
+  {% /details %}
+
+  **data**: `string`
+
+  **uri**: `string`
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **FileSearchCallDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `file_search_call`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **FileSearchResultDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **result**: {% mark %}required{% /mark %} `FileSearchResult array`
+
+  {% /summary %}
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `file_search_result`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **FunctionResultDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **result**: {% mark %}required{% /mark %} `(`[`ImageContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:TextContent)`) array` or `object` or `string`
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **([ImageContent](/api-reference/interactions-api/get-interaction-by-id#Resource:ImageContent) or [TextContent](/api-reference/interactions-api/get-interaction-by-id#Resource:TextContent)) array**
+
+  {% /summary %}
+
+  A list where each item is one of: [`ImageContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:TextContent).
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string**
+
+  {% /summary %}
+
+  A direct string value.
+
+  {% /details %}
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `function_result`
+
+  **name**: `string`
+
+  **is_error**: `boolean`
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **GoogleMapsCallDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `google_maps_call`
+
+  {% details %}
+  {% summary %}
+  **arguments**: `GoogleMapsCallArguments`
+
+  The arguments to pass to the Google Maps tool.
+
+  {% /summary %}
+
+  **queries**: `string array`
+
+  The queries to be executed.
+
+  {% /details %}
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **GoogleMapsResultDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `google_maps_result`
+
+  {% details %}
+  {% summary %}
+  **result**: `GoogleMapsResult array`
+
+  The results of the Google Maps.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **places**: `Places array`
+
+  The places that were found.
+
+  {% /summary %}
+
+  **place_id**: `string`
+
+  The ID of the place, in `places/{place_id}` format.
+
+  **name**: `string`
+
+  Title of the place.
+
+  **url**: `string`
+
+  URI reference of the place.
+
+  {% details %}
+  {% summary %}
+  **review_snippets**: `ReviewSnippet array`
+
+  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+
+  {% /summary %}
+
+  **title**: `string`
+
+  Title of the review.
+
+  **url**: `string`
+
+  A link that corresponds to the user review on Google Maps.
+
+  **review_id**: `string`
+
+  The ID of the review snippet.
+
+  {% /details %}
+
+  {% /details %}
+
+  **widget_context_token**: `string`
+
+  Resource name of the Google Maps widget context token.
+
+  {% /details %}
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **GoogleSearchCallDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **arguments**: {% mark %}required{% /mark %} `GoogleSearchCallArguments`
+
+  {% /summary %}
+
+  **queries**: `string array`
+
+  Web search queries for the following-up web search.
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `google_search_call`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **GoogleSearchResultDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **result**: {% mark %}required{% /mark %} `GoogleSearchResult array`
+
+  {% /summary %}
+
+  **search_suggestions**: `string`
+
+  Web content snippet that can be embedded in a web page or an app webview.
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `google_search_result`
+
+  **is_error**: `boolean`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ImageDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `image`
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  {% /summary %}
+
+  Possible values:
+
+  - `image/png`: PNG image format
+  - `image/jpeg`: JPEG image format
+  - `image/webp`: WebP image format
+  - `image/heic`: HEIC image format
+  - `image/heif`: HEIF image format
+  - `image/gif`: GIF image format
+  - `image/bmp`: BMP image format
+  - `image/tiff`: TIFF image format
+
+  {% /details %}
+
+  **data**: `string`
+
+  **uri**: `string`
+
+  {% details %}
+  {% summary %}
+  **resolution**: `MediaResolution`
+
+  The resolution of the media.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `low`: Low resolution.
+  - `medium`: Medium resolution.
+  - `high`: High resolution.
+  - `ultra_high`: Ultra high resolution.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **McpServerToolCallDelta**
+
+  {% /summary %}
+
+  **name**: {% mark %}required{% /mark %} `string`
+
+  **server_name**: {% mark %}required{% /mark %} `string`
+
+  **arguments**: {% mark %}required{% /mark %} `object`
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `mcp_server_tool_call`
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **McpServerToolResultDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **result**: {% mark %}required{% /mark %} `(`[`ImageContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:TextContent)`) array` or `object` or `string`
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **([ImageContent](/api-reference/interactions-api/get-interaction-by-id#Resource:ImageContent) or [TextContent](/api-reference/interactions-api/get-interaction-by-id#Resource:TextContent)) array**
+
+  {% /summary %}
+
+  A list where each item is one of: [`ImageContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api/get-interaction-by-id#Resource:TextContent).
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string**
+
+  {% /summary %}
+
+  A direct string value.
+
+  {% /details %}
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `mcp_server_tool_result`
+
+  **name**: `string`
+
+  **server_name**: `string`
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ProcessingCallDelta**
+
+  {% /summary %}
+
+  Streaming delta for a server-initiated media processing step.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `processing_call`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ProcessingResultDelta**
+
+  {% /summary %}
+
+  Streaming delta for the result of a server-initiated media processing step.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `processing_result`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **TextAnnotationDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `text_annotation_delta`
+
+  {% details %}
+  {% summary %}
+  **annotations**: `Annotation array`
+
+  Citation information for model-generated content.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **FileCitation**
+
+  {% /summary %}
+
+  A file citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `file_citation`
+
+  **document_uri**: `string`
+
+  The URI of the file.
+
+  **file_name**: `string`
+
+  The name of the file.
+
+  **source**: `string`
+
+  Source attributed for a portion of the text.
+
+  **custom_metadata**: `object`
+
+  User provided metadata about the retrieved context.
+
+  **page_number**: `integer`
+
+  Page number of the cited document, if applicable.
+
+  **media_id**: `string`
+
+  Media ID in-case of image citations, if applicable.
+
+  **start_index**: `integer`
+
+  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+
+  **end_index**: `integer`
+
+  End of the attributed segment, exclusive.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **PlaceCitation**
+
+  {% /summary %}
+
+  A place citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `place_citation`
+
+  **place_id**: `string`
+
+  The ID of the place, in `places/{place_id}` format.
+
+  **name**: `string`
+
+  Title of the place.
+
+  **url**: `string`
+
+  URI reference of the place.
+
+  {% details %}
+  {% summary %}
+  **review_snippets**: `ReviewSnippet array`
+
+  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+
+  {% /summary %}
+
+  **title**: `string`
+
+  Title of the review.
+
+  **url**: `string`
+
+  A link that corresponds to the user review on Google Maps.
+
+  **review_id**: `string`
+
+  The ID of the review snippet.
+
+  {% /details %}
+
+  **start_index**: `integer`
+
+  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+
+  **end_index**: `integer`
+
+  End of the attributed segment, exclusive.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **SpeechAnnotation**
+
+  {% /summary %}
+
+  Speech annotation for text content.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `speech_metadata`
+
+  **speaker**: `string`
+
+  The speaker to associate with this turn.
+
+  **style**: `string`
+
+  Style instruction for the speech synthesis.
+
+  **start_index**: `integer`
+
+  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+
+  **end_index**: `integer`
+
+  End of the attributed segment, exclusive.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **UrlCitation**
+
+  {% /summary %}
+
+  A URL citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_citation`
+
+  **url**: `string`
+
+  The URL.
+
+  **title**: `string`
+
+  The title of the URL.
+
+  **start_index**: `integer`
+
+  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+
+  **end_index**: `integer`
+
+  End of the attributed segment, exclusive.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **WordInfo**
+
+  {% /summary %}
+
+  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `word_info`
+
+  **text**: `string`
+
+  The transcribed word.
+
+  **start_offset**: `string`
+
+  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+
+  **end_offset**: `string`
+
+  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+
+  **speaker**: `string`
+
+  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+
+  **start_index**: `integer`
+
+  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+
+  **end_index**: `integer`
+
+  End of the attributed segment, exclusive.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **TextDelta**
+
+  {% /summary %}
+
+  **text**: {% mark %}required{% /mark %} `string`
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `text`
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ThoughtSignatureDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `thought_signature`
+
+  **signature**: `string`
+
+  Signature to match the backend source to be part of the generation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ThoughtSummaryDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `thought_summary`
+
+  **content**: [`Content`](/api-reference/interactions-api/get-interaction-by-id#Resource:Content)
+
+  A new summary item to be added to the thought.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **UrlContextCallDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **arguments**: {% mark %}required{% /mark %} `UrlContextCallArguments`
+
+  {% /summary %}
+
+  **urls**: `string array`
+
+  The URLs to fetch.
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_context_call`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **UrlContextResultDelta**
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **result**: {% mark %}required{% /mark %} `UrlContextResult array`
+
+  {% /summary %}
+
+  **url**: `string`
+
+  The URL that was fetched.
+
+  {% details %}
+  {% summary %}
+  **status**: `string enum`
+
+  The status of the URL retrieval.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `success`: Url retrieval is successful.
+  - `error`: Url retrieval is failed due to error.
+  - `paywall`: Url retrieval is failed because the content is behind paywall.
+  - `unsafe`: Url retrieval is failed because the content is unsafe.
+
+  {% /details %}
+
+  {% /details %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_context_result`
+
+  **is_error**: `boolean`
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **VideoDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `video`
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  {% /summary %}
+
+  Possible values:
+
+  - `video/mp4`: MP4 video format
+  - `video/mpeg`: MPEG video format
+  - `video/mpg`: MPG video format
+  - `video/mov`: MOV video format
+  - `video/avi`: AVI video format
+  - `video/x-flv`: FLV video format
+  - `video/webm`: WebM video format
+  - `video/wmv`: WMV video format
+  - `video/3gpp`: 3GPP video format
+  - `video/jpeg2000`: JPEG 2000 video format
+
+  {% /details %}
+
+  **data**: `string`
+
+  **uri**: `string`
+
+  {% details %}
+  {% summary %}
+  **resolution**: `MediaResolution`
+
+  The resolution of the media.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `low`: Low resolution.
+  - `medium`: Medium resolution.
+  - `high`: High resolution.
+  - `ultra_high`: Ultra high resolution.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `step.delta`
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **metadata**: `StepDeltaMetadata`
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **total_usage**: `Usage`
+
+  Statistics on the interaction request's token usage.
+
+  {% /summary %}
+
+  **total_input_tokens**: `integer`
+
+  Number of tokens in the prompt (context).
+
+  **initial_input_tokens**: `integer`
+
+  Number of input tokens used in the first turn of this interaction.
+
+  {% details %}
+  {% summary %}
+  **input_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of input token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_cached_tokens**: `integer`
+
+  Number of tokens in the cached part of the prompt (the cached content).
+
+  {% details %}
+  {% summary %}
+  **cached_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of cached token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_output_tokens**: `integer`
+
+  Total number of tokens across all the generated responses.
+
+  {% details %}
+  {% summary %}
+  **output_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of output token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_tool_use_tokens**: `integer`
+
+  Number of tokens present in tool-use prompt(s).
+
+  {% details %}
+  {% summary %}
+  **tool_use_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of tool-use token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_thought_tokens**: `integer`
+
+  Number of tokens of thoughts for thinking models.
+
+  **total_tokens**: `integer`
+
+  Total token count for the interaction request (prompt + responses + other internal tokens).
+
+  {% details %}
+  {% summary %}
+  **grounding_tool_count**: `GroundingToolCount array`
+
+  Grounding tool count.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  The grounding tool type associated with the count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+  - `google_maps`: Grounding with Google Maps.
+
+  {% /details %}
+
+  **count**: `integer`
+
+  The number of grounding tool counts.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Step Delta**
+
+  ```json
+  {
+    "delta": {
+      "type": "text",
+      "text": "Hello"
+    },
+    "event_type": "step.delta",
+    "index": 0
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **StepStart**
+
+  {% /summary %}
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  **index**: {% mark %}required{% /mark %} `integer`
+
+  {% hr /%}
+
+  **step**: {% mark %}required{% /mark %} [`Step`](/api-reference/interactions-api/get-interaction-by-id#Resource:Step)
+
+  {% hr /%}
+
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `step.start`
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Step Start**
+
+  ```json
+  {
+    "event_type": "step.start",
+    "index": 0,
+    "step": {
+      "type": "model_output"
+    }
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **StepStop**
+
+  {% /summary %}
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  **index**: {% mark %}required{% /mark %} `integer`
+
+  {% hr /%}
+
+  **event_type**: {% mark %}required{% /mark %} `object`
+
+  Value: `step.stop`
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **usage**: `Usage`
+
+  Cumulative model usage stats from the start of the session.
+
+  {% /summary %}
+
+  **total_input_tokens**: `integer`
+
+  Number of tokens in the prompt (context).
+
+  **initial_input_tokens**: `integer`
+
+  Number of input tokens used in the first turn of this interaction.
+
+  {% details %}
+  {% summary %}
+  **input_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of input token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_cached_tokens**: `integer`
+
+  Number of tokens in the cached part of the prompt (the cached content).
+
+  {% details %}
+  {% summary %}
+  **cached_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of cached token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_output_tokens**: `integer`
+
+  Total number of tokens across all the generated responses.
+
+  {% details %}
+  {% summary %}
+  **output_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of output token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_tool_use_tokens**: `integer`
+
+  Number of tokens present in tool-use prompt(s).
+
+  {% details %}
+  {% summary %}
+  **tool_use_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of tool-use token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_thought_tokens**: `integer`
+
+  Number of tokens of thoughts for thinking models.
+
+  **total_tokens**: `integer`
+
+  Total token count for the interaction request (prompt + responses + other internal tokens).
+
+  {% details %}
+  {% summary %}
+  **grounding_tool_count**: `GroundingToolCount array`
+
+  Grounding tool count.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  The grounding tool type associated with the count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+  - `google_maps`: Grounding with Google Maps.
+
+  {% /details %}
+
+  **count**: `integer`
+
+  The number of grounding tool counts.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **step_usage**: `Usage`
+
+  Model usage stats for this specific step.
+
+  {% /summary %}
+
+  **total_input_tokens**: `integer`
+
+  Number of tokens in the prompt (context).
+
+  **initial_input_tokens**: `integer`
+
+  Number of input tokens used in the first turn of this interaction.
+
+  {% details %}
+  {% summary %}
+  **input_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of input token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_cached_tokens**: `integer`
+
+  Number of tokens in the cached part of the prompt (the cached content).
+
+  {% details %}
+  {% summary %}
+  **cached_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of cached token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_output_tokens**: `integer`
+
+  Total number of tokens across all the generated responses.
+
+  {% details %}
+  {% summary %}
+  **output_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of output token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_tool_use_tokens**: `integer`
+
+  Number of tokens present in tool-use prompt(s).
+
+  {% details %}
+  {% summary %}
+  **tool_use_tokens_by_modality**: `ModalityTokens array`
+
+  A breakdown of tool-use token usage by modality.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **modality**: `ResponseModality`
+
+  The modality associated with the token count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `text`: Indicates the model should return text.
+  - `image`: Indicates the model should return images.
+  - `audio`: Indicates the model should return audio.
+  - `video`: Indicates the model should return video.
+  - `document`: Indicates the model should return documents.
+
+  {% /details %}
+
+  **tokens**: `integer`
+
+  Number of tokens for the modality.
+
+  {% /details %}
+
+  **total_thought_tokens**: `integer`
+
+  Number of tokens of thoughts for thinking models.
+
+  **total_tokens**: `integer`
+
+  Total token count for the interaction request (prompt + responses + other internal tokens).
+
+  {% details %}
+  {% summary %}
+  **grounding_tool_count**: `GroundingToolCount array`
+
+  Grounding tool count.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  The grounding tool type associated with the count.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+  - `google_maps`: Grounding with Google Maps.
+
+  {% /details %}
+
+  **count**: `integer`
+
+  The number of grounding tool counts.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  **event_id**: `string`
+
+  The event_id token to be used to resume the interaction stream, from this event.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Step Stop**
+
+  ```json
+  {
+    "event_type": "step.stop",
+    "index": 0
+  }
+  ```
 
   {% /right-column %}
 

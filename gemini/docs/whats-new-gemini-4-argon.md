@@ -95,9 +95,13 @@ For more details, see the [Gemini 4 Argon model page](/docs/models/gemini-4-argo
 Gemini 4 Argon and [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) share the same 1M unified context window, built-in tools, and per-token pricing. The main difference is how many thinking tokens each model spends per turn:
 
 * **Gemini 4 Carbon (`gemini-4-carbon`):** Built for tasks that push the limits of reasoning depth. Carbon spends more thinking tokens per turn to explore thoroughly and verify its work, which increases per-turn token use and latency compared to Argon. Use it for complex root-cause debugging, architectural design, dense multimodal synthesis, scientific proofs, and security auditing.
+
 * **Gemini 4 Argon (`gemini-4-argon`):** Our efficient Gemini 4 frontier reasoning model, ideal for most advanced software engineering and knowledge work tasks. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to Carbon on interactive coding, day-to-day feature work, and fast production loops.
 
-For more guidance on model selection, see [Latest Gemini models](/docs/latest-model#compare-models).
+* **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Fast and cost-efficient ($1.50 / $7.50 per 1M tokens, plus a Free tier) for everyday coding, interactive apps, multimodal documents, and parallel subagent execution.
+
+
+For side-by-side comparisons and multi-model orchestration examples, see [Choosing a model](/docs/choosing-a-model) and [Latest Gemini models](/docs/latest-model#compare-models).
 
 ## Understanding thinking levels  {% id="understanding-thinking-levels" %}
 
@@ -412,7 +416,9 @@ Gemini 4 Argon is not available on the Free tier. For complete pricing tiers, se
 
 ## Other models  {% id="other-models" %}
 
+* [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
+* [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 * [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)

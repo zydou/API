@@ -58,7 +58,7 @@ that triggers compression.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const config = {
     responseModalities: [Modality.AUDIO],
     contextWindowCompression: { slidingWindow: {} }
@@ -134,7 +134,7 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
@@ -240,7 +240,7 @@ connection will be terminated as ABORTED.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const turns = await handleTurn();
   
   for (const turn of turns) {
@@ -270,7 +270,7 @@ message that signals that the model finished generating the response.
   {% /tab %}
 
   {% tab label="JavaScript" %}
-  ```js
+  ```javascript
   const turns = await handleTurn();
   
   for (const turn of turns) {
