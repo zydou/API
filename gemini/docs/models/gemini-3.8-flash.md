@@ -149,6 +149,13 @@ page for full coverage of features and capabilities.
   {% /section %}
 
   {% section %}
+  [**Tool retrieval**](/docs/tool-retrieval)
+
+  {% badge label=Supported (Preview) type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**URL context**](/docs/url-context)
 
   {% badge type="supported" /%}

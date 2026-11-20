@@ -23,6 +23,51 @@ For a complete reference of all error codes, including HTTP status codes,
 generation blocked codes, and content error codes, see the
 [API errors](/docs/api-errors) page.
 
+## Tool retrieval errors  {% id="tool-retrieval-errors" %}
+
+Requests that use [tool retrieval](/docs/tool-retrieval) return `400` in these
+cases:
+
+*   A tool sets `defer_loading: true`, but the request has no server-side
+    `{"type": "tool_search"}` tool. Add one, or remove `defer_loading`.
+    `defer_loading` doesn't work with a client-side `tool_search`. On follow-up
+    requests, send the full `tools` array again, including `tool_search`.
+*   The `tools` array declares more than one `tool_search`. Declare exactly
+    one.
+*   A client-side `tool_search` is missing the required `name` or
+    `description` field, or a server-side `tool_search` sets `name`,
+    `description`, or `parameters`.
+*   A function sets `short_description` without `defer_loading: true`.
+*   The model doesn't support deferred loading. See
+    [supported models](/docs/tool-retrieval#supported-models).
+*   In a stateless request (`store=false`), the history is missing the
+    `tool_search_call` and `tool_search_result` steps for a deferred tool. This
+    error appears on the second call, after you send a `function_result`. Send
+    back every retrieval step unchanged, including its `signature`. See
+    [Stateless conversations](/docs/tool-retrieval#stateless).
+*   In a stateless request, a `tool_search_call` or `tool_search_result` step
+    is missing its `signature` field (`Tool call part is missing
+    thought_signature.` or `Tool response part is missing
+    thought_signature.`). Send the steps back with their `signature` values
+    unchanged.
+*   The model called a deferred function that no search loaded, and you sent
+    back its `function_result`. This usually happens when the function's name
+    appears in your system instructions or in another tool's output. Don't
+    defer tools that you mention by name. See
+    [Best practices](/docs/tool-retrieval#best-practices).
+
+For the exact error strings, see
+[Tool retrieval errors](/docs/tool-retrieval#errors).
+
+Some problems don't return an error. In a multi-turn conversation, the model
+might stop finding deferred tools, keep calling only the tools it used in
+earlier turns, call functions that the request doesn't declare, or return steps
+for internal calls with names that start with `retriever:`. In each case, check
+that every request sends the full `tools` array, including chained requests
+that use `previous_interaction_id`. The API doesn't store tool declarations
+between requests. See
+[Send the full tools array on every request](/docs/tool-retrieval#resend-tools).
+
 ## Retry strategy  {% id="retry-strategy" %}
 
 If you receive an error indicating that you should retry your request (such as a `429 RESOURCE_EXHAUSTED` or `503 UNAVAILABLE`), we recommend implementing an exponential backoff strategy. This means you wait a short time before the first retry, and then gradually increase the wait time between subsequent retries.

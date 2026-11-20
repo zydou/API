@@ -354,7 +354,7 @@ model](/docs/models#specialized-task-models).
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 
@@ -517,7 +517,7 @@ model](/docs/models#specialized-task-models).
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called.
 
@@ -559,7 +559,7 @@ model](/docs/models#specialized-task-models).
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called, matching the `tool_type` in the corresponding `ToolCall`.
 
@@ -741,7 +741,7 @@ model](/docs/models#specialized-task-models).
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 

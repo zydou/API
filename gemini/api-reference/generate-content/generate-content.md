@@ -2269,7 +2269,7 @@ guide](/docs/model-tuning) for details.
       config=types.GenerateContentConfig(
           candidate_count=1,
           stop_sequences=["x"],
-          max_output_tokens=20,
+          max_output_tokens=800,
           temperature=1.0,
       ),
   )
@@ -2290,7 +2290,7 @@ guide](/docs/model-tuning) for details.
     config: {
       candidateCount: 1,
       stopSequences: ['x'],
-      maxOutputTokens: 20,
+      maxOutputTokens: 800,
       temperature: 1.0,
     },
   });
@@ -2308,7 +2308,7 @@ guide](/docs/model-tuning) for details.
       GenerateContentConfig.builder()
           .candidateCount(1)
           .stopSequences(List.of("x"))
-          .maxOutputTokens(20)
+          .maxOutputTokens(800)
           .temperature(1.0F)
           .build();
   
@@ -2334,7 +2334,7 @@ guide](/docs/model-tuning) for details.
   
   // Create local variables for parameters.
   candidateCount := int32(1)
-  maxOutputTokens := int32(20)
+  maxOutputTokens := int32(800)
   temperature := float32(1.0)
   
   response, err := client.Models.GenerateContent(
@@ -4158,7 +4158,7 @@ the message turn.
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 
@@ -4321,7 +4321,7 @@ the message turn.
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called.
 
@@ -4363,7 +4363,7 @@ the message turn.
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called, matching the `tool_type` in the corresponding `ToolCall`.
 
@@ -4545,7 +4545,7 @@ the message turn.
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 

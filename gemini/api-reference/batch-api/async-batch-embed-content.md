@@ -414,7 +414,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 
@@ -577,7 +577,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called.
 
@@ -619,7 +619,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called, matching the `tool_type` in the corresponding `ToolCall`.
 
@@ -801,7 +801,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 
@@ -1837,7 +1837,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 
@@ -2000,7 +2000,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called.
 
@@ -2042,7 +2042,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `V1mainToolType`
+  **toolType**: {% mark %}required{% /mark %} `ToolType`
 
   The type of tool that was called, matching the `tool_type` in the corresponding `ToolCall`.
 
@@ -2224,7 +2224,7 @@ synchronized. So we name this one to be `Async` to avoid confusion.
 
   {% details %}
   {% summary %}
-  **mediaResolution**: `V1mainMediaResolution`
+  **mediaResolution**: `MediaResolution`
 
   Optional. Media resolution for the input media.
 

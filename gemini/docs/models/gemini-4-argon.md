@@ -155,6 +155,13 @@ for full coverage of features and API changes, or read [Choosing a model](/docs/
   {% /section %}
 
   {% section %}
+  [**Tool retrieval**](/docs/tool-retrieval)
+
+  {% badge label=Supported (Preview) type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**URL context**](/docs/url-context)
 
   {% badge type="supported" /%}

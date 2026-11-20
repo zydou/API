@@ -18,7 +18,7 @@ See the [Gemini Interactions API reference](/api-reference/interactions-api) for
 
   ---
 
-  * [`CreateInteraction`](/api-reference/interactions-api/create-interaction)
+  * [Creating an interaction](/api-reference/interactions-api/create-interaction)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/interactions`
 
     Creates a new interaction.
@@ -26,7 +26,7 @@ See the [Gemini Interactions API reference](/api-reference/interactions-api) for
 
   ---
 
-  * [`cancelInteractionById`](/api-reference/interactions-api/cancel-interaction-by-id)
+  * [Canceling an interaction](/api-reference/interactions-api/cancel-interaction-by-id)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/interactions/{id}/cancel`
 
     Cancels an interaction by id.
@@ -34,7 +34,7 @@ See the [Gemini Interactions API reference](/api-reference/interactions-api) for
 
   ---
 
-  * [`getInteractionById`](/api-reference/interactions-api/get-interaction-by-id)
+  * [Getting an interaction](/api-reference/interactions-api/get-interaction-by-id)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/interactions/{id}`
 
     Retrieves the full details of a single interaction based on its `Interaction.id`.
@@ -42,7 +42,7 @@ See the [Gemini Interactions API reference](/api-reference/interactions-api) for
 
   ---
 
-  * [`deleteInteraction`](/api-reference/interactions-api/delete-interaction)
+  * [Deleting an interaction](/api-reference/interactions-api/delete-interaction)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/interactions/{id}`
 
     Deletes the interaction by id.
@@ -59,7 +59,7 @@ See the [Gemini Agents API reference](/api-reference/agents) for request and res
 
   ---
 
-  * [`CreateAgent`](/api-reference/agents/create-agent)
+  * [Creating an agent](/api-reference/agents/create-agent)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/agents`
 
     Creates a new Agent (Typed version for SDK).
@@ -67,7 +67,7 @@ See the [Gemini Agents API reference](/api-reference/agents) for request and res
 
   ---
 
-  * [`ListAgents`](/api-reference/agents/list-agents)
+  * [Listing agents](/api-reference/agents/list-agents)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents`
 
     Lists all Agents.
@@ -75,7 +75,7 @@ See the [Gemini Agents API reference](/api-reference/agents) for request and res
 
   ---
 
-  * [`GetAgent`](/api-reference/agents/get-agent)
+  * [Getting an agent](/api-reference/agents/get-agent)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/{agentsId}`
 
     Gets a specific Agent.
@@ -83,7 +83,7 @@ See the [Gemini Agents API reference](/api-reference/agents) for request and res
 
   ---
 
-  * [`DeleteAgent`](/api-reference/agents/delete-agent)
+  * [Deleting an agent](/api-reference/agents/delete-agent)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/agents/{agentsId}`
 
     Deletes an Agent.
@@ -100,7 +100,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`CreateWebhook`](/api-reference/webhooks/create-webhook)
+  * [Creating a webhook](/api-reference/webhooks/create-webhook)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/webhooks`
 
     Creates a new Webhook.
@@ -108,7 +108,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`PingWebhook`](/api-reference/webhooks/ping-webhook)
+  * [Pinging a webhook](/api-reference/webhooks/ping-webhook)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/webhooks/{id}:ping`
 
     Sends a ping event to a Webhook.
@@ -116,7 +116,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`RotateSigningSecret`](/api-reference/webhooks/rotate-signing-secret)
+  * [Rotating a webhook signing secret](/api-reference/webhooks/rotate-signing-secret)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/webhooks/{id}:rotateSigningSecret`
 
     Generates a new signing secret for a Webhook.
@@ -124,7 +124,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`ListWebhooks`](/api-reference/webhooks/list-webhooks)
+  * [Listing webhooks](/api-reference/webhooks/list-webhooks)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/webhooks`
 
     Lists all Webhooks.
@@ -132,7 +132,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`GetWebhook`](/api-reference/webhooks/get-webhook)
+  * [Getting a webhook](/api-reference/webhooks/get-webhook)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/webhooks/{id}`
 
     Gets a specific Webhook.
@@ -140,7 +140,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`UpdateWebhook`](/api-reference/webhooks/update-webhook)
+  * [Updating a webhook](/api-reference/webhooks/update-webhook)
   *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/webhooks/{id}`
 
     Updates an existing Webhook.
@@ -148,7 +148,7 @@ See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and
 
   ---
 
-  * [`DeleteWebhook`](/api-reference/webhooks/delete-webhook)
+  * [Deleting a webhook](/api-reference/webhooks/delete-webhook)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/webhooks/{id}`
 
     Deletes a Webhook.
@@ -165,7 +165,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`CreateTrigger`](/api-reference/triggers/create-trigger)
+  * [Creating a trigger](/api-reference/triggers/create-trigger)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/triggers`
 
     Creates a new trigger that will invoke the specified agent on the given cron schedule.
@@ -173,7 +173,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`RunTrigger`](/api-reference/triggers/run-trigger)
+  * [Running a trigger](/api-reference/triggers/run-trigger)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/triggers/{triggerId}/executions`
 
     Runs a trigger immediately.
@@ -181,7 +181,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`ListTriggers`](/api-reference/triggers/list-triggers)
+  * [Listing triggers](/api-reference/triggers/list-triggers)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers`
 
     Lists triggers for a project.
@@ -189,7 +189,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`GetTrigger`](/api-reference/triggers/get-trigger)
+  * [Getting a trigger](/api-reference/triggers/get-trigger)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers/{id}`
 
     Gets details of a single trigger.
@@ -197,7 +197,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`ListTriggerExecutions`](/api-reference/triggers/list-trigger-executions)
+  * [Listing trigger executions](/api-reference/triggers/list-trigger-executions)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers/{triggerId}/executions`
 
     Lists executions for a trigger.
@@ -205,7 +205,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`UpdateTrigger`](/api-reference/triggers/update-trigger)
+  * [Updating a trigger](/api-reference/triggers/update-trigger)
   *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/triggers/{id}`
 
     Updates a trigger.
@@ -213,7 +213,7 @@ See the [Gemini Triggers API reference](/api-reference/triggers) for request and
 
   ---
 
-  * [`DeleteTrigger`](/api-reference/triggers/delete-trigger)
+  * [Deleting a trigger](/api-reference/triggers/delete-trigger)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/triggers/{id}`
 
     Deletes a trigger.
@@ -230,7 +230,7 @@ See the [Gemini Environments API reference](/api-reference/environments) for req
 
   ---
 
-  * [`CreateEnvironment`](/api-reference/environments/create-environment)
+  * [Creating an environment](/api-reference/environments/create-environment)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/environments`
 
     Creates an environment.
@@ -238,7 +238,7 @@ See the [Gemini Environments API reference](/api-reference/environments) for req
 
   ---
 
-  * [`ListEnvironments`](/api-reference/environments/list-environments)
+  * [Listing environments](/api-reference/environments/list-environments)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments`
 
     Lists environments.
@@ -246,7 +246,7 @@ See the [Gemini Environments API reference](/api-reference/environments) for req
 
   ---
 
-  * [`GetEnvironmentFiles`](/api-reference/environments/get-environment-files)
+  * [Getting environment files](/api-reference/environments/get-environment-files)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments/{environment}/files/{path}`
 
     Retrieves file metadata or directory contents from an environment's snapshot.
@@ -254,7 +254,7 @@ See the [Gemini Environments API reference](/api-reference/environments) for req
 
   ---
 
-  * [`GetEnvironment`](/api-reference/environments/get-environment)
+  * [Getting an environment](/api-reference/environments/get-environment)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments/{id}`
 
     Gets an environment.
@@ -262,7 +262,7 @@ See the [Gemini Environments API reference](/api-reference/environments) for req
 
   ---
 
-  * [`StartEnvironmentFileUpload`](/api-reference/environments/start-environment-file-upload)
+  * [Uploading an environment file](/api-reference/environments/start-environment-file-upload)
   *     {% mark class="http-put" %}{% icon name="north_east" /%}`PUT`{% /mark %} `/upload/v1beta/environments/{environment}/files/{path}`
 
     Starts a resumable upload session for a file in an environment workspace.
@@ -270,7 +270,7 @@ See the [Gemini Environments API reference](/api-reference/environments) for req
 
   ---
 
-  * [`DeleteEnvironment`](/api-reference/environments/delete-environment)
+  * [Deleting an environment](/api-reference/environments/delete-environment)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/environments/{id}`
 
     Deletes an environment.
@@ -287,7 +287,7 @@ See the [Gemini Voices API reference](/api-reference/voices) for request and res
 
   ---
 
-  * [`CreateVoice`](/api-reference/voices/create-voice)
+  * [Creating a voice](/api-reference/voices/create-voice)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/voices`
 
     Creates a custom voice from a natural-language prompt (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings (`VOICE_TYPE_REPLICATED`).
@@ -295,7 +295,7 @@ See the [Gemini Voices API reference](/api-reference/voices) for request and res
 
   ---
 
-  * [`ListVoices`](/api-reference/voices/list-voices)
+  * [Listing voices](/api-reference/voices/list-voices)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/voices`
 
     Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.
@@ -303,7 +303,7 @@ See the [Gemini Voices API reference](/api-reference/voices) for request and res
 
   ---
 
-  * [`GetVoice`](/api-reference/voices/get-voice)
+  * [Getting a voice](/api-reference/voices/get-voice)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/voices/{voicesId}`
 
     Gets a custom stored voice (`store = true`) by resource name.
@@ -311,7 +311,7 @@ See the [Gemini Voices API reference](/api-reference/voices) for request and res
 
   ---
 
-  * [`DeleteVoice`](/api-reference/voices/delete-voice)
+  * [Deleting a voice](/api-reference/voices/delete-voice)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/voices/{voicesId}`
 
     Deletes a custom stored voice (`store = true`) by resource name.
@@ -328,7 +328,7 @@ See the [Gemini Credentials API reference](/api-reference/credentials) for reque
 
   ---
 
-  * [`CreateCredential`](/api-reference/credentials/create-credential)
+  * [Creating a credential](/api-reference/credentials/create-credential)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/credentials`
 
     Creates a new credential.
@@ -336,7 +336,7 @@ See the [Gemini Credentials API reference](/api-reference/credentials) for reque
 
   ---
 
-  * [`ListCredentials`](/api-reference/credentials/list-credentials)
+  * [Listing credentials](/api-reference/credentials/list-credentials)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/credentials`
 
     Lists credentials.
@@ -344,7 +344,7 @@ See the [Gemini Credentials API reference](/api-reference/credentials) for reque
 
   ---
 
-  * [`GetCredential`](/api-reference/credentials/get-credential)
+  * [Getting a credential](/api-reference/credentials/get-credential)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/credentials/{id}`
 
     Gets a credential by ID.
@@ -352,7 +352,7 @@ See the [Gemini Credentials API reference](/api-reference/credentials) for reque
 
   ---
 
-  * [`UpdateCredential`](/api-reference/credentials/update-credential)
+  * [Updating a credential](/api-reference/credentials/update-credential)
   *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/credentials/{id}`
 
     Updates a credential.
@@ -360,7 +360,7 @@ See the [Gemini Credentials API reference](/api-reference/credentials) for reque
 
   ---
 
-  * [`DeleteCredential`](/api-reference/credentials/delete-credential)
+  * [Deleting a credential](/api-reference/credentials/delete-credential)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/credentials/{id}`
 
     Deletes a credential.
@@ -377,7 +377,7 @@ See the [Gemini Decisions API reference](/api-reference/decisions) for request a
 
   ---
 
-  * [`CreateDecision`](/api-reference/decisions/create-decision)
+  * [Creating a decision](/api-reference/decisions/create-decision)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/decisions`
 
     Evaluates a batch of structured decision questions against a shared input.
@@ -394,7 +394,7 @@ See the [Generating content reference](/api-reference/generate-content) for requ
 
   ---
 
-  * [`GenerateContent`](/api-reference/generate-content/generate-content)
+  * [Generating content](/api-reference/generate-content/generate-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:generateContent`
 
     Generates a model response given an input `GenerateContentRequest`.
@@ -402,7 +402,7 @@ See the [Generating content reference](/api-reference/generate-content) for requ
 
   ---
 
-  * [`StreamGenerateContent`](/api-reference/generate-content/stream-generate-content)
+  * [Streaming generated content](/api-reference/generate-content/stream-generate-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:streamGenerateContent`
 
     Generates a [streamed response](/docs/text-generation#streaming-responses) from the model given an input `GenerateContentRequest`.
@@ -410,7 +410,7 @@ See the [Generating content reference](/api-reference/generate-content) for requ
 
   ---
 
-  * [`CreateToken`](/api-reference/generate-content/create-token)
+  * [Creating an ephemeral auth token](/api-reference/generate-content/create-token)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/auth_tokens`
 
     Creates a token that can be used to constrain the behavior of a BidiGenerateContent session.
@@ -427,7 +427,7 @@ See the [Models reference](/api-reference/models) for request and response detai
 
   ---
 
-  * [`GetModel`](/api-reference/models/get-model)
+  * [Getting a model](/api-reference/models/get-model)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/models/{model}`
 
     Gets information about a specific `Model` such as its version number, token limits, [parameters](/docs/prompting-strategies#model-parameters) and other metadata.
@@ -435,7 +435,7 @@ See the [Models reference](/api-reference/models) for request and response detai
 
   ---
 
-  * [`ListModels`](/api-reference/models/list-models)
+  * [Listing models](/api-reference/models/list-models)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/models`
 
     Lists the [`Model`s](/docs/models) available through the Gemini API.
@@ -452,7 +452,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`BatchGenerateContent`](/api-reference/batch-api/batch-generate-content)
+  * [Creating a content generation batch](/api-reference/batch-api/batch-generate-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:batchGenerateContent`
 
     Enqueues a batch of `GenerateContent` requests for batch processing.
@@ -460,7 +460,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`AsyncBatchEmbedContent`](/api-reference/batch-api/async-batch-embed-content)
+  * [Creating an embedding batch](/api-reference/batch-api/async-batch-embed-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:asyncBatchEmbedContent`
 
     Enqueues a batch of `EmbedContent` requests for batch processing.
@@ -468,7 +468,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`GetBatch`](/api-reference/batch-api/get-batch)
+  * [Getting a batch](/api-reference/batch-api/get-batch)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/batches/{generateContentBatch}`
 
     Gets the latest state of a long-running operation.
@@ -476,7 +476,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`ListBatches`](/api-reference/batch-api/list-batches)
+  * [Listing batches](/api-reference/batch-api/list-batches)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/batches`
 
     Lists operations that match the specified filter in the request.
@@ -484,7 +484,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`CancelBatch`](/api-reference/batch-api/cancel-batch)
+  * [Cancelling a batch](/api-reference/batch-api/cancel-batch)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/batches/{generateContentBatch}:cancel`
 
     Starts asynchronous cancellation on a long-running operation.
@@ -492,7 +492,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`DeleteBatch`](/api-reference/batch-api/delete-batch)
+  * [Deleting a batch](/api-reference/batch-api/delete-batch)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/batches/{generateContentBatch}`
 
     Deletes a long-running operation.
@@ -500,7 +500,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`UpdateGenerateContentBatch`](/api-reference/batch-api/update-generate-content-batch)
+  * [Updating a content generation batch](/api-reference/batch-api/update-generate-content-batch)
   *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/batches/{generateContentBatch}:updateGenerateContentBatch`
 
     Updates a batch of GenerateContent requests for batch processing.
@@ -508,7 +508,7 @@ See the [Batch API reference](/api-reference/batch-api) for request and response
 
   ---
 
-  * [`UpdateEmbedContentBatch`](/api-reference/batch-api/update-embed-content-batch)
+  * [Updating an embedding batch](/api-reference/batch-api/update-embed-content-batch)
   *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/batches/{generateContentBatch}:updateEmbedContentBatch`
 
     Updates a batch of EmbedContent requests for batch processing.
@@ -525,7 +525,7 @@ See the [Using files reference](/api-reference/files) for request and response d
 
   ---
 
-  * [`GetFile`](/api-reference/files/get-file)
+  * [Getting a file](/api-reference/files/get-file)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/files/{file}`
 
     Gets the metadata for the given `File`.
@@ -533,7 +533,7 @@ See the [Using files reference](/api-reference/files) for request and response d
 
   ---
 
-  * [`ListFiles`](/api-reference/files/list-files)
+  * [Listing files](/api-reference/files/list-files)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/files`
 
     Lists the metadata for `File`s owned by the requesting project.
@@ -541,7 +541,7 @@ See the [Using files reference](/api-reference/files) for request and response d
 
   ---
 
-  * [`DeleteFile`](/api-reference/files/delete-file)
+  * [Deleting a file](/api-reference/files/delete-file)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/files/{file}`
 
     Deletes the `File`.
@@ -549,7 +549,7 @@ See the [Using files reference](/api-reference/files) for request and response d
 
   ---
 
-  * [`RegisterFiles`](/api-reference/files/register-files)
+  * [Registering files](/api-reference/files/register-files)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/files:register`
 
     Registers a Google Cloud Storage files with FileService.
@@ -557,7 +557,7 @@ See the [Using files reference](/api-reference/files) for request and response d
 
   ---
 
-  * [`CreateFile`](/api-reference/files/create-file)
+  * [Creating a file](/api-reference/files/create-file)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/files`
 
     Creates a `File`.
@@ -574,7 +574,7 @@ See the [Counting tokens reference](/api-reference/tokens) for request and respo
 
   ---
 
-  * [`CountTokens`](/api-reference/tokens/count-tokens)
+  * [Counting tokens](/api-reference/tokens/count-tokens)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:countTokens`
 
     Runs a model's tokenizer on input `Content` and returns the token count.
@@ -591,7 +591,7 @@ See the [Caching reference](/api-reference/caching) for request and response det
 
   ---
 
-  * [`CreateCachedContent`](/api-reference/caching/create-cached-content)
+  * [Creating cached content](/api-reference/caching/create-cached-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/cachedContents`
 
     Creates CachedContent resource.
@@ -599,7 +599,7 @@ See the [Caching reference](/api-reference/caching) for request and response det
 
   ---
 
-  * [`ListCachedContents`](/api-reference/caching/list-cached-contents)
+  * [Listing cached content](/api-reference/caching/list-cached-contents)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/cachedContents`
 
     Lists CachedContents.
@@ -607,7 +607,7 @@ See the [Caching reference](/api-reference/caching) for request and response det
 
   ---
 
-  * [`GetCachedContent`](/api-reference/caching/get-cached-content)
+  * [Getting cached content](/api-reference/caching/get-cached-content)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/cachedContents/{id}`
 
     Reads CachedContent resource.
@@ -615,7 +615,7 @@ See the [Caching reference](/api-reference/caching) for request and response det
 
   ---
 
-  * [`UpdateCachedContent`](/api-reference/caching/update-cached-content)
+  * [Updating cached content](/api-reference/caching/update-cached-content)
   *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/cachedContents/{id}`
 
     Updates CachedContent resource (only expiration is updatable).
@@ -623,7 +623,7 @@ See the [Caching reference](/api-reference/caching) for request and response det
 
   ---
 
-  * [`DeleteCachedContent`](/api-reference/caching/delete-cached-content)
+  * [Deleting cached content](/api-reference/caching/delete-cached-content)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/cachedContents/{id}`
 
     Deletes CachedContent resource.
@@ -640,7 +640,7 @@ See the [Embeddings reference](/api-reference/embeddings) for request and respon
 
   ---
 
-  * [`EmbedContent`](/api-reference/embeddings/embed-content)
+  * [Embedding content](/api-reference/embeddings/embed-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:embedContent`
 
     Generates a text embedding vector from the input `Content` using the specified [Gemini Embedding model](/docs/models#specialized-task-models).
@@ -648,7 +648,7 @@ See the [Embeddings reference](/api-reference/embeddings) for request and respon
 
   ---
 
-  * [`BatchEmbedContents`](/api-reference/embeddings/batch-embed-contents)
+  * [Embedding a batch of contents](/api-reference/embeddings/batch-embed-contents)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:batchEmbedContents`
 
     Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
@@ -656,7 +656,7 @@ See the [Embeddings reference](/api-reference/embeddings) for request and respon
 
   ---
 
-  * [`AsyncBatchEmbedContent`](/api-reference/embeddings/async-batch-embed-content)
+  * [Creating an embedding batch](/api-reference/embeddings/async-batch-embed-content)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:asyncBatchEmbedContent`
 
     Enqueues a batch of `EmbedContent` requests for batch processing.
@@ -673,7 +673,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`CreateFileSearchStore`](/api-reference/file-search/file-search-stores/create-file-search-store)
+  * [Creating a file search store](/api-reference/file-search/file-search-stores/create-file-search-store)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores`
 
     Creates an empty `FileSearchStore`.
@@ -681,7 +681,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`DeleteFileSearchStore`](/api-reference/file-search/file-search-stores/delete-file-search-store)
+  * [Deleting a file search store](/api-reference/file-search/file-search-stores/delete-file-search-store)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}`
 
     Deletes a `FileSearchStore`.
@@ -689,7 +689,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`GetFileSearchStore`](/api-reference/file-search/file-search-stores/get-file-search-store)
+  * [Getting a file search store](/api-reference/file-search/file-search-stores/get-file-search-store)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}`
 
     Gets information about a specific `FileSearchStore`.
@@ -697,7 +697,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`ListFileSearchStores`](/api-reference/file-search/file-search-stores/list-file-search-stores)
+  * [Listing file search stores](/api-reference/file-search/file-search-stores/list-file-search-stores)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores`
 
     Lists all `FileSearchStores` owned by the user.
@@ -705,7 +705,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`ImportFile`](/api-reference/file-search/file-search-stores/import-file)
+  * [Importing a file](/api-reference/file-search/file-search-stores/import-file)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}:importFile`
 
     Imports a `File` from File Service to a `FileSearchStore`.
@@ -713,7 +713,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`GetFileSearchStoreOperation`](/api-reference/file-search/file-search-stores/get-file-search-store-operation)
+  * [Getting an operation](/api-reference/file-search/file-search-stores/get-file-search-store-operation)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}`
 
     Gets the latest state of a long-running operation.
@@ -721,7 +721,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`GetFileSearchStoreUploadOperation`](/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation)
+  * [Getting an upload operation](/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStoresId}/upload/operations/{operationsId}`
 
     Gets the latest state of a long-running operation.
@@ -729,7 +729,7 @@ See the [File Search Stores reference](/api-reference/file-search/file-search-st
 
   ---
 
-  * [`UploadToFileSearchStore`](/api-reference/file-search/file-search-stores/upload-to-file-search-store)
+  * [Uploading to a file search store](/api-reference/file-search/file-search-stores/upload-to-file-search-store)
   *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
 
     Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.
@@ -746,7 +746,7 @@ See the [Documents reference](/api-reference/file-search/documents) for request 
 
   ---
 
-  * [`DeleteDocument`](/api-reference/file-search/documents/delete-document)
+  * [Deleting a document](/api-reference/file-search/documents/delete-document)
   *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
 
     Deletes a `Document`.
@@ -754,7 +754,7 @@ See the [Documents reference](/api-reference/file-search/documents) for request 
 
   ---
 
-  * [`GetDocument`](/api-reference/file-search/documents/get-document)
+  * [Getting a document](/api-reference/file-search/documents/get-document)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
 
     Gets information about a specific `Document`.
@@ -762,7 +762,7 @@ See the [Documents reference](/api-reference/file-search/documents) for request 
 
   ---
 
-  * [`ListDocuments`](/api-reference/file-search/documents/list-documents)
+  * [Listing documents](/api-reference/file-search/documents/list-documents)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/documents`
 
     Lists all `Document`s in a `Corpus`.

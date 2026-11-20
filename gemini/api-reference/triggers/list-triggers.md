@@ -491,6 +491,14 @@ A trigger configuration that is scheduled to run an agent.
 
   The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
 
+  **defer_loading**: `boolean`
+
+  If true, the function's loading is deferred.
+
+  **short_description**: `string`
+
+  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+
   {% /details %}
 
   {% details %}
@@ -600,6 +608,51 @@ A trigger configuration that is scheduled to run an agent.
   **tools**: `string array`
 
   The names of the allowed tools.
+
+  {% /details %}
+
+  **defer_loading**: `boolean`
+
+  If true, loading of tools on this MCP server is deferred.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ToolSearch**
+
+  {% /summary %}
+
+  A tool that allows the model to dynamically search for and load tools into the model’s context on demand. This allows clients to avoid loading all tool definitions up front and may help reduce overall token usage and cost.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `tool_search`
+
+  **name**: `string`
+
+  The name of the function. To be set only for client-side execution.
+
+  **description**: `string`
+
+  A description of the function. To be set only for client-side execution.
+
+  **parameters**: `object`
+
+  The JSON Schema for the function's parameters. To be set only for client-side execution.
+
+  {% details %}
+  {% summary %}
+  **execution**: `string enum`
+
+  The execution mode of the tool search.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `server`: Server-side execution mode. Default.
+  - `client`: Client-side execution mode.
 
   {% /details %}
 

@@ -472,6 +472,108 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
 
   {% /tab %}
 
+  {% tab label="Interactive worlds" %}
+  {% two-column-layout class="capability-panel" %}
+  {% left-column %}
+  {% tabs %}
+  {% tab filename="world_gen.py" label="Python" %}
+  ```python
+  import asyncio
+  from google import genai
+  
+  
+  async def main():
+      client = genai.Client(http_options={"api_version": "v1beta"})
+      interaction = await client.aio.interactions.create(
+          model="genie-4", api_version="v1beta"
+      )
+      async with client.aio.interactions.connect(
+          interaction.id, api_version="v1beta"
+      ) as session:
+          await session.send(
+              {
+                  "event_type": "world_setup",
+                  "world_prompt": {
+                      "text": "First-person POV on a cobblestone bridge inside a living oil painting at twilight. Audio: Water lapping against stone, leaves rustling.",
+                  },
+              }
+          )
+          frames = 0
+          async for event in session.receive():
+              if event.event_type == "step.delta" and getattr(event.delta, "type", None) == "video":
+                  frames += 1
+                  if frames == 1:
+                      await session.send(
+                          {"event_type": "user_action", "action": "key_down", "input": "key_w"}
+                      )
+                  elif frames == 72:
+                      await session.complete()
+              elif event.event_type == "interaction.completed":
+                  break
+  
+  
+  asyncio.run(main())
+  ```
+
+  {% /tab %}
+
+  {% tab filename="world_gen.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  // Connect in browser using an interaction-scoped authToken from your server
+  const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+  const session = await clientAi.interactions.connect(interactionId, {
+    transport: "webrtc",
+    api_version: "v1beta",
+  });
+  
+  session.transport.setVideoElement(document.querySelector("#world-video"));
+  
+  await session.send({
+    event_type: "world_setup",
+    world_prompt: {
+      text: "First-person POV on a cobblestone bridge inside a living oil painting at twilight. Audio: Water lapping against stone, leaves rustling.",
+    },
+  });
+  
+  await session.send({
+    event_type: "user_action",
+    action: "key_down",
+    input: "key_w",
+  });
+  // Call await session.complete() when the user exits to stop billing
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /left-column %}
+
+  {% right-column class="capability-details" %}
+### Interactive world generation
+
+  Stream steerable `24 fps` `16:9` worlds with synchronized `48 kHz` stereo audio
+        over WebRTC and WebSockets using Genie 4 on the Interactions API.
+
+  {% section class="capability-highlights" %}
+  *   {% icon name="check" /%} **Real-time keyboard & camera control** (`WASD` and
+      arrow keys)
+  *   {% icon name="check" /%} **Live natural-language world shifts** and spoken
+      dialogue
+  *   {% icon name="check" /%} **Text and 16:9 reference image** world seeding
+
+  {% /section %}
+
+  {% button href="/docs/genie" tooltip="Read Genie 4 interactive world generation docs" variant="ais" %}Read docs{% /button %}
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+  {% /tab %}
+
   {% tab label="Decisions" %}
   {% two-column-layout class="capability-panel" %}
   {% left-column %}

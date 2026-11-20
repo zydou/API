@@ -60,6 +60,12 @@ Overview](/docs/agents).
   * [File Search](/docs/file-search)
   * Index and search your own documents to enable Retrieval Augmented Generation (RAG).
   * Searching technical manuals, question answering over proprietary data.
+
+  ---
+
+  * [Tool Retrieval (Preview)](/docs/tool-retrieval)
+  * Let the model search your tool library and load only the schemas it needs.
+  * Agents with dozens of functions, or several connected MCP servers.
 {% /table %}
 
 See the [Pricing page](/docs/pricing#pricing-for-tools) for details

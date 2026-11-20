@@ -818,6 +818,22 @@ and **Deprecated agents** sections.
   * `gemini-omni-1.2-flash`
 {% /table %}
 
+## Genie models  {% id="genie-models" %}
+
+{% table %}
+  * Model
+  * Release date
+  * Shutdown date
+  * Recommended replacement
+
+  ---
+
+  * [`genie-4`](/docs/models/genie-4)
+  * November 19, 2026
+  * No shutdown date announced
+  * 
+{% /table %}
+
 ## Lyria models  {% id="lyria-models" %}
 
 {% table %}

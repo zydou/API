@@ -2833,6 +2833,18 @@ A tool that can be used by the model.
 
   The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
 
+  {% hr /%}
+
+  **defer_loading**: `boolean`
+
+  If true, the function's loading is deferred.
+
+  {% hr /%}
+
+  **short_description**: `string`
+
+  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+
   {% /section %}
 
   {% /left-column %}
@@ -3464,6 +3476,12 @@ A tool that can be used by the model.
 
   {% /details %}
 
+  {% hr /%}
+
+  **defer_loading**: `boolean`
+
+  If true, loading of tools on this MCP server is deferred.
+
   {% /section %}
 
   {% /left-column %}
@@ -3621,6 +3639,60 @@ A tool that can be used by the model.
   {% /right-column %}
 
   {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **ToolSearch**
+
+  {% /summary %}
+
+  A tool that allows the model to dynamically search for and load tools into
+  the model’s context on demand. This allows clients to avoid loading all tool
+  definitions up front and may help reduce overall token usage and cost.
+
+  {% section class="api-ref-property-list" %}
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `tool_search`
+
+  {% hr /%}
+
+  **name**: `string`
+
+  The name of the function. To be set only for client-side execution.
+
+  {% hr /%}
+
+  **description**: `string`
+
+  A description of the function. To be set only for client-side execution.
+
+  {% hr /%}
+
+  **parameters**: `object`
+
+  The JSON Schema for the function's parameters. To be set only for client-side execution.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **execution**: `string enum`
+
+  The execution mode of the tool search.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `server`: Server-side execution mode. Default.
+  - `client`: Client-side execution mode.
+
+  {% /details %}
+
+  {% /section %}
 
 {% /details %}
 
@@ -5243,6 +5315,116 @@ A step in the interaction.
   {% /right-column %}
 
   {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **ToolSearchCallStep**
+
+  {% /summary %}
+
+  Tool search call step.
+
+  {% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **arguments**: {% mark %}required{% /mark %} `ToolSearchCallStepArguments`
+
+  The arguments for tool search.
+
+  {% /summary %}
+
+  **function_names**: `string array`
+
+  List of function names to load explicitly.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **id**: {% mark %}required{% /mark %} `string`
+
+  A unique ID for this specific tool call.
+
+  {% hr /%}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `tool_search_call`
+
+  {% hr /%}
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /section %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  **ToolSearchResultStep**
+
+  {% /summary %}
+
+  Tool search result step.
+
+  {% section class="api-ref-property-list" %}
+  **call_id**: {% mark %}required{% /mark %} `string`
+
+  ID to match the ID from the function call block.
+
+  {% hr /%}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `tool_search_result`
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **result**: `Function array`
+
+  The retrieved function definitions.
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `function`
+
+  **name**: `string`
+
+  The name of the function.
+
+  **description**: `string`
+
+  A description of the function.
+
+  **parameters**: `object`
+
+  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
+
+  **defer_loading**: `boolean`
+
+  If true, the function's loading is deferred.
+
+  **short_description**: `string`
+
+  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **signature**: `string`
+
+  A signature hash for backend validation.
+
+  {% /section %}
 
 {% /details %}
 

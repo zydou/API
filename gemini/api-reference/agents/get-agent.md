@@ -430,6 +430,14 @@ Gets a specific Agent.
 
   The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
 
+  **defer_loading**: `boolean`
+
+  If true, the function's loading is deferred.
+
+  **short_description**: `string`
+
+  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+
   {% /details %}
 
   {% details %}
@@ -515,6 +523,10 @@ Gets a specific Agent.
   The names of the allowed tools.
 
   {% /details %}
+
+  **defer_loading**: `boolean`
+
+  If true, loading of tools on this MCP server is deferred.
 
   {% /details %}
 
