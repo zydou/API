@@ -150,6 +150,7 @@ The Interaction resource.
   - `gemini-4-argon`: Gemini 4 Argon - Our new frontier model, built to solve the hardest problems with depth and precision across real-world software engineering and knowledge work.
   - `gemini-4-carbon`: Gemini 4 Carbon - Our most capable reasoning model, built for sustained agentic coding, multimodal knowledge work, scientific discovery, and cybersecurity defense.
   - `gemini-4-hydrogen`: Gemini 4 Hydrogen - A model with frontier-level intelligence, built for fast, dependable execution across coding, agentic workflows, and multimodal knowledge work.
+  - `gemini-4-neon`: Gemini 4 Neon - Frontier-level intelligence with fast end-to-end task completion across complex software engineering, analytical, and science workflows.
   - `gemini-3.8-flash-tts`: Gemini 3.8 Flash TTS - Flagship TTS model for Voice Design and dual-speaker screenplay control. Prompt custom vocal personas, direct line-by-line delivery, and add vocal bursts.
   - `gemini-3.8-flash-lite-tts`: Gemini 3.8 Flash Lite TTS - High-speed and cost-efficient, ideal for rapid dubbing, media localization, and high-throughput voice agents. Direct replacement for gemini-3.1-flash-tts-preview.
   - `gemini-3.5-transcribe`: Gemini 3.5 Transcribe - Low-latency speech-to-text model with utterance-based language detection, speaker diarization, word-level timestamps, and custom vocabulary biasing.
@@ -435,6 +436,22 @@ The Interaction resource.
   **speaker**: `string`
 
   The speaker's name, it should match the speaker name given in the prompt.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **text_normalization**: `string enum`
+
+  Controls text normalization before speech synthesis.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `auto`: Automatically determines whether to apply text normalization based on the model and speech mode.
+  - `enabled`: Enables text normalization for numbers, currencies, dates, and units.
+  - `disabled`: Disables text normalization for pre-normalized or phonetic inputs.
 
   {% /details %}
 
@@ -863,7 +880,7 @@ The Interaction resource.
 
   **environment_id**: `string`
 
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one.
+  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
   {% details %}
   {% summary %}
@@ -1056,7 +1073,7 @@ The Interaction resource.
 
   **continuation_token**: `string`
 
-  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
 
   {% hr /%}
 
@@ -1256,7 +1273,7 @@ The content of the response.
 
 {% details %}
   {% summary %}
-  **AudioContent**
+  **[AudioContent](/api-reference/interactions-api#Resource:AudioContent)**
 
   {% /summary %}
 
@@ -1392,7 +1409,7 @@ The content of the response.
 
 {% details %}
   {% summary %}
-  **DocumentContent**
+  **[DocumentContent](/api-reference/interactions-api#Resource:DocumentContent)**
 
   {% /summary %}
 
@@ -1942,7 +1959,7 @@ The content of the response.
 
 {% details %}
   {% summary %}
-  **VideoContent**
+  **[VideoContent](/api-reference/interactions-api#Resource:VideoContent)**
 
   {% /summary %}
 
@@ -2661,7 +2678,7 @@ A tool that can be used by the model.
 
 {% details %}
   {% summary %}
-  **Function**
+  **[Function](/api-reference/interactions-api#Resource:Function)**
 
   {% /summary %}
 
@@ -4043,7 +4060,7 @@ A tool that can be used by the model.
 
   **continuation_token**: `string`
 
-  Opaque token to resume a long decode. Output: set when status is INCOMPLETE and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+  Opaque token to resume a long decode. Output: set when status is INCOMPLETE and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
 
   **agent**: `string`
 
@@ -4367,7 +4384,7 @@ A tool that can be used by the model.
 
   **continuation_token**: `string`
 
-  Opaque token to resume a long decode. Output: set when status is INCOMPLETE and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+  Opaque token to resume a long decode. Output: set when status is INCOMPLETE and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
 
   **agent**: `string`
 
@@ -4922,7 +4939,7 @@ A tool that can be used by the model.
 
   {% details %}
   {% summary %}
-  **result**: {% mark %}required{% /mark %} `(`[`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent)`) array` or `object` or `string`
+  **result**: {% mark %}required{% /mark %} ([`AudioContent`](/api-reference/interactions-api#Resource:AudioContent) or [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent) or [`Function`](/api-reference/interactions-api#Resource:Function) or [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent) or [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent)) `array` or `object` or `string`
 
   {% /summary %}
 
@@ -4930,11 +4947,11 @@ A tool that can be used by the model.
 
   {% details %}
   {% summary %}
-  **([ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent)) array**
+  **([AudioContent](/api-reference/interactions-api#Resource:AudioContent) or [DocumentContent](/api-reference/interactions-api#Resource:DocumentContent) or [Function](/api-reference/interactions-api#Resource:Function) or [ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent) or [VideoContent](/api-reference/interactions-api#Resource:VideoContent)) array**
 
   {% /summary %}
 
-  A list where each item is one of: [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent).
+  A list where each item is one of: [`AudioContent`](/api-reference/interactions-api#Resource:AudioContent), [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent), [`Function`](/api-reference/interactions-api#Resource:Function), [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent), [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent).
 
   {% /details %}
 
@@ -5200,7 +5217,7 @@ A tool that can be used by the model.
 
   {% details %}
   {% summary %}
-  **result**: {% mark %}required{% /mark %} `(`[`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent)`) array` or `object` or `string`
+  **result**: {% mark %}required{% /mark %} ([`AudioContent`](/api-reference/interactions-api#Resource:AudioContent) or [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent) or [`Function`](/api-reference/interactions-api#Resource:Function) or [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent) or [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent)) `array` or `object` or `string`
 
   {% /summary %}
 
@@ -5208,11 +5225,11 @@ A tool that can be used by the model.
 
   {% details %}
   {% summary %}
-  **([ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent)) array**
+  **([AudioContent](/api-reference/interactions-api#Resource:AudioContent) or [DocumentContent](/api-reference/interactions-api#Resource:DocumentContent) or [Function](/api-reference/interactions-api#Resource:Function) or [ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent) or [VideoContent](/api-reference/interactions-api#Resource:VideoContent)) array**
 
   {% /summary %}
 
-  A list where each item is one of: [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent).
+  A list where each item is one of: [`AudioContent`](/api-reference/interactions-api#Resource:AudioContent), [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent), [`Function`](/api-reference/interactions-api#Resource:Function), [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent), [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent).
 
   {% /details %}
 
@@ -5582,37 +5599,7 @@ A tool that can be used by the model.
 
   Value: `tool_search_result`
 
-  {% details %}
-  {% summary %}
-  **result**: `Function array`
-
-  {% /summary %}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `function`
-
-  **name**: `string`
-
-  The name of the function.
-
-  **description**: `string`
-
-  A description of the function.
-
-  **parameters**: `object`
-
-  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
-
-  **defer_loading**: `boolean`
-
-  If true, the function's loading is deferred.
-
-  **short_description**: `string`
-
-  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
-
-  {% /details %}
+  **result**: [`Function`](/api-reference/interactions-api#Resource:Function) `array`
 
   **signature**: `string`
 
@@ -7220,7 +7207,7 @@ A step in the interaction.
   {% section class="api-ref-property-list" %}
   {% details %}
   {% summary %}
-  **result**: {% mark %}required{% /mark %} `(`[`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent)`) array` or `object` or `string`
+  **result**: {% mark %}required{% /mark %} ([`AudioContent`](/api-reference/interactions-api#Resource:AudioContent) or [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent) or [`Function`](/api-reference/interactions-api#Resource:Function) or [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent) or [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent)) `array` or `object` or `string`
 
   The result of the tool call.
 
@@ -7230,11 +7217,11 @@ A step in the interaction.
 
   {% details %}
   {% summary %}
-  **([ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent)) array**
+  **([AudioContent](/api-reference/interactions-api#Resource:AudioContent) or [DocumentContent](/api-reference/interactions-api#Resource:DocumentContent) or [Function](/api-reference/interactions-api#Resource:Function) or [ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent) or [VideoContent](/api-reference/interactions-api#Resource:VideoContent)) array**
 
   {% /summary %}
 
-  A list where each item is one of: [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent).
+  A list where each item is one of: [`AudioContent`](/api-reference/interactions-api#Resource:AudioContent), [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent), [`Function`](/api-reference/interactions-api#Resource:Function), [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent), [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent).
 
   {% /details %}
 
@@ -7717,7 +7704,7 @@ A step in the interaction.
   {% section class="api-ref-property-list" %}
   {% details %}
   {% summary %}
-  **result**: {% mark %}required{% /mark %} `(`[`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent)`) array` or `object` or `string`
+  **result**: {% mark %}required{% /mark %} ([`AudioContent`](/api-reference/interactions-api#Resource:AudioContent) or [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent) or [`Function`](/api-reference/interactions-api#Resource:Function) or [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent) or [`TextContent`](/api-reference/interactions-api#Resource:TextContent) or [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent)) `array` or `object` or `string`
 
   The output from the MCP server call. Can be simple text or rich content.
 
@@ -7727,11 +7714,11 @@ A step in the interaction.
 
   {% details %}
   {% summary %}
-  **([ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent)) array**
+  **([AudioContent](/api-reference/interactions-api#Resource:AudioContent) or [DocumentContent](/api-reference/interactions-api#Resource:DocumentContent) or [Function](/api-reference/interactions-api#Resource:Function) or [ImageContent](/api-reference/interactions-api#Resource:ImageContent) or [TextContent](/api-reference/interactions-api#Resource:TextContent) or [VideoContent](/api-reference/interactions-api#Resource:VideoContent)) array**
 
   {% /summary %}
 
-  A list where each item is one of: [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent).
+  A list where each item is one of: [`AudioContent`](/api-reference/interactions-api#Resource:AudioContent), [`DocumentContent`](/api-reference/interactions-api#Resource:DocumentContent), [`Function`](/api-reference/interactions-api#Resource:Function), [`ImageContent`](/api-reference/interactions-api#Resource:ImageContent), [`TextContent`](/api-reference/interactions-api#Resource:TextContent), [`VideoContent`](/api-reference/interactions-api#Resource:VideoContent).
 
   {% /details %}
 
@@ -8024,39 +8011,9 @@ A step in the interaction.
 
   {% hr /%}
 
-  {% details %}
-  {% summary %}
-  **result**: `Function array`
+  **result**: [`Function`](/api-reference/interactions-api#Resource:Function) `array`
 
   The retrieved function definitions.
-
-  {% /summary %}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `function`
-
-  **name**: `string`
-
-  The name of the function.
-
-  **description**: `string`
-
-  A description of the function.
-
-  **parameters**: `object`
-
-  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
-
-  **defer_loading**: `boolean`
-
-  If true, the function's loading is deferred.
-
-  **short_description**: `string`
-
-  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
-
-  {% /details %}
 
   {% hr /%}
 
@@ -8418,7 +8375,7 @@ Configuration for a custom environment.
 
   **environment_id**: `string`
 
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one.
+  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
   {% hr /%}
 
@@ -8704,6 +8661,594 @@ The tool choice configuration containing allowed tools.
     }
   }
   ```
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+### AudioContent  {% id="Resource:AudioContent" %}
+
+An audio content block.
+
+{% two-column-layout %}
+  {% left-column %}
+  **Properties:**
+
+  {% section class="api-ref-property-list" %}
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `audio`
+
+  {% hr /%}
+
+  **data**: `string`
+
+  The audio content.
+
+  {% hr /%}
+
+  **uri**: `string`
+
+  The URI of the audio.
+
+  {% hr /%}
+
+  **channels**: `integer`
+
+  The number of audio channels.
+
+  {% hr /%}
+
+  **sample_rate**: `integer`
+
+  The sample rate of the audio.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **processing**: `AudioMediaProcessing` or `string enum`
+
+  How the model processes this audio for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **AudioMediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  **start_offset**: `string`
+
+  Optional. Segment start time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative.
+
+  **end_offset**: `string`
+
+  Optional. Segment end time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be positive and greater than `start_offset` if `start_offset` is set.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: All audio placed in context.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  The mime type of the audio.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `audio/wav`: WAV audio format
+  - `audio/mp3`: MP3 audio format
+  - `audio/aiff`: AIFF audio format
+  - `audio/aac`: AAC audio format
+  - `audio/ogg`: OGG audio format
+  - `audio/flac`: FLAC audio format
+  - `audio/mpeg`: MPEG audio format
+  - `audio/m4a`: M4A audio format
+  - `audio/l16`: L16 audio format
+  - `audio/opus`: OPUS audio format
+  - `audio/alaw`: ALAW audio format
+  - `audio/mulaw`: MULAW audio format
+  - `audio/webm`: WEBM audio format
+
+  {% /details %}
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Audio**
+
+  ```json
+  {
+    "type": "audio",
+    "data": "BASE64_ENCODED_AUDIO",
+    "mime_type": "audio/wav"
+  }
+  ```
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+### DocumentContent  {% id="Resource:DocumentContent" %}
+
+A document content block.
+
+{% two-column-layout %}
+  {% left-column %}
+  **Properties:**
+
+  {% section class="api-ref-property-list" %}
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `document`
+
+  {% hr /%}
+
+  **data**: `string`
+
+  The document content.
+
+  {% hr /%}
+
+  **uri**: `string`
+
+  The URI of the document.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **resolution**: `MediaResolution`
+
+  The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `low`: Low resolution.
+  - `medium`: Medium resolution.
+  - `high`: High resolution.
+  - `ultra_high`: Ultra high resolution.
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **processing**: `DocumentMediaProcessing` or `string enum`
+
+  How the model processes this document for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **DocumentMediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  {% details %}
+  {% summary %}
+  **page_options**: `PageProcessingOptions`
+
+  Options for paginated documents. Only valid for paginated document MIME types (e.g. PDF, Office documents, and presentations).
+
+  {% /summary %}
+
+  **start_page**: `integer`
+
+  Optional. 1-indexed start page, inclusive.
+
+  **end_page**: `integer`
+
+  Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from a paginated document.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `page_image`: A rendered image of the page.
+  - `page_text`: The text of the page.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **spreadsheet_options**: `SpreadsheetProcessingOptions`
+
+  Options for spreadsheets. Only valid for spreadsheet MIME types (.xlsx, .xls, .ods).
+
+  {% /summary %}
+
+  **visible_cells**: `string`
+
+  Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+
+  **sheet_index**: `integer`
+
+  Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from a spreadsheet.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `visual`: A rendered image of the sheet.
+  - `data`: Cell values, merges, and formats.
+  - `formulas`: Formula expressions and their computed results.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: All extracted pages placed in context.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  The mime type of the document.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `application/pdf`: PDF document format
+  - `text/csv`: CSV document format
+  - `application/vnd.openxmlformats-officedocument.presentationml.presentation`: PPTX presentation format
+  - `application/vnd.ms-powerpoint`: PPT presentation format
+  - `application/vnd.oasis.opendocument.presentation`: ODP presentation format
+  - `application/vnd.openxmlformats-officedocument.wordprocessingml.document`: DOCX document format
+  - `application/msword`: DOC document format
+  - `application/vnd.openxmlformats-officedocument.wordprocessingml.template`: DOTX document template format
+  - `application/vnd.oasis.opendocument.text`: ODT document format
+  - `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`: XLSX spreadsheet format
+  - `application/vnd.ms-excel`: XLS spreadsheet format
+  - `application/vnd.oasis.opendocument.spreadsheet`: ODS spreadsheet format
+
+  {% /details %}
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Document**
+
+  ```json
+  {
+    "type": "document",
+    "data": "BASE64_ENCODED_DOCUMENT",
+    "mime_type": "application/pdf"
+  }
+  ```
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+### Function  {% id="Resource:Function" %}
+
+A tool that can be used by the model.
+
+{% two-column-layout %}
+  {% left-column %}
+  **Properties:**
+
+  {% section class="api-ref-property-list" %}
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `function`
+
+  {% hr /%}
+
+  **name**: `string`
+
+  The name of the function.
+
+  {% hr /%}
+
+  **description**: `string`
+
+  A description of the function.
+
+  {% hr /%}
+
+  **parameters**: `object`
+
+  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
+
+  {% hr /%}
+
+  **defer_loading**: `boolean`
+
+  If true, the function's loading is deferred.
+
+  {% hr /%}
+
+  **short_description**: `string`
+
+  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  {% tabs %}
+  {% tab label="REST" %}
+  ```sh
+  curl -X POST https://generativelanguage.googleapis.com/v1beta/interactions \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "model": "gemini-3.8-flash",
+      "tools": [{
+        "type": "function",
+        "name": "get_weather",
+        "description": "Get the current weather in a given location",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The city and state, e.g. San Francisco, CA"
+            }
+          },
+          "required": ["location"]
+        }
+      }],
+      "input": "What is the weather like in Boston, MA?"
+    }'
+  ```
+
+  {% /tab %}
+
+  {% tab label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  response = client.interactions.create(
+      model="gemini-3.8-flash",
+      tools=[{
+          "type": "function",
+          "name": "get_weather",
+          "description": "Get the current weather in a given location",
+          "parameters": {
+              "type": "object",
+              "properties": {
+                  "location": {
+                      "type": "string",
+                      "description": (
+                          "The city and state, e.g. San Francisco, CA"
+                      ),
+                  }
+              },
+              "required": ["location"],
+          },
+      }],
+      input="What is the weather like in Boston?",
+  )
+  print(response.steps[-1])
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import {GoogleGenAI} from '@google/genai';
+  
+  const ai = new GoogleGenAI({});
+  const interaction = await ai.interactions.create({
+    model: 'gemini-3.8-flash',
+    tools: [
+      {
+        type: 'function',
+        name: 'get_weather',
+        description: 'Get the current weather in a given location',
+        parameters: {
+          type: 'object',
+          properties: {
+            location: {
+              type: 'string',
+              description: 'The city and state, e.g. San Francisco, CA',
+            },
+          },
+          required: ['location'],
+        },
+      },
+    ],
+    input: 'What is the weather like in Boston?',
+  });
+  console.log(interaction.steps.at(-1));
+  ```
+
+  {% /tab %}
+
+  {% tab label="Java" %}
+  ```java
+  import com.google.genai.Client;
+  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+  import com.google.genai.gaos.models.interactions.Function;
+  import com.google.genai.gaos.models.interactions.Interaction;
+  import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.Step;
+  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+  import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+  import java.util.List;
+  
+  Client client = new Client();
+  Map<String, Object> parameters =
+      Map.of(
+          "type", "object",
+          "properties",
+              Map.of(
+                  "location",
+                  Map.of(
+                      "type", "string",
+                      "description", "The city and state, e.g. San Francisco, CA")),
+          "required", List.of("location"));
+  Function functionTool =
+      Function.builder()
+          .name("get_weather")
+          .description("Get the current weather in a given location")
+          .parameters(parameters)
+          .build();
+  CreateModelInteraction params =
+      CreateModelInteraction.builder()
+          .model("gemini-3.8-flash")
+          .tools(List.of(functionTool))
+          .input(InteractionsInput.of("What is the weather like in Boston?"))
+          .build();
+  CreateInteractionResponse response =
+      client.interactions.create(CreateInteractionRequestBody.of(params));
+  Interaction interaction =
+      response.interaction().orElseThrow(() -> new RuntimeException("No interaction returned"));
+  List<Step> steps = interaction.steps().orElse(List.of());
+  if (!steps.isEmpty()) {
+    System.out.println(steps.get(steps.size() - 1));
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="function_calling" %}
+  ```go
+  package main
+  
+  import (
+      "context"
+      "fmt"
+      "log"
+      "google.golang.org/genai"
+      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+      "google.golang.org/genai/interactions/models/operations"
+  )
+  
+  func main() {
+      ctx := context.Background()
+      client, err := genai.NewClient(ctx, nil)
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      function := gaos_interactions.Function{
+          Name:        genai.Ptr("get_weather"),
+          Description: genai.Ptr("Get the current weather in a given location"),
+          Parameters: map[string]any{
+              "type": "object",
+              "properties": map[string]any{
+                  "location": map[string]any{
+                      "type":        "string",
+                      "description": "The city and state, e.g. San Francisco, CA",
+                  },
+              },
+              "required": []string{"location"},
+          },
+      }
+  
+      tool := gaos_interactions.NewTool(function)
+  
+      body := operations.NewCreateInteractionRequestBody(gaos_interactions.CreateModelInteraction{
+          Model: gaos_interactions.Model("gemini-3.8-flash"),
+          Input: genai.Ptr(gaos_interactions.NewInteractionsInput("What is the weather like in Boston, MA?")),
+          Tools: []gaos_interactions.Tool{tool},
+      })
+  
+      req := operations.CreateInteractionRequest{
+          Body: body,
+      }
+  
+      res, err := client.Interactions.Create(ctx, req)
+      if err != nil {
+          log.Fatal(err)
+      }
+  
+      if res.Interaction != nil {
+          for _, step := range res.Interaction.Steps {
+              if step.FunctionCallStep != nil {
+                  fmt.Println("Function Call:", step.FunctionCallStep.Name)
+                  fmt.Println("Arguments:", step.FunctionCallStep.Arguments)
+              }
+          }
+      }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
 
   {% /right-column %}
 
@@ -9043,6 +9588,167 @@ A text content block.
   {
     "type": "text",
     "text": "Hello, how are you?"
+  }
+  ```
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+### VideoContent  {% id="Resource:VideoContent" %}
+
+A video content block.
+
+{% two-column-layout %}
+  {% left-column %}
+  **Properties:**
+
+  {% section class="api-ref-property-list" %}
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `video`
+
+  {% hr /%}
+
+  **data**: `string`
+
+  The video content.
+
+  {% hr /%}
+
+  **uri**: `string`
+
+  The URI of the video.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **resolution**: `MediaResolution`
+
+  The resolution of the media.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `low`: Low resolution.
+  - `medium`: Medium resolution.
+  - `high`: High resolution.
+  - `ultra_high`: Ultra high resolution.
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **processing**: `MediaProcessing` or `string enum`
+
+  How the model processes this video for understanding.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **MediaProcessing**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `static`
+
+  **start_offset**: `string`
+
+  Optional. Segment start time. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative.
+
+  **end_offset**: `string`
+
+  Optional. Segment end time. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be non-negative and greater than `start_offset` if `start_offset` is set.
+
+  **fps**: `number`
+
+  Optional. Video frame-rate sampling density.
+
+  {% details %}
+  {% summary %}
+  **content_layers**: `string enum array`
+
+  Optional. Content layers to extract from the video.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `frames`: Frames of the video.
+  - `audio`: Audio of the video.
+  - `transcript`: Transcript of the audio track.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `static`: Fixed-rate frame extraction. All frames placed in context.
+  - `agentic`: Model-driven dynamic navigation.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  **name**: `string`
+
+  A user-defined name for this content block. Can be referenced by the model in the final response.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **mime_type**: `string enum`
+
+  The mime type of the video.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `video/mp4`: MP4 video format
+  - `video/mpeg`: MPEG video format
+  - `video/mpg`: MPG video format
+  - `video/mov`: MOV video format
+  - `video/avi`: AVI video format
+  - `video/x-flv`: FLV video format
+  - `video/webm`: WebM video format
+  - `video/wmv`: WMV video format
+  - `video/3gpp`: 3GPP video format
+
+  {% /details %}
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **Video**
+
+  ```json
+  {
+    "type": "video",
+    "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg"
   }
   ```
 

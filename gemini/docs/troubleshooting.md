@@ -56,8 +56,8 @@ cases:
     defer tools that you mention by name. See
     [Best practices](/docs/tool-retrieval#best-practices).
 
-For the exact error strings, see
-[Tool retrieval errors](/docs/tool-retrieval#errors).
+See [Common errors](/docs/tool-retrieval#errors) for example error messages and
+fixes.
 
 Some problems don't return an error. In a multi-turn conversation, the model
 might stop finding deferred tools, keep calling only the tools it used in

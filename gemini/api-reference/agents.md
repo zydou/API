@@ -55,7 +55,7 @@ Agents are systems that leverage Gemini models, a set of tools, and reasoning ca
 
 ### Agent  {% id="Resource:Agent" %}
 
-An agent definition for the CreateAgent API.
+An agent definition, used when creating an agent.
 This message is the target for annotation-parser-based JSON parsing.
 New format:
 

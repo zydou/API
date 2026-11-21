@@ -27,7 +27,7 @@ Lists all Webhooks.
 
   **page_token**: `string`
 
-  Optional. A page token, received from a previous `ListWebhooks` call. Provide this to retrieve the subsequent page.
+  Optional. A page token, received from a previous call to list webhooks. Provide this to retrieve the subsequent page.
 
   {% /section %}
 

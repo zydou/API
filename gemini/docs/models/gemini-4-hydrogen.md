@@ -155,6 +155,13 @@ for full coverage of features, API changes from Gemini 3.8 Flash, and migration 
   {% /section %}
 
   {% section %}
+  [**Tool retrieval**](/docs/tool-retrieval)
+
+  {% badge label=Supported (Preview) type="supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**URL context**](/docs/url-context)
 
   {% badge type="supported" /%}

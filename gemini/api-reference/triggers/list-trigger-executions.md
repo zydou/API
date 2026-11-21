@@ -39,7 +39,7 @@ Lists executions for a trigger.
 
   **page_token**: `string`
 
-  A page token from a previous ListTriggerExecutions call.
+  A page token from a previous call to list trigger executions.
 
   {% /section %}
 
@@ -132,7 +132,7 @@ Lists executions for a trigger.
 
   **next_page_token**: `string`
 
-  A page token, received from a previous `ListTriggerExecutions` call. Provide this to retrieve the subsequent page.
+  A token to retrieve the next page of trigger executions. Pass it as `page_token` in the next request. If empty, there are no more pages.
 
   {% /section %}
 

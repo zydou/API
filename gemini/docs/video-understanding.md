@@ -1267,7 +1267,7 @@ end. A `start_offset` past the video length returns `400 INVALID_ARGUMENT`.
 
   {% tab label="REST" %}
   ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
@@ -1355,7 +1355,7 @@ You can set custom frame rate sampling by passing an `fps` argument in the `proc
 
   {% tab label="REST" %}
   ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
@@ -1513,7 +1513,7 @@ then inspect that clip with `"frames"`:
   {% tab filename="video_layers.sh" label="REST" %}
   ```shell
   # 1. Scan the transcript first at low token cost.
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
@@ -1533,7 +1533,7 @@ then inspect that clip with `"frames"`:
     }'
   
   # 2. Zoom into the matching clip with frames.
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{

@@ -225,6 +225,7 @@ territories. If you're not in one of these countries or territories, try the
 * Suriname
 * Sweden
 * Switzerland
+* Syria
 * Taiwan
 * Tajikistan
 * Tanzania

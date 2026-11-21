@@ -185,7 +185,7 @@ Lists all Agents.
 
 ### Agent  {% class="hide-from-toc" id="Resource:Agent" %}
 
-An agent definition for the CreateAgent API.
+An agent definition, used when creating an agent.
 This message is the target for annotation-parser-based JSON parsing.
 New format:
 

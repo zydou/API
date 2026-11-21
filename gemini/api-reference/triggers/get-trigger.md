@@ -1108,7 +1108,7 @@ Gets details of a single trigger.
 
   **continuation_token**: `string`
 
-  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
 
   **stream**: `boolean`
 

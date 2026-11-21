@@ -7,11 +7,9 @@
 
 Pick a Gemini model by matching its reasoning depth, response speed, and token price to your task. Every general-purpose Gemini model accepts text, images, audio, video, and PDFs.
 
-* **Default to [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen):** Fast and cost-efficient for everyday coding, interactive apps, tool-using agents, and multimodal documents.
-* **Use [`gemini-4-neon`](/docs/models/gemini-4-neon) for complex, high-frequency tasks:** Sits between Hydrogen and Carbon, with deeper reasoning than Hydrogen and faster task completion than Carbon. Built for multi-file coding, knowledge work, and science workflows. Paid tier only.
-* **Use [`gemini-4-carbon`](/docs/models/gemini-4-carbon) for your hardest problems:** Spends more thinking tokens to verify edge cases across system architecture, debugging, science, and security.
-* **Use [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite) for high-volume text generation:** Lowest-cost general model for extraction, translation, summarization, and sub-second latency targets.
-* **Check specialized models for dedicated tasks and modalities:** We also have purpose-built models such as [`gemini-decision-1`](/docs/decisions-api) for classification, routing, and scoring decisions your code branches on, [Nano Banana](/docs/image-generation) for images, [Gemini Omni](/docs/omni) for video, and [Gemini 3.8 Live](/docs/live-api) for real-time voice.
+![](https://www.gstatic.com/cloud-cms/ad47744272093d7db793ad58b8526755.png)
+
+Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-1`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini 3.8 Live](/docs/live-api) (voice), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
 
 Send a request with the [Interactions API](/docs/interactions-overview), and swap `model` to test any tier on your prompts:
 
@@ -69,31 +67,31 @@ Gemini 4 Carbon, Neon, and Hydrogen share a 1M unified context window, [long dec
 
 | Model | Speed | Thinking levels | Price per 1M tokens (input / output) |
 | :--- | :--- | :--- | :--- |
-| [`gemini-4-carbon`](/docs/models/gemini-4-carbon) | Deliberate | `low`, `medium` (default), `high` | $2.00 / $10.00 (intro thru Nov 30) |
+| [`gemini-4-carbon`](/docs/models/gemini-4-carbon) | Deliberate | `low`, `medium` (default), `high` | $2.00 / $10.00 (promo thru Nov 30) |
 | [`gemini-4-neon`](/docs/models/gemini-4-neon) | Moderate | `low`, `medium`, `high` (default), `xhigh` | $3.00 / $15.00 |
 | [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen) | Fast | `low`, `medium`, `high` (default), `xhigh` | $1.50 / $7.50 |
 | [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite) | Fastest | `minimal` (default), `low`, `medium`, `high` | $0.30 / $2.50 |
 
 A few details the table leaves out:
 
-* **Introductory pricing:** Carbon's price is introductory through November 30, 2026. From December 1, 2026, it's $4.00 input and $20.00 output per 1M tokens. Neon has no introductory price.
-* **Free tier:** Hydrogen and Flash-Lite are available on the free tier. Carbon and Neon aren't.
+* **Promotional pricing:** Carbon is at a promotional price of $2.00 input and $10.00 output per 1M tokens through November 30, 2026. From December 1, 2026, Carbon is $4.00 input and $20.00 output per 1M tokens. Neon has no promotional price.
+* **AI Studio and API access:** Hydrogen and Flash-Lite are available on the free and paid API tiers, and free on all plans in Google AI Studio. Neon and Carbon require the paid API tier. In Google AI Studio, you can also access Neon on AI Pro or Ultra and Carbon on AI Ultra (see [Google AI plans](/docs/google-ai-plans)).
 * **Context and output:** Flash-Lite has a 1M-token input window and a separate 64K output limit, rather than the unified 1M window.
 
 For full tier details and rate limits, see [Pricing](/docs/pricing) and [Rate limits](/docs/rate-limits).
 
 ### When to choose each model  {% id="when-to-choose" %}
 
-* **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Start here for most new projects. Hydrogen cuts fabricated claims by more than 5x compared to [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8) by flagging missing context instead of guessing, and batches read and search tool calls in parallel. Choose it for everyday coding, interactive web apps, multimodal document pipelines, and parallel worker agents.
-* **Gemini 4 Neon (`gemini-4-neon`):** Sits between Hydrogen and Carbon. Finishes faster with fewer output tokens than Carbon while handling harder reasoning than Hydrogen. Choose it for complex software engineering, dense knowledge work, and science workflows where Hydrogen isn't enough and you don't need Carbon's extra verification.
-* **Gemini 4 Carbon (`gemini-4-carbon`):** Our strongest reasoning model. Carbon spends more thinking tokens per turn to test hypotheses, isolate root causes across repositories, and check fixes against tests. Choose it for system architecture, multi-file debugging, dense multimodal analysis, formal proofs, and security audits, or when a faster model gets stuck.
-* **Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`):** Our fastest, lowest-cost general model. Choose it when you need generated text at high volume, such as translation, summarization, and structured JSON extraction, or when you have sub-second latency targets. If your code only needs a label, a yes/no, or a score to branch on (classification, routing, or moderation), consider [`gemini-decision-1`](/docs/decisions-api), which returns calibrated answers with zero output tokens.
+* **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Fast and cost-efficient for everyday coding and agentic workflows. Hydrogen cuts fabricated claims by more than 5x compared to [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8) by flagging missing context instead of guessing, and batches read and search tool calls in parallel. Choose it for interactive web apps, routine code edits, multimodal document pipelines, and parallel worker subagents.
+* **Gemini 4 Neon (`gemini-4-neon`):** Built for complex, interactive software engineering, dense knowledge work, and science workflows. Neon delivers deeper reasoning than Hydrogen while finishing faster with fewer output tokens than Carbon. Choose it for multi-file refactoring, repository-wide debugging, and analytical tasks where a developer or coding agent is waiting on the response.
+* **Gemini 4 Carbon (`gemini-4-carbon`):** Built for long-horizon asynchronous work and deep verification. Carbon spends more thinking tokens per turn to test hypotheses, isolate root causes across repositories, and check fixes against tests. Choose it for multi-hour background runs, deep research, formal proofs, and security audits, or escalate to Carbon when Neon at `high` or `xhigh` thinking gets stuck.
+* **Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`):** Our fastest, lowest-cost general model for high-volume tasks. Choose it for translation, summarization, and structured JSON extraction at scale, or when you have sub-second latency targets. If your code only needs a label, a yes/no, or a score to branch on (classification, routing, or moderation), consider [`gemini-decision-1`](/docs/decisions-api), which returns calibrated answers with zero output tokens.
 
 ## Pair models in multi-step workflows  {% id="pair-models" %}
 
 You don't have to pick one model for your whole app. Because Carbon, Neon, and Hydrogen share the same request schema, context window, and tools, you can route each step to the model that fits it.
 
-A common pattern pairs `gemini-4-carbon` with `gemini-4-hydrogen`. Have Carbon design system interfaces or isolate a hard bug on the first turn. Then pass `previous_interaction_id` to Hydrogen to write the code edits, run parallel subagent tasks, and iterate on tests at lower latency and cost.
+A common pattern pairs `gemini-4-neon` or `gemini-4-carbon` with `gemini-4-hydrogen`. Have Carbon or Neon design system interfaces or isolate a hard bug on the first turn. Then pass `previous_interaction_id` to Hydrogen to write the code edits, run parallel subagent tasks, and iterate on tests at lower latency and cost.
 
 {% tabs %}
   {% tab label="Python" %}

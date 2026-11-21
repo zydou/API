@@ -33,7 +33,7 @@ Lists triggers for a project.
 
   **page_token**: `string`
 
-  Optional. A page token from a previous ListTriggers call.
+  Optional. A page token from a previous call to list triggers.
 
   {% /section %}
 
@@ -70,7 +70,7 @@ Lists triggers for a project.
 
   **next_page_token**: `string`
 
-  A page token, received from a previous `ListTriggers` call. Provide this to retrieve the subsequent page.
+  A token to retrieve the next page of triggers. Pass it as `page_token` in the next request. If empty, there are no more pages.
 
   {% /section %}
 
@@ -1244,7 +1244,7 @@ A trigger configuration that is scheduled to run an agent.
 
   **continuation_token**: `string`
 
-  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding.
+  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
 
   **stream**: `boolean`
 
