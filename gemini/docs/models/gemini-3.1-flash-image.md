@@ -237,6 +237,64 @@ coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-3.1-flash-image)
+  * See [Pricing](/docs/models/gemini-3.1-flash-image#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.50 (text/image)
+
+  ---
+
+  * Output price
+  * Not available
+  * $3 (text and thinking)    
+  $60.00 (images)    
+  Equivalent to $0.045 per 0.5K image{% sup /%}    
+  $0.067 per 1K image{% sup /%},    
+  $0.101 per 2K image{% sup /%},    
+  and $0.151 per 4K image{% sup /%}.
+
+  ---
+
+  * Grounding with Google Web and Image Search{% sup %}**{% /sup %}
+  * Not available{% sup %}***{% /sup %}
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
+  then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Image output is priced at $60 per 1,000,000 tokens. Output
+images at 0.5K (512px) consume 747 tokens and are equivalent to $0.045 per
+image. Output images at 1K (1024x1024px) consume 1120 tokens and are equivalent
+to $0.067 per image. Output images at 2K (2048x2048px) consume 1680 tokens and
+are equivalent to $0.101 per image. Output images at 4K (4096x4096px) consume
+2520 tokens and are equivalent to $0.151 per image.
+
+{% sup %}**{% /sup %} A customer-submitted request to Gemini may result in one
+or more queries to Google Search. You will be charged for each individual search
+query performed. Retrieved context (text or images) provided by Grounding with
+Google Search is not charged as input tokens.
+
+{% sup %}***{% /sup %} Can be tested in Google AI Studio.
 

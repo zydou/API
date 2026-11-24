@@ -513,17 +513,12 @@ tool and the proxy injects the auth header into every request to that server:
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
               Agent: interactions.AgentOption("antigravity-preview-09-2026"),
               Input: interactions.NewInteractionsInput("Create a new issue in my-org/my-repo"),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
-                  Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
-                      Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
-                          {Domain: "api.githubcopilot.com", Credential: genai.Ptr("github-production")},
-                      })),
-                  })),
-              })),
+              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
               Tools: []interactions.Tool{
                   interactions.NewTool(interactions.MCPServer{
-                      Name: genai.Ptr("github"),
-                      URL:  genai.Ptr("https://api.githubcopilot.com/mcp"),
+                      Name:       genai.Ptr("github"),
+                      URL:        genai.Ptr("https://api.githubcopilot.com/mcp"),
+                      Credential: genai.Ptr("github-production"),
                   }),
               },
           }),

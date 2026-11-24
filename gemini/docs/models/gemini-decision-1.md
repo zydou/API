@@ -133,7 +133,7 @@ in one call:
 
 Visit the [Decisions API](/docs/decisions-api) guide for request schemas,
 criteria design, multimodal inputs, and calibration details. See
-[Pricing](/docs/pricing#gemini-decision) and
+[Pricing](/docs/models/gemini-decision-1#pricing) and
 [Rate limits](/docs/rate-limits#gemini-decision) for billing and quota tiers.
 
 ## Sample apps  {% id="sample-apps" %}
@@ -362,6 +362,48 @@ Explore interactive sample apps in Google AI Studio built with Gemini Decision 1
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-decision)
+  * See [Pricing](/docs/models/gemini-decision-1#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+Each request bills shared input tokens once, regardless of question count. Each
+question adds tokens for its own instructions, criteria, and formatting, and
+generates zero output tokens. [Batch API](/docs/batch-api) isn't supported.
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price (text, image, video, audio, PDF)
+  * Free of charge
+  * $0.10
+
+  ---
+
+  * Output price
+  * Not applicable (0 output tokens)
+  * Not applicable (0 output tokens)
+
+  ---
+
+  * Context caching price
+  * Not available
+  * Not available
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
 

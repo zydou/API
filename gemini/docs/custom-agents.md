@@ -918,14 +918,28 @@ Iterate with the base Antigravity agent until the environment is right (packages
 
   {% tab filename="sample.sh" label="REST" %}
   ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  # Step 1: set up the environment interactively
+  RESPONSE=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -d '{
         "agent": "antigravity-preview-09-2026",
         "input": "Install pandas, matplotlib, and seaborn. Create an analysis template at /workspace/template.py.",
         "environment": "remote"
-    }'
+    }')
+  
+  ENVIRONMENT_ID=$(echo "$RESPONSE" | jq -r '.environment_id')
+  
+  # Step 2: fork that environment into a managed agent
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/agents" \
+    -H "Content-Type: application/json" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -d "{
+        \"id\": \"my-data-analyst\",
+        \"base_agent\": \"antigravity-preview-09-2026\",
+        \"system_instruction\": \"You are a data analyst. Use the template at /workspace/template.py for all reports.\",
+        \"base_environment\": \"$ENVIRONMENT_ID\"
+    }"
   ```
 
   {% /tab %}

@@ -2355,7 +2355,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="code_execution" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -2556,7 +2556,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="computer_use" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -2751,7 +2751,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="file_search" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -2997,7 +2997,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="function_calling" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -3195,7 +3195,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="google_maps" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -3364,7 +3364,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="google_search" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -3591,7 +3591,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="mcp_server" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -3799,7 +3799,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="url_context" %}
+  {% tab label="Go" %}
   ```go
   package main
   
@@ -9314,7 +9314,7 @@ A tool that can be used by the model.
 
   {% /tab %}
 
-  {% tab label="function_calling" %}
+  {% tab label="Go" %}
   ```go
   package main
   

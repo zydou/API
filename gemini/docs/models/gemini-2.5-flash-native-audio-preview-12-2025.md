@@ -220,6 +220,34 @@ of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-2.5-flash-native-audio)
+  * See [Pricing](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025#pricing) below.
+{% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $0.50 (text)    
+    $3.00 (audio / video)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $2.00 (text)    
+    $12.00 (audio)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
 {% /table %}
 

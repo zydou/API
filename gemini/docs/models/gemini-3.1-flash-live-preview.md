@@ -230,8 +230,48 @@ of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-3.8-live)
+  * See [Pricing](/docs/models/gemini-3.1-flash-live-preview#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $0.75 (text)    
+    $3.00 or $0.005/min (audio)    
+    $1.00 or $0.002/min (image/video)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $4.50 (text)    
+    $12.00 or $0.018/min (audio)
+
+  ---
+
+  * Grounding with Google Search{% sup %}*{% /sup %}
+  * Supported
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
+    then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+{% /table %}
+
+{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+more queries to Google Search. You will be charged for each individual search
+query performed.
 
 ## Migrating from Gemini 2.5 Flash Live  {% id="migrating" %}
 

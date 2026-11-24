@@ -16,7 +16,7 @@ Gemini 3.5 Transcribe is a speech-to-text model based on Gemini's audio understa
 
 Gemini 3.5 Transcribe converts speech to text from audio files. It automatically detects 85+ languages, handles multi-language code-switching, identifies individual speakers, outputs word-level timestamps, and adapts to domain-specific terms through custom vocabulary biasing.
 
-Visit the [Audio transcription](/docs/transcribe) guide for full coverage of non-streaming features. For real-time, low-latency streaming transcription over WebSockets, visit the [Live transcription](/docs/live-api/live-transcribe) guide using `gemini-3.5-transcribe-live`. For detailed pricing, see the [Pricing page](/docs/pricing#gemini-3.5-transcribe).
+Visit the [Audio transcription](/docs/transcribe) guide for full coverage of non-streaming features. For real-time, low-latency streaming transcription over WebSockets, visit the [Live transcription](/docs/live-api/live-transcribe) guide using `gemini-3.5-transcribe-live`. For detailed pricing, see the [Pricing section](/docs/models/gemini-3.5-transcribe#pricing) below.
 
 ## gemini-3.5-transcribe  {% id="gemini-35-transcribe" %}
 
@@ -204,9 +204,95 @@ Visit the [Audio transcription](/docs/transcribe) guide for full coverage of non
 
     {% /section %}
 
-  * [Gemini 3.5 Transcribe](/docs/pricing#gemini-3.5-transcribe)   
-    [Gemini 3.5 Transcribe Live](/docs/pricing#gemini-3.5-transcribe-live)
+  * [Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe#pricing-gemini-3.5-transcribe)   
+    [Gemini 3.5 Transcribe Live](/docs/models/gemini-3.5-transcribe#pricing-gemini-3.5-transcribe-live)
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+### Gemini 3.5 Transcribe  {% id="pricing-gemini-3.5-transcribe" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $2.00 or $0.003/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $12.00 or $0.002/min{% sup %}*{% /sup %} (text)
+
+  ---
+
+  * Grounding with Google Search
+  * Not Supported
+  * 
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+for input and 175 text tokens per minute for output, for an effective blended
+rate of ~$0.005 per min for Transcribe.
+
+### Gemini 3.5 Transcribe Live  {% id="pricing-gemini-3.5-transcribe-live" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $3.50 or $0.005/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $21.00 or $0.004/min{% sup %}*{% /sup %} (text)
+
+  ---
+
+  * Grounding with Google Search
+  * Not Supported
+  * 
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+for input and 175 text tokens per minute for output, for an effective blended
+rate of ~$0.009 per min for Live Transcribe.
 
 ## Feature support and limitations  {% id="feature-support-and-limitations" %}
 

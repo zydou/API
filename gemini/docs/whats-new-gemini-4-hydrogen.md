@@ -22,9 +22,9 @@ This guide explains what's new in Gemini 4 Hydrogen, API changes, code examples,
 
 ## New model  {% id="new-model" %}
 
-| Model | Model ID | Thinking levels | Paid tier price |
+| Model | Model ID | Thinking levels | Pricing |
 | :--- | :--- | :--- | :--- |
-| Gemini 4 Hydrogen | `gemini-4-hydrogen` | `low`, `medium`, `high` (default), `xhigh` | $1.50 / 1M input, $7.50 / 1M output |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen` | `low`, `medium`, `high` (default), `xhigh` | See [Pricing](/docs/whats-new-gemini-4-hydrogen#pricing) below. |
 
 For full specifications, see the [Gemini 4 Hydrogen model page](/docs/models/gemini-4-hydrogen) and [Latest Gemini models](/docs/latest-model).
 
@@ -394,17 +394,234 @@ If you run `gemini-4-carbon`, `gemini-4-neon`, or `gemini-4-argon` today, adding
 
 ## Pricing  {% id="pricing" %}
 
-Gemini 4 Hydrogen is available on the free tier of the Gemini API and in Google AI Studio, and uses flat standard pricing on the paid tier across the full 1M context window:
+{% callout type="note" %}
+  Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 
-* **Free tier:** Free of charge (rate-limited; see [rate limits](/docs/rate-limits))
-* **Input tokens:** $1.50 per 1M tokens
-  *   **Cached input tokens:** Implicit caching discounts cached input by 95%, to $0.075 per 1M tokens.
+{% /callout %}
 
-* **Output tokens, including thinking tokens:** $7.50 per 1M tokens
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
 
-We count and bill every token the model processes, including thinking tokens and internal tool system instructions and function declarations when using grounding. Grounding with Google Search remains billed per query.
+  ---
 
-For complete tier details and rate limits, see the [pricing page](/docs/pricing#gemini-4-hydrogen) and [rate limits page](/docs/rate-limits).
+  * Input price
+  * Free of charge
+  * $1.50
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $7.50
+
+  ---
+
+  * Context caching price
+  * Free of charge
+  * $0.075   
+  Implicit caching only (explicit caching is not supported).
+
+  ---
+
+  * Grounding with Google Search{% sup %}*{% /sup %}
+  * Not available
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
+  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+  search queries.
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+    more queries to Google Search. You will be charged for each individual search
+    query performed.
+    
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.75
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $3.75
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.0375   
+  Implicit caching only (explicit caching is not supported).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Flex" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.75
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $3.75
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.0375   
+  Implicit caching only (explicit caching is not supported).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Priority" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $2.70
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $13.50
+
+  ---
+
+  * Context caching price
+  * Free of charge
+  * $0.135   
+  Implicit caching only (explicit caching is not supported).
+
+  ---
+
+  * Grounding with Google Search{% sup %}*{% /sup %}
+  * Not available
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
+  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+  search queries.
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+    more queries to Google Search. You will be charged for each individual search
+    query performed.
+    
+
+  {% /tab %}
+
+  {% tab title="Contributor" %}
+  {% callout type="note" %}
+  The Gemini API Contributor Tier is offered as a private preview on an
+      invite-only basis. Speed and reliability are equivalent to
+      [Standard Tier inference](/docs/optimization). Eligible users will be invited by
+      email and see a callout in AI Studio.
+
+  {% /callout %}
+
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD{% sup %}*{% /sup %}
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $0.75
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $3.75
+
+  ---
+
+  * Context caching price
+  * Free of charge
+  * $0.0375   
+  Implicit caching only (explicit caching is not supported).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [Yes](/docs/logs-policy#contributor-tier)
+  {% /table %}
+
+  {% sup %}*{% /sup %} Discounts and model availability are subject to change.
+    
+
+  {% /tab %}
+
+{% /tabs %}
+
+For rate limits, see the [rate limits page](/docs/rate-limits).
 
 ## Other models  {% id="other-models" %}
 

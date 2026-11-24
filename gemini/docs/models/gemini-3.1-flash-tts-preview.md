@@ -234,6 +234,65 @@ coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-3.1-flash-tts-preview)
+  * See [Pricing](/docs/models/gemini-3.1-flash-tts-preview#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $1.00 (text)
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $20.00 (audio)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.50 (text)
+
+  ---
+
+  * Output price
+  * Not available
+  * $10.00 (audio)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
 

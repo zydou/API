@@ -82,6 +82,46 @@ of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#pricing-for-agents)
+  * See [Pricing](/docs/models/deep-research-max-preview-04-2026#pricing) below.
+{% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% table %}
+  * Feature
+  * Model
+  * Tools
+
+  ---
+
+  * [Gemini Deep Research agent](/docs/deep-research)
+  * All model inference is charged at standard Gemini list rates, including
+    input,    
+    output, and intermediate input / reasoning tokens generated during agentic    
+    loops.
+  * Tool usage fees apply per existing pricing structure, maintaining standard   
+    distinctions for Search Grounding (retrieved tokens excluded) versus    
+    Url_context / File Search (retrieved tokens included in all other tools).
+
+  ---
+
+  * [Managed agents in Gemini API](/docs/agents)
+  * All model inference is charged at standard Gemini list rates, including
+    input,    
+    output, and intermediate input / reasoning tokens generated during agentic    
+    loops.
+  * Environment compute (CPU, memory, sandbox execution) is not billed during
+    the preview period.
+
+  ---
+
+  * [Antigravity Agent](/docs/antigravity-agent)
+  * All model inference is charged at standard Gemini list rates, including
+    input,    
+    output, and intermediate input / reasoning tokens generated during agentic    
+    loops.
+  * Environment compute (CPU, memory, sandbox execution) is not billed during
+    the    
+    preview period.
 {% /table %}
 

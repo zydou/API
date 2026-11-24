@@ -68,8 +68,87 @@ Overview](/docs/agents).
   * Agents with dozens of functions, or several connected MCP servers.
 {% /table %}
 
-See the [Pricing page](/docs/pricing#pricing-for-tools) for details
-on costs associated with specific tools.
+See [Pricing](/docs/tools#pricing) below for details on costs associated with
+specific tools.
+
+## Pricing  {% id="pricing" %}
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * [Google Search](/docs/google-search#pricing)
+  * 500 RPD free (limit shared for Flash and Flash-Lite).    
+    Not available for Pro.
+  * Gemini 2.5 models:    
+    1,500 RPD free (limit shared for Flash and Flash-Lite).    
+    Then $35 / 1,000 grounded prompts    
+    Gemini 3 and newer models:    
+    5,000 free search requests per month (shared across all Gemini 3 and newer
+    models), then $14 per 1,000 requests. (Subject to a default daily cap of
+    1,500 requests per day (RPD) per project on the Gemini Developer API.)
+
+  ---
+
+  * [Google Maps](/docs/maps-grounding#pricing-and-rate-limits)
+  * 500 RPD    
+    Not available for Pro.
+  * Gemini 2.5 models:    
+    1,500 RPD free (limit shared for Flash and Flash-Lite)    
+    10,000 RPD free for Pro.    
+    Then $25 / 1,000 grounded prompts    
+    Gemini 3 and newer models:    
+    5,000 requests per month (free, shared across all Gemini 3 and newer models), then
+    $14 / 1,000 search queries.
+
+  ---
+
+  * [Code execution](/docs/code-execution#billing)
+  * Free of charge
+  * Code execution is billed at the standard token rates for the selected model.
+      
+    Costs are determined solely by tool usage; no charges accrue for session    
+    runtime. Generated code and execution results are billed as **Output    
+    tokens** when created, and as **Input tokens** when used by the model in    
+    its iterative reasoning process.
+
+  ---
+
+  * [URL context](/docs/url-context#limitations)
+  * Free of charge
+  * Charged as input tokens per model pricing.
+
+  ---
+
+  * [Computer use](/docs/computer-use)
+  * Not available
+  * Charged as regular tokens per model pricing (e.g., standard [Gemini 3.8 Flash](/docs/pricing#gemini-3.8-flash) pricing).
+
+  ---
+
+  * [File search](/docs/file-search#pricing)
+  * Free of charge
+  * Charged for embeddings at [Gemini Embedding](/docs/pricing#gemini-embedding)
+    ($0.15 / 1M tokens) or
+    [Gemini Embedding 2](/docs/pricing#gemini-embedding-2) rates.   
+    Retrieved document tokens charged as regular tokens per model pricing.
+
+  ---
+
+  * [Tool retrieval](/docs/tool-retrieval#pricing)
+  * Free of charge
+  * No separate charge. The deferred tool list, the tool search instructions, and loaded tool schemas are charged as input tokens per model pricing. Each server-side tool search runs an extra model call whose prompt is reported as tool-use tokens and charged at the input token rate.
+
+  ---
+
+  * [Custom Tools endpoint (Gemini 3.1 Pro Preview)](/docs/models/gemini-3.1-pro-preview)
+  * Not available
+  * Same as [Gemini 3.1 Pro Preview](/docs/pricing#gemini-3.1-pro-preview)
+    pricing
+{% /table %}
 
 ## How tools execution works  {% id="how-tools-execution-works" %}
 

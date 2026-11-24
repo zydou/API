@@ -226,6 +226,207 @@ where budget and speed are the primary constraints.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-2.5-flash-lite)
+  * See [Pricing](/docs/models/gemini-2.5-flash-lite#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price (text, image, video)
+  * Free of charge
+  * $0.10 (text / image / video)    
+  $0.30 (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $0.40
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.01 (text / image / video)    
+  $0.03 (audio)    
+  $1.00 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Free of charge, up to 500 RPD (limit shared with Flash RPD)
+  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+  prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * 500 RPD
+  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price (text, image, video)
+  * Not available
+  * $0.05 (text / image / video)    
+  $0.15 (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $0.20
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.01 (text / image / video)    
+  $0.03 (audio)    
+  $1.00 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+  prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * Not available
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Flex" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price (text, image, video)
+  * Not available
+  * $0.05 (text / image / video)    
+  $0.15 (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $0.20
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.01 (text / image / video)    
+  $0.03 (audio)    
+  $1.00 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+  prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * Not available
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Priority" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price (text, image, video)
+  * Free of charge
+  * $0.18 (text / image / video)    
+  $0.54 (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $0.72
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.018 (text / image / video)    
+  $0.054 (audio)    
+  $1.80 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Free of charge, up to 500 RPD (limit shared with Flash RPD)
+  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+  prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * 500 RPD
+  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
 

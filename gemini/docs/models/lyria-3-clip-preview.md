@@ -177,6 +177,32 @@ coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#lyria-3)
+  * See Pricing below.
+{% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per request in USD
+
+  ---
+
+  * Lyria 3 Clip Preview (30s)
+  * Not available
+  * $0.04 per song
+
+  ---
+
+  * Lyria 3 Pro Preview (Full Song)
+  * Not available
+  * $0.08 per song
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
 {% /table %}
 

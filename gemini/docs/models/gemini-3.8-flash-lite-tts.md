@@ -293,8 +293,139 @@ If you are upgrading from `gemini-3.1-flash-tts-preview` to
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-3.8-flash-lite-tts)
+  * See [Pricing](/docs/models/gemini-3.8-flash-lite-tts#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $0.50 (text) through December 31, 2026.   
+  $1.00 (text) starting January 1, 2027.
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $6.00 (audio) through December 31, 2026.   
+  $12.00 (audio) starting January 1, 2027.   
+  Equivalent to $0.0015 per 10s audio{% sup /%} through December 31, 2026.   
+  Equivalent to $0.003 per 10s audio{% sup /%} starting January 1, 2027.
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.25 (text) through December 31, 2026.   
+  $0.50 (text) starting January 1, 2027.
+
+  ---
+
+  * Output price
+  * Not available
+  * $3.00 (audio) through December 31, 2026.   
+  $6.00 (audio) starting January 1, 2027.   
+  Equivalent to $0.00075 per 10s audio{% sup /%} through December 31, 2026.   
+  Equivalent to $0.0015 per 10s audio{% sup /%} starting January 1, 2027.
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Flex" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.25 (text) through December 31, 2026.   
+  $0.50 (text) starting January 1, 2027.
+
+  ---
+
+  * Output price
+  * Not available
+  * $3.00 (audio) through December 31, 2026.   
+  $6.00 (audio) starting January 1, 2027.   
+  Equivalent to $0.00075 per 10s audio{% sup /%} through December 31, 2026.   
+  Equivalent to $0.0015 per 10s audio{% sup /%} starting January 1, 2027.
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Priority" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $0.90 (text) through December 31, 2026.   
+  $1.80 (text) starting January 1, 2027.
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $10.80 (audio) through December 31, 2026.   
+  $21.60 (audio) starting January 1, 2027.   
+  Equivalent to $0.0027 per 10s audio{% sup /%} through December 31, 2026.   
+  Equivalent to $0.0054 per 10s audio{% sup /%} starting January 1, 2027.
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Audio tokens correspond to 25 tokens per second of audio.
 
 ## Supported languages  {% id="supported-languages" %}
 

@@ -444,8 +444,140 @@ the extent practicable.
 
 ## Pricing  {% id="pricing" %}
 
-For detailed information on pricing and available regions, refer to the
-[pricing](/docs/pricing) page.
+### Gemini Robotics ER 2 Preview  {% id="pricing-gemini-robotics-er-2" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $1.00 (text / image / video / audio) through December 31, 2026. \\
+  $2.00 (text / image / video / audio) starting January 1, 2027.
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $5.00 through December 31, 2026. \\
+  $10.00 starting January 1, 2027.
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.10 through December 31, 2026. \\
+  $0.20 starting January 1, 2027. \\
+  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
+  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.50 (text / image / video / audio) through December 31, 2026. \\
+  $1.00 (text / image / video / audio) starting January 1, 2027.
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $2.50 through December 31, 2026. \\
+  $5.00 starting January 1, 2027.
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.05 through December 31, 2026. \\
+  $0.10 starting January 1, 2027. \\
+  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
+  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+### Gemini Robotics ER 2 Streaming Preview  {% id="pricing-gemini-robotics-er-2-streaming" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $1.00 (text / image / video / audio) through December 31, 2026. \\
+  $2.00 (text / image / video / audio) starting January 1, 2027.
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $5.00 through December 31, 2026. \\
+  $10.00 starting January 1, 2027.
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+For available regions and full API pricing, see the [pricing](/docs/pricing) page.
 
 ## Model endpoints  {% id="model-versions" %}
 
@@ -625,7 +757,7 @@ For detailed information on pricing and available regions, refer to the
 
   {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-robotics-er-2)
+  * See the Pricing section on this page.
   {% /table %}
 
   {% /tab %}
@@ -805,7 +937,7 @@ For detailed information on pricing and available regions, refer to the
 
   {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-robotics-er-2-streaming)
+  * See the Pricing section on this page.
   {% /table %}
 
   {% /tab %}

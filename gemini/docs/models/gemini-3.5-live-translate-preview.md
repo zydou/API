@@ -229,6 +229,42 @@ coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-3.5-live-translate-preview)
+  * See [Pricing](/docs/models/gemini-3.5-live-translate-preview#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $3.50 or $0.0053/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $21.00 or $0.0315/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Billing is based on total input and output audio token
+consumption, calculated at a rate of 25 tokens per second of audio, equating to
+an effective price of approximately $0.0368 per minute.
 

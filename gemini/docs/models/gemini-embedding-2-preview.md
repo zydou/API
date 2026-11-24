@@ -88,5 +88,97 @@ of features and capabilities.
     {% /section %}
 
   * March 2026
+
+  ---
+
+  *     {% section class="model-property" %}
+  {% icon name="paid" /%}Pricing
+
+    {% /section %}
+
+  * See [Pricing](/docs/models/gemini-embedding-2-preview#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Text input price
+  * Free of charge
+  * $0.20
+
+  ---
+
+  * Image input price
+  * Free of charge
+  * $0.45 ($0.00012 per image)
+
+  ---
+
+  * Audio input price
+  * Free of charge
+  * $6.50 ($0.00016 per second)
+
+  ---
+
+  * Video input price
+  * Free of charge
+  * $12.00 ($0.00079 per frame)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Text input price
+  * Not available
+  * $0.10
+
+  ---
+
+  * Image input price
+  * Not available
+  * $0.225 ($0.00006 per image)
+
+  ---
+
+  * Audio input price
+  * Not available
+  * $3.25 ($0.00008 per second)
+
+  ---
+
+  * Video input price
+  * Not available
+  * $6.00 ($0.000395 per frame)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
 

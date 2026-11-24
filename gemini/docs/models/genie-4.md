@@ -228,7 +228,7 @@ upsampling up to 4K, use
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#genie-4)
+  * See [Pricing](/docs/models/genie-4#pricing) below.
 
   ---
 
@@ -239,4 +239,51 @@ upsampling up to 4K, use
 
   * [Rate limits](/docs/rate-limits#genie-4)
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $1.50 (text / reference image)
+
+  ---
+
+  * Output price
+  * Not available
+  * $9.00 (text)    
+  $17.50 (video, audio included){% sup %}*{% /sup %}
+
+  ---
+
+  * Context caching price
+  * Not available
+  * Not available
+
+  ---
+
+  * Used to improve our products
+  * Not available
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Billing is based on emitted video output tokens at `240`
+tokens per frame (`5,760` tokens per second at `24 fps`), with `48 kHz` stereo
+audio bundled into the video token rate. Under Standard pricing (`$17.50` per 1M
+video output tokens), this equates to an effective rate of approximately `$0.10`
+per second (`~$6.05` per minute). Always call `complete()` to end an active
+session and stop billing. Genie 4 does not support the Free tier, Batch API,
+Flex inference, or Priority inference.
 

@@ -233,6 +233,73 @@ coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-3.1-flash-lite-image)
+  * See [Pricing](/docs/models/gemini-3.1-flash-lite-image#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.25 (text/image/video)
+
+  ---
+
+  * Output price
+  * Not available
+  * $1.50 (text and thinking)    
+  $30.00 (images)    
+  Equivalent to $0.0336 per 1K resolution image{% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.125 (text/image/video)
+
+  ---
+
+  * Output price
+  * Not available
+  * $0.75 (text and thinking)    
+  $15.00 (images)    
+  Equivalent to $0.0168 per 1K resolution image{% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Image output is priced at $30 per 1,000,000 tokens. Output
+images at 1K (1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per
+image.
 

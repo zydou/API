@@ -209,6 +209,26 @@ features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#lyria-3-5)
+  * See [Pricing](/docs/models/lyria-3.5#pricing) below.
+{% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per request in USD
+
+  ---
+
+  * Lyria 3.5 (Full Song)
+  * Not available
+  * $0.08 per song
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
 {% /table %}
 

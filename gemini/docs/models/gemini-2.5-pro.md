@@ -228,6 +228,207 @@ documents using long context.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-2.5-pro)
+  * See [Pricing](/docs/models/gemini-2.5-pro#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $1.25, prompts <= 200k tokens    
+  $2.50, prompts > 200k tokens
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $10.00, prompts <= 200k tokens    
+  $15.00, prompts > 200k
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.125, prompts <= 200k tokens    
+  $0.25, prompts > 200k    
+  $4.50 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * 10,000 RPD (free), then $25 / 1,000 grounded prompts
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.625, prompts <= 200k tokens    
+  $1.25, prompts > 200k tokens
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $5.00, prompts <= 200k tokens    
+  $7.50, prompts > 200k
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.125, prompts <= 200k tokens    
+  $0.25, prompts > 200k    
+  $4.50 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * Not available
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Flex" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.625, prompts <= 200k tokens    
+  $1.25, prompts > 200k tokens
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $5.00, prompts <= 200k tokens    
+  $7.50, prompts > 200k
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.125, prompts <= 200k tokens    
+  $0.25, prompts > 200k    
+  $4.50 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * Not available
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Priority" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $2.25, prompts <= 200k tokens    
+  $4.50, prompts > 200k tokens
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $18.00, prompts <= 200k tokens    
+  $27.00, prompts > 200k
+
+  ---
+
+  * Context caching price
+  * Not available
+  * $0.225, prompts <= 200k tokens    
+  $0.45, prompts > 200k    
+  $8.10 / 1,000,000 tokens per hour (storage price)
+
+  ---
+
+  * Grounding with Google Search
+  * Not available
+  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
+
+  ---
+
+  * Grounding with Google Maps
+  * Not available
+  * 10,000 RPD (free), then $25 / 1,000 grounded prompts
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
 

@@ -90,8 +90,48 @@ page for full coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-omni-1.2-flash)
+  * See [Pricing](/docs/models/gemini-omni-flash#pricing-gemini-omni-1.2-flash) below.
 {% /table %}
+
+### Pricing  {% id="pricing-gemini-omni-1.2-flash" %}
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $1.50 (text / image / video)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $9.00 (text)    
+  $12.00 (video){% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Billing is based on total output token consumption,
+calculated at a rate of 5,792 tokens per second of 720p video. Under Standard
+pricing ($12.00 per 1M tokens), this equates to an effective price of
+approximately $0.07 per second (~$0.70 for a 10s clip, ~$1.04 for a 15s clip;
+$0.023/s for 360p at 1,931 tokens/s; $0.104/s for 1080p with upsampling at 8,688
+tokens/s; and $0.209/s for 4K with upsampling at 17,376 tokens/s).
 
 ## gemini-omni-1.1-flash  {% id="gemini-omni-1.1-flash" %}
 
@@ -165,6 +205,48 @@ page for full coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-omni-1.1-flash)
+  * See [Pricing](/docs/models/gemini-omni-flash#pricing-gemini-omni-1.1-flash) below.
 {% /table %}
+
+### Pricing  {% id="pricing-gemini-omni-1.1-flash" %}
+
+Effective December 3, 2026, all API requests to `gemini-omni-1.1-flash`
+automatically route to
+[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash#gemini-omni-1.2-flash)
+and are billed at `gemini-omni-1.2-flash` rates.
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $1.50 (text / image / video)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Not available
+  * $9.00 (text)    
+  $17.50 (video){% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Billing is based on total output token consumption,
+calculated at a rate of 5,792 tokens per second of 720p video. Under Standard
+pricing, this equates to an effective price of approximately $0.10 per second.
 

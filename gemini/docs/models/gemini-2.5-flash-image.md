@@ -221,6 +221,126 @@ coverage of features and capabilities.
 
     {% /section %}
 
-  * [Pricing](/docs/pricing#gemini-2.5-flash-image)
+  * See [Pricing](/docs/models/gemini-2.5-flash-image#pricing) below.
 {% /table %}
+
+## Pricing  {% id="pricing" %}
+
+Text input and output is priced the same as [Gemini 2.5
+Flash](/docs/pricing#gemini-2.5-flash).
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.30 (text / image)
+
+  ---
+
+  * Output price
+  * Not available
+  * $0.039 per image{% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Batch" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.15 (text / image)
+
+  ---
+
+  * Output price
+  * Not available
+  * $0.0195 per image{% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Flex" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.15 (text / image)
+
+  ---
+
+  * Output price
+  * Not available
+  * $0.0195 per image{% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+  {% tab title="Priority" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Not available
+  * $0.54 (text / image)
+
+  ---
+
+  * Output price
+  * Not available
+  * $0.0702 per image{% sup %}*{% /sup %}
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Image output is priced at $30 per 1,000,000 tokens. Output
+images up to 1024x1024px consume 1290 tokens and are equivalent to $0.039 per
+image.
 

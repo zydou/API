@@ -78,7 +78,45 @@ interact with external systems.
 
 ## Pricing  {% id="pricing" %}
 
-Managed agents use a [pay-as-you-go model](/docs/pricing#pricing-for-agents) based on Gemini model tokens and tool usage. A single interaction can trigger multiple reasoning loops, typically consuming 100k to 3M tokens. Environment compute is **not billed** during the preview. See [estimated costs](/docs/antigravity-agent#availability-and-pricing) for per-task breakdowns.
+Managed agents use a pay-as-you-go model based on Gemini model tokens and tool usage. A single interaction can trigger multiple reasoning loops, typically consuming 100k to 3M tokens. Environment compute is **not billed** during the preview. See [estimated costs](/docs/antigravity-agent#availability-and-pricing) for per-task breakdowns.
+
+{% table %}
+  * Feature
+  * Model
+  * Tools
+
+  ---
+
+  * [Gemini Deep Research agent](/docs/deep-research)
+  * All model inference is charged at standard Gemini list rates, including
+    input,    
+    output, and intermediate input / reasoning tokens generated during agentic    
+    loops.
+  * Tool usage fees apply per existing pricing structure, maintaining standard   
+    distinctions for Search Grounding (retrieved tokens excluded) versus    
+    Url_context / File Search (retrieved tokens included in all other tools).
+
+  ---
+
+  * [Managed agents in Gemini API](/docs/agents)
+  * All model inference is charged at standard Gemini list rates, including
+    input,    
+    output, and intermediate input / reasoning tokens generated during agentic    
+    loops.
+  * Environment compute (CPU, memory, sandbox execution) is not billed during
+    the preview period.
+
+  ---
+
+  * [Antigravity Agent](/docs/antigravity-agent)
+  * All model inference is charged at standard Gemini list rates, including
+    input,    
+    output, and intermediate input / reasoning tokens generated during agentic    
+    loops.
+  * Environment compute (CPU, memory, sandbox execution) is not billed during
+    the    
+    preview period.
+{% /table %}
 
 ## Limits  {% id="limits" %}
 
