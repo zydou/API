@@ -2961,6 +2961,7 @@ A tool that can be used by the model.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import java.util.List;
+  import java.util.Map;
   
   Client client = new Client();
   Map<String, Object> parameters =
@@ -3488,6 +3489,12 @@ A tool that can be used by the model.
   **defer_loading**: `boolean`
 
   If true, loading of tools on this MCP server is deferred.
+
+  {% hr /%}
+
+  **credential**: `string`
+
+  Optional reference to a server-managed Credential resource by ID.
 
   {% /section %}
 
@@ -9278,6 +9285,7 @@ A tool that can be used by the model.
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.gaos.models.operations.CreateInteractionResponse;
   import java.util.List;
+  import java.util.Map;
   
   Client client = new Client();
   Map<String, Object> parameters =

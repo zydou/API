@@ -145,6 +145,30 @@ Creates an environment.
 
   {% details %}
   {% summary %}
+  **env**: `object` or `string`
+
+  Environment variables to set in the sandbox environment.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **string**
+
+  {% /summary %}
+
+  A direct string value.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
   **mode**: `string enum`
 
   The compute lifecycle mode for this environment.

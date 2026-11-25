@@ -15,11 +15,11 @@ You can connect your coding agent to Gemini documentation, rules, and CLI tools 
 
 | Resource | What it provides | Availability |
 | :--- | :--- | :--- |
-| **[Gemini Agent Skills](/docs/coding-agents#available-skills)** | Step-by-step rules, SDK patterns, and helper scripts for specific features (`gemini-api-dev`, `gemini-live-api-dev`, `gemini-omni-flash-api`). | Pre-installed in [AI Studio Build](https://ai.studio/build); install with `skills.sh`, Context7, or Managed Agents. |
+| **[Gemini Agent Skills](/docs/coding-agents#available-skills)** | Step-by-step rules, SDK patterns, and helper scripts for specific features (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`). | Pre-installed in [AI Studio Build](https://ai.studio/build); install with `skills.sh`, Context7, or Managed Agents. |
 | **[Gemini Docs MCP Server](/docs/coding-agents#mcp-setup)** | Live search (`gemini_search_docs`) and full page reads (`gemini_get_doc`) across all documentation. | Supported in Claude Code, Cursor, OpenAI Codex, and VS Code. |
 | **[Gemini API Plugin](/docs/coding-agents#gemini-api-plugin)** | Bundled package with official Gemini skills, the Docs MCP server, and API key tools. | Antigravity. |
 | **[Machine-Readable Docs](/docs/coding-agents#machine-readable-docs)** | Clean Markdown pages, `llms.txt` indexes, and content negotiation headers. | All documentation pages on `aistudio.google.com/docs`. |
-| **[Gemini API CLI](/docs/cli)** | Stateless CLI (`gemini-api`) to generate media, analyze files, and run managed agents from the shell without writing SDK code. | Install on macOS, Linux, or Windows with the install script, Go, or prebuilt binaries. |
+| **[Gemini API CLI](/docs/cli)** | Stateless CLI (`gemini-api`) to generate media, analyze files, and run managed agents from the shell without writing SDK code. | Install on macOS, Linux, or Windows, and pair with the `gemini-api-cli` skill (`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`). |
 
 ## Install Gemini agent skills  {% id="available-skills" %}
 
@@ -60,6 +60,19 @@ Skill for building applications with the [Interactions API](/docs/interactions-o
 
 ```bash
 npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global
+```
+
+#### `gemini-api-cli` {% id="gemini-api-cli" %}
+
+Skill for running the stateless [Gemini API CLI](/docs/cli) (`gemini-api`) from coding agents, shell scripts, and CI pipelines without adding SDK code to your project. This skill covers:
+
+- Generating text, images, speech (TTS), music, and video to files on disk
+- Analyzing PDFs, images, audio, video, and YouTube URLs, and writing formatted transcripts
+- Launching and polling background [Gemini managed agents](/docs/agents) such as Deep Research
+- Offline flag and JSON Schema lookup (`--usage`, `--schema`, `--dry-run`) and multi-step workflow chaining
+
+```bash
+npx skills add google-gemini/gemini-skills --skill gemini-api-cli --global
 ```
 
 #### `gemini-live-api-dev` {% id="gemini-live-api-dev" %}
@@ -189,7 +202,7 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
 
 ## Gemini API plugin  {% id="gemini-api-plugin" %}
 
-If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server, all official Gemini skills (`gemini-api-dev`, `gemini-live-api-dev`, `gemini-omni-flash-api`), and API key tools in one download.
+If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server, all official Gemini skills (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`), and API key tools in one download.
 
 - **Install in Antigravity (UI):** Go to **Settings > Customizations > Build with Google Plugins** and download **Gemini API**.
 - **Install with the CLI:**```bash

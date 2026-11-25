@@ -7,6 +7,15 @@
 
 The Gemini API CLI (`gemini-api`) is a stateless, zero-dependency command-line client built for AI agents with shell access, scripts, and CI pipelines. Your coding agent can use it to generate text and media, analyze files, and delegate tasks to [Gemini managed agents](/docs/agents). It works with Antigravity, Claude Code, Cursor, and any standard shell environment.
 
+{% callout type="info" %}
+  **Using an AI coding agent?** Install the [`gemini-api-cli`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli) skill alongside the binary so your agent knows when to call `gemini-api` and how to use its flags, schemas, and output formats:
+
+  ```bash
+  npx skills add google-gemini/gemini-skills --skill gemini-api-cli
+  ```
+
+{% /callout %}
+
 Every feature runs as a standard shell command on the [Interactions API](/docs/interactions-overview). Run the same commands from an agent subprocess, your terminal, or a CI pipeline:
 
 ```bash
@@ -71,7 +80,7 @@ With `-o json`, media commands still write the file to disk and print metadata t
 
 ## Get started  {% id="get-started" %}
 
-Install the CLI, put `gemini-api` on your `PATH`, set `GEMINI_API_KEY`, and add usage rules to your coding agent.
+Install the CLI, put `gemini-api` on your `PATH`, set `GEMINI_API_KEY`, and install the `gemini-api-cli` skill for your coding agent.
 
 ### 1. Install the binary  {% id="install" %}
 
@@ -134,20 +143,37 @@ gemini-api generate "Confirm CLI setup in one sentence." --dry-run
 
 {% /callout %}
 
-### 3. Give your agent instructions  {% id="agent-instructions" %}
+### 3. Install the agent skill  {% id="agent-instructions" %}
 
-Add this snippet to your project's `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or system prompt so your coding agent knows how to use `gemini-api`:
+Install the [`gemini-api-cli`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli) skill so your coding agent knows when to reach for `gemini-api`, how to inspect `--usage` and `--schema`, and how to chain file paths and interaction IDs:
 
-```markdown
-## Gemini API CLI (`gemini-api`)
-
-You have access to `gemini-api` through the shell. Use it to generate text or media (images, speech, music, video), analyze documents and recordings, or run and manage Gemini managed agents.
-
-1. Run `gemini-api --help` or `gemini-api --usage` to choose a command, and `gemini-api <command> --schema` before building a `--body` JSON payload.
-2. Preview unfamiliar or complex calls offline with `--dry-run -o json`.
-3. For a single JSON result or `--jq` filtering on `generate` or `agent run`, pass `--stream=false -o json`.
-4. To chain multi-step workflows, capture the output paths that media and transcription commands print to stdout, and the `id` values returned by `generate` or `agent run`.
+```bash
+# Install in your current project (add --global to install across all projects)
+npx skills add google-gemini/gemini-skills --skill gemini-api-cli
 ```
+
+In Antigravity, you can also install the [Gemini API plugin](/docs/coding-agents#gemini-api-plugin) (`agy plugin install https://github.com/google-gemini/gemini-skills`), which bundles `gemini-api-cli` with all official Gemini skills and the Docs MCP server.
+
+{% details %}
+  {% summary %}
+  Manual fallback (`AGENTS.md` / `CLAUDE.md`)
+
+  {% /summary %}
+
+  If your environment doesn't support agent skills, add this snippet to your project's `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or system prompt:
+
+  ```markdown
+  ## Gemini API CLI (`gemini-api`)
+  
+  You have access to `gemini-api` through the shell. Use it to generate text or media (images, speech, music, video), analyze documents and recordings, or run and manage Gemini managed agents.
+  
+  1. Run `gemini-api --help` or `gemini-api --usage` to choose a command, and `gemini-api <command> --schema` before building a `--body` JSON payload.
+  2. Preview unfamiliar or complex calls offline with `--dry-run -o json`.
+  3. For a single JSON result or `--jq` filtering on `generate` or `agent run`, pass `--stream=false -o json`.
+  4. To chain multi-step workflows, capture the output paths that media and transcription commands print to stdout, and the `id` values returned by `generate` or `agent run`.
+  ```
+
+{% /details %}
 
 Then prompt your coding agent as usual:
 
@@ -330,5 +356,6 @@ Run `gemini-api --help-global` to list global flags shared by every command (aut
 - [Coding agent setup](/docs/coding-agents)
 - [Interactions API](/docs/interactions-overview)
 - [Gemini managed agents](/docs/agents)
+- [gemini-api-cli skill on GitHub](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli)
 - [gemini-api-cli on GitHub](https://github.com/google-gemini/gemini-api-cli)
 

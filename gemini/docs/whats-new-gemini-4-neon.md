@@ -9,12 +9,9 @@ Gemini 4 Neon (`gemini-4-neon`) brings frontier-level intelligence with fast end
 
 Gemini 4 Neon is available on the paid tier of the Gemini API (across both `generateContent` and the Interactions API) and with Google AI Pro and Ultra plans in Google AI Studio. Like the other Gemini 4 models, it features a unified 1M-token context window and long decode up to 1M tokens. It supports four thinking levels: `low`, `medium`, `high` (default), and [`xhigh`](/docs/thinking#understanding-thinking-levels).
 
-{% related-card %}
+{% card-grid %}
   {% card description="Test prompts with Gemini 4 Neon in Google AI Studio." href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon" icon="experiment" title="Try in AI Studio" /%}
 
-{% /related-card %}
-
-{% card-grid columns="2" %}
   {% card description="Move existing workloads to Gemini 4 Neon with the migration checklist." href="/docs/whats-new-gemini-4-neon#migration-checklist" icon="rocket_launch" title="Migrate to Neon" /%}
 
   {% card description="View token limits, supported capabilities, and full specifications." href="/docs/models/gemini-4-neon" icon="id_card" title="Model card" /%}

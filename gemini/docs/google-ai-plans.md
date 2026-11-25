@@ -18,8 +18,8 @@ Both plans also include monthly promotional Google Cloud credits from the [Googl
 | Plan | AI Studio daily quota | Model access | Monthly API credits |
 | :--- | :--- | :--- | :--- |
 | **Free** | Modest quota | Basic access, including [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen). | None |
-| **AI Pro** | Higher quota | Access to [Gemini 4 Neon](/docs/models/gemini-4-neon), Gemini Pro, [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1), and [Lyria 3.5](/docs/models/lyria-3.5). | $10/month |
-| **AI Ultra** | Highest quota | Highest limits and frontier models, including [Gemini 4 Carbon](/docs/models/gemini-4-carbon) and [Gemini 4 Neon](/docs/models/gemini-4-neon). | $40/month (Ultra 5x) or $100/month (Ultra 20x) |
+| **AI Pro** | Higher quota | Access to [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1), and [Lyria 3.5](/docs/models/lyria-3.5). | $10/month |
+| **AI Ultra** | Highest quota | Highest limits and frontier models, including [Gemini 4 Carbon](/docs/models/gemini-4-carbon) and [Gemini 4 Neon](/docs/models/gemini-4-neon). | $40/month (Ultra 5x) or $100/month (Ultra 20x) |
 
 ## Claim monthly API credits in AI Studio  {% id="claim-api-credits" %}
 
@@ -61,6 +61,7 @@ If you want to build and deploy full-stack apps without setting up Cloud Billing
 
 ## Limitations  {% id="limitations" %}
 
+* **Personal Google Accounts only:** The plans on this page apply to personal Google Accounts. AI Pro and AI Ultra benefits in AI Studio are [not included in Google Workspace](https://one.google.com/about/google-ai-plans/#:~:text=I%E2%80%99m%20a%20Google%20Workspace%20customer%2C%20can%20I%20sign%20up%20for%20Google%20AI%20plans%3F) plans and those associated with them. For higher rate limits and access to all models, a [Gemini API key](https://aistudio.google.com/apikey) is the recommended alternative.
 * **Subscription quota vs. API credits:** Your Google AI plan daily quota applies only within the Google AI Studio web interface. Claimed Google Cloud credits apply to Gemini API requests made with a paid API key, both in AI Studio and in external applications.
 * **Different from API billing:** Google AI plans for AI Studio are separate from [Gemini API usage tiers](/docs/billing), which govern API rate limits and spend caps.
 * **Primary subscriber only:** Monthly API credits are issued only to the primary subscriber's Google Account and can be applied to a single Cloud Billing account. Family plan members and Google AI Plus plans are not eligible for Google Developer Program API credits.

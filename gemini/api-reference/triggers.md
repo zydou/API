@@ -513,6 +513,10 @@ A trigger configuration that is scheduled to run an agent.
 
   If true, loading of tools on this MCP server is deferred.
 
+  **credential**: `string`
+
+  Optional reference to a server-managed Credential resource by ID.
+
   {% /details %}
 
   {% details %}
@@ -981,7 +985,7 @@ A trigger configuration that is scheduled to run an agent.
 
   **environment_id**: `string`
 
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one.
+  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
   {% details %}
   {% summary %}
