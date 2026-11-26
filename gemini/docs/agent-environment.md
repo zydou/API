@@ -3462,7 +3462,8 @@ ports.
 
 To connect a self-hosted environment:
 
-1.  Call `POST /v1beta/environments` with `{"mode": "self_hosted"}` to get an
+1.  Run `gemini-api environments create --mode self_hosted` (or call
+    `POST /v1beta/environments` with `{"mode": "self_hosted"}`) to get an
     environment `id` and a one-time `environment_key`.
 2.  Run `gemini-api environments connect` (from
     [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli))

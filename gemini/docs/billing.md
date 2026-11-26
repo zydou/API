@@ -570,10 +570,28 @@ and AI Studio.
 Billing for the Gemini API is handled by the [Cloud billing](https://cloud.google.com/billing/docs/concepts) system. Learn about the
 in-product Cloud Billing setup in the [Cloud Billing documentation](https://docs.cloud.google.com/billing/docs/in-product-billing-setup).
 
-### Am I charged for failed requests?  {% class="hide-from-toc" id="am-i-charged-for-failed-requests" %}
+### Am I charged for failed, blocked, or canceled requests?  {% class="hide-from-toc" id="am-i-charged-for-failed-requests" %}
 
-If your request fails with a 400 or 500 error, you won't be charged for the
-tokens used. However, the request will still count against your quota.
+Charges depend on how the request ends.
+
+| Scenario | Input tokens | Output and thinking tokens |
+| :--- | :--- | :--- |
+| HTTP 4xx or 5xx error (request still counts against quota) | Not billed | Not billed |
+| HTTP 200 with prompt blocked (`promptFeedback.blockReason`, no candidates) | Not billed | Not billed |
+| HTTP 200 with `finishReason: SAFETY` | Billed (cached tokens use the cached rate) | Not billed (or only earlier streamed chunks) |
+| HTTP 200 with another non-standard `finishReason` (unary or first streamed chunk) | Not billed | Not billed |
+| HTTP 200 with another non-standard `finishReason` (after earlier streamed chunks) | Billed (cached tokens use the cached rate) | Only tokens from earlier streamed chunks |
+| Canceled stream before the first chunk | Not billed | Not billed |
+| Canceled stream after one or more chunks | May be billed | May be billed up to the last delivered chunk |
+
+Any `finishReason` other than `STOP`, `MAX_TOKENS`, `CONTINUATION`, or `SAFETY` follows the non-standard rows above. Examples include `PROHIBITED_CONTENT`, `RECITATION`, `MALFORMED_FUNCTION_CALL`, `MALFORMED_RESPONSE`, and `OTHER`.
+
+On a stopped stream, you pay for `candidatesTokenCount` and `thoughtsTokenCount` from chunks delivered before the cutoff. You don't pay for tokens in the final stopped chunk. When you pay for input tokens, `cachedContentTokenCount` keeps the cached input rate.
+
+{% callout type="note" %}
+  Note: On HTTP 200 responses with unbilled input, the API can still populate `usageMetadata`, including `promptTokenCount`. The response does not include a field showing that input tokens had no charge.
+
+{% /callout %}
 
 ### Is `GetTokens` billed?  {% class="hide-from-toc" id="is-gettokens-billed" %}
 

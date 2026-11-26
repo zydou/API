@@ -730,7 +730,7 @@ This page documents updates to the Gemini API.
 
 *   Released `gemma-4-26b-a4b-it` and `gemma-4-31b-it`, available on [AI
     Studio](https://aistudio.google.com) and through the Gemini API, as part of
-    the [Gemma 4](https://ai.google.dev/gemma/docs/core) launch.
+    the [Gemma 4](https://gemma.ai/models/gemma-4/) launch.
 
 ## April 1, 2026  {% id="04-01-2026" %}
 
@@ -1310,7 +1310,7 @@ This page documents updates to the Gemini API.
 
 *   Released `gemma-3n-e4b-it` preview, available on [AI
     Studio](https://aistudio.google.com) and through the Gemini API, as part of
-    the [Gemma 3n](https://ai.google.dev/gemma/docs/3n) launch.
+    the [Gemma 3n](https://gemma.ai/models/gemma-3n/) launch.
 
 
 ## May 7, 2025  {% id="05-07-2025" %}
@@ -1421,7 +1421,7 @@ This page documents updates to the Gemini API.
 
 *   Released `gemma-3-27b-it`, available on [AI
     Studio](https://aistudio.google.com) and through the Gemini API, as part of
-    the [Gemma 3](https://ai.google.dev/gemma/docs/core) launch.
+    the [Gemma 3](https://gemma.ai/models/gemma-3/) launch.
 
 
 **API updates:**

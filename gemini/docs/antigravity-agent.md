@@ -137,7 +137,7 @@ See the [Quickstart](/docs/managed-agents-quickstart) for multi-turn usage and s
 
 ## Supported tools  {% id="supported-tools" %}
 
-By default, the agent has access to `code_execution`, `google_search`, and `url_context`. Filesystem tools are enabled automatically when you specify the `environment` parameter. You can also define **custom functions** to connect the agent to your own APIs and tools. You only need to specify the `tools` parameter when customizing or restricting the default set, or when adding custom functions.
+By default, the agent has access to `code_execution`, `google_search`, and `url_context`. Filesystem tools are enabled automatically when you specify the `environment` parameter. You can also define **custom functions** to connect the agent to your own APIs and tools. You only need to specify the `tools` parameter when customizing or restricting the default set, or when adding custom functions. Passing an empty list (`tools: []`) leaves all default tools enabled; only a non-empty list restricts the default set.
 
 | Tool | Type value | Description |
 | :--- | :--- | :--- |
@@ -472,7 +472,7 @@ The Antigravity agent supports multimodal inputs. Currently, only `text` and `im
 
 Function calling allows you to connect the Antigravity agent to external APIs and databases by defining custom tools the agent can invoke. For general concepts, see [Function calling with the Gemini API](/docs/function-calling).
 
-The following example demonstrates a 2-turn interaction. The agent first requests a custom `get_weather` function call, and the client executes it and returns the result in the second turn.
+The following example demonstrates a 2-turn interaction. The agent first requests a custom `get_weather` function call, and the client executes it and returns the result in the second turn. Continuation turns using `previous_interaction_id` must pass the exact same `tools` list as Turn 1.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -498,15 +498,17 @@ The following example demonstrates a 2-turn interaction. The agent first request
       },
   }
   
+  tools = [
+      {"type": "code_execution"},  # Enable default code execution
+      get_weather_tool,            # Add custom function
+  ]
+  
   # 2. Call the agent with the custom tool (Turn 1)
   interaction = client.interactions.create(
       agent="antigravity-preview-09-2026",
       input="What is the weather in Tokyo?",
       environment="remote",
-      tools=[
-          {"type": "code_execution"},  # Enable default code execution
-          get_weather_tool,            # Add custom function
-      ],
+      tools=tools,
   )
   
   # Check if the agent requested a function call
@@ -532,6 +534,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
               agent="antigravity-preview-09-2026",
               previous_interaction_id=interaction.id,  # Reference the interaction ID
               environment=interaction.environment_id,
+              tools=tools,
               input=[
                   {
                       "type": "function_result",
@@ -558,29 +561,31 @@ The following example demonstrates a 2-turn interaction. The agent first request
   
   const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
+  const tools = [
+    { type: "code_execution" },
+    {
+      type: "function",
+      name: "get_weather",
+      description: "Gets the current weather for a given location.",
+      parameters: {
+        type: "object",
+        properties: {
+          location: {
+            type: "string",
+            description: "The city and country, e.g. San Francisco, USA",
+          },
+        },
+        required: ["location"],
+      },
+    },
+  ];
+  
   // 1. Call the agent with the custom tool (Turn 1)
   const interaction = await client.interactions.create({
     agent: "antigravity-preview-09-2026",
     input: "What is the weather in Tokyo?",
     environment: "remote",
-    tools: [
-      { type: "code_execution" },
-      {
-        type: "function",
-        name: "get_weather",
-        description: "Gets the current weather for a given location.",
-        parameters: {
-          type: "object",
-          properties: {
-            location: {
-              type: "string",
-              description: "The city and country, e.g. San Francisco, USA",
-            },
-          },
-          required: ["location"],
-        },
-      },
-    ],
+    tools,
   }, { timeout: 300000 });
   
   if (interaction.status === "requires_action") {
@@ -611,6 +616,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
           agent: "antigravity-preview-09-2026",
           previous_interaction_id: interaction.id, // Reference the interaction ID
           environment: interaction.environment_id,
+          tools,
           input: [
             {
               type: "function_result",
@@ -673,6 +679,21 @@ The following example demonstrates a 2-turn interaction. The agent first request
         \"agent\": \"antigravity-preview-09-2026\",
         \"previous_interaction_id\": \"$INTERACTION_ID\",
         \"environment\": \"$ENVIRONMENT_ID\",
+        \"tools\": [
+            {\"type\": \"code_execution\"},
+            {
+                \"type\": \"function\",
+                \"name\": \"get_weather\",
+                \"description\": \"Gets the current weather for a given location.\",
+                \"parameters\": {
+                    \"type\": \"object\",
+                    \"properties\": {
+                        \"location\": {\"type\": \"string\"}
+                    },
+                    \"required\": [\"location\"]
+                }
+            }
+        ],
         \"input\": [
             {
                 \"type\": \"function_result\",
@@ -773,6 +794,10 @@ The following example demonstrates a 2-turn interaction. The agent first request
               .agent(AgentOption.of("antigravity-preview-09-2026"))
               .previousInteractionId(interaction.id().orElse(""))
               .environment(CreateAgentInteractionEnvironment.of(interaction.environmentId().orElse("")))
+              .tools(List.of(
+                  CodeExecution.builder().build(),
+                  getWeatherTool
+              ))
               .input(InteractionsInput.ofStep(List.of(resultStep)))
               .build();
   
@@ -826,16 +851,18 @@ The following example demonstrates a 2-turn interaction. The agent first request
           },
       })
   
+      tools := []interactions.Tool{
+          interactions.NewTool(interactions.CodeExecution{}), // Enable default code execution
+          getWeatherTool,                                     // Add custom function
+      }
+  
       // 2. Call the agent with the custom tool (Turn 1)
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
               Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
               Input:       interactions.NewInteractionsInput("What is the weather in Tokyo?"),
               Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.CodeExecution{}), // Enable default code execution
-                  getWeatherTool, // Add custom function
-              },
+              Tools:       tools,
           }),
       })
       if err != nil {
@@ -877,6 +904,7 @@ The following example demonstrates a 2-turn interaction. The agent first request
                       Agent:                 interactions.AgentOption("antigravity-preview-09-2026"),
                       PreviousInteractionID: interaction.ID,
                       Environment:           genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(*interaction.EnvironmentID)),
+                      Tools:                 tools,
                       Input: interactions.NewInteractionsInput([]interactions.Step{
                           interactions.NewStep(resultStep),
                       }),
@@ -2600,9 +2628,8 @@ limit token usage. You can also monitor progress in real time with
 In addition to [model selection](/docs/antigravity-agent#model-selection), set `max_total_tokens` inside `agent_config` (with `"type": "antigravity"`) to limit
 the total number of tokens (input + output + thinking) an interaction can consume.
 Cached tokens do not count toward this limit. When the agent reaches the limit, the
-interaction stops and returns with `status: "incomplete"`. The limit is best-effort:
-actual usage may slightly exceed it depending on when the agent checks the budget
-between steps.
+interaction stops and returns with `status: "incomplete"`. The limit is checked between
+model steps, so actual usage can exceed the cap by up to one full model step.
 
 Set the budget on the interaction request in `agent_config` alongside `agent` and `input`.
 
@@ -2960,7 +2987,7 @@ Costs vary based on task complexity. The agent autonomously determines how many 
 ## Limitations  {% id="limitations" %}
 
 - **Preview status:** The Antigravity agent and the Interactions API. Features and schemas may change.
-- **Unsupported generation config:** The following parameters are not supported and return a 400 error: `temperature`, `top_p`, `top_k`, `stop_sequences`, `max_output_tokens`.
+- **Unsupported generation config:** The following parameters are not supported and return a 400 error: `temperature`, `top_p`, `top_k`, `stop_sequences`, `max_output_tokens`, `thinking_level`, `thinking_summaries`.
 - **Structured output:** The Antigravity agent does not support structured outputs.
 - **Unavailable tools:** `file_search`, `computer_use`, and `google_maps` are not yet supported.
 - **Remote MCP limitations:** Server-Sent Events (SSE) transport is not supported (use Streamable HTTP). Additionally, the server `name` must be strictly lowercase and alphanumeric (using uppercase letters triggers a generic `400 Bad Request` error).

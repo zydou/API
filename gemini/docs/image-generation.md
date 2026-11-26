@@ -1172,6 +1172,7 @@ can include the following:
 
   {% tab label="CLI" %}
   ```bash
+  # The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64). Use gemini-api files upload --wait for larger files.
   gemini-api image "An office group photo of these people, they are making funny faces." \
     -i person1.png -i person2.png -i person3.png -i person4.png -i person5.png \
     --aspect-ratio 5:4 \
@@ -1394,6 +1395,7 @@ excluded from the response (see [Grounding with Google Image Search](/docs/image
 
   {% tab label="CLI" %}
   ```bash
+  # --out saves only the image; pass --raw-response -o json instead to inspect grounding metadata (search_suggestions / url_citation).
   gemini-api image "Visualize the current weather forecast for the next 5 days in San Francisco as a clean, modern weather chart. Add a visual on what I should wear each day" \
     --body '{"tools":[{"type":"google_search"}]}' \
     --output-mime-type image/jpeg \

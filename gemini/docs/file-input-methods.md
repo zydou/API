@@ -201,6 +201,8 @@ input types and limits.
 
   {% tab label="CLI" %}
   ```bash
+  # The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64).
+  # For larger files, upload first with gemini-api files upload <path> --wait.
   gemini-api analyze -m gemini-4-hydrogen -i my_local_file.pdf "Summarize this document"
   ```
 
@@ -484,7 +486,9 @@ input.
 
   {% tab label="CLI" %}
   ```bash
-  curl -sL -o base64_pdf.pdf "https://discovery.ucl.ac.uk/id/eprint/10089234/1/343019_3_art_0_py4t4l_convrt.pdf"
+  # The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64).
+  # For larger files, upload first with gemini-api files upload <path> --wait.
+  curl -fsSL -o base64_pdf.pdf "https://discovery.ucl.ac.uk/id/eprint/10089234/1/343019_3_art_0_py4t4l_convrt.pdf"
   gemini-api analyze -m gemini-4-hydrogen -i base64_pdf.pdf "Summarize this document"
   ```
 
@@ -793,7 +797,7 @@ service account file is in the current directory, named
 
   {% /tab %}
 
-  {% tab label="Javascript" %}
+  {% tab label="JavaScript" %}
   ```javascript
   const { GoogleAuth } = require('google-auth-library');
   
@@ -809,65 +813,6 @@ service account file is in the current directory, named
     scopes: GCS_READ_SCOPES
   });
   ```
-
-  {% /tab %}
-
-  {% tab label="gcloud CLI" %}
-  ```bash
-  gcloud auth application-default login \
-    --client-id-file=service-account.json \
-    --scopes='https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/devstorage.read_only'
-  ```
-
-  **On Google Cloud**
-
-  If you are running directly in Google Cloud, for example by using [Cloud
-    Run functions](https://cloud.google.com/functions) or a
-    [Compute Engine instance](https://cloud.google.com/products/compute), you will
-    have implicit credentials but will need to re-authenticate to grant the
-    appropriate scopes.
-
-  {% /tab %}
-
-  {% tab label="Python" %}
-  This code expects that the service is running in an environment where
-    [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
-    can be obtained automatically, such as Cloud Run or Compute Engine.
-
-  ```
-  ```python
-  ```
-
-  import google.auth
-
-  GCS_READ_SCOPES = [
-    'https://www.googleapis.com/auth/devstorage.read_only',
-    'https://www.googleapis.com/auth/cloud-platform'
-    ]
-
-  credentials, project = google.auth.default(scopes=GCS_READ_SCOPES)
-    ```
-
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  This code expects that the service is running in an environment where
-    [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
-    can be obtained automatically, such as Cloud Run or Compute Engine.
-
-  ```
-  ```javascript
-  ```
-
-  const { GoogleAuth } = require('google-auth-library');
-
-  const auth = new GoogleAuth({
-    scopes: [
-    'https://www.googleapis.com/auth/devstorage.read_only',
-    'https://www.googleapis.com/auth/cloud-platform'
-    ]
-    });
-    ```
 
   {% /tab %}
 
@@ -892,19 +837,70 @@ service account file is in the current directory, named
 
   {% /tab %}
 
+  {% tab label="Shell" %}
+  ```bash
+  export GOOGLE_APPLICATION_CREDENTIALS="service-account.json"
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+**On Google Cloud**
+
+If you are running directly in Google Cloud, for example by using [Cloud
+Run functions](https://cloud.google.com/functions) or a
+[Compute Engine instance](https://cloud.google.com/products/compute), you will
+have implicit credentials but will need to re-authenticate to grant the
+appropriate scopes.
+
+{% tabs %}
+  {% tab label="Python" %}
+  This code expects that the service is running in an environment where
+    [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
+    can be obtained automatically, such as Cloud Run or Compute Engine.
+
+  ```python
+  import google.auth
+  
+  GCS_READ_SCOPES = [
+    'https://www.googleapis.com/auth/devstorage.read_only',
+    'https://www.googleapis.com/auth/cloud-platform'
+  ]
+  
+  credentials, project = google.auth.default(scopes=GCS_READ_SCOPES)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  This code expects that the service is running in an environment where
+    [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
+    can be obtained automatically, such as Cloud Run or Compute Engine.
+
+  ```javascript
+  const { GoogleAuth } = require('google-auth-library');
+  
+  const auth = new GoogleAuth({
+    scopes: [
+      'https://www.googleapis.com/auth/devstorage.read_only',
+      'https://www.googleapis.com/auth/cloud-platform'
+    ]
+  });
+  ```
+
+  {% /tab %}
+
   {% tab label="gcloud CLI" %}
   This is an interactive command. For services like Compute Engine you can attach
     scopes to the running service at the config level. See the
     [user-managed service docs](https://docs.cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#using)
     for an example.
 
-  ```
   ```bash
+  gcloud auth application-default login \
+  --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/devstorage.read_only"
   ```
-
-  gcloud auth application-default login   
-    --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/devstorage.read_only"
-    ```
 
   {% /tab %}
 
@@ -1071,6 +1067,7 @@ service account file is in the current directory, named
 
   {% tab label="CLI" %}
   ```bash
+  # Pass --access-token as an explicit flag so OAuth 2.0 overrides GEMINI_API_KEY when both are set.
   gemini-api files register \
     --uris '["gs://my_bucket/some_object.pdf", "gs://bucket2/object2.txt"]' \
     --access-token "$(gcloud auth application-default print-access-token)" \
@@ -1223,7 +1220,7 @@ to 15 MB. For larger files, use the
 
   {% /tab %}
 
-  {% tab label="Javascript" %}
+  {% tab label="JavaScript" %}
   ```javascript
   import { GoogleGenAI } from '@google/genai';
   

@@ -10,11 +10,11 @@ Gemini 4 Carbon (`gemini-4-carbon`) is our strongest reasoning model, built for 
 Gemini 4 Carbon is available on the paid tier of the Gemini API and in Google AI Studio. Like [Gemini 4 Argon](/docs/whats-new-gemini-4-argon), it supports a unified 1M-token context window, long decode up to 1M tokens, and tunable thinking levels (`low`, `medium`, `high`) at the same per-token price.
 
 {% card-grid %}
-  {% card description="View token limits, supported capabilities, and full specifications." href="/docs/models/gemini-4-carbon" icon="id_card" title="Model card" /%}
-
   {% card description="Build and verify full-stack web and 3D apps with Gemini 4 Carbon." href="https://aistudio.google.com/apps?model=gemini-4-carbon" icon="experiment" title="Build in AI Studio" /%}
 
   {% card description="Read practical prompting and multi-agent patterns for Gemini 4 Carbon." href="https://aistudio.google.com/learn/gemini-4-carbon-developer-guide" icon="rocket_launch" title="Developer guide" /%}
+
+  {% card description="View token limits, supported capabilities, and full specifications." href="/docs/models/gemini-4-carbon" icon="id_card" title="Model card" /%}
 
 {% /card-grid %}
 
