@@ -275,6 +275,84 @@ export async function sendEvent(
 }
 ```
 
+```python
+import base64
+import hashlib
+import hmac
+import json
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from urllib.parse import urlsplit
+
+
+@dataclass(frozen=True)
+class Subscription:
+    id: str
+    url: str
+    secret: str
+
+
+def encode_event(event: dict[str, object]) -> bytes:
+    body = json.dumps(
+        event, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    ).encode("utf-8")
+    if len(body) > 256 * 1024:
+        raise ValueError("Event payload exceeds 256 KiB")
+    return body
+
+
+def prepare_event(
+    subscription: Subscription, event: dict[str, object]
+) -> tuple[bytes, dict[str, str]]:
+    event_id = event.get("eventId")
+    if not isinstance(event_id, str) or not event_id or not subscription.id:
+        raise ValueError(
+            "Event ID must be a nonempty string and subscription ID must not be empty"
+        )
+    body = encode_event(event)
+    timestamp = str(int(time.time()))
+    secret = subscription.secret.removeprefix("whsec_")
+    key = base64.b64decode(secret, validate=True)
+    if not key:
+        raise ValueError("Webhook signing key must not be empty")
+    signed = f"{event_id}.{timestamp}.".encode() + body
+    signature = base64.b64encode(hmac.digest(key, signed, hashlib.sha256)).decode(
+        "ascii"
+    )
+    return body, {
+        "Content-Type": "application/json",
+        "webhook-id": event_id,
+        "webhook-timestamp": timestamp,
+        "webhook-signature": f"v1,{signature}",
+        "X-MCP-Subscription-Id": subscription.id,
+    }
+
+
+# The caller supplies a transport that validates public destination addresses on
+# every connection, preserves TLS hostname verification, and refuses redirects.
+# No default transport can safely make this decision for arbitrary subscribers.
+ValidatedTransport = Callable[[str, bytes, dict[str, str]], int]
+
+
+def send_event(
+    subscription: Subscription,
+    event: dict[str, object],
+    *,
+    validated_transport: ValidatedTransport,
+) -> dict[str, object]:
+    target = urlsplit(subscription.url)
+    if target.scheme != "https" or not target.hostname:
+        raise ValueError("Subscription URL must be an absolute HTTPS URL")
+    if target.username is not None or target.password is not None or target.fragment:
+        raise ValueError("Subscription URL must not contain credentials or a fragment")
+    body, headers = prepare_event(subscription, event)
+    status = validated_transport(subscription.url, body, headers)
+    if 300 <= status < 400:
+        raise RuntimeError("Webhook redirects are not allowed")
+    return {"accepted": 200 <= status < 300, "status": status}
+```
+
 ```go
 package main
 

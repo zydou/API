@@ -432,6 +432,142 @@ registerAppTool(
 );
 ```
 
+```python
+# From src/content/platform/python-examples, after installing TypeScript dependencies
+# ../typescript-examples/node_modules/.bin/esbuild \
+#   ../typescript-examples/support/result-widget.ts \
+#   --bundle --format=esm --outfile=widget.js
+import re
+from pathlib import Path
+
+import uvicorn
+from mcp import types
+from mcp.server.lowlevel import Server
+from mcp.server.lowlevel.helper_types import ReadResourceContents
+from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
+from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import AnyUrl
+from starlette.applications import Starlette
+from starlette.routing import Route
+
+server = Server("docs-example", version="1.0.0")
+
+WIDGET_URI = "ui://widget/story.html"
+MIME_TYPE = "text/html;profile=mcp-app"
+
+
+@server.list_tools()
+async def list_tools() -> list[types.Tool]:
+    return [
+        types.Tool(
+            name="search",
+            title="Public Search",
+            description="Search public documents.",
+            inputSchema={
+                "type": "object",
+                "properties": {"q": {"type": "string"}},
+                "required": ["q"],
+                "additionalProperties": False,
+            },
+            _meta={
+                "securitySchemes": [
+                    {"type": "noauth"},
+                    {"type": "oauth2", "scopes": ["search.read"]},
+                ],
+                "ui": {"resourceUri": WIDGET_URI},
+                "openai/toolInvocation/invoking": "Searching…",
+                "openai/toolInvocation/invoked": "Results ready",
+            },
+        )
+    ]
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> types.CallToolResult:
+    if name != "search":
+        raise ValueError(f"Unknown tool: {name}")
+    query = arguments.get("q")
+    if not isinstance(query, str):
+        raise ValueError("q must be a string")
+    # Public example data; these security scheme hints do not implement OAuth.
+    documents = [
+        {
+            "id": "intro",
+            "title": "Introduction to Acme",
+            "url": "https://example.com/intro",
+        }
+    ]
+    results = [
+        item for item in documents if query.casefold() in item["title"].casefold()
+    ]
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=f"Found {len(results)} results.")],
+        structuredContent={"results": results},
+    )
+
+
+# Build support/result-widget.ts as widget.js in the working directory first.
+def load_widget() -> str:
+    script = Path("widget.js").read_text(encoding="utf-8")
+    if not script.strip():
+        raise ValueError("widget.js must contain the built browser component")
+    escaped = re.sub(r"</script", lambda _: r"<\/script", script, flags=re.IGNORECASE)
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<title>Tool result</title><body><div id="root"></div>'
+        f'<script type="module">{escaped}</script></body></html>'
+    )
+
+
+@server.list_resources()
+async def list_resources() -> list[types.Resource]:
+    return [types.Resource(name="widget", uri=AnyUrl(WIDGET_URI), mimeType=MIME_TYPE)]
+
+
+@server.read_resource()
+async def read_resource(uri: AnyUrl) -> list[ReadResourceContents]:
+    if str(uri) != WIDGET_URI:
+        raise ValueError(f"Unknown resource: {uri}")
+    return [ReadResourceContents(content=load_widget(), mime_type=MIME_TYPE)]
+
+
+# For an HTTPS tunnel, stop this server and append your tunnel's exact
+# hostname to allowed_hosts below, for example "your-tunnel.ngrok.app".
+# Use only the hostname, without https://, a path, or a wildcard. Keep the
+# loopback entries for local testing. Update the hostname if the tunnel changes.
+# Restart from src/content/platform/python-examples with:
+# python apps-sdk-reference/meta-fields-on-tool-descriptor.py
+# Connect ChatGPT to the tunnel's HTTPS URL with /mcp appended.
+# Keep allowed_origins restricted to trusted browser origins. ChatGPT's server
+# connection does not require adding the tunnel URL to allowed_origins.
+# Keep DNS-rebinding protection enabled; other hostnames must stay rejected.
+sessions = StreamableHTTPSessionManager(
+    server,
+    json_response=True,
+    stateless=True,
+    security_settings=TransportSecuritySettings(
+        allowed_hosts=["127.0.0.1:*", "localhost:*"],
+        allowed_origins=["http://localhost:6274", "http://127.0.0.1:6274"],
+    ),
+)
+
+
+class McpEndpoint:
+    async def __call__(self, scope, receive, send):
+        await sessions.handle_request(scope, receive, send)
+
+
+app = Starlette(
+    lifespan=lambda app: sessions.run(),
+    routes=[Route("/mcp", McpEndpoint(), methods=["GET", "POST", "DELETE"])],
+)
+
+
+if __name__ == "__main__":
+    load_widget()  # Fail before serving if the browser asset is missing.
+    uvicorn.run(app, host="127.0.0.1", port=3000)
+```
+
 ```go
 package main
 
@@ -487,6 +623,274 @@ func main() {
 		log.Fatal(err)
 	}
 }
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessServerFeatures;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+// UI asset build from src/content/platform/java-examples:
+// ../typescript-examples/node_modules/.bin/esbuild \
+//   ../typescript-examples/support/result-widget.ts \
+//   --bundle --format=esm --outfile=widget.js
+public final class AppsSdkReferenceToolDescriptorExample {
+  public static void main(String[] args) throws Exception {
+    var json = JsonMapper.builder().build();
+    var mapper = new JacksonMcpJsonMapper(json);
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    // Build support/result-widget.ts as widget.js in the working directory first.
+    String script = Files.readString(Path.of("widget.js"));
+    if (script.isBlank())
+      throw new IllegalArgumentException("widget.js must contain the built browser component");
+    String escaped =
+        Pattern.compile("</script", Pattern.CASE_INSENSITIVE)
+            .matcher(script)
+            .replaceAll(Matcher.quoteReplacement("<\\/script"));
+    String html =
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Tool"
+            + " result</title><body><div id=\"root\"></div><script type=\"module\">"
+            + escaped
+            + "</script></body></html>";
+    var resource =
+        McpSchema.Resource.builder()
+            .name("widget")
+            .uri("ui://widget/story.html")
+            .mimeType("text/html;profile=mcp-app")
+            .build();
+    var tool =
+        McpSchema.Tool.builder()
+            .name("search")
+            .title("Public Search")
+            .description("Search public documents.")
+            .inputSchema(
+                mapper,
+                """
+                {"type":"object","properties":{"q":{"type":"string"}},"required":["q"],"additionalProperties":false}
+                """)
+            // These are discovery hints; this public data example does not implement OAuth.
+            .meta(
+                Map.of(
+                    "securitySchemes",
+                    List.of(
+                        Map.of("type", "noauth"),
+                        Map.of("type", "oauth2", "scopes", List.of("search.read"))),
+                    "ui",
+                    Map.of("resourceUri", resource.uri()),
+                    "openai/toolInvocation/invoking",
+                    "Searching…",
+                    "openai/toolInvocation/invoked",
+                    "Results ready"))
+            .build();
+    var server =
+        McpServer.sync(transport)
+            .serverInfo("docs-example", "1.0.0")
+            .capabilities(
+                McpSchema.ServerCapabilities.builder().tools(false).resources(false, false).build())
+            .resources(
+                new McpStatelessServerFeatures.SyncResourceSpecification(
+                    resource,
+                    (exchange, request) ->
+                        new McpSchema.ReadResourceResult(
+                            List.of(
+                                new McpSchema.TextResourceContents(
+                                    resource.uri(), resource.mimeType(), html)))))
+            .toolCall(
+                tool,
+                (exchange, request) -> {
+                  Object query = request.arguments() == null ? null : request.arguments().get("q");
+                  if (!(query instanceof String q))
+                    return McpSchema.CallToolResult.builder()
+                        .isError(true)
+                        .addTextContent("q must be a string")
+                        .build();
+                  // Public example data; replace with your application's search.
+                  var documents =
+                      List.of(
+                          Map.of(
+                              "id",
+                              "intro",
+                              "title",
+                              "Introduction to Acme",
+                              "url",
+                              "https://example.com/intro"));
+                  var results =
+                      documents.stream()
+                          .filter(
+                              item ->
+                                  item.get("title")
+                                      .toLowerCase(Locale.ROOT)
+                                      .contains(q.toLowerCase(Locale.ROOT)))
+                          .toList();
+                  return McpSchema.CallToolResult.builder()
+                      .structuredContent(Map.of("results", results))
+                      .addTextContent("Found " + results.size() + " results.")
+                      .isError(false)
+                      .build();
+                })
+            .build();
+    var httpServer = new org.eclipse.jetty.server.Server();
+    var connector = new org.eclipse.jetty.server.ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new org.eclipse.jetty.ee10.servlet.ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new org.eclipse.jetty.ee10.servlet.ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
+}
+```
+
+```csharp
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
+
+var builder = Host.CreateApplicationBuilder();
+// Reserve stdout for the MCP transport.
+builder.Logging.ClearProviders();
+// From ../typescript-examples, run npm ci, then
+// npx --no-install esbuild support/result-widget.ts --bundle --format=esm \
+//   --outfile=../dotnet-examples/widget.js
+// Run this program from the dotnet-examples directory.
+string script = await File.ReadAllTextAsync("widget.js");
+if (string.IsNullOrWhiteSpace(script))
+{
+    throw new InvalidOperationException("widget.js must contain the built browser component.");
+}
+string escaped = Regex.Replace(
+    script,
+    "</script",
+    _ => @"<\/script",
+    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+    TimeSpan.FromSeconds(1));
+string html = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"
+    + "<title>Tool result</title><body><div id=\"root\"></div>"
+    + "<script type=\"module\">" + escaped + "</script></body></html>";
+// Native MCP DTO parsing preserves the schema and exact _meta wire names.
+Tool tool = JsonSerializer.Deserialize<Tool>("""
+    {
+      "name": "search",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "additionalProperties": false
+      },
+      "title": "Public Search",
+      "description": "Search public documents.",
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "noauth"
+          },
+          {
+            "type": "oauth2",
+            "scopes": [
+              "search.read"
+            ]
+          }
+        ],
+        "ui": {
+          "resourceUri": "ui://widget/story.html"
+        },
+        "openai/toolInvocation/invoking": "Searching…",
+        "openai/toolInvocation/invoked": "Results ready"
+      }
+    }
+    """) ?? throw new InvalidOperationException("Unable to construct the tool descriptor.");
+var mcp = builder.Services.AddMcpServer(options =>
+{
+    options.ServerInfo = new() { Name = "docs-example", Version = "1.0.0" };
+}).WithStdioServerTransport()
+.WithListToolsHandler((request, cancellationToken) => ValueTask.FromResult(new ListToolsResult { Tools = [tool] }))
+.WithCallToolHandler((request, cancellationToken) =>
+{
+    if (request.Params?.Name != "search")
+    {
+        return ValueTask.FromResult(Error("Unknown tool."));
+    }
+    if (request.Params.Arguments is not { } arguments ||
+        !arguments.TryGetValue("q", out JsonElement query) || query.ValueKind != JsonValueKind.String)
+    {
+        return ValueTask.FromResult(Error("q must be a string"));
+    }
+    // Public example data; the security scheme hints do not implement OAuth.
+    var documents = new[] { new { id = "intro", title = "Introduction to Acme", url = "https://example.com/intro" } };
+    var results = documents.Where(item => item.title.Contains(query.GetString()!, StringComparison.OrdinalIgnoreCase)).ToArray();
+    return ValueTask.FromResult(Result(new { results }, $"Found {results.Length} results."));
+});
+Resource resource = new() { Name = "widget", Uri = "ui://widget/story.html", MimeType = "text/html;profile=mcp-app" };
+mcp.WithListResourcesHandler((request, cancellationToken) => ValueTask.FromResult(new ListResourcesResult { Resources = [resource] }))
+    .WithReadResourceHandler((request, cancellationToken) =>
+    {
+        if (request.Params?.Uri != resource.Uri)
+        {
+            throw new ArgumentException("Unknown widget resource.");
+        }
+        return ValueTask.FromResult(new ReadResourceResult
+        {
+            Contents = [new TextResourceContents { Uri = resource.Uri, MimeType = resource.MimeType, Text = html }],
+        });
+    });
+using IHost host = builder.Build();
+await host.RunAsync();
+
+// Use the SDK's protocol DTOs; the SDK owns serialization and stdio framing.
+static CallToolResult Result(object output, string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        structuredContent = output,
+        isError = false,
+    })) ?? throw new InvalidOperationException("Unable to construct the tool result.");
+
+static CallToolResult Error(string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        isError = true,
+    })) ?? throw new InvalidOperationException("Unable to construct the error result.");
 ```
 
 ```ruby
@@ -625,6 +1029,61 @@ server.registerTool(
 );
 ```
 
+```python
+import json
+
+from mcp import types
+from mcp.server.lowlevel import Server
+
+server = Server("docs-example", version="1.0.0")
+
+
+@server.list_tools()
+async def list_tools() -> list[types.Tool]:
+    return [
+        types.Tool(
+            name="list_saved_recipes",
+            title="List saved recipes",
+            description="Returns the user's saved recipes without modifying them.",
+            inputSchema={
+                "type": "object",
+                "properties": {},
+                "additionalProperties": False,
+            },
+            outputSchema={
+                "type": "object",
+                "properties": {
+                    "recipes": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {"type": "string"},
+                                "title": {"type": "string"},
+                            },
+                            "required": ["id", "title"],
+                        },
+                    }
+                },
+                "required": ["recipes"],
+            },
+            annotations=types.ToolAnnotations(readOnlyHint=True),
+        )
+    ]
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> types.CallToolResult:
+    if name != "list_saved_recipes":
+        raise ValueError(f"Unknown tool: {name}")
+    # Local example data; replace with your application's saved recipes.
+    output = {"recipes": [{"id": "pasta", "title": "Tomato pasta"}]}
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=json.dumps(output))],
+        structuredContent=output,
+    )
+```
+
 ```go
 package main
 
@@ -652,6 +1111,145 @@ func main() {
 		log.Fatal(err)
 	}
 }
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpSyncServer;
+import io.modelcontextprotocol.server.transport.StdioServerTransportProvider;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.io.InputStream;
+import java.util.List;
+import java.util.Map;
+
+public final class AppsSdkReferenceAnnotationsExample {
+  public static McpSyncServer createServer(InputStream input) throws Exception {
+    var json = JsonMapper.builder().build();
+    var mapper = new JacksonMcpJsonMapper(json);
+    var transport = new StdioServerTransportProvider(mapper, input, System.out);
+    var tool =
+        McpSchema.Tool.builder()
+            .name("list_saved_recipes")
+            .title("List saved recipes")
+            .description("Returns the user's saved recipes without modifying them.")
+            .inputSchema(
+                mapper,
+                """
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+                """)
+            .outputSchema(
+                mapper,
+                """
+                {
+                  "type": "object",
+                  "properties": {
+                    "recipes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {"type": "string"},
+                          "title": {"type": "string"}
+                        },
+                        "required": ["id", "title"]
+                      }
+                    }
+                  },
+                  "required": ["recipes"]
+                }
+                """)
+            .annotations(
+                json.readValue(
+                    """
+                    {"readOnlyHint": true}
+                    """,
+                    McpSchema.ToolAnnotations.class))
+            .build();
+    return McpServer.sync(transport)
+        .serverInfo("docs-example", "1.0.0")
+        .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
+        .toolCall(
+            tool,
+            (exchange, request) -> {
+              // Local example data; replace with your application's saved recipes.
+              var output =
+                  Map.of("recipes", List.of(Map.of("id", "pasta", "title", "Tomato pasta")));
+              return McpSchema.CallToolResult.builder()
+                  .structuredContent(output)
+                  .addTextContent(json.valueToTree(output).toString())
+                  .isError(false)
+                  .build();
+            })
+        .build();
+  }
+
+}
+```
+
+```csharp
+using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
+
+var builder = Host.CreateApplicationBuilder();
+// Reserve stdout for the MCP transport.
+builder.Logging.ClearProviders();
+// Native MCP DTO parsing preserves the schema and exact _meta wire names.
+Tool tool = JsonSerializer.Deserialize<Tool>("""
+    {
+      "name": "list_saved_recipes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Returns the user's saved recipes without modifying them.",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+    """) ?? throw new InvalidOperationException("Unable to construct the tool descriptor.");
+var mcp = builder.Services.AddMcpServer(options =>
+{
+    options.ServerInfo = new() { Name = "docs-example", Version = "1.0.0" };
+}).WithStdioServerTransport()
+.WithListToolsHandler((request, cancellationToken) => ValueTask.FromResult(new ListToolsResult { Tools = [tool] }))
+.WithCallToolHandler((request, cancellationToken) =>
+{
+    if (request.Params?.Name != "list_saved_recipes")
+    {
+        return ValueTask.FromResult(Error("Unknown tool."));
+    }
+    // Local example data; replace with your application's saved recipes.
+    var output = new { recipes = new[] { new { id = "pasta", title = "Tomato pasta" } } };
+    return ValueTask.FromResult(Result(output, JsonSerializer.Serialize(output)));
+});
+using IHost host = builder.Build();
+await host.RunAsync();
+
+// Use the SDK's protocol DTOs; the SDK owns serialization and stdio framing.
+static CallToolResult Result(object output, string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        structuredContent = output,
+        isError = false,
+    })) ?? throw new InvalidOperationException("Unable to construct the tool result.");
+
+static CallToolResult Error(string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        isError = true,
+    })) ?? throw new InvalidOperationException("Unable to construct the error result.");
 ```
 
 ```ruby
@@ -831,6 +1429,129 @@ registerAppTool(
 );
 ```
 
+```python
+# From src/content/platform/python-examples, after installing TypeScript dependencies
+# ../typescript-examples/node_modules/.bin/esbuild \
+#   ../typescript-examples/support/result-widget.ts \
+#   --bundle --format=esm --outfile=widget.js
+import re
+from pathlib import Path
+
+import uvicorn
+from mcp import types
+from mcp.server.lowlevel import Server
+from mcp.server.lowlevel.helper_types import ReadResourceContents
+from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
+from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import AnyUrl
+from starlette.applications import Starlette
+from starlette.routing import Route
+
+server = Server("docs-example", version="1.0.0")
+
+WIDGET_URI = "ui://widget/widget.html"
+MIME_TYPE = "text/html;profile=mcp-app"
+
+
+@server.list_tools()
+async def list_tools() -> list[types.Tool]:
+    return [
+        types.Tool(
+            name="get_zoo_animals",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "count": {"type": "integer", "minimum": 1, "maximum": 20}
+                },
+                "additionalProperties": False,
+            },
+            _meta={"ui": {"resourceUri": WIDGET_URI}},
+        )
+    ]
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> types.CallToolResult:
+    if name != "get_zoo_animals":
+        raise ValueError(f"Unknown tool: {name}")
+    count = arguments.get("count", 10)
+    if type(count) is not int or not 1 <= count <= 20:
+        raise ValueError("count must be an integer between 1 and 20")
+    # Local example data; replace with your application's zoo data.
+    animals = [
+        {"id": f"animal-{i}", "name": f"Penguin {i}", "species": "Penguin"}
+        for i in range(1, count + 1)
+    ]
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=f"Here are {count} animals.")],
+        structuredContent={"animals": animals},
+        # Only the component receives this metadata; the model sees content above.
+        _meta={"allAnimalsById": {animal["id"]: animal for animal in animals}},
+    )
+
+
+# Build support/result-widget.ts as widget.js in the working directory first.
+def load_widget() -> str:
+    script = Path("widget.js").read_text(encoding="utf-8")
+    if not script.strip():
+        raise ValueError("widget.js must contain the built browser component")
+    escaped = re.sub(r"</script", lambda _: r"<\/script", script, flags=re.IGNORECASE)
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<title>Tool result</title><body><div id="root"></div>'
+        f'<script type="module">{escaped}</script></body></html>'
+    )
+
+
+@server.list_resources()
+async def list_resources() -> list[types.Resource]:
+    return [types.Resource(name="widget", uri=AnyUrl(WIDGET_URI), mimeType=MIME_TYPE)]
+
+
+@server.read_resource()
+async def read_resource(uri: AnyUrl) -> list[ReadResourceContents]:
+    if str(uri) != WIDGET_URI:
+        raise ValueError(f"Unknown resource: {uri}")
+    return [ReadResourceContents(content=load_widget(), mime_type=MIME_TYPE)]
+
+
+# For an HTTPS tunnel, stop this server and append your tunnel's exact
+# hostname to allowed_hosts below, for example "your-tunnel.ngrok.app".
+# Use only the hostname, without https://, a path, or a wildcard. Keep the
+# loopback entries for local testing. Update the hostname if the tunnel changes.
+# Restart from src/content/platform/python-examples with:
+# python apps-sdk-reference/tool-results.py
+# Connect ChatGPT to the tunnel's HTTPS URL with /mcp appended.
+# Keep allowed_origins restricted to trusted browser origins. ChatGPT's server
+# connection does not require adding the tunnel URL to allowed_origins.
+# Keep DNS-rebinding protection enabled; other hostnames must stay rejected.
+sessions = StreamableHTTPSessionManager(
+    server,
+    json_response=True,
+    stateless=True,
+    security_settings=TransportSecuritySettings(
+        allowed_hosts=["127.0.0.1:*", "localhost:*"],
+        allowed_origins=["http://localhost:6274", "http://127.0.0.1:6274"],
+    ),
+)
+
+
+class McpEndpoint:
+    async def __call__(self, scope, receive, send):
+        await sessions.handle_request(scope, receive, send)
+
+
+app = Starlette(
+    lifespan=lambda app: sessions.run(),
+    routes=[Route("/mcp", McpEndpoint(), methods=["GET", "POST", "DELETE"])],
+)
+
+
+if __name__ == "__main__":
+    load_widget()  # Fail before serving if the browser asset is missing.
+    uvicorn.run(app, host="127.0.0.1", port=3000)
+```
+
 ```go
 package main
 
@@ -887,6 +1608,258 @@ func main() {
 		log.Fatal(err)
 	}
 }
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessServerFeatures;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+// UI asset build from src/content/platform/java-examples:
+// ../typescript-examples/node_modules/.bin/esbuild \
+//   ../typescript-examples/support/result-widget.ts \
+//   --bundle --format=esm --outfile=widget.js
+public final class AppsSdkReferenceToolResultsExample {
+  public static void main(String[] args) throws Exception {
+    var json = JsonMapper.builder().build();
+    var mapper = new JacksonMcpJsonMapper(json);
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    // Build support/result-widget.ts as widget.js in the working directory first.
+    String script = Files.readString(Path.of("widget.js"));
+    if (script.isBlank())
+      throw new IllegalArgumentException("widget.js must contain the built browser component");
+    String escaped =
+        Pattern.compile("</script", Pattern.CASE_INSENSITIVE)
+            .matcher(script)
+            .replaceAll(Matcher.quoteReplacement("<\\/script"));
+    String html =
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Tool"
+            + " result</title><body><div id=\"root\"></div><script type=\"module\">"
+            + escaped
+            + "</script></body></html>";
+    var resource =
+        McpSchema.Resource.builder()
+            .name("widget")
+            .uri("ui://widget/widget.html")
+            .mimeType("text/html;profile=mcp-app")
+            .build();
+    var tool =
+        McpSchema.Tool.builder()
+            .name("get_zoo_animals")
+            .inputSchema(
+                mapper,
+                """
+                {"type":"object","properties":{"count":{"type":"integer","minimum":1,"maximum":20}},"additionalProperties":false}
+                """)
+            .meta(Map.of("ui", Map.of("resourceUri", resource.uri())))
+            .build();
+    var server =
+        McpServer.sync(transport)
+            .serverInfo("docs-example", "1.0.0")
+            .capabilities(
+                McpSchema.ServerCapabilities.builder().tools(false).resources(false, false).build())
+            .resources(
+                new McpStatelessServerFeatures.SyncResourceSpecification(
+                    resource,
+                    (exchange, request) ->
+                        new McpSchema.ReadResourceResult(
+                            List.of(
+                                new McpSchema.TextResourceContents(
+                                    resource.uri(), resource.mimeType(), html)))))
+            .toolCall(
+                tool,
+                (exchange, request) -> {
+                  Object raw =
+                      request.arguments() == null
+                          ? 10
+                          : request.arguments().getOrDefault("count", 10);
+                  // Reject fractional values, strings, booleans and null, as well as out-of-range
+                  // counts.
+                  Integer count = animalCount(raw);
+                  if (count == null)
+                    return McpSchema.CallToolResult.builder()
+                        .isError(true)
+                        .addTextContent("count must be an integer between 1 and 20")
+                        .build();
+                  // Local example data; replace with your application's zoo data.
+                  var animals = new ArrayList<Map<String, String>>();
+                  var byId = new LinkedHashMap<String, Map<String, String>>();
+                  for (int i = 1; i <= count; i++) {
+                    var animal =
+                        Map.of("id", "animal-" + i, "name", "Penguin " + i, "species", "Penguin");
+                    animals.add(animal);
+                    byId.put(animal.get("id"), animal);
+                  }
+                  return McpSchema.CallToolResult.builder()
+                      .structuredContent(Map.of("animals", animals))
+                      .addTextContent("Here are " + count + " animals.")
+                      // Component-only metadata stays separate from model-visible content.
+                      .meta(Map.of("allAnimalsById", byId))
+                      .isError(false)
+                      .build();
+                })
+            .build();
+    var httpServer = new org.eclipse.jetty.server.Server();
+    var connector = new org.eclipse.jetty.server.ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new org.eclipse.jetty.ee10.servlet.ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new org.eclipse.jetty.ee10.servlet.ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
+
+  static Integer animalCount(Object value) {
+    if (!(value instanceof Number)) return null;
+    try {
+      int count = new java.math.BigDecimal(value.toString()).intValueExact();
+      return count >= 1 && count <= 20 ? count : null;
+    } catch (NumberFormatException | ArithmeticException error) {
+      return null;
+    }
+  }
+}
+```
+
+```csharp
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
+
+var builder = Host.CreateApplicationBuilder();
+// Reserve stdout for the MCP transport.
+builder.Logging.ClearProviders();
+// From ../typescript-examples, run npm ci, then
+// npx --no-install esbuild support/result-widget.ts --bundle --format=esm \
+//   --outfile=../dotnet-examples/widget.js
+// Run this program from the dotnet-examples directory.
+string script = await File.ReadAllTextAsync("widget.js");
+if (string.IsNullOrWhiteSpace(script))
+{
+    throw new InvalidOperationException("widget.js must contain the built browser component.");
+}
+string escaped = Regex.Replace(
+    script,
+    "</script",
+    _ => @"<\/script",
+    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+    TimeSpan.FromSeconds(1));
+string html = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"
+    + "<title>Tool result</title><body><div id=\"root\"></div>"
+    + "<script type=\"module\">" + escaped + "</script></body></html>";
+// Native MCP DTO parsing preserves the schema and exact _meta wire names.
+Tool tool = JsonSerializer.Deserialize<Tool>("""
+    {
+      "name": "get_zoo_animals",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://widget/widget.html"
+        }
+      }
+    }
+    """) ?? throw new InvalidOperationException("Unable to construct the tool descriptor.");
+var mcp = builder.Services.AddMcpServer(options =>
+{
+    options.ServerInfo = new() { Name = "docs-example", Version = "1.0.0" };
+}).WithStdioServerTransport()
+.WithListToolsHandler((request, cancellationToken) => ValueTask.FromResult(new ListToolsResult { Tools = [tool] }))
+.WithCallToolHandler((request, cancellationToken) =>
+{
+    if (request.Params?.Name != "get_zoo_animals")
+    {
+        return ValueTask.FromResult(Error("Unknown tool."));
+    }
+    int count = 10;
+    if (request.Params.Arguments is { } arguments && arguments.TryGetValue("count", out JsonElement value) &&
+        (value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out count) || count < 1 || count > 20))
+    {
+        return ValueTask.FromResult(Error("count must be an integer between 1 and 20"));
+    }
+    // Local example data; replace with your application's zoo data.
+    var animals = Enumerable.Range(1, count)
+        .Select(i => new { id = $"animal-{i}", name = $"Penguin {i}", species = "Penguin" }).ToArray();
+    // Component-only metadata stays separate from model-visible content.
+    var metadata = new { allAnimalsById = animals.ToDictionary(animal => animal.id) };
+    return ValueTask.FromResult(Result(new { animals }, $"Here are {count} animals.", metadata));
+});
+Resource resource = new() { Name = "widget", Uri = "ui://widget/widget.html", MimeType = "text/html;profile=mcp-app" };
+mcp.WithListResourcesHandler((request, cancellationToken) => ValueTask.FromResult(new ListResourcesResult { Resources = [resource] }))
+    .WithReadResourceHandler((request, cancellationToken) =>
+    {
+        if (request.Params?.Uri != resource.Uri)
+        {
+            throw new ArgumentException("Unknown widget resource.");
+        }
+        return ValueTask.FromResult(new ReadResourceResult
+        {
+            Contents = [new TextResourceContents { Uri = resource.Uri, MimeType = resource.MimeType, Text = html }],
+        });
+    });
+using IHost host = builder.Build();
+await host.RunAsync();
+
+// Use the SDK's protocol DTOs; the SDK owns serialization and stdio framing.
+static CallToolResult Result(object output, string text, object? metadata = null) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        structuredContent = output,
+        _meta = metadata,
+        isError = false,
+    })) ?? throw new InvalidOperationException("Unable to construct the tool result.");
+
+static CallToolResult Error(string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        isError = true,
+    })) ?? throw new InvalidOperationException("Unable to construct the error result.");
 ```
 
 ```ruby
@@ -1042,6 +2015,73 @@ server.registerTool(
 );
 ```
 
+```python
+from mcp import types
+from mcp.server.lowlevel import Server
+
+server = Server("docs-example", version="1.0.0")
+
+
+@server.list_tools()
+async def list_tools() -> list[types.Tool]:
+    return [
+        types.Tool(
+            name="recommend_cafe",
+            title="Recommend a cafe",
+            inputSchema={
+                "type": "object",
+                "properties": {},
+                "additionalProperties": False,
+            },
+            outputSchema={
+                "type": "object",
+                "properties": {
+                    "cafes": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {"type": "string"},
+                                "address": {"type": "string"},
+                            },
+                            "required": ["name", "address"],
+                        },
+                    }
+                },
+                "required": ["cafes"],
+            },
+        )
+    ]
+
+
+def recommend_cafe(meta: dict) -> types.CallToolResult:
+    # Client metadata is only a hint. Never use locale or location for authorization.
+    locale = meta.get("openai/locale")
+    location = meta.get("openai/userLocation")
+    city = location.get("city") if isinstance(location, dict) else None
+    if not isinstance(city, str) or not city.strip():
+        city = "your area"
+    cafes = []
+    # Local example data; replace with your application's cafe search.
+    if city == "San Francisco":
+        cafes.append(
+            {"name": "Example Cafe", "address": "123 Example Street, San Francisco"}
+        )
+    prefix = "Cafés en " if locale == "es" else "Cafes in "
+    return types.CallToolResult(
+        content=[types.TextContent(type="text", text=prefix + city)],
+        structuredContent={"cafes": cafes},
+    )
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> types.CallToolResult:
+    if name != "recommend_cafe":
+        raise ValueError(f"Unknown tool: {name}")
+    meta = server.request_context.meta
+    return recommend_cafe(meta.model_dump() if meta is not None else {})
+```
+
 ```go
 package main
 
@@ -1085,6 +2125,168 @@ func main() {
 		log.Fatal(err)
 	}
 }
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpSyncServer;
+import io.modelcontextprotocol.server.transport.StdioServerTransportProvider;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Map;
+
+public final class AppsSdkReferenceClientMetadataExample {
+  public static McpSyncServer createServer(InputStream input) {
+    var json = JsonMapper.builder().build();
+    var mapper = new JacksonMcpJsonMapper(json);
+    var transport = new StdioServerTransportProvider(mapper, input, System.out);
+    var tool =
+        McpSchema.Tool.builder()
+            .name("recommend_cafe")
+            .title("Recommend a cafe")
+            .inputSchema(
+                mapper,
+                """
+                {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+                """)
+            .outputSchema(
+                mapper,
+                """
+                {
+                  "type": "object",
+                  "properties": {
+                    "cafes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {"type": "string"},
+                          "address": {"type": "string"}
+                        },
+                        "required": ["name", "address"]
+                      }
+                    }
+                  },
+                  "required": ["cafes"]
+                }
+                """)
+            .build();
+    return McpServer.sync(transport)
+        .serverInfo("docs-example", "1.0.0")
+        .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
+        .toolCall(
+            tool,
+            (exchange, request) -> {
+              Map<String, Object> meta = request.meta() == null ? Map.of() : request.meta();
+              // Client locale and location are hints, never authorization inputs.
+              String city = "your area";
+              if (meta.get("openai/userLocation") instanceof Map<?, ?> location
+                  && location.get("city") instanceof String value
+                  && !value.isBlank()) {
+                city = value;
+              }
+              String prefix = "es".equals(meta.get("openai/locale")) ? "Cafés en " : "Cafes in ";
+              // Local example data; replace with your application's cafe search.
+              var cafes = new ArrayList<Map<String, String>>();
+              if ("San Francisco".equals(city)) {
+                cafes.add(
+                    Map.of("name", "Example Cafe", "address", "123 Example Street, San Francisco"));
+              }
+              return McpSchema.CallToolResult.builder()
+                  .structuredContent(Map.of("cafes", cafes))
+                  .addTextContent(prefix + city)
+                  .isError(false)
+                  .build();
+            })
+        .build();
+  }
+
+}
+```
+
+```csharp
+using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
+
+var builder = Host.CreateApplicationBuilder();
+// Reserve stdout for the MCP transport.
+builder.Logging.ClearProviders();
+// Native MCP DTO parsing preserves the schema and exact _meta wire names.
+Tool tool = JsonSerializer.Deserialize<Tool>("""
+    {
+      "name": "recommend_cafe",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+    """) ?? throw new InvalidOperationException("Unable to construct the tool descriptor.");
+var mcp = builder.Services.AddMcpServer(options =>
+{
+    options.ServerInfo = new() { Name = "docs-example", Version = "1.0.0" };
+}).WithStdioServerTransport()
+.WithListToolsHandler((request, cancellationToken) => ValueTask.FromResult(new ListToolsResult { Tools = [tool] }))
+.WithCallToolHandler((request, cancellationToken) =>
+{
+    if (request.Params?.Name != "recommend_cafe")
+    {
+        return ValueTask.FromResult(Error("Unknown tool."));
+    }
+    // Treat locale and location as untrusted hints, never as authorization.
+    JsonElement parameters = JsonSerializer.SerializeToElement(request.Params);
+    string city = "your area";
+    string locale = "en";
+    if (parameters.TryGetProperty("_meta", out JsonElement meta) && meta.ValueKind == JsonValueKind.Object)
+    {
+        if (meta.TryGetProperty("openai/locale", out JsonElement value) && value.ValueKind == JsonValueKind.String)
+        {
+            locale = value.GetString()!;
+        }
+        if (meta.TryGetProperty("openai/userLocation", out JsonElement location) && location.ValueKind == JsonValueKind.Object &&
+            location.TryGetProperty("city", out JsonElement name) && name.ValueKind == JsonValueKind.String &&
+            !string.IsNullOrWhiteSpace(name.GetString()))
+        {
+            city = name.GetString()!;
+        }
+    }
+    // Local example data; replace with your application's cafe search.
+    var cafes = new List<object>();
+    if (city == "San Francisco")
+    {
+        cafes.Add(new { name = "Example Cafe", address = "123 Example Street, San Francisco" });
+    }
+    string prefix = locale == "es" ? "Cafés en " : "Cafes in ";
+    return ValueTask.FromResult(Result(new { cafes }, prefix + city));
+});
+using IHost host = builder.Build();
+await host.RunAsync();
+
+// Use the SDK's protocol DTOs; the SDK owns serialization and stdio framing.
+static CallToolResult Result(object output, string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        structuredContent = output,
+        isError = false,
+    })) ?? throw new InvalidOperationException("Unable to construct the tool result.");
+
+static CallToolResult Error(string text) =>
+    JsonSerializer.Deserialize<CallToolResult>(JsonSerializer.Serialize(new
+    {
+        content = new[] { new { type = "text", text } },
+        isError = true,
+    })) ?? throw new InvalidOperationException("Unable to construct the error result.");
 ```
 
 ```ruby

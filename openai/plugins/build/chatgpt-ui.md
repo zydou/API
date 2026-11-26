@@ -319,6 +319,138 @@ server.registerTool(
 export default server;
 ```
 
+```python
+# From src/content/platform/python-examples, after installing TypeScript dependencies
+# ../typescript-examples/node_modules/.bin/esbuild \
+#   ../typescript-examples/apps-sdk-chatgpt-ui/dice-widget.ts \
+#   --bundle --format=esm --outfile=dice-widget.js
+import re
+from pathlib import Path
+from secrets import randbelow
+from typing import Any
+
+import uvicorn
+from mcp import types
+from mcp.server.lowlevel import Server
+from mcp.server.lowlevel.helper_types import ReadResourceContents
+from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
+from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import AnyUrl
+from starlette.applications import Starlette
+from starlette.routing import Route
+
+server = Server("Decoupled dice", version="1.0.0")
+RESOURCE_URI = "ui://widget/dice.html"
+MIME_TYPE = "text/html;profile=mcp-app"
+
+
+def component_html() -> str:
+    script = Path("dice-widget.js").read_text(encoding="utf-8")
+    script = re.sub(r"</script", lambda _: r"<\/script", script, flags=re.IGNORECASE)
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<title>Dice</title><body><div id="root"></div>'
+        '<script type="module">' + script + "</script></body></html>"
+    )
+
+
+@server.list_resources()
+async def list_resources() -> list[types.Resource]:
+    return [types.Resource(uri=AnyUrl(RESOURCE_URI), name="widget", mimeType=MIME_TYPE)]
+
+
+@server.read_resource()
+async def read_resource(uri: AnyUrl) -> list[ReadResourceContents]:
+    if str(uri) != RESOURCE_URI:
+        raise ValueError("Unknown component resource")
+    return [ReadResourceContents(content=component_html(), mime_type=MIME_TYPE)]
+
+
+@server.list_tools()
+async def list_tools() -> list[types.Tool]:
+    sides = {"type": "integer", "minimum": 2, "maximum": 2147483647}
+    return [
+        types.Tool(
+            name="roll_dice",
+            description="Roll a die without opening a widget.",
+            inputSchema={
+                "type": "object",
+                "properties": {"sides": sides},
+                "required": ["sides"],
+            },
+        ),
+        types.Tool(
+            name="render_dice_widget",
+            description="Show a previously rolled die.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "sides": sides,
+                    "value": {"type": "integer", "minimum": 1},
+                },
+                "required": ["sides", "value"],
+            },
+            _meta={"ui": {"resourceUri": RESOURCE_URI}},
+        ),
+    ]
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict[str, Any]) -> types.CallToolResult:
+    if name not in {"roll_dice", "render_dice_widget"}:
+        raise ValueError("Unknown tool")
+    sides = arguments.get("sides")
+    if type(sides) is not int or not 2 <= sides <= 2147483647:
+        raise ValueError("sides must be an integer between 2 and 2147483647")
+    if name == "roll_dice":
+        value = randbelow(sides) + 1
+    else:
+        value = arguments.get("value")
+        if type(value) is not int or not 1 <= value <= sides:
+            raise ValueError("value must be an integer between 1 and sides")
+    return types.CallToolResult(
+        content=[], structuredContent={"sides": sides, "value": value}
+    )
+
+
+# For an HTTPS tunnel, stop this server and append your tunnel's exact
+# hostname to allowed_hosts below, for example "your-tunnel.ngrok.app".
+# Use only the hostname, without https://, a path, or a wildcard. Keep the
+# loopback entries for local testing. Update the hostname if the tunnel changes.
+# Restart from src/content/platform/python-examples with:
+# python apps-sdk-chatgpt-ui/decoupled.py
+# Connect ChatGPT to the tunnel's HTTPS URL with /mcp appended.
+# Keep allowed_origins restricted to trusted browser origins. ChatGPT's server
+# connection does not require adding the tunnel URL to allowed_origins.
+# Keep DNS-rebinding protection enabled; other hostnames must stay rejected.
+sessions = StreamableHTTPSessionManager(
+    server,
+    json_response=True,
+    stateless=True,
+    security_settings=TransportSecuritySettings(
+        allowed_hosts=["127.0.0.1:*", "localhost:*"],
+        allowed_origins=["http://localhost:6274", "http://127.0.0.1:6274"],
+    ),
+)
+
+
+class McpEndpoint:
+    async def __call__(self, scope, receive, send):
+        await sessions.handle_request(scope, receive, send)
+
+
+app = Starlette(
+    lifespan=lambda app: sessions.run(),
+    routes=[Route("/mcp", McpEndpoint(), methods=["GET", "POST", "DELETE"])],
+)
+
+
+if __name__ == "__main__":
+    # Fail before transport startup if the required built browser asset is missing.
+    component_html()
+    uvicorn.run(app, host="127.0.0.1", port=3000)
+```
+
 ```go
 package main
 
@@ -365,6 +497,320 @@ func main() {
 		log.Fatal(err)
 	}
 }
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessServerFeatures;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
+
+// UI asset build from src/content/platform/java-examples:
+// ../typescript-examples/node_modules/.bin/esbuild \
+//   ../typescript-examples/apps-sdk-chatgpt-ui/dice-widget.ts \
+//   --bundle --format=esm --outfile=dice-widget.js
+public final class AppsSdkDecoupledDice {
+  public static void main(String[] args) throws Exception {
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    // Build the existing TypeScript component first; run from the asset directory.
+    String script = Files.readString(Path.of("dice-widget.js"));
+    script =
+        script.replaceAll("(?i)</script", java.util.regex.Matcher.quoteReplacement("<\\/script"));
+    String html =
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"
+            + "<title>Dice</title><body><div id=\"root\"></div><script type=\"module\">"
+            + script
+            + "</script></body></html>";
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    var resource =
+        McpSchema.Resource.builder()
+            .name("widget")
+            .uri("ui://widget/dice.html")
+            .mimeType("text/html;profile=mcp-app")
+            .build();
+    var builder =
+        McpServer.sync(transport)
+            .serverInfo("Decoupled dice", "1.0.0")
+            .capabilities(
+                McpSchema.ServerCapabilities.builder().tools(false).resources(false, false).build())
+            .resources(
+                new McpStatelessServerFeatures.SyncResourceSpecification(
+                    resource,
+                    (exchange, request) ->
+                        new McpSchema.ReadResourceResult(
+                            List.of(
+                                new McpSchema.TextResourceContents(
+                                    resource.uri(), resource.mimeType(), html)))));
+    String rollSchema =
+"""
+{
+  "type": "object",
+  "properties": {
+    "sides": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 2147483647
+    }
+  },
+  "required": [
+    "sides"
+  ]
+}
+""";
+    String renderSchema =
+"""
+{
+  "type": "object",
+  "properties": {
+    "sides": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 2147483647
+    },
+    "value": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "sides",
+    "value"
+  ]
+}
+""";
+    builder.toolCall(
+        McpSchema.Tool.builder()
+            .name("roll_dice")
+            .description("Roll a die without opening a widget.")
+            .inputSchema(mapper, rollSchema)
+            .build(),
+        (exchange, request) -> diceResult(request.arguments(), false));
+    builder.toolCall(
+        McpSchema.Tool.builder()
+            .name("render_dice_widget")
+            .description("Show a previously rolled die.")
+            .inputSchema(mapper, renderSchema)
+            .meta(Map.of("ui", Map.of("resourceUri", resource.uri())))
+            .build(),
+        (exchange, request) -> diceResult(request.arguments(), true));
+    var server = builder.build();
+    var httpServer = new org.eclipse.jetty.server.Server();
+    var connector = new org.eclipse.jetty.server.ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new org.eclipse.jetty.ee10.servlet.ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new org.eclipse.jetty.ee10.servlet.ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
+
+  private static int positiveInteger(Object value) {
+    if (!(value instanceof Number number)) return -1;
+    double numeric = number.doubleValue();
+    if (!Double.isFinite(numeric)
+        || numeric != Math.rint(numeric)
+        || numeric < 1
+        || numeric > Integer.MAX_VALUE) return -1;
+    return (int) numeric;
+  }
+
+  private static McpSchema.CallToolResult diceResult(
+      Map<String, Object> arguments, boolean render) {
+    int sides = positiveInteger(arguments.get("sides"));
+    if (sides < 2)
+      return McpSchema.CallToolResult.builder()
+          .isError(true)
+          .addTextContent("sides must be an integer between 2 and 2147483647")
+          .build();
+    int value =
+        render
+            ? positiveInteger(arguments.get("value"))
+            : ThreadLocalRandom.current().nextInt(sides) + 1;
+    if (value < 1 || value > sides)
+      return McpSchema.CallToolResult.builder()
+          .isError(true)
+          .addTextContent("value must be an integer between 1 and sides")
+          .build();
+    return McpSchema.CallToolResult.builder()
+        .content(List.of())
+        .structuredContent(Map.of("sides", sides, "value", value))
+        .isError(false)
+        .build();
+  }
+}
+```
+
+```csharp
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
+using ModelContextProtocol.Server;
+
+// From ../typescript-examples, run npm ci, then
+// npx --no-install esbuild apps-sdk-chatgpt-ui/dice-widget.ts --bundle --format=esm \
+//   --outfile=../dotnet-examples/dice-widget.js
+// Run this program from the dotnet-examples directory.
+string script = await File.ReadAllTextAsync("dice-widget.js");
+script = Regex.Replace(script, "</script", _ => "<\\/script", RegexOptions.IgnoreCase);
+string html = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"
+    + "<title>Dice</title><body><div id=\"root\"></div><script type=\"module\">"
+    + script + "</script></body></html>";
+const string resourceUri = "ui://widget/dice.html";
+const string mimeType = "text/html;profile=mcp-app";
+WebApplicationBuilder builder = WebApplication.CreateBuilder();
+builder.WebHost.UseUrls("http://127.0.0.1:3000");
+builder.Logging.ClearProviders();
+builder.Services.AddMcpServer(options =>
+{
+    options.ServerInfo = new Implementation { Name = "Decoupled dice", Version = "1.0.0" };
+})
+.WithHttpTransport(options => options.Stateless = true)
+.WithListToolsHandler((_, _) => ValueTask.FromResult(new ListToolsResult
+{
+    Tools =
+    [
+        new Tool
+        {
+            Name = "roll_dice",
+            Description = "Roll a die without opening a widget.",
+            InputSchema = JsonSerializer.Deserialize<JsonElement>("""
+                {"type":"object","properties":{"sides":{"type":"integer","minimum":2,"maximum":2147483647}},"required":["sides"]}
+                """),
+        },
+        new Tool
+        {
+            Name = "render_dice_widget",
+            Description = "Show a previously rolled die.",
+            InputSchema = JsonSerializer.Deserialize<JsonElement>("""
+                {"type":"object","properties":{"sides":{"type":"integer","minimum":2,"maximum":2147483647},"value":{"type":"integer","minimum":1}},"required":["sides","value"]}
+                """),
+            Meta = new JsonObject { ["ui"] = new JsonObject { ["resourceUri"] = resourceUri } },
+        },
+    ],
+}))
+.WithCallToolHandler((request, _) =>
+{
+    var parameters = request.Params ?? throw new ArgumentException("Missing tool parameters");
+    if (parameters.Name is not ("roll_dice" or "render_dice_widget"))
+    {
+        throw new ArgumentException("Unknown tool");
+    }
+    var arguments = parameters.Arguments;
+    if (arguments is null || !arguments.TryGetValue("sides", out var sidesJson)
+        || sidesJson.ValueKind != JsonValueKind.Number || !sidesJson.TryGetInt32(out int sides) || sides < 2)
+    {
+        return ValueTask.FromResult(Error("sides must be an integer between 2 and 2147483647"));
+    }
+    int value;
+    if (parameters.Name == "roll_dice")
+    {
+        value = Random.Shared.Next(sides) + 1;
+    }
+    else if (!arguments.TryGetValue("value", out var valueJson)
+        || valueJson.ValueKind != JsonValueKind.Number || !valueJson.TryGetInt32(out value) || value < 1 || value > sides)
+    {
+        return ValueTask.FromResult(Error("value must be an integer between 1 and sides"));
+    }
+    return ValueTask.FromResult(new CallToolResult
+    {
+        Content = [],
+        StructuredContent = JsonSerializer.SerializeToElement(new { sides, value }),
+    });
+})
+.WithListResourcesHandler((_, _) => ValueTask.FromResult(new ListResourcesResult
+{
+    Resources = [new Resource { Uri = resourceUri, Name = "widget", MimeType = mimeType }],
+}))
+.WithReadResourceHandler((request, _) =>
+{
+    if (request.Params?.Uri != resourceUri) throw new ArgumentException("Unknown component resource");
+    return ValueTask.FromResult(new ReadResourceResult
+    {
+        Contents = [new TextResourceContents
+        {
+            Uri = resourceUri,
+            MimeType = mimeType,
+            Text = html,
+        }],
+    });
+});
+WebApplication app = builder.Build();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Host.Host is not ("localhost" or "127.0.0.1"))
+    {
+        context.Response.StatusCode = StatusCodes.Status421MisdirectedRequest;
+        return;
+    }
+    var origin = context.Request.Headers.Origin;
+    if (origin.Count > 0 && (origin.Count != 1 || origin[0] is not
+        ("http://localhost:6274" or "http://127.0.0.1:6274")))
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return;
+    }
+    context.Response.Headers.Vary = "Origin";
+    if (origin.Count == 1)
+    {
+        context.Response.Headers.AccessControlAllowOrigin = origin[0];
+        context.Response.Headers.AccessControlExposeHeaders = "Mcp-Session-Id";
+    }
+    if (HttpMethods.IsOptions(context.Request.Method))
+    {
+        context.Response.Headers.AccessControlAllowMethods = "GET, POST, DELETE, OPTIONS";
+        context.Response.Headers.AccessControlAllowHeaders =
+            "Content-Type, Mcp-Session-Id, Mcp-Protocol-Version";
+        context.Response.StatusCode = StatusCodes.Status204NoContent;
+        return;
+    }
+    await next(context);
+});
+app.MapMcp("/mcp");
+
+await using (app)
+{
+    await app.RunAsync();
+}
+
+static CallToolResult Error(string message) => new()
+{
+    IsError = true,
+    Content = [new TextContentBlock { Text = message }],
+};
 ```
 
 ```ruby
@@ -833,6 +1279,130 @@ registerAppResource(
 );
 ```
 
+```python
+# From src/content/platform/python-examples, after installing TypeScript dependencies
+# ../typescript-examples/node_modules/.bin/esbuild \
+#   ../typescript-examples/apps-sdk-chatgpt-ui/keep-temporary-ui-state-in-the-ui.tsx \
+#   --bundle --format=esm --outfile=web/dist/component.js
+import re
+from pathlib import Path
+from typing import Any
+
+import uvicorn
+from mcp import types
+from mcp.server.lowlevel import Server
+from mcp.server.lowlevel.helper_types import ReadResourceContents
+from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
+from mcp.server.transport_security import TransportSecuritySettings
+from pydantic import AnyUrl
+from starlette.applications import Starlette
+from starlette.routing import Route
+
+server = Server("docs-example", version="1.0.0")
+RESOURCE_URI = "ui://project-board/v1.html"
+MIME_TYPE = "text/html;profile=mcp-app"
+
+
+def component_html() -> str:
+    script = Path("web/dist/component.js").read_text(encoding="utf-8")
+    script = re.sub(r"</script", lambda _: r"<\/script", script, flags=re.IGNORECASE)
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<title>Project board</title><body><div id="root"></div>'
+        '<script type="module">' + script + "</script></body></html>"
+    )
+
+
+@server.list_resources()
+async def list_resources() -> list[types.Resource]:
+    return [types.Resource(uri=AnyUrl(RESOURCE_URI), name="widget", mimeType=MIME_TYPE)]
+
+
+@server.read_resource()
+async def read_resource(uri: AnyUrl) -> list[ReadResourceContents]:
+    if str(uri) != RESOURCE_URI:
+        raise ValueError("Unknown component resource")
+    return [
+        ReadResourceContents(
+            content=component_html(),
+            mime_type=MIME_TYPE,
+            meta={
+                "ui": {
+                    "prefersBorder": True,
+                    "domain": "https://example.com",
+                    "csp": {
+                        "connectDomains": ["https://api.example.com"],
+                        "resourceDomains": ["https://static.example.com"],
+                    },
+                }
+            },
+        )
+    ]
+
+
+@server.list_tools()
+async def list_tools() -> list[types.Tool]:
+    return [
+        types.Tool(
+            name="open_project_board",
+            title="Open project board",
+            inputSchema={"type": "object", "properties": {}},
+            _meta={"ui": {"resourceUri": RESOURCE_URI}},
+        )
+    ]
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict[str, Any]) -> types.CallToolResult:
+    if name != "open_project_board":
+        raise ValueError("Unknown tool")
+    return types.CallToolResult(
+        content=[
+            types.TextContent(
+                type="text", text="Review the tasks in the project board."
+            )
+        ]
+    )
+
+
+# For an HTTPS tunnel, stop this server and append your tunnel's exact
+# hostname to allowed_hosts below, for example "your-tunnel.ngrok.app".
+# Use only the hostname, without https://, a path, or a wildcard. Keep the
+# loopback entries for local testing. Update the hostname if the tunnel changes.
+# Restart from src/content/platform/python-examples with:
+# python apps-sdk-chatgpt-ui/embed-the-component-in-the-server-response.py
+# Connect ChatGPT to the tunnel's HTTPS URL with /mcp appended.
+# Keep allowed_origins restricted to trusted browser origins. ChatGPT's server
+# connection does not require adding the tunnel URL to allowed_origins.
+# Keep DNS-rebinding protection enabled; other hostnames must stay rejected.
+sessions = StreamableHTTPSessionManager(
+    server,
+    json_response=True,
+    stateless=True,
+    security_settings=TransportSecuritySettings(
+        allowed_hosts=["127.0.0.1:*", "localhost:*"],
+        allowed_origins=["http://localhost:6274", "http://127.0.0.1:6274"],
+    ),
+)
+
+
+class McpEndpoint:
+    async def __call__(self, scope, receive, send):
+        await sessions.handle_request(scope, receive, send)
+
+
+app = Starlette(
+    lifespan=lambda app: sessions.run(),
+    routes=[Route("/mcp", McpEndpoint(), methods=["GET", "POST", "DELETE"])],
+)
+
+
+if __name__ == "__main__":
+    # Fail before transport startup if the required built browser asset is missing.
+    component_html()
+    uvicorn.run(app, host="127.0.0.1", port=3000)
+```
+
 ```go
 package main
 
@@ -863,6 +1433,239 @@ func main() {
 	if err := server.Run(context.Background(), &mcp.StdioTransport{}); err != nil {
 		log.Fatal(err)
 	}
+}
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessServerFeatures;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+
+// UI asset build from src/content/platform/java-examples:
+// ../typescript-examples/node_modules/.bin/esbuild \
+//   ../typescript-examples/apps-sdk-chatgpt-ui/keep-temporary-ui-state-in-the-ui.tsx \
+//   --bundle --format=esm --outfile=web/dist/component.js
+public final class AppsSdkProjectBoard {
+  public static void main(String[] args) throws Exception {
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    // Build the existing TypeScript component first; run from the asset directory.
+    String script = Files.readString(Path.of("web/dist/component.js"));
+    script =
+        script.replaceAll("(?i)</script", java.util.regex.Matcher.quoteReplacement("<\\/script"));
+    String html =
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"
+            + "<title>Project board</title><body><div id=\"root\"></div><script type=\"module\">"
+            + script
+            + "</script></body></html>";
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    var resource =
+        McpSchema.Resource.builder()
+            .name("widget")
+            .uri("ui://project-board/v1.html")
+            .mimeType("text/html;profile=mcp-app")
+            .build();
+    var builder =
+        McpServer.sync(transport)
+            .serverInfo("docs-example", "1.0.0")
+            .capabilities(
+                McpSchema.ServerCapabilities.builder().tools(false).resources(false, false).build())
+            .resources(
+                new McpStatelessServerFeatures.SyncResourceSpecification(
+                    resource,
+                    (exchange, request) ->
+                        new McpSchema.ReadResourceResult(
+                            List.of(
+                                new McpSchema.TextResourceContents(
+                                    resource.uri(),
+                                    resource.mimeType(),
+                                    html,
+                                    Map.of(
+                                        "ui",
+                                        Map.of(
+                                            "prefersBorder",
+                                            true,
+                                            "domain",
+                                            "https://example.com",
+                                            "csp",
+                                            Map.of(
+                                                "connectDomains",
+                                                    List.of("https://api.example.com"),
+                                                "resourceDomains",
+                                                    List.of("https://static.example.com")))))))));
+    builder.toolCall(
+        McpSchema.Tool.builder()
+            .name("open_project_board")
+            .title("Open project board")
+            .inputSchema(mapper, "{\"type\":\"object\",\"properties\":{}}")
+            .meta(Map.of("ui", Map.of("resourceUri", resource.uri())))
+            .build(),
+        (exchange, request) ->
+            McpSchema.CallToolResult.builder()
+                .addTextContent("Review the tasks in the project board.")
+                .isError(false)
+                .build());
+    var server = builder.build();
+    var httpServer = new org.eclipse.jetty.server.Server();
+    var connector = new org.eclipse.jetty.server.ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new org.eclipse.jetty.ee10.servlet.ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new org.eclipse.jetty.ee10.servlet.ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
+}
+```
+
+```csharp
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
+using ModelContextProtocol.Server;
+
+// From ../typescript-examples, run npm ci, then
+// npx --no-install esbuild apps-sdk-chatgpt-ui/keep-temporary-ui-state-in-the-ui.tsx --bundle --format=esm \
+//   --outfile=../dotnet-examples/web/dist/component.js
+// Run this program from the dotnet-examples directory.
+string script = await File.ReadAllTextAsync("web/dist/component.js");
+script = Regex.Replace(script, "</script", _ => "<\\/script", RegexOptions.IgnoreCase);
+string html = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">"
+    + "<title>Project board</title><body><div id=\"root\"></div><script type=\"module\">"
+    + script + "</script></body></html>";
+const string resourceUri = "ui://project-board/v1.html";
+const string mimeType = "text/html;profile=mcp-app";
+WebApplicationBuilder builder = WebApplication.CreateBuilder();
+builder.WebHost.UseUrls("http://127.0.0.1:3000");
+builder.Logging.ClearProviders();
+builder.Services.AddMcpServer(options =>
+{
+    options.ServerInfo = new Implementation { Name = "docs-example", Version = "1.0.0" };
+})
+.WithHttpTransport(options => options.Stateless = true)
+.WithListToolsHandler((_, _) => ValueTask.FromResult(new ListToolsResult
+{
+    Tools =
+    [
+        new Tool
+        {
+            Name = "open_project_board",
+            Title = "Open project board",
+            InputSchema = JsonSerializer.SerializeToElement(new { type = "object", properties = new { } }),
+            Meta = new JsonObject { ["ui"] = new JsonObject { ["resourceUri"] = resourceUri } },
+        },
+    ],
+}))
+.WithCallToolHandler((request, _) =>
+{
+    if (request.Params?.Name != "open_project_board")
+    {
+        throw new ArgumentException("Unknown tool");
+    }
+    return ValueTask.FromResult(new CallToolResult
+    {
+        Content = [new TextContentBlock { Text = "Review the tasks in the project board." }],
+    });
+})
+.WithListResourcesHandler((_, _) => ValueTask.FromResult(new ListResourcesResult
+{
+    Resources = [new Resource { Uri = resourceUri, Name = "widget", MimeType = mimeType }],
+}))
+.WithReadResourceHandler((request, _) =>
+{
+    if (request.Params?.Uri != resourceUri) throw new ArgumentException("Unknown component resource");
+    return ValueTask.FromResult(new ReadResourceResult
+    {
+        Contents = [new TextResourceContents
+        {
+            Uri = resourceUri,
+            MimeType = mimeType,
+            Text = html,
+            Meta = new JsonObject
+            {
+                ["ui"] = new JsonObject
+                {
+                    ["prefersBorder"] = true,
+                    ["domain"] = "https://example.com",
+                    ["csp"] = new JsonObject
+                    {
+                        ["connectDomains"] = new JsonArray("https://api.example.com"),
+                        ["resourceDomains"] = new JsonArray("https://static.example.com"),
+                    },
+                },
+            },
+        }],
+    });
+});
+WebApplication app = builder.Build();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Host.Host is not ("localhost" or "127.0.0.1"))
+    {
+        context.Response.StatusCode = StatusCodes.Status421MisdirectedRequest;
+        return;
+    }
+    var origin = context.Request.Headers.Origin;
+    if (origin.Count > 0 && (origin.Count != 1 || origin[0] is not
+        ("http://localhost:6274" or "http://127.0.0.1:6274")))
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return;
+    }
+    context.Response.Headers.Vary = "Origin";
+    if (origin.Count == 1)
+    {
+        context.Response.Headers.AccessControlAllowOrigin = origin[0];
+        context.Response.Headers.AccessControlExposeHeaders = "Mcp-Session-Id";
+    }
+    if (HttpMethods.IsOptions(context.Request.Method))
+    {
+        context.Response.Headers.AccessControlAllowMethods = "GET, POST, DELETE, OPTIONS";
+        context.Response.Headers.AccessControlAllowHeaders =
+            "Content-Type, Mcp-Session-Id, Mcp-Protocol-Version";
+        context.Response.StatusCode = StatusCodes.Status204NoContent;
+        return;
+    }
+    await next(context);
+});
+app.MapMcp("/mcp");
+
+await using (app)
+{
+    await app.RunAsync();
 }
 ```
 
