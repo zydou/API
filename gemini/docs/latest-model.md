@@ -17,7 +17,7 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All four 
   {% card title="Gemini 4 Carbon" variant="model-card" %}
   {% section class="model-specs" %}
   *   *Model ID* **`gemini-4-carbon`**
-  *   *Price (1M)* **$2.00 / $10.00 (intro thru Nov 30)**
+  *   *Price (1M)* **$4.00 / $20.00**
   *   *Speed* **Deliberate**
   *   *Context* **1M unified tokens**
   *   *Max output* **64K default / 1M [long decode](/docs/long-decode)**

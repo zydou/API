@@ -67,14 +67,13 @@ Gemini 4 Carbon, Neon, and Hydrogen share a 1M unified context window, [long dec
 
 | Model | Speed | Thinking levels | Price per 1M tokens (input / output) |
 | :--- | :--- | :--- | :--- |
-| [`gemini-4-carbon`](/docs/models/gemini-4-carbon) | Deliberate | `low`, `medium` (default), `high` | $2.00 / $10.00 (promo thru Nov 30) |
+| [`gemini-4-carbon`](/docs/models/gemini-4-carbon) | Deliberate | `low`, `medium` (default), `high` | $4.00 / $20.00 |
 | [`gemini-4-neon`](/docs/models/gemini-4-neon) | Moderate | `low`, `medium`, `high` (default), `xhigh` | $3.00 / $15.00 |
 | [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen) | Fast | `low`, `medium`, `high` (default), `xhigh` | $1.50 / $7.50 |
 | [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite) | Fastest | `minimal` (default), `low`, `medium`, `high` | $0.30 / $2.50 |
 
 A few details the table leaves out:
 
-* **Promotional pricing:** Carbon is at a promotional price of $2.00 input and $10.00 output per 1M tokens through November 30, 2026. From December 1, 2026, Carbon is $4.00 input and $20.00 output per 1M tokens. Neon has no promotional price.
 * **AI Studio and API access:** Hydrogen and Flash-Lite are available on the free and paid API tiers, and free on all plans in Google AI Studio. Neon and Carbon require the paid API tier. In Google AI Studio, you can also access Neon on AI Pro or Ultra and Carbon on AI Ultra (see [Google AI plans](/docs/google-ai-plans)).
 * **Context and output:** Flash-Lite has a 1M-token input window and a separate 64K output limit, rather than the unified 1M window.
 

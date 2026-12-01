@@ -91,6 +91,12 @@ or visit their GitHub repos for further engagement:
 
 {% /tabs %}
 
+{% callout type="note" %}
+  For shell scripts, CI pipelines, and local coding agents that do not need an SDK
+  dependency, use the [Gemini API CLI](/docs/cli) (`gemini-api`).
+
+{% /callout %}
+
 ## General availability  {% id="new-libraries" %}
 
 As of May 2025, the Google GenAI SDK has reached General Availability (GA)

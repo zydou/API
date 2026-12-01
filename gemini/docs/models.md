@@ -254,13 +254,11 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
 {% callout type="caution" %}
   `gemini-2.5-flash` is [deprecated](/docs/deprecations#gemini-2.5-flash-models)
-  and is no longer available to select in Google AI Studio (API access to the 2.5
-  models is limited to existing users). Effective December 1, 2026, all API
-  requests to `gemini-2.5-flash` will automatically route to
+  and no longer available to select in Google AI Studio. API requests to
+  `gemini-2.5-flash` automatically route to its replacement,
   [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite). Update your model
   string to `gemini-3.5-flash-lite` and review the
-  [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite)
-  before December 1, 2026.
+  [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite).
 
 {% /callout %}
 
@@ -268,13 +266,6 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   * Model
   * Description
   * Endpoint
-
-  ---
-
-  * [Gemini 2.5 Flash](/docs/models/gemini-2.5-flash)
-  * Our best price-performance model for low-latency, high-volume tasks that
-    require reasoning.
-  * `gemini-2.5-flash`
 
   ---
 
@@ -326,13 +317,11 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
 
 {% callout type="caution" %}
   `gemini-2.5-pro` is [deprecated](/docs/deprecations#gemini-2.5-pro-models) and
-  is no longer available to select in Google AI Studio (API access to the 2.5
-  models is limited to existing users). Effective December 1, 2026, all API
-  requests to `gemini-2.5-pro` will automatically route to
+  no longer available to select in Google AI Studio. API requests to
+  `gemini-2.5-pro` automatically route to its replacement,
   [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash). Update your model string to
   `gemini-3.8-flash` and review the
-  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash)
-  before December 1, 2026.
+  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
 
 {% /callout %}
 
@@ -340,13 +329,6 @@ Not sure where to start? Read [Choosing a model](/docs/choosing-a-model) to comp
   * Model
   * Description
   * Endpoint
-
-  ---
-
-  * [Gemini 2.5 Pro](/docs/models/gemini-2.5-pro)
-  * Our most advanced model for complex tasks, featuring deep reasoning and
-    coding capabilities in the 2.5 family.
-  * `gemini-2.5-pro`
 
   ---
 

@@ -57,6 +57,10 @@ details.
 *   **Get started**: Get started in the [Interactions API Get started
     guide](/docs/get-started).
 
+*   **Use the CLI**: Run the Interactions API from your terminal, shell
+    scripts, or coding agent subprocesses with the
+    [Gemini API CLI](/docs/cli) (`gemini-api`).
+
 
 ### Feature Guides  {% id="feature-guides" %}
 
@@ -466,8 +470,6 @@ guide](/docs/logs-datasets) for more.
 | Gemini 3.5 Flash-Lite | Model | `gemini-3.5-flash-lite` |
 | Gemini 3.1 Flash-Lite | Model | `gemini-3.1-flash-lite` |
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
-| Gemini 2.5 Pro | Model | `gemini-2.5-pro` |
-| Gemini 2.5 Flash | Model | `gemini-2.5-flash` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
@@ -528,4 +530,6 @@ Forum](https://discuss.ai.google.dev/c/gemini-api/4).
     notebook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_interactions_api.ipynb).
     *   Learn more about the [Gemini Deep Research agent](/docs/deep-research).
 
+*   Use the [Gemini API CLI](/docs/cli) to call the API directly from your
+    shell.
 

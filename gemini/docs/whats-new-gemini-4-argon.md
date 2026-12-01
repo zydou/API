@@ -419,22 +419,19 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
   * Input price
   * Not available
-  * $2.00 through November 30, 2026.   
-  $4.00 starting December 1, 2026.
+  * $4.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $10.00 through November 30, 2026.   
-  $20.00 starting December 1, 2026.
+  * $20.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.10 through November 30, 2026.   
-  $0.20 starting December 1, 2026.   
+  * $0.20   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -475,22 +472,19 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -512,22 +506,19 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
   * Input price
   * Not available
-  * $1.00 through November 30, 2026.   
-  $2.00 starting December 1, 2026.
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00 through November 30, 2026.   
-  $10.00 starting December 1, 2026.
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05 through November 30, 2026.   
-  $0.10 starting December 1, 2026.   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -549,22 +540,19 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
   * Input price
   * Not available
-  * $3.60 through November 30, 2026.   
-  $7.20 starting December 1, 2026.
+  * $7.20
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $18.00 through November 30, 2026.   
-  $36.00 starting December 1, 2026.
+  * $36.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.18 through November 30, 2026.   
-  $0.36 starting December 1, 2026.   
+  * $0.36   
   Implicit caching only (explicit caching is not supported).
 
   ---
@@ -613,19 +601,19 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
   * Input price
   * Not available
-  * $1.00
+  * $2.00
 
   ---
 
   * Output price (including thinking tokens)
   * Not available
-  * $5.00
+  * $10.00
 
   ---
 
   * Context caching price
   * Not available
-  * $0.05   
+  * $0.10   
   Implicit caching only (explicit caching is not supported).
 
   ---

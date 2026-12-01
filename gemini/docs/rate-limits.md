@@ -57,6 +57,12 @@ history and account standing.
 | **Tier 2** | $200 |
 | **Tier 3** | $200 |
 
+Toward the rolling 10-minute spend limit, cache-hit input tokens
+(`cached_content_token_count` or `total_cached_tokens`) count at the discounted
+cached token rate, while uncached input tokens and output tokens count at their
+standard rates. By contrast, standard tokens per minute (TPM) limits count
+cached input tokens at a 1:1 ratio toward total input tokens.
+
 If you hit a spend-based rate limit, the API returns a `429 RESOURCE_EXHAUSTED`
 error. To resolve this:
 
@@ -294,23 +300,8 @@ limits, separate from the non-batch API calls.
 
   ---
 
-  * Gemini 2.5 Pro
-  * 5,000,000
-
-  ---
-
   * Gemini 2.5 Pro TTS
   * 25,000
-
-  ---
-
-  * Gemini 2.5 Flash
-  * 3,000,000
-
-  ---
-
-  * Gemini 2.5 Flash Preview
-  * 3,000,000
 
   ---
 
@@ -427,23 +418,8 @@ limits, separate from the non-batch API calls.
 
   ---
 
-  * Gemini 2.5 Pro
-  * 500,000,000
-
-  ---
-
   * Gemini 2.5 Pro TTS
   * 100,000
-
-  ---
-
-  * Gemini 2.5 Flash
-  * 400,000,000
-
-  ---
-
-  * Gemini 2.5 Flash Preview
-  * 400,000,000
 
   ---
 
@@ -560,23 +536,8 @@ limits, separate from the non-batch API calls.
 
   ---
 
-  * Gemini 2.5 Pro
-  * 1,000,000,000
-
-  ---
-
   * Gemini 2.5 Pro TTS
   * 1,000,000
-
-  ---
-
-  * Gemini 2.5 Flash
-  * 1,000,000,000
-
-  ---
-
-  * Gemini 2.5 Flash Preview
-  * 1,000,000,000
 
   ---
 

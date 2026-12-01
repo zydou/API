@@ -31,6 +31,10 @@ executes code, manages files, and browses the web autonomously.
   cases like market analysis, due diligence, and literature reviews.
 
 
+To invoke and manage Gemini managed agents directly from the shell or CI
+pipelines without adding an SDK dependency, use the [Gemini API CLI](/docs/cli)
+(`gemini-api`).
+
 ## Security and best practices  {% id="security-best-practices" %}
 
 {% callout type="note" %}

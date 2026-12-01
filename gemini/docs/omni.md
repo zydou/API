@@ -2917,11 +2917,13 @@ Keep the following rules and constraints in mind when extending videos:
 
 *   **Use URI delivery for large videos:** For videos larger than 4MB (>720p
     when available), use `delivery="uri"` in `response_format` to avoid payload
-    size limits.
-*   **Optimized performance:** Set `background=false`, `store=false`, and
-    `stream=false` for faster, synchronous unary generation. Note that setting
-    `store=false` means the generated video won't be editable in subsequent
-    turns using the `previous_interaction_id`.
+    size limits. Service-hosted URI delivery requires `store=true` (unless
+    writing to a user-owned `gcs_uri`).
+*   **Optimized performance:** Set `background=false`, `store=false` (when not
+    using service-hosted `delivery="uri"`), and `stream=false` for faster,
+    synchronous unary generation. Note that setting `store=false` means the
+    generated video won't be editable in subsequent turns using the
+    `previous_interaction_id`.
 *   **Prompt precision:** See [prompt guidance](/docs/omni#prompt-guide) section for
     details.
 

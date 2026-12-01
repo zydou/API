@@ -138,8 +138,9 @@ the same Google Cloud project, whether it sits unassigned in your portfolio or
 is attached to another AI Studio app.
 
 1. Open the **Publish** panel on the target app.
-2. Select **Use a domain I own** on the **Custom domains** card (or click **+**
-   next to **App URL** and select **Use a domain you own** on a published app).
+2. Select **Use a domain bought in AI Studio** on the **Custom domains** card
+   (or click **+** next to **App URL** and select **Use a domain bought in AI
+   Studio** on a published app).
 3. Select the domain from the list. If it's attached to another app, confirm the
    **Move domain** prompt.
 4. Click **Continue**. Then click **Publish your app** (on first publish) or
@@ -160,8 +161,8 @@ and click the three-dot **Custom domain options** menu next to the domain under
   inspect DNS settings, or change annual auto-renewal settings.
 * **Change custom domain**: Replaces the app's custom domain by buying a new
   domain (**Purchase a domain**) or picking another domain from your project
-  (**Use a domain I own**). AI Studio asks whether to keep or cancel the
-  subscription for the domain being replaced.
+  (**Use a domain bought in AI Studio**). AI Studio asks whether to keep or
+  cancel the subscription for the domain being replaced.
 * **Remove custom domain**: Detaches the custom domain so your app uses its
   built-in `ai.studio` URL, then prompts you to choose what happens to your
   domain billing:
@@ -225,7 +226,7 @@ domain to another registrar and delete it in
 
 | Symptom | Cause and resolution |
 | :--- | :--- |
-| **Domain registration quota exceeded** | Your project reached its active domain registration limit. Reuse an existing domain with **Use a domain I own**, or [request additional domain quota](/docs/aistudio-custom-domains#request-additional-domains). |
+| **Domain registration quota exceeded** | Your project reached its active domain registration limit. Reuse an existing domain with **Use a domain bought in AI Studio**, or [request additional domain quota](/docs/aistudio-custom-domains#request-additional-domains). |
 | **Warning icon: email verification required** | The registrant email has not been verified yet. Open the email from `no-reply@squarespace.com`, or click **Custom domain options > Manage subscription** to resend it from Google Cloud console. |
 | **Failed status with `Retry` button** | Domain setup or DNS propagation timed out. Click **Retry** next to the domain row. |
 | **App asks to move to a new region** | Cloud Run domain mappings are available only in supported regions. Confirming redeploys your app to a supported region. Your `ai.studio` URL and custom domain continue working, while the underlying `run.app` service URL changes. |
@@ -233,9 +234,9 @@ domain to another registrar and delete it in
 ## Limitations  {% id="limitations" %}
 
 * **Domains registered outside AI Studio**: Only domains purchased in Google AI
-  Studio within the same Google Cloud project appear under **Use a domain I
-  own**. We plan to support transferring or connecting domains from external
-  registrars in the future.
+  Studio within the same Google Cloud project appear under **Use a domain bought
+  in AI Studio**. We plan to support transferring or connecting domains from
+  external registrars in the future.
 * **Web apps on paid projects only**: Custom domains work with web apps
   published on a paid Google Cloud project, not Android apps or Starter Tier
   apps.

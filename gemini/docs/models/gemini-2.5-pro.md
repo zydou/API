@@ -8,12 +8,12 @@
 {% callout type="caution" %}
   Gemini 2.5 Pro (`gemini-2.5-pro`) is
   [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer
-  available to select in Google AI Studio (API access is limited to existing users
-  until December 1, 2026). Effective December 1, 2026, all API requests to
-  `gemini-2.5-pro` will automatically route to
-  [Gemini 3.8 Flash (`gemini-3.8-flash`)](/docs/models/gemini-3.8-flash) and be
-  billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Before
-  December 1, 2026, update your model string to `gemini-3.8-flash` and review the
+  available to select in Google AI Studio. API requests to `gemini-2.5-pro`
+  automatically route to the replacement model,
+  [Gemini 3.8 Flash (`gemini-3.8-flash`)](/docs/models/gemini-3.8-flash), at
+  [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
+
+  Update your model string to `gemini-3.8-flash` and review the
   [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
   Breaking API changes include function calling and `thought_signature`
   validation, `thinking_level` replacing `thinking_budget`, and removed sampling
@@ -21,9 +21,9 @@
 
 {% /callout %}
 
-Our state-of-the-art thinking model, capable of reasoning over complex problems
-in code, math, and STEM, as well as analyzing large datasets, codebases, and
-documents using long context.
+Gemini 2.5 Pro is a deprecated earlier-generation thinking model that reasoned
+over complex problems in code, math, and STEM. It also analyzed large datasets,
+codebases, and documents using long context.
 
 ## gemini-2.5-pro  {% id="gemini-25-pro" %}
 
@@ -200,7 +200,7 @@ documents using long context.
 
   *     Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    *   Deprecated: `gemini-2.5-pro` (effective December 1, 2026, automatically routed to `gemini-3.8-flash`)
+    *   Deprecated: `gemini-2.5-pro` (automatically routed to `gemini-3.8-flash`)
 
 
   ---
@@ -220,215 +220,5 @@ documents using long context.
     {% /section %}
 
   * January 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
-
-    {% /section %}
-
-  * See [Pricing](/docs/models/gemini-2.5-pro#pricing) below.
 {% /table %}
-
-## Pricing  {% id="pricing" %}
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $1.25, prompts <= 200k tokens    
-  $2.50, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $10.00, prompts <= 200k tokens    
-  $15.00, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.125, prompts <= 200k tokens    
-  $0.25, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * 10,000 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.625, prompts <= 200k tokens    
-  $1.25, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $5.00, prompts <= 200k tokens    
-  $7.50, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.125, prompts <= 200k tokens    
-  $0.25, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.625, prompts <= 200k tokens    
-  $1.25, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $5.00, prompts <= 200k tokens    
-  $7.50, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.125, prompts <= 200k tokens    
-  $0.25, prompts > 200k    
-  $4.50 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $2.25, prompts <= 200k tokens    
-  $4.50, prompts > 200k tokens
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $18.00, prompts <= 200k tokens    
-  $27.00, prompts > 200k
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.225, prompts <= 200k tokens    
-  $0.45, prompts > 200k    
-  $8.10 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free), then $35 / 1,000 grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * 10,000 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
 

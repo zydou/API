@@ -8,14 +8,12 @@
 {% callout type="caution" %}
   Gemini 2.5 Flash (`gemini-2.5-flash`) is
   [deprecated](/docs/deprecations#gemini-2.5-flash-models) and is no longer
-  available to select in Google AI Studio (API access is limited to existing users
-  until December 1, 2026). Effective December 1, 2026, all API requests to
-  `gemini-2.5-flash` will automatically route to
-  [Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`)](/docs/models/gemini-3.5-flash-lite)
-  and be billed at
-  [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite). Before
-  December 1, 2026, update your model string to `gemini-3.5-flash-lite` and review
-  the
+  available to select in Google AI Studio. API requests to `gemini-2.5-flash`
+  automatically route to the replacement model,
+  [Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`)](/docs/models/gemini-3.5-flash-lite),
+  at [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite).
+
+  Update your model string to `gemini-3.5-flash-lite` and review the
   [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite).
   Breaking API changes include function calling and `thought_signature`
   validation, `thinking_level` replacing `thinking_budget`, and removed sampling
@@ -23,9 +21,9 @@
 
 {% /callout %}
 
-Our best model in terms of price-performance, offering well-rounded
-capabilities. 2.5 Flash is best for large scale processing, low-latency, high
-volume tasks that require thinking, and agentic use cases.
+Gemini 2.5 Flash is a deprecated earlier-generation Flash model that offered
+well-rounded price-performance for large-scale processing, low-latency and
+high-volume tasks with thinking, and agentic use cases.
 
 ## gemini-2.5-flash  {% id="gemini-25-flash" %}
 
@@ -202,7 +200,7 @@ volume tasks that require thinking, and agentic use cases.
 
   *     Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    *   Deprecated: `gemini-2.5-flash` (effective December 1, 2026, automatically routed to `gemini-3.5-flash-lite`)
+    *   Deprecated: `gemini-2.5-flash` (automatically routed to `gemini-3.5-flash-lite`)
     *   Shut down: [gemini-2.5-flash-preview-09-2025](/docs/models/gemini-2.5-flash-preview-09-2025)
 
 
@@ -223,215 +221,5 @@ volume tasks that require thinking, and agentic use cases.
     {% /section %}
 
   * January 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
-
-    {% /section %}
-
-  * See [Pricing](/docs/models/gemini-2.5-flash#pricing) below.
 {% /table %}
-
-## Pricing  {% id="pricing" %}
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $0.30 (text / image / video)    
-  $1.00 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $2.50
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.03 (text / image / video)    
-  $0.1 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.15 (text / image / video)    
-  $0.50 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.25
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.03 (text / image / video)    
-  $0.1 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $0.15 (text / image / video)    
-  $0.50 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.25
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.03 (text / image / video)    
-  $0.1 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * Not available
-  * Not available
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $0.54 (text / image / video)    
-  $1.80 (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $4.50
-
-  ---
-
-  * Context caching price
-  * Not available
-  * $0.054 (text / image / video)    
-  $0.18 (audio)    
-  $1.80 / 1,000,000 tokens per hour (storage price)
-
-  ---
-
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash-Lite RPD)
-  * 1,500 RPD (free, limit shared with Flash-Lite RPD), then $35 / 1,000
-  grounded prompts
-
-  ---
-
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
 

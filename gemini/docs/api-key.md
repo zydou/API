@@ -88,6 +88,33 @@ Imported projects may need [project verification](/docs/verification) before
 they can use the Gemini API free tier. You can also
 [set up billing](/docs/billing#setup-billing) to use the paid tier instead.
 
+### Troubleshooting project creation permissions  {% id="project-permission" %}
+
+If you cannot create a project in Google AI Studio, your Google Account lacks
+permission or your organization blocks Google Cloud project creation.
+
+Ask your Google Workspace or Google Cloud administrator to turn on Google Cloud
+for your account and grant these permissions:
+
+*   `resourcemanager.projects.create`: Allows creating a project under your
+    Google Cloud organization. The **Project Creator** role
+    (`roles/resourcemanager.projectCreator`) includes this permission.
+*   `serviceusage.services.enable`: Enables the Generative Language API on the
+    new project.
+
+AI Studio creates projects at the organization level and cannot select a parent
+folder. If your organization restricts project creation to a folder or to
+administrators, create the project in the
+[Google Cloud console](https://console.cloud.google.com/projectcreate) or ask an
+administrator for an existing project. You can then
+[import it into AI Studio](/docs/api-key#import-projects).
+
+You also cannot create a project if you reach your Google Cloud project quota or
+the AI Studio limit (10 created projects or 50 imported projects). For
+organization policy checks and administrator steps, see
+[Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting) and
+[Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio#iam-permissions).
+
 ### Troubleshooting key creation permissions  {% id="key-permission" %}
 
 If the **Create API key** button is unavailable and displays the message:
@@ -140,6 +167,13 @@ applications.
 Set the environment variable `GEMINI_API_KEY` or `GOOGLE_API_KEY`. The Gemini
 API client libraries automatically detect and use these variables. If both are
 set, `GOOGLE_API_KEY` takes precedence.
+
+{% callout type="note" %}
+  For API key environment variables, the [Gemini API
+  CLI](/docs/cli#authentication) (`gemini-api`) reads `GEMINI_API_KEY` and ignores
+  `GOOGLE_API_KEY`.
+
+{% /callout %}
 
 Select your operating system to set the variable:
 
@@ -373,9 +407,20 @@ If you suspect your API key has been leaked:
    Cloud console once the new key is verified. Do not delete the old key until
    the new key is fully active to avoid application downtime.
 
-4. **Audit usage**: Check billing logs and API usage in the Google Cloud
-   console to identify unauthorized activity.
+4. **Audit usage**: Check billing reports and aggregate API usage metrics in
+   Google AI Studio and the Google Cloud console to identify unauthorized
+   activity.
 
+
+{% callout type="note" %}
+  The Gemini Developer API (`generativelanguage.googleapis.com`) provides
+  aggregate project and key usage metrics, not per-request Cloud Audit Data Access
+  (`DATA_READ`) logs, caller IP addresses (`callerIp`), or user-agent telemetry in
+  Cloud Logging. If your workload requires per-request Cloud Audit logs or IAM and
+  VPC Service Controls governance, migrate to the
+  [Gemini platform API](/docs/migrate-to-cloud) (`aiplatform.googleapis.com`).
+
+{% /callout %}
 
 ## Restricting and securing your keys  {% id="restricting-keys" %}
 

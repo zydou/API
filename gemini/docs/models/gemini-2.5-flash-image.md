@@ -226,8 +226,8 @@ coverage of features and capabilities.
 
 ## Pricing  {% id="pricing" %}
 
-Text input and output is priced the same as [Gemini 2.5
-Flash](/docs/pricing#gemini-2.5-flash).
+Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and
+Flex, and $4.50 per 1M tokens for Priority).
 
 {% tabs %}
   {% tab title="Standard" %}

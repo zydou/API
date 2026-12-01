@@ -453,15 +453,13 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
   client = genai.Client()
   text = "Hey, are you down to grab some pizza later? I'm starving!"
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      config={
-          "system_instruction": "Only output the translated text"
-      },
-      contents=f"Translate the following text to German: {text}"
+      system_instruction="Only output the translated text",
+      input=f"Translate the following text to German: {text}"
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **Transcription**: Process recordings, voice notes, or any audio content
@@ -478,12 +476,19 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
 
   prompt = 'Generate a transcript of the audio.'
 
-  response = client.models.generate_content(
-    model="gemini-3.1-flash-lite",
-    contents=[prompt, uploaded_file]
+  interaction = client.interactions.create(
+      model="gemini-3.1-flash-lite",
+      input=[
+          {"type": "text", "text": prompt},
+          {
+              "type": "audio",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          }
+      ]
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **Lightweight agentic tasks and data extraction**: Entity extraction,
@@ -506,16 +511,17 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
       sentiment_score: int = Field(description="1 to 5 (1=worst, 5=best)")
       is_return_risk: bool = Field(description="True if the user mentions returning the item")
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents=[prompt, input_text],
-      config={
-          "response_mime_type": "application/json",
-          "response_json_schema": ReviewAnalysis.model_json_schema(),
+      input=f"{prompt}\n\n{input_text}",
+      response_format={
+          "type": "text",
+          "mime_type": "application/json",
+          "schema": ReviewAnalysis.model_json_schema()
       },
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **Document processing and summarization**: Parse PDFs and return concise
@@ -524,7 +530,7 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
 
   ```python
   from google import genai
-  from google.genai import types
+  import base64
   import httpx
 
   client = genai.Client()
@@ -533,18 +539,19 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
   doc_data = httpx.get(doc_url).content
 
   prompt = "Summarize this document"
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents=[
-          types.Part.from_bytes(
-              data=doc_data,
-              mime_type='application/pdf',
-          ),
-          prompt
+      input=[
+          {
+              "type": "document",
+              "data": base64.b64encode(doc_data).decode("utf-8"),
+              "mime_type": "application/pdf"
+          },
+          {"type": "text", "text": prompt}
       ]
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **Model routing**: Use a low-latency and low-cost model as a classifier that
@@ -593,17 +600,18 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
     "required": ["reasoning", "model_choice"]
   }
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents=user_input,
-      config={
-          "system_instruction": CLASSIFIER_SYSTEM_PROMPT,
-          "response_mime_type": "application/json",
-          "response_json_schema": response_schema
+      system_instruction=CLASSIFIER_SYSTEM_PROMPT,
+      input=user_input,
+      response_format={
+          "type": "text",
+          "mime_type": "application/json",
+          "schema": response_schema
       },
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 * **Thinking**: For better accuracy for tasks that benefit from step-by-step
@@ -612,19 +620,18 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
 
   ```python
   from google import genai
-  from google.genai import types
 
   client = genai.Client()
 
-  response = client.models.generate_content(
+  interaction = client.interactions.create(
       model="gemini-3.1-flash-lite",
-      contents="How does AI work?",
-      config=types.GenerateContentConfig(
-          thinking_config=types.ThinkingConfig(thinking_level="high")
-      ),
+      input="How does AI work?",
+      generation_config={
+          "thinking_level": "high"
+      },
   )
 
-  print(response.text)
+  print(interaction.output_text)
   ```
 
 

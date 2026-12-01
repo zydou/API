@@ -198,16 +198,15 @@ and **Deprecated agents** sections.
 
 {% callout type="caution" %}
   `gemini-2.5-pro` is deprecated and is no longer available to select in Google AI
-  Studio. Access through the API is limited to existing users who have actively
-  used it in the past. Effective December 1, 2026, all API requests to
-  `gemini-2.5-pro` will automatically route to
-  [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash) and be billed at
-  [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Review the breaking
-  API changes in the
-  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash)
-  before December 1, 2026.
+  Studio. API requests to `gemini-2.5-pro` automatically route to the replacement
+  model, [`gemini-3.8-flash`](/docs/models/gemini-3.8-flash), at
+  [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash). Update your model
+  string to `gemini-3.8-flash` and review the breaking API changes in the
+  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
 
 {% /callout %}
+
+### Deprecated models  {% id="gemini-2.5-pro-deprecated-models" %}
 
 {% table %}
   * Model
@@ -220,16 +219,7 @@ and **Deprecated agents** sections.
   * `gemini-2.5-pro`
   * June 17, 2025
   * December 1, 2026
-  * `gemini-3.8-flash` (`gemini-2.5-pro` is no longer available in Google AI Studio; effective December 1, 2026, API requests to `gemini-2.5-pro` will automatically route to `gemini-3.8-flash`)
-{% /table %}
-
-### Deprecated models  {% id="gemini-2.5-pro-deprecated-models" %}
-
-{% table %}
-  * Model
-  * Release date
-  * Shutdown date
-  * Recommended replacement
+  * `gemini-3.8-flash` (`gemini-2.5-pro` is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to `gemini-3.8-flash`.)
 
   ---
 
@@ -264,15 +254,15 @@ and **Deprecated agents** sections.
 
 {% callout type="caution" %}
   `gemini-2.5-flash` is deprecated and is no longer available to select in Google
-  AI Studio. Effective December 1, 2026, all API requests to `gemini-2.5-flash`
-  will automatically route to
-  [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite) and be billed at
-  [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite). Review the
-  breaking API changes in the
-  [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite)
-  before December 1, 2026. Access to the 2.5 models is limited to users who have
-  actively used them in the past. `gemini-2.5-flash-lite` is not deprecated and
-  remains available through the API until further notice.
+  AI Studio. API requests to `gemini-2.5-flash` automatically route to the
+  replacement model, [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite),
+  at [Gemini 3.5 Flash-Lite rates](/docs/pricing#gemini-3.5-flash-lite). Update
+  your model string to `gemini-3.5-flash-lite` and review the breaking API changes
+  in the
+  [Gemini 3.5 Flash-Lite migration guide](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite).
+  Access to `gemini-2.5-flash-lite` requires prior Gemini 2.5 model usage.
+  `gemini-2.5-flash-lite` is not deprecated and remains available through the API
+  until further notice.
 
 {% /callout %}
 
@@ -281,13 +271,6 @@ and **Deprecated agents** sections.
   * Release date
   * Shutdown date
   * Recommended replacement
-
-  ---
-
-  * `gemini-2.5-flash`
-  * June 17, 2025
-  * December 1, 2026
-  * `gemini-3.5-flash-lite` (`gemini-2.5-flash` is no longer available in Google AI Studio; effective December 1, 2026, API requests to `gemini-2.5-flash` will automatically route to `gemini-3.5-flash-lite`)
 
   ---
 
@@ -304,6 +287,13 @@ and **Deprecated agents** sections.
   * Release date
   * Shutdown date
   * Recommended replacement
+
+  ---
+
+  * `gemini-2.5-flash`
+  * June 17, 2025
+  * December 1, 2026
+  * `gemini-3.5-flash-lite` (`gemini-2.5-flash` is deprecated and is no longer available in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to `gemini-3.5-flash-lite`.)
 
   ---
 
@@ -324,7 +314,7 @@ and **Deprecated agents** sections.
   * `gemini-2.5-flash-preview-09-2025`
   * September 25, 2025
   * February 17, 2026
-  * `gemini-3.6-flash`
+  * `gemini-3.5-flash-lite`
 {% /table %}
 
 ## Gemini 2.0 models  {% id="gemini-2.0-models" %}

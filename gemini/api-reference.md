@@ -12,7 +12,8 @@ for Gemini models and managed agents. Start new projects with the
 
 For client libraries and editor tooling, see
 [SDK references](/api-reference#sdk-references),
-[Gemini API libraries](/docs/libraries), or
+[Gemini API libraries](/docs/libraries),
+[Gemini API CLI](/docs/cli), or
 [Coding agent setup](/docs/coding-agents).
 
 {% callout type="note" %}

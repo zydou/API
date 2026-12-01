@@ -404,7 +404,7 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
   async def main():
       config = types.LiveConnectConfig(response_modalities=["AUDIO"])
       async with client.aio.live.connect(
-          model="gemini-3.8-live-preview", config=config
+          model="gemini-3.8-live", config=config
       ) as session:
           await session.send_client_content(
               turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -426,7 +426,7 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
   
   const session = await ai.live.connect({
-    model: "gemini-3.8-live-preview",
+    model: "gemini-3.8-live",
     config: { responseModalities: [Modality.AUDIO] },
     callbacks: {
       onmessage: (message) => {
@@ -459,8 +459,8 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
       video
   *   {% icon name="check" /%} **Natural voice activity detection** and
       interruption handling
-  *   {% icon name="check" /%} **Expressive multilingual voices** with affective
-      dialogue
+  *   {% icon name="check" /%} **Expressive multilingual voices** with proactive
+      audio
 
   {% /section %}
 
@@ -904,7 +904,11 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
   interaction = client.interactions.create(
       model="gemini-4-hydrogen",
       input=[
-          {"type": "file", "file_uri": uploaded_file.uri},
+          {
+              "type": "document",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type,
+          },
           {
               "type": "text",
               "text": "Trace how authentication tokens are refreshed across all services.",
@@ -925,12 +929,17 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
   
   const uploadedFile = await ai.files.upload({
     file: "full_codebase_archive.txt",
+    config: { mimeType: "text/plain" },
   });
   
   const interaction = await ai.interactions.create({
     model: "gemini-4-hydrogen",
     input: [
-      { type: "file", fileUri: uploadedFile.uri },
+      {
+        type: "document",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
       {
         type: "text",
         text: "Trace how authentication tokens are refreshed across all services.",
@@ -1345,6 +1354,21 @@ supported, the `generateContent` API is now considered legacy.
   {% card description="Step-by-step guide to transition your code from generateContent to the Interactions API." href="/docs/migrate-to-interactions" icon="swap_horiz" title="Migration Guide" variant="stacked-icon" /%}
 
   {% card description="Stream real-time tokens, incremental thoughts, and tool call events." href="/docs/streaming" icon="sensors" title="Streaming" variant="stacked-icon" /%}
+
+{% /card-grid %}
+
+## Build in Google AI Studio  {% class="hide-from-toc" id="google-ai-studio" %}
+
+Prototype prompts and managed agents in Playground, vibe-code full-stack web
+and Android apps in Build mode, and manage your plans, keys, and billing from
+one workspace.
+
+{% card-grid columns="3" %}
+  {% card description="Explore Playground, Build mode, agents, and account tools in Google AI Studio." href="/docs/ai-studio" icon="experiment" title="AI Studio overview" variant="stacked-icon" /%}
+
+  {% card description="Generate, iterate on, and publish full-stack web apps and native Android apps from a prompt." href="/docs/aistudio-build-mode" icon="rocket_launch" title="Build apps" variant="stacked-icon" /%}
+
+  {% card description="Diagnose access blocks, age verification, quota issues, and Google Cloud IAM permissions." href="/docs/troubleshoot-ai-studio" icon="tune" title="Troubleshoot AI Studio" variant="stacked-icon" /%}
 
 {% /card-grid %}
 

@@ -16,11 +16,12 @@ purposes.
 ## Data that can be shared  {% id="shared-data" %}
 
 Logging is on by default for Interactions API calls, and for Generate Content
-API calls in projects created on or after October 26, 2026. As a project owner,
-you can turn logging on or off at any time from the
-[Logs](/logs) page in AI Studio. Logs are for your own use, and you
-can choose to share them with Google as feedback to help us continually improve
-our models.
+API calls in projects created on or after October 26, 2026. Project owners, or
+users with the required
+[Cloud Logging IAM permissions](/docs/troubleshoot-ai-studio#iam-permissions),
+can turn logging on or off at any time from the [Logs](/logs) page in AI Studio.
+Logs are for your own use, and you can choose to share them with Google as
+feedback to help us continually improve our models.
 
 With logging enabled, you can help us build AI systems that continue to be
 valuable for developers across various fields and use cases by choosing to

@@ -6,9 +6,7 @@
 # Gemini 2.5 Flash preview
 
 {% callout type="warning" %}
-  ```
-  This model is [shut down](/docs/deprecations) as of February 17, 2026; migrate to [Gemini 2.5 Flash](/docs/models/gemini-2.5-flash) for improved performance.
-  ```
+  This model is [shut down](/docs/deprecations) as of February 17, 2026. Migrate to [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) for improved performance.
 
 {% /callout %}
 
@@ -187,7 +185,7 @@
 
   *     Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    *   Stable: [gemini-2.5-flash](/docs/models/gemini-2.5-flash)
+    *   Deprecated: [`gemini-2.5-flash`](/docs/models/gemini-2.5-flash) (automatically routed to [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite))
     *   Shut down: `gemini-2.5-flash-preview-09-2025`
 
 
