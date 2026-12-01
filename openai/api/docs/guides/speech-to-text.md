@@ -897,7 +897,7 @@ try (var song = AudioSystem.getAudioInputStream(Path.of("good_morning.wav").toFi
     AudioSystem.write(
         firstTenMinutes, AudioFileFormat.Type.WAVE, Path.of("good_morning_10.wav").toFile());
 
-}
+  }
 }
 ```
 
@@ -941,7 +941,7 @@ internal static class SpeechToTextLongerInputs
             });
             Console.WriteLine(durations);
 
-}
+        }
         finally
         {
             File.Delete(temporaryPath);
@@ -1180,7 +1180,8 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 string model = "gpt-transcribe";
 AudioClient client = new(model, key);
 
-await foreach (StreamingAudioTranscriptionUpdate update in client.TranscribeAudioStreamingAsync("speech.wav"))
+await using var stream = await client.TranscribeAudioStreamingAsync("speech.wav");
+await foreach (StreamingAudioTranscriptionUpdate update in stream)
 {
     if (update is StreamingAudioTranscriptionTextDeltaUpdate delta)
     {

@@ -297,6 +297,67 @@ console.log({
 });
 ```
 
+```python
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def run_codex(prompt, trace_path, project_dir):
+    result = subprocess.run(
+        ["codex", "exec", "--json", "--sandbox", "workspace-write", prompt],
+        cwd=project_dir,
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    trace_path.parent.mkdir(parents=True, exist_ok=True)
+    trace_path.write_text(result.stdout)
+    result.check_returncode()
+    return result
+
+
+def parse_jsonl(text):
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def ran_npm_install(events):
+    return any(
+        event.get("type") == "item.completed"
+        and (item := event.get("item", {})).get("type") == "command_execution"
+        and item.get("status") == "completed"
+        and item.get("exit_code") == 0
+        and "npm install" in item.get("command", "")
+        for event in events
+    )
+
+
+def evaluate(project_dir):
+    trace_path = project_dir / "evals/artifacts/test-01.jsonl"
+    prompt = "Create a demo app named demo-app using the $setup-demo-app skill"
+    run_codex(prompt, trace_path, project_dir)
+    events = parse_jsonl(trace_path.read_text())
+    summary = {
+        "ranNpmInstall": ran_npm_install(events),
+        "hasPackageJson": (project_dir / "demo-app/package.json").is_file(),
+    }
+    print(json.dumps(summary))
+
+
+with tempfile.TemporaryDirectory(prefix="codex-skill-eval-") as directory:
+    project_dir = Path(directory)
+    skill_directory = project_dir / ".agents/skills/setup-demo-app"
+    skill_directory.mkdir(parents=True)
+    (skill_directory / "SKILL.md").write_text(
+        "---\nname: setup-demo-app\ndescription: Create a minimal demo application with npm.\n---\n"
+        "Create the requested app directory, write a package.json with a start script and "
+        "an index.js that prints Hello, and run npm install inside the app directory.\n"
+    )
+    subprocess.run(["git", "init", "--quiet", directory], check=True)
+    evaluate(project_dir)
+```
+
 ```go
 package main
 
@@ -440,6 +501,105 @@ var summary =
         Files.exists(repository.resolve("demo-app/package.json")));
 String printed = json.writeValueAsString(summary) + "\n";
 System.out.print(printed);
+```
+
+```csharp
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+
+static (bool RanNpmInstall, bool HasPackageJson) Summarize(string tracePath, string repository)
+{
+    int completed = 0;
+    bool installed = false;
+    string answer = "";
+    foreach (string line in File.ReadLines(tracePath))
+    {
+        if (string.IsNullOrWhiteSpace(line)) continue;
+        using var document = JsonDocument.Parse(line);
+        JsonElement entry = document.RootElement;
+        string? type = entry.GetProperty("type").GetString();
+        if (type is "turn.failed" or "error")
+            throw new InvalidOperationException($"Codex reported failure: {line}");
+        if (type == "turn.completed")
+        {
+            completed++;
+            JsonElement usage = entry.GetProperty("usage");
+            if (usage.GetProperty("input_tokens").GetInt64() <= 0
+                || usage.GetProperty("output_tokens").GetInt64() <= 0)
+                throw new InvalidOperationException("Completed turn omitted model usage");
+        }
+        if (type != "item.completed") continue;
+        JsonElement item = entry.GetProperty("item");
+        string? itemType = item.GetProperty("type").GetString();
+        if (itemType == "agent_message") answer = item.GetProperty("text").GetString() ?? "";
+        if (itemType == "command_execution"
+            && (item.GetProperty("command").GetString() ?? "").Contains("npm install", StringComparison.Ordinal))
+        {
+            bool success = item.GetProperty("status").GetString() == "completed"
+                && item.TryGetProperty("exit_code", out var code)
+                && code.TryGetInt32(out int exitCode) && exitCode == 0;
+            installed |= success;
+        }
+    }
+    if (completed != 1 || string.IsNullOrWhiteSpace(answer))
+        throw new InvalidOperationException("Expected one completed turn with actual model output");
+    return (installed, File.Exists(Path.Combine(repository, "demo-app", "package.json")));
+}
+
+static async Task RunCodexAsync(string repository, Stream trace, CancellationToken token)
+{
+    var start = new ProcessStartInfo("codex")
+    {
+        WorkingDirectory = repository,
+        UseShellExecute = false,
+        RedirectStandardInput = true,
+        RedirectStandardOutput = true
+    };
+    foreach (string argument in new[]
+    {
+        "exec", "--json", "--sandbox", "workspace-write",
+        "Create a demo app named demo-app using the $setup-demo-app skill"
+    }) start.ArgumentList.Add(argument);
+    using var process = Process.Start(start) ?? throw new InvalidOperationException("Codex did not start");
+    process.StandardInput.Close();
+    // Copy concurrently so a full pipe cannot stall the CLI. Stderr inherits the terminal.
+    Task copy = process.StandardOutput.BaseStream.CopyToAsync(trace, CancellationToken.None);
+    try
+    {
+        await Task.WhenAll(copy, process.WaitForExitAsync(token)).WaitAsync(token);
+        if (process.ExitCode != 0)
+            throw new InvalidOperationException($"Codex exited with status {process.ExitCode}; inspect the retained trace");
+    }
+    finally
+    {
+        if (!process.HasExited) process.Kill(entireProcessTree: true);
+        await process.WaitForExitAsync(CancellationToken.None);
+        await copy;
+    }
+}
+
+string repository = Directory.GetCurrentDirectory();
+if (!Directory.Exists(Path.Combine(repository, ".git")) && !File.Exists(Path.Combine(repository, ".git")))
+    throw new InvalidOperationException("Use a Git checkout");
+string app = Path.Combine(repository, "demo-app");
+if (Path.Exists(app)) throw new IOException("demo-app already exists; use a fresh evaluation checkout");
+string tracePath = Path.Combine(repository, "evals", "artifacts", "test-01.jsonl");
+Directory.CreateDirectory(Path.GetDirectoryName(tracePath)!);
+using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(5));
+// Exclusive creation preserves evidence from earlier runs.
+await using (var trace = new FileStream(tracePath, FileMode.CreateNew, FileAccess.Write))
+    await RunCodexAsync(repository, trace, timeout.Token);
+var result = Summarize(tracePath, repository);
+var summary = new { ranNpmInstall = result.RanNpmInstall, hasPackageJson = result.HasPackageJson };
+string printed = JsonSerializer.Serialize(summary) + "\n";
+await File.WriteAllTextAsync(Path.ChangeExtension(tracePath, ".summary.json"), printed, timeout.Token);
+Console.Write(printed);
+if (!result.RanNpmInstall || !result.HasPackageJson)
+    throw new InvalidOperationException("Evaluation failed: installation or package.json is missing");
 ```
 
 ```ruby
