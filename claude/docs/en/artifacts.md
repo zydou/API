@@ -142,7 +142,7 @@ Each link is the artifact's link with an anchor on the end, such as `#overview`.
 
 ### Let someone edit with you
 
-People you share with are viewers by default: they see each version you publish but can't change the page. On Team and Enterprise plans, you can also make someone an editor. In the share dialog, add a person and switch their role from **viewer** to **editor**.
+By default, people you give access in an artifact's [share dialog](#share-an-artifact) see each version you publish but can't change the page. On Team and Enterprise plans, you can also make someone an editor. In the share dialog, add a person and select **Editor** as their role.
 
 An editor publishes new versions the same way you [update the artifact from another session](#update-an-artifact): they give Claude the artifact's URL, or attach it from [`/artifacts`](#find-an-artifact-again), and Claude pulls the current content and republishes with their changes. Everyone with the page open sees each update live.
 
@@ -165,12 +165,12 @@ When Claude reads the artifact with WebFetch, WebFetch's own [prompting rules](h
 
 ## Collect comments on an artifact
 
-When you share an artifact within your organization, the people you share it with can leave comments on the page, and you can have Claude read those comments and reply to them. You need Claude Code v2.1.221 or later. Claude reads the comments in two cases:
+To let people in your organization comment on an artifact, open the [share dialog](#share-an-artifact) and give them the **Commenter** role. You can have Claude read their comments and reply to them. You need Claude Code v2.1.221 or later. Claude reads the comments in two cases:
 
 * **You ask Claude to read them**: give Claude the artifact's URL and ask for the comments.
 * **Someone who can edit the artifact sends a comment to Claude**: in a thread on the page, they send a comment with **Send to Claude**, or mention `@claude` in one. Either way, they activate the thread.
 
-Claude can reply to or resolve only an activated thread. Other threads stay open until a person resolves them on the page. Viewers see each reply attributed to Claude, via you.
+Claude can reply to or resolve only an activated thread. Other threads stay open until a person resolves them on the page. People reading a thread see your name on the replies from your session, as `Claude · via <your name>`.
 
 If you share an artifact publicly, people whose only access is the public link don't see its comments and can't add any. Existing comment threads stay on the artifact, and you and its editors can still read and reply to them.
 
@@ -394,16 +394,16 @@ You can't undo this sync's changes to the artifact. When Claude shows the artifa
 
 ### Check why `/design-sync` didn't publish an artifact
 
-If `/design-sync` says it can't publish, offers only to build locally, or uploads to standalone Claude Design when you didn't choose that, check each of these requirements:
+If `/design-sync` says it can't publish, offers only to build locally, or uploads to standalone Claude Design when you didn't choose that, find the requirement you're missing in this table. Fix it, start a new session, and run `/design-sync` again.
 
-* Claude Code v2.1.329 or later, with [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on
-* A local session where [artifacts are available](#availability) for your plan and sign-in. [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) and sessions served by [`claude remote-control`](https://code.claude.com/docs/en/remote-control) can't sync to an artifact.
-* On Team and Enterprise plans, **Design systems** turned on under [**Organization settings > Artifacts**](https://claude.ai/admin-settings/artifacts). It's on by default on Team plans and off on Enterprise plans. If your organization uses custom roles, your role also needs the [**Design systems** capability](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488). If either is missing, ask an Owner to turn on the setting or add the capability to your role.
-* If the design system already has an artifact, permission to edit that artifact as the owner or an [editor](#let-someone-edit-with-you), and no [public link](#share-an-artifact) to it. Ask the owner to make you an editor or remove the public link.
-
-If the design system has no artifact yet and your version or session misses one of the first two requirements, `/design-sync` uploads to standalone Claude Design at claude.ai/design. That site closes by December 14, 2026.
-
-After you fix what's missing, start a new session and run `/design-sync` again.
+| Check | What you need |
+| :- | :- |
+| Version | Claude Code v2.1.334 or later, or v2.1.329 or later with [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on |
+| Telemetry or feature flags off | You can keep `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, or `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` set on v2.1.334 or later, so update if your version is earlier. To publish with one set, also leave `ANTHROPIC_BASE_URL` unset or pointing at `api.anthropic.com`. |
+| Session | A local session where [artifacts are available](#availability) for your plan and sign-in. [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) and [`claude remote-control`](https://code.claude.com/docs/en/remote-control) sessions can't sync to an artifact. |
+| First artifact on Team or Enterprise | **Design systems** turned on under [**Organization settings > Artifacts**](https://claude.ai/admin-settings/artifacts), plus the [**Design systems** capability](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488) if your organization uses custom roles. The setting is off by default on Enterprise. Ask an Owner for either. |
+| Existing artifact | You own the artifact or are an [editor](#let-someone-edit-with-you), and it has no [public link](#share-an-artifact). The owner can make you an editor or remove the public link. |
+| Size | At most 4,080 published files and 256 MiB in total. Count up to two files per component, plus the moved files on your first sync after a [move from standalone](#move-a-design-system-from-standalone-claude-design). To fit, tell Claude which components to exclude, and commit the `.design-sync/config.json` change. Before v2.1.334, a sync can stop at about 1,000 files, so update Claude Code. |
 
 ## Page constraints
 
