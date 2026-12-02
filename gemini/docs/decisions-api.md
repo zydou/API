@@ -729,7 +729,7 @@ Content = TextContent | ImageContent | AudioContent | VideoContent | DocumentCon
 | `image` | `data` or `uri`, `mime_type`, optional `resolution` | `image/png`, `image/jpeg`, `image/webp`, `image/heic`, `image/heif`, `image/gif`, `image/bmp`, `image/tiff` |
 | `audio` | `data` or `uri`, `mime_type` | `audio/wav`, `audio/mp3`, `audio/mpeg`, `audio/aiff`, `audio/aac`, `audio/ogg`, `audio/flac`, `audio/m4a`, `audio/opus`, `audio/webm`, `audio/l16`, `audio/alaw`, `audio/mulaw` |
 | `video` | `data` or `uri`, `mime_type`, optional `resolution` | `video/mp4`, `video/mpeg`, `video/mov`, `video/avi`, `video/webm`, `video/wmv`, `video/x-flv`, `video/3gpp` |
-| `document` | `data` or `uri`, `mime_type` | `application/pdf` |
+| `document` | `data` or `uri`, `mime_type`, optional `resolution`, optional `processing` | `application/pdf` |
 
 *   Inline data accepts base64-encoded bytes (up to 100 MB per request, or
     50 MB for PDFs).
@@ -880,6 +880,14 @@ purchase order number and routes it to an expense category:
   {% /tab %}
 
 {% /tabs %}
+
+By default, PDFs send both rendered page images and extracted embedded text,
+and both count toward the 262,144-token limit and billing. To reduce token
+usage on large PDFs, set `resolution` to `"low"` (~266 image tokens/page
+instead of ~520 at default `"medium"`). You can also use
+`processing.page_options` to select `content_layers` (`["page_image"]` or
+`["page_text"]`) and page ranges
+([Document processing](/docs/document-processing#page-options)).
 
 ### Images  {% id="media" %}
 
@@ -1211,9 +1219,9 @@ This example checks an MP4 video clip at low resolution:
 
 ### Media resolution  {% id="media-resolution" %}
 
-Set [media resolution](/docs/media-resolution) on image and video blocks (low,
-medium, high, or ultra_high) to control token cost and visual detail.
-Ultra-high resolution applies to images only; audio and document blocks don't
+Set [media resolution](/docs/media-resolution) on image, video, and document
+blocks (`low`, `medium`, `high`, or `ultra_high`) to control token cost and
+visual detail. Ultra-high resolution applies to images only; audio blocks don't
 use resolution settings.
 
 ## Best practices  {% id="best-practices" %}
@@ -1287,7 +1295,7 @@ The response contains:
 | Field | Type | Description |
 | :--- | :--- | :--- |
 | `answers` | map of string to `Answer` | One answer per question, under the same keys as `questions`. Each answer has a type that matches its question. |
-| `usage` | `Usage` | Input token counts by modality (text, image, and audio, with video frames and PDF page images counted as image tokens) and 0 output tokens. Only input tokens are billed; see [Pricing](/docs/pricing#gemini-decision). |
+| `usage` | `Usage` | Input token counts by modality (text, image, and audio, with video frames and PDF page images counted as image tokens and extracted PDF text counted as text tokens) and 0 output tokens. Only input tokens are billed; see [Pricing](/docs/pricing#gemini-decision). |
 
 When input safety filters block a request, the API returns an HTTP
 `400 Bad Request` error instead of `answers`. The JSON `error` object includes

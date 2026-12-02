@@ -91,6 +91,7 @@ complex diagram and low resolution for a simple contextual image.
   import com.google.genai.gaos.models.interactions.ImageContentMimeType;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionsInput;
+  import com.google.genai.gaos.models.interactions.MediaResolution;
   import com.google.genai.gaos.models.interactions.Model;
   import com.google.genai.gaos.models.interactions.TextContent;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
@@ -104,6 +105,7 @@ complex diagram and low resolution for a simple contextual image.
       ImageContent.builder()
           .uri("gs://cloud-samples-data/generative-ai/image/scones.jpg")
           .mimeType(ImageContentMimeType.IMAGE_JPEG)
+          .resolution(MediaResolution.HIGH)
           .build();
   
   List<Content> contents = Arrays.asList(textContent, imageContent);
