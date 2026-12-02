@@ -7,4 +7,4 @@ The boost was obtained by the creation of Telegram Premium gift codes to boost a
 |Field|Type|Description|
 |-----------|
 |source|String|Source of the boost, always "gift_code"|
-|user|[User](/bots/api/types/user.md)|User for which the gift code was created|
+|user|[User](/bots/api/types/user.md)|User for whom the gift code was created|

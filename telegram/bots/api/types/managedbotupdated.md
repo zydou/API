@@ -7,4 +7,4 @@ This object contains information about the creation, token update, or owner upda
 |Field|Type|Description|
 |-----------|
 |user|[User](/bots/api/types/user.md)|User that created the bot|
-|bot|[User](/bots/api/types/user.md)|Information about the bot. Token of the bot can be fetched using the method [getManagedBotToken](/bots/api/methods/getmanagedbottoken.md).|
+|bot|[User](/bots/api/types/user.md)|Information about the bot. The token of the bot can be fetched using the method [getManagedBotToken](/bots/api/methods/getmanagedbottoken.md).|

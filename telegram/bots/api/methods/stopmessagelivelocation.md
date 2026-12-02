@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [stopMessageLiveLocation](/bots/api#stopmessagelivelocation).
 
-Use this method to stop updating a live location message before *live_period* expires. On success, if the message is not an inline message, the edited [Message](/bots/api/types/message.md) is returned, otherwise *True* is returned.
+Use this method to stop updating a live location message before *live_period* expires. On success, if the message is not an inline message, the edited [Message](/bots/api/types/message.md) is returned; otherwise, *True* is returned.
 
 |Parameter|Type|Required|Description|
 |-----------|

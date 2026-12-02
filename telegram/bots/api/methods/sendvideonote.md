@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [sendVideoNote](/bots/api#sendvideonote).
 
-Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent [Message](/bots/api/types/message.md) is returned.
+Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent [Message](/bots/api/types/message.md) is returned.
 
 |Parameter|Type|Required|Description|
 |-----------|
@@ -14,7 +14,7 @@ Use this method to send a rounded square MPEG4 video of up to 1 minute long. On 
 |video_note|[InputFile](/bots/api/types/inputfile.md) or String|Yes|Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](/bots/api.md#sending-files). Sending video notes by a URL is currently unsupported.|
 |duration|Integer|Optional|Duration of sent video in seconds|
 |length|Integer|Optional|Video width and height, i.e. diameter of the video message|
-|thumbnail|[InputFile](/bots/api/types/inputfile.md) or String|Optional|Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](/bots/api.md#sending-files)|
+|thumbnail|[InputFile](/bots/api/types/inputfile.md) or String|Optional|Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](/bots/api.md#sending-files)|
 |disable_notification|Boolean|Optional|Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound.|
 |protect_content|Boolean|Optional|Protects the contents of the sent message from forwarding and saving|
 |allow_paid_broadcast|Boolean|Optional|Pass *True* to allow up to 1000 messages per second, ignoring [broadcasting limits](/bots/faq.md#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.|

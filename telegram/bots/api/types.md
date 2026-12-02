@@ -9,6 +9,7 @@
 
 ## Available types
 
+- [BotFullInfo](/bots/api/types/botfullinfo.md): This object contains full information about the bot itself.
 - [User](/bots/api/types/user.md): a Telegram user or bot.
 - [Chat](/bots/api/types/chat.md): a chat.
 - [ChatFullInfo](/bots/api/types/chatfullinfo.md): This object contains full information about a chat.
@@ -20,7 +21,7 @@
 - [TextQuote](/bots/api/types/textquote.md): This object contains information about the quoted part of a message that is replied to by the given message.
 - [ExternalReplyInfo](/bots/api/types/externalreplyinfo.md): This object contains information about a message that is being replied to, which may come from another chat or forum topic.
 - [ReplyParameters](/bots/api/types/replyparameters.md): Describes reply parameters for the message that is being sent.
-- [EphemeralMessageParameters](/bots/api/types/ephemeralmessageparameters.md): 
+- [EphemeralMessageParameters](/bots/api/types/ephemeralmessageparameters.md): Describes the parameters of an ephemeral message to be sent.
 - [MessageOrigin](/bots/api/types/messageorigin.md): This object describes the origin of a message.
 - [MessageOriginUser](/bots/api/types/messageoriginuser.md): The message was originally sent by a known user.
 - [MessageOriginHiddenUser](/bots/api/types/messageoriginhiddenuser.md): The message was originally sent by an unknown user.
@@ -88,12 +89,12 @@
 - [ForumTopicClosed](/bots/api/types/forumtopicclosed.md): a service message about a forum topic closed in the chat.
 - [ForumTopicEdited](/bots/api/types/forumtopicedited.md): a service message about an edited forum topic.
 - [ForumTopicReopened](/bots/api/types/forumtopicreopened.md): a service message about a forum topic reopened in the chat.
-- [GeneralForumTopicHidden](/bots/api/types/generalforumtopichidden.md): a service message about General forum topic hidden in the chat.
-- [GeneralForumTopicUnhidden](/bots/api/types/generalforumtopicunhidden.md): a service message about General forum topic unhidden in the chat.
+- [GeneralForumTopicHidden](/bots/api/types/generalforumtopichidden.md): a service message about the General forum topic hidden in the chat.
+- [GeneralForumTopicUnhidden](/bots/api/types/generalforumtopicunhidden.md): a service message about the General forum topic unhidden in the chat.
 - [SharedUser](/bots/api/types/shareduser.md): This object contains information about a user that was shared with the bot using a KeyboardButtonRequestUsers button.
 - [UsersShared](/bots/api/types/usersshared.md): This object contains information about the users whose identifiers were shared with the bot using a KeyboardButtonRequestUsers button.
 - [ChatShared](/bots/api/types/chatshared.md): This object contains information about a chat that was shared with the bot using a KeyboardButtonRequestChat button.
-- [WriteAccessAllowed](/bots/api/types/writeaccessallowed.md): a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess.
+- [WriteAccessAllowed](/bots/api/types/writeaccessallowed.md): a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
 - [VideoChatScheduled](/bots/api/types/videochatscheduled.md): a service message about a video chat scheduled in the chat.
 - [VideoChatStarted](/bots/api/types/videochatstarted.md): a service message about a video chat started in the chat.
 - [VideoChatEnded](/bots/api/types/videochatended.md): a service message about a video chat ended in the chat.
@@ -116,7 +117,7 @@
 - [SuggestedPostInfo](/bots/api/types/suggestedpostinfo.md): Contains information about a suggested post.
 - [SuggestedPostParameters](/bots/api/types/suggestedpostparameters.md): Contains parameters of a post that is being suggested by the bot.
 - [DirectMessagesTopic](/bots/api/types/directmessagestopic.md): Describes a topic of a direct messages chat.
-- [UserProfilePhotos](/bots/api/types/userprofilephotos.md): This object represent a user's profile pictures.
+- [UserProfilePhotos](/bots/api/types/userprofilephotos.md): a user's profile pictures.
 - [UserProfileAudios](/bots/api/types/userprofileaudios.md): the audios displayed on a user's profile.
 - [File](/bots/api/types/file.md): a file ready to be downloaded.
 - [WebAppInfo](/bots/api/types/webappinfo.md): Describes a Web App.
@@ -125,7 +126,7 @@
 - [KeyboardButtonRequestUsers](/bots/api/types/keyboardbuttonrequestusers.md): This object defines the criteria used to request suitable users.
 - [KeyboardButtonRequestChat](/bots/api/types/keyboardbuttonrequestchat.md): This object defines the criteria used to request a suitable chat.
 - [KeyboardButtonRequestManagedBot](/bots/api/types/keyboardbuttonrequestmanagedbot.md): This object defines the parameters for the creation of a managed bot.
-- [KeyboardButtonPollType](/bots/api/types/keyboardbuttonpolltype.md): type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+- [KeyboardButtonPollType](/bots/api/types/keyboardbuttonpolltype.md): the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 - [ReplyKeyboardRemove](/bots/api/types/replykeyboardremove.md): Upon receiving a message with this object, Telegram clients will remove the current custom keyboard and display the default letter-keyboard.
 - [InlineKeyboardMarkup](/bots/api/types/inlinekeyboardmarkup.md): an inline keyboard that appears right next to the message it belongs to.
 - [InlineKeyboardButton](/bots/api/types/inlinekeyboardbutton.md): one button of an inline keyboard.
@@ -133,7 +134,7 @@
 - [SwitchInlineQueryChosenChat](/bots/api/types/switchinlinequerychosenchat.md): an inline button that switches the current user to inline mode in a chosen chat, with an optional default inline query.
 - [CopyTextButton](/bots/api/types/copytextbutton.md): an inline keyboard button that copies specified text to the clipboard.
 - [DisabledButton](/bots/api/types/disabledbutton.md): a disabled button which does nothing.
-- [CallbackQuery](/bots/api/types/callbackquery.md): an incoming callback query from a callback button in an inline keyboard.
+- [CallbackQuery](/bots/api/types/callbackquery.md): an incoming callback query from a callback button in an inline keyboard or in a rich message.
 - [WidgetQueryType](/bots/api/types/widgetquerytype.md): This object describes the type of a query from a widget.
 - [WidgetQueryTypeData](/bots/api/types/widgetquerytypedata.md): The query contains data for the bot.
 - [WidgetQueryTypeSignData](/bots/api/types/widgetquerytypesigndata.md): The query contains data signed by a TON wallet of the user who sent the query.
@@ -161,7 +162,7 @@
 - [BusinessLocation](/bots/api/types/businesslocation.md): Contains information about the location of a Telegram Business account.
 - [BusinessOpeningHoursInterval](/bots/api/types/businessopeninghoursinterval.md): Describes an interval of time during which a business is open.
 - [BusinessOpeningHours](/bots/api/types/businessopeninghours.md): Describes the opening hours of a business.
-- [UserRating](/bots/api/types/userrating.md): This object describes the rating of a user based on their Telegram Star spendings.
+- [UserRating](/bots/api/types/userrating.md): This object describes the rating of a user based on their Telegram Star spending.
 - [AreaPosition](/bots/api/types/areaposition.md): Describes the position of a rectangle area on a story media or a TON wallet card.
 - [TonNft](/bots/api/types/tonnft.md): an NFT in the TON blockchain.
 - [TonNftAttribute](/bots/api/types/tonnftattribute.md): an attribute of an NFT in the TON blockchain.
@@ -194,7 +195,7 @@
 - [ForumTopic](/bots/api/types/forumtopic.md): a forum topic.
 - [GiftBackground](/bots/api/types/giftbackground.md): This object describes the background of a gift.
 - [Gift](/bots/api/types/gift.md): a gift that can be sent by the bot.
-- [Gifts](/bots/api/types/gifts.md): This object represent a list of gifts.
+- [Gifts](/bots/api/types/gifts.md): a list of gifts.
 - [UniqueGiftModel](/bots/api/types/uniquegiftmodel.md): This object describes the model of a unique gift.
 - [UniqueGiftSymbol](/bots/api/types/uniquegiftsymbol.md): This object describes the symbol shown on the pattern of a unique gift.
 - [UniqueGiftBackdropColors](/bots/api/types/uniquegiftbackdropcolors.md): This object describes the colors of the backdrop of a unique gift.

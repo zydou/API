@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [sendVoice](/bots/api#sendvoice).
 
-Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](/bots/api/types/audio.md) or [Document](/bots/api/types/document.md)). On success, the sent [Message](/bots/api/types/message.md) is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](/bots/api/types/audio.md) or [Document](/bots/api/types/document.md)). On success, the sent [Message](/bots/api/types/message.md) is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
 
 |Parameter|Type|Required|Description|
 |-----------|

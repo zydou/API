@@ -8,4 +8,4 @@ A link to an anchor.
 |-----------|
 |type|String|Type of the rich text, always "anchor_link"|
 |text|[RichText](/bots/api/types/richtext.md)|The link text|
-|anchor_name|String|The name of the anchor. If the name is empty, then the link brings back to the top of the message.|
+|anchor_name|String|The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.|

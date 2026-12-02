@@ -13,5 +13,5 @@ This object represents an audio file to be treated as music by the Telegram clie
 |title|String|*Optional*. Title of the audio as defined by the sender or by audio tags|
 |file_name|String|*Optional*. Original filename as defined by the sender|
 |mime_type|String|*Optional*. MIME type of the file as defined by the sender|
-|file_size|Integer|*Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.|
+|file_size|Integer|*Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.|
 |thumbnail|[PhotoSize](/bots/api/types/photosize.md)|*Optional*. Thumbnail of the album cover to which the music file belongs|

@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [UserProfilePhotos](/bots/api#userprofilephotos).
 
-This object represent a user's profile pictures.
+This object represents a user's profile pictures.
 
 |Field|Type|Description|
 |-----------|

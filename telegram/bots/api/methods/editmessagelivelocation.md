@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [editMessageLiveLocation](/bots/api#editmessagelivelocation).
 
-Use this method to edit live location messages. A location can be edited until its *live_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](/bots/api/methods/stopmessagelivelocation.md). On success, if the edited message is not an inline message, the edited [Message](/bots/api/types/message.md) is returned, otherwise *True* is returned.
+Use this method to edit live location messages. A location can be edited until its *live_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](/bots/api/methods/stopmessagelivelocation.md). On success, if the edited message is not an inline message, the edited [Message](/bots/api/types/message.md) is returned; otherwise, *True* is returned.
 
 |Parameter|Type|Required|Description|
 |-----------|

@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [sendDocument](/bots/api#senddocument).
 
-Use this method to send general files. On success, the sent [Message](/bots/api/types/message.md) is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send general files. On success, the sent [Message](/bots/api/types/message.md) is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 
 |Parameter|Type|Required|Description|
 |-----------|
@@ -12,7 +12,7 @@ Use this method to send general files. On success, the sent [Message](/bots/api/
 |direct_messages_topic_id|Integer|Optional|Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat|
 |ephemeral_message_parameters|[EphemeralMessageParameters](/bots/api/types/ephemeralmessageparameters.md)|Optional|A JSON-serialized object containing the parameters of the ephemeral message to send|
 |document|[InputFile](/bots/api/types/inputfile.md) or String|Yes|File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. [More information on Sending Files »](/bots/api.md#sending-files)|
-|thumbnail|[InputFile](/bots/api/types/inputfile.md) or String|Optional|Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](/bots/api.md#sending-files)|
+|thumbnail|[InputFile](/bots/api/types/inputfile.md) or String|Optional|Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "attach://&lt;file_attach_name&gt;" if the thumbnail was uploaded using multipart/form-data under &lt;file_attach_name&gt;. [More information on Sending Files »](/bots/api.md#sending-files)|
 |caption|String|Optional|Document caption (may also be used when resending documents by *file_id*), 0-1024 characters after entities parsing|
 |parse_mode|String|Optional|Mode for parsing entities in the document caption. See [formatting options](/bots/api/formatting.md) for more details.|
 |caption_entities|Array of [MessageEntity](/bots/api/types/messageentity.md)|Optional|A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode*|

@@ -2,7 +2,7 @@
 
 > Part of the [Telegram Bot API](/bots/api.md). Canonical location: [setGameScore](/bots/api#setgamescore).
 
-Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](/bots/api/types/message.md) is returned, otherwise *True* is returned. Returns an error, if the new score is not greater than the user's current score in the chat and *force* is *False*.
+Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](/bots/api/types/message.md) is returned; otherwise, *True* is returned. Returns an error if the new score is not greater than the user's current score in the chat and *force* is *False*.
 
 |Parameter|Type|Required|Description|
 |-----------|

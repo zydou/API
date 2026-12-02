@@ -6,5 +6,5 @@ Describes Telegram Passport data shared with the bot by the user.
 
 |Field|Type|Description|
 |-----------|
-|data|Array of [EncryptedPassportElement](/bots/api/types/encryptedpassportelement.md)|Array with information about documents and other Telegram Passport elements that was shared with the bot|
+|data|Array of [EncryptedPassportElement](/bots/api/types/encryptedpassportelement.md)|Array with information shared with the bot about documents and other Telegram Passport elements|
 |credentials|[EncryptedCredentials](/bots/api/types/encryptedcredentials.md)|Encrypted credentials required to decrypt the data|
