@@ -166,13 +166,12 @@ def head_group(urls, tmpdir):
 
 def _head_chunk(urls, tmpdir):
     cfg = _curl_cfg(urls, tmpdir)
-    # 用 --request HEAD + -D -：-I/--head 在本机 curl/代理下不输出响应头，
-    # 用 -D 把头写到 stdout 才能解析。HEAD 不回传 body，Content-Length 含文件长度。
-    # 用 --request HEAD + -D -：-I/--head 在本机 curl/代理下不输出响应头，
-    # 用 -D 把头写到 stdout 才能解析。HEAD 不回传 body，Content-Length 含文件长度。
-    # --- 用环境变量传哨兵到 -w 尾部，确保 CODE 行最后出现并能闭合上一组 ---
+    # 用 -I（curl 原生 HEAD）：--request HEAD 只改方法、curl 仍按
+    # Content-Length 等 body，而 nginx 对 HEAD 回头后保持连接不发 body，
+    # 会一直等到 --max-time 被掐断；-I 让 curl 不期待 body。
+    # -I 本身把响应头打到 stdout；部分环境（本机代理）下仍需 -D - 兜底。
     cmd = ["curl", "-sS", "-Z", "--parallel-max", str(HEAD_PARALLEL),
-           "--request", "HEAD", "-D", "-",
+           "-I", "-D", "-",
            "--max-time", "120", "-A", UA,
            "-w", "\n\n---CODE=%{http_code} %{url}---\n\n",
            "-K", cfg]
