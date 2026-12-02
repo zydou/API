@@ -659,7 +659,7 @@ graphic to Spanish.
     previous_interaction_id: interaction.id,
     response_format: {
       type: "image",
-      mime_type: "image/png",
+      mime_type: "image/jpeg",
       aspect_ratio: "16:9",
       image_size: "2K"
     },
@@ -1241,7 +1241,7 @@ excluded from the response (see [Grounding with Google Image Search](/docs/image
       tools: [{"type": "google_search"}],
       response_format: {
         type: "image",
-        mime_type: "image/png",
+        mime_type: "image/jpeg",
         aspect_ratio: "16:9",
         image_size: "2K"
       },
@@ -1940,7 +1940,7 @@ parameters (e.g., 1k) will be rejected.
       input: "Da Vinci style anatomical sketch of a dissected Monarch butterfly. Detailed drawings of the head, wings, and legs on textured parchment with notes in English.",
       response_format: {
         type: "image",
-        mime_type: "image/png",
+        mime_type: "image/jpeg",
         aspect_ratio: "1:1",
         image_size: "1K",
       },
@@ -2874,7 +2874,7 @@ have over the results.
       "input": "A photorealistic wide-angle shot of a vibrant coral reef teeming with tropical fish. Crystal-clear turquoise water with sunbeams filtering down from the surface, illuminating a sea turtle gliding gracefully over the coral. Shot from a low perspective with a wide-angle lens. Aspect ratio 16:9.",
       "response_format": {
         "type": "image",
-        "mime_type": "image/png",
+        "mime_type": "image/jpeg",
         "aspect_ratio": "16:9"
       }
     }'

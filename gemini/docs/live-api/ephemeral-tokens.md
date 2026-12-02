@@ -5,11 +5,6 @@
 
 # Ephemeral tokens in Live API
 
-{% callout type="note" %}
-  This feature is in [preview](/docs/models#preview).
-
-{% /callout %}
-
 Ephemeral tokens are short-lived authentication tokens for accessing the Gemini
 API through [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API). They are designed to enhance security when
 you are connecting directly from a user's device to the API (a
@@ -132,7 +127,7 @@ system instructions on the server side.
       config = {
       'uses': 1,
       'live_connect_constraints': {
-          'model': 'gemini-3.8-live',
+          'model': 'gemini-4-live',
           'config': {
               'session_resumption':{},
               'response_modalities':['AUDIO']
@@ -158,7 +153,7 @@ system instructions on the server side.
           uses: 1, // The default
           expireTime: expireTime,
           liveConnectConstraints: {
-              model: 'gemini-3.8-live',
+              model: 'gemini-4-live',
               config: {
                   sessionResumption: {},
                   responseModalities: ['AUDIO']
@@ -180,10 +175,10 @@ system instructions on the server side.
     -d '{
       "uses": 1,
       "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-      "liveConnectConstraints": {
-        "model": "models/gemini-3.8-live",
-        "config": {
-          "sessionResumption": {},
+      "bidiGenerateContentSetup": {
+        "model": "models/gemini-4-live",
+        "sessionResumption": {},
+        "generationConfig": {
           "responseModalities": ["AUDIO"]
         }
       }
@@ -219,7 +214,7 @@ approach.
     httpOptions: { apiVersion: "v1beta" },
     apiKey: token.name
   });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
   async function main() {

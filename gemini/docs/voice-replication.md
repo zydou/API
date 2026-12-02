@@ -7,10 +7,12 @@
 
 Voice replication lets you replicate a speaker's vocal characteristics from a
 short audio sample using the Gemini API Voices endpoint (`POST /v1beta/voices`).
-Both [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
-(`gemini-3.8-flash-tts`) and
+[Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
+(`gemini-3.8-flash-tts`),
 [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
-(`gemini-3.8-flash-lite-tts`) support Voice replication.
+(`gemini-3.8-flash-lite-tts`), and [Gemini 4 Live](/docs/models/gemini-4-live)
+(`gemini-4-live`, for Tier 3 projects in the Gemini API) support Voice
+replication.
 
 The fastest way to replicate, verify consent, and audition a replicated voice is
 with the interactive **Voice Replication** experience in
@@ -45,7 +47,8 @@ Voice replication supports two storage modes when calling `voices.create`
 | **Stateless voice keys** (`store=False`) | `voicekey_...` | Client-managed | **7 days from creation** (fixed `expire_time`; renew using `voices.create`) |
 
 *   **Quota tier and regional availability:** Voice replication requires a
-    **Paid Tier (Tier 1 or higher)** Gemini API project (see
+    **Paid Tier (Tier 1 or higher)** project for Gemini 3.8 TTS models, and
+    **Paid Tier 3** for [`gemini-4-live`](/docs/models/gemini-4-live) (see
     [Rate limits](/docs/rate-limits)); no separate allowlist is required. It is
     available in all [supported Gemini API regions](/docs/available-regions),
     including the European Economic Area (EEA/EU), the United Kingdom, and

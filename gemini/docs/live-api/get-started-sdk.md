@@ -49,7 +49,7 @@ Start a Live API session with an API key:
   
   client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
   
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   config = {"response_modalities": ["AUDIO"]}
   
   async def main():
@@ -68,7 +68,7 @@ Start a Live API session with an API key:
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
   async function main() {

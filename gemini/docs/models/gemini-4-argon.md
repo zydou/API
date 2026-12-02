@@ -5,14 +5,30 @@
 
 # Gemini 4 Argon
 
-Gemini 4 Argon (`gemini-4-argon`) is our efficient Gemini 4 frontier reasoning model. It delivers Gemini 4 intelligence with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/models/gemini-4-carbon) across complex coding, agentic, math, and science tasks. Like Carbon, it supports a unified 1M-token context window and [long decode](/docs/long-decode) up to 1M tokens.
+{% callout type="caution" %}
+  Gemini 4 Argon (`gemini-4-argon`) is
+  [deprecated](/docs/deprecations#gemini-4-models). Effective December 15, 2026,
+  it will no longer be available to select in Google AI Studio. API requests to
+  `gemini-4-argon` will automatically route to
+  [Gemini 4 Carbon (`gemini-4-carbon`)](/docs/models/gemini-4-carbon) at
+  [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon).
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-argon" variant="ais" %}Try in Google AI Studio{% /button %}
+  Both models share the same API schema, rate limits, and Standard, Batch, Flex,
+  and Priority rates. `gemini-4-carbon` can spend more thinking tokens. Review the
+  [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
+  or the
+  [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
+  before December 15, 2026. Update your model string to `gemini-4-carbon`, or use
+  [Gemini 4 Neon (`gemini-4-neon`)](/docs/models/gemini-4-neon) for faster
+  responses.
+
+{% /callout %}
+
+Gemini 4 Argon (`gemini-4-argon`) is a deprecated Gemini 4 frontier reasoning model. Starting December 15, 2026, API requests automatically route to [Gemini 4 Carbon](/docs/models/gemini-4-carbon). Like Carbon, it supports a unified 1M-token context window and [long decode](/docs/long-decode) up to 1M tokens.
 
 ## Documentation  {% id="documentation" %}
 
-Visit the [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) page
-for full coverage of features and API changes, or read [Choosing a model](/docs/choosing-a-model) to compare our latest Gemini models.
+Visit [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) for reference coverage of features and API details. For upgrade options, see the [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon) or [Choosing a model](/docs/choosing-a-model).
 
 ## gemini-4-argon  {% id="gemini-4-argon" %}
 
@@ -212,7 +228,7 @@ for full coverage of features and API changes, or read [Choosing a model](/docs/
 
   *     Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    *   Stable: `gemini-4-argon`
+    *   Deprecated: `gemini-4-argon` (effective December 15, 2026, automatically routed to `gemini-4-carbon`)
 
 
   ---

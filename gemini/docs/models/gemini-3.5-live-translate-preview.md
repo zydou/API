@@ -5,6 +5,14 @@
 
 # Gemini 3.5 Live translate
 
+{% callout type="note" %}
+  [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
+  (`gemini-4-live-translate`) is now available with roughly half the initial wait
+  time, over 2,000 selectable preset voices, and improved echo handling. See the
+  [migration guide](/docs/models/gemini-4-live-translate#migrating).
+
+{% /callout %}
+
 Gemini 3.5 Live Translate is our low-latency, audio-to-audio model optimized for
 real-time translation of spoken conversations. It enables seamless,
 bidirectional translation with high accuracy and natural voice output.

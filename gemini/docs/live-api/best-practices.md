@@ -99,8 +99,11 @@ small chunks (20ms - 100ms) to minimize latency.
 
 ## Resampling  {% id="resampling" %}
 
-Ensure your client application resamples microphone input (often 44.1kHz or
-48kHz) to 16kHz before transmission.
+Resample wideband microphone input (often 44.1kHz or 48kHz) to 16kHz
+(`audio/pcm;rate=16000`) before sending it. For 8kHz telephony streams
+(`audio/pcm;rate=8000`), [`gemini-4-live`](/docs/models/gemini-4-live) uses
+upgraded Voice Activity Detection (VAD) tuned for noisy phone lines, short
+replies like "yes" and "no", and barge-in.
 
 ## Session management  {% id="session-management" %}
 
@@ -310,10 +313,10 @@ By setting a compression trigger (e.g., 25,000 tokens) and a sliding window (e.g
 
 When Proactive Audio Mode is enabled, input tokens are charged the entire time the Live API is listening, while output tokens are only charged when the API responds.
 
-*   **Note for Gemini 3.8 and 3.1:** Proactive Audio Mode is supported on
-    `gemini-3.8-live` and `gemini-3.8-live-extended-thinking`. It is not
-    supported on `gemini-3.1-flash-live-preview`; for that model, you are only
-    billed for audio when actively streaming input.
+*   **Note for Gemini 4, 3.8, and 3.1:** Proactive Audio Mode is supported on
+    `gemini-4-live`, `gemini-3.8-live`, and `gemini-3.8-live-extended-thinking`.
+    It is not supported on `gemini-3.1-flash-live-preview`; for that model, you
+    are only billed for audio when actively streaming input.
 
 For detailed pricing information, see the [Gemini API pricing page](/docs/pricing).
 

@@ -1238,7 +1238,6 @@ The supported values for `agent_config.model` are:
 | :--- | :--- | :--- |
 | **Gemini 4 Hydrogen** (default) | `gemini-4-hydrogen` | Default Gemini 4 model bringing cutting-edge intelligence with speed and efficiency for everyday coding and agentic workflows. |
 | **Gemini 4 Carbon** | `gemini-4-carbon` | Most capable frontier reasoning model for complex software engineering, deep problem solving, and long-horizon agentic tasks. |
-| **Gemini 4 Argon** | `gemini-4-argon` | Our efficient Gemini 4 frontier reasoning model, delivering faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) across software engineering and agentic tasks. |
 | **Gemini 4 Neon** | `gemini-4-neon` | Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows. |
 | **Gemini 3.8 Flash** | `gemini-3.8-flash` | Balanced Gemini 3.8 Flash model for reasoning, coding, and tool use. |
 | **Gemini 3.6 Flash** | `gemini-3.6-flash` | Balanced Flash model for general agentic workflows. |

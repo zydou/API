@@ -7,8 +7,65 @@
 
 This page documents updates to the Gemini API.
 
+## December 2, 2026  {% id="12-02-2026" %}
+
+*   **Gemini 4 Live (`gemini-4-live`)**: Released
+    [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) on the
+    [Gemini Live API](/docs/live-api). It unifies fast default dialogue and
+    deeper background reasoning on one endpoint. Omit `thinking_level` (or set
+    `MINIMAL`) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set
+    `thinking_level` to `LOW`, `MEDIUM`, or `HIGH` for multi-step reasoning and
+    asynchronous tool use.
+
+    New capabilities include the extended voice library (over 2,000 preset
+    voices), custom [voice replication](/docs/voice-replication) for Tier 3
+    projects (designed voices are not supported),
+    [Proactive Video](/docs/live-api/capabilities#proactive-video),
+    mid-session instruction and tool updates via
+    [`send_context_update`](/docs/live-api/session-management#context-updates),
+    and upgraded telephony VAD. Token
+    [pricing](/docs/pricing#gemini-4-live) matches Gemini 3.8 Live, with higher
+    paid-tier [rate limits](/docs/rate-limits#gemini-4-live). See
+    [Live API capabilities](/docs/live-api/capabilities) and
+    [Thinking in the Live API](/docs/live-api/thinking).
+
+*   **Gemini 4 Live Translate (`gemini-4-live-translate`)**: Released
+    [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
+    (`gemini-4-live-translate`) on the [Gemini Live API](/docs/live-api) for
+    real-time speech-to-speech translation across more than 70 languages
+    (4,900+ language pairs). Initial wait time drops roughly in half compared
+    to Gemini 3.5 Live Translate, starting in under two seconds.
+
+    This release improves accuracy and everyday phrasing across complex
+    language pairs, improves speaker echo handling, and adds optional support
+    for the extended voice library (over 2,000 preset voices) via
+    `speechConfig` while keeping instant voice replication (speaker voice
+    matching) as the default. Voices created via the Voices API are not
+    supported. Token [pricing](/docs/pricing#gemini-4-live-translate) matches
+    Gemini 3.5 Live Translate, with higher Tier 2 and Tier 3
+    [rate limits](/docs/rate-limits#gemini-4-live-translate). See the
+    [Live translation guide](/docs/live-api/live-translate).
+
+
 ## December 1, 2026  {% id="12-01-2026" %}
 
+*   **Gemini 4 Argon deprecation**:
+    [`gemini-4-argon`](/docs/models/gemini-4-argon) is
+    [deprecated](/docs/deprecations#gemini-4-models). Effective December 15,
+    2026, Gemini 4 Argon will no longer be available to select in Google AI
+    Studio. All API requests to `gemini-4-argon` will automatically route to
+    [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
+    [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Both models share
+    the same API schema and rate limits, so existing integrations keep working.
+    Standard, Batch, Flex, and Priority rates also match ($4.00 per 1M input
+    tokens and $20.00 per 1M output tokens on Standard). `gemini-4-carbon` can
+    spend more thinking tokens on complex tasks, which can raise your output
+    token spend and latency per request. Review your `thinking_level`,
+    `max_output_tokens`, and client timeouts before December 15, 2026. See the
+    [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+    For faster responses and lower per-turn token spend, see the
+    [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
+    (`gemini-4-neon`).
 *   **Gemini 2.5 Pro deprecation and automatic routing**:
     [`gemini-2.5-pro`](/docs/models/gemini-2.5-pro) is
     [deprecated](/docs/deprecations#gemini-2.5-pro-models). Effective December 1,

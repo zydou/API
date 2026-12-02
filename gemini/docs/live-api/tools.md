@@ -15,6 +15,7 @@ with the Live API.
 
 {% table %}
   * Tool
+  * Gemini 4 Live
   * Gemini 3.8 Live
   * Gemini 3.8 Live Extended Thinking
   * Gemini 3.1 Flash Live Preview
@@ -27,10 +28,12 @@ with the Live API.
   * Supported
   * Supported
   * Supported
+  * Supported
 
   ---
 
   * **Function calling**
+  * Supported (synchronous and [asynchronous](/docs/live-api/tools#async-function-calling) in default/MINIMAL mode; [asynchronous only](/docs/live-api/tools#async-function-calling) in LOW/MEDIUM/HIGH mode)
   * Supported (synchronous and [asynchronous](/docs/live-api/tools#async-function-calling))
   * Supported ([asynchronous only](/docs/live-api/tools#async-function-calling))
   * Supported (synchronous only)
@@ -43,6 +46,7 @@ with the Live API.
   * Not supported
   * Not supported
   * Not supported
+  * Not supported
 
   ---
 
@@ -51,10 +55,12 @@ with the Live API.
   * Not supported
   * Not supported
   * Not supported
+  * Not supported
 
   ---
 
   * **URL context**
+  * Not supported
   * Not supported
   * Not supported
   * Not supported
@@ -91,7 +97,7 @@ more.
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   
   # Simple function definitions
   turn_on_the_lights = {"name": "turn_on_the_lights"}
@@ -142,7 +148,7 @@ more.
   const { WaveFile } = pkg;
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   
   // Simple function definitions
   const turn_on_the_lights = { name: "turn_on_the_lights" } // , description: '...', parameters: { ... }
@@ -267,29 +273,35 @@ environment, generating subsequent [BidiGenerateContentToolCall](/api-reference/
 
 ## Asynchronous function calling  {% id="async-function-calling" %}
 
-Function calling executes sequentially by default, meaning execution pauses
-until the results of each function call are available. This ensures sequential
-processing, which means you won't be able to continue interacting with the model
-while the functions are being run.
+On [`gemini-4-live`](/docs/models/gemini-4-live) and
+[`gemini-3.8-live`](/docs/models/gemini-3.8-live), function calling runs
+asynchronously (`NON_BLOCKING`) by default, allowing you to continue interacting
+with the model while functions execute. To pause interactions until tool results
+return, explicitly set `behavior` to `BLOCKING` (supported in default/`MINIMAL`
+thinking mode on `gemini-4-live`, and on `gemini-3.8-live`).
 
 {% callout type="note" %}
-   Asynchronous function calling is supported on
-  `gemini-3.8-live` and required on `gemini-3.8-live-extended-thinking`. It is not
-  supported on `gemini-3.1-flash-live-preview`; for that model, execution pauses
-  until you send the tool response. 
+   When `thinking_level` on `gemini-4-live` is `LOW`,
+  `MEDIUM`, or `HIGH`, only `NON_BLOCKING` function declarations are allowed, and
+  function response scheduling (`SILENT`, `WHEN_IDLE`, `INTERRUPT`) is not
+  supported. Asynchronous calling is also required on
+  `gemini-3.8-live-extended-thinking`. Legacy `gemini-3.1-flash-live-preview` does
+  not support asynchronous calling and always pauses execution until you send the
+  tool response. 
 
 {% /callout %}
 
-If you don't want to block the conversation, you can tell the model to run the
-functions asynchronously. To do so, you first need to add a `behavior` to the
-function definitions:
+You can explicitly configure `behavior` per function declaration:
 
 {% tabs %}
   {% tab label="Python" %}
   ```python
-  # Non-blocking function definitions
-  turn_on_the_lights = {"name": "turn_on_the_lights", "behavior": "NON_BLOCKING"} # turn_on_the_lights will run asynchronously
-  turn_off_the_lights = {"name": "turn_off_the_lights"} # turn_off_the_lights will still pause all interactions with the model
+  # Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+  turn_on_the_lights = {"name": "turn_on_the_lights", "behavior": "NON_BLOCKING"}
+  
+  # Blocking function definition (pauses interaction until tool response;
+  # supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+  turn_off_the_lights = {"name": "turn_off_the_lights", "behavior": "BLOCKING"}
   ```
 
   {% /tab %}
@@ -298,20 +310,21 @@ function definitions:
   ```javascript
   import { GoogleGenAI, Modality, Behavior } from '@google/genai';
   
-  // Non-blocking function definitions
-  const turn_on_the_lights = {name: "turn_on_the_lights", behavior: Behavior.NON_BLOCKING}
+  // Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+  const turn_on_the_lights = { name: "turn_on_the_lights", behavior: Behavior.NON_BLOCKING };
   
-  // Blocking function definitions
-  const turn_off_the_lights = {name: "turn_off_the_lights"}
+  // Blocking function definition (pauses interaction until tool response;
+  // supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+  const turn_off_the_lights = { name: "turn_off_the_lights", behavior: Behavior.BLOCKING };
   
-  const tools = [{ functionDeclarations: [turn_on_the_lights, turn_off_the_lights] }]
+  const tools = [{ functionDeclarations: [turn_on_the_lights, turn_off_the_lights] }];
   ```
 
   {% /tab %}
 
 {% /tabs %}
 
-`NON-BLOCKING` ensures the function runs asynchronously while you can
+`NON_BLOCKING` ensures the function runs asynchronously while you can
 continue interacting with the model.
 
 Then you need to tell the model how to behave when it receives the
@@ -379,7 +392,7 @@ learn more.
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   
   tools = [{'google_search': {}}]
   config = {"response_modalities": ["AUDIO"], "tools": tools}
@@ -425,7 +438,7 @@ learn more.
   const { WaveFile } = pkg;
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   
   const tools = [{ googleSearch: {} }]
   const config = {

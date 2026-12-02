@@ -78,7 +78,7 @@ endpoint. The first message sent over the WebSocket must be a
   import json
   
   API_KEY = "YOUR_API_KEY"
-  MODEL_NAME = "gemini-3.8-live"
+  MODEL_NAME = "gemini-4-live"
   WS_URL = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={API_KEY}"
   
   async def connect_and_configure():
@@ -89,7 +89,9 @@ endpoint. The first message sent over the WebSocket must be a
           setup_message = {
               "setup": {
                   "model": f"models/{MODEL_NAME}",
-                  "responseModalities": ["AUDIO"],
+                  "generationConfig": {
+                      "responseModalities": ["AUDIO"]
+                  },
                   "systemInstruction": {
                       "parts": [{"text": "You are a helpful assistant."}]
                   }
@@ -113,7 +115,7 @@ endpoint. The first message sent over the WebSocket must be a
   {% tab label="JavaScript" %}
   ```javascript
   const API_KEY = "YOUR_API_KEY";
-  const MODEL_NAME = "gemini-3.8-live";
+  const MODEL_NAME = "gemini-4-live";
   const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
   
   const websocket = new WebSocket(WS_URL);
@@ -125,7 +127,9 @@ endpoint. The first message sent over the WebSocket must be a
     const setupMessage = {
       setup: {
         model: `models/${MODEL_NAME}`,
-        responseModalities: ['AUDIO'],
+        generationConfig: {
+          responseModalities: ['AUDIO']
+        },
         systemInstruction: {
           parts: [{ text: 'You are a helpful assistant.' }]
         }

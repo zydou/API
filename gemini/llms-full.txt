@@ -454,7 +454,7 @@ client = genai.Client(http_options={"api_version": "v1beta"})
 async def main():
     config = types.LiveConnectConfig(response_modalities=["AUDIO"])
     async with client.aio.live.connect(
-        model="gemini-3.8-live-preview", config=config
+        model="gemini-3.8-live", config=config
     ) as session:
         await session.send_client_content(
             turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -477,7 +477,7 @@ import { GoogleGenAI, Modality } from "@google/genai";
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
 const session = await ai.live.connect({
-  model: "gemini-3.8-live-preview",
+  model: "gemini-3.8-live",
   config: { responseModalities: [Modality.AUDIO] },
   callbacks: {
     onmessage: (message) => {
@@ -512,8 +512,8 @@ natural barge-in, and live tool calling.
     video
 *   {% icon name="check" /%} **Natural voice activity detection** and
     interruption handling
-*   {% icon name="check" /%} **Expressive multilingual voices** with affective
-    dialogue
+*   {% icon name="check" /%} **Expressive multilingual voices** with proactive
+    audio
 
 {% /section %}
 
@@ -1002,7 +1002,11 @@ uploaded_file = client.files.upload(file="full_codebase_archive.txt")
 interaction = client.interactions.create(
     model="gemini-4-hydrogen",
     input=[
-        {"type": "file", "file_uri": uploaded_file.uri},
+        {
+            "type": "document",
+            "uri": uploaded_file.uri,
+            "mime_type": uploaded_file.mime_type,
+        },
         {
             "type": "text",
             "text": "Trace how authentication tokens are refreshed across all services.",
@@ -1024,12 +1028,17 @@ const ai = new GoogleGenAI({});
 
 const uploadedFile = await ai.files.upload({
   file: "full_codebase_archive.txt",
+  config: { mimeType: "text/plain" },
 });
 
 const interaction = await ai.interactions.create({
   model: "gemini-4-hydrogen",
   input: [
-    { type: "file", fileUri: uploadedFile.uri },
+    {
+      type: "document",
+      uri: uploadedFile.uri,
+      mime_type: uploadedFile.mimeType,
+    },
     {
       type: "text",
       text: "Trace how authentication tokens are refreshed across all services.",
@@ -1992,7 +2001,7 @@ client = genai.Client(http_options={"api_version": "v1beta"})
 async def main():
     config = types.LiveConnectConfig(response_modalities=["AUDIO"])
     async with client.aio.live.connect(
-        model="gemini-3.8-live-preview", config=config
+        model="gemini-3.8-live", config=config
     ) as session:
         await session.send_client_content(
             turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -2015,7 +2024,7 @@ import { GoogleGenAI, Modality } from "@google/genai";
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
 const session = await ai.live.connect({
-  model: "gemini-3.8-live-preview",
+  model: "gemini-3.8-live",
   config: { responseModalities: [Modality.AUDIO] },
   callbacks: {
     onmessage: (message) => {
@@ -2050,8 +2059,8 @@ natural barge-in, and live tool calling.
     video
 *   {% icon name="check" /%} **Natural voice activity detection** and
     interruption handling
-*   {% icon name="check" /%} **Expressive multilingual voices** with affective
-    dialogue
+*   {% icon name="check" /%} **Expressive multilingual voices** with proactive
+    audio
 
 {% /section %}
 
@@ -2848,8 +2857,8 @@ structured output, tools, function calling, agents, and background execution.
 
 The Interactions API is available through the
 [Python](https://github.com/googleapis/python-genai) and
-[JavaScript](https://github.com/googleapis/js-genai) SDKs, as well as through
-REST.
+[JavaScript](https://github.com/googleapis/js-genai) SDKs, REST, and the
+[Gemini API CLI](/docs/cli).
 
 {% callout type="info" %}
 Building with an AI coding agent? Copy this setup prompt into your agent, or
@@ -2988,7 +2997,7 @@ func main() {
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Explain how AI works in a few words."),
+            Input: genai.Ptr(interactions.NewInteractionsInput("Explain how AI works in a few words.")),
         }),
     })
     if err != nil {
@@ -3054,6 +3063,9 @@ metadata, usage statistics, and the step-by-step history of the turn.
 curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
 gemini-api generate "Explain how AI works in a few words"
 ```
+
+Install on Windows or with Go and configure authentication in the [Gemini API
+CLI](/docs/cli) guide.
 {% /tab %}
 {% /tabs %}
 
@@ -3159,16 +3171,27 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Write a haiku about coding."),
+            Model:  interactions.Model("gemini-4-hydrogen"),
+            Input:  genai.Ptr(interactions.NewInteractionsInput("Explain how AI works")),
+            Stream: genai.Ptr(true),
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
+    stream := res.InteractionSSEStreamEvent
+    defer stream.Close()
 
-    if res.Interaction.OutputText != nil {
-        fmt.Println(*res.Interaction.OutputText)
+    for stream.Next() {
+        event := stream.Value()
+        if stepDelta := event.GetDataStepDelta(); stepDelta != nil {
+            if textDelta := stepDelta.GetDeltaText(); textDelta != nil {
+                fmt.Print(textDelta.GetText())
+            }
+        }
+    }
+    if err := stream.Err(); err != nil {
+        log.Fatal(err)
     }
 }
 ```
@@ -3350,29 +3373,33 @@ func main() {
         log.Fatal(err)
     }
 
-    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+    // 1. First turn
+    res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:  interactions.Model("gemini-4-hydrogen"),
-            Input:  interactions.NewInteractionsInput("Explain quantum computing in simple terms."),
-            Stream: genai.Ptr(true),
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: genai.Ptr(interactions.NewInteractionsInput("I have 2 dogs in my house.")),
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
-    stream := res.InteractionSSEStreamEvent
-    defer stream.Close()
-
-    for stream.Next() {
-        event := stream.Value()
-        if stepDelta := event.GetDataStepDelta(); stepDelta != nil {
-            if textDelta := stepDelta.GetDeltaText(); textDelta != nil {
-                fmt.Print(textDelta.GetText())
-            }
-        }
+    if res1.Interaction.OutputText != nil {
+        fmt.Println("Response 1:", *res1.Interaction.OutputText)
     }
-    if err := stream.Err(); err != nil {
+
+    // 2. Second turn (passing PreviousInteractionID)
+    res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:                 interactions.Model("gemini-4-hydrogen"),
+            Input:                 genai.Ptr(interactions.NewInteractionsInput("How many paws are in my house?")),
+            PreviousInteractionID: res1.Interaction.ID,
+        }),
+    })
+    if err != nil {
         log.Fatal(err)
+    }
+    if res2.Interaction.OutputText != nil {
+        fmt.Println("Response 2:", *res2.Interaction.OutputText)
     }
 }
 ```
@@ -3567,33 +3594,51 @@ func main() {
         log.Fatal(err)
     }
 
-    // 1. First turn
+    history := []interactions.Step{
+        interactions.NewStep(interactions.UserInputStep{
+            Content: []interactions.Content{
+                interactions.NewContent(interactions.TextContent{
+                    Text: "I have 2 dogs in my house.",
+                }),
+            },
+        }),
+    }
+
     res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Hi, my name is Alex."),
+            Store: genai.Ptr(false),
+            Input: genai.Ptr(interactions.NewInteractionsInput(history)),
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
     if res1.Interaction.OutputText != nil {
-        fmt.Println(*res1.Interaction.OutputText)
+        fmt.Println("Response 1:", *res1.Interaction.OutputText)
     }
 
-    // 2. Second turn (passing PreviousInteractionID)
+    history = append(history, res1.Interaction.Steps...)
+    history = append(history, interactions.NewStep(interactions.UserInputStep{
+        Content: []interactions.Content{
+            interactions.NewContent(interactions.TextContent{
+                Text: "How many paws are in my house?",
+            }),
+        },
+    }))
+
     res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:                 interactions.Model("gemini-4-hydrogen"),
-            Input:                 interactions.NewInteractionsInput("What's my name?"),
-            PreviousInteractionID: res1.Interaction.ID,
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Store: genai.Ptr(false),
+            Input: genai.Ptr(interactions.NewInteractionsInput(history)),
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
     if res2.Interaction.OutputText != nil {
-        fmt.Println(*res2.Interaction.OutputText)
+        fmt.Println("Response 2:", *res2.Interaction.OutputText)
     }
 }
 ```
@@ -3817,7 +3862,7 @@ func main() {
         log.Fatal(err)
     }
 
-    imageBytes, err := os.ReadFile("path/to/organ.jpg")
+    imageBytes, err := os.ReadFile("sample.jpg")
     if err != nil {
         log.Fatal(err)
     }
@@ -3826,15 +3871,19 @@ func main() {
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput([]interactions.Content{
+            Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.TextContent{
-                    Text: "What is in this image?",
+                    Text: "Compare this local image and this remote audio file.",
                 }),
                 interactions.NewContent(interactions.ImageContent{
                     Data:     genai.Ptr(base64Image),
                     MimeType: interactions.ImageContentMimeTypeImageJpeg.ToPointer(),
                 }),
-            }),
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr("https://storage.googleapis.com/generativeai-downloads/data/sample.mp3"),
+                    MimeType: interactions.AudioContentMimeTypeAudioMp3.ToPointer(),
+                }),
+            })),
         }),
     })
     if err != nil {
@@ -4006,8 +4055,9 @@ package main
 
 import (
     "context"
-    "fmt"
+    "encoding/base64"
     "log"
+    "os"
 
     "google.golang.org/genai"
     "google.golang.org/genai/interactions/models/interactions"
@@ -4021,60 +4071,23 @@ func main() {
         log.Fatal(err)
     }
 
-    weatherTool := interactions.NewTool(interactions.Function{
-        Name:        genai.Ptr("get_current_weather"),
-        Description: genai.Ptr("Gets the current weather for a given location."),
-        Parameters: map[string]any{
-            "type": "object",
-            "properties": map[string]any{
-                "location": map[string]any{
-                    "type":        "string",
-                    "description": "The city and state, e.g. San Francisco, CA",
-                },
-            },
-            "required": []string{"location"},
-        },
-    })
-
-    // 1. Send prompt with tool declaration
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("What is the weather like in Boston?"),
-            Tools: []interactions.Tool{weatherTool},
+            Model: interactions.Model("gemini-3.1-flash-image"),
+            Input: genai.Ptr(interactions.NewInteractionsInput("Generate an image of a futuristic city skyline at sunset")),
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
 
-    // 2. Check if the model requested a function call
-    for _, step := range res.Interaction.Steps {
-        if call := step.FunctionCallStep; call != nil {
-            fmt.Printf("Function to call: %s\n", call.Name)
-            fmt.Printf("Arguments: %v\n", call.Arguments)
-
-            // 3. Execute your local function and send the result back
-            finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-                Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                    Model:                 interactions.Model("gemini-4-hydrogen"),
-                    PreviousInteractionID: res.Interaction.ID,
-                    Input: interactions.NewInteractionsInput([]interactions.Step{
-                        interactions.NewStep(interactions.FunctionResultStep{
-                            Name:   genai.Ptr(call.Name),
-                            CallID: call.ID,
-                            Result: interactions.NewFunctionResultStepResultUnion(`{"temperature": "72F", "condition": "Sunny"}`),
-                        }),
-                    }),
-                }),
-            })
-            if err != nil {
-                log.Fatal(err)
-            }
-
-            if finalRes.Interaction.OutputText != nil {
-                fmt.Println(*finalRes.Interaction.OutputText)
-            }
+    if res.Interaction.OutputImage != nil && res.Interaction.OutputImage.Data != nil {
+        imageBytes, err := base64.StdEncoding.DecodeString(*res.Interaction.OutputImage.Data)
+        if err != nil {
+            log.Fatal(err)
+        }
+        if err := os.WriteFile("generated_image.png", imageBytes, 0644); err != nil {
+            log.Fatal(err)
         }
     }
 }
@@ -4300,13 +4313,36 @@ func main() {
         log.Fatal(err)
     }
 
+    recipeSchema := map[string]any{
+        "type": "object",
+        "properties": map[string]any{
+            "recipe_name": map[string]any{
+                "type":        "string",
+                "description": "Name of the recipe.",
+            },
+            "ingredients": map[string]any{
+                "type":        "array",
+                "items":       map[string]any{"type": "string"},
+                "description": "List of ingredients.",
+            },
+            "prep_time_minutes": map[string]any{
+                "type":        "integer",
+                "description": "Prep time in minutes.",
+            },
+        },
+        "required": []string{"recipe_name", "ingredients"},
+    }
+
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Who won the latest Super Bowl and what was the score?"),
-            Tools: []interactions.Tool{
-                interactions.NewTool(interactions.GoogleSearch{}),
-            },
+            Input: genai.Ptr(interactions.NewInteractionsInput("Give me a recipe for banana bread")),
+            ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
+                interactions.NewResponseFormat(interactions.TextResponseFormat{
+                    MimeType: interactions.TextResponseFormatMimeTypeApplicationJSON.ToPointer(),
+                    Schema:   recipeSchema,
+                }),
+            )),
         }),
     })
     if err != nil {
@@ -4315,30 +4351,6 @@ func main() {
 
     if res.Interaction.OutputText != nil {
         fmt.Println(*res.Interaction.OutputText)
-    }
-
-    // Optional: Inspect search queries and citations
-    for _, step := range res.Interaction.Steps {
-        if searchCall := step.GoogleSearchCallStep; searchCall != nil {
-            fmt.Printf("Search queries: %v\n", searchCall.Arguments.Queries)
-        } else if modelOut := step.ModelOutputStep; modelOut != nil {
-            for _, part := range modelOut.Content {
-                if textPart := part.TextContent; textPart != nil {
-                    for _, annotation := range textPart.Annotations {
-                        if citation := annotation.URLCitation; citation != nil {
-                            var title, url string
-                            if citation.Title != nil {
-                                title = *citation.Title
-                            }
-                            if citation.URL != nil {
-                                url = *citation.URL
-                            }
-                            fmt.Printf("Source: %s (%s)\n", title, url)
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 ```
@@ -4560,9 +4572,9 @@ func main() {
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Calculate the 20th Fibonacci number and verify if it is prime."),
+            Input: genai.Ptr(interactions.NewInteractionsInput("Who won the euro 2024?")),
             Tools: []interactions.Tool{
-                interactions.NewTool(interactions.CodeExecution{}),
+                interactions.NewTool(interactions.GoogleSearch{}),
             },
         }),
     })
@@ -4570,16 +4582,30 @@ func main() {
         log.Fatal(err)
     }
 
-    for _, step := range res.Interaction.Steps {
-        if codeCall := step.CodeExecutionCallStep; codeCall != nil {
-            fmt.Printf("Generated Code:\n%s\n", codeCall.Arguments.Code)
-        } else if codeRes := step.CodeExecutionResultStep; codeRes != nil {
-            fmt.Printf("Execution Output:\n%s\n", codeRes.Result)
-        }
-    }
-
     if res.Interaction.OutputText != nil {
         fmt.Println(*res.Interaction.OutputText)
+    }
+
+    // Print citations
+    for _, step := range res.Interaction.Steps {
+        if modelOut := step.ModelOutputStep; modelOut != nil {
+            for _, part := range modelOut.Content {
+                if textPart := part.TextContent; textPart != nil {
+                    for _, annotation := range textPart.Annotations {
+                        if citation := annotation.URLCitation; citation != nil {
+                            var title, url string
+                            if citation.Title != nil {
+                                title = *citation.Title
+                            }
+                            if citation.URL != nil {
+                                url = *citation.URL
+                            }
+                            fmt.Printf(" [%s](%s)\n", title, url)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 ```
@@ -4663,7 +4689,7 @@ guide](/docs/google-search), or see how to combine multiple tools in the [tool
 combination guide](/docs/tool-combination).
 
 {% card-grid %}
-{% card href="/docs/code-execution" title="Code execution" description="Run Python code in a secure sandboxed Borg environment." icon="code" %}{% /card %}
+{% card href="/docs/code-execution" title="Code execution" description="Run Python code in a secure sandboxed environment." icon="code" %}{% /card %}
 {% card href="/docs/url-context" title="URL context" description="Pass public web URLs directly to ground responses in webpage content." icon="link" %}{% /card %}
 {% card href="/docs/file-search" title="File search" description="Index and search across uploaded documents and media files." icon="search" %}{% /card %}
 {% card href="/docs/maps-grounding" title="Google Maps" description="Ground responses in real-world geospatial and location data." icon="map" %}{% /card %}
@@ -4915,43 +4941,65 @@ func main() {
         log.Fatal(err)
     }
 
-    // Turn 1: Create a CSV file in the sandbox
-    turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+    weatherTool := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_current_temperature"),
+        Description: genai.Ptr("Gets the current temperature for a given location."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "location": map[string]any{
+                    "type":        "string",
+                    "description": "The city name, e.g. San Francisco",
+                },
+            },
+            "required": []string{"location"},
+        },
+    })
+
+    // 1. Send prompt with tool declaration
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Write a Python script to save a CSV file 'sales.csv' with 5 rows of sample data."),
-            Tools: []interactions.Tool{
-                interactions.NewTool(interactions.CodeExecution{}),
-            },
+            Input: genai.Ptr(interactions.NewInteractionsInput("What is the temperature in London?")),
+            Tools: []interactions.Tool{weatherTool},
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
 
-    var env *interactions.CreateModelInteractionEnvironment
-    if turn1.Interaction.EnvironmentID != nil {
-        env = genai.Ptr(interactions.NewCreateModelInteractionEnvironment(*turn1.Interaction.EnvironmentID))
-    }
+    // 2. Check if the model requested a function call
+    for _, step := range res.Interaction.Steps {
+        if call := step.FunctionCallStep; call != nil {
+            fmt.Printf("Called %s(%v)\n", call.Name, call.Arguments)
 
-    // Turn 2: Reuse the sandbox environment to analyze the file created in Turn 1
-    turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:                 interactions.Model("gemini-4-hydrogen"),
-            PreviousInteractionID: turn1.Interaction.ID,
-            Environment:           env,
-            Input:                 interactions.NewInteractionsInput("Now read 'sales.csv' and compute the total revenue."),
-            Tools: []interactions.Tool{
-                interactions.NewTool(interactions.CodeExecution{}),
-            },
-        }),
-    })
-    if err != nil {
-        log.Fatal(err)
-    }
+            // 3. Execute your local function and send the result back
+            finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+                Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                    Model:                 interactions.Model("gemini-4-hydrogen"),
+                    PreviousInteractionID: res.Interaction.ID,
+                    Tools:                 []interactions.Tool{weatherTool},
+                    Input: genai.Ptr(interactions.NewInteractionsInput([]interactions.Step{
+                        interactions.NewStep(interactions.FunctionResultStep{
+                            Name:   genai.Ptr(call.Name),
+                            CallID: call.ID,
+                            Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                                interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                                    Text: `{"location": "London", "temperature": "22", "unit": "celsius"}`,
+                                }),
+                            }),
+                        }),
+                    })),
+                }),
+            })
+            if err != nil {
+                log.Fatal(err)
+            }
 
-    if turn2.Interaction.OutputText != nil {
-        fmt.Println(*turn2.Interaction.OutputText)
+            if finalRes.Interaction.OutputText != nil {
+                fmt.Println(*finalRes.Interaction.OutputText)
+            }
+        }
     }
 }
 ```
@@ -5279,37 +5327,72 @@ func main() {
         log.Fatal(err)
     }
 
-    recipeSchema := map[string]any{
-        "type": "object",
-        "properties": map[string]any{
-            "recipe_name":       map[string]any{"type": "string"},
-            "prep_time_minutes": map[string]any{"type": "integer"},
-            "ingredients": map[string]any{
-                "type":  "array",
-                "items": map[string]any{"type": "string"},
+    weatherTool := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_current_temperature"),
+        Description: genai.Ptr("Gets the current temperature for a given location."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "location": map[string]any{
+                    "type":        "string",
+                    "description": "The city name, e.g. San Francisco",
+                },
             },
+            "required": []string{"location"},
         },
-        "required": []string{"recipe_name", "prep_time_minutes", "ingredients"},
+    })
+
+    history := []interactions.Step{
+        interactions.NewStep(interactions.UserInputStep{
+            Content: []interactions.Content{
+                interactions.NewContent(interactions.TextContent{
+                    Text: "What is the temperature in London?",
+                }),
+            },
+        }),
     }
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Give me a quick recipe for chocolate chip cookies."),
-            ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat(
-                interactions.NewResponseFormat(interactions.TextResponseFormat{
-                    MimeType: interactions.TextResponseFormatMimeTypeApplicationJSON.ToPointer(),
-                    Schema:   recipeSchema,
-                }),
-            )),
+            Store: genai.Ptr(false),
+            Input: genai.Ptr(interactions.NewInteractionsInput(history)),
+            Tools: []interactions.Tool{weatherTool},
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
 
-    if res.Interaction.OutputText != nil {
-        fmt.Println(*res.Interaction.OutputText)
+    history = append(history, res.Interaction.Steps...)
+    for _, step := range res.Interaction.Steps {
+        if call := step.FunctionCallStep; call != nil {
+            fmt.Printf("Called %s(%v)\n", call.Name, call.Arguments)
+            history = append(history, interactions.NewStep(interactions.FunctionResultStep{
+                Name:   genai.Ptr(call.Name),
+                CallID: call.ID,
+                Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                    interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                        Text: `{"location": "London", "temperature": "22", "unit": "celsius"}`,
+                    }),
+                }),
+            }))
+
+            finalRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+                Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                    Model: interactions.Model("gemini-4-hydrogen"),
+                    Store: genai.Ptr(false),
+                    Input: genai.Ptr(interactions.NewInteractionsInput(history)),
+                    Tools: []interactions.Tool{weatherTool},
+                }),
+            })
+            if err != nil {
+                log.Fatal(err)
+            }
+            if finalRes.Interaction.OutputText != nil {
+                fmt.Println(*finalRes.Interaction.OutputText)
+            }
+        }
     }
 }
 ```
@@ -5532,38 +5615,27 @@ import (
 
 func main() {
     ctx := context.Background()
-    client, err := genai.NewClient(ctx, nil)
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
     if err != nil {
         log.Fatal(err)
     }
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Solve this logic puzzle: Three gods A, B, and C are called True, False, and Random..."),
-            GenerationConfig: &interactions.GenerationConfig{
-                ThinkingLevel:     interactions.ThinkingLevelHigh.ToPointer(),
-                ThinkingSummaries: interactions.ThinkingSummariesAuto.ToPointer(),
-            },
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
+            Input:       genai.Ptr(interactions.NewInteractionsInput("Write a Python script that generates the first 20 Fibonacci numbers and saves them to fibonacci.txt. Then read the file and print its contents.")),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
         }),
     })
     if err != nil {
         log.Fatal(err)
     }
 
-    // Print thought summaries if returned
-    for _, step := range res.Interaction.Steps {
-        if thought := step.ThoughtStep; thought != nil {
-            for _, part := range thought.Summary {
-                if part.TextContent != nil {
-                    fmt.Printf("Thought Summary: %s\n", part.TextContent.Text)
-                }
-            }
-        }
+    if res.Interaction.EnvironmentID != nil {
+        fmt.Printf("Environment: %s\n", *res.Interaction.EnvironmentID)
     }
-
     if res.Interaction.OutputText != nil {
-        fmt.Printf("Answer: %s\n", *res.Interaction.OutputText)
+        fmt.Println(*res.Interaction.OutputText)
     }
 }
 ```
@@ -5728,16 +5800,15 @@ import (
 
 func main() {
     ctx := context.Background()
-    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    client, err := genai.NewClient(ctx, nil)
     if err != nil {
         log.Fatal(err)
     }
 
-    // Start a Deep Research agent in the background
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-            Agent:      interactions.AgentOption("deep-research-preview-04-2026"),
-            Input:      interactions.NewInteractionsInput("Research the competitive landscape of solid-state EV batteries in 2026."),
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:      interactions.Model("gemini-4-hydrogen"),
+            Input:      genai.Ptr(interactions.NewInteractionsInput("Write a detailed analysis of the impact of artificial intelligence on modern healthcare.")),
             Background: genai.Ptr(true),
         }),
     })
@@ -5746,11 +5817,12 @@ func main() {
     }
 
     interaction := res.Interaction
-    fmt.Printf("Started research job: %s\n", *interaction.ID)
+    fmt.Printf("Started background task: %s\n", *interaction.ID)
+    fmt.Printf("Status: %s\n", interaction.Status)
 
     // Poll until completion
     for interaction.Status != interactions.InteractionStatusCompleted && interaction.Status != interactions.InteractionStatusFailed {
-        time.Sleep(10 * time.Second)
+        time.Sleep(5 * time.Second)
         getRes, err := client.Interactions.Get(ctx, operations.GetInteractionByIDRequest{
             ID: *interaction.ID,
         })
@@ -5758,15 +5830,15 @@ func main() {
             log.Fatal(err)
         }
         interaction = getRes.Interaction
-        fmt.Printf("Current status: %s\n", interaction.Status)
+        fmt.Printf("Status: %s\n", interaction.Status)
     }
 
     if interaction.Status == interactions.InteractionStatusCompleted {
         if interaction.OutputText != nil {
-            fmt.Println(*interaction.OutputText)
+            fmt.Printf("\nResult:\n%s\n", *interaction.OutputText)
         }
     } else {
-        fmt.Printf("Research failed: %v\n", interaction.Errors)
+        fmt.Printf("Failed: %v\n", interaction.Errors)
     }
 }
 ```
@@ -5876,6 +5948,8 @@ guide](/docs/background-execution).
     planning and synthesis.
 -   [Structured output](/docs/structured-output): JSON schemas, enums, and
     recursive type definitions.
+-   [Gemini API CLI](/docs/cli): Generate text and media, analyze files, and run
+    managed agents from the shell with no project dependencies.
 
 # Getting started (generateContent)
 Source: https://aistudio.google.com/docs/get-started?generate-content=true
@@ -6504,6 +6578,33 @@ Imported projects may need [project verification](/docs/verification) before
 they can use the Gemini API free tier. You can also
 [set up billing](/docs/billing#setup-billing) to use the paid tier instead.
 
+### Troubleshooting project creation permissions {% id="project-permission" %}
+
+If you cannot create a project in Google AI Studio, your Google Account lacks
+permission or your organization blocks Google Cloud project creation.
+
+Ask your Google Workspace or Google Cloud administrator to turn on Google Cloud
+for your account and grant these permissions:
+
+*   `resourcemanager.projects.create`: Allows creating a project under your
+    Google Cloud organization. The **Project Creator** role
+    (`roles/resourcemanager.projectCreator`) includes this permission.
+*   `serviceusage.services.enable`: Enables the Generative Language API on the
+    new project.
+
+AI Studio creates projects at the organization level and cannot select a parent
+folder. If your organization restricts project creation to a folder or to
+administrators, create the project in the
+[Google Cloud console](https://console.cloud.google.com/projectcreate) or ask an
+administrator for an existing project. You can then
+[import it into AI Studio](/docs/api-key#import-projects).
+
+You also cannot create a project if you reach your Google Cloud project quota or
+the AI Studio limit (10 created projects or 50 imported projects). For
+organization policy checks and administrator steps, see
+[Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting) and
+[Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio#iam-permissions).
+
 ### Troubleshooting key creation permissions {% id="key-permission" %}
 
 If the **Create API key** button is unavailable and displays the message:
@@ -6552,6 +6653,12 @@ applications.
 Set the environment variable `GEMINI_API_KEY` or `GOOGLE_API_KEY`. The Gemini
 API client libraries automatically detect and use these variables. If both are
 set, `GOOGLE_API_KEY` takes precedence.
+
+{% callout type="note" %}
+For API key environment variables, the [Gemini API
+CLI](/docs/cli#authentication) (`gemini-api`) reads `GEMINI_API_KEY` and ignores
+`GOOGLE_API_KEY`.
+{% /callout %}
 
 Select your operating system to set the variable:
 
@@ -6607,6 +6714,7 @@ source ~/.zshrc
 ```
 {% /tab %}
 {% tab label="Windows" %}
+
 1. Search for "Environment Variables" in the Windows search bar.
 2. Click **Environment Variables** in the System Properties dialog.
 3. Under **User variables** or **System variables**, click **New...**.
@@ -6622,6 +6730,7 @@ if you cannot use environment variables.
 
 {% tabs %}
 {% tab label="Python" %}
+
 ```python
 from google import genai
 
@@ -6635,6 +6744,7 @@ print(interaction.output_text)
 ```
 {% /tab %}
 {% tab label="JavaScript" %}
+
 ```javascript
 import { GoogleGenAI } from "@google/genai";
 
@@ -6652,6 +6762,7 @@ await main();
 ```
 {% /tab %}
 {% tab label="Java" %}
+
 ```java
 import com.google.genai.Client;
 import com.google.genai.gaos.models.interactions.CreateModelInteraction;
@@ -6675,6 +6786,7 @@ System.out.println(interaction.outputText().orElse(""));
 ```
 {% /tab %}
 {% tab label="Go" %}
+
 ```go
 package main
 
@@ -6714,6 +6826,7 @@ func main() {
 {% /tab %}
 
 {% tab label="REST" %}
+
 ```bash
 curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H 'Content-Type: application/json' \
@@ -6767,8 +6880,18 @@ If you suspect your API key has been leaked:
     Cloud console once the new key is verified. Do not delete the old key until
     the new key is fully active to avoid application downtime.
 
-4. **Audit usage**: Check billing logs and API usage in the Google Cloud
-    console to identify unauthorized activity.
+4. **Audit usage**: Check billing reports and aggregate API usage metrics in
+    Google AI Studio and the Google Cloud console to identify unauthorized
+    activity.
+
+{% callout type="note" %}
+The Gemini Developer API (`generativelanguage.googleapis.com`) provides
+aggregate project and key usage metrics, not per-request Cloud Audit Data Access
+(`DATA_READ`) logs, caller IP addresses (`callerIp`), or user-agent telemetry in
+Cloud Logging. If your workload requires per-request Cloud Audit logs or IAM and
+VPC Service Controls governance, migrate to the
+[Gemini platform API](/docs/migrate-to-cloud) (`aiplatform.googleapis.com`).
+{% /callout %}
 
 ## Restricting and securing your keys {% id="restricting-keys" %}
 
@@ -6949,6 +7072,33 @@ Imported projects may need [project verification](/docs/verification) before
 they can use the Gemini API free tier. You can also
 [set up billing](/docs/billing#setup-billing) to use the paid tier instead.
 
+### Troubleshooting project creation permissions {% id="project-permission" %}
+
+If you cannot create a project in Google AI Studio, your Google Account lacks
+permission or your organization blocks Google Cloud project creation.
+
+Ask your Google Workspace or Google Cloud administrator to turn on Google Cloud
+for your account and grant these permissions:
+
+*   `resourcemanager.projects.create`: Allows creating a project under your
+    Google Cloud organization. The **Project Creator** role
+    (`roles/resourcemanager.projectCreator`) includes this permission.
+*   `serviceusage.services.enable`: Enables the Generative Language API on the
+    new project.
+
+AI Studio creates projects at the organization level and cannot select a parent
+folder. If your organization restricts project creation to a folder or to
+administrators, create the project in the
+[Google Cloud console](https://console.cloud.google.com/projectcreate) or ask an
+administrator for an existing project. You can then
+[import it into AI Studio](/docs/api-key#import-projects).
+
+You also cannot create a project if you reach your Google Cloud project quota or
+the AI Studio limit (10 created projects or 50 imported projects). For
+organization policy checks and administrator steps, see
+[Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting) and
+[Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio#iam-permissions).
+
 ### Troubleshooting key creation permissions {% id="key-permission" %}
 
 If the **Create API key** button is unavailable and displays the message:
@@ -6997,6 +7147,12 @@ applications.
 Set the environment variable `GEMINI_API_KEY` or `GOOGLE_API_KEY`. The Gemini
 API client libraries automatically detect and use these variables. If both are
 set, `GOOGLE_API_KEY` takes precedence.
+
+{% callout type="note" %}
+For API key environment variables, the [Gemini API
+CLI](/docs/cli#authentication) (`gemini-api`) reads `GEMINI_API_KEY` and ignores
+`GOOGLE_API_KEY`.
+{% /callout %}
 
 Select your operating system to set the variable:
 
@@ -7052,6 +7208,7 @@ Verify if you have a zsh configuration file:
   ```
 {% /tab %}
 {% tab label="Windows" %}
+
 1. Search for "Environment Variables" in the Windows search bar.
   2. Click **Environment Variables** in the System Properties dialog.
   3. Under **User variables** or **System variables**, click **New...**.
@@ -7067,6 +7224,7 @@ if you cannot use environment variables.
 
 {% tabs %}
 {% tab label="Python" %}
+
 ```py
   from google import genai
 
@@ -7080,6 +7238,7 @@ if you cannot use environment variables.
 ```
 {% /tab %}
 {% tab label="JavaScript" %}
+
 ```javascript
   import { GoogleGenAI } from "@google/genai";
 
@@ -7097,16 +7256,19 @@ if you cannot use environment variables.
 ```
 {% /tab %}
 {% tab label="Go" %}
+
 ```posix-terminal
   touch ~/.bashrc && open ~/.bashrc
 ```
 {% /tab %}
 {% tab label="Java" %}
+
 ```posix-terminal
   touch ~/.bashrc && open ~/.bashrc
 ```
 {% /tab %}
 {% tab label="REST" %}
+
 ```posix-terminal
   touch ~/.bashrc && open ~/.bashrc
 ```
@@ -7152,8 +7314,18 @@ If you suspect your API key has been leaked:
     Cloud console once the new key is verified. Do not delete the old key until
     the new key is fully active to avoid application downtime.
 
-4. **Audit usage**: Check billing logs and API usage in the Google Cloud
-    console to identify unauthorized activity.
+4. **Audit usage**: Check billing reports and aggregate API usage metrics in
+    Google AI Studio and the Google Cloud console to identify unauthorized
+    activity.
+
+{% callout type="note" %}
+The Gemini Developer API (`generativelanguage.googleapis.com`) provides
+aggregate project and key usage metrics, not per-request Cloud Audit Data Access
+(`DATA_READ`) logs, caller IP addresses (`callerIp`), or user-agent telemetry in
+Cloud Logging. If your workload requires per-request Cloud Audit logs or IAM and
+VPC Service Controls governance, migrate to the
+[Gemini platform API](/docs/migrate-to-cloud) (`aiplatform.googleapis.com`).
+{% /callout %}
 
 ## Restricting and securing your keys {% id="restricting-keys" %}
 
@@ -8244,9 +8416,9 @@ You can connect your coding agent to Gemini documentation, rules, and CLI tools 
 
 | Resource | What it provides | Availability |
 | :--- | :--- | :--- |
-| **[Gemini Agent Skills](/docs/coding-agents#available-skills)** | Step-by-step rules, SDK patterns, and helper scripts for specific features (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`). | Pre-installed in [AI Studio Build](https://ai.studio/build); install with `skills.sh`, Context7, or Managed Agents. |
+| **[Gemini Agent Skills](/docs/coding-agents#available-skills)** | Step-by-step rules, SDK patterns, CLI workflows, and helper scripts (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`). | Install with `skills.sh` or Context7, or mount in Managed Agents. SDK skills come pre-installed in [AI Studio Build](https://ai.studio/build). |
 | **[Gemini Docs MCP Server](/docs/coding-agents#mcp-setup)** | Live search (`gemini_search_docs`) and full page reads (`gemini_get_doc`) across all documentation. | Supported in Claude Code, Cursor, OpenAI Codex, and VS Code. |
-| **[Gemini API Plugin](/docs/coding-agents#gemini-api-plugin)** | Bundled package with official Gemini skills, the Docs MCP server, and API key tools. | Antigravity. |
+| **[Gemini API Plugin](/docs/coding-agents#gemini-api-plugin)** | Bundled package with official Gemini skills and the Docs MCP server. | Antigravity. |
 | **[Machine-Readable Docs](/docs/coding-agents#machine-readable-docs)** | Clean Markdown pages, `llms.txt` indexes, and content negotiation headers. | All documentation pages on `aistudio.google.com/docs`. |
 | **[Gemini API CLI](/docs/cli)** | Stateless CLI (`gemini-api`) to generate media, analyze files, and run managed agents from the shell without writing SDK code. | Install on macOS, Linux, or Windows, and pair with the `gemini-api-cli` skill (`npx skills add google-gemini/gemini-skills --skill gemini-api-cli`). |
 
@@ -8257,7 +8429,7 @@ Agent skills give your coding agent procedural rules, current model names, and S
 Skills work alongside the Gemini Docs MCP server. If your agent does not have the MCP server installed, the skill falls back to [`llms.txt`](https://aistudio.google.com/llms.txt). To learn more about how skills work, read the [Gemini API Skills guide](https://aistudio.google.com/learn/gemini-api-skills).
 
 {% callout type="note" %}
-Skills come pre-installed in [Google AI Studio Build](https://ai.studio/build) and are bundled in the [Gemini API plugin](/docs/coding-agents#gemini-api-plugin) for Antigravity.
+SDK skills come pre-installed in [Google AI Studio Build](https://ai.studio/build). The `gemini-api-cli` skill is for local coding agents with shell access and CI pipelines, not AI Studio Build. All official Gemini skills come bundled in the [Gemini API plugin](/docs/coding-agents#gemini-api-plugin) for Antigravity.
 {% /callout %}
 
 ### Install with the CLI (`skills.sh` or Context7) {% id="install-skills-cli" %}
@@ -8292,7 +8464,7 @@ npx skills add google-gemini/gemini-skills --skill gemini-api-dev --global
 
 #### `gemini-api-cli` {% id="gemini-api-cli" %}
 
-Skill for running the stateless [Gemini API CLI](/docs/cli) (`gemini-api`) from coding agents, shell scripts, and CI pipelines without adding SDK code to your project. This skill covers:
+Skill for running the stateless [Gemini API CLI](/docs/cli) (`gemini-api`) from local coding agents with shell access, shell scripts, and CI pipelines without adding SDK code to your project. This skill covers:
 
 - Generating text, images, speech (TTS), music, and video to files on disk
 - Analyzing PDFs, images, audio, video, and YouTube URLs, and writing formatted transcripts
@@ -8425,7 +8597,7 @@ Add to `.vscode/mcp.json` in your workspace:
 
 ## Gemini API plugin {% id="gemini-api-plugin" %}
 
-If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server, all official Gemini skills (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`), and API key tools in one download.
+If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server and the official Gemini skills (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `genie-4-live-world`) in one download.
 
 - **Install in Antigravity (UI):** Go to **Settings > Customizations > Build with Google Plugins** and download **Gemini API**.
 - **Install with the CLI:**
@@ -8532,12 +8704,13 @@ curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/s
 export GEMINI_API_KEY="YOUR_API_KEY"
 
 # 3. Generate media, analyze a file, or launch a background managed agent
-gemini-api image "Minimalist isometric icon of a cloud database" --out ./assets/db-icon.jpg
+gemini-api image "Minimalist isometric icon of a cloud database" \
+  --output-mime-type image/jpeg \
+  --out ./assets/db-icon.jpg
 gemini-api analyze -i ./docs/quarterly-report.pdf "Summarize the key findings in three bullets."
 gemini-api agent run "Compare WebRTC SFU architectures and cite sources" \
   --agent deep-research-preview-04-2026 \
-  --background \
-  --stream=false
+  --background
 ```
 
 {% callout type="note" %}
@@ -8555,7 +8728,7 @@ Use `gemini-api` when an agent or script needs to **call** Gemini directly from 
 | **[Gemini Docs MCP & skills](/docs/coding-agents)** | Gives coding agents live documentation search and current SDK rules. | Your coding agent is writing application code that imports a Google GenAI SDK. |
 
 {% callout type="note" %}
-`gemini-api` is a stateless API client, not an interactive coding agent like `@google/gemini-cli`. You can run `gemini-api` inside any coding agent.
+`gemini-api` is a stateless API client, not an interactive coding agent like `@google/gemini-cli`. Run `gemini-api` from local coding agents with shell access, terminal scripts, and CI pipelines.
 {% /callout %}
 
 ## How it works {% id="how-it-works" %}
@@ -8564,9 +8737,9 @@ Raw REST calls and interactive CLIs often cause issues for coding agents. Base64
 
 Four design choices keep `gemini-api` reliable for agents:
 
-- **Offline schema lookup:** Pass `--usage` to print the command tree (in [KDL](https://kdl.dev)), or `--schema` to print the JSON Schema for `--body` requests.
+- **Offline schema lookup:** Pass `--usage` to emit the command tree in [KDL](https://kdl.dev) (~49 KB), or `--schema` on commands that accept `--body` to emit the JSON Schema (~92–102 KB for interactions). Redirect those outputs to a file or filter with `jq` instead of dumping them straight into agent context.
 - **Files on disk, paths on `stdout`:** Media and transcription commands write files to disk and print only the output path, keeping binary data out of context.
-- **Dry runs and structured output:** `--dry-run` validates inputs, redacts credentials, and previews the HTTP request offline. Pass `-o json`, `-o toon`, or `--jq` for machine-readable output. Add `--agent-mode` to return structured JSON errors on `stderr`, and check [exit codes](/docs/cli#exit-codes) to handle failures. Commands never prompt unless you pass `--interactive`.
+- **Dry runs and structured output:** `--dry-run` validates inputs, redacts credentials, and previews the HTTP request offline without reading the OS keychain. Pass `-o json`, `-o toon`, or `--jq` for machine-readable output (each also emits structured JSON errors on `stderr`). Add `--agent-mode` to default `stdout` to compact TOON, emit structured JSON errors on `stderr`, and suppress interactive forms and color. API request commands never prompt unless you pass `--interactive`. Setup commands (`configure` and `auth login`) open an interactive form on a TTY when called without flags, so pass `--no-interactive` or `--agent-mode` in PTY sessions. Check [exit codes](/docs/cli#exit-codes) to handle failures.
 - **Stateless by default:** Commands keep no hidden local state. Chain multi-step work explicitly with `--previous-interaction-id`, an uploaded `files/<id>` URI, or a background interaction ID.
 
 With `-o json`, media commands still write the file to disk and print metadata to `stdout`:
@@ -8602,15 +8775,25 @@ curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/s
 {% /tab %}
 
 {% tab label="Windows (PowerShell)" %}
-```bash
+```powershell
 iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
+```
+
+To install a specific release, set `$env:GEMINI_VERSION` to a release tag:
+
+```powershell
+$env:GEMINI_VERSION="<release-tag>"; iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
 ```
 {% /tab %}
 
 {% tab label="Go" %}
+Requires **Go 1.26.10** or later:
+
 ```bash
 go install github.com/google-gemini/gemini-api-cli/cmd/gemini-api@latest
 ```
+
+To pin a specific release tag instead of `@latest`, use `@<release-tag>` (for example, `@v0.5.0`).
 {% /tab %}
 
 {% tab label="Prebuilt binaries" %}
@@ -8626,16 +8809,25 @@ Create an API key in [Google AI Studio](https://aistudio.google.com/apikey) (see
 export GEMINI_API_KEY="YOUR_API_KEY"
 ```
 
-On a local workstation, you can save the key in your OS keychain (macOS Keychain, Linux Secret Service, or Windows Credential Manager). Pass `--no-keyring` to store the key in `~/.config/gemini-api/config.yaml` instead:
+`gemini-api` reads `GEMINI_API_KEY` (or `GEMINI_ACCESS_TOKEN` for OAuth 2.0) and **does not read `GOOGLE_API_KEY`**. Credentials resolve in priority order: CLI flags (`--api-key` / `--access-token`) > environment variables > OS keychain > `~/.config/gemini-api/config.yaml`. Each request sends one credential, and if both an API key and an access token are set at the same level, the API key takes precedence (pass `--access-token` explicitly on OAuth-only commands such as `files register`).
+
+On a local workstation, run `gemini-api configure` to save your key interactively to your OS keychain (macOS Keychain, Linux Secret Service, or Windows Credential Manager) without pasting plaintext keys into shell history, or pass `--api-key "$GEMINI_API_KEY"` when the variable is already set. Pass `--no-keyring` (or set `GEMINI_NO_KEYRING=true`, using the exact lowercase string `"true"`, not `"1"`) to store credentials in `~/.config/gemini-api/config.yaml` instead:
 
 ```bash
-# Save to your OS keychain (or run gemini-api configure --interactive)
-gemini-api configure --api-key "YOUR_API_KEY"
+# Save to your OS keychain (or run bare gemini-api configure to enter it interactively)
+gemini-api configure --api-key "$GEMINI_API_KEY"
 
-# Check the active credential source, then preview a request offline
+# Check the active credential source
 gemini-api whoami
+
+# Preview a request offline (does not touch the network, check the key, or read the keychain)
 gemini-api generate "Confirm CLI setup in one sentence." --dry-run
+
+# Verify your active credential against the live API
+gemini-api models get gemini-4-hydrogen
 ```
+
+Run `gemini-api auth logout` to clear stored credentials.
 
 {% callout type="warning" %}
 Treat `GEMINI_API_KEY` as a secret. In CI, inject the key from your secret store instead of committing it to a repository or build file.
@@ -8663,10 +8855,10 @@ If your environment doesn't support agent skills, add this snippet to your proje
 
 You have access to `gemini-api` through the shell. Use it to generate text or media (images, speech, music, video), analyze documents and recordings, or run and manage Gemini managed agents.
 
-1. Run `gemini-api --help` or `gemini-api --usage` to choose a command, and `gemini-api <command> --schema` before building a `--body` JSON payload.
-2. Preview unfamiliar or complex calls offline with `--dry-run -o json`.
-3. For a single JSON result or `--jq` filtering on `generate` or `agent run`, pass `--stream=false -o json`.
-4. To chain multi-step workflows, capture the output paths that media and transcription commands print to stdout, and the `id` values returned by `generate` or `agent run`.
+1. Run `gemini-api --help` or `gemini-api <command> --help` to choose a command and check flags. Avoid printing `--usage` (~49 KB) or `--schema` (~92-102 KB for interaction commands) directly into context; redirect them to a file (`> schema.json`) or filter with `jq` (for example, `gemini-api generate --schema | jq '."$defs".ModelInteraction.properties | keys'`).
+2. Preview unfamiliar or complex calls offline with `--dry-run -o json` and confirm every nested `--body` field is preserved in the preview.
+3. For a single JSON result or `--jq` filtering on `generate` or `agent run`, pass `--stream=false -o json` (or `--stream=false --jq '<expr>'` so results stay single-object even when `GEMINI_OUTPUT_FORMAT` is set).
+4. To chain multi-step workflows, capture the output paths that media and transcription commands print to stdout (if `-o json` or `--agent-mode` is active, use `--jq '.path'` for `image`/`tts`/`music`/`video`, `--jq '.results[].path'` for `transcribe`, and `--jq '.name'` for `files upload`), and the `id` values returned by `generate` or `agent run`.
 ```
 
 {% /details %}
@@ -8682,63 +8874,90 @@ findings into the page.
 
 ## Commands {% id="commands" %}
 
-Run `gemini-api --help` to list all commands, or `gemini-api explore` to browse them interactively.
+Run `gemini-api --help` to list all commands, `gemini-api explore` to browse them interactively, `gemini-api version` (or `-v`) to check your installed version, or `gemini-api completion` to generate shell completions (`bash`, `fish`, `powershell`, `zsh`).
 
-| Group | Command | What it does |
-| :--- | :--- | :--- |
-| Create | `image` | Generates or edits images (`-i`), writes a JPEG file, and prints its path. |
-| Create | `tts` | Synthesizes 24 kHz mono WAV speech (one or two speakers) and prints the output path. |
-| Create | `music` | Generates music tracks or loops, writes the audio file, and prints its path. |
-| Create | `video` | Generates or edits MP4 clips and waits until done (`--async` returns an ID immediately). |
-| Create | `generate` | Generates text and streams it to `stdout` (`--stream=false` returns one complete result). |
-| Understand | `analyze` | Answers questions about PDFs, images, audio, video, CSV and text files, or public YouTube URLs. |
-| Understand | `transcribe` | Writes speaker-labeled, timestamped transcripts (`md`, `text`, `json`, or `srt`) and prints the output paths. |
-| Manage agents | `agent` | Runs managed agents (`run`, `status`, `cancel`, `delete-interaction`) and manages custom agent definitions (`create`, `list`, `get`, `delete`). |
-| Manage agents | `environments`, `credentials`, `webhooks`, `triggers` | Configures sandbox environments, stored credentials, webhook delivery, and scheduled runs for managed agents. |
-| Setup and files | `configure`, `auth`, `whoami` | Configures credentials and defaults, and shows the active auth state. |
-| Setup and files | `files` | Uploads, lists, inspects, and deletes files in the Files API. |
-| Setup and files | `models` | Lists available models. |
+| Group | Command | Default model | What it does |
+| :--- | :--- | :--- | :--- |
+| Create | `generate` | `gemini-4-hydrogen` | Generates text and streams it to `stdout` (`--stream=false` returns one complete result). |
+| Create | `image` | `gemini-nano-banana-2.1` | Generates or edits images (`-i`), writes an image file (default format depends on model; pass `--output-mime-type image/jpeg` to force JPEG), and prints its path. |
+| Create | `tts` | `gemini-3.8-flash-tts` | Synthesizes 24 kHz mono WAV speech (one or two speakers) with optional `--style` and `--voice-prompt`, and prints the output path. |
+| Create | `music` | `lyria-3.5` | Generates music tracks or loops, writes the audio file, and prints its path. |
+| Create | `video` | `gemini-omni-1.2-flash` | Generates or edits MP4 clips and waits until done (`--async` returns an ID immediately). |
+| Understand | `analyze` | `gemini-4-hydrogen` | Answers questions about PDFs, images, audio, video, CSV and text files, Office documents, or public YouTube URLs. |
+| Understand | `transcribe` | `gemini-3.5-transcribe` *(audio)* / `gemini-4-hydrogen` *(video)* | Writes speaker-labeled, timestamped transcripts (`md`, `text`, `json`, or `srt`) and prints the output paths. |
+| Manage | `agent` | `gemini-4-hydrogen` *(model runs)* | Runs models or managed agents (`run`, `status`, `cancel`, `delete-interaction`) and manages custom agent definitions (`create`, `list`, `get`, `delete`). |
+| Manage | `voices` | — | Designs, replicates, lists, inspects, and deletes custom voices (`create`, `list`, `get`, `delete`). |
+| Manage | `files` | — | Manages files in the Files API (`upload`, `list`, `get`, `delete`, `generated-files-list`, and `register` for Cloud Storage files using OAuth 2.0 `--access-token`). |
+| Manage | `models` | — | Bare `models` prints the offline curated model catalog; `models list` (with optional `--all`) and `models get <id>` query the live API. |
+| Manage | `configure`, `auth`, `whoami` | — | Configures credentials and defaults (`configure`), manages stored credentials (`auth login`, `auth whoami`, `auth logout`), and shows active auth state (`whoami`). |
+| Advanced | `environments` | — | Manages hosted and self-hosted sandbox environments (`create`, `list`, `get`, `delete`), workspace files (`files list`, `files upload`, `files download`), and self-hosted runtimes (`connect`, `poll`, `serve`). |
+| Advanced | `credentials` | — | Manages stored server-side credentials (`create`, `list`, `get`, `update`, `delete`) for managed agents. |
+| Advanced | `webhooks` | — | Manages webhook endpoints and signing secrets (`create`, `list`, `get`, `update`, `ping`, `rotate-signing-secret`, `delete`). |
+| Advanced | `triggers` | — | Inspects, runs, updates, and deletes existing cron triggers (`list`, `get`, `update`, `run`, `list-executions`, `delete`). Creating new triggers via the CLI is not yet supported. |
 
 ## Workflows {% id="workflows" %}
 
-Each command defaults to a model suited for its task. Pass `--model` (`-m`) to pick a different model. Run `gemini-api models` to list available options.
+Each command defaults to a model suited for its task. Pass `--model` (`-m`) to pick a different model. Run `gemini-api models` for the offline catalog or `gemini-api models list` for live models available to your key.
 
 ### Image generation and editing {% id="image" %}
 
-Agents building web or mobile UIs can generate placeholders, icons, and hero images with [Nano Banana](/docs/image-generation). Pass a generated path back in with `-i` to edit the image:
+Agents building web or mobile UIs can generate placeholders, icons, and hero images with [Nano Banana](/docs/image-generation) (default: `gemini-nano-banana-2.1`). Pass `--output-mime-type image/jpeg` when saving to `.jpg`, and pass a generated path back in with `-i` (or pass `--previous-interaction-id`) to edit the image:
 
 ```bash
-# Generate a 16:9 image at 2K resolution (512, 1K, 2K, or 4K) and capture its path
+# Generate a 16:9 JPEG image at 2K resolution (512, 1K, 2K, or 4K) and capture its path
 HERO_PATH=$(gemini-api image "Friendly robot mascot in a sunlit workshop, space on left for headline" \
   --aspect-ratio 16:9 \
   --image-size 2K \
+  --output-mime-type image/jpeg \
   --out ./public/images/hero.jpg)
 
 # Edit the generated image
 gemini-api image "Add a winter scarf and soft snowfall outside the window" \
   -i "$HERO_PATH" \
+  --output-mime-type image/jpeg \
   --out ./public/images/hero-winter.jpg
 ```
 
 Pass `-i` multiple times to combine reference images, such as a character and a style guide.
 
-### Speech synthesis {% id="tts" %}
+### Speech synthesis and custom voices {% id="tts" %}
 
-`gemini-api tts` synthesizes 24 kHz WAV audio for UI cues, accessibility previews, and narrated walkthroughs. The default voice is `Kore`; choose another with `--voice`. For two-speaker dialogue, label each turn in the prompt and map speakers to voices:
+`gemini-api tts` synthesizes 24 kHz mono WAV audio (`gemini-3.8-flash-tts`) for UI cues, accessibility previews, and narrated walkthroughs. The default voice is `Kore`; choose a prebuilt or custom `voice_<id>` voice with `--voice` (`-v`), steer global delivery with `--style`, or design a new custom voice inline with `--voice-prompt`. For two-speaker dialogue, label each turn in the prompt (optionally with an inline `[style]` direction) and map speakers to voices:
 
 ```bash
+# Single-speaker speech with delivery style
 gemini-api tts "Build succeeded. All integration tests passed." \
   --voice Aoede \
+  --style "calm and cheerful" \
   --out ./public/audio/build-ok.wav
 
-gemini-api tts "Alice: Welcome to the release walkthrough! Bob: Let's look at what shipped today." \
+# Multi-speaker dialogue with per-turn style cues (exactly two speakers)
+gemini-api tts "Alice [excited]: Welcome to the release walkthrough! Bob [calm]: Let's look at what shipped today." \
   --multi-speaker "Alice=Kore,Bob=Puck" \
   --out ./public/audio/release-intro.wav
+
+# Design and store a custom voice on the fly, then speak with it
+# (stored voice counts toward project quota and expires after 1 year of inactivity)
+gemini-api tts "Welcome to the release briefing." \
+  --voice-prompt "Warm, upbeat narrator" \
+  --out ./public/audio/welcome.wav
+```
+
+To create, inspect, list, or delete reusable voices separately, use `gemini-api voices` (see [Voice design](/docs/voice-design), [Voice remixing](/docs/voice-remixing), and [Voice replication](/docs/voice-replication)):
+
+```bash
+# Design and persist a reusable voice (returns a voice_<id>)
+gemini-api voices create \
+  --store=true \
+  --voice '{"type":"prompted","prompted":{"input":"Warm, calm narrator with a British accent"}}'
+
+# List available voices filtered by language (filter flags accept JSON arrays)
+gemini-api voices list --language-code '["en-US"]'
 ```
 
 ### Music and video {% id="music-video" %}
 
-Compose original tracks with [Lyria](/docs/music-generation), and generate MP4 clips with [Gemini Omni](/docs/video):
+Compose original tracks with [Lyria](/docs/music-generation) (default: `lyria-3.5`), and generate MP4 clips with [Gemini Omni](/docs/video) (default: `gemini-omni-1.2-flash`):
 
 ```bash
 gemini-api music "Warm ambient synth and acoustic guitar background loop, 95 BPM" \
@@ -8750,21 +8969,21 @@ gemini-api video "A drone shot of a mountain landscape at sunrise." \
   --out ./public/video/mountain-sunrise.mp4
 ```
 
-By default, the `video` command waits for generation to finish and writes the MP4 file to disk. Pass `--async` to return an interaction ID immediately, then run `gemini-api video --resume <id> --out <path>` later. Pass `-i` to animate an existing image.
+By default, the `video` command waits for generation to finish and writes the MP4 file to disk. Pass `--async` to return an interaction ID immediately, then run `gemini-api video --resume <id> --out <path>` later. Pass `-i` to animate an existing image, or `--previous-interaction-id` to extend or edit a previous clip.
 
 ### Text generation {% id="generate" %}
 
-`gemini-api generate` streams text to `stdout`:
+`gemini-api generate` streams text to `stdout` using `gemini-4-hydrogen` by default:
 
 ```bash
 gemini-api generate "Write a one-paragraph welcome message for new users of a note-taking app."
 ```
 
-Add `--stdin` to pipe text into the prompt. Pass `--previous-interaction-id` to continue an earlier interaction.
+Add `--stdin` to pipe plain text into the prompt (without `--stdin`, piped stdin is parsed as a JSON `--body`). Pass `-i` to attach files, `--system` for a system instruction, or `--previous-interaction-id` to continue an earlier interaction.
 
 ### Document analysis and transcription {% id="analyze" %}
 
-`analyze` answers questions about PDFs, spreadsheets, screenshots, audio and video files, and public YouTube URLs. `transcribe` writes a formatted transcript (`md`, `text`, `json`, or `srt`) to disk:
+`analyze` (`gemini-4-hydrogen`) answers questions about PDFs, images, audio, video, CSV and text files, Office and OpenDocument files, and public YouTube URLs. `transcribe` (`gemini-3.5-transcribe` for audio; automatically falls back to `gemini-4-hydrogen` for video) writes a formatted transcript (`md`, `text`, `json`, or `srt`) to disk:
 
 ```bash
 gemini-api analyze -i ./docs/product-brief.pdf "List the open questions and who owns each one." > open-questions.md
@@ -8772,11 +8991,13 @@ gemini-api analyze -i ./docs/product-brief.pdf "List the open questions and who 
 gemini-api transcribe -i ./fixtures/customer-call.mp4 --format srt --out ./fixtures/customer-call.srt
 ```
 
-Pass `-i` multiple times to `analyze` to compare files, such as before-and-after screenshots.
+`-i` (`--input`) accepts local paths, uploaded `files/<id>` URIs, or public YouTube URLs. Other `https://` URLs are rejected, and `transcribe` accepts local files and `files/<id>` only (not YouTube URLs). Pass `-i` multiple times to `analyze` to compare files, such as before-and-after screenshots. When passing spreadsheets or other Office documents (`.xlsx`, `.xls`, `.ods`, `.docx`, `.pptx`), include `--mime-type` explicitly if your OS lacks a matching MIME type entry.
 
-`gemini-api` sends local files inline up to 14 MB (20 MB after base64 encoding). For larger files, upload once with `files upload --wait` and reuse the returned `files/<id>` URI:
+`gemini-api` sends local files inline up to a **cumulative** ~14 MB of raw binary data per request across all `-i` inputs (20 MB request payload including base64 encoding). For larger files, upload once with `files upload --wait` and reuse the returned `files/<id>` URI:
 
 ```bash
+# In default pretty mode, stdout prints the bare files/<id> URI.
+# If GEMINI_OUTPUT_FORMAT or --agent-mode is set, append --jq '.name'.
 FILE_URI=$(gemini-api files upload ./recordings/all-hands.mp4 --wait)
 
 gemini-api analyze -i "$FILE_URI" "List action items with owners and timestamps."
@@ -8785,25 +9006,24 @@ gemini-api transcribe -i "$FILE_URI" --format json --out ./recordings/all-hands.
 
 ### Run and manage agents {% id="managed-agents" %}
 
-Your coding agent can delegate multi-step research or sandboxed tasks to [Gemini managed agents](/docs/agents), such as the [Deep Research agent](/docs/deep-research). Pass `--background --stream=false` to get an interaction ID immediately instead of holding a stream open:
+Your coding agent can delegate multi-step research or sandboxed tasks to [Gemini managed agents](/docs/agents), such as the [Deep Research agent](/docs/deep-research). On `agent run`, pass `--background` to get an interaction ID immediately instead of holding a stream open:
 
 ```bash
 # Launch a Deep Research job in the background and capture its interaction ID
 RESEARCH_ID=$(gemini-api agent run "Compare open-source vector index benchmarks and cite primary papers." \
   --agent deep-research-preview-04-2026 \
   --background \
-  --stream=false \
   --jq '.id')
 
 # Check status or fetch the finished result while continuing other work
 gemini-api agent status "$RESEARCH_ID" -o json
 ```
 
-Run `gemini-api agent cancel <id>` to stop a running job. You can also launch the [Antigravity agent](/docs/antigravity-agent) in a remote sandbox with `agent run`, or manage [custom agents](/docs/custom-agents) with `agent create`, `list`, `get`, and `delete`. See [Environments](/docs/agent-environment) to configure agent sandboxes.
+Run `gemini-api agent cancel <id>` to stop a running job. You can also launch the [Antigravity agent](/docs/antigravity-agent) in a remote sandbox with `agent run` (passing `--body '{"environment":"remote"}'`), inspect or transfer sandbox workspace files with `gemini-api environments files` (`list`, `upload`, `download`), or manage [custom agents](/docs/custom-agents) with `agent create`, `list`, `get`, and `delete`. To connect your own sandbox runtime, create an environment with `gemini-api environments create --mode self_hosted` and run `gemini-api environments connect` (see [Self-hosted environments](/docs/agent-environment#self-hosted-environments)).
 
 ## Custom request bodies {% id="custom-bodies" %}
 
-For options without dedicated flags, pass a raw [Interactions API](/docs/interactions-overview) JSON payload with `--body` (inline or as `@file.json`). Pass `--body` to set `response_format` schemas, function-calling tools, `generation_config`, or `"store": false`. Run `gemini-api <command> --schema` first to check valid fields:
+For options without dedicated flags on `generate`, `image`, `music`, `video`, `agent run`, and resource create or update commands, pass a raw [Interactions API](/docs/interactions-overview) JSON payload with `--body` (inline, as `@file.json`, or `@-` from stdin). Use `--body` to set `response_format` schemas, function-calling tools, `generation_config`, or `"store": false`. Task commands (`tts`, `analyze`, `transcribe`) do not accept `--body` or `--schema`, so use `gemini-api generate` or `gemini-api agent run` when you need full request control (file upload commands `files upload` and `environments files upload` also use dedicated flags instead of `--body`). Run `gemini-api <command> --schema` and redirect to a file or pipe to `jq` to inspect valid fields:
 
 ```bash
 # Inspect the JSON Schema for the request body
@@ -8828,6 +9048,10 @@ cat logs.txt | gemini-api generate "Extract every error message from these logs.
 
 `--body` merges with command flags. If both set the same key, the command fails with exit code `2` so conflicting inputs fail fast.
 
+{% callout type="warning" %}
+`--body` validates duplicate and unknown **top-level** keys, but it silently drops unknown **nested** keys (for example, a misspelled field inside `generation_config`) without returning an error. Always verify custom payloads with `--dry-run -o json` and confirm every nested field appears in the request preview.
+{% /callout %}
+
 ## Exit codes {% id="exit-codes" %}
 
 Every command returns a typed exit code so scripts and agents can handle failures without parsing error text. For example, `3` signals an authentication problem and `2` signals invalid command syntax:
@@ -8835,17 +9059,19 @@ Every command returns a typed exit code so scripts and agents can handle failure
 | Code | Meaning |
 | :--- | :--- |
 | `0` | The command succeeded. |
-| `1` | Runtime or API error, such as a network failure, rate limit, or failed background job. |
-| `2` | Usage or validation error, such as an unknown flag, missing input, or duplicate `--body` key. |
-| `3` | Authentication or authorization failure, such as a missing or invalid API key or token. |
+| `1` | Runtime or API error, such as a network failure, rate limit (`429`), not found (`404`), server error (`5xx`), disabled service or billing, or an interaction ending in `failed` or `cancelled`. |
+| `2` | Usage or validation error, such as an unknown flag, missing input, duplicate `--body` key, or request validation failure (typically HTTP `400` or `422`). |
+| `3` | Authentication or authorization failure, such as a missing or invalid API key or token (typically HTTP `401` or `403`, or `400` on a rejected API key). |
 
 Run `gemini-api --help-global` to list global flags shared by every command (authentication, output, network, and diagnostics).
 
 ## Limitations {% id="limitations" %}
 
-- Streaming commands (`generate` and `agent run`) require `--stream=false` when combined with `-o json` or `--jq` to return a single JSON response object.
-- Inline `-i` file inputs cap at 14 MB of raw file data (20 MB request payload including base64 encoding). Upload large files with `gemini-api files upload`. The Files API deletes uploaded files after 48 hours.
-- `gemini-api` supports standard HTTP requests, SSE streaming, and async polling, not bidirectional WebSockets. For real-time voice and video streaming, use the [Live API](/docs/live-api) with the [Google GenAI SDKs](/docs/libraries).
+- **API version default:** Unlike the latest Google GenAI SDKs (which default to `v1`), `gemini-api` defaults to **`v1beta`** so preview endpoints (such as TTS, transcription, webhooks, and managed agents) work out of the box. Override it with `--api-version` or `GEMINI_API_VERSION` (see [API versions](/api-reference/api-versions)).
+- **Streaming and `--jq`:** Pass `--stream=false` with `-o json` on `generate` and `agent run` to return a single JSON response object instead of NDJSON SSE events. When combining `--jq` with `-o` or `GEMINI_OUTPUT_FORMAT`, include `--stream=false` as well so the filter runs against the complete response.
+- **Inline file size and URL inputs:** Inline `-i` inputs share a **cumulative** cap of ~14 MB raw binary data per request (20 MB payload including base64 encoding). `-i` accepts local paths, `files/<id>`, and public YouTube URLs (not arbitrary `https://` URLs; `transcribe` does not accept YouTube URLs). Upload larger files with `gemini-api files upload` (up to 2 GB per file, 50 MB for PDFs; deleted after 48 hours).
+- **Flag syntax notes:** `-o` is always `--output-format` (`--out` has no short flag). Array-typed flags (such as `files register --uris`, `webhooks create --subscribed-events`, and `voices list` filters) take a single JSON array string (`'["a","b"]'`), not repeated flags.
+- **No bidirectional streaming:** `gemini-api` supports standard HTTP requests, SSE streaming, and async polling, not bidirectional WebSockets or WebRTC. For real-time voice, video, or interactive worlds, use the [Live API](/docs/live-api) or [Genie 4](/docs/genie) with the [Google GenAI SDKs](/docs/libraries).
 
 ## What's next {% id="whats-next" %}
 
@@ -8874,7 +9100,7 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All four 
 {% section class="model-specs" %}
 
 *   *Model ID* **`gemini-4-carbon`**
-*   *Price (1M)* **$2.00 / $10.00 (intro thru Nov 30)**
+*   *Price (1M)* **$4.00 / $20.00**
 *   *Speed* **Deliberate**
 *   *Context* **1M unified tokens**
 *   *Max output* **64K default / 1M [long decode](/docs/long-decode)**
@@ -9190,7 +9416,7 @@ Every Gemini model below accepts text, images, audio, video, and PDFs. All four 
 {% section class="model-specs" %}
 
 *   *Model ID* **`gemini-4-carbon`**
-*   *Price (1M)* **$2.00 / $10.00 (intro thru Nov 30)**
+*   *Price (1M)* **$4.00 / $20.00**
 *   *Speed* **Deliberate**
 *   *Context* **1M unified tokens**
 *   *Max output* **64K stream / 1M [long decode](/docs/long-decode)**
@@ -16186,14 +16412,13 @@ Gemini 4 Carbon, Neon, and Hydrogen share a 1M unified context window, [long dec
 
 | Model | Speed | Thinking levels | Price per 1M tokens (input / output) |
 | :---- | :---- | :---- | :---- |
-| [`gemini-4-carbon`](/docs/models/gemini-4-carbon) | Deliberate | `low`, `medium` (default), `high` | $2.00 / $10.00 (promo thru Nov 30) |
+| [`gemini-4-carbon`](/docs/models/gemini-4-carbon) | Deliberate | `low`, `medium` (default), `high` | $4.00 / $20.00 |
 | [`gemini-4-neon`](/docs/models/gemini-4-neon) | Moderate | `low`, `medium`, `high` (default), `xhigh` | $3.00 / $15.00 |
 | [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen) | Fast | `low`, `medium`, `high` (default), `xhigh` | $1.50 / $7.50 |
 | [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite) | Fastest | `minimal` (default), `low`, `medium`, `high` | $0.30 / $2.50 |
 
 A few details the table leaves out:
 
-* **Promotional pricing:** Carbon is at a promotional price of $2.00 input and $10.00 output per 1M tokens through November 30, 2026. From December 1, 2026, Carbon is $4.00 input and $20.00 output per 1M tokens. Neon has no promotional price.
 * **AI Studio and API access:** Hydrogen and Flash-Lite are available on the free and paid API tiers, and free on all plans in Google AI Studio. Neon and Carbon require the paid API tier. In Google AI Studio, you can also access Neon on AI Pro or Ultra and Carbon on AI Ultra (see [Google AI plans](/docs/google-ai-plans)).
 * **Context and output:** Flash-Lite has a 1M-token input window and a separate 64K output limit, rather than the unified 1M window.
 
@@ -22035,15 +22260,13 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
     client = genai.Client()
     text = "Hey, are you down to grab some pizza later? I'm starving!"
 
-    response = client.models.generate_content(
+    interaction = client.interactions.create(
         model="gemini-3.1-flash-lite",
-        config={
-            "system_instruction": "Only output the translated text"
-        },
-        contents=f"Translate the following text to German: {text}"
+        system_instruction="Only output the translated text",
+        input=f"Translate the following text to German: {text}"
     )
 
-    print(response.text)
+    print(interaction.output_text)
     ```
 
 * **Transcription**: Process recordings, voice notes, or any audio content
@@ -22060,12 +22283,19 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
 
     prompt = 'Generate a transcript of the audio.'
 
-    response = client.models.generate_content(
-      model="gemini-3.1-flash-lite",
-      contents=[prompt, uploaded_file]
+    interaction = client.interactions.create(
+        model="gemini-3.1-flash-lite",
+        input=[
+            {"type": "text", "text": prompt},
+            {
+                "type": "audio",
+                "uri": uploaded_file.uri,
+                "mime_type": uploaded_file.mime_type
+            }
+        ]
     )
 
-    print(response.text)
+    print(interaction.output_text)
     ```
 
 * **Lightweight agentic tasks and data extraction**: Entity extraction,
@@ -22088,16 +22318,17 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
         sentiment_score: int = Field(description="1 to 5 (1=worst, 5=best)")
         is_return_risk: bool = Field(description="True if the user mentions returning the item")
 
-    response = client.models.generate_content(
+    interaction = client.interactions.create(
         model="gemini-3.1-flash-lite",
-        contents=[prompt, input_text],
-        config={
-            "response_mime_type": "application/json",
-            "response_json_schema": ReviewAnalysis.model_json_schema(),
+        input=f"{prompt}\n\n{input_text}",
+        response_format={
+            "type": "text",
+            "mime_type": "application/json",
+            "schema": ReviewAnalysis.model_json_schema()
         },
     )
 
-    print(response.text)
+    print(interaction.output_text)
     ```
 
 * **Document processing and summarization**: Parse PDFs and return concise
@@ -22106,7 +22337,7 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
 
     ```python
     from google import genai
-    from google.genai import types
+    import base64
     import httpx
 
     client = genai.Client()
@@ -22115,18 +22346,19 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
     doc_data = httpx.get(doc_url).content
 
     prompt = "Summarize this document"
-    response = client.models.generate_content(
+    interaction = client.interactions.create(
         model="gemini-3.1-flash-lite",
-        contents=[
-            types.Part.from_bytes(
-                data=doc_data,
-                mime_type='application/pdf',
-            ),
-            prompt
+        input=[
+            {
+                "type": "document",
+                "data": base64.b64encode(doc_data).decode("utf-8"),
+                "mime_type": "application/pdf"
+            },
+            {"type": "text", "text": prompt}
         ]
     )
 
-    print(response.text)
+    print(interaction.output_text)
     ```
 
 * **Model routing**: Use a low-latency and low-cost model as a classifier that
@@ -22175,17 +22407,18 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
       "required": ["reasoning", "model_choice"]
     }
 
-    response = client.models.generate_content(
+    interaction = client.interactions.create(
         model="gemini-3.1-flash-lite",
-        contents=user_input,
-        config={
-            "system_instruction": CLASSIFIER_SYSTEM_PROMPT,
-            "response_mime_type": "application/json",
-            "response_json_schema": response_schema
+        system_instruction=CLASSIFIER_SYSTEM_PROMPT,
+        input=user_input,
+        response_format={
+            "type": "text",
+            "mime_type": "application/json",
+            "schema": response_schema
         },
     )
 
-    print(response.text)
+    print(interaction.output_text)
     ```
 
 * **Thinking**: For better accuracy for tasks that benefit from step-by-step
@@ -22194,19 +22427,18 @@ scale. Here are some use cases best suited for Gemini 3.1 Flash-Lite:
 
     ```python
     from google import genai
-    from google.genai import types
 
     client = genai.Client()
 
-    response = client.models.generate_content(
+    interaction = client.interactions.create(
         model="gemini-3.1-flash-lite",
-        contents="How does AI work?",
-        config=types.GenerateContentConfig(
-            thinking_config=types.ThinkingConfig(thinking_level="high")
-        ),
+        input="How does AI work?",
+        generation_config={
+            "thinking_level": "high"
+        },
     )
 
-    print(response.text)
+    print(interaction.output_text)
     ```
 
 # Gemini 3.1 Flash-Lite preview
@@ -40440,11 +40672,13 @@ Keep the following rules and constraints in mind when extending videos:
 
 *   **Use URI delivery for large videos:** For videos larger than 4MB (>720p
     when available), use `delivery="uri"` in `response_format` to avoid payload
-    size limits.
-*   **Optimized performance:** Set `background=false`, `store=false`, and
-    `stream=false` for faster, synchronous unary generation. Note that setting
-    `store=false` means the generated video won't be editable in subsequent
-    turns using the `previous_interaction_id`.
+    size limits. Service-hosted URI delivery requires `store=true` (unless
+    writing to a user-owned `gcs_uri`).
+*   **Optimized performance:** Set `background=false`, `store=false` (when not
+    using service-hosted `delivery="uri"`), and `stream=false` for faster,
+    synchronous unary generation. Note that setting `store=false` means the
+    generated video won't be editable in subsequent turns using the
+    `previous_interaction_id`.
 *   **Prompt precision:** See [prompt guidance](/docs/omni#prompt-guide) section for
     details.
 
@@ -68288,6 +68522,10 @@ reduces latency and bandwidth.
 {% callout type="note" %}
 The Files API is available at no cost in all regions where the Gemini API
 is available. Uploaded files are stored for 48 hours.
+
+When you upload a file with the Files API, it is initially in a
+`PROCESSING` state. Wait until the file state changes to `ACTIVE` before you
+reference it in a model request.
 {% /callout %}
 
 ### Large documents from URLs {% id="large-pdfs-urls" %}
@@ -68300,6 +68538,7 @@ Use the Files API to upload and process large documents from URLs:
 from google import genai
 import io
 import httpx
+import time
 
 client = genai.Client()
 
@@ -68312,6 +68551,14 @@ sample_doc = client.files.upload(
   config=dict(
     mime_type='application/pdf')
 )
+
+while sample_doc.state.name == "PROCESSING":
+    print("Processing document...")
+    time.sleep(5)
+    sample_doc = client.files.get(name=sample_doc.name)
+
+if sample_doc.state.name != "ACTIVE":
+    raise Exception(f"File processing failed: {sample_doc.state.name}")
 
 prompt = "Summarize this document"
 
@@ -68347,15 +68594,14 @@ async function main() {
 
     let getFile = await ai.files.get({ name: file.name || "" });
     while (getFile.state === 'PROCESSING') {
-        getFile = await ai.files.get({ name: file.name || "" });
         console.log(`current file status: ${getFile.state}`);
         console.log('File is still processing, retrying in 5 seconds');
-
         await new Promise((resolve) => {
             setTimeout(resolve, 5000);
         });
+        getFile = await ai.files.get({ name: file.name || "" });
     }
-    if (file.state === 'FAILED') {
+    if (getFile.state === 'FAILED') {
         throw new Error('File processing failed.');
     }
 
@@ -68387,6 +68633,7 @@ import com.google.genai.gaos.models.interactions.Model;
 import com.google.genai.gaos.models.interactions.TextContent;
 import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 import com.google.genai.types.File;
+import com.google.genai.types.FileState;
 import com.google.genai.types.UploadFileConfig;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -68405,6 +68652,17 @@ byte[] pdfBytes = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray
 File sampleDoc =
     client.files.upload(
         pdfBytes, UploadFileConfig.builder().mimeType("application/pdf").build());
+
+while (sampleDoc.state().isPresent()
+    && sampleDoc.state().get().knownEnum() == FileState.Known.PROCESSING) {
+  System.out.println("Processing document...");
+  Thread.sleep(5000);
+  sampleDoc = client.files.get(sampleDoc.name().get(), null);
+}
+if (sampleDoc.state().isPresent()
+    && sampleDoc.state().get().knownEnum() != FileState.Known.ACTIVE) {
+  throw new RuntimeException("File processing failed: " + sampleDoc.state().get());
+}
 
 String prompt = "Summarize this document";
 
@@ -68439,6 +68697,7 @@ import (
     "io"
     "log"
     "net/http"
+    "time"
 
     "google.golang.org/genai"
     "google.golang.org/genai/interactions/models/interactions"
@@ -68468,6 +68727,18 @@ func main() {
     })
     if err != nil {
         log.Fatal(err)
+    }
+
+    for sampleDoc.State == genai.FileStateProcessing {
+        fmt.Println("Processing document...")
+        time.Sleep(5 * time.Second)
+        sampleDoc, err = client.Files.Get(ctx, sampleDoc.Name, nil)
+        if err != nil {
+            log.Fatal(err)
+        }
+    }
+    if sampleDoc.State != genai.FileStateActive {
+        log.Fatalf("File processing failed: %v", sampleDoc.State)
     }
 
     prompt := "Summarize this document"
@@ -68576,6 +68847,7 @@ gemini-api analyze -i "$FILE" "Summarize this document"
 ```python
 from google import genai
 import pathlib
+import time
 
 client = genai.Client()
 
@@ -68583,6 +68855,14 @@ file_path = pathlib.Path('large_file.pdf')
 sample_file = client.files.upload(
     file=file_path,
 )
+
+while sample_file.state.name == "PROCESSING":
+    print("Processing document...")
+    time.sleep(5)
+    sample_file = client.files.get(name=sample_file.name)
+
+if sample_file.state.name != "ACTIVE":
+    raise Exception(f"File processing failed: {sample_file.state.name}")
 
 interaction = client.interactions.create(
     model="gemini-4-hydrogen",
@@ -68610,15 +68890,14 @@ async function main() {
 
     let getFile = await ai.files.get({ name: file.name || "" });
     while (getFile.state === 'PROCESSING') {
-        getFile = await ai.files.get({ name: file.name || "" });
         console.log(`current file status: ${getFile.state}`);
         console.log('File is still processing, retrying in 5 seconds');
-
         await new Promise((resolve) => {
             setTimeout(resolve, 5000);
         });
+        getFile = await ai.files.get({ name: file.name || "" });
     }
-    if (file.state === 'FAILED') {
+    if (getFile.state === 'FAILED') {
         throw new Error('File processing failed.');
     }
 
@@ -68650,6 +68929,7 @@ import com.google.genai.gaos.models.interactions.Model;
 import com.google.genai.gaos.models.interactions.TextContent;
 import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 import com.google.genai.types.File;
+import com.google.genai.types.FileState;
 import com.google.genai.types.UploadFileConfig;
 import java.util.Arrays;
 import java.util.List;
@@ -68660,6 +68940,17 @@ File sampleFile =
     client.files.upload(
         new java.io.File("large_file.pdf"),
         UploadFileConfig.builder().mimeType("application/pdf").build());
+
+while (sampleFile.state().isPresent()
+    && sampleFile.state().get().knownEnum() == FileState.Known.PROCESSING) {
+  System.out.println("Processing document...");
+  Thread.sleep(5000);
+  sampleFile = client.files.get(sampleFile.name().get(), null);
+}
+if (sampleFile.state().isPresent()
+    && sampleFile.state().get().knownEnum() != FileState.Known.ACTIVE) {
+  throw new RuntimeException("File processing failed: " + sampleFile.state().get());
+}
 
 Content docContent =
     DocumentContent.builder()
@@ -68689,6 +68980,7 @@ import (
     "context"
     "fmt"
     "log"
+    "time"
 
     "google.golang.org/genai"
     "google.golang.org/genai/interactions/models/interactions"
@@ -68707,6 +68999,18 @@ func main() {
     })
     if err != nil {
         log.Fatal(err)
+    }
+
+    for sampleFile.State == genai.FileStateProcessing {
+        fmt.Println("Processing document...")
+        time.Sleep(5 * time.Second)
+        sampleFile, err = client.Files.Get(ctx, sampleFile.Name, nil)
+        if err != nil {
+            log.Fatal(err)
+        }
+    }
+    if sampleFile.State != genai.FileStateActive {
+        log.Fatalf("File processing failed: %v", sampleFile.State)
     }
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
@@ -68956,15 +69260,14 @@ async function uploadRemotePDF(url = '', displayName = '') {
 
     let getFile = await ai.files.get({ name: file.name || "" });
     while (getFile.state === 'PROCESSING') {
-        getFile = await ai.files.get({ name: file.name || "" });
         console.log(`current file status: ${getFile.state}`);
         console.log('File is still processing, retrying in 5 seconds');
-
         await new Promise((resolve) => {
             setTimeout(resolve, 5000);
         });
+        getFile = await ai.files.get({ name: file.name || "" });
     }
-    if (file.state === 'FAILED') {
+    if (getFile.state === 'FAILED') {
         throw new Error('File processing failed.');
     }
 
@@ -70260,6 +70563,10 @@ reduces latency and bandwidth.
 {% callout type="note" %}
 The Files API is available at no cost in all regions where the Gemini API
 is available. Uploaded files are stored for 48 hours.
+
+When you upload a file with the Files API, it is initially in a
+`PROCESSING` state. Wait until the file state changes to `ACTIVE` before you
+reference it in a model request.
 {% /callout %}
 
 ### Large documents from URLs {% id="large-pdfs-urls" %}
@@ -70273,6 +70580,7 @@ from google import genai
 from google.genai import types
 import io
 import httpx
+import time
 
 client = genai.Client()
 
@@ -70286,6 +70594,14 @@ sample_doc = client.files.upload(
     file=doc_io,
     config=dict(mime_type='application/pdf'),
 )
+
+while sample_doc.state.name == "PROCESSING":
+    print("Processing document...")
+    time.sleep(5)
+    sample_doc = client.files.get(name=sample_doc.name)
+
+if sample_doc.state.name != "ACTIVE":
+    raise Exception(f"File processing failed: {sample_doc.state.name}")
 
 prompt = "Summarize this document"
 
@@ -70317,15 +70633,14 @@ async function main() {
     });
 
     // Wait for the file to be processed.
-    let getFile = await ai.files.get({ name: file.name });
+    let getFile = await ai.files.get({ name: file.name || "" });
     while (getFile.state === 'PROCESSING') {
-        getFile = await ai.files.get({ name: file.name });
         console.log(`current file status: ${getFile.state}`);
         console.log('File is still processing, retrying in 5 seconds');
-
         await new Promise((resolve) => {
             setTimeout(resolve, 5000);
         });
+        getFile = await ai.files.get({ name: file.name || "" });
     }
     if (getFile.state === 'FAILED') {
         throw new Error('File processing failed.');
@@ -70361,8 +70676,10 @@ import (
     "context"
     "fmt"
     "io"
+    "log"
     "net/http"
     "os"
+    "time"
     "google.golang.org/genai"
 )
 
@@ -70387,6 +70704,15 @@ func main() {
 
     uploadConfig := &genai.UploadFileConfig{MIMEType: "application/pdf"}
     uploadedFile, _ := client.Files.UploadFromPath(ctx, localPdfPath, uploadConfig)
+
+    for uploadedFile.State == genai.FileStateProcessing {
+      fmt.Println("Processing document...")
+      time.Sleep(5 * time.Second)
+      uploadedFile, _ = client.Files.Get(ctx, uploadedFile.Name, nil)
+    }
+    if uploadedFile.State != genai.FileStateActive {
+      log.Fatalf("File processing failed: %v", uploadedFile.State)
+    }
 
     promptParts := []*genai.Part{
         genai.NewPartFromURI(uploadedFile.URI, uploadedFile.MIMEType),
@@ -87753,20 +88079,166 @@ guide](/docs/files#prompt-guide).
 
 ## Long context optimizations {% id="long-context-optimizations" %}
 
-The primary optimization when working with long context and the Gemini
-models is to use [context
-caching](/docs/caching). Beyond the previous
-impossibility of processing lots of tokens in a single request, the other main
-constraint was the cost. If you have a "chat with your data" app where a user
-uploads 10 PDFs, a video, and some work documents, you would historically have
-to work with a more complex retrieval augmented generation (RAG) tool /
-framework in order to process these requests and pay a significant amount for
-tokens moved into the context window. Now, you can cache the files the user
-uploads and pay to store them on a per hour basis. The input / output cost per
-request with Gemini Flash for example is ~4x less than the standard
-input / output cost, so if
-the user chats with their data enough, it becomes a huge cost saving for you as
-the developer.
+The primary optimization for long-context workloads is
+[context caching](/docs/caching). When an application repeatedly queries large
+PDFs, codebases, or videos, resending those tokens on every turn raises input
+costs.
+
+On Gemini 4 models, [implicit caching](/docs/caching#implicit-caching) activates
+once a shared prompt prefix reaches 4,096 tokens. Matching prefixes receive a
+95% input token discount with no storage fees and no cache lifecycle code.
+Upload reusable files once with the [Files API](/docs/files), place them before
+your variable query text, and keep their order fixed across turns. For more
+guidance on caching uploaded media, see
+[Files API and multimodal context](/docs/caching#files-api).
+
+The following example uploads two PDFs once and places them in a fixed order
+before each question. Check `usage.total_cached_tokens` on the second call to
+verify the cache hit:
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+
+client = genai.Client()
+
+# Upload reusable files once with the Files API.
+manual = client.files.upload(file="manual.pdf")
+appendix = client.files.upload(file="appendix.pdf")
+
+# Keep the system instruction and file order fixed across turns.
+system_instruction = "Answer questions concisely using only the uploaded documents."
+shared_files = [
+    {"type": "document", "uri": manual.uri, "mime_type": manual.mime_type},
+    {"type": "document", "uri": appendix.uri, "mime_type": appendix.mime_type},
+]
+
+for question in [
+    "Summarize the refund policy.",
+    "List the regional SLA terms in the appendix.",
+]:
+    interaction = client.interactions.create(
+        model="gemini-4-neon",
+        system_instruction=system_instruction,
+        input=[*shared_files, {"type": "text", "text": question}],
+    )
+    print("Answer:", interaction.output_text)
+    print("Cached tokens:", interaction.usage.total_cached_tokens or 0)
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+async function main() {
+  // Upload reusable files once with the Files API.
+  const manual = await ai.files.upload({
+    file: "manual.pdf",
+    config: { mimeType: "application/pdf" },
+  });
+  const appendix = await ai.files.upload({
+    file: "appendix.pdf",
+    config: { mimeType: "application/pdf" },
+  });
+
+  // Keep the system instruction and file order fixed across turns.
+  const systemInstruction =
+    "Answer questions concisely using only the uploaded documents.";
+  const sharedFiles = [
+    { type: "document", uri: manual.uri, mime_type: manual.mimeType },
+    { type: "document", uri: appendix.uri, mime_type: appendix.mimeType },
+  ];
+
+  const questions = [
+    "Summarize the refund policy.",
+    "List the regional SLA terms in the appendix.",
+  ];
+
+  for (const question of questions) {
+    const interaction = await ai.interactions.create({
+      model: "gemini-4-neon",
+      system_instruction: systemInstruction,
+      input: [...sharedFiles, { type: "text", text: question }],
+    });
+    console.log("Answer:", interaction.output_text);
+    console.log("Cached tokens:", interaction.usage?.total_cached_tokens ?? 0);
+  }
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+upload_pdf() {
+  local path="$1"
+  local num_bytes
+  num_bytes=$(wc -c < "$path" | tr -d ' ')
+
+  local upload_url
+  upload_url=$(jq -n --arg name "$path" '{file: {display_name: $name}}' \
+    | curl -s -D - -o /dev/null -X POST "https://generativelanguage.googleapis.com/upload/v1beta/files" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "X-Goog-Upload-Protocol: resumable" \
+        -H "X-Goog-Upload-Command: start" \
+        -H "X-Goog-Upload-Header-Content-Length: $num_bytes" \
+        -H "X-Goog-Upload-Header-Content-Type: application/pdf" \
+        -H "Content-Type: application/json" \
+        -d @- \
+    | grep -i '^x-goog-upload-url:' | awk '{print $2}' | tr -d '\r')
+
+  curl -s -X POST "$upload_url" \
+    -H "Content-Length: $num_bytes" \
+    -H "X-Goog-Upload-Offset: 0" \
+    -H "X-Goog-Upload-Command: upload, finalize" \
+    --data-binary "@$path" | jq -r '.file.uri'
+}
+
+# Upload reusable files once with the Files API.
+MANUAL_URI=$(upload_pdf "manual.pdf")
+APPENDIX_URI=$(upload_pdf "appendix.pdf")
+SYSTEM_INSTRUCTION="Answer questions concisely using only the uploaded documents."
+
+# Keep the system instruction and file order fixed before each variable query.
+for QUESTION in \
+  "Summarize the refund policy." \
+  "List the regional SLA terms in the appendix."
+do
+  jq -n \
+    --arg sys "$SYSTEM_INSTRUCTION" \
+    --arg manual "$MANUAL_URI" \
+    --arg appendix "$APPENDIX_URI" \
+    --arg q "$QUESTION" \
+    '{
+      model: "gemini-4-neon",
+      system_instruction: $sys,
+      input: [
+        { type: "document", uri: $manual, mime_type: "application/pdf" },
+        { type: "document", uri: $appendix, mime_type: "application/pdf" },
+        { type: "text", text: $q }
+      ]
+    }' \
+  | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+      -H "x-goog-api-key: $GEMINI_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d @- \
+  | jq '{cached_tokens: (.usage.total_cached_tokens // 0)}'
+done
+```
+
+{% /tab %}
+{% /tabs %}
+Gemini 3 and Gemini 2.5 models also support
+[explicit caching](/docs/caching?generate-content=true#explicit-caching) on
+`generateContent` if you need a custom TTL with prorated storage billing.
 
 ## Long context limitations {% id="long-context-limitations" %}
 
@@ -88673,6 +89145,10 @@ executes code, manages files, and browses the web autonomously.
 * **[Deep Research](/docs/deep-research)**: Autonomous research agent
     that plans, executes, and synthesizes multi-step research tasks for use
     cases like market analysis, due diligence, and literature reviews.
+
+To invoke and manage Gemini managed agents directly from the shell or CI
+pipelines without adding an SDK dependency, use the [Gemini API CLI](/docs/cli)
+(`gemini-api`).
 
 ## Security and best practices {% id="security-best-practices" %}
 
@@ -123497,7 +123973,7 @@ costs or boost performance. For help picking the right underlying model first, s
 
 | Feature | Standard | Flex | Priority | Batch | Caching |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pricing** | Full Price | 50% discount | 75% to 100% more than standard | 50% discount | 90% discount + Prorated token storage |
+| **Pricing** | Full Price | 50% discount | 75% to 100% more than standard | 50% discount | 95% off on Gemini 4, 90% off on Gemini 3 and 2.5 (no storage fee for implicit, prorated storage for explicit) |
 | **Latency** | Seconds to minutes | Minutes (1–15 min target) | Seconds | Up to 24 hours | Faster time-to-first-token |
 | **Reliability** | High / Medium-high | Best-effort (Sheddable) | High (Non-sheddable) | High (for throughput) | N/A |
 | **Interface** | Synchronous | Synchronous | Synchronous | Asynchronous | Saved state |
@@ -123561,21 +124037,29 @@ test suites, and high-volume image or embedding generations.
 
 ## Context caching (Input savings) {% id="caching" %}
 
-[Context caching](/docs/caching) is used when a substantial initial
-context is referenced repeatedly by shorter requests.
+[Context caching](/docs/caching) reduces input token costs when requests reuse a
+shared prompt prefix such as tools, system instructions, documents, or
+conversation history.
 
-* **Implicit caching:** Automatically enabled on Gemini 2.5 and newer models.
-The system passes on cost savings if your request hits existing caches based on
-common prompt prefixes.
+* **Implicit caching:** Enabled by default on Gemini 2.5 and newer models with
+  no setup calls or storage fees. Matching prefixes of at least 4,096 tokens on
+  Gemini 4 (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and
+  `gemini-4-hydrogen`) receive a 95% input discount. Gemini 3 (4,096-token
+  minimum) and Gemini 2.5 (2,048-token minimum) receive a 90% discount. See
+  [Prompt-prefix engineering for Gemini 4](/docs/caching#prompt-prefix-engineering)
+  for prefix ordering rules.
 
-* **Explicit Caching:** You can manually create a cache object with a specific
-Time-To-Live (TTL). Once created, you refer to the cached tokens for subsequent
-requests to avoid passing the same corpus payload repeatedly. Explicit caching
-is not supported for Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`).
+* **Explicit caching:** Available on Gemini 3 and Gemini 2.5 models on
+  `generateContent` when you need a manual cache object with a custom
+  time to live (TTL). Explicit caching is not supported on Gemini 4 models or
+  the Interactions API.
 
-* **Price:** Billed based on cache token count and storage duration (TTL).
-* **Best For:** Chatbots with extensive system instructions, repetitive analysis
-of lengthy video files, or queries against large document sets.
+* **Price:** 95% off cached input tokens on Gemini 4 and 90% off on Gemini 3 and
+  2.5. Implicit caching has no storage fees, and explicit caching on Gemini 3
+  and 2.5 adds prorated storage billing based on TTL.
+
+* **Best for:** Multi-turn agent loops, large tool libraries, static system
+  instructions, and recurring queries over long documents or videos.
 
 ## Reduce video input costs with agentic processing {% id="agentic-video-processing" %}
 
@@ -129792,100 +130276,1177 @@ Read about Gemini's other
 
 # Context caching
 Source: https://aistudio.google.com/docs/caching
-Description: Learn how to use Context Caching in the Interactions API
+Description: Reduce input token costs by up to 95% on Gemini 4 with implicit context caching and prompt-prefix engineering on the Interactions API.
 
-In a typical AI workflow, you might pass the same input tokens over and over to
-a model. The Gemini API offers implicit caching to optimize performance and
-costs.
+AI workflows often send the same tool schemas, instructions, documents, or history on every request. Implicit context caching reuses matching prompt prefixes with no setup calls or storage fees. Cached input tokens cost 95% less on Gemini 4 models and up to 90% less on Gemini 3 and 2.5 models.
 
 {% callout type="note" %}
-The **Interactions API** only supports implicit caching. Explicit caching
-(manually creating and managing cache objects) is not supported in the
-Interactions API, or for Gemini 4 models. To use explicit caching on
-supported Gemini 3 and 2.5 models, switch to the
-[generateContent API](/docs/caching?generate-content=true).
+The Interactions API and all Gemini 4 models support implicit caching only. To create explicit caches on Gemini 3 or Gemini 2.5 models, use the [GenerateContent API](/docs/caching?generate-content=true#explicit-caching).
 {% /callout %}
+
+To confirm that implicit caching is active and discounting your input tokens, check the usage metadata in the response. This example sends two consecutive requests asking different questions about the same policy manual, which exceeds Gemini 4's 4,096-token minimum. The first call populates the cache automatically. The second reuses the shared prefix and reads `usage.total_cached_tokens` to report the cache hit rate:
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+
+client = genai.Client()
+
+# Build a shared prefix above the 4,096-token minimum for Gemini 4.
+shared_manual = "\n".join(
+    f"Policy {i}: Standard SLA response time is 4 hours for tier {i % 3 + 1} "
+    "accounts. Escalate billing disputes above $5,000 to regional finance."
+    for i in range(1, 351)
+)
+
+system_instruction = "Answer policy questions concisely using only the manual."
+
+# First call populates the implicit cache.
+client.interactions.create(
+    model="gemini-4-neon",
+    system_instruction=system_instruction,
+    input=f"{shared_manual}\n\nQuestion: What is the SLA response time?",
+)
+
+# Second call reuses the identical prefix.
+second = client.interactions.create(
+    model="gemini-4-neon",
+    system_instruction=system_instruction,
+    input=f"{shared_manual}\n\nQuestion: Where do billing disputes above $5,000 go?",
+)
+
+cached = second.usage.total_cached_tokens or 0
+total_in = second.usage.total_input_tokens or 1
+print(f"Answer: {second.output_text}")
+print(f"Cached tokens: {cached} / {total_in} ({cached / total_in:.1%})")
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+// Build a shared prefix above the 4,096-token minimum for Gemini 4.
+const sharedManual = Array.from(
+  { length: 350 },
+  (_, idx) =>
+    `Policy ${idx + 1}: Standard SLA response time is 4 hours for tier ${(idx % 3) + 1} accounts. Escalate billing disputes above $5,000 to regional finance.`
+).join("\n");
+
+const systemInstruction = "Answer policy questions concisely using only the manual.";
+
+async function main() {
+  // First call populates the implicit cache.
+  await ai.interactions.create({
+    model: "gemini-4-neon",
+    system_instruction: systemInstruction,
+    input: `${sharedManual}\n\nQuestion: What is the SLA response time?`,
+  });
+
+  // Second call reuses the identical prefix.
+  const second = await ai.interactions.create({
+    model: "gemini-4-neon",
+    system_instruction: systemInstruction,
+    input: `${sharedManual}\n\nQuestion: Where do billing disputes above $5,000 go?`,
+  });
+
+  const cached = second.usage?.total_cached_tokens ?? 0;
+  const totalIn = second.usage?.total_input_tokens ?? 0;
+  const hitRate = totalIn > 0 ? ((cached / totalIn) * 100).toFixed(1) : "0.0";
+  console.log("Answer:", second.output_text);
+  console.log(`Cached tokens: ${cached} / ${totalIn} (${hitRate}%)`);
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+# Build a shared prefix above the 4,096-token minimum for Gemini 4.
+SHARED_MANUAL=$(awk 'BEGIN {
+  for (i = 1; i <= 350; i++) {
+    printf "Policy %d: Standard SLA response time is 4 hours for tier %d accounts. Escalate billing disputes above $5,000 to regional finance.\n", i, (i % 3) + 1
+  }
+}')
+SYSTEM_INSTRUCTION="Answer policy questions concisely using only the manual."
+INPUT_1="${SHARED_MANUAL}"$'\n\n''Question: What is the SLA response time?'
+INPUT_2="${SHARED_MANUAL}"$'\n\n''Question: Where do billing disputes above $5,000 go?'
+
+# First call populates the implicit cache.
+jq -n \
+  --arg sys "$SYSTEM_INSTRUCTION" \
+  --arg input "$INPUT_1" \
+  '{model: "gemini-4-neon", system_instruction: $sys, input: $input}' \
+| curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @- > /dev/null
+
+# Second call reuses the identical prefix.
+RESPONSE=$(jq -n \
+  --arg sys "$SYSTEM_INSTRUCTION" \
+  --arg input "$INPUT_2" \
+  '{model: "gemini-4-neon", system_instruction: $sys, input: $input}' \
+| curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @-)
+
+echo "$RESPONSE" | jq '{
+  cached_tokens: (.usage.total_cached_tokens // 0),
+  total_input_tokens: (.usage.total_input_tokens // 0),
+  hit_rate_pct: (if (.usage.total_input_tokens // 0) > 0 then (((.usage.total_cached_tokens // 0) / .usage.total_input_tokens) * 100 | round) else 0 end)
+}'
+```
+
+{% /tab %}
+{% /tabs %}
 
 ## Implicit caching {% id="implicit-caching" %}
 
-Implicit caching is enabled by default for all Gemini 2.5 and newer models. It is
-supported for both [stateful](/docs/text-generation#multi-turn-conversations) (using `previous_interaction_id`)
-and [stateless](/docs/text-generation#stateless-conversations) conversation modes.
-We automatically pass on cost savings if your request hits caches. You don't need to configure anything to turn it on. The following table lists the minimum input token count for each model:
+Implicit caching is enabled by default on all Gemini 2.5 and newer models. When a request matches a cached prefix above the model's token floor, the API bills those tokens at the cached input rate. You pay no storage fees and no cache-write surcharges.
 
-| Model | Min token limit |
-| :---- | :---- |
-| Gemini 4 Carbon | 4,096 |
-| Gemini 4 Argon | 4,096 |
-| Gemini 4 Neon | 4,096 |
-| Gemini 4 Hydrogen | 4,096 |
-| Gemini 3.8 Flash | 4,096 |
-| Gemini 3.6 Flash | 4,096 |
-| Gemini 3.1 Pro Preview | 4,096 |
-| Gemini 2.5 Flash | 2,048 |
-| Gemini 2.5 Pro | 2,048 |
+| Model | Minimum input tokens | Cache discount | Storage fee |
+| :--- | :--- | :--- | :--- |
+| Gemini 4 Neon (`gemini-4-neon`) | 4,096 | 95% (all tiers) | None |
+| Gemini 4 Carbon (`gemini-4-carbon`) | 4,096 | 95% (all tiers) | None |
+| Gemini 4 Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95% (all tiers) | None |
+| Gemini 4 Argon (`gemini-4-argon`) | 4,096 | 95% (all tiers) | None |
+| Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90% (all tiers) | None |
+| Gemini 3.6 Flash (`gemini-3.6-flash`) | 4,096 | 90% (all tiers) | None |
+| Gemini 3.1 Pro Preview (`gemini-3.1-pro-preview`) | 4,096 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
+| Gemini 2.5 Flash (`gemini-2.5-flash`) | 2,048 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
+| Gemini 2.5 Pro (`gemini-2.5-pro`) | 2,048 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
 
-To increase the chance of an implicit cache hit:
+Gemini 4, Gemini 3.8 Flash, and Gemini 3.6 Flash apply their full discount across Standard, Flex, Batch, and Priority tiers. On Gemini 3.1 Pro Preview, Gemini 2.5 Flash, and Gemini 2.5 Pro, the 90% discount applies to Standard and Priority tiers. On Flex and Batch tiers, those models bill cache hits at the Standard cached rate (80% off Flex and Batch input). For per-million-token rates across tiers, see [Pricing](/docs/pricing).
 
-- Try putting large and common contents at the beginning of your prompt
-- Try to send requests with similar prefix in a short amount of time
+Implicit caching is opportunistic and offers no guaranteed retention window or cost savings. Independent stateless requests that share an identical prefix (such as system instructions, tool definitions, and reference documents followed by different user messages) can share an implicit cache entry on Gemini 4 without extending a full earlier request.
 
-{% callout type="note" %}
-**Multi-turn and agent loops on Gemini 4:** Gemini caches the
-full previous request only if the new request adds at least 2,050 tokens. Model
-output, thought, and function results all count toward this total. For smaller
-additions, Gemini re-processes the last 2,050 tokens of the previous request at
-the standard input rate. Most agent turns exceed this threshold.
-{% /callout %}
+Implicit cache entries stay in memory (RAM), not on disk, and remain isolated to your project. Each entry has a best-effort time to live (TTL) of up to 24 hours, and the server evicts entries dynamically based on capacity and request routing. Because eviction is not predictable, sending priming or periodic keep-alive requests does not guarantee that a prefix stays cached. Send requests with shared prefixes close together in time.
 
-You can see the number of tokens which were cache hits in the response object's
-`usage.total_cached_tokens` (Python and JavaScript) field.
+In-memory caching works with [zero data retention (ZDR)](/docs/zdr) because cached prefixes are never stored at rest. On the Interactions API, setting `store=False` opts out of server-side conversation storage while still using implicit caching.
+
+## Prompt-prefix engineering for Gemini 4 {% id="prompt-prefix-engineering" %}
+
+Implicit caching matches your tokenized request from the first token onward. The first token that differs between two requests breaks the cache for everything after it. Knowing how Gemini 4 orders your request lets you keep static fields at the top and volatile fields at the end.
+
+### How Gemini 4 orders your prompt {% id="prompt-order" %}
+
+Gemini 4 serializes every request in a fixed four-part order from top to bottom:
+
+1. Model configuration and built-in server tools. Your `thinking_level` setting comes first. Generic structured output format instructions (when `response_format` enables JSON mode) and built-in server tools (`code_execution`, `google_search`, `url_context`, and agentic video understanding) follow next. The JSON schema itself is injected later in Step 4.
+2. Tools and function declarations, placed before `system_instruction`. Built-in tools (`file_search`, `google_maps`, `computer_use`) come first. Next come `tool_search` and all deferred tools (`defer_loading: true`, including deferred MCP server tools), sorted alphabetically by `name`. Your non-deferred custom `function` declarations follow in array order. Non-deferred MCP server tools always append after all custom `function` declarations in server and tool order, rather than interleaving at their `tools` array position.
+3. Developer `system_instruction`. Your system prompt lands after all tool declarations.
+4. Conversation history and user `input`. Earlier turns appear oldest first, including uploaded files, model thoughts, tool calls, tool results, and text. Right before the latest user turn, the server injects your `response_format` JSON schema and any grounding context (time and location). Placing them there keeps Steps 1 through 3 and earlier turns cached even when the schema changes.
+
+```none
+Request prefix (top to bottom - first change breaks everything below it)
++--------------------------------------------------------------------------+
+| 1. Model config and built-in server tools                                |
+|    - thinking_level (first item, changing it busts 100% of the cache)    |
+|    - Generic structured output format instructions (schema is in Step 4) |
+|    - Built-in server tools (code_execution, google_search, url_context)  |
++--------------------------------------------------------------------------+
+| 2. Tools and function declarations (serialized BEFORE system_instruction)|
+|    - Built-in tools (file_search, google_maps, computer_use)             |
+|    - tool_search + deferred tools (including MCP, sorted by name)        |
+|    - Non-deferred custom function declarations (your array order)        |
+|    - Non-deferred MCP server tools (appended after custom functions)     |
++--------------------------------------------------------------------------+
+| 3. system_instruction                                                    |
+|    - Static developer prompt (changing it busts turn history below)      |
++--------------------------------------------------------------------------+
+| 4. Conversation history and user input                                   |
+|    - Prior turns, oldest first (files, thoughts, tool calls/results)     |
+|    - Injected response_format JSON schema (before latest user turn)      |
+|    - Server-injected grounding context (before latest user turn)         |
+|    - Latest user message (place volatile timestamps and IDs here)        |
++--------------------------------------------------------------------------+
+```
+
+Because `tools` serialize before `system_instruction`, adding, removing, or reordering non-deferred tools invalidates both `system_instruction` and the entire conversation history. Changing `system_instruction` invalidates the conversation history below it, leaving the tool prefix intact.
+
+### What breaks your cache {% id="cache-invalidators" %}
+
+Most unexpected cache misses come from one of six avoidable request changes:
+
+| Cache-breaking pattern | What gets invalidated | How to fix it |
+| :--- | :--- | :--- |
+| Changing `thinking_level` mid-session | 100% of the prompt prefix | Keep one `thinking_level` per session or route different levels to separate workflows. |
+| Mutating or reordering non-deferred `tools` | Tools, `system_instruction`, and all turns | Keep the non-deferred `tools` array fixed and ordered, or use [tool retrieval](/docs/caching#tool-retrieval) with `defer_loading: true`. |
+| Putting timestamps, UUIDs, or session IDs in `system_instruction` | `system_instruction` and all turns | Keep `system_instruction` static and pass volatile metadata in the final user message. |
+| Reordering JSON keys or file arrays across calls | Everything from the first differing key or file onward | Sort JSON keys in a fixed order and keep uploaded files in the same order before the query. |
+| Omitting `tools`, `system_instruction`, or `generation_config` on `previous_interaction_id` follow-ups | The prompt prefix changes on every turn | Resend identical `tools`, `system_instruction`, and `generation_config` on every turn. |
+| Stripping `thought` or tool `signature` fields in stateless mode | Breaks turn replay and invalidates prefix matching | Append every model step from `interaction.steps` unchanged when `store=False`. |
+
+### Structure a cache-friendly request {% id="cache-friendly-request" %}
+
+Keep `thinking_level`, `tools`, `system_instruction`, and shared reference text identical across requests. Put volatile fields like timestamps, request IDs, and the current question in the final content block of `input`:
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from datetime import datetime, timezone
+import uuid
+from google import genai
+
+client = genai.Client()
+
+# Keep tools, system_instruction, thinking_level, and reference text static.
+tools = [
+    {
+        "type": "function",
+        "name": "lookup_order",
+        "description": "Fetch status and shipping details for a customer order.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "order_id": {"type": "string"},
+            },
+            "required": ["order_id"],
+        },
+    }
+]
+
+system_instruction = (
+    "You are a support assistant. Follow the handbook rules and call lookup_order "
+    "when a customer asks about a specific order."
+)
+
+generation_config = {"thinking_level": "high"}
+
+shared_handbook = "\n".join(
+    f"Section {i}: Return window is 30 days for standard orders in region {i % 5 + 1}. "
+    "Damaged shipments qualify for immediate replacement after order verification."
+    for i in range(1, 351)
+)
+
+
+def ask_support(user_id: str, question: str):
+    # Place volatile metadata at the end of input so the prefix stays stable.
+    volatile_turn = (
+        f"Request ID: {uuid.uuid4()}\n"
+        f"Timestamp: {datetime.now(timezone.utc).isoformat()}\n"
+        f"User ID: {user_id}\n"
+        f"Question: {question}"
+    )
+    return client.interactions.create(
+        model="gemini-4-neon",
+        tools=tools,
+        system_instruction=system_instruction,
+        generation_config=generation_config,
+        input=[
+            {"type": "text", "text": shared_handbook},
+            {"type": "text", "text": volatile_turn},
+        ],
+    )
+
+
+ask_support("user_101", "What is the standard return window?")
+second = ask_support("user_202", "Do damaged shipments get replaced?")
+
+print("Second call cached tokens:", second.usage.total_cached_tokens or 0)
+print("Second call answer:", second.output_text)
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import crypto from "node:crypto";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+// Keep tools, system_instruction, thinking_level, and reference text static.
+const tools = [
+  {
+    type: "function",
+    name: "lookup_order",
+    description: "Fetch status and shipping details for a customer order.",
+    parameters: {
+      type: "object",
+      properties: {
+        order_id: { type: "string" },
+      },
+      required: ["order_id"],
+    },
+  },
+];
+
+const systemInstruction =
+  "You are a support assistant. Follow the handbook rules and call lookup_order when a customer asks about a specific order.";
+
+const generationConfig = { thinking_level: "high" };
+
+const sharedHandbook = Array.from(
+  { length: 350 },
+  (_, idx) =>
+    `Section ${idx + 1}: Return window is 30 days for standard orders in region ${(idx % 5) + 1}. Damaged shipments qualify for immediate replacement after order verification.`
+).join("\n");
+
+async function askSupport(userId, question) {
+  // Place volatile metadata at the end of input so the prefix stays stable.
+  const volatileTurn = [
+    `Request ID: ${crypto.randomUUID()}`,
+    `Timestamp: ${new Date().toISOString()}`,
+    `User ID: ${userId}`,
+    `Question: ${question}`,
+  ].join("\n");
+
+  return ai.interactions.create({
+    model: "gemini-4-neon",
+    tools,
+    system_instruction: systemInstruction,
+    generation_config: generationConfig,
+    input: [
+      { type: "text", text: sharedHandbook },
+      { type: "text", text: volatileTurn },
+    ],
+  });
+}
+
+async function main() {
+  await askSupport("user_101", "What is the standard return window?");
+  const second = await askSupport("user_202", "Do damaged shipments get replaced?");
+
+  console.log("Second call cached tokens:", second.usage?.total_cached_tokens ?? 0);
+  console.log("Second call answer:", second.output_text);
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+SHARED_HANDBOOK=$(awk 'BEGIN {
+  for (i = 1; i <= 350; i++) {
+    printf "Section %d: Return window is 30 days for standard orders in region %d. Damaged shipments qualify for immediate replacement after order verification.\n", i, (i % 5) + 1
+  }
+}')
+
+send_request() {
+  local user_id="$1"
+  local question="$2"
+  local ts
+  ts=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+  local volatile_turn
+  volatile_turn=$(printf "Timestamp: %s\nUser ID: %s\nQuestion: %s" "$ts" "$user_id" "$question")
+
+  jq -n \
+    --arg handbook "$SHARED_HANDBOOK" \
+    --arg turn "$volatile_turn" \
+    '{
+      model: "gemini-4-neon",
+      tools: [{
+        type: "function",
+        name: "lookup_order",
+        description: "Fetch status and shipping details for a customer order.",
+        parameters: {
+          type: "object",
+          properties: { order_id: { type: "string" } },
+          required: ["order_id"]
+        }
+      }],
+      system_instruction: "You are a support assistant. Follow the handbook rules and call lookup_order when a customer asks about a specific order.",
+      generation_config: { thinking_level: "high" },
+      input: [
+        { type: "text", text: $handbook },
+        { type: "text", text: $turn }
+      ]
+    }' \
+  | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+      -H "x-goog-api-key: $GEMINI_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d @-
+}
+
+send_request "user_101" "What is the standard return window?" > /dev/null
+SECOND=$(send_request "user_202" "Do damaged shipments get replaced?")
+echo "$SECOND" | jq '{cached_tokens: (.usage.total_cached_tokens // 0), total_input_tokens: .usage.total_input_tokens}'
+```
+
+{% /tab %}
+{% /tabs %}
+
+## Multi-turn and agent loops {% id="multi-turn-agent-loops" %}
+
+Long conversations and multi-step agents benefit most from implicit caching because each turn appends to the prior history. Multi-turn cache hit rates depend on how many tokens each follow-up adds and how stateful requests handle parameters.
+
+### How Gemini 4 caches follow-up turns {% id="multi-turn-delta-rule" %}
+
+On Gemini 4, every request recomputes a trailing 2,050-token window at the standard input rate. Gemini caches the full previous request only when the new turn adds at least 2,050 tokens. Model output, thinking tokens, tool calls, tool results, and the new user message all count toward that 2,050-token threshold.
+
+When a turn adds fewer than 2,050 tokens, cache lookup snaps back. Gemini reprocesses the last 2,050 tokens of the previous turn at the standard input rate. Most agent turns exceed 2,050 tokens through thinking and tool results, so the full prior turn stays cached.
+
+| Scenario | Turn 1 total prefix | Tokens added before turn 2 | Turn 2 cached tokens | Turn 2 billed at standard rate |
+| :--- | :--- | :--- | :--- | :--- |
+| Short chat follow-up | 10,000 | 400 (short reply and user question) | 7,950 | 2,450 (last 2,050 of turn 1 plus 400 new) |
+| Agent tool-use turn | 10,000 | 3,200 (thoughts, tool call, and tool result) | 10,000 | 3,200 (all 10,000 of turn 1 cached) |
+
+### Stateful vs. stateless conversations {% id="stateful-vs-stateless" %}
+
+Implicit caching works in both [stateful](/docs/text-generation#multi-turn-conversations) (`previous_interaction_id`) and [stateless](/docs/text-generation#stateless-conversations) (`store=False`) modes. Use `previous_interaction_id` when server-side storage fits your privacy requirements, because server-managed state prevents client-side serialization drift.
+
+The `previous_interaction_id` parameter persists conversation turns only. It does not persist `tools`, `system_instruction`, or `generation_config`. You must resend identical `tools`, `system_instruction`, and `generation_config` values on every follow-up turn, or the prompt prefix changes and breaks the cache.
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+
+client = genai.Client()
+
+tools = [
+    {
+        "type": "function",
+        "name": "get_account_tier",
+        "description": "Return the support tier for an account ID.",
+        "parameters": {
+            "type": "object",
+            "properties": {"account_id": {"type": "string"}},
+            "required": ["account_id"],
+        },
+    }
+]
+system_instruction = "Answer account questions concisely using the policy handbook."
+generation_config = {"thinking_level": "high"}
+
+shared_handbook = "\n".join(
+    f"Rule {i}: Enterprise accounts in group {i % 4 + 1} receive 24/7 phone support "
+    "and quarterly architecture reviews."
+    for i in range(1, 351)
+)
+
+# Turn 1 establishes the conversation and populates the cache.
+turn1 = client.interactions.create(
+    model="gemini-4-neon",
+    tools=tools,
+    system_instruction=system_instruction,
+    generation_config=generation_config,
+    input=f"{shared_handbook}\n\nWhat support perks do enterprise accounts receive?",
+)
+
+# Turn 2 chains via previous_interaction_id AND resends identical config.
+turn2 = client.interactions.create(
+    model="gemini-4-neon",
+    previous_interaction_id=turn1.id,
+    tools=tools,
+    system_instruction=system_instruction,
+    generation_config=generation_config,
+    input="Do they also get quarterly architecture reviews?",
+)
+
+print("Turn 2 answer:", turn2.output_text)
+print("Turn 2 cached tokens:", turn2.usage.total_cached_tokens or 0)
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const tools = [
+  {
+    type: "function",
+    name: "get_account_tier",
+    description: "Return the support tier for an account ID.",
+    parameters: {
+      type: "object",
+      properties: { account_id: { type: "string" } },
+      required: ["account_id"],
+    },
+  },
+];
+const systemInstruction = "Answer account questions concisely using the policy handbook.";
+const generationConfig = { thinking_level: "high" };
+
+const sharedHandbook = Array.from(
+  { length: 350 },
+  (_, idx) =>
+    `Rule ${idx + 1}: Enterprise accounts in group ${(idx % 4) + 1} receive 24/7 phone support and quarterly architecture reviews.`
+).join("\n");
+
+async function main() {
+  // Turn 1 establishes the conversation and populates the cache.
+  const turn1 = await ai.interactions.create({
+    model: "gemini-4-neon",
+    tools,
+    system_instruction: systemInstruction,
+    generation_config: generationConfig,
+    input: `${sharedHandbook}\n\nWhat support perks do enterprise accounts receive?`,
+  });
+
+  // Turn 2 chains via previous_interaction_id AND resends identical config.
+  const turn2 = await ai.interactions.create({
+    model: "gemini-4-neon",
+    previous_interaction_id: turn1.id,
+    tools,
+    system_instruction: systemInstruction,
+    generation_config: generationConfig,
+    input: "Do they also get quarterly architecture reviews?",
+  });
+
+  console.log("Turn 2 answer:", turn2.output_text);
+  console.log("Turn 2 cached tokens:", turn2.usage?.total_cached_tokens ?? 0);
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+SHARED_HANDBOOK=$(awk 'BEGIN {
+  for (i = 1; i <= 350; i++) {
+    printf "Rule %d: Enterprise accounts in group %d receive 24/7 phone support and quarterly architecture reviews.\n", i, (i % 4) + 1
+  }
+}')
+
+BASE_CONFIG='{
+  "model": "gemini-4-neon",
+  "tools": [{
+    "type": "function",
+    "name": "get_account_tier",
+    "description": "Return the support tier for an account ID.",
+    "parameters": {
+      "type": "object",
+      "properties": { "account_id": { "type": "string" } },
+      "required": ["account_id"]
+    }
+  }],
+  "system_instruction": "Answer account questions concisely using the policy handbook.",
+  "generation_config": { "thinking_level": "high" }
+}'
+
+TURN1_INPUT="${SHARED_HANDBOOK}"$'\n\n''What support perks do enterprise accounts receive?'
+
+# Turn 1 establishes the conversation and populates the cache.
+TURN1=$(jq -n --argjson base "$BASE_CONFIG" --arg input "$TURN1_INPUT" '$base + {input: $input}' \
+| curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @-)
+TURN1_ID=$(echo "$TURN1" | jq -r '.id')
+
+# Turn 2 chains via previous_interaction_id AND resends identical config.
+TURN2=$(jq -n \
+  --argjson base "$BASE_CONFIG" \
+  --arg prev "$TURN1_ID" \
+  --arg input "Do they also get quarterly architecture reviews?" \
+  '$base + {previous_interaction_id: $prev, input: $input}' \
+| curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @-)
+
+echo "$TURN2" | jq '{cached_tokens: (.usage.total_cached_tokens // 0), total_input_tokens: .usage.total_input_tokens}'
+```
+
+{% /tab %}
+{% /tabs %}
+
+In stateless mode (`store=False`), you manage the turn history on your client and pass it in `input` on every call. Implicit caching still hits as long as every prior step stays byte-for-byte identical. Append every model-generated step from `interaction.steps` verbatim, keeping the `signature` field on `thought`, `tool_search_call`, `tool_search_result`, and `function_call` steps. See [Stateless conversations](/docs/text-generation#stateless-conversations) and [Stateless tool retrieval](/docs/tool-retrieval#stateless).
+
+## Caching with tools, files, and long decode {% id="feature-interactions" %}
+
+Large agents combine tool retrieval, uploaded files, and long-decode continuations. Each feature interacts with your prompt prefix in a predictable way.
+
+### Tool retrieval {% id="tool-retrieval" %}
+
+On the Interactions API (`v1beta`), [tool retrieval](/docs/tool-retrieval) lets you add `{"type": "tool_search"}` and mark large libraries of functions or MCP servers with `defer_loading: true`. Deferred tools emit only their `name` and `short_description` (or the first sentence of `description`) in the prefix, sorted alphabetically by `name`. Because the API sorts deferred tools alphabetically, changing their array order in your request does not break the cache.
+
+When Gemini retrieves a deferred tool mid-conversation, the API appends the full schema inline in the conversation steps (`tool_search_call` and `tool_search_result`) instead of editing the top-level tool declaration block. Your earlier prefix stays cached across turns.
+
+Watch out for the 4,096-token floor when adopting tool retrieval. Deferring dozens of verbose tool schemas shrinks your starting prompt, which can drop a medium-sized request below 4,096 tokens until later turns grow past the threshold.
+
+### Files API and multimodal context {% id="files-api" %}
+
+Upload large documents, videos, audio clips, or images once with the [Files API](/docs/files). Files stay available for 48 hours at no storage cost, with limits of 2 GB per file and 20 GB per project. Use the Files API whenever a request exceeds 100 MB or a PDF exceeds 50 MB.
+
+Place uploaded file references before your variable question text in `input`, and keep multiple files in the same order across requests. For example, send `{"type": "document", "uri": uploaded_file.uri, "mime_type": uploaded_file.mime_type}` before `{"type": "text", "text": question}` so the tokenized file forms a reusable prefix.
+
+### Long decode continuations {% id="long-decode" %}
+
+When [long decode](/docs/long-decode) (`max_output_tokens > 65,536`) splits generation across multiple hops, each hop resends the prompt plus everything generated so far as input. Implicit caching discounts those repeated hop prefixes by 95% on every continuation hop.
+
+If you manage hops in your own loop with `automatic_continuation=False` or direct REST, send the same `model`, `tools`, `system_instruction`, and `generation_config` on every hop to preserve cache hits.
+
+Because `usage.total_input_tokens` sums input tokens across every hop, do not use it to measure context size or trigger context compaction. Instead, add `usage.initial_input_tokens` to `total_output_tokens` and `total_thought_tokens` (see [Count tokens in long decode](/docs/long-decode#count-tokens)).
+
+## Migrating from explicit caching {% id="migrating-from-explicit-caching" %}
+
+Gemini 4 models and the Interactions API replace manual cache lifecycle management with implicit caching at a 95% input discount and zero storage cost. Follow this checklist to migrate from explicit `cachedContents` on `generateContent`:
+
+* Remove `caches.create`, `caches.update`, `caches.list`, `caches.delete`, and TTL renewal logic.
+* Move your cached `system_instruction`, `tools`, and uploaded file references into `interactions.create`, placing static content before variable queries.
+* Switch your model ID to a Gemini 4 model such as `gemini-4-neon` and remove `cached_content=cache.name`.
+* Keep `thinking_level`, `tools`, `system_instruction`, and file order identical across calls to maintain cache hits.
+* Read `interaction.usage.total_cached_tokens` instead of `response.usage_metadata.cached_content_token_count`.
+
+### Before: explicit caching with `generateContent` {% id="migration-before" %}
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+from google.genai import types
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+uploaded_file = client.files.upload(file="manual.pdf")
+
+cache = client.caches.create(
+    model="gemini-3.8-flash",
+    config=types.CreateCachedContentConfig(
+        system_instruction="Answer questions concisely using the uploaded manual.",
+        contents=[uploaded_file],
+        ttl="300s",
+    ),
+)
+
+response = client.models.generate_content(
+    model="gemini-3.8-flash",
+    contents="Summarize the refund policy.",
+    config=types.GenerateContentConfig(cached_content=cache.name),
+)
+
+print("Answer:", response.text)
+print("Cached tokens:", response.usage_metadata.cached_content_token_count or 0)
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import {
+  GoogleGenAI,
+  createPartFromUri,
+  createUserContent,
+} from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+async function main() {
+  const uploadedFile = await ai.files.upload({
+    file: "manual.pdf",
+    config: { mimeType: "application/pdf" },
+  });
+
+  const cache = await ai.caches.create({
+    model: "gemini-3.8-flash",
+    config: {
+      systemInstruction: "Answer questions concisely using the uploaded manual.",
+      contents: createUserContent(
+        createPartFromUri(uploadedFile.uri, uploadedFile.mimeType)
+      ),
+      ttl: "300s",
+    },
+  });
+
+  const response = await ai.models.generateContent({
+    model: "gemini-3.8-flash",
+    contents: "Summarize the refund policy.",
+    config: { cachedContent: cache.name },
+  });
+
+  console.log("Answer:", response.text);
+  console.log("Cached tokens:", response.usageMetadata?.cachedContentTokenCount ?? 0);
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+# Assumes manual.pdf was uploaded via the Files API and FILE_URI is set.
+CACHE_NAME=$(jq -n --arg uri "$FILE_URI" '{
+  model: "models/gemini-3.8-flash",
+  systemInstruction: { parts: [{ text: "Answer questions concisely using the uploaded manual." }] },
+  contents: [{ role: "user", parts: [{ fileData: { mimeType: "application/pdf", fileUri: $uri } }] }],
+  ttl: "300s"
+}' | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/cachedContents" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @- | jq -r '.name')
+
+jq -n --arg cache "$CACHE_NAME" '{
+  cachedContent: $cache,
+  contents: [{ role: "user", parts: [{ text: "Summarize the refund policy." }] }]
+}' | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d @- | jq '{cached_tokens: (.usageMetadata.cachedContentTokenCount // 0)}'
+```
+
+{% /tab %}
+{% /tabs %}
+
+### After: implicit caching on Gemini 4 with the Interactions API {% id="migration-after" %}
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+
+client = genai.Client()
+
+uploaded_file = client.files.upload(file="manual.pdf")
+system_instruction = "Answer questions concisely using the uploaded manual."
+
+# Upload once, place the file URI before the variable query, and skip caches.create.
+for question in [
+    "Summarize the refund policy.",
+    "List the support escalation tiers.",
+]:
+    interaction = client.interactions.create(
+        model="gemini-4-neon",
+        system_instruction=system_instruction,
+        input=[
+            {
+                "type": "document",
+                "uri": uploaded_file.uri,
+                "mime_type": uploaded_file.mime_type,
+            },
+            {"type": "text", "text": question},
+        ],
+    )
+    print("Answer:", interaction.output_text)
+    print("Cached tokens:", interaction.usage.total_cached_tokens or 0)
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const uploadedFile = await ai.files.upload({
+    file: "manual.pdf",
+    config: { mimeType: "application/pdf" },
+  });
+  const systemInstruction = "Answer questions concisely using the uploaded manual.";
+
+  // Upload once, place the file URI before the variable query, and skip caches.create.
+  const questions = [
+    "Summarize the refund policy.",
+    "List the support escalation tiers.",
+  ];
+
+  for (const question of questions) {
+    const interaction = await ai.interactions.create({
+      model: "gemini-4-neon",
+      system_instruction: systemInstruction,
+      input: [
+        {
+          type: "document",
+          uri: uploadedFile.uri,
+          mime_type: uploadedFile.mimeType,
+        },
+        { type: "text", text: question },
+      ],
+    });
+    console.log("Answer:", interaction.output_text);
+    console.log("Cached tokens:", interaction.usage?.total_cached_tokens ?? 0);
+  }
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+# Assumes manual.pdf was uploaded via the Files API and FILE_URI is set.
+# Place the file URI before the variable query and skip cachedContents.
+SYSTEM_INSTRUCTION="Answer questions concisely using the uploaded manual."
+
+for QUESTION in "Summarize the refund policy." "List the support escalation tiers."; do
+  jq -n \
+    --arg sys "$SYSTEM_INSTRUCTION" \
+    --arg uri "$FILE_URI" \
+    --arg q "$QUESTION" \
+    '{
+      model: "gemini-4-neon",
+      system_instruction: $sys,
+      input: [
+        { type: "document", uri: $uri, mime_type: "application/pdf" },
+        { type: "text", text: $q }
+      ]
+    }' \
+  | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+      -H "x-goog-api-key: $GEMINI_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d @- \
+  | jq '{cached_tokens: (.usage.total_cached_tokens // 0)}'
+done
+```
+
+{% /tab %}
+{% /tabs %}
+
+## Measuring and debugging cache hit rates {% id="debugging-cache-hits" %}
+
+Track your cache hit ratio across requests by dividing `usage.total_cached_tokens` by `usage.total_input_tokens`. Log both fields on every turn so you catch prefix regressions early:
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+
+client = genai.Client()
+
+shared_context = "\n".join(
+    f"Entry {i}: Service {i % 10} runs in us-central1 with 99.95% uptime SLA."
+    for i in range(1, 401)
+)
+
+
+def log_cache_metrics(label: str, interaction):
+    usage = interaction.usage
+    total_in = usage.total_input_tokens or 0
+    cached = usage.total_cached_tokens or 0
+    uncached = total_in - cached
+    hit_rate = (cached / total_in * 100) if total_in else 0.0
+    print(
+        f"{label}: cached={cached}, uncached={uncached}, "
+        f"total_in={total_in}, hit_rate={hit_rate:.1f}%"
+    )
+
+
+first = client.interactions.create(
+    model="gemini-4-neon",
+    input=f"{shared_context}\n\nWhich region hosts Service 3?",
+)
+log_cache_metrics("Call 1", first)
+
+second = client.interactions.create(
+    model="gemini-4-neon",
+    input=f"{shared_context}\n\nWhat is the uptime SLA for Service 7?",
+)
+log_cache_metrics("Call 2", second)
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const sharedContext = Array.from(
+  { length: 400 },
+  (_, idx) =>
+    `Entry ${idx + 1}: Service ${(idx + 1) % 10} runs in us-central1 with 99.95% uptime SLA.`
+).join("\n");
+
+function logCacheMetrics(label, interaction) {
+  const totalIn = interaction.usage?.total_input_tokens ?? 0;
+  const cached = interaction.usage?.total_cached_tokens ?? 0;
+  const uncached = totalIn - cached;
+  const hitRate = totalIn ? (cached / totalIn) * 100 : 0;
+  console.log(
+    `${label}: cached=${cached}, uncached=${uncached}, total_in=${totalIn}, hit_rate=${hitRate.toFixed(1)}%`
+  );
+}
+
+async function main() {
+  const first = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: `${sharedContext}\n\nWhich region hosts Service 3?`,
+  });
+  logCacheMetrics("Call 1", first);
+
+  const second = await ai.interactions.create({
+    model: "gemini-4-neon",
+    input: `${sharedContext}\n\nWhat is the uptime SLA for Service 7?`,
+  });
+  logCacheMetrics("Call 2", second);
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+SHARED_CONTEXT=$(awk 'BEGIN {
+  for (i = 1; i <= 400; i++) {
+    printf "Entry %d: Service %d runs in us-central1 with 99.95%% uptime SLA.\n", i, i % 10
+  }
+}')
+
+call_and_measure() {
+  local label="$1"
+  local question="$2"
+  local input="${SHARED_CONTEXT}"$'\n\n'"${question}"
+
+  local resp
+  resp=$(jq -n --arg input "$input" '{model: "gemini-4-neon", input: $input}' \
+  | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+      -H "x-goog-api-key: $GEMINI_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d @-)
+
+  echo "$resp" | jq -r --arg label "$label" '
+    (.usage.total_input_tokens // 0) as $in |
+    (.usage.total_cached_tokens // 0) as $cached |
+    "\($label): cached=\($cached), uncached=\($in - $cached), total_in=\($in), hit_rate=\((if $in > 0 then ($cached / $in * 1000 | round / 10) else 0 end))%"'
+}
+
+call_and_measure "Call 1" "Which region hosts Service 3?"
+call_and_measure "Call 2" "What is the uptime SLA for Service 7?"
+```
+
+{% /tab %}
+{% /tabs %}
+
+If `total_cached_tokens` is `0` or lower than expected, check these five causes in order:
+
+1. Input below the minimum token floor: Check `usage.total_input_tokens` or call `count_tokens`. Gemini 4 requires at least 4,096 input tokens before implicit caching activates.
+2. Changing `thinking_level` or structured output mode: Changing `thinking_level` invalidates 100% of the prefix because it serializes first. Toggling `response_format` JSON mode (or switching between schema and no-schema output) invalidates the prefix from Step 1 onward. Changing only the JSON schema keeps Steps 1 through 3 and prior turns cached, breaking the prefix right before the latest user turn.
+3. Mutating tools or `system_instruction`: Adding, removing, or reordering non-deferred `tools` busts both `system_instruction` and conversation history. Audit `system_instruction` and JSON tool schemas for timestamps, UUIDs, or unstable key order.
+4. Missing parameters on `previous_interaction_id` turns: Verify that every stateful follow-up resends the same `tools`, `system_instruction`, and `generation_config`.
+5. Short follow-up turns or cold traffic: When a follow-up adds fewer than 2,050 tokens, Gemini reprocesses the trailing 2,050 tokens at standard rates. Sparse requests may also land after in-memory cache eviction.
+
+## Best practices {% id="best-practices" %}
+
+* Order every request from static to volatile: keep `thinking_level`, non-deferred `tools`, `system_instruction`, and shared files fixed, and put timestamps, request IDs, and user queries in the final message.
+* Keep `previous_interaction_id` turns consistent by resending identical `tools`, `system_instruction`, and `generation_config` on every turn.
+* Defer large tool libraries with `{"type": "tool_search"}` and `defer_loading: true` so loaded schemas append inline without invalidating your tool prefix.
+* Upload reusable documents, audio, and video once with the [Files API](/docs/files) and place file URIs before variable text in a consistent order.
+* Group requests that share a prefix close together in time to maximize hits before in-memory eviction.
+* Monitor `total_cached_tokens / total_input_tokens` in production logs to catch prompt edits that lower your cache hit rate.
+
+## Limitations {% id="limitations" %}
+
+* Best-effort retention: Implicit caches live in memory with a 24-hour maximum TTL and no cost-saving guarantee. Entries can evict earlier based on capacity and request routing, and priming or periodic keep-alive requests do not guarantee retention.
+* Minimum token floor: Requests need at least 4,096 input tokens on Gemini 4 and Gemini 3 models, or 2,048 tokens on Gemini 2.5 models.
+* Trailing 2,050-token window on Gemini 4: Every request recomputes at least a trailing 2,050-token window at standard input rates. When a multi-turn follow-up adds fewer than 2,050 tokens, Gemini reprocesses the last 2,050 tokens of the prior turn at standard input rates.
+* No explicit caches on Gemini 4 or the Interactions API: To create explicit cache objects with custom TTLs, use Gemini 3 or Gemini 2.5 models on `generateContent`.
+* Standard quotas apply: Cached tokens count 1:1 toward standard tokens per minute (TPM) limits and context window size, and count at the discounted cached token rate toward [spend-based rate limits](/docs/rate-limits#spend-rate-limits).
+
+## What's next {% id="whats-next" %}
+
+* Compare per-model cached input rates in [Pricing](/docs/pricing).
+* Learn how to create explicit caches on Gemini 3 and Gemini 2.5 in [GenerateContent API context caching](/docs/caching?generate-content=true#explicit-caching).
+* Shrink large tool catalogs without breaking prefixes with [Tool retrieval](/docs/tool-retrieval).
+* Run multi-hop reasoning past 64K tokens with [Long decode](/docs/long-decode).
+* Upload reusable media once using the [Files API](/docs/files).
+* Review privacy and `store=False` controls in [Zero data retention](/docs/zdr).
+* Estimate prompt lengths before sending requests in [Understand and count tokens](/docs/tokens).
 
 # Context caching (generateContent)
 Source: https://aistudio.google.com/docs/caching?generate-content=true
-Description: Learn how to use Context Caching in the Gemini API
+Description: Reduce input token costs by up to 95% on Gemini 4 with implicit caching or create explicit caches on Gemini 3 and Gemini 2.5 with generateContent.
 
-In a typical AI workflow, you might pass the same input tokens over and over to
-a model. The Gemini API offers two different caching mechanisms:
+AI workflows often send the same system instructions, tool schemas, files, or conversation turns across requests. The Gemini API offers two caching options on `generateContent`:
 
- - Implicit caching (automatically enabled on Gemini 2.5 and newer models, no cost saving guarantee)
- - Explicit caching (can be manually enabled on Gemini 3 and 2.5 models, cost saving guarantee; not supported for Gemini 4 models)
-
-Explicit caching is useful in cases where you want to guarantee cost savings,
-but with some added developer work.
+* Implicit caching: Enabled by default on Gemini 2.5 and newer models with no setup calls or storage fees. Cached input tokens cost 95% less on Gemini 4 models and up to 90% less on Gemini 3 and 2.5 models, with no cost-saving guarantee.
+* Explicit caching: Available on Gemini 3 and Gemini 2.5 models when you want guaranteed cache retention with a custom TTL and prorated storage billing. Not supported on Gemini 4 models.
 
 ## Implicit caching {% id="implicit-caching" %}
 
-Implicit caching is enabled by default for all Gemini 2.5 and newer models. We
-automatically pass on cost savings if your request hits caches. You don't need to configure anything to turn it on. The following table lists the minimum input token count for each model:
+Implicit caching is enabled by default on all Gemini 2.5 and newer models. When a request matches a cached prefix above the model's token floor, the API bills those tokens at the cached input rate. You pay no storage fees and no cache-write surcharges.
 
-| Model | Min token limit |
-| :---- | :---- |
-| Gemini 4 Carbon | 4,096 |
-| Gemini 4 Argon | 4,096 |
-| Gemini 4 Neon | 4,096 |
-| Gemini 4 Hydrogen | 4,096 |
-| Gemini 3.8 Flash | 4,096 |
-| Gemini 3.6 Flash | 4,096 |
-| Gemini 3.1 Pro Preview | 4,096 |
-| Gemini 2.5 Flash | 2,048 |
-| Gemini 2.5 Pro | 2,048 |
+| Model | Minimum input tokens | Cache discount | Storage fee |
+| :--- | :--- | :--- | :--- |
+| Gemini 4 Neon (`gemini-4-neon`) | 4,096 | 95% (all tiers) | None |
+| Gemini 4 Carbon (`gemini-4-carbon`) | 4,096 | 95% (all tiers) | None |
+| Gemini 4 Hydrogen (`gemini-4-hydrogen`) | 4,096 | 95% (all tiers) | None |
+| Gemini 4 Argon (`gemini-4-argon`) | 4,096 | 95% (all tiers) | None |
+| Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90% (all tiers) | None |
+| Gemini 3.6 Flash (`gemini-3.6-flash`) | 4,096 | 90% (all tiers) | None |
+| Gemini 3.1 Pro Preview (`gemini-3.1-pro-preview`) | 4,096 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
+| Gemini 2.5 Flash (`gemini-2.5-flash`) | 2,048 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
+| Gemini 2.5 Pro (`gemini-2.5-pro`) | 2,048 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
 
-To increase the chance of an implicit cache hit:
+Gemini 4, Gemini 3.8 Flash, and Gemini 3.6 Flash apply their full discount across Standard, Flex, Batch, and Priority tiers. On Gemini 3.1 Pro Preview, Gemini 2.5 Flash, and Gemini 2.5 Pro, the 90% discount applies to Standard and Priority tiers. On Flex and Batch tiers, those models bill cache hits at the Standard cached rate (80% off Flex and Batch input). For per-million-token rates across tiers, see [Pricing](/docs/pricing).
 
-- Try putting large and common contents at the beginning of your prompt
-- Try to send requests with similar prefix in a short amount of time
+Implicit caching is opportunistic and offers no guaranteed retention window or cost savings. Implicit cache entries stay in memory (RAM), not on disk, and remain isolated to your project. Each entry has a best-effort TTL of up to 24 hours, and the server evicts entries dynamically based on capacity and request routing. Because eviction is not predictable, sending priming or periodic keep-alive requests does not guarantee that a prefix stays cached. Send requests with shared prefixes close together in time. In-memory caching works with [zero data retention (ZDR)](/docs/zdr) because cached prefixes are never stored at rest.
 
 {% callout type="note" %}
-**Multi-turn and agent loops on Gemini 4:** Gemini caches the
-full previous request only if the new request adds at least 2,050 tokens. Model
-output, thought, and function results all count toward this total. For smaller
-additions, Gemini re-processes the last 2,050 tokens of the previous request at
-the standard input rate. Most agent turns exceed this threshold.
+**Shared prefixes and the 2,050-token window on Gemini 4:** Independent stateless requests that share an identical prefix (such as system instructions, tool definitions, and reference documents followed by different user messages) can share an implicit cache entry without extending a full earlier request. Gemini 4 always processes at least the last 2,050 tokens of every request at the standard input rate. In multi-turn and agent loops, Gemini caches the full previous request only when the new turn adds at least 2,050 tokens (including model output, thinking tokens, tool calls, tool results, and new user input). For smaller additions, Gemini reprocesses the last 2,050 tokens of the previous request at the standard input rate.
 {% /callout %}
 
-You can see the number of tokens which were cache hits in the response object's
-`usage_metadata` field.
+### Prompt-prefix ordering {% id="prompt-prefix-ordering" %}
+
+Implicit caching matches your tokenized request from the first token onward. Gemini 4 serializes `generateContent` requests in this fixed order from top to bottom:
+
+1. Model configuration and built-in server tools. `thinking_config` comes first, followed by generic structured-output format instructions (plus inline enum values for `text/x.enum`), then server tools like `code_execution`, `google_search`, and `url_context`.
+2. Tools and function declarations, placed before `system_instruction`.
+3. Developer `system_instruction`.
+4. Conversation history and user `contents`, oldest turns first. Server-injected grounding context and any schema from `response_schema` or `response_json_schema` land right before the latest user turn.
+
+Changing `thinking_level` invalidates 100% of your cache. Adding, removing, or reordering `tools` invalidates both `system_instruction` and the entire conversation history. Keep static configuration, tools, instructions, and shared files fixed at the top, and put timestamps, request IDs, and user queries at the end of `contents`. For the full ordering guide and cache-invalidator table, see [Prompt-prefix engineering for Gemini 4](/docs/caching#prompt-prefix-engineering).
+
+Run two consecutive `generateContent` calls over a shared prefix of at least 4,096 tokens, then read `usage_metadata.cached_content_token_count` (Python) or `usageMetadata.cachedContentTokenCount` (JavaScript and REST) to inspect the cache hit:
+
+{% tabs %}
+{% tab label="Python" %}
+
+```python
+from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+# Build a shared prefix above the 4,096-token minimum for Gemini 4.
+shared_manual = "\n".join(
+    f"Policy {i}: Standard SLA response time is 4 hours for tier {i % 3 + 1} "
+    "accounts. Escalate billing disputes above $5,000 to regional finance."
+    for i in range(1, 351)
+)
+
+config = types.GenerateContentConfig(
+    system_instruction="Answer policy questions concisely using only the manual.",
+    thinking_config=types.ThinkingConfig(thinking_level="high"),
+)
+
+# First call populates the implicit cache.
+client.models.generate_content(
+    model="gemini-4-neon",
+    contents=f"{shared_manual}\n\nQuestion: What is the SLA response time?",
+    config=config,
+)
+
+# Second call reuses the identical prefix.
+response = client.models.generate_content(
+    model="gemini-4-neon",
+    contents=f"{shared_manual}\n\nQuestion: Where do billing disputes above $5,000 go?",
+    config=config,
+)
+
+cached = response.usage_metadata.cached_content_token_count or 0
+prompt_tokens = response.usage_metadata.prompt_token_count or 1
+print(f"Answer: {response.text}")
+print(f"Cached tokens: {cached} / {prompt_tokens} ({cached / prompt_tokens:.1%})")
+```
+
+{% /tab %}
+{% tab label="JavaScript" %}
+
+```javascript
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+// Build a shared prefix above the 4,096-token minimum for Gemini 4.
+const sharedManual = Array.from(
+  { length: 350 },
+  (_, idx) =>
+    `Policy ${idx + 1}: Standard SLA response time is 4 hours for tier ${(idx % 3) + 1} accounts. Escalate billing disputes above $5,000 to regional finance.`
+).join("\n");
+
+const config = {
+  systemInstruction: "Answer policy questions concisely using only the manual.",
+  thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH },
+};
+
+async function main() {
+  // First call populates the implicit cache.
+  await ai.models.generateContent({
+    model: "gemini-4-neon",
+    contents: `${sharedManual}\n\nQuestion: What is the SLA response time?`,
+    config,
+  });
+
+  // Second call reuses the identical prefix.
+  const response = await ai.models.generateContent({
+    model: "gemini-4-neon",
+    contents: `${sharedManual}\n\nQuestion: Where do billing disputes above $5,000 go?`,
+    config,
+  });
+
+  const cached = response.usageMetadata?.cachedContentTokenCount ?? 0;
+  const promptTokens = response.usageMetadata?.promptTokenCount ?? 0;
+  const hitRate = promptTokens > 0 ? ((cached / promptTokens) * 100).toFixed(1) : "0.0";
+  console.log("Answer:", response.text);
+  console.log(`Cached tokens: ${cached} / ${promptTokens} (${hitRate}%)`);
+}
+
+await main();
+```
+
+{% /tab %}
+{% tab label="REST" %}
+
+```bash
+# Build a shared prefix above the 4,096-token minimum for Gemini 4.
+SHARED_MANUAL=$(awk 'BEGIN {
+  for (i = 1; i <= 350; i++) {
+    printf "Policy %d: Standard SLA response time is 4 hours for tier %d accounts. Escalate billing disputes above $5,000 to regional finance.\n", i, (i % 3) + 1
+  }
+}')
+SYSTEM_INSTRUCTION="Answer policy questions concisely using only the manual."
+PROMPT_1="${SHARED_MANUAL}"$'\n\n''Question: What is the SLA response time?'
+PROMPT_2="${SHARED_MANUAL}"$'\n\n''Question: Where do billing disputes above $5,000 go?'
+
+# First call populates the implicit cache.
+jq -n \
+  --arg sys "$SYSTEM_INSTRUCTION" \
+  --arg text "$PROMPT_1" \
+  '{
+    systemInstruction: { parts: [{ text: $sys }] },
+    generationConfig: { thinkingConfig: { thinkingLevel: "high" } },
+    contents: [{ role: "user", parts: [{ text: $text }] }]
+  }' \
+| curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:generateContent" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @- > /dev/null
+
+# Second call reuses the identical prefix.
+RESPONSE=$(jq -n \
+  --arg sys "$SYSTEM_INSTRUCTION" \
+  --arg text "$PROMPT_2" \
+  '{
+    systemInstruction: { parts: [{ text: $sys }] },
+    generationConfig: { thinkingConfig: { thinkingLevel: "high" } },
+    contents: [{ role: "user", parts: [{ text: $text }] }]
+  }' \
+| curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:generateContent" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d @-)
+
+echo "$RESPONSE" | jq '{
+  cached_tokens: (.usageMetadata.cachedContentTokenCount // 0),
+  prompt_tokens: (.usageMetadata.promptTokenCount // 0),
+  hit_rate_pct: (if (.usageMetadata.promptTokenCount // 0) > 0 then (((.usageMetadata.cachedContentTokenCount // 0) / .usageMetadata.promptTokenCount) * 100 | round) else 0 end)
+}'
+```
+
+{% /tab %}
+{% /tabs %}
+
+Moving from explicit `cachedContents` to Gemini 4 implicit caching? See [Migrating from explicit caching](/docs/caching#migrating-from-explicit-caching) for a step-by-step checklist and before-and-after code samples.
 
 ## Explicit caching {% id="explicit-caching" %}
 
@@ -130617,6 +132178,10 @@ details.
 *   **Get started**: Get started in the [Interactions API Get started
     guide](/docs/get-started).
 
+*   **Use the CLI**: Run the Interactions API from your terminal, shell
+    scripts, or coding agent subprocesses with the
+    [Gemini API CLI](/docs/cli) (`gemini-api`).
+
 ### Feature Guides {% id="feature-guides" %}
 
 Explore the specific capabilities of the Interactions API through these guides.
@@ -131061,6 +132626,8 @@ Forum](https://discuss.ai.google.dev/c/gemini-api/4).
 *   Try the [Interactions API quickstart
     notebook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_interactions_api.ipynb).
     *   Learn more about the [Gemini Deep Research agent](/docs/deep-research).
+*   Use the [Gemini API CLI](/docs/cli) to call the API directly from your
+    shell.
 
 # Streaming interactions
 Source: https://aistudio.google.com/docs/streaming
@@ -143006,11 +144573,12 @@ purposes.
 ## Data that can be shared {% id="shared-data" %}
 
 Logging is on by default for Interactions API calls, and for Generate Content
-API calls in projects created on or after October 26, 2026. As a project owner,
-you can turn logging on or off at any time from the
-[Logs](/logs) page in AI Studio. Logs are for your own use, and you
-can choose to share them with Google as feedback to help us continually improve
-our models.
+API calls in projects created on or after October 26, 2026. Project owners, or
+users with the required
+[Cloud Logging IAM permissions](/docs/troubleshoot-ai-studio#iam-permissions),
+can turn logging on or off at any time from the [Logs](/logs) page in AI Studio.
+Logs are for your own use, and you can choose to share them with Google as
+feedback to help us continually improve our models.
 
 With logging enabled, you can help us build AI systems that continue to be
 valuable for developers across various fields and use cases by choosing to
@@ -147403,8 +148971,9 @@ the same Google Cloud project, whether it sits unassigned in your portfolio or
 is attached to another AI Studio app.
 
 1. Open the **Publish** panel on the target app.
-1. Select **Use a domain I own** on the **Custom domains** card (or click **+**
-   next to **App URL** and select **Use a domain you own** on a published app).
+1. Select **Use a domain bought in AI Studio** on the **Custom domains** card
+   (or click **+** next to **App URL** and select **Use a domain bought in AI
+   Studio** on a published app).
 1. Select the domain from the list. If it's attached to another app, confirm the
    **Move domain** prompt.
 1. Click **Continue**. Then click **Publish your app** (on first publish) or
@@ -147425,8 +148994,8 @@ and click the three-dot **Custom domain options** menu next to the domain under
   inspect DNS settings, or change annual auto-renewal settings.
 * **Change custom domain**: Replaces the app's custom domain by buying a new
   domain (**Purchase a domain**) or picking another domain from your project
-  (**Use a domain I own**). AI Studio asks whether to keep or cancel the
-  subscription for the domain being replaced.
+  (**Use a domain bought in AI Studio**). AI Studio asks whether to keep or
+  cancel the subscription for the domain being replaced.
 * **Remove custom domain**: Detaches the custom domain so your app uses its
   built-in `ai.studio` URL, then prompts you to choose what happens to your
   domain billing:
@@ -147489,7 +149058,7 @@ domain to another registrar and delete it in
 
 | Symptom | Cause and resolution |
 | :--- | :--- |
-| **Domain registration quota exceeded** | Your project reached its active domain registration limit. Reuse an existing domain with **Use a domain I own**, or [request additional domain quota](/docs/aistudio-custom-domains#request-additional-domains). |
+| **Domain registration quota exceeded** | Your project reached its active domain registration limit. Reuse an existing domain with **Use a domain bought in AI Studio**, or [request additional domain quota](/docs/aistudio-custom-domains#request-additional-domains). |
 | **Warning icon: email verification required** | The registrant email has not been verified yet. Open the email from `no-reply@squarespace.com`, or click **Custom domain options > Manage subscription** to resend it from Google Cloud console. |
 | **Failed status with `Retry` button** | Domain setup or DNS propagation timed out. Click **Retry** next to the domain row. |
 | **App asks to move to a new region** | Cloud Run domain mappings are available only in supported regions. Confirming redeploys your app to a supported region. Your `ai.studio` URL and custom domain continue working, while the underlying `run.app` service URL changes. |
@@ -147497,9 +149066,9 @@ domain to another registrar and delete it in
 ## Limitations {% id="limitations" %}
 
 * **Domains registered outside AI Studio**: Only domains purchased in Google AI
-  Studio within the same Google Cloud project appear under **Use a domain I
-  own**. We plan to support transferring or connecting domains from external
-  registrars in the future.
+  Studio within the same Google Cloud project appear under **Use a domain bought
+  in AI Studio**. We plan to support transferring or connecting domains from
+  external registrars in the future.
 * **Web apps on paid projects only**: Custom domains work with web apps
   published on a paid Google Cloud project, not Android apps or Starter Tier
   apps.
@@ -147620,11 +149189,15 @@ see an error like the following:
 your Organization Administrator for access.`
 
 If you think you should have access to AI Studio, contact your Workspace
-administrator.
+administrator. If you can open AI Studio but project creation or API key
+creation fails, see
+[Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting).
 
 ## Enable AI Studio for Workspace users {% id="enable-ai-studio" %}
 
-Important: This section is intended for Google Workspace administrators.
+{% callout type="success" %}
+**Important:** This section is intended for Google Workspace administrators.
+{% /callout %}
 
 As a Google Workspace administrator, you can control who uses AI Studio:
 
@@ -147663,6 +149236,98 @@ just the group of users who manage billing for the Gemini API.
 6.  Click **Save**.
 
 ![AI Studio service status turned on for a group in the Admin console](/googledevai/static/gemini-api/docs/images/ai-studio-billing-group.png)
+
+## Admin and Workspace troubleshooting {% id="admin-troubleshooting" %}
+
+Users with Google Workspace or Google Workspace for Education accounts can hit
+blocks even after an administrator turns on Google AI Studio. Most blocks come
+from Google Cloud service settings, IAM roles, or organization policies.
+
+Use this checklist to verify that your organization allows users to open AI
+Studio, create Google Cloud projects, and generate Gemini API keys.
+
+### Administrator enablement checklist {% id="admin-checklist" %}
+
+1.  **Turn on Google AI Studio:** In the Admin console, go to **Apps >
+    Additional Google services > AI Studio** and set **Service status** to
+    **ON** for the user's organizational unit or group. See
+    [Turn Google AI Studio on or off for users](https://support.google.com/a/answer/15004095).
+2.  **Verify age designation (Workspace for Education):** Confirm affected
+    users are designated as 18 or older in the Admin console. Users under 18
+    cannot access AI Studio even when the service is turned on. See
+    [Control access to Google services by age](https://support.google.com/a/answer/10651918).
+3.  **Turn on Google Cloud and project creation:** In the Admin console, go to
+    **Apps > Additional Google services > Google Cloud Platform** and set
+    **Service status** to **ON**. Turning on AI Studio alone does not allow
+    users to create Google Cloud projects or API keys. Under **Cloud Resource
+    Manager API settings > Project Creation Settings**, also verify that
+    **Allow users to create projects** is enabled. See
+    [Control who uses Google Cloud in your organization](https://support.google.com/a/answer/9197205).
+4.  **Grant project creation access or pre-create projects:** When a Workspace
+    user creates a project in AI Studio, Cloud Resource Manager places it under
+    the domain's Google Cloud organization. Organizations that remove the
+    default domain-wide **Project Creator** role must choose one of two options:
+    *   Grant the **Project Creator** role
+        (`roles/resourcemanager.projectCreator`, which includes
+        `resourcemanager.projects.create`) on the organization to users or a
+        security group. See
+        [Managing default organization roles](https://cloud.google.com/resource-manager/docs/default-access-control).
+    *   Keep organization-level project creation restricted and provide a
+        project instead. Create a project for the user, or grant **Project
+        Creator** on a folder so they can create one in the
+        [Google Cloud console](https://console.cloud.google.com/projectcreate).
+        Then have them [import it into AI Studio](/docs/api-key#import-projects),
+        since AI Studio cannot select a parent folder during project creation.
+5.  **Review organization policies:** Confirm organization policies do not
+    block the APIs or service accounts AI Studio needs:
+    *   `constraints/gcp.restrictServiceUsage`: Allow the Generative Language
+        API (`generativelanguage.googleapis.com`). See
+        [Restricting service usage](https://cloud.google.com/organization-policy/restrict-services).
+    *   `constraints/iam.disableServiceAccountCreation`: New API keys created
+        in AI Studio are authorization keys bound to a Google Cloud service
+        account. Blocking service account creation prevents users from
+        generating new API keys in AI Studio.
+
+### Common project creation errors {% id="project-creation-errors" %}
+
+{% table %}
+* Symptom or error
+* Likely cause
+* Resolution
+---
+* Access denied when opening AI Studio, or redirected to age verification
+* **AI Studio** is turned off in the Admin console, or a Google Workspace for Education account is not designated as 18 or older.
+* Turn on **AI Studio** under **Additional Google services**, and confirm the 18+ age label for Workspace for Education users.
+---
+* Project creation disabled (`FAILED_PRECONDITION`)
+* **Google Cloud Platform** is turned off in the Admin console, **Allow users to create projects** is disabled under **Cloud Resource Manager API settings**, or the Google Cloud Terms of Service have not been accepted.
+* Turn on **Google Cloud Platform** under **Additional Google services**, enable **Allow users to create projects** under **Cloud Resource Manager API settings > Project Creation Settings**, or sign in to the [Google Cloud console](https://console.cloud.google.com/) to accept the Terms of Service.
+---
+* Permission denied when creating a project (`PERMISSION_DENIED`)
+* The user lacks `resourcemanager.projects.create` on the organization, or an organization policy blocks project creation.
+* Grant `roles/resourcemanager.projectCreator` on the organization, or create a project in the Google Cloud console and [import it into AI Studio](/docs/api-key#import-projects).
+---
+* Google Cloud project quota reached (`RESOURCE_EXHAUSTED`)
+* The user or organization reached its Google Cloud project quota.
+* Delete unused projects in the Google Cloud console, [import an existing project](/docs/api-key#import-projects), or [request a project quota increase](https://cloud.google.com/resource-manager/docs/creating-managing-projects#managing_project_quotas).
+---
+* AI Studio project limit reached (`PERMISSION_DENIED`, or project creation disabled in the UI)
+* The user reached the AI Studio limit of 10 created projects or 50 imported projects.
+* Remove unused projects from AI Studio, or (if under 50 imported projects) [import an existing project](/docs/api-key#import-projects).
+---
+* Project created, but Generative Language API is disabled
+* The user lacks `serviceusage.services.enable`, or `constraints/gcp.restrictServiceUsage` blocks `generativelanguage.googleapis.com`.
+* Allow `generativelanguage.googleapis.com` in organization policy and enable the [Generative Language API](https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com) in the Google Cloud console.
+---
+* Cannot create an API key in an imported project
+* The user lacks project-level key creation IAM permissions, or `constraints/iam.disableServiceAccountCreation` blocks creating the bound service account.
+* Grant the IAM permissions listed in [Troubleshooting key creation permissions](/docs/api-key#key-permission) and allow service account creation on the project.
+{% /table %}
+
+## What's next {% id="whats-next" %}
+
+* [Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio#iam-permissions): Review required IAM permissions for every AI Studio feature.
+* [Using Gemini API keys](/docs/api-key#project-permission): Troubleshoot project creation and API key permissions.
 
 # Troubleshoot Google AI Studio
 Source: https://aistudio.google.com/docs/troubleshoot-ai-studio
@@ -147817,6 +149482,12 @@ instructions on granting roles, see
 * Required IAM permissions
 * Additional requirements
 ---
+* **Create project**
+* `resourcemanager.projects.create` (on the organization for Google Workspace and Cloud Identity accounts, included in `roles/resourcemanager.projectCreator`)
+
+  `serviceusage.services.enable` (on the new project, to enable the Generative Language API)
+* Google Workspace and Cloud Identity accounts also require Google Cloud turned on in the Admin console and compatible organization policies. See [Troubleshooting project creation permissions](/docs/api-key#project-permission) and [Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting).
+---
 * **Search project** (import projects)
 * `resourcemanager.projects.get`
 *
@@ -147887,6 +149558,36 @@ instructions on granting roles, see
 * `billing.accounts.get`
 *
 ---
+* **View logs and datasets**
+* `logging.buckets.list`
+
+  `logging.buckets.get`
+
+  `logging.logEntries.list`
+
+  `logging.logs.list`
+
+  `logging.views.get`
+
+  `logging.views.list`
+
+  (included in **Logs Viewer**, `roles/logging.viewer`)
+* Also grants permission to create and delete datasets in AI Studio. There is no strictly read-only permission set for datasets. See [Logs and datasets](/docs/logs-datasets).
+---
+* **Export datasets**
+* Have **View logs and datasets** permissions, and:
+
+  `logging.logEntries.download`
+
+  (included in **Logs View Accessor**, `roles/logging.viewAccessor`)
+* Required to export stored datasets from AI Studio.
+---
+* **Enable or disable logging**
+* `logging.logEntries.create`
+
+  (included in **Logs Writer**, `roles/logging.logWriter`)
+* Required to toggle Gemini API request logging on or off in AI Studio. See [Data logging and sharing](/docs/logs-policy#shared-data).
+---
 * **Custom domains**
 * `roles/owner` or `roles/editor`, or all of:
 
@@ -147923,6 +149624,11 @@ meet these requirements:
   [age requirements](/docs/troubleshoot-ai-studio#age-requirements) (18+) on
   your Google Account.
 * **Trust & Safety:** The Google Cloud project must not be flagged for abuse.
+* **Workspace and organization policies:** For Google Workspace and Cloud
+  Identity accounts, an administrator must turn on AI Studio and Google Cloud.
+  Organization policies must also allow project creation and the Generative
+  Language API. See
+  [Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting).
 
 # LearnLM
 Source: https://aistudio.google.com/docs/learnlm
@@ -147943,6 +149649,18 @@ Source: https://aistudio.google.com/docs/changelog
 Description: Keep track of updates to the Gemini API
 
 This page documents updates to the Gemini API.
+
+## December 1, 2026 {% id="12-01-2026" %}
+
+*   **Gemini 4 Carbon and Gemini 4 Argon standard pricing**: The introductory
+    pricing period for [Gemini 4 Carbon](/docs/models/gemini-4-carbon)
+    (`gemini-4-carbon`) and [Gemini 4 Argon](/docs/models/gemini-4-argon)
+    (`gemini-4-argon`) ended on November 30, 2026. Standard paid-tier rates are
+    now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including
+    thinking tokens), and $0.20 per 1M cached input tokens, with corresponding
+    Batch, Flex, and Priority rates. See
+    [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon) and
+    [Gemini 4 Argon pricing](/docs/pricing#gemini-4-argon).
 
 ## November 19, 2026 {% id="11-19-2026" %}
 
@@ -150662,6 +152380,11 @@ or visit their GitHub repos for further engagement:
 * Installation: `dotnet add package Google.GenAI`
 {% /tab %}
 {% /tabs %}
+
+{% callout type="note" %}
+For shell scripts, CI pipelines, and local coding agents that do not need an SDK
+dependency, use the [Gemini API CLI](/docs/cli) (`gemini-api`).
+{% /callout %}
 
 ## General availability {% id="new-libraries" %}
 
@@ -157815,6 +159538,12 @@ history and account standing.
 | **Tier 2** | $200 |
 | **Tier 3** | $200 |
 
+Toward the rolling 10-minute spend limit, cache-hit input tokens
+(`cached_content_token_count` or `total_cached_tokens`) count at the discounted
+cached token rate, while uncached input tokens and output tokens count at their
+standard rates. By contrast, standard tokens per minute (TPM) limits count
+cached input tokens at a 1:1 ratio toward total input tokens.
+
 If you hit a spend-based rate limit, the API returns a `429 RESOURCE_EXHAUSTED`
 error. To resolve this:
 
@@ -161467,7 +163196,8 @@ for Gemini models and managed agents. Start new projects with the
 
 For client libraries and editor tooling, see
 [SDK references](/api-reference#sdk-references),
-[Gemini API libraries](/docs/libraries), or
+[Gemini API libraries](/docs/libraries),
+[Gemini API CLI](/docs/cli), or
 [Coding agent setup](/docs/coding-agents).
 
 {% callout type="note" %}
@@ -161845,6 +163575,12 @@ shown in the following code samples. You can also set the
 `GOOGLE_GENAI_API_VERSION` environment variable (for example,
 `GOOGLE_GENAI_API_VERSION=v1beta`). A version set in code takes precedence
 over the environment variable.
+
+{% callout type="note" %}
+Unlike the latest Google GenAI SDKs, the [Gemini API CLI](/docs/cli)
+(`gemini-api`) defaults to **`v1beta`**. Override it with `--api-version` or
+`GEMINI_API_VERSION`.
+{% /callout %}
 
 {% tabs %}
 {% tab label="Python" filename="api_version.py" %}

@@ -91,7 +91,7 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
   from google.genai import types
   
   client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   
   async def main():
       print(f"Connecting to the service with handle {previous_session_handle}...")
@@ -138,7 +138,7 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   
   async function live() {
     const responseQueue = [];
@@ -276,6 +276,86 @@ message that signals that the model finished generating the response.
   for (const turn of turns) {
     if (turn.serverContent && turn.serverContent.generationComplete) {
       // The generation is complete
+    }
+  }
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+## Mid-session instruction and tool updates  {% id="context-updates" %}
+
+With [`gemini-4-live`](/docs/models/gemini-4-live), you can update
+`system_instruction` or replace active `tools` during an open session without
+reconnecting. Only fields you provide are updated, and updates run in order
+with your other messages.
+
+*   **Update system instructions (`system_instruction`):** Overrides the
+    initial `system_instruction` from session setup.
+*   **Replace or clear tools (`tools`):** Replaces the active tool declarations.
+    Pass an empty list (`[]` in Python, `{ tools: [] }` in JavaScript and
+    WebSockets) to clear all tools.
+
+{% callout type="note" %}
+  `system_instruction` and `tools` are part of the model preamble, so update them
+  only when needed. To append background context without modifying the preamble or
+  triggering a turn, call `send_client_content` with `turn_complete=False`.
+
+{% /callout %}
+
+{% tabs %}
+  {% tab filename="context_update.py" label="Python" %}
+  ```python
+  # Update system instructions
+  await session.send_context_update(
+      system_instruction="You are a concise VIP concierge."
+  )
+  
+  # Replace active tools (pass tools=[] to clear all tools)
+  await session.send_context_update(tools=[booking_tools])
+  ```
+
+  {% /tab %}
+
+  {% tab filename="context_update.js" label="JavaScript" %}
+  ```javascript
+  // Update system instructions
+  session.sendContextUpdate({
+    systemInstruction: 'You are a concise VIP concierge.',
+  });
+  
+  // Replace active tools (pass { tools: [] } to clear all tools)
+  session.sendContextUpdate({
+    tools: { tools: [bookingTools] },
+  });
+  ```
+
+  {% /tab %}
+
+  {% tab filename="context_update.json" label="WebSockets" %}
+  ```json
+  {
+    "contextUpdate": {
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a concise VIP concierge."
+          }
+        ]
+      },
+      "tools": {
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "confirm_booking",
+                "description": "Confirms the customer reservation time."
+              }
+            ]
+          }
+        ]
+      }
     }
   }
   ```

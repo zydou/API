@@ -9,7 +9,7 @@ Pick a Gemini model by matching its reasoning depth, response speed, and token p
 
 ![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
-Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-1`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini 3.8 Live](/docs/live-api) (voice), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
+Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-1`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini 4 Live](/docs/live-api) (voice), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
 
 Send a request with the [Interactions API](/docs/interactions-overview), and swap `model` to test any tier on your prompts:
 
@@ -205,7 +205,8 @@ For scoring, media generation, real-time audio, embeddings, or robotics, use a p
 | Classification, routing, and scoring | [`gemini-decision-1`](/docs/decisions-api) |
 | Image generation and editing | [`gemini-nano-banana-2.1`](/docs/image-generation) |
 | Video generation and editing | [`gemini-omni-1.2-flash`](/docs/omni) |
-| Real-time voice and video agents | [`gemini-3.8-live`](/docs/live-api) |
+| Real-time voice and video agents | [`gemini-4-live`](/docs/live-api) |
+| Real-time speech-to-speech translation | [`gemini-4-live-translate`](/docs/live-api/live-translate) |
 | Text-to-speech | [`gemini-3.8-flash-tts`](/docs/speech-generation) |
 | Speech-to-text | [`gemini-3.5-transcribe`](/docs/transcribe) |
 | Multimodal embeddings | [`gemini-embedding-2`](/docs/embeddings) |
@@ -217,10 +218,11 @@ See [All models](/docs/models) for the full list.
 
 ## Upgrade from earlier Gemini models  {% id="upgrade-paths" %}
 
-Use these targets when upgrading from earlier Gemini 3 or Gemini 2.5 models. Check [Deprecations](/docs/deprecations) for shutdown and automatic routing dates.
+Use these targets when upgrading from deprecated or earlier Gemini models. Check [Deprecations](/docs/deprecations) for shutdown and automatic routing dates.
 
 | Current model | Recommended upgrade | Migration guide |
 | :--- | :--- | :--- |
+| `gemini-4-argon` | `gemini-4-carbon` (or `gemini-4-neon` for faster responses) | [Migrate from Gemini 4 Argon](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon) |
 | `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3-flash-preview` | `gemini-4-hydrogen` | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-4-hydrogen#migrate-from-gemini-3-8-flash) |
 | `gemini-3.1-pro-preview` | `gemini-4-neon` (or `gemini-4-carbon` for your hardest problems) | [Gemini 4 Neon migration checklist](/docs/whats-new-gemini-4-neon#migration-checklist) |
 | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | [Migrate to Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) |

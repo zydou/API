@@ -5,11 +5,6 @@
 
 # Live API capabilities guide
 
-{% callout type="note" %}
-  The Live API is in preview.
-
-{% /callout %}
-
 This is a comprehensive guide that covers capabilities and configurations
 available with the Live API.
 See [Get started with Live API](/docs/live-api) page for an
@@ -29,6 +24,7 @@ overview and sample code for common use cases.
 ## Model comparison  {% id="model-comparison" %}
 
 The following table summarizes the key differences between
+[Gemini 4 Live](/docs/models/gemini-4-live),
 [Gemini 3.8 Live](/docs/models/gemini-3.8-live),
 [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking),
 [Gemini 3.1 Flash Live Preview](/docs/models/gemini-3.1-flash-live-preview), and
@@ -36,6 +32,7 @@ The following table summarizes the key differences between
 
 {% table %}
   * Feature
+  * Gemini 4 Live
   * Gemini 3.8 Live
   * Gemini 3.8 Live Extended Thinking
   * Gemini 3.1 Flash Live Preview
@@ -44,6 +41,7 @@ The following table summarizes the key differences between
   ---
 
   * **[Thinking](/docs/live-api/thinking)**
+  * Unified endpoint controlled by `thinkingLevel`. Omit or set `MINIMAL` for fast default responses; set `LOW`, `MEDIUM`, or `HIGH` for background reasoning and thought summaries (`includeThoughts`). `thinkingBudget` and `XHIGH` are not supported.
   * Supported (interleaved reasoning). `thinkingLevel` is not supported; omit from setup.
   * Supported (configurable background reasoning: `low`, `medium`, `high`; `minimal` is not supported). Supports thought summaries (`includeThoughts`).
   * Uses `thinkingLevel` (`minimal`, `low`, `medium`, `high`). Defaults to `minimal` to optimize for lowest latency.
@@ -52,6 +50,7 @@ The following table summarizes the key differences between
   ---
 
   * **[Receiving response](/api-reference/live#BidiGenerateContentServerContent)**
+  * A single server event can contain multiple content parts. When `thinkingLevel` is `LOW`, `MEDIUM`, or `HIGH`, check `server_content.interaction_status` (`IN_PROGRESS` versus `IDLE`) instead of relying solely on `turnComplete: true`.
   * A single server event can contain multiple content parts simultaneously (for example, `inlineData` and transcript). Ensure your code processes all parts in each event to avoid missing content.
   * A single server event can contain multiple content parts simultaneously. When asynchronous reasoning is active, `turnComplete: true` does not indicate an idle session; check `interaction_status` (`IN_PROGRESS` versus `IDLE`).
   * A single server event can contain multiple content parts simultaneously (for example, `inlineData` and transcript). Ensure your code processes all parts in each event to avoid missing content.
@@ -60,6 +59,7 @@ The following table summarizes the key differences between
   ---
 
   * **[Client content](/docs/live-api/capabilities#incremental-updates)**
+  * `send_client_content` is supported throughout the session lifecycle with explicit roles (`user` or `model`). Also supports mid-session [`send_context_update`](/docs/live-api/session-management#context-updates) for `system_instruction` and `tools`.
   * `send_client_content` is supported throughout the entire session lifecycle with explicit roles (`user` or `model`). `turn_complete=true` unconditionally interrupts generation.
   * `send_client_content` is supported throughout the entire session lifecycle with explicit roles (`user` or `model`). `turn_complete=true` unconditionally interrupts generation.
   * `send_client_content` is supported throughout the entire session lifecycle with explicit roles (`user` or `model`). `turn_complete=true` unconditionally interrupts generation.
@@ -68,6 +68,7 @@ The following table summarizes the key differences between
   ---
 
   * **[Turn coverage](/api-reference/live#RealtimeInputConfig.TurnCoverage)**
+  * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
   * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
   * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
   * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
@@ -80,10 +81,12 @@ The following table summarizes the key differences between
   * Supported. Disable automatic VAD and send `activityStart` and `activityEnd` messages manually to control turn boundaries.
   * Supported. Disable automatic VAD and send `activityStart` and `activityEnd` messages manually to control turn boundaries.
   * Supported. Disable automatic VAD and send `activityStart` and `activityEnd` messages manually to control turn boundaries.
+  * Supported. Disable automatic VAD and send `activityStart` and `activityEnd` messages manually to control turn boundaries.
 
   ---
 
   * **[Automatic VAD configuration](/docs/live-api/capabilities#configure-automatic-vad)**
+  * Supported (with upgraded telephony VAD for noisy 8kHz audio). Configure `start_of_speech_sensitivity`, `end_of_speech_sensitivity`, `prefix_padding_ms`, and `silence_duration_ms`.
   * Supported. Configure parameters such as `start_of_speech_sensitivity`, `end_of_speech_sensitivity`, `prefix_padding_ms`, and `silence_duration_ms`.
   * Supported. Configure parameters such as `start_of_speech_sensitivity`, `end_of_speech_sensitivity`, `prefix_padding_ms`, and `silence_duration_ms`.
   * Supported. Configure parameters such as `start_of_speech_sensitivity`, `end_of_speech_sensitivity`, `prefix_padding_ms`, and `silence_duration_ms`.
@@ -92,6 +95,7 @@ The following table summarizes the key differences between
   ---
 
   * **[Asynchronous function calling](/docs/live-api/tools#async-function-calling)** (`behavior: NON_BLOCKING`)
+  * In default/`MINIMAL` mode: supports both `NON_BLOCKING` (default) and `BLOCKING` tools, plus function response scheduling. In `LOW`/`MEDIUM`/`HIGH` mode: `NON_BLOCKING` only; scheduling is not supported.
   * Supported (default). Set `behavior: NON_BLOCKING` or use backward-compatible blocking mode (`behavior: BLOCKING`). Function scheduling (`SILENT`, `WHEN_IDLE`, `INTERRUPTED`) is supported.
   * Supported (Async only). Only `NON_BLOCKING` execution is supported. Blocking mode and function scheduling are not supported.
   * Not supported. Function calling is synchronous only. The model waits for the tool response before responding.
@@ -99,25 +103,36 @@ The following table summarizes the key differences between
 
   ---
 
-  * **[Proactive audio](/docs/live-api/capabilities#proactive-audio)**
-  * Permanently enabled (`proactive_audio: false` returns an error).
-  * Permanently enabled (`proactive_audio: false` returns an error).
+  * **[Proactive audio](/docs/live-api/capabilities#proactive-audio) & [Proactive video](/docs/live-api/capabilities#proactive-video)**
+  * Proactive audio is permanently enabled. Proactive video (`proactive_video: true`) is supported.
+  * Permanently enabled (`proactive_audio: false` returns an error). Proactive video not supported.
+  * Permanently enabled (`proactive_audio: false` returns an error). Proactive video not supported.
   * Not supported
-  * Supported (configurable). Set `proactive_audio` to `true` in `proactivity` config.
+  * Proactive audio is configurable (`proactive_audio: true`). Proactive video not supported.
+
+  ---
+
+  * **[Voices](/docs/live-api/capabilities#change-voice-and-language)**
+  * Extended voice library (over 2,000 preset voices) and custom [voice replication](/docs/voice-replication) (Tier 3 projects). Designed voices are not supported.
+  * 30 preset voices.
+  * 30 preset voices.
+  * 30 preset voices.
+  * 30 preset voices.
 
   ---
 
   * **[Affective dialogue](/docs/live-api/capabilities#affective-dialog)**
   * Not supported (removed; omit `enable_affective_dialog`).
   * Not supported (removed; omit `enable_affective_dialog`).
+  * Not supported (removed; omit `enable_affective_dialog`).
   * Not supported
   * Supported. Set `enable_affective_dialog` to `true` in session config.
 {% /table %}
 
-To migrate from Gemini 3.1 Flash Live Preview to Gemini 3.8 Live, see the
-[migration guide](/docs/models/gemini-3.8-live#migrating). To learn more about
-Thinking, see [Thinking in the Live API](/docs/live-api/thinking) and
-[Upgrading to Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking#upgrading).
+To migrate from Gemini 3.8 Live or Gemini 3.8 Live Extended Thinking to Gemini 4
+Live, see the [migration guide](/docs/models/gemini-4-live#migrating). To learn
+more about configurable thinking levels, see
+[Thinking in the Live API](/docs/live-api/thinking).
 
 ## Establishing a connection  {% id="establish-connection" %}
 
@@ -131,7 +146,7 @@ The following example shows how to create a connection with an API key:
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   config = {"response_modalities": ["AUDIO"]}
   
   async def main():
@@ -150,7 +165,7 @@ The following example shows how to create a connection with an API key:
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
   async function main() {
@@ -400,7 +415,7 @@ inferred from the model's response.
   from google.genai import types
   
   client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   
   config = {
       "response_modalities": ["AUDIO"],
@@ -432,7 +447,7 @@ inferred from the model's response.
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   
   const config = {
     responseModalities: [Modality.AUDIO],
@@ -529,7 +544,7 @@ To enable transcription of the model's audio input, send
   from google.genai import types
   
   client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   
   config = {
       "response_modalities": ["AUDIO"],
@@ -562,7 +577,7 @@ To enable transcription of the model's audio input, send
   const { WaveFile } = pkg;
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   
   const config = {
     responseModalities: [Modality.AUDIO],
@@ -703,12 +718,20 @@ are typically achieved with up to 100 terms. For more details, see
 
 ### Change voice and language  {% id="change-voice-and-language" %}
 
-[Native audio output](/docs/live-api/capabilities#native-audio-output) models support any of the voices
-available for our [Text-to-Speech (TTS)](/docs/speech-generation#voices)
-models. You can listen to all the voices in [AI Studio](https://aistudio.google.com/app/live-api).
+[Gemini 4 Live](/docs/models/gemini-4-live) supports the extended voice library
+(over 2,000 preset voices). Browse and audition preset voices in
+[Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live), or
+list them programmatically with `client.voices.list(type_=["prebuilt"])`
+(`ai.voices.list({ type: ["prebuilt"] })` /
+`GET /v1beta/voices?type=prebuilt`). For
+[Tier 3 projects](/docs/rate-limits#usage-tiers), `gemini-4-live` also supports
+custom replicated voices created with
+[Voice replication](/docs/voice-replication). Designed voices
+([Voice design](/docs/voice-design)) are not supported.
 
-To specify a voice, set the voice name within the `speechConfig` object as part
-of the session configuration:
+Pass a prebuilt voice name in `speech_config.voice_config.prebuilt_voice_config`
+(or pass a prebuilt name, replicated `voice_...` ID, or stateless `voicekey_...`
+in `speech_config.voice_config.voice`):
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -731,44 +754,52 @@ of the session configuration:
   };
   ```
 
-  {% callout type="note" %}
-  If you're using the `generateContent` API, the set of available voices is
-
-  {% /callout %}
-
-  slightly different. See the [speech generation guide](/docs/speech-generation#voices)
-    for `generateContent` audio generation voices.
-
-  The Multimodal Live API supports [multiple languages](/docs/live-api/capabilities#supported-languages).
-    [Native audio output](/docs/live-api/capabilities#native-audio-output) models automatically choose
-    the appropriate language and don't support explicitly setting the language
-    code.
-
   {% /tab %}
 
 {% /tabs %}
 
+{% callout type="note" %}
+  If you're using the `generateContent` API, the set of available voices is
+  slightly different. See the
+  [speech generation guide](/docs/speech-generation#voices) for `generateContent`
+  audio generation voices.
+
+{% /callout %}
+
+The Multimodal Live API supports
+[multiple languages](/docs/live-api/capabilities#supported-languages). Set
+`speech_config.language_code` alongside a voice on `gemini-4-live` and
+`gemini-3.8-live` to choose a language or regional accent (legacy Gemini 2.5
+native audio models select the language automatically and do not support
+setting `language_code`).
+
 ## Native audio capabilities  {% id="native-audio-output" %}
 
-Our latest models feature [native audio output](/docs/models/gemini-3.8-live),
-which provides natural, realistic-sounding speech and improved multilingual
+Our latest model, [Gemini 4 Live](/docs/models/gemini-4-live), features native
+audio output for natural, realistic-sounding speech and improved multilingual
 performance.
 
 ### Thinking  {% id="native-audio-output-thinking" %}
 
-Gemini 3.8 Live Extended Thinking and Gemini 3.1 models use `thinkingLevel` to
-control thinking depth. For `gemini-3.8-live`, `thinkingLevel` is not supported
-and must be omitted in setup. Gemini 3.8 Live Extended Thinking supports `low`,
-`medium`, and `high` (`minimal` is not supported). Gemini 3.1 models support
-`minimal`, `low`, `medium`, and `high`. For complete details and code examples,
-see [Thinking in the Live API](/docs/live-api/thinking).
+[Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) uses
+`thinkingLevel` to control reasoning depth on a single endpoint:
+
+*   Omit `thinkingLevel` or set `MINIMAL` for fast default responses with the
+    lowest latency.
+*   Set `LOW`, `MEDIUM`, or `HIGH` to enable background reasoning for complex,
+    multi-step agentic tasks.
+
+For legacy Gemini 3.8 models, `thinkingLevel` is not supported on
+`gemini-3.8-live` and requires `gemini-3.8-live-extended-thinking` (`low`,
+`medium`, `high`). For complete details and code examples, see
+[Thinking in the Live API](/docs/live-api/thinking).
 
 {% tabs %}
   
 
   {% tab filename="sample.py" label="Python" %}
   ```python
-  model = "gemini-3.8-live-extended-thinking"
+  model = "gemini-4-live"
   
   config = types.LiveConnectConfig(
       response_modalities=["AUDIO"],
@@ -785,7 +816,7 @@ see [Thinking in the Live API](/docs/live-api/thinking).
 
   {% tab filename="sample.js" label="JavaScript" %}
   ```javascript
-  const model = 'gemini-3.8-live-extended-thinking';
+  const model = 'gemini-4-live';
   const config = {
     responseModalities: [Modality.AUDIO],
     thinkingConfig: {
@@ -825,7 +856,7 @@ info:
 
   {% tab filename="sample.py" label="Python" %}
   ```python
-  model = "gemini-3.8-live-extended-thinking"
+  model = "gemini-4-live"
   
   config = types.LiveConnectConfig(
       response_modalities=["AUDIO"],
@@ -840,7 +871,7 @@ info:
 
   {% tab filename="sample.js" label="JavaScript" %}
   ```javascript
-  const model = 'gemini-3.8-live-extended-thinking';
+  const model = 'gemini-4-live';
   const config = {
     responseModalities: [Modality.AUDIO],
     thinkingConfig: {
@@ -860,9 +891,9 @@ This feature lets Gemini adapt its response style to the input expression and
 tone.
 
 {% callout type="note" %}
-  Supported on Gemini 2.5 Flash Live only. Removed in Gemini 3.8 Live and Gemini
-  3.8 Live Extended Thinking (omit `enable_affective_dialog`), and not supported
-  on Gemini 3.1 Flash Live Preview.
+  Supported on Gemini 2.5 Flash Live only. Removed in Gemini 4 Live, Gemini 3.8
+  Live, and Gemini 3.8 Live Extended Thinking (omit `enable_affective_dialog`),
+  and not supported on Gemini 3.1 Flash Live Preview.
 
 {% /callout %}
 
@@ -902,9 +933,10 @@ When this feature is enabled, Gemini can proactively decide not to respond
 if the content is not relevant.
 
 {% callout type="note" %}
-  Permanently enabled on Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking
-  (setting `proactive_audio: false` returns an error). Configurable on Gemini 2.5
-  Flash Live, and not supported on Gemini 3.1 Flash Live Preview.
+  Permanently enabled on Gemini 4 Live, Gemini 3.8 Live, and Gemini 3.8 Live
+  Extended Thinking (setting `proactive_audio: false` returns an error).
+  Configurable on Gemini 2.5 Flash Live, and not supported on Gemini 3.1 Flash
+  Live Preview.
 
 {% /callout %}
 
@@ -932,6 +964,57 @@ field in the setup message and set `proactive_audio` to `true`:
     responseModalities: [Modality.AUDIO],
     proactivity: { proactiveAudio: true }
   }
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+### Proactive video  {% id="proactive-video" %}
+
+{% callout type="note" %}
+  Proactive video is supported on [Gemini 4 Live](/docs/models/gemini-4-live)
+  (`gemini-4-live`) and is off by default. It requires `proactive_audio` enabled
+  (default on `gemini-4-live`) and `turn_coverage` set to
+  `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO` (default) or
+  `TURN_INCLUDES_ALL_INPUT`. Generation frequency scales with your video frame
+  rate and increases token usage.
+
+{% /callout %}
+
+When you enable `proactivity.proactive_video` while streaming camera frames or
+screen captures via `send_realtime_input`, Gemini 4 Live watches the video
+stream and stays quiet while you work. It speaks unprompted only when the scene
+changes and visual help is useful, such as spotting a missed step or describing
+new objects entering the frame.
+
+{% tabs %}
+  {% tab filename="proactive_video.py" label="Python" %}
+  ```python
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  config = types.LiveConnectConfig(
+      response_modalities=["AUDIO"],
+      proactivity=types.ProactivityConfig(
+          proactive_audio=True,
+          proactive_video=True,
+      ),
+  )
+  ```
+
+  {% /tab %}
+
+  {% tab filename="proactive_video.js" label="JavaScript" %}
+  ```javascript
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const config = {
+    responseModalities: [Modality.AUDIO],
+    proactivity: {
+      proactiveAudio: true,
+      proactiveVideo: true,
+    },
+  };
   ```
 
   {% /tab %}
@@ -1015,7 +1098,7 @@ audio data at any time.
   from google.genai import types
   
   client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-3.8-live"
+  model = "gemini-4-live"
   
   config = {"response_modalities": ["AUDIO"]}
   
@@ -1049,7 +1132,7 @@ audio data at any time.
   import * as fs from "node:fs";
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.8-live';
+  const model = 'gemini-4-live';
   const config = { responseModalities: [Modality.AUDIO] };
   
   async function live() {
@@ -1561,9 +1644,9 @@ Multimodal Live API supports the following 99 languages.
     information on using the Live API effectively.
 - Try the Multimodal Live API in [Google AI Studio](https://aistudio.google.com/app/live).
 -   For more info about the Live API models, see
-    [Gemini 3.8 Live](/docs/models/gemini-3.8-live) and
-    [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking)
-    on the Models page.
+    [Gemini 4 Live](/docs/models/gemini-4-live) and
+    [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate) on the
+    Models page.
 - Try more examples in the [Live API cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.ipynb),
   the [Live API Tools cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI_tools.ipynb),
   and the [Live API Get Started script](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.py).

@@ -7,12 +7,12 @@
 
 The Gemini Live API supports low-latency, real-time speech to speech translation
 between 70+ languages using the
-[`gemini-3.5-live-translate-preview`](/docs/models/gemini-3.5-live-translate-preview)
+[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)
 model. By configuring the Live API with translation settings, you can stream
 audio in one language and receive translated audio output in another language,
 enabling seamless real-time voice-to-voice translation.
 
-{% button href="https://aistudio.google.com/live?model=gemini-3.5-live-translate-preview" icon="mic" variant="primary" %}
+{% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" icon="mic" variant="primary" %}
   Try Live Translate in Google AI Studio
 
 {% /button %}
@@ -38,7 +38,7 @@ from conversational real-time agent interactions.
 | **Uses turn-based interactions.** Relies on pauses, intent detection, and handles interruptions. | **Uses continuous stream processing.** Translates as the speaker talks without waiting for turns. |
 | **Supports tools and agents.** Native support for function calling, Google Search, and instructions. | **Supports translation only.** Pure low-latency translation; supports system instructions to guide translation, with no support for tools. |
 | **Fully multimodal.** Supports text, audio, video, and image inputs. | **Audio restricted.** Input is limited to audio to ensure strict real-time latency thresholds. |
-| **Granular configuration.** Uses generation, speech, tools, and system instructions. | **Simplified configuration.** Set `target_language_code`, toggles like `echo_target_language`, and optional `system_instruction`. |
+| **Granular configuration.** Uses generation, speech, tools, and system instructions. | **Simplified configuration.** Set `target_language_code`, `echo_target_language`, optional `speech_config` for preset voices, and optional `system_instruction`. |
 
 ## Get started  {% id="get-started" %}
 
@@ -54,7 +54,7 @@ Live API with a translation configuration.
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
-  model = "gemini-3.5-live-translate-preview"
+  model = "gemini-4-live-translate"
   config = types.LiveConnectConfig(
       response_modalities=["AUDIO"],
       input_audio_transcription=types.AudioTranscriptionConfig(),
@@ -93,7 +93,7 @@ Live API with a translation configuration.
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.5-live-translate-preview';
+  const model = 'gemini-4-live-translate';
   const config = {
       responseModalities: [Modality.AUDIO],
       inputAudioTranscription: {},
@@ -144,7 +144,7 @@ Live API with a translation configuration.
   {% tab filename="live_translate.js" label="WebSockets" %}
   ```javascript
   const API_KEY = "YOUR_API_KEY";
-  const MODEL_NAME = "gemini-3.5-live-translate-preview";
+  const MODEL_NAME = "gemini-4-live-translate";
   const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
   
   const websocket = new WebSocket(WS_URL);
@@ -289,12 +289,22 @@ The `translationConfig` supports the following fields:
   `false`, the model will stay silent when the input speech is already in the
   target language. Defaults to `false`.
 
+As a sibling of `translationConfig` inside `generationConfig`, you can also set
+`speechConfig`:
+
+* **`speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName`** (optional): Name
+  of a preset voice from the extended voice library (over 2,000 preset voices)
+  to use for all translated audio in the session. When omitted, the model uses
+  instant voice replication to mirror each speaker's tone, pacing, and pitch by
+  default. Voices created via the Voices API (`POST /v1beta/voices`) are not
+  supported.
+
 Here is an example of the setup message structure:
 
 ```json
 {
   "setup": {
-    "model": "models/gemini-3.5-live-translate-preview",
+    "model": "models/gemini-4-live-translate",
     "systemInstruction": {
       "parts": [
         {
@@ -316,6 +326,134 @@ Here is an example of the setup message structure:
   }
 }
 ```
+
+### Choosing a voice for translated audio  {% id="choosing-a-voice" %}
+
+By default, Gemini 4 Live Translate uses instant voice replication to mirror
+each speaker's tone, pacing, and pitch. For a consistent voice across long
+sessions, pick a preset voice from the extended voice library (over 2,000 preset
+voices) in `speech_config` (`speechConfig`) during setup. Browse preset voices
+in
+[Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live-translate),
+or list them programmatically with `client.voices.list(type_=["prebuilt"])`
+(`ai.voices.list({ type: ["prebuilt"] })` /
+`GET /v1beta/voices?type=prebuilt`). Filtering by `prebuilt` is required because
+unfiltered `voices.list()` also returns custom voices created via the Voices API
+(`POST /v1beta/voices`), which `gemini-4-live-translate` does not support
+(passing a `voice_...` ID or `voicekey_...` fails at session setup with
+`400 INVALID_ARGUMENT`).
+
+When you set a preset voice, the model uses it for every speaker in the session.
+You cannot change the voice mid-stream. Keep the default instant voice
+replication when you need to distinguish multiple speakers by voice.
+Transcripts, `echo_target_language`, and pricing stay the same.
+
+{% tabs %}
+  {% tab filename="live_translate_voice.py" label="Python" %}
+  ```python
+  import asyncio
+  from google import genai
+  from google.genai import types
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  model = "gemini-4-live-translate"
+  config = types.LiveConnectConfig(
+      response_modalities=["AUDIO"],
+      input_audio_transcription=types.AudioTranscriptionConfig(),
+      output_audio_transcription=types.AudioTranscriptionConfig(),
+      translation_config=types.TranslationConfig(
+          target_language_code="es",
+          echo_target_language=False,
+      ),
+      speech_config=types.SpeechConfig(
+          voice_config=types.VoiceConfig(
+              prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Kore")
+          )
+      ),
+  )
+  
+  async def main():
+      async with client.aio.live.connect(model=model, config=config) as session:
+          async for response in session.receive():
+              if response.server_content and response.server_content.model_turn:
+                  for part in response.server_content.model_turn.parts:
+                      if part.inline_data:
+                          audio_data = part.inline_data.data  # 24 kHz PCM in the selected voice
+  
+  if __name__ == "__main__":
+      asyncio.run(main())
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_translate_voice.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI, Modality } from '@google/genai';
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const model = 'gemini-4-live-translate';
+  const config = {
+    responseModalities: [Modality.AUDIO],
+    inputAudioTranscription: {},
+    outputAudioTranscription: {},
+    translationConfig: {
+      targetLanguageCode: 'es',
+      echoTargetLanguage: false,
+    },
+    speechConfig: {
+      voiceConfig: {
+        prebuiltVoiceConfig: { voiceName: 'Kore' },
+      },
+    },
+  };
+  
+  const session = await ai.live.connect({
+    model,
+    config,
+    callbacks: {
+      onmessage: (message) => {
+        const parts = message.serverContent?.modelTurn?.parts ?? [];
+        for (const part of parts) {
+          if (part.inlineData) {
+            // 24 kHz PCM translated audio in the selected voice
+          }
+        }
+      },
+    },
+  });
+  ```
+
+  {% /tab %}
+
+  {% tab filename="live_translate_voice.json" label="WebSockets" %}
+  ```json
+  {
+    "setup": {
+      "model": "models/gemini-4-live-translate",
+      "inputAudioTranscription": {},
+      "outputAudioTranscription": {},
+      "generationConfig": {
+        "responseModalities": ["AUDIO"],
+        "speechConfig": {
+          "voiceConfig": {
+            "prebuiltVoiceConfig": {
+              "voiceName": "Kore"
+            }
+          }
+        },
+        "translationConfig": {
+          "targetLanguageCode": "es",
+          "echoTargetLanguage": false
+        }
+      }
+    }
+  }
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
 
 ### System instructions  {% id="system-instructions" %}
 
@@ -461,7 +599,7 @@ translation constraints.
           'uses': 1,
           'expire_time': now + datetime.timedelta(minutes=30),
           'live_connect_constraints': {
-              'model': 'gemini-3.5-live-translate-preview',
+              'model': 'gemini-4-live-translate',
               'config': {
                   'translation_config': {
                       'target_language_code': 'pl',
@@ -487,7 +625,7 @@ translation constraints.
           uses: 1,
           expireTime: expireTime,
           liveConnectConstraints: {
-              model: 'gemini-3.5-live-translate-preview',
+              model: 'gemini-4-live-translate',
               config: {
                   responseModalities: ['AUDIO'],
                   inputAudioTranscription: {},
@@ -513,7 +651,7 @@ translation constraints.
       "uses": 1,
       "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
       "bidiGenerateContentSetup": {
-        "model": "models/gemini-3.5-live-translate-preview",
+        "model": "models/gemini-4-live-translate",
         "inputAudioTranscription": {},
         "outputAudioTranscription": {},
         "generationConfig": {
@@ -543,9 +681,11 @@ translation constraints.
   conflict with `target_language_code`, alter output formatting, or request
   non-translation tasks are unsupported and may be ignored or degrade
   translation output.
-* **Voice Replication**: Voice replication can be inconsistent. Voices might
-  shift after long pauses, assign the wrong gender based on how the speech
-  starts, or get stuck on one voice during rapid multi-speaker conversations.
+* **Instant voice replication**: On-the-fly speaker voice matching can vary
+  after long pauses or during rapid multi-speaker turns. Set a preset voice from
+  the extended voice library in
+  [`speechConfig`](/docs/live-api/live-translate#choosing-a-voice) if you need
+  a consistent voice across a session.
 
 {% callout type="note" %}
   As a reminder, developers are responsible for obtaining consent from all

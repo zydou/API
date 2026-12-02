@@ -142,7 +142,7 @@ Pick the current recommended model ID when starting a project across text, image
   {% section class="model-specs" %}
   *   *Video generation and editing* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash)**
   *   *Video understanding* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-neon`](/docs/models/gemini-4-neon), [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)**
-  *   *Live video streaming* **[`gemini-3.8-live`](/docs/models/gemini-3.8-live)**
+  *   *Live video streaming* **[`gemini-4-live`](/docs/models/gemini-4-live)**
 
   {% /section %}
 
@@ -155,14 +155,15 @@ Pick the current recommended model ID when starting a project across text, image
 
   {% card description="Sub-second bidirectional voice agents, expressive text-to-speech in 130 languages, and diarized transcription." icon="graphic_eq" title="Audio and speech" variant="stacked-icon" %}
   {% section class="model-specs" %}
-  *   *Live voice agents* **[`gemini-3.8-live`](/docs/models/gemini-3.8-live)**
+  *   *Live voice agents* **[`gemini-4-live`](/docs/models/gemini-4-live)**
+  *   *Live speech translation* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)**
   *   *Studio text-to-speech* **[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts)**
   *   *Speech-to-text* **[`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe)**
 
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/live" tooltip="Try Gemini 3.8 Live in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/live-api" icon="arrow_forward" tooltip="Read Live API guide" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/live" tooltip="Try Gemini 4 Live in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/live-api" icon="arrow_forward" tooltip="Read Live API guide" variant="icon-primary" /%}
 
   {% /section %}
 
