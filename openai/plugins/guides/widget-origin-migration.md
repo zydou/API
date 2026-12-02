@@ -135,6 +135,54 @@ url_hash = hashlib.sha256(mcp_server_url.encode("utf-8")).hexdigest()[:32]
 print(f"https://mcp-endpoint-{url_hash}.web-sandbox.oaiusercontent.com")
 ```
 
+```go
+import (
+	"crypto/sha256"
+	"fmt"
+)
+
+func main() {
+	mcpServerURL := "https://example.com/mcp"
+	digest := sha256.Sum256([]byte(mcpServerURL))
+	urlHash := fmt.Sprintf("%x", digest)[:32]
+	fmt.Printf("https://mcp-endpoint-%s.web-sandbox.oaiusercontent.com\n", urlHash)
+}
+```
+
+```java
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+
+public final class CalculateOriginExample {
+  public static void main(String[] args) throws Exception {
+    String mcpServerUrl = "https://example.com/mcp";
+    byte[] digest =
+        MessageDigest.getInstance("SHA-256").digest(mcpServerUrl.getBytes(StandardCharsets.UTF_8));
+    String urlHash = HexFormat.of().formatHex(digest).substring(0, 32);
+    System.out.println("https://mcp-endpoint-" + urlHash + ".web-sandbox.oaiusercontent.com");
+  }
+}
+```
+
+```csharp
+using System.Security.Cryptography;
+using System.Text;
+
+string mcpServerUrl = "https://example.com/mcp";
+byte[] digest = SHA256.HashData(Encoding.UTF8.GetBytes(mcpServerUrl));
+string urlHash = Convert.ToHexStringLower(digest)[..32];
+Console.WriteLine($"https://mcp-endpoint-{urlHash}.web-sandbox.oaiusercontent.com");
+```
+
+```ruby
+require "digest"
+
+mcp_server_url = "https://example.com/mcp"
+url_hash = Digest::SHA256.hexdigest(mcp_server_url.encode("UTF-8"))[0, 32]
+puts "https://mcp-endpoint-#{url_hash}.web-sandbox.oaiusercontent.com"
+```
+
 
 Output for the example:
 
