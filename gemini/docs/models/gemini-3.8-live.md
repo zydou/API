@@ -25,6 +25,15 @@ thinking budgets, see
 
 {% button href="https://aistudio.google.com/live?model=gemini-3.8-live" variant="ais" %} Try in Google AI Studio {% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 3.8 Live:
+
+  ```prompt
+  Migrate this project's Live API code to gemini-3.8-live using https://aistudio.google.com/docs/models/gemini-3.8-live.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-live-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Documentation  {% id="documentation" %}
 
 Visit the [Live API](/docs/live-api) guide for full coverage of features,
@@ -310,9 +319,14 @@ expands support for asynchronous workflows. When migrating from
 *   **Affective dialogue**: Affective dialogue is removed from the API. Remove
     any `enable_affective_dialog` configurations from your setup.
 *   **Turn coverage**: Defaults to
-    [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig.TurnCoverage).
+    [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig).
     Video frames are sent to the model by default, so send frames only when
     needed to manage context and cost.
+*   **Voice language and regional accents**: Set `speech_config.language_code`
+    (for example, `en-GB` or `en-AU`) to preserve non-US English accents.
+    Without it, voice conditioning defaults to US English. Omitting a voice uses
+    the default voice (Zephyr) with your chosen locale. See
+    [Change voice and language](/docs/live-api/capabilities#change-voice-and-language).
 *   **Response modalities**: Audio is the only supported response modality
     (`response_modalities=["AUDIO"]`). Enable `output_audio_transcription` if
     your application requires a text transcript. See

@@ -9,6 +9,15 @@ Gemini 3.8 Flash is our most intelligent Flash model, engineered for long-horizo
 
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash" variant="ais" %}Try in Google AI Studio{% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 3.8 Flash:
+
+  ```prompt
+  Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Documentation  {% id="documentation" %}
 
 Visit the

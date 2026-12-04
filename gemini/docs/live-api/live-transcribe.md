@@ -7,20 +7,7 @@
 
 The Gemini Live API supports low-latency, real-time speech-to-text transcription using the [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe) model. By connecting to the Live API over WebSockets or using the Google Gen AI SDK, you can stream continuous audio input and receive incremental, real-time text transcriptions as speech occurs.
 
-{% button href="https://aistudio.google.com/live?model=gemini-3.5-transcribe-live" icon="mic" variant="primary" %}
-  Try Live Transcription in Google AI Studio
-
-{% /button %}
-
-{% button href="https://github.com/google-gemini/cookbook" icon="code" variant="primary" %}
-  Open the Colab cookbook
-
-{% /button %}
-
-{% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}
-  Use coding agent skills
-
-{% /button %}
+{% button href="https://aistudio.google.com/live?model=gemini-3.5-transcribe-live" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/cookbook" icon="code" variant="primary" %}Open the Colab cookbook{% /button %} {% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
 
 By leveraging the Gemini Live API, developer platforms such as
 [Agora](https://docs.agora.io/en/ai/models/asr/gemini),

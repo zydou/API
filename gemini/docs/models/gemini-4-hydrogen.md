@@ -9,6 +9,15 @@ Gemini 4 Hydrogen (`gemini-4-hydrogen`) brings cutting-edge intelligence to ever
 
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen" variant="ais" %}Try in Google AI Studio{% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 4 Hydrogen:
+
+  ```prompt
+  Migrate this project to gemini-4-hydrogen using https://aistudio.google.com/docs/models/gemini-4-hydrogen.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen) page

@@ -28,6 +28,15 @@ consistency, and text rendering. It serves as the more efficient counterpart to
 
 {% button href="https://aistudio.google.com?model=gemini-nano-banana-2.1" variant="ais" %}Try in Google AI Studio{% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini Nano Banana 2.1:
+
+  ```prompt
+  Migrate this project's image generation code to gemini-nano-banana-2.1 using https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Documentation  {% id="documentation" %}
 
 Visit the [Image generation](/docs/image-generation) page for full

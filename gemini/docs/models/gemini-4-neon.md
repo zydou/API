@@ -9,6 +9,15 @@ Gemini 4 Neon (`gemini-4-neon`) brings frontier-level intelligence with fast end
 
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon" variant="ais" %}Try in Google AI Studio{% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 4 Neon:
+
+  ```prompt
+  Migrate this project to gemini-4-neon using https://aistudio.google.com/docs/models/gemini-4-neon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Neon](/docs/whats-new-gemini-4-neon) page

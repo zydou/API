@@ -316,6 +316,11 @@ to handle asynchronous reasoning signals:
     returns an error.
 *   **Affective dialogue**: Removed from the API. Remove any
     `enable_affective_dialog` configurations from your setup.
+*   **Voice language and regional accents**: Set `speech_config.language_code`
+    (for example, `en-GB` or `en-AU`) to preserve non-US English accents.
+    Without it, voice conditioning defaults to US English. Omitting a voice uses
+    the default voice (Zephyr) with your chosen locale. See
+    [Change voice and language](/docs/live-api/capabilities#change-voice-and-language).
 
 For a feature comparison across all Live API models, see the
 [Model comparison](/docs/live-api/capabilities#model-comparison) table in the

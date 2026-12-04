@@ -305,13 +305,13 @@ the following:
     to stream realtime text, audio, or video chunks. See
     [Incremental content updates](/docs/live-api/capabilities#incremental-updates).
 
-- **Turn coverage**: Defaults to
-  [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig.TurnCoverage) instead
-  of `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn now includes detected
-  audio activity and all video frames. If your application currently sends a
-  constant stream of video frames, you may want to update your application to
-  only send video frames when there is audio activity to avoid incurring
-  additional costs.
+-   **Turn coverage**: Defaults to
+    [`TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`](/api-reference/live#RealtimeInputConfig)
+    instead of `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn now includes
+    detected audio activity and all video frames. If your application currently
+    sends a constant stream of video frames, you may want to update your
+    application to only send video frames when there is audio activity to avoid
+    incurring additional costs.
 
 - **Async function calling**: Not yet supported. Function calling is
   synchronous only. The model will not start responding until you've sent

@@ -36,474 +36,376 @@ find additional details regarding the WebSockets API.
 
 Representation of an audio chunk.
 
-Union field `content`. `content` can be only one of the following:
+**Properties:**
 
-{% table %}
-  * Field
-  * Type
-  * Description
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **content**: `Union type`
 
-  ---
+  {% /summary %}
 
-  * `data`
-  * `bytes`
-  * Raw bytes of the audio chunk.
+  Union field `content` can be only one of the following:
 
-  ---
+  **data**: `string`
 
-  * `mimeType`
-  * `string`
-  * The MIME type of the content of the audio chunk, such as "audio/wav".
+  Raw bytes of the audio chunk.
 
-  ---
+  {% /details %}
 
-  * `sourceMetadata`
-  * [`SourceMetadata`](/api-reference/live-music#AudioChunk.SourceMetadata)
-  * Output only. Prompts and config used for generating this audio chunk.
-{% /table %}
+  {% hr /%}
 
-### SourceMetadata  {% id="AudioChunk.SourceMetadata" %}
+  **mimeType**: `string`
 
-Metadata about the input source used for generating this audio chunk.
+  The MIME type of the content of the audio chunk, such as "audio/wav".
 
-{% table %}
-  * Field
-  * Type
-  * Description
+  {% hr /%}
 
-  ---
+  **sourceMetadata**: [`SourceMetadata`](/api-reference/live-music#SourceMetadata)
 
-  * `clientContent`
-  * [`BidiGenerateMusicClientContent`](/api-reference/live-music#BidiGenerateMusicClientContent)
-  * Weighted prompts for generating this audio chunk.
+  Output only. Prompts and config used for generating this audio chunk.
 
-  ---
-
-  * `musicGenerationConfig`
-  * [`BidiGenerateMusicGenerationConfig`](/api-reference/live-music#BidiGenerateMusicGenerationConfig)
-  * Music generation config for generating this audio chunk.
-{% /table %}
+{% /section %}
 
 ### BidiGenerateMusicClientContent  {% id="BidiGenerateMusicClientContent" %}
 
 User input to start or steer the music.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **weightedPrompts**: {% mark %}required{% /mark %} [`WeightedPrompt`](/api-reference/live-music#WeightedPrompt) `array`
 
-  * `weightedPrompts[]`
-  * [`WeightedPrompt`](/api-reference/live-music#WeightedPrompt)
-  * Required. Weighted prompts as the model input.
-{% /table %}
+  Weighted prompts as the model input.
+
+{% /section %}
 
 ### BidiGenerateMusicClientMessage  {% id="BidiGenerateMusicClientMessage" %}
 
 Messages sent by the client in the BidiGenerateMusic call.
 
-Union field `messageType`. `messageType` can be only one of the following:
+**Properties:**
 
-{% table %}
-  * Field
-  * Type
-  * Description
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **messageType**: `Union type`
 
-  ---
+  {% /summary %}
 
-  * `setup`
-  * [`BidiGenerateMusicSetup`](/api-reference/live-music#BidiGenerateMusicSetup)
-  * Optional. Session configuration sent in the first and only first client message.
+  Union field `messageType` can be only one of the following:
 
-  ---
+  **setup**: [`BidiGenerateMusicSetup`](/api-reference/live-music#BidiGenerateMusicSetup)
 
-  * `clientContent`
-  * [`BidiGenerateMusicClientContent`](/api-reference/live-music#BidiGenerateMusicClientContent)
-  * Optional. Weighted prompts and music generation configs as the input of music generation.
+  Optional. Session configuration sent in the first and only first client message.
 
-  ---
+  **clientContent**: [`BidiGenerateMusicClientContent`](/api-reference/live-music#BidiGenerateMusicClientContent)
 
-  * `musicGenerationConfig`
-  * [`BidiGenerateMusicGenerationConfig`](/api-reference/live-music#BidiGenerateMusicGenerationConfig)
-  * Optional. Configuration for music generation.
+  Optional. Weighted prompts and music generation configs as the input of music generation.
 
-  ---
+  **musicGenerationConfig**: [`BidiGenerateMusicGenerationConfig`](/api-reference/live-music#BidiGenerateMusicGenerationConfig)
 
-  * `playbackControl`
-  * [`BidiGenerateMusicPlaybackControl`](/api-reference/live-music#BidiGenerateMusicPlaybackControl)
-  * Optional. Playback control signal for the music generation.
-{% /table %}
+  Optional. Configuration for music generation.
+
+  {% details %}
+  {% summary %}
+  **playbackControl**: [`BidiGenerateMusicPlaybackControl`](/api-reference/live-music#BidiGenerateMusicPlaybackControl)
+
+  Optional. Playback control signal for the music generation.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `PLAYBACK_CONTROL_UNSPECIFIED`: This value is unused.
+  - `PLAY`: Start generating the music.
+  - `PAUSE`: Hold the music generation. Use PLAY to resume from the current position.
+  - `STOP`: Stop the music generation and reset the context (prompts retained). Use PLAY to restart the music generation.
+  - `RESET_CONTEXT`: Reset the context (prompts retained) without stopping the music generation.
+
+  {% /details %}
+
+  {% /details %}
+
+{% /section %}
 
 ### BidiGenerateMusicFilteredPrompt  {% id="BidiGenerateMusicFilteredPrompt" %}
 
 Filtered prompt with reason.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **prompt**: `Union type`
 
-  * `filteredReason`
-  * `string`
-  * Output only. The reason why the prompt was filtered.
-{% /table %}
+  The prompt that was filtered.
 
-Union field `prompt`. The prompt that was filtered. `prompt` can be only one of the following:
+  {% /summary %}
 
-{% table %}
-  * Field
-  * Type
-  * Description
+  Union field `prompt` can be only one of the following:
 
-  ---
+  **text**: `string`
 
-  * `text`
-  * `string`
-  * Optional. Text prompt.
-{% /table %}
+  Optional. Text prompt.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **filteredReason**: `string`
+
+  Output only. The reason why the prompt was filtered.
+
+{% /section %}
 
 ### BidiGenerateMusicGenerationConfig  {% id="BidiGenerateMusicGenerationConfig" %}
 
 Configuration for music generation.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **temperature**: `number`
 
-  * `temperature`
-  * `float`
-  *     Optional. Controls the variance in audio generation.
+  Optional. Controls the variance in audio generation. Higher values produce higher variance. Range is [0.0, 3.0]. Default is 1.1.
 
-    Higher values produce higher variance. Range is [0.0, 3.0]. Default is 1.1.
+  {% hr /%}
 
+  **topK**: `integer`
 
-  ---
+  Optional. Controls how the model selects tokens for output. Samples the topK tokens with the highest probabilities. Range is [1, 1000]. Default is 40.
 
-  * `topK`
-  * `int32`
-  *     Optional. Controls how the model selects tokens for output.
+  {% hr /%}
 
-    Samples the topK tokens with the highest probabilities. Range is [1, 1000]. Default is 40.
+  **seed**: `integer`
 
+  Optional. Seeds audio generation. If not set, the request uses a randomly generated seed.
 
-  ---
+  {% hr /%}
 
-  * `seed`
-  * `int32`
-  * Optional. Seeds audio generation. If not set, the request uses a randomly generated seed.
+  **guidance**: `number`
 
-  ---
+  Optional. Controls how closely the model follows prompts. Higher guidance follows more closely, but will make transitions more abrupt. Range is [0.0, 6.0]. Default is 4.0.
 
-  * `guidance`
-  * `float`
-  * Optional. Controls how closely the model follows prompts. Higher guidance follows more closely, but will make transitions more abrupt. Range is [0.0, 6.0]. Default is 4.0.
+  {% hr /%}
 
-  ---
+  **bpm**: `integer`
 
-  * `bpm`
-  * `int32`
-  * Optional. Beats per minute. Range is [60, 200].
+  Optional. Beats per minute. Range is [60, 200].
 
-  ---
+  {% hr /%}
 
-  * `density`
-  * `float`
-  * Optional. Density of sounds. Range is [0.0, 1.0].
+  **density**: `number`
 
-  ---
+  Optional. Density of sounds. Range is [0.0, 1.0].
 
-  * `brightness`
-  * `float`
-  * Optional. Higher value produces brighter audio. Range is [0.0, 1.0].
+  {% hr /%}
 
-  ---
+  **brightness**: `number`
 
-  * `scale`
-  * [`Scale`](/api-reference/live-music#BidiGenerateMusicGenerationConfig.Scale)
-  * Optional. Scale of the generated music.
+  Optional. Higher value produces brighter audio. Range is [0.0, 1.0].
 
-  ---
+  {% hr /%}
 
-  * `muteBass`
-  * `bool`
-  * Optional. The audio output should not contain bass.
+  {% details %}
+  {% summary %}
+  **scale**: `string enum`
 
-  ---
+  Optional. Scale of the generated music.
 
-  * `muteDrums`
-  * `bool`
-  * Optional. The audio output should not contain drums.
+  {% /summary %}
 
-  ---
+  Possible values:
 
-  * `onlyBassAndDrums`
-  * `bool`
-  * Optional. The audio output should only contain bass and drums.
+  - `SCALE_UNSPECIFIED`: Default value. This value is unused.
+  - `C_MAJOR_A_MINOR`: C major or A minor
+  - `D_FLAT_MAJOR_B_FLAT_MINOR`: D flat major or B flat minor
+  - `D_MAJOR_B_MINOR`: D major or B minor
+  - `E_FLAT_MAJOR_C_MINOR`: E flat major or C minor
+  - `E_MAJOR_D_FLAT_MINOR`: E major or D flat minor
+  - `F_MAJOR_D_MINOR`: F major or D minor
+  - `G_FLAT_MAJOR_E_FLAT_MINOR`: G flat major or E flat minor
+  - `G_MAJOR_E_MINOR`: G major or E minor
+  - `A_FLAT_MAJOR_F_MINOR`: A flat major or F minor
+  - `A_MAJOR_G_FLAT_MINOR`: A major or G flat minor
+  - `B_FLAT_MAJOR_G_MINOR`: B flat major or G minor
+  - `B_MAJOR_A_FLAT_MINOR`: B major or A flat minor
 
-  ---
+  {% /details %}
 
-  * `musicGenerationMode`
-  * [`MusicGenerationMode`](/api-reference/live-music#BidiGenerateMusicGenerationConfig.MusicGenerationMode)
-  * Optional. The mode of music generation. Default is QUALITY.
-{% /table %}
+  {% hr /%}
 
-### MusicGenerationMode  {% id="BidiGenerateMusicGenerationConfig.MusicGenerationMode" %}
+  **muteBass**: `boolean`
 
-{% table %}
-  * Value
-  * Description
+  Optional. The audio output should not contain bass.
 
-  ---
+  {% hr /%}
 
-  * `MUSIC_GENERATION_MODE_UNSPECIFIED`
-  * This value is unused.
+  **muteDrums**: `boolean`
 
-  ---
+  Optional. The audio output should not contain drums.
 
-  * `QUALITY`
-  * This mode steers text prompts to regions of latent space with higher quality music.
+  {% hr /%}
 
-  ---
+  **onlyBassAndDrums**: `boolean`
 
-  * `DIVERSITY`
-  * This mode steers text prompts to regions of latent space with a larger diversity of music.
+  Optional. The audio output should only contain bass and drums.
 
-  ---
+  {% hr /%}
 
-  * `VOCALIZATION`
-  * This mode steers text prompts to regions of latent space more likely to generate vocal music.
-{% /table %}
+  {% details %}
+  {% summary %}
+  **musicGenerationMode**: `string enum`
 
-### Scale  {% id="BidiGenerateMusicGenerationConfig.Scale" %}
+  Optional. The mode of music generation. Default is QUALITY.
 
-Scale of the generated music.
+  {% /summary %}
 
-{% table %}
-  * Value
-  * Description
+  Possible values:
 
-  ---
+  - `MUSIC_GENERATION_MODE_UNSPECIFIED`: This value is unused.
+  - `QUALITY`: This mode steers text prompts to regions of latent space with higher quality music.
+  - `DIVERSITY`: This mode steers text prompts to regions of latent space with a larger diversity of music.
+  - `VOCALIZATION`: This mode steers text prompts to regions of latent space more likely to generate vocal music.
 
-  * `SCALE_UNSPECIFIED`
-  * Default value. This value is unused.
+  {% /details %}
 
-  ---
-
-  * `C_MAJOR_A_MINOR`
-  * C major or A minor
-
-  ---
-
-  * `D_FLAT_MAJOR_B_FLAT_MINOR`
-  * D flat major or B flat minor
-
-  ---
-
-  * `D_MAJOR_B_MINOR`
-  * D major or B minor
-
-  ---
-
-  * `E_FLAT_MAJOR_C_MINOR`
-  * E flat major or C minor
-
-  ---
-
-  * `E_MAJOR_D_FLAT_MINOR`
-  * E major or D flat minor
-
-  ---
-
-  * `F_MAJOR_D_MINOR`
-  * F major or D minor
-
-  ---
-
-  * `G_FLAT_MAJOR_E_FLAT_MINOR`
-  * G flat major or E flat minor
-
-  ---
-
-  * `G_MAJOR_E_MINOR`
-  * G major or E minor
-
-  ---
-
-  * `A_FLAT_MAJOR_F_MINOR`
-  * A flat major or F minor
-
-  ---
-
-  * `A_MAJOR_G_FLAT_MINOR`
-  * A major or G flat minor
-
-  ---
-
-  * `B_FLAT_MAJOR_G_MINOR`
-  * B flat major or G minor
-
-  ---
-
-  * `B_MAJOR_A_FLAT_MINOR`
-  * B major or A flat minor
-{% /table %}
+{% /section %}
 
 ### BidiGenerateMusicPlaybackControl  {% id="BidiGenerateMusicPlaybackControl" %}
 
-Playback control for the music generation.
+**Possible values:**
 
-{% table %}
-  * Value
-  * Description
-
-  ---
-
-  * `PLAYBACK_CONTROL_UNSPECIFIED`
-  * This value is unused.
-
-  ---
-
-  * `PLAY`
-  * Start generating the music.
-
-  ---
-
-  * `PAUSE`
-  * Hold the music generation. Use PLAY to resume from the current position.
-
-  ---
-
-  * `STOP`
-  * Stop the music generation and reset the context (prompts retained). Use PLAY to restart the music generation.
-
-  ---
-
-  * `RESET_CONTEXT`
-  * Reset the context (prompts retained) without stopping the music generation.
-{% /table %}
+- `PLAYBACK_CONTROL_UNSPECIFIED`: This value is unused.
+- `PLAY`: Start generating the music.
+- `PAUSE`: Hold the music generation. Use PLAY to resume from the current position.
+- `STOP`: Stop the music generation and reset the context (prompts retained). Use PLAY to restart the music generation.
+- `RESET_CONTEXT`: Reset the context (prompts retained) without stopping the music generation.
 
 ### BidiGenerateMusicServerContent  {% id="BidiGenerateMusicServerContent" %}
 
-Incremental server update generated by the model in response to client messages.
+Incremental server update generated by the model in response to client
+messages.
 
-Content is generated as quickly as possible, and not in real time. Clients may choose to buffer and play it out in real time.
+Content is generated as quickly as possible, and not in real time. Clients
+may choose to buffer and play it out in real time.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **audioChunks**: [`AudioChunk`](/api-reference/live-music#AudioChunk) `array`
 
-  * `audioChunks[]`
-  * [`AudioChunk`](/api-reference/live-music#AudioChunk)
-  * Output only. Audio chunks that the model has generated.
-{% /table %}
+  Output only. Audio chunks that the model has generated.
+
+{% /section %}
 
 ### BidiGenerateMusicServerMessage  {% id="BidiGenerateMusicServerMessage" %}
 
 Response message for the BidiGenerateMusic call.
 
-Union field `messageType`. The type of the message. `messageType` can be only one of the following:
+**Properties:**
 
-{% table %}
-  * Field
-  * Type
-  * Description
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **messageType**: `Union type`
 
-  ---
+  The type of the message.
 
-  * `setupComplete`
-  * [`BidiGenerateMusicSetupComplete`](/api-reference/live-music#BidiGenerateMusicSetupComplete)
-  * Output only. Sent in response to a `BidiGenerateMusicSetup` message from the client when setup is complete.
+  {% /summary %}
 
-  ---
+  Union field `messageType` can be only one of the following:
 
-  * `serverContent`
-  * [`BidiGenerateMusicServerContent`](/api-reference/live-music#BidiGenerateMusicServerContent)
-  * Output only. Content generated by the model in response to client messages.
+  **setupComplete**: [`BidiGenerateMusicSetupComplete`](/api-reference/live-music#BidiGenerateMusicSetupComplete)
 
-  ---
+  Output only. Sent in response to a [`BidiGenerateMusicSetup`](/api-reference/live-music#BidiGenerateMusicSetup) message from the client when setup is complete.
 
-  * `filteredPrompt`
-  * [`BidiGenerateMusicFilteredPrompt`](/api-reference/live-music#BidiGenerateMusicFilteredPrompt)
-  * Output only. Filtered prompt with reason.
+  **serverContent**: [`BidiGenerateMusicServerContent`](/api-reference/live-music#BidiGenerateMusicServerContent)
 
-  ---
+  Output only. Content generated by the model in response to client messages.
 
-  * `warning`
-  * `string`
-  * Output only. The warning message from the server. Warnings won't terminate the stream.
-{% /table %}
+  **filteredPrompt**: [`BidiGenerateMusicFilteredPrompt`](/api-reference/live-music#BidiGenerateMusicFilteredPrompt)
+
+  Output only. Filtered prompt with reason.
+
+  **warning**: `string`
+
+  Output only. The warning message from the server. Warnings won't terminate the stream.
+
+  {% /details %}
+
+{% /section %}
 
 ### BidiGenerateMusicSetup  {% id="BidiGenerateMusicSetup" %}
 
-Message to be sent in the first (and only in the first) `BidiGenerateMusicClientMessage`.
+Message to be sent in the first (and only in the first)
+[`BidiGenerateMusicClientMessage`](/api-reference/live-music#BidiGenerateMusicClientMessage).
 
-Clients should wait for a `BidiGenerateMusicSetupComplete` message before sending any additional messages.
+Clients should wait for a [`BidiGenerateMusicSetupComplete`](/api-reference/live-music#BidiGenerateMusicSetupComplete) message before
+sending any additional messages.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **model**: {% mark %}required{% /mark %} `string`
 
-  * `model`
-  * `string`
-  *     Required. The model's resource name. This serves as an ID for the model to use.
+  The model's resource name. This serves as an ID for the model to use. Format: `models/{model}`
 
-    Format: `models/{model}`
-
-{% /table %}
+{% /section %}
 
 ### BidiGenerateMusicSetupComplete  {% id="BidiGenerateMusicSetupComplete" %}
 
-Sent in response to a `BidiGenerateMusicSetup` message from the client.
+Sent in response to a [`BidiGenerateMusicSetup`](/api-reference/live-music#BidiGenerateMusicSetup) message from the client.
 
-This type has no fields.
+### SourceMetadata  {% id="SourceMetadata" %}
+
+Metadata about the input source used for generating this audio chunk.
+
+**Properties:**
+
+{% section class="api-ref-property-list" %}
+  **clientContent**: [`BidiGenerateMusicClientContent`](/api-reference/live-music#BidiGenerateMusicClientContent)
+
+  Weighted prompts for generating this audio chunk.
+
+  {% hr /%}
+
+  **musicGenerationConfig**: [`BidiGenerateMusicGenerationConfig`](/api-reference/live-music#BidiGenerateMusicGenerationConfig)
+
+  Music generation config for generating this audio chunk.
+
+{% /section %}
 
 ### WeightedPrompt  {% id="WeightedPrompt" %}
 
 Weighted prompt as the model input.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **prompt**: `Union type`
 
-  * `weight`
-  * `float`
-  *     Required. Weight of the prompt.
+  {% /summary %}
 
-    The weight is used to control the relative importance of the prompt. Higher weights are more important than lower weights.
+  Union field `prompt` can be only one of the following:
 
-    Weights of all weighted_prompts in this BidiGenerateMusicClientContent must not be all 0. Weights of all weighted_prompts in this BidiGenerateMusicClientContent message will be normalized.
+  **text**: `string`
 
-{% /table %}
+  Text prompt.
 
-Union field `prompt`. `prompt` can be only one of the following:
+  {% /details %}
 
-{% table %}
-  * Field
-  * Type
-  * Description
+  {% hr /%}
 
-  ---
+  **weight**: {% mark %}required{% /mark %} `number`
 
-  * `text`
-  * `string`
-  * Text prompt.
-{% /table %}
+  Weight of the prompt. The weight is used to control the relative importance of the prompt. Higher weights are more important than lower weights. Weights of all weighted_prompts in this BidiGenerateMusicClientContent must not be all 0. Weights of all weighted_prompts in this BidiGenerateMusicClientContent message will be normalized.
+
+{% /section %}
 
 ## More information on types  {% id="more-info" %}
 

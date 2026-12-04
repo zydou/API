@@ -12,20 +12,7 @@ model. By configuring the Live API with translation settings, you can stream
 audio in one language and receive translated audio output in another language,
 enabling seamless real-time voice-to-voice translation.
 
-{% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" icon="mic" variant="primary" %}
-  Try Live Translate in Google AI Studio
-
-{% /button %}
-
-{% button href="https://github.com/google-gemini/gemini-live-api-examples" icon="code" variant="primary" %}
-  Clone the example app from GitHub
-
-{% /button %}
-
-{% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}
-  Use coding agent skills
-
-{% /button %}
+{% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/gemini-live-api-examples" icon="code" variant="primary" %}Clone examples from GitHub{% /button %} {% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
 
 ## Live Agent vs. Live Translation  {% id="live-agent-vs-live-translation" %}
 

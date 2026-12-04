@@ -176,6 +176,17 @@ Stored background interactions follow the standard [Interactions API data storag
 
 To remove a background interaction earlier, [delete the interaction](/docs/background-execution#cancellation-and-deletion) after retrieving the result.
 
+### Error handling and rate limits  {% id="error-handling-and-rate-limits" %}
+
+Creating a background interaction (`background=True`) immediately returns `status: "in_progress"`. Because execution runs on the server, the API surfaces downstream model errors and [rate limits](/docs/rate-limits) **asynchronously** instead of returning an immediate HTTP `429` or `5xx` error on `create`:
+
+*   **Asynchronous `429` and quota enforcement:** Model quota checks—including per-minute (RPM/TPM) and Free Tier daily (RPD) limits—run during background execution. When your project exceeds a quota, `create` can still return HTTP `200` (`in_progress`). The interaction then transitions to `status: "failed"` with `RESOURCE_EXHAUSTED` in `interaction.errors` (or `rate_limit_exceeded`, `quota_exceeded`, or `too_many_requests` on SSE streams).
+*   **Inspect `status` and `errors` when polling:** Polling a failed background interaction via `GET /interactions/{id}` returns HTTP `200` with `status: "failed"` and diagnostic entries in `errors`. Check `interaction.status` and `interaction.errors` instead of relying only on HTTP status codes.
+*   **Retry strategy:**
+    *   For transient backend errors (`UNAVAILABLE`, `DEADLINE_EXCEEDED`, or `INTERNAL` in `interaction.errors`, or `service_unavailable`, `deadline_exceeded`, or `api_error` on SSE streams), start a new background interaction using exponential backoff with jitter. See the [Retry strategy](/docs/troubleshooting#retry-strategy) and [API errors](/docs/api-errors) guides.
+    *   For quota errors (`RESOURCE_EXHAUSTED`, or SSE `rate_limit_exceeded`, `quota_exceeded`, or `too_many_requests`), check whether you hit a per-minute or daily limit on the [Rate limits](/docs/rate-limits) page. Retry per-minute limits with backoff; daily (RPD) limits reset at midnight Pacific time and continue failing asynchronously until reset or billing tier upgrade.
+
+
 ## Retrieve results  {% id="retrieve-results" %}
 
 Obtain background interaction results using either **polling** or **streaming**.

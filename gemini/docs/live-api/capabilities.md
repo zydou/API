@@ -67,7 +67,7 @@ The following table summarizes the key differences between
 
   ---
 
-  * **[Turn coverage](/api-reference/live#RealtimeInputConfig.TurnCoverage)**
+  * **[Turn coverage](/api-reference/live#RealtimeInputConfig)**
   * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
   * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
   * Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`. The model's turn includes detected audio activity and all video frames.
@@ -731,7 +731,11 @@ custom replicated voices created with
 
 Pass a prebuilt voice name in `speech_config.voice_config.prebuilt_voice_config`
 (or pass a prebuilt name, replicated `voice_...` ID, or stateless `voicekey_...`
-in `speech_config.voice_config.voice`):
+in `speech_config.voice_config.voice`). On `gemini-4-live`, `gemini-3.8-live`,
+and `gemini-3.8-live-extended-thinking`, you can also set `language_code` to a
+BCP-47 locale (including regional English locales such as `en-US`, `en-GB`,
+`en-AU`, `en-IN`, `en-NG`, and `en-SG`) to control voice language and accent
+conditioning:
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -739,7 +743,8 @@ in `speech_config.voice_config.voice`):
   config = {
       "response_modalities": ["AUDIO"],
       "speech_config": {
-          "voice_config": {"prebuilt_voice_config": {"voice_name": "Kore"}}
+          "voice_config": {"prebuilt_voice_config": {"voice_name": "Kore"}},
+          "language_code": "en-GB",
       },
   }
   ```
@@ -750,13 +755,22 @@ in `speech_config.voice_config.voice`):
   ```javascript
   const config = {
     responseModalities: [Modality.AUDIO],
-    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+    speechConfig: {
+      voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+      languageCode: "en-GB",
+    },
   };
   ```
 
   {% /tab %}
 
 {% /tabs %}
+
+If you set `language_code` without specifying `voice_config`, the API uses the
+default voice (Zephyr) with your chosen locale. If you omit `language_code`,
+prebuilt voices default to `en-US` conditioning, which can override accent
+instructions in your prompt. Legacy Gemini 2.5 native audio models select the
+language automatically and do not support setting `language_code`.
 
 {% callout type="note" %}
   If you're using the `generateContent` API, the set of available voices is
@@ -767,11 +781,7 @@ in `speech_config.voice_config.voice`):
 {% /callout %}
 
 The Multimodal Live API supports
-[multiple languages](/docs/live-api/capabilities#supported-languages). Set
-`speech_config.language_code` alongside a voice on `gemini-4-live` and
-`gemini-3.8-live` to choose a language or regional accent (legacy Gemini 2.5
-native audio models select the language automatically and do not support
-setting `language_code`).
+[multiple languages](/docs/live-api/capabilities#supported-languages).
 
 ## Native audio capabilities  {% id="native-audio-output" %}
 
@@ -1075,10 +1085,11 @@ The Gemini server then discards any pending function calls and sends a
 
 ### Automatic VAD  {% class="hide-from-toc" id="use-automatic-vad" %}
 
-By default, the model automatically performs VAD on
-a continuous audio input stream. VAD can be configured with the
-[`realtimeInputConfig.automaticActivityDetection`](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection)
-field of the [setup configuration](/api-reference/live#BidiGenerateContentSetup).
+By default, the model automatically performs VAD on a continuous audio input
+stream. VAD can be configured with the
+[`realtimeInputConfig.automaticActivityDetection`](/api-reference/live#AutomaticActivityDetection)
+field of the
+[setup configuration](/api-reference/live#BidiGenerateContentSetup).
 
 When the audio stream is paused for more than a second (for example,
 because the user switched off the microphone), an
@@ -1233,8 +1244,8 @@ audio data at any time.
 ### Automatic VAD configuration  {% class="hide-from-toc" id="configure-automatic-vad" %}
 
 For more control over the VAD activity, you can configure the following
-parameters. See [API reference](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection) for more
-info.
+parameters. See [API reference](/api-reference/live#AutomaticActivityDetection)
+for more info.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -1462,7 +1473,8 @@ transcription and model response quality.
 ## Token count  {% id="token-count" %}
 
 You can find the total number of consumed tokens in the
-[usageMetadata](/api-reference/live#UsageMetadata) field of the returned server message.
+[usageMetadata](/api-reference/live#LiveUsageMetadata) field of the returned
+server message.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}
@@ -1607,7 +1619,7 @@ Multimodal Live API supports the following 99 languages.
 | Czech | `cs` | Quechua | `qu` |
 | Danish | `da` | Romanian | `ro` |
 | Dutch | `nl` | Romansh | `rm` |
-| English | `en` | Russian | `ru` |
+| English | `en`, `en-US`, `en-GB`, `en-AU`, `en-IN`, `en-NG`, `en-SG` | Russian | `ru` |
 | Estonian | `et` | Serbian | `sr` |
 | Faroese | `fo` | Sindhi | `sd` |
 | Filipino | `fil` | Sinhala | `si` |

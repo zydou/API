@@ -7,6 +7,20 @@
 
 This page documents updates to the Gemini API.
 
+## December 3, 2026  {% id="12-03-2026" %}
+
+*   **Mid-conversation system instructions (Public Preview)**: The Interactions
+    API now supports `system_input` steps (`v1beta`). Send new system
+    instructions or update function tools (`added_tools` and `removed_tools`)
+    mid-conversation without invalidating the prompt cache.
+
+    Mid-conversation system instructions work with Gemini 4 models
+    (`gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`) in the
+    Interactions API. See the
+    [Mid-conversation system instructions](/docs/mid-conversation-instructions)
+    guide.
+
+
 ## December 2, 2026  {% id="12-02-2026" %}
 
 *   **Gemini 4 Live (`gemini-4-live`)**: Released

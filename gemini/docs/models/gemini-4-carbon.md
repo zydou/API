@@ -9,6 +9,15 @@ Gemini 4 Carbon (`gemini-4-carbon`) is our most capable reasoning model, built f
 
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" variant="ais" %}Try in Google AI Studio{% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 4 Carbon:
+
+  ```prompt
+  Migrate this project to gemini-4-carbon using https://aistudio.google.com/docs/models/gemini-4-carbon.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Documentation  {% id="documentation" %}
 
 Visit the [What's new in Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon) page

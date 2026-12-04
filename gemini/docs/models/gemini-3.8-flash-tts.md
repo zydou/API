@@ -12,6 +12,15 @@ stability.
 
 {% button href="https://aistudio.google.com?model=gemini-3.8-flash-tts" variant="ais" %}Try in Google AI Studio{% /button %}
 
+{% callout type="info" %}
+  Use your coding agent to migrate to Gemini 3.8 Flash TTS:
+
+  ```prompt
+  Migrate this project's speech generation code to gemini-3.8-flash-tts using https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+  ```
+
+{% /callout %}
+
 ## Overview and capabilities  {% id="overview-and-capabilities" %}
 
 Gemini 3.8 Flash TTS sets a new benchmark for expressive audio generation:

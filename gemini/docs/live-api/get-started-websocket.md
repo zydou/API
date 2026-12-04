@@ -9,20 +9,7 @@ The Gemini Live API allows for real-time, bidirectional interaction with Gemini
 models, supporting audio, video, and text inputs and native audio outputs. This
 guide explains how to integrate directly with the API using raw WebSockets.
 
-{% button href="https://aistudio.google.com/live" icon="mic" variant="primary" %}
-  Try the Live API in Google AI Studio
-
-{% /button %}
-
-{% button href="https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-ephemeral-tokens-websocket" icon="code" variant="primary" %}
-  Clone the example app from GitHub
-
-{% /button %}
-
-{% button href="/docs/coding-agents" icon="terminal" variant="primary" %}
-  Use coding agent skills
-
-{% /button %}
+{% button href="https://aistudio.google.com/live?model=gemini-4-live" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-ephemeral-tokens-websocket" icon="code" variant="primary" %}Clone examples from GitHub{% /button %} {% button href="/docs/coding-agents" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
 
 ## Overview  {% id="overview" %}
 

@@ -101,7 +101,7 @@ async with client.aio.live.connect(model='...', config=config) as session:
         print(message)
 ```
 
-Server messages may have a [`usageMetadata`](/api-reference/live#UsageMetadata) field but will
+Server messages may have a [`usageMetadata`](/api-reference/live#LiveUsageMetadata) field but will
 otherwise include **exactly one** of the other fields from the
 [`BidiGenerateContentServerMessage`](/api-reference/live#BidiGenerateContentServerMessage)
 message. (The `messageType` union is not expressed in JSON so the field will
