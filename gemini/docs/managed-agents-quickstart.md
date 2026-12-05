@@ -455,92 +455,93 @@ the `step.stop` event includes accumulated usage stats. Learn more in the
 
 ## Download files from the environment  {% id="download-files" %}
 
-When the agent creates files inside the sandbox. Download them using the Files
-API with a direct HTTP request (no SDK method yet):
+When the agent creates files inside the sandbox (like `fibonacci.txt` and
+`chart.png` from the previous steps), use `client.environments.files` to list
+and download them:
 
 {% tabs %}
   {% tab label="Python" %}
   ```py
-  import os
-  import requests
-  import tarfile
+  # List files in the workspace directory
+  files = client.environments.files.list(
+      environment=interaction.environment_id,
+      path="workspace",
+  )
+  for file in files.files:
+      print(f"{file.name} ({file.type}) - {file.path}")
   
-  env_id = interaction.environment_id
-  api_key = os.environ["GEMINI_API_KEY"]
-  
-  response = requests.get(
-      f"https://generativelanguage.googleapis.com/v1beta/files/environment-{env_id}:download",
-      params={"alt": "media"},
-      headers={"x-goog-api-key": api_key},
-      allow_redirects=True,
+  # Download chart.png created in the previous step
+  content = client.environments.files.download(
+      environment=interaction.environment_id,
+      path="workspace/chart.png",
   )
   
-  with open("snapshot.tar", "wb") as f:
-      f.write(response.content)
-  
-  with tarfile.open("snapshot.tar") as tar:
-      tar.extractall(path="extracted_snapshot")
+  with open("chart.png", "wb") as f:
+      f.write(content)
   ```
 
   {% /tab %}
 
   {% tab label="JavaScript" %}
   ```javascript
-  import fs from "fs";
-  import { execSync } from "child_process";
+  import * as fs from "fs";
   
-  const envId = interaction.environment_id;
-  const apiKey = process.env.GEMINI_API_KEY || "";
+  // List files in the workspace directory
+  const files = await client.environments.files.list({
+      environment: interaction.environment_id,
+      path: "workspace",
+  });
+  for (const file of files.files || []) {
+      console.log(`${file.name} (${file.type}) - ${file.path}`);
+  }
   
-  const url = `https://generativelanguage.googleapis.com/v1beta/files/environment-${envId}:download?alt=media`;
-  const response = await fetch(url, {
-      headers: {
-          "x-goog-api-key": apiKey,
-      },
+  // Download chart.png created in the previous step
+  const bytes = await client.environments.files.download({
+      environment: interaction.environment_id,
+      path: "workspace/chart.png",
   });
   
-  if (!response.ok) {
-      throw new Error(`Failed to download file: ${response.statusText}`);
-  }
-  
-  const buffer = Buffer.from(await response.arrayBuffer());
-  fs.writeFileSync("snapshot.tar", buffer);
-  
-  if (!fs.existsSync("extracted_snapshot")) {
-      fs.mkdirSync("extracted_snapshot");
-  }
-  execSync("tar -xf snapshot.tar -C extracted_snapshot");
-  
-  console.log(fs.readdirSync("extracted_snapshot"));
+  fs.writeFileSync("chart.png", Buffer.from(bytes));
   ```
 
   {% /tab %}
 
   {% tab label="Java" %}
   ```java
-  import java.net.URI;
-  import java.net.http.HttpClient;
-  import java.net.http.HttpRequest;
-  import java.net.http.HttpResponse;
+  import com.google.genai.Client;
+  import com.google.genai.types.HttpOptions;
+  import com.google.genai.gaos.models.environments.EnvironmentFile;
+  import com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse;
+  import com.google.genai.gaos.models.operations.GetEnvironmentFilesRequest;
   import java.nio.file.Files;
   import java.nio.file.Paths;
+  import java.util.List;
   
+  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
   String envId = "ENVIRONMENT_ID";
-  String apiKey = System.getenv("GEMINI_API_KEY");
   
-  HttpClient httpClient = HttpClient.newBuilder()
-      .followRedirects(HttpClient.Redirect.NORMAL)
-      .build();
+  // List files in the workspace directory
+  GetEnvironmentFilesResponse files =
+      client.environments.files()
+          .list(
+              GetEnvironmentFilesRequest.builder()
+                  .environment(envId)
+                  .path("workspace")
+                  .build())
+          .getEnvironmentFilesResponse()
+          .orElseThrow();
+  for (EnvironmentFile file : files.files().orElse(List.of())) {
+      System.out.println(
+          file.name().orElse("")
+              + " ("
+              + file.type().map(t -> t.value()).orElse("")
+              + ") - "
+              + file.path().orElse(""));
+  }
   
-  HttpRequest request = HttpRequest.newBuilder()
-      .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/files/environment-" + envId + ":download?alt=media"))
-      .header("x-goog-api-key", apiKey)
-      .GET()
-      .build();
-  
-  HttpResponse<byte[]> response = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray());
-  Files.write(Paths.get("snapshot.tar"), response.body());
-  System.out.println("Saved snapshot to snapshot.tar");
+  // Download chart.png created in the previous step
+  byte[] content = client.environments.files().download(envId, "workspace/chart.png");
+  Files.write(Paths.get("chart.png"), content);
   ```
 
   {% /tab %}
@@ -552,38 +553,44 @@ API with a direct HTTP request (no SDK method yet):
   import (
       "context"
       "fmt"
-      "io"
       "log"
-      "net/http"
       "os"
+  
+      "google.golang.org/genai"
+      "google.golang.org/genai/interactions/models/operations"
   )
   
   func main() {
       ctx := context.Background()
+      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      if err != nil {
+          log.Fatal(err)
+      }
+  
       envID := "ENVIRONMENT_ID"
-      apiKey := os.Getenv("GEMINI_API_KEY")
   
-      url := fmt.Sprintf("https://generativelanguage.googleapis.com/v1beta/files/environment-%s:download?alt=media", envID)
-      req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+      // List files in the workspace directory
+      filesRes, err := client.Environments.Files.List(ctx, operations.GetEnvironmentFilesRequest{
+          Environment: envID,
+          Path:        "workspace",
+      })
       if err != nil {
           log.Fatal(err)
       }
-      req.Header.Set("x-goog-api-key", apiKey)
+      if filesRes.GetEnvironmentFilesResponse != nil {
+          for _, file := range filesRes.GetEnvironmentFilesResponse.Files {
+              fmt.Printf("%s (%s) - %s\n", *file.Name, *file.Type, *file.Path)
+          }
+      }
   
-      resp, err := http.DefaultClient.Do(req)
+      // Download chart.png created in the previous step
+      content, err := client.Environments.Files.Download(ctx, envID, "workspace/chart.png")
       if err != nil {
           log.Fatal(err)
       }
-      defer resp.Body.Close()
-  
-      data, err := io.ReadAll(resp.Body)
-      if err != nil {
+      if err := os.WriteFile("chart.png", content, 0644); err != nil {
           log.Fatal(err)
       }
-      if err := os.WriteFile("snapshot.tar", data, 0644); err != nil {
-          log.Fatal(err)
-      }
-      fmt.Println("Saved snapshot to snapshot.tar")
   }
   ```
 
@@ -593,17 +600,24 @@ API with a direct HTTP request (no SDK method yet):
   ```shell
   ENV_ID="your_environment_id_here"
   
-  curl -L -X GET "https://generativelanguage.googleapis.com/v1beta/files/environment-$ENV_ID:download?alt=media" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -o snapshot.tar
+  # List files in the workspace directory
+  curl -X GET "https://generativelanguage.googleapis.com/v1beta/environments/$ENV_ID/files/workspace" \
+    -H "x-goog-api-key: $GEMINI_API_KEY"
   
-  mkdir -p extracted_snapshot
-  tar -xf snapshot.tar -C extracted_snapshot
+  # Download chart.png created in the previous step
+  curl -L -X GET "https://generativelanguage.googleapis.com/v1beta/environments/$ENV_ID/files/workspace/chart.png?alt=media" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -o chart.png
   ```
 
   {% /tab %}
 
 {% /tabs %}
+
+You can also download entire directories as tar archives or upload files and
+archives into the sandbox using `client.environments.files.upload()`. Learn more
+in
+[Manage files in the environment](/docs/agent-environment#download-files-from-the-environment).
 
 ## Save a managed agent  {% id="save-managed-agent" %}
 
@@ -616,8 +630,12 @@ When you save an agent, notice the architectural symmetry with inline
 interactions: you specify `base_agent: "antigravity-preview-09-2026"` and can
 pass an `agent_config` with your chosen `model` just as you would on
 `interactions.create`. You also define a `base_environment` (either from sources
-or by forking an existing environment). The agent will use this environment and
-model configuration for every new interaction.
+or by forking an existing environment). In addition to instructions
+(`.agents/AGENTS.md`) and skills (`.agents/skills`), your `base_environment` can
+mount deterministic [hooks](/docs/agent-hooks) (`.agents/hooks.json`) and attach
+server-managed [credentials](/docs/agent-credentials) so secrets never enter the
+sandbox in plaintext. The agent will use this environment and model
+configuration for every new interaction.
 
 **From sources:** Define sources inline, or from other sources such as GitHub
 or Cloud Storage.
@@ -931,7 +949,6 @@ forks the base environment, so every run starts clean:
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -H "Api-Revision: 2026-05-20" \
   -d '{
       "agent": "fibonacci-analyst",
       "environment": "remote",
@@ -945,8 +962,10 @@ forks the base environment, so every run starts clean:
 
 ## What's next  {% id="whats-next" %}
 
-- [Antigravity Agent](/docs/antigravity-agent): capabilities, supported tools, multimodal input, pricing, and limitations.
-- [Building Managed Agents](/docs/custom-agents): extend Antigravity with your own instructions, skills, and data.
-- [Environments](/docs/agent-environment): sources, networking, lifecycle, resource limits.
+- [Antigravity Agent](/docs/antigravity-agent): capabilities, model selection, budget controls, background execution, scheduled triggers, and pricing.
+- [Building Managed Agents](/docs/custom-agents): extend Antigravity with your own instructions (`AGENTS.md`), skills (`SKILL.md`), and custom tools.
+- [Environments](/docs/agent-environment): file uploads and downloads, environment variables, networking, and environment lifecycle API.
+- [Credentials](/docs/agent-credentials): store API keys and OAuth2 tokens as server-managed secrets injected by the egress proxy.
+- [Hooks](/docs/agent-hooks): run deterministic `pre_tool_execution` and `post_tool_execution` guardrails and audit scripts.
 - [Interactions API](/docs/interactions-overview): the underlying API for models and agents.
 

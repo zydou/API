@@ -5289,6 +5289,66 @@ A step in the interaction.
 
 {% details %}
   {% summary %}
+  **SystemInputStep**
+
+  {% /summary %}
+
+  A step representing mid-conversation developer instructions.
+
+  {% two-column-layout %}
+  {% left-column %}
+  {% section class="api-ref-property-list" %}
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `system_input`
+
+  {% hr /%}
+
+  **content**: [`Content`](/api-reference/interactions-api/cancel-interaction-by-id#Resource:Content) `array`
+
+  The content of the system input step.
+
+  {% hr /%}
+
+  **added_tools**: [`Tool`](/api-reference/interactions-api/cancel-interaction-by-id#Resource:Tool) `array`
+
+  Optional. Tools dynamically added at this point in the conversation.
+
+  {% hr /%}
+
+  **removed_tools**: [`Tool`](/api-reference/interactions-api/cancel-interaction-by-id#Resource:Tool) `array`
+
+  Optional. Tools dynamically removed at this point in the conversation.
+
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example**
+
+  **SystemInputStep**
+
+  ```json
+  {
+    "type": "system_input",
+    "content": [
+      {
+        "type": "text",
+        "text": "Respond in French."
+      }
+    ]
+  }
+  ```
+
+  {% /right-column %}
+
+  {% /two-column-layout %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
   **ThoughtStep**
 
   {% /summary %}

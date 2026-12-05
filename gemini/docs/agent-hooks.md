@@ -1257,6 +1257,8 @@ Send real-time audit events from inside the sandbox to an external monitoring se
 
 ## What's next  {% id="whats-next" %}
 
+- Start building with the [Managed agents quickstart](/docs/managed-agents-quickstart).
+- Store API keys and OAuth2 tokens as server-managed [Credentials](/docs/agent-credentials).
 - Learn how to configure persistent [remote sandboxes and environments](/docs/agent-environment).
 - Explore the capabilities and built-in tools of the [Antigravity agent](/docs/antigravity-agent).
 - Review the [Interactions API overview](/docs/interactions-overview) for multi-turn sessions and streaming.

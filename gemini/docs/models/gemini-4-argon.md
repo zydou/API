@@ -52,7 +52,7 @@ Visit [What's new in Gemini 4 Argon](/docs/whats-new-gemini-4-argon) for referen
 
     {% /section %}
 
-  *     **Inputs** Text, Image, Video, Audio, and PDF
+  *     **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 
     **Output** Text
 

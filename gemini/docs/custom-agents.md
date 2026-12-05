@@ -2021,5 +2021,7 @@ When creating a managed agent, the `id` you specify must follow these rules:
 * [Quickstart](/docs/managed-agents-quickstart): Start building with multi-turn conversations and streaming.
 * [Antigravity Agent](/docs/antigravity-agent): Explore capabilities, tools, and pricing for the default agent.
 * [Agent Environments](/docs/agent-environment): Configure sandboxes, sources, and networking.
+* [Credentials](/docs/agent-credentials): Store secrets and inject authentication headers through the egress proxy.
+* [Hooks](/docs/agent-hooks): Intercept tool calls with deterministic command and HTTP hooks.
 * [Managed Agents API on Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/managed-agents): For creating agents with built-in organizational governance.
 

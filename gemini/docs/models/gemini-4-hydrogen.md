@@ -45,7 +45,7 @@ for full coverage of features, API changes from Gemini 3.8 Flash, and migration 
 
     {% /section %}
 
-  *     **Inputs** Text, Image, Video, Audio, and PDF
+  *     **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 
     **Output** Text
 

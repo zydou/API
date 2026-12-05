@@ -36,7 +36,7 @@ Before you start, make sure you have:
 
 To claim and start using your credits:
 
-1. In [Google AI Studio](https://aistudio.google.com/), click **Claim free API credits** (or the **Redeem** credits card if you already have a developer profile and billing account) in the left menu.
+1. In [Google AI Studio](https://aistudio.google.com/), click **Claim monthly credits** (or the **Redeem** credits card if you already have a developer profile and billing account) in the left menu.
 2. Choose an existing Google Cloud project and API key, or keep the auto-created **Default Gemini Project** and key.
 3. Click **Set up billing** to link or create a Cloud Billing account. For Prepay accounts, purchase at least $5 in credits to activate your paid balance.
 4. Review the Google Developer Program Terms of Service and click **Redeem and Continue** (or **Redeem** / **Redeem all**). Leave **Auto-apply future Google Developer Program credits to this billing account** checked so future monthly grants apply automatically.

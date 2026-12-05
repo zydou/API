@@ -1739,7 +1739,9 @@ Unknown fields are rejected rather than ignored, and the error names the field:
 
 ## What's next  {% id="whats-next" %}
 
+*   [Quickstart](/docs/managed-agents-quickstart): Make your first agent call, stream responses, and download files.
 *   [Environments](/docs/agent-environment): Learn how agents run code and persist files.
+*   [Hooks](/docs/agent-hooks): Intercept tool calls with deterministic command and HTTP hooks.
 *   [Agents Overview](/docs/agents): Learn about the core concepts of managed agents.
 *   [Building Custom Agents](/docs/custom-agents): Define your own agents using `AGENTS.md` and `SKILL.md`.
 

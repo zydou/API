@@ -45,7 +45,7 @@ for full coverage of features, API changes, and migration guidance, or read [Cho
 
     {% /section %}
 
-  *     **Inputs** Text, Image, Video, Audio, and PDF
+  *     **Inputs** Text, Image, Video, Audio, and [Documents](/docs/document-processing) (PDF, Office, OpenDocument)
 
     **Output** Text
 
