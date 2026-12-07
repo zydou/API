@@ -205,7 +205,8 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
 If you use **Antigravity**, the **Gemini API plugin** is the fastest way to set up your workspace. It bundles the Gemini Docs MCP server and the official Gemini skills (`gemini-api-dev`, `gemini-api-cli`, `gemini-live-api-dev`, `gemini-omni-flash-api`, `genie-4-live-world`) in one download.
 
 - **Install in Antigravity (UI):** Go to **Settings > Customizations > Build with Google Plugins** and download **Gemini API**.
-- **Install with the CLI:**```bash
+- **Install with the CLI:**
+  ```bash
   agy plugin install https://github.com/google-gemini/gemini-skills
   ```
 
@@ -270,7 +271,8 @@ A configured agent will use `gemini_search_docs` on the `geminiDocs` MCP server 
 ### Troubleshooting  {% id="troubleshooting" %}
 
 - **Skill or MCP server not detected:** Restart your editor (Cursor or VS Code) or terminal session (Claude Code or Codex). Most agents load MCP servers and skills only when they start.
-- **Global skill conflict:** If your agent ignores a globally installed skill, install the skill in your project root without `--global`:```bash
+- **Global skill conflict:** If your agent ignores a globally installed skill, install the skill in your project root without `--global`:
+  ```bash
   npx skills add google-gemini/gemini-skills --skill gemini-api-dev
   ```
 

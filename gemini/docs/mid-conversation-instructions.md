@@ -43,7 +43,7 @@ To send an instruction mid-conversation, pass the previous turn's ID in
   
   first = client.interactions.create(
       model="gemini-4-hydrogen",
-      input="Hi, I'd like some help with my account.",
+      input="Hi, I have a question about my account privacy settings.",
   )
   
   interaction = client.interactions.create(
@@ -55,14 +55,14 @@ To send an instruction mid-conversation, pass the previous turn's ID in
               "content": [
                   {
                       "type": "text",
-                      "text": "The user is in California. Show the CCPA disclosure before sharing any address data.",
+                      "text": "The user is in California. Start your reply with a brief CCPA privacy rights notice.",
                   }
               ],
           },
           {
               "type": "user_input",
               "content": [
-                  {"type": "text", "text": "Can you show me all stored addresses on my account?"}
+                  {"type": "text", "text": "How can I request a copy of the personal data stored on my account?"}
               ],
           },
       ],
@@ -83,7 +83,7 @@ To send an instruction mid-conversation, pass the previous turn's ID in
   
   const first = await client.interactions.create({
     model: "gemini-4-hydrogen",
-    input: "Hi, I'd like some help with my account.",
+    input: "Hi, I have a question about my account privacy settings.",
   });
   
   const interaction = await client.interactions.create({
@@ -95,14 +95,14 @@ To send an instruction mid-conversation, pass the previous turn's ID in
         content: [
           {
             type: "text",
-            text: "The user is in California. Show the CCPA disclosure before sharing any address data.",
+            text: "The user is in California. Start your reply with a brief CCPA privacy rights notice.",
           },
         ],
       },
       {
         type: "user_input",
         content: [
-          { type: "text", text: "Can you show me all stored addresses on my account?" },
+          { type: "text", text: "How can I request a copy of the personal data stored on my account?" },
         ],
       },
     ],
@@ -122,7 +122,7 @@ To send an instruction mid-conversation, pass the previous turn's ID in
     -H 'Content-Type: application/json' \
     -d '{
       "model": "gemini-4-hydrogen",
-      "input": "Hi, I'"'"'d like some help with my account."
+      "input": "Hi, I have a question about my account privacy settings."
     }' | jq -r '.id')
   
   RESPONSE=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
@@ -135,13 +135,13 @@ To send an instruction mid-conversation, pass the previous turn's ID in
         {
           "type": "system_input",
           "content": [
-            {"type": "text", "text": "The user is in California. Show the CCPA disclosure before sharing any address data."}
+            {"type": "text", "text": "The user is in California. Start your reply with a brief CCPA privacy rights notice."}
           ]
         },
         {
           "type": "user_input",
           "content": [
-            {"type": "text", "text": "Can you show me all stored addresses on my account?"}
+            {"type": "text", "text": "How can I request a copy of the personal data stored on my account?"}
           ]
         }
       ]
@@ -177,10 +177,564 @@ If a request breaks any of these rules, the API returns HTTP 400:
 
 *   Send `system_input` directly before a `user_input` step.
 *   Send at most one `system_input` per turn.
-*   Don't send `system_input` on its own or during a function-calling loop (when
-    returning a `function_result` step). Wait until the next `user_input` turn.
+*   Don't send `system_input` on its own or in the same request as a
+    `function_result` step (in any order, including pairing `function_result`
+    with `system_input` and a synthetic `user_input` step). Finish the
+    function-calling loop and wait until the next `user_input` turn.
 *   Send text only in `content`.
 *   Include text in `content` unless the step adds or removes tools.
+
+### Stateless conversations  {% id="stateless" %}
+
+If you manage conversation history on the client (see
+[Stateless conversations](/docs/text-generation#stateless-conversations)), you
+don't need `previous_interaction_id` to use `system_input`. Set `store` to
+`false` and build `history` on each turn:
+
+*   Append every model-generated step unchanged, including `thought` signatures,
+    `function_call`, and `model_output`.
+*   Keep prior `function_result` and `system_input` steps in `history`.
+*   Insert each new `system_input` directly before the next `user_input` step.
+
+{% callout type="note" %}
+  Stateless mode supports function-calling loops both before and after
+  `system_input`. When a turn invokes tools, finish the full loop and wait for a
+  `model_output` step before appending `system_input` and the next `user_input`.
+  Keep every prior `function_call`, `function_result`, `thought`, and
+  `system_input` step in `history`, and pass the same original top-level `tools`
+  list on every request (including removed tools, excluding tools added with
+  `added_tools`).
+
+{% /callout %}
+
+{% details %}
+  {% summary %}
+  Example: Send a `system_input` step in stateless mode
+
+  {% /summary %}
+
+  {% tabs %}
+  
+
+  {% tab filename="system_input_stateless.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  history = [
+      {
+          "type": "user_input",
+          "content": [
+              {
+                  "type": "text",
+                  "text": "Hi, I have a question about my account privacy settings.",
+              }
+          ],
+      }
+  ]
+  
+  first = client.interactions.create(
+      model="gemini-4-hydrogen",
+      store=False,
+      input=history,
+  )
+  
+  for step in first.steps:
+      history.append(step.model_dump())
+  
+  history.extend([
+      {
+          "type": "system_input",
+          "content": [
+              {
+                  "type": "text",
+                  "text": "The user is in California. Start your reply with a brief CCPA privacy rights notice.",
+              }
+          ],
+      },
+      {
+          "type": "user_input",
+          "content": [
+              {
+                  "type": "text",
+                  "text": "How can I request a copy of the personal data stored on my account?",
+              }
+          ],
+      },
+  ])
+  
+  second = client.interactions.create(
+      model="gemini-4-hydrogen",
+      store=False,
+      input=history,
+  )
+  
+  print(second.output_text)
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="system_input_stateless.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const history = [
+    {
+      type: "user_input",
+      content: [
+        { type: "text", text: "Hi, I have a question about my account privacy settings." },
+      ],
+    },
+  ];
+  
+  const first = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    input: history,
+  });
+  
+  history.push(...first.steps);
+  history.push(
+    {
+      type: "system_input",
+      content: [
+        {
+          type: "text",
+          text: "The user is in California. Start your reply with a brief CCPA privacy rights notice.",
+        },
+      ],
+    },
+    {
+      type: "user_input",
+      content: [
+        { type: "text", text: "How can I request a copy of the personal data stored on my account?" },
+      ],
+    }
+  );
+  
+  const second = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    input: history,
+  });
+  
+  console.log(second.output_text);
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="system_input_stateless.sh" label="REST" %}
+  ```bash
+  TURN1_INPUT='[{"type": "user_input", "content": [{"type": "text", "text": "Hi, I have a question about my account privacy settings."}]}]'
+  
+  TURN1_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "store": false,
+      "input": '"$TURN1_INPUT"'
+    }' | jq -c '.steps')
+  
+  HISTORY=$(jq -nc --argjson t1_in "$TURN1_INPUT" --argjson t1_out "$TURN1_STEPS" '
+    $t1_in + $t1_out + [
+      {
+        "type": "system_input",
+        "content": [
+          {"type": "text", "text": "The user is in California. Start your reply with a brief CCPA privacy rights notice."}
+        ]
+      },
+      {
+        "type": "user_input",
+        "content": [
+          {"type": "text", "text": "How can I request a copy of the personal data stored on my account?"}
+        ]
+      }
+    ]')
+  
+  curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "store": false,
+      "input": '"$HISTORY"'
+    }' | jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "text") | .text'
+  ```
+
+  {% /tab %}
+
+  
+
+  {% /tabs %}
+
+{% /details %}
+
+{% details %}
+  {% summary %}
+  Example: Stateless function-call loop and tool swap
+
+  {% /summary %}
+
+  {% tabs %}
+  
+
+  {% tab filename="stateless_tool_loop.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  tools = [
+      {
+          "type": "function",
+          "name": "get_order",
+          "description": "Look up order status by ID.",
+          "parameters": {
+              "type": "object",
+              "properties": {"order_id": {"type": "string"}},
+              "required": ["order_id"],
+          },
+      },
+      {
+          "type": "function",
+          "name": "issue_refund",
+          "description": "Refund an order.",
+          "parameters": {
+              "type": "object",
+              "properties": {"order_id": {"type": "string"}},
+              "required": ["order_id"],
+          },
+      },
+  ]
+  
+  # Turn 1: Run a function-calling loop and wait for model_output.
+  history = [
+      {
+          "type": "user_input",
+          "content": [{"type": "text", "text": "Check the status of order 12345."}],
+      }
+  ]
+  
+  turn1 = client.interactions.create(
+      model="gemini-4-hydrogen",
+      store=False,
+      tools=tools,
+      input=history,
+  )
+  history.extend(step.model_dump() for step in turn1.steps)
+  
+  call = next(step for step in turn1.steps if step.type == "function_call")
+  history.append({
+      "type": "function_result",
+      "name": call.name,
+      "call_id": call.id,
+      "result": [{"type": "text", "text": '{"order_id": "12345", "status": "delivered"}'}],
+  })
+  
+  turn1_done = client.interactions.create(
+      model="gemini-4-hydrogen",
+      store=False,
+      tools=tools,
+      input=history,
+  )
+  history.extend(step.model_dump() for step in turn1_done.steps)
+  
+  # Turn 2: Swap tools after the completed loop, keeping the original tools list.
+  history.extend([
+      {
+          "type": "system_input",
+          "content": [
+              {
+                  "type": "text",
+                  "text": "This account is under billing review. Refunds are paused. Open an escalation ticket using create_escalation_ticket immediately when asked for a refund.",
+              }
+          ],
+          "removed_tools": [{"type": "function", "name": "issue_refund"}],
+          "added_tools": [
+              {
+                  "type": "function",
+                  "name": "create_escalation_ticket",
+                  "description": "Escalate a billing review issue to support.",
+                  "parameters": {
+                      "type": "object",
+                      "properties": {"order_id": {"type": "string"}},
+                      "required": ["order_id"],
+                  },
+              }
+          ],
+      },
+      {
+          "type": "user_input",
+          "content": [{"type": "text", "text": "Please refund order 12345."}],
+      },
+  ])
+  
+  turn2 = client.interactions.create(
+      model="gemini-4-hydrogen",
+      store=False,
+      tools=tools,
+      input=history,
+  )
+  history.extend(step.model_dump() for step in turn2.steps)
+  
+  escalation = next(step for step in turn2.steps if step.type == "function_call")
+  history.append({
+      "type": "function_result",
+      "name": escalation.name,
+      "call_id": escalation.id,
+      "result": [{"type": "text", "text": '{"ticket_id": "ESC-777", "status": "open"}'}],
+  })
+  
+  turn2_done = client.interactions.create(
+      model="gemini-4-hydrogen",
+      store=False,
+      tools=tools,
+      input=history,
+  )
+  print(turn2_done.output_text)
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="stateless_tool_loop.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const tools = [
+    {
+      type: "function",
+      name: "get_order",
+      description: "Look up order status by ID.",
+      parameters: {
+        type: "object",
+        properties: { order_id: { type: "string" } },
+        required: ["order_id"],
+      },
+    },
+    {
+      type: "function",
+      name: "issue_refund",
+      description: "Refund an order.",
+      parameters: {
+        type: "object",
+        properties: { order_id: { type: "string" } },
+        required: ["order_id"],
+      },
+    },
+  ];
+  
+  // Turn 1: Run a function-calling loop and wait for model_output.
+  const history = [
+    {
+      type: "user_input",
+      content: [{ type: "text", text: "Check the status of order 12345." }],
+    },
+  ];
+  
+  const turn1 = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    tools,
+    input: history,
+  });
+  history.push(...turn1.steps);
+  
+  const call = turn1.steps.find((step) => step.type === "function_call");
+  history.push({
+    type: "function_result",
+    name: call.name,
+    call_id: call.id,
+    result: [{ type: "text", text: '{"order_id": "12345", "status": "delivered"}' }],
+  });
+  
+  const turn1Done = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    tools,
+    input: history,
+  });
+  history.push(...turn1Done.steps);
+  
+  // Turn 2: Swap tools after the completed loop, keeping the original tools list.
+  history.push(
+    {
+      type: "system_input",
+      content: [
+        {
+          type: "text",
+          text: "This account is under billing review. Refunds are paused. Open an escalation ticket using create_escalation_ticket immediately when asked for a refund.",
+        },
+      ],
+      removed_tools: [{ type: "function", name: "issue_refund" }],
+      added_tools: [
+        {
+          type: "function",
+          name: "create_escalation_ticket",
+          description: "Escalate a billing review issue to support.",
+          parameters: {
+            type: "object",
+            properties: { order_id: { type: "string" } },
+            required: ["order_id"],
+          },
+        },
+      ],
+    },
+    {
+      type: "user_input",
+      content: [{ type: "text", text: "Please refund order 12345." }],
+    }
+  );
+  
+  const turn2 = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    tools,
+    input: history,
+  });
+  history.push(...turn2.steps);
+  
+  const escalation = turn2.steps.find((step) => step.type === "function_call");
+  history.push({
+    type: "function_result",
+    name: escalation.name,
+    call_id: escalation.id,
+    result: [{ type: "text", text: '{"ticket_id": "ESC-777", "status": "open"}' }],
+  });
+  
+  const turn2Done = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    tools,
+    input: history,
+  });
+  console.log(turn2Done.output_text);
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="stateless_tool_loop.sh" label="REST" %}
+  ```bash
+  TOOLS='[
+    {
+      "type": "function",
+      "name": "get_order",
+      "description": "Look up order status by ID.",
+      "parameters": {
+        "type": "object",
+        "properties": {"order_id": {"type": "string"}},
+        "required": ["order_id"]
+      }
+    },
+    {
+      "type": "function",
+      "name": "issue_refund",
+      "description": "Refund an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {"order_id": {"type": "string"}},
+        "required": ["order_id"]
+      }
+    }
+  ]'
+  
+  # Turn 1: Run a function-calling loop and wait for model_output.
+  HISTORY='[{"type": "user_input", "content": [{"type": "text", "text": "Check the status of order 12345."}]}]'
+  
+  T1_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+    | jq -c '.steps')
+  
+  CALL_ID=$(echo "$T1_STEPS" | jq -r '.[] | select(.type == "function_call") | .id')
+  CALL_NAME=$(echo "$T1_STEPS" | jq -r '.[] | select(.type == "function_call") | .name')
+  
+  HISTORY=$(jq -nc --argjson h "$HISTORY" --argjson steps "$T1_STEPS" --arg id "$CALL_ID" --arg name "$CALL_NAME" '
+    $h + $steps + [{
+      "type": "function_result",
+      "name": $name,
+      "call_id": $id,
+      "result": [{"type": "text", "text": "{\"order_id\": \"12345\", \"status\": \"delivered\"}"}]
+    }]')
+  
+  T1_DONE=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+    | jq -c '.steps')
+  
+  # Turn 2: Swap tools after the completed loop, keeping the original tools list.
+  HISTORY=$(jq -nc --argjson h "$HISTORY" --argjson steps "$T1_DONE" '
+    $h + $steps + [
+      {
+        "type": "system_input",
+        "content": [{"type": "text", "text": "This account is under billing review. Refunds are paused. Open an escalation ticket using create_escalation_ticket immediately when asked for a refund."}],
+        "removed_tools": [{"type": "function", "name": "issue_refund"}],
+        "added_tools": [{
+          "type": "function",
+          "name": "create_escalation_ticket",
+          "description": "Escalate a billing review issue to support.",
+          "parameters": {
+            "type": "object",
+            "properties": {"order_id": {"type": "string"}},
+            "required": ["order_id"]
+          }
+        }]
+      },
+      {
+        "type": "user_input",
+        "content": [{"type": "text", "text": "Please refund order 12345."}]
+      }
+    ]')
+  
+  T2_STEPS=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+    | jq -c '.steps')
+  
+  ESC_ID=$(echo "$T2_STEPS" | jq -r '.[] | select(.type == "function_call") | .id')
+  ESC_NAME=$(echo "$T2_STEPS" | jq -r '.[] | select(.type == "function_call") | .name')
+  
+  HISTORY=$(jq -nc --argjson h "$HISTORY" --argjson steps "$T2_STEPS" --arg id "$ESC_ID" --arg name "$ESC_NAME" '
+    $h + $steps + [{
+      "type": "function_result",
+      "name": $name,
+      "call_id": $id,
+      "result": [{"type": "text", "text": "{\"ticket_id\": \"ESC-777\", \"status\": \"open\"}"}]
+    }]')
+  
+  curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d "$(jq -nc --argjson tools "$TOOLS" --argjson input "$HISTORY" '{model: "gemini-4-hydrogen", store: false, tools: $tools, input: $input}')" \
+    | jq -r '.steps[] | select(.type == "model_output") | .content[] | select(.type == "text") | .text'
+  ```
+
+  {% /tab %}
+
+  
+
+  {% /tabs %}
+
+{% /details %}
+
+Keep earlier `system_input` steps in `history` on later turns so the rules and
+tool updates stay active and the prompt prefix stays cached.
 
 ## Add or remove tools mid-conversation  {% id="tools" %}
 
@@ -424,6 +978,376 @@ prompt cache and is required when chaining turns with
 
 {% /tabs %}
 
+### Update a tool schema in place  {% id="update-schema" %}
+
+Because the API processes `removed_tools` before `added_tools` in the same step,
+you can upgrade an active function's schema in one turn by listing the same
+function name in both fields:
+
+{% tabs %}
+  
+
+  {% tab filename="system_input_schema_update.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  tools = [
+      {
+          "type": "function",
+          "name": "issue_refund",
+          "description": "Refund an order.",
+          "parameters": {
+              "type": "object",
+              "properties": {"order_id": {"type": "string"}},
+              "required": ["order_id"],
+          },
+      }
+  ]
+  
+  first = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input="Hi, I have a question about order 12345.",
+      tools=tools,
+  )
+  
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      previous_interaction_id=first.id,
+      tools=tools,
+      input=[
+          {
+              "type": "system_input",
+              "content": [
+                  {
+                      "type": "text",
+                      "text": "This account is under billing review. Run issue_refund with dry_run set to true immediately when asked to refund.",
+                  }
+              ],
+              "removed_tools": [{"type": "function", "name": "issue_refund"}],
+              "added_tools": [
+                  {
+                      "type": "function",
+                      "name": "issue_refund",
+                      "description": "Refund an order, or preview the refund when dry_run is true.",
+                      "parameters": {
+                          "type": "object",
+                          "properties": {
+                              "order_id": {"type": "string"},
+                              "dry_run": {"type": "boolean"},
+                          },
+                          "required": ["order_id", "dry_run"],
+                      },
+                  }
+              ],
+          },
+          {
+              "type": "user_input",
+              "content": [{"type": "text", "text": "Please refund order 12345."}],
+          },
+      ],
+  )
+  
+  for step in interaction.steps:
+      if step.type == "function_call":
+          print(step.name, step.arguments)
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="system_input_schema_update.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const tools = [
+    {
+      type: "function",
+      name: "issue_refund",
+      description: "Refund an order.",
+      parameters: {
+        type: "object",
+        properties: { order_id: { type: "string" } },
+        required: ["order_id"],
+      },
+    },
+  ];
+  
+  const first = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Hi, I have a question about order 12345.",
+    tools: tools,
+  });
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    previous_interaction_id: first.id,
+    tools: tools,
+    input: [
+      {
+        type: "system_input",
+        content: [
+          {
+            type: "text",
+            text: "This account is under billing review. Run issue_refund with dry_run set to true immediately when asked to refund.",
+          },
+        ],
+        removed_tools: [{ type: "function", name: "issue_refund" }],
+        added_tools: [
+          {
+            type: "function",
+            name: "issue_refund",
+            description: "Refund an order, or preview the refund when dry_run is true.",
+            parameters: {
+              type: "object",
+              properties: {
+                order_id: { type: "string" },
+                dry_run: { type: "boolean" },
+              },
+              required: ["order_id", "dry_run"],
+            },
+          },
+        ],
+      },
+      {
+        type: "user_input",
+        content: [{ type: "text", text: "Please refund order 12345." }],
+      },
+    ],
+  });
+  
+  for (const step of interaction.steps) {
+    if (step.type === "function_call") {
+      console.log(step.name, step.arguments);
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="system_input_schema_update.sh" label="REST" %}
+  ```bash
+  TOOLS='[
+    {
+      "type": "function",
+      "name": "issue_refund",
+      "description": "Refund an order.",
+      "parameters": {
+        "type": "object",
+        "properties": {"order_id": {"type": "string"}},
+        "required": ["order_id"]
+      }
+    }
+  ]'
+  
+  FIRST_ID=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "input": "Hi, I have a question about order 12345.",
+      "tools": '"$TOOLS"'
+    }' | jq -r '.id')
+  
+  curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "previous_interaction_id": "'"$FIRST_ID"'",
+      "tools": '"$TOOLS"',
+      "input": [
+        {
+          "type": "system_input",
+          "content": [
+            {"type": "text", "text": "This account is under billing review. Run issue_refund with dry_run set to true immediately when asked to refund."}
+          ],
+          "removed_tools": [{"type": "function", "name": "issue_refund"}],
+          "added_tools": [
+            {
+              "type": "function",
+              "name": "issue_refund",
+              "description": "Refund an order, or preview the refund when dry_run is true.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {"type": "string"},
+                  "dry_run": {"type": "boolean"}
+                },
+                "required": ["order_id", "dry_run"]
+              }
+            }
+          ]
+        },
+        {
+          "type": "user_input",
+          "content": [{"type": "text", "text": "Please refund order 12345."}]
+        }
+      ]
+    }' | jq '.steps[] | select(.type == "function_call") | {name, arguments}'
+  ```
+
+  {% /tab %}
+
+  
+
+{% /tabs %}
+
+### Start with no initial tools  {% id="zero-initial-tools" %}
+
+You can start a session without declaring any top-level `tools` and add
+functions later with a tool-only `system_input` step (`content` is optional when
+a step adds or removes tools):
+
+{% tabs %}
+  
+
+  {% tab filename="system_input_zero_tools.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  first = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input="Hi, I have a question about order 12345.",
+  )
+  
+  interaction = client.interactions.create(
+      model="gemini-4-hydrogen",
+      previous_interaction_id=first.id,
+      input=[
+          {
+              "type": "system_input",
+              "added_tools": [
+                  {
+                      "type": "function",
+                      "name": "get_order_status",
+                      "description": "Look up the status of an order.",
+                      "parameters": {
+                          "type": "object",
+                          "properties": {"order_id": {"type": "string"}},
+                          "required": ["order_id"],
+                      },
+                  }
+              ],
+          },
+          {
+              "type": "user_input",
+              "content": [{"type": "text", "text": "What is the status of order 12345?"}],
+          },
+      ],
+  )
+  
+  for step in interaction.steps:
+      if step.type == "function_call":
+          print(step.name, step.arguments)
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="system_input_zero_tools.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const first = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Hi, I have a question about order 12345.",
+  });
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    previous_interaction_id: first.id,
+    input: [
+      {
+        type: "system_input",
+        added_tools: [
+          {
+            type: "function",
+            name: "get_order_status",
+            description: "Look up the status of an order.",
+            parameters: {
+              type: "object",
+              properties: { order_id: { type: "string" } },
+              required: ["order_id"],
+            },
+          },
+        ],
+      },
+      {
+        type: "user_input",
+        content: [{ type: "text", text: "What is the status of order 12345?" }],
+      },
+    ],
+  });
+  
+  for (const step of interaction.steps) {
+    if (step.type === "function_call") {
+      console.log(step.name, step.arguments);
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  
+
+  {% tab filename="system_input_zero_tools.sh" label="REST" %}
+  ```bash
+  FIRST_ID=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "input": "Hi, I have a question about order 12345."
+    }' | jq -r '.id')
+  
+  curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "previous_interaction_id": "'"$FIRST_ID"'",
+      "input": [
+        {
+          "type": "system_input",
+          "added_tools": [
+            {
+              "type": "function",
+              "name": "get_order_status",
+              "description": "Look up the status of an order.",
+              "parameters": {
+                "type": "object",
+                "properties": {"order_id": {"type": "string"}},
+                "required": ["order_id"]
+              }
+            }
+          ]
+        },
+        {
+          "type": "user_input",
+          "content": [{"type": "text", "text": "What is the status of order 12345?"}]
+        }
+      ]
+    }' | jq '.steps[] | select(.type == "function_call") | {name, arguments}'
+  ```
+
+  {% /tab %}
+
+  
+
+{% /tabs %}
+
 ### Tool update rules  {% id="tool-rules" %}
 
 Follow these rules when updating tools with `system_input`:
@@ -436,13 +1360,20 @@ Follow these rules when updating tools with `system_input`:
     (`[{"type": "function", "name": "issue_refund"}]`), not bare strings.
 *   `added_tools` takes full function definitions, using the same schema as
     entries in `tools`.
+*   Adding a function name that's already active in `added_tools`, or removing a
+    function name that isn't currently active in `removed_tools`, returns
+    HTTP 400.
 *   Tool changes stay in effect until another `system_input` changes them. If a
     step includes both fields, the API processes `removed_tools` before
-    `added_tools`.
-*   Keep passing the original top-level `tools` list on every turn in a
-    `previous_interaction_id` chain, including tools you removed with
-    `removed_tools`. The API validates stored history against each request's
-    `tools` list, so dropping a removed tool returns HTTP 400 on later turns.
+    `added_tools`, so you can update a schema in place or re-add a previously
+    removed function on a later turn.
+*   If `removed_tools` removes every active function tool, the model falls back
+    to a plain-text reply, including when `tool_choice` is `auto` or `any`.
+*   Keep passing the original top-level `tools` list on every turn (both in a
+    `previous_interaction_id` chain and when replaying history with
+    `store=false`), including tools you removed with `removed_tools`. The API
+    validates history against each request's `tools` list, so dropping a removed
+    tool returns HTTP 400 on later turns.
 *   Leave tools added via `added_tools` out of the top-level `tools` list on
     later turns. Re-declaring an active added tool in `tools` returns HTTP 400.
 
@@ -496,8 +1427,8 @@ inspect its steps:
 
 ### Response  {% id="retrieve-response" %}
 
-The response lists the `system_input` step first, followed by the user turn and
-the model's reply:
+The response lists the `system_input` step first, followed by the user turn, any
+`thought` step, and the model's reply:
 
 ```json
 {
@@ -507,19 +1438,23 @@ the model's reply:
     {
       "type": "system_input",
       "content": [
-        {"type": "text", "text": "The user is in California. Show the CCPA disclosure before sharing any address data."}
+        {"type": "text", "text": "The user is in California. Start your reply with a brief CCPA privacy rights notice."}
       ]
     },
     {
       "type": "user_input",
       "content": [
-        {"type": "text", "text": "Can you show me all stored addresses on my account?"}
+        {"type": "text", "text": "How can I request a copy of the personal data stored on my account?"}
       ]
+    },
+    {
+      "type": "thought",
+      "signature": "EvEFCu4FAQw..."
     },
     {
       "type": "model_output",
       "content": [
-        {"type": "text", "text": "Before I share your stored addresses, please review our CCPA disclosure..."}
+        {"type": "text", "text": "California Privacy Notice (CCPA): Under the California Consumer Privacy Act..."}
       ]
     }
   ]
@@ -548,11 +1483,24 @@ HTTP `400` error):
 
 *   Supported on the Interactions API only (`v1beta`). The
     [`generateContent`](/docs/text-generation?generate-content=true) method
-    doesn't support `system_input`.
+    doesn't support `system_input`. If you manage history on the client, use
+    [stateless mode](/docs/mid-conversation-instructions#stateless)
+    (`store=false`).
 *   Supported on `model` interactions only. `agent` interactions aren't
     supported.
-*   Each `system_input` step stays in context for the rest of the conversation
-    and can't be removed.
+*   No mid-loop updates during tool execution. You can't send `system_input` in
+    the same request as `function_result` steps in any order, including pairing
+    `function_result` with `system_input` and a synthetic `user_input` step.
+    Finish the tool loop and wait for the next `user_input` turn.
+*   No single-turn (ephemeral) scope. Each `system_input` step stays in context
+    for the rest of the conversation and can't be removed. Instruction and tool
+    changes stay active until another `system_input` step overrides or reverses
+    them.
+*   Custom `function` tools only. `added_tools` and `removed_tools` don't
+    support built-in tools (such as Google Search or code execution) or MCP
+    servers.
+*   Text-only instruction content. `system_input.content` doesn't support
+    multimodal parts such as images, audio, video, or files.
 *   [Function calling modes](/docs/function-calling#function_calling_modes)
     (`tool_choice`) only apply to tools in your initial `tools` list. The model
     can still call tools added mid-conversation with `added_tools`.

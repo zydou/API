@@ -74,7 +74,8 @@ from the **same adult speaker** (24kHz mono 16-bit WAV recommended):
 2.  **Consent audio (`consent_audio`):** A recording of the same speaker clearly
     reciting the mandatory consent statement in one of the
     [supported languages](/docs/voice-replication#consent-phrases-by-language)
-    (for example, in English):> *"I am the owner of this voice and I consent to Google using this voice to
+    (for example, in English):
+    > *"I am the owner of this voice and I consent to Google using this voice to
     > create a synthetic voice model."*
 
 
