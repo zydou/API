@@ -20,6 +20,15 @@ case "$NAME" in
     ONLY=()                       # Claude 站索引较全，不强制闭包前缀
     MODE="discover"               # 单一站点前缀，discover + 拼接即可
     ;;
+  claude-platform)
+    # Claude 平台/API 文档，与 claude（code.claude.com 的 Claude Code 文档）
+    # 是两个独立站点。platform.claude.com/llms.txt 列全 999 个英文 .md 页，
+    # 其中 /docs/en/api/ 下 638 页是完整 API 参考（Messages、Admin API 等）。
+    LLMS="https://platform.claude.com/llms.txt"
+    SITE="https://platform.claude.com"
+    ONLY=(--only 'docs/en/*')     # 闭包仅兜底补 /docs/en/ 下的缺失页
+    MODE="llms-flat"
+    ;;
   openai)
     # 分层 llms.txt：各区块 URL 前缀不一致（/api/docs/、/api/reference/…），
     # 不能用单一 SITE 拼接，必须递归爬 llms.txt 拿完整 URL。
@@ -42,7 +51,9 @@ case "$NAME" in
     ONLY=()                       # llms.txt 已列全，闭包仅兜底补漏
     MODE="llms-flat"
     ;;
-  *) echo "unknown site: $NAME" >&2; exit 1 ;;
+  *)
+     echo "unknown site: $NAME" >&2; exit 1
+                                            ;;
 esac
 
 WORK="$(mktemp -d -t "docs_${NAME}_XXXXXX")"
@@ -55,7 +66,11 @@ if [ "$MODE" = "llms-tree" ]; then
   echo "::endgroup::"
 elif [ "$MODE" = "llms-flat" ]; then
   echo "::group::${NAME}: flat llms.txt index from ${LLMS}"
-  timeout 600 python3 -I "$SKILL/jobs_from_llms.py" "$LLMS" > "$WORK/jobs.tsv" \
+  # 只留 .md 页面。llms.txt 常附带 llms-full.txt 这类全站聚合文件，
+  # fetch.py 会按 URL 原名落盘且只清理 rel+".md"，会留下几十 MB 的
+  # 残留文件被 CI 的 git add -A 收进版本库。
+  timeout 600 python3 -I "$SKILL/jobs_from_llms.py" "$LLMS" \
+    | grep -E 'https?://[^[:space:]]+\.md$' > "$WORK/jobs.tsv" \
     || echo "::warning::${NAME}: llms index fetch exceeded budget, using partial page set"
   echo "::endgroup::"
 else
@@ -67,7 +82,7 @@ else
   echo "::endgroup::"
 
   echo "::group::${NAME}: generate jobs"
-  python3 - "$WORK/urls.txt" "$SITE" > "$WORK/jobs.tsv" <<'PY'
+  python3 - "$WORK/urls.txt" "$SITE" > "$WORK/jobs.tsv" << 'PY'
 import sys
 site = sys.argv[2].rstrip("/")
 for line in open(sys.argv[1], encoding="utf-8"):

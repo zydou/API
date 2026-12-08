@@ -25,6 +25,8 @@ jobs:
         include:
           - name: claude
             out: claude
+          - name: claude-platform
+            out: claude-platform
           - name: openai
             out: openai
           - name: telegram
