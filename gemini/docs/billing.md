@@ -2,6 +2,7 @@
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Billing
 
@@ -13,12 +14,12 @@ frequently asked questions (FAQs) about billing.
 
 Billing for the Gemini API is based on your payment history.
 
-| Usage tier | Qualification | [Billing tier cap](/docs/billing#spend-caps) |
-| :--- | :--- | :--- |
-| **Free** | [Active project](/docs/api-key#google-cloud-projects) or free trial; some projects need [verification](/docs/verification) | N/A |
-| **Tier 1** | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
-| **Tier 2** | Paid $100 + 3 days from first successful payment | $2,000 |
-| **Tier 3** | Paid $1,000 + 30 days from first successful payment | $20,000 - $100,000+ |
+| Usage tier | [Prepay](/docs/billing#prepay) qualification | [Postpay](/docs/billing#postpay) qualification | [Billing tier cap](/docs/billing#spend-caps) |
+| :--- | :--- | :--- | :--- |
+| **Free** | [Active project](/docs/api-key#google-cloud-projects) or free trial; some projects need [verification](/docs/verification) | Same as Prepay | N/A |
+| **Tier 1** | [Set up billing](/docs/billing#setup-billing) and add at least $5 to your Prepay balance | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
+| **Tier 2** | Add $100 total to your Prepay balance (no waiting period) | Paid $100 + 3 days from first successful payment | $2,000 |
+| **Tier 3** | Add $1,000 total to your Prepay balance (no waiting period) | Paid $1,000 + 30 days from first successful payment | $20,000 - $100,000+ |
 
 New accounts begin on the Free Tier, which allows access to
 [certain models](/docs/pricing) in the Gemini API and AI Studio,
@@ -35,8 +36,13 @@ responses are **not** used to improve Google products{% sup %}*{% /sup %},
 you can
 [link a billing account](/docs/billing#setup-billing) and [Prepay](/docs/billing#prepay) to move to the
 Paid Tiers.
-Then, you'll move through higher tiers based on cumulative spend and account
-age.
+On Prepay, upgrades to Tiers 2 and 3 are based on total credits added to your
+Prepay balance (manual purchases and auto-reloads, minus any chargebacks or
+reversals). Credits count as soon as the payment clears. You don't need to spend
+them first, and there is no waiting period. On Postpay, you move to higher tiers
+based on cumulative Google Cloud payments and time since your first successful
+payment. To request an unlimited or custom tier with higher limits,
+[submit a request](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform).
 
 Tiers, rate limits, and billing account caps are all determined at the [billing
 account](/docs/billing#cloud-billing) level.
@@ -98,8 +104,12 @@ currencies) of credits to your account.
 ### Upgrade to the next paid tier  {% id="request-an-upgrade" %}
 
 If you're already on a paid tier and meet the [criteria](/docs/billing#about-billing)
-for a plan change, you will be automatically upgraded to the next tier
-(subject to [processing times](/docs/billing#processing-times)).
+for the next tier, your account upgrades automatically (subject to
+[processing times](/docs/billing#processing-times)). On [Prepay](/docs/billing#prepay),
+upgrades to Tiers 2 and 3 happen with no waiting period once your total Prepay
+credit purchases reach $100 or $1,000 and the payment clears, even before you
+spend the credits. To request an unlimited or custom tier with higher limits,
+[submit a request](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform).
 
 ## Verify billing status  {% id="verify-billing" %}
 
@@ -346,9 +356,9 @@ Each [tier](/docs/billing#about-billing) has a maximum monthly spend limit:
 | **Tier 2** | $2,000 |
 | **Tier 3** | $20,000 - $100,000 |
 
-Monthly usage caps are enforced for the Gemini API at the [billing account](/docs/billing#cloud-billing) level. While default limits are preset, you can [request an
-increase](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)
-to accommodate higher usage. Total spend is aggregated across all linked
+Monthly usage caps are enforced for the Gemini API at the [billing account](/docs/billing#cloud-billing) level. While default limits are preset, you can [submit a
+request](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform)
+for an unlimited tier cap or custom higher limits. Total spend is aggregated across all linked
 projects that have the Gemini API service enabled. After the cumulative account
 total reaches the tier limit, service is paused for all projects linked to that
 billing account until the start of the next billing cycle (the 1st of each
@@ -388,9 +398,11 @@ Billing signals and updates don't always happen in real time.
   only resume or upgrade after the purchase of credits is officially
   confirmed.
 
-* **Tier upgrades**: After a successful payment, or when you meet the
-  [upgrade criteria](/docs/billing#about-billing), tier upgrades usually reflect within 10
-  minutes.
+* **Tier upgrades**: After a qualifying Prepay credit purchase clears (on
+  Prepay) or once you meet the [upgrade criteria](/docs/billing#about-billing)
+  (on Postpay), tier upgrades usually reflect within 10 minutes. Chargebacks
+  or reversed payments reduce your qualifying Prepay total and can revert your
+  account to a lower tier.
 
 * **Total Cost breakdown graphs**: The graphs showing your total cost
   breakdown on both the [Billing](https://aistudio.google.com/billing) page
@@ -447,8 +459,12 @@ limits and account caps. If you [change a project](https://docs.cloud.google.com
 from one billing account to another, its tier, and subsequently rate limits and
 account caps, will switch to the tier of the new billing account.
 
-Cumulative spend (towards all Google Cloud products) and account age across all
-projects tied to a billing account counts towards that billing account's
+For Prepay accounts, total Prepay credits added to the billing account (manual
+purchases and auto-reloads, minus any chargebacks or reversals) count toward
+[tier qualifications](/docs/billing#about-billing) as soon as the payment
+clears, even before you spend the credits. For Postpay accounts, cumulative
+payments toward all Google Cloud products and time since the first successful
+payment across all linked projects count toward that billing account's
 [tier qualifications](/docs/billing#about-billing).
 
 You can [unlink a project](https://docs.cloud.google.com/billing/docs/how-to/modify-project#disable_billing_for_a_project)
@@ -483,7 +499,11 @@ You can view your quota and system limits in
 ### How do I move to a higher rate limit tier, or request more quota?  {% class="hide-from-toc" id="how-do-i-request-more-quota" %}
 
 You will automatically be granted more quota when your account reaches the next
-[tier requirements](/docs/rate-limits#usage-tiers).
+[tier requirements](/docs/rate-limits#usage-tiers). Prepay accounts upgrade to
+Tiers 2 and 3 automatically with no waiting period once your total Prepay credit
+purchases reach $100 or $1,000 and the payment clears, before you spend the
+credits. For an unlimited tier or custom higher limits,
+[submit a request](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform).
 
 ### Can I use the Gemini API for free in EEA (including EU), the UK, and CH?  {% class="hide-from-toc" id="is-Gemini-free-in-EEA-UK-CH" %}
 

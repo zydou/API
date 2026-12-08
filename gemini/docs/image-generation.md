@@ -2,6 +2,7 @@
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Nano Banana image generation  {% id="nano-banana-image-generation" %}
 
@@ -2640,6 +2641,14 @@ and latency:
 Note that thinking tokens are billed by default for thinking models, as the
 [thinking process](/docs/image-generation#thinking-process) always happens by default whether you view
 the process or not.
+
+{% callout type="note" %}
+  Image generation models do not support `max_output_tokens`, so omit it from
+  image generation requests. This parameter does not cap image tokens or billed
+  output, and setting it can cause incomplete or failed requests. Use
+  `thinking_level` to control reasoning depth and latency.
+
+{% /callout %}
 
 ## Other image generation modes  {% id="other-modes" %}
 
@@ -6131,6 +6140,13 @@ strategies into your workflow.
   the text and then ask for an image with the text.
 
 * `gemini-nano-banana-2.1` and `gemini-3.1-flash-image` Grounding with Google Search do not support using real-world images of people from web search at this time.
+
+* Image generation models do not support `max_output_tokens`, so omit it from
+  image generation requests. This parameter does not cap image tokens or billed
+  output, and setting it can cause incomplete or failed requests. On supported
+  models, adjust [`thinking_level`](/docs/image-generation#thinking-levels) and
+  [`image_size`](/docs/image-generation#aspect-ratios-and-image-size) to control
+  latency and output tokens.
 
 * All generated images include a [SynthID watermark](https://deepmind.google/technologies/synthid/).
 
