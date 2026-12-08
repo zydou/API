@@ -1,0 +1,5 @@
+# 本仓库是第三方文档的逐页镜像，Markdown 内容必须与上游逐字节一致。
+# 关闭 rumdl 的所有规则（extend-disable 不会被 CLI 覆盖），既不做 lint，
+# 也不让 `rumdl check --fix` / `rumdl fmt` 改写任何页面。
+[global]
+extend-disable = ["ALL"]
