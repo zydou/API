@@ -1,0 +1,15 @@
+# 镜像目录（claude/、claude-platform/、openai/、gemini/、telegram/）保存的是
+# 上游文档原文，其中的示例 token、占位密钥属于上游内容，不是本仓库的凭证。
+# 默认规则集保持启用（useDefault），仅豁免这些镜像路径。
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Verbatim third-party docs mirrors; example credentials are upstream content"
+paths = [
+  '''^claude/''',
+  '''^claude-platform/''',
+  '''^openai/''',
+  '''^gemini/''',
+  '''^telegram/''',
+]
