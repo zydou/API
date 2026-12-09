@@ -54,7 +54,7 @@ to verify signatures later. If you lose the signing secret, you'll have to
   ```python
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   webhook = client.webhooks.create(
       name="MyBatchWebhook",
@@ -73,7 +73,7 @@ to verify signatures later. If you lose the signing secret, you'll have to
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function createWebhook() {
     const webhook = await client.webhooks.create({
@@ -95,13 +95,12 @@ to verify signatures later. If you lose the signing secret, you'll have to
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.webhooks.Webhook;
   import com.google.genai.gaos.models.webhooks.WebhookInput;
   import com.google.genai.gaos.models.webhooks.WebhookSubscribedEvent;
   import java.util.Arrays;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   WebhookInput input =
       WebhookInput.builder()
@@ -138,7 +137,7 @@ to verify signatures later. If you lose the signing secret, you'll have to
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -169,7 +168,7 @@ to verify signatures later. If you lose the signing secret, you'll have to
   {% tab label="REST" %}
   ```shell
   curl -X POST \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks" \
+    "https://generativelanguage.googleapis.com/v1/webhooks" \
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -d '{
@@ -205,7 +204,7 @@ Retrieve details about a specific webhook by its resource name.
   ```python
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   webhook = client.webhooks.get(id="")
   
@@ -220,7 +219,7 @@ Retrieve details about a specific webhook by its resource name.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } }); // Assumes process.env.GEMINI_API_KEY is set
+  const client = new GoogleGenAI(); // Assumes process.env.GEMINI_API_KEY is set
   
   async function getWebhook() {
     const webhook = await client.webhooks.get("");
@@ -238,11 +237,10 @@ Retrieve details about a specific webhook by its resource name.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.webhooks.Webhook;
   import java.util.Collections;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   Webhook webhook = client.webhooks.get("<your_webhook_id>").webhook().get();
   
@@ -268,7 +266,7 @@ Retrieve details about a specific webhook by its resource name.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -294,7 +292,7 @@ Retrieve details about a specific webhook by its resource name.
   {% tab label="REST" %}
   ```shell
   curl -X GET \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
+    "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>" \
     -H "x-goog-api-key: $GEMINI_API_KEY"
   ```
 
@@ -318,7 +316,7 @@ List all configured webhooks for the current project, with optional pagination.
   ```python
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   webhooks = client.webhooks.list()
   
@@ -332,7 +330,7 @@ List all configured webhooks for the current project, with optional pagination.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function listWebhooks() {
     const webhooks = await client.webhooks.list();
@@ -350,12 +348,11 @@ List all configured webhooks for the current project, with optional pagination.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.webhooks.Webhook;
   import com.google.genai.gaos.models.webhooks.WebhookListResponse;
   import java.util.Collections;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   WebhookListResponse response =
       client.webhooks.listDirect().webhookListResponse().orElse(new WebhookListResponse());
@@ -383,7 +380,7 @@ List all configured webhooks for the current project, with optional pagination.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -406,7 +403,7 @@ List all configured webhooks for the current project, with optional pagination.
   {% tab label="REST" %}
   ```shell
   curl -X GET \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks" \
+    "https://generativelanguage.googleapis.com/v1/webhooks" \
     -H "x-goog-api-key: $GEMINI_API_KEY"
   ```
 
@@ -431,7 +428,7 @@ subscribed events.
   ```python
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   updated_webhook = client.webhooks.update(
       id="",
@@ -447,7 +444,7 @@ subscribed events.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function updateWebhook() {
     const updatedWebhook = await client.webhooks.update(
@@ -468,13 +465,12 @@ subscribed events.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.webhooks.Webhook;
   import com.google.genai.gaos.models.webhooks.WebhookUpdate;
   import com.google.genai.gaos.models.webhooks.WebhookUpdateSubscribedEvent;
   import java.util.Arrays;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   WebhookUpdate updateBody =
       WebhookUpdate.builder()
@@ -516,7 +512,7 @@ subscribed events.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -547,7 +543,7 @@ subscribed events.
   {% tab label="REST" %}
   ```shell
   curl -X PATCH \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
+    "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>" \
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -d '{
@@ -577,7 +573,7 @@ to that endpoint.
   ```python
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   client.webhooks.delete(id="")
   
@@ -590,7 +586,7 @@ to that endpoint.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function deleteWebhook() {
     await client.webhooks.delete("");
@@ -606,9 +602,8 @@ to that endpoint.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   client.webhooks.delete("<your_webhook_id>");
   
@@ -632,7 +627,7 @@ to that endpoint.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -653,7 +648,7 @@ to that endpoint.
   {% tab label="REST" %}
   ```shell
   curl -X DELETE \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks/" \
+    "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>" \
     -H "x-goog-api-key: $GEMINI_API_KEY"
   ```
 
@@ -682,7 +677,7 @@ time. Store it securely before updating your verification logic.
   from google import genai
   from google.genai import types
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   response = client.webhooks.rotate_signing_secret(
       id="",
@@ -699,7 +694,7 @@ time. Store it securely before updating your verification logic.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function rotateSigningSecret() {
     const response = await client.webhooks.rotateSigningSecret(
@@ -721,12 +716,11 @@ time. Store it securely before updating your verification logic.
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.webhooks.RevocationBehavior;
   import com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest;
   import com.google.genai.gaos.models.webhooks.WebhookRotateSigningSecretResponse;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   RotateSigningSecretRequest requestBody =
       RotateSigningSecretRequest.builder()
@@ -765,7 +759,7 @@ time. Store it securely before updating your verification logic.
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -791,7 +785,7 @@ time. Store it securely before updating your verification logic.
   {% tab label="REST" %}
   ```shell
   curl -X POST \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks//rotate_secret" \
+    "https://generativelanguage.googleapis.com/v1/webhooks/<your_webhook_id>:rotateSigningSecret" \
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -d '{
@@ -875,7 +869,7 @@ Here is an example using Flask for the HTTP listener:
   import express from "express";
   
   const app = express();
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   // Don't use express.json() because signature verification needs the raw text body
   app.use(express.text({ type: "application/json" }));
@@ -1094,7 +1088,7 @@ Batch).
   # This will only work for SDK newer than 2.0.0
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   response = client.interactions.create(
       model='gemini-4-hydrogen',
@@ -1117,7 +1111,7 @@ Batch).
   // This will only work for SDK newer than 2.0.0
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function createInteractionWithWebhook() {
     const response = await client.interactions.create({
@@ -1142,7 +1136,6 @@ Batch).
   {% tab label="Java" %}
   ```java
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.interactions.CreateModelInteraction;
   import com.google.genai.gaos.models.interactions.Interaction;
   import com.google.genai.gaos.models.interactions.InteractionStatus;
@@ -1153,7 +1146,7 @@ Batch).
   import java.util.HashMap;
   import java.util.Map;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   Map<String, Object> userMetadata = new HashMap<>();
   userMetadata.put("job_group", "nightly-eval");
@@ -1199,7 +1192,7 @@ Batch).
   
   func main() {
       ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+      client, err := genai.NewClient(ctx, nil)
       if err != nil {
           log.Fatal(err)
       }
@@ -1235,7 +1228,7 @@ Batch).
   ```shell
   # Specifies the API revision to avoid breaking changes when they become default
   curl -X POST \
-    "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    "https://generativelanguage.googleapis.com/v1/interactions" \
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Api-Revision: 2026-05-20" \

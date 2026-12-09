@@ -113,7 +113,7 @@ REST operation on one page in [All methods](/api-reference/all-methods).
 {% card-grid columns="4" %}
   {% card description="Default endpoint for text, multimodal prompts, thinking, tools, stateful turns, and agents." href="/api-reference/interactions-api" icon="hub" subtitle="POST /v1beta/interactions" title="Interactions API" variant="stacked-icon" /%}
 
-  {% card description="Low-latency WebSocket sessions for real-time voice, video, and interactive Lyria music." href="/api-reference/live" icon="graphic_eq" subtitle="WSS BidiGenerate*" title="Live and Live Music" variant="stacked-icon" /%}
+  {% card description="Low-latency WebSocket sessions for real-time voice and video. Live Music shuts down on December 15, 2026." href="/api-reference/live" icon="graphic_eq" subtitle="WSS BidiGenerate*" title="Live and Live Music" variant="stacked-icon" /%}
 
   {% card description="Configure reusable agents, provision sandboxes, schedule cron runs, and register webhooks." href="/api-reference/agents" icon="smart_toy" subtitle="POST /v1beta/agents" title="Agents and automation" variant="stacked-icon" /%}
 
@@ -152,14 +152,14 @@ REST operation on one page in [All methods](/api-reference/all-methods).
 
   ---
 
-  * [Live Music API](/api-reference/live-music)
+  * [Live Music API](/api-reference/live-music) (Deprecated)
   *   {% mark class="http-wss" %}
   {% icon name="sync_alt" /%}
 
 `WSS`  {% /mark %}
 
  `BidiGenerateMusic`
-  * Real-time WebSocket session for steering interactive instrumental music with Lyria.
+  * Deprecated WebSocket session for real-time instrumental music with Lyria RealTime. The Live Music API shuts down on December 15, 2026, with no automatic rerouting. See [Deprecations](/docs/deprecations#lyria-preview-models).
 
   ---
 

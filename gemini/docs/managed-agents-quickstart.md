@@ -963,6 +963,10 @@ forks the base environment, so every run starts clean:
 
 ## What's next  {% id="whats-next" %}
 
+-   [Managed Agents Dashboard](/docs/aistudio-agents#managed-agents-dashboard):
+    observe multi-turn Interactions, edit Configuration inline, manage and run
+    scheduled Triggers, and inspect sandbox files and egress rules in Google AI
+    Studio.
 - [Antigravity Agent](/docs/antigravity-agent): capabilities, model selection, budget controls, background execution, scheduled triggers, and pricing.
 - [Building Managed Agents](/docs/custom-agents): extend Antigravity with your own instructions (`AGENTS.md`), skills (`SKILL.md`), and custom tools.
 - [Environments](/docs/agent-environment): file uploads and downloads, environment variables, networking, and environment lifecycle API.

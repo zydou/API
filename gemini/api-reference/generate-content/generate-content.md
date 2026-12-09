@@ -345,6 +345,23 @@ guide](/docs/model-tuning) for details.
 
   Optional. The IETF [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language code that the user configured the app to use. Used for speech recognition and synthesis. Valid values are: `de-DE`, `en-AU`, `en-GB`, `en-IN`, `en-US`, `es-US`, `fr-FR`, `hi-IN`, `pt-BR`, `ar-XA`, `es-ES`, `fr-CA`, `id-ID`, `it-IT`, `ja-JP`, `tr-TR`, `vi-VN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `ta-IN`, `te-IN`, `nl-NL`, `ko-KR`, `cmn-CN`, `pl-PL`, `ru-RU`, and `th-TH`.
 
+  {% details %}
+  {% summary %}
+  **textNormalization**: `string enum`
+
+  Optional. Controls text normalization before speech synthesis.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TEXT_NORMALIZATION_UNSPECIFIED`: Unspecified text normalization mode. Defaults to `AUTO`.
+  - `AUTO`: Automatically determines whether to apply text normalization based on the model and speech mode.
+  - `ENABLED`: Enables text normalization for numbers, currencies, dates, and units.
+  - `DISABLED`: Disables text normalization for pre-normalized or phonetic inputs.
+
+  {% /details %}
+
   {% /details %}
 
   {% details %}
@@ -399,6 +416,39 @@ guide](/docs/model-tuning) for details.
   **imageSize**: `string`
 
   Optional. Specifies the size of generated images. Supported values are `512`, `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+
+  {% details %}
+  {% summary %}
+  **background**: `string enum`
+
+  Optional. Background transparency mode for generated images.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `BACKGROUND_UNSPECIFIED`: Default value. Treated as `AUTO`.
+  - `AUTO`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+  - `TRANSPARENT`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+  - `OPAQUE`: Generates an image with an opaque background.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **task**: `string enum`
+
+  Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TASK_UNSPECIFIED`: The model decides what to do from the prompt and input images.
+  - `UPSCALE`: Upscales the input images to `image_size` without changing their content. Returns one image per input image, in input order.
+  - `SVG_LAYERING`: Generates an image as separate SVG layers.
+
+  {% /details %}
 
   {% /details %}
 
@@ -535,6 +585,7 @@ guide](/docs/model-tuning) for details.
 
   - `MIME_TYPE_UNSPECIFIED`: Default value. This value is unused.
   - `IMAGE_JPEG`: JPEG image format.
+  - `IMAGE_PNG`: PNG image format.
 
   {% /details %}
 
@@ -720,6 +771,33 @@ guide](/docs/model-tuning) for details.
   Usage:
 
   - Safety identifiers from aggregators: Use the key `safety_identifier` (e.g. `{"safety_identifier": "user_session_123"}`)
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **cacheControl**: `RequestCacheControl`
+
+  Optional. Request-level prefix caching controls. When omitted, the project or platform default applies. Cannot be combined with `cached_content` unless `mode` is `OFF` (returns `INVALID_ARGUMENT`).
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **mode**: {% mark %}required{% /mark %} `string enum`
+
+  Request-level prefix caching mode. Omitting `cache_control` applies the project or platform default.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `MODE_UNSPECIFIED`: Unspecified caching mode. Set `mode` explicitly when `cache_control` is provided on the request.
+  - `OFF`: Disables all cache writes for this request while still allowing cached-read lookups.
+
+  {% /details %}
+
+  {% /details %}
 
   {% /section %}
 
@@ -2877,9 +2955,11 @@ guide](/docs/model-tuning) for details.
 
 {% /two-column-layout %}
 
+{% two-column-layout %}
+  {% left-column %}
 ## Response  {% class="hide-from-toc" id="response" %}
 
-{% section class="api-ref-property-list" %}
+  {% section class="api-ref-property-list" %}
   **candidates**: [`Candidate`](/api-reference/generate-content/generate-content#Resource:Candidate) `array`
 
   Candidate responses from the model.
@@ -3039,7 +3119,527 @@ guide](/docs/model-tuning) for details.
 
   {% /details %}
 
-{% /section %}
+  {% /section %}
+
+  {% /left-column %}
+
+  {% right-column class="sticky" %}
+  **Example response** {% class="example-heading" %}
+
+  {% tabs %}
+  {% tab label="Text" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Maya found the backpack at a flea market, faded blue with a silver zipper that hummed when she touched it. That night she reached inside for a pencil and pulled out a lantern, then a map of a city that didn't exist, then a note in her own handwriting: \"Don't forget to bring it back.\"\n\nThe next morning, the backpack was a little heavier, and the zipper hummed a tune she almost recognized..."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "7xH5aO2bKoGqz7IPv9fx-AQ",
+    "usageMetadata": {
+      "candidatesTokenCount": 96,
+      "promptTokenCount": 8,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 8
+        }
+      ],
+      "thoughtsTokenCount": 412,
+      "totalTokenCount": 516
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Image" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "This is a pipe organ, a keyboard instrument that makes sound by driving pressurized air through rows of pipes. The pipes visible here are arranged in ranks, each rank producing a different tone color. The player uses one or more manuals (keyboards) and a pedalboard, and selects ranks with stops."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "lyH5aJ3eF6Ccz7IP0sKp-Qw",
+    "usageMetadata": {
+      "candidatesTokenCount": 68,
+      "promptTokenCount": 1094,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 6
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1088
+        }
+      ],
+      "thoughtsTokenCount": 301,
+      "totalTokenCount": 1463
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Audio" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "The audio is a recording of a speech. The speaker reflects on the progress of the space program, describes the challenges of the coming decade, and calls on the audience to support an ambitious goal of sending astronauts to the Moon."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "2iH5aL6yNO2iz7IPjbaY6Q8",
+    "usageMetadata": {
+      "candidatesTokenCount": 52,
+      "promptTokenCount": 7461,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 6
+        },
+        {
+          "modality": "AUDIO",
+          "tokenCount": 7455
+        }
+      ],
+      "thoughtsTokenCount": 388,
+      "totalTokenCount": 7901
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Video" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "**00:00** - A wide shot of a forest at dawn; birdsong, no speech.\n**00:04** - Narrator: \"Every spring, the forest wakes up all at once.\"\n**00:09** - Close-up of a squirrel climbing a tree trunk.\n**00:15** - Narrator: \"And everyone is in a hurry.\" The camera pans across a stream."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "SyL5aPmBDtiiz7IPsr2g8Q0",
+    "usageMetadata": {
+      "candidatesTokenCount": 104,
+      "promptTokenCount": 5236,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 22
+        },
+        {
+          "modality": "VIDEO",
+          "tokenCount": 4560
+        },
+        {
+          "modality": "AUDIO",
+          "tokenCount": 654
+        }
+      ],
+      "thoughtsTokenCount": 620,
+      "totalTokenCount": 5960
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Pdf" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Here are a few more lines in the same style:\n\nThe lamplight hums its quiet tune,\nAnd shadows stretch to meet the moon;\nThe window keeps the cold at bay,\nUntil the dark gives way to day."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "fCL5aIPZB9Gcz7IPrMi-6Ac",
+    "usageMetadata": {
+      "candidatesTokenCount": 41,
+      "promptTokenCount": 1302,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 12
+        },
+        {
+          "modality": "DOCUMENT",
+          "tokenCount": 1290
+        }
+      ],
+      "thoughtsTokenCount": 455,
+      "totalTokenCount": 1798
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Chat" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Two dogs have 4 paws each, so there are 8 paws in your house."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "oSL5aKGyLJ6az7IP6Lyt0QY",
+    "usageMetadata": {
+      "candidatesTokenCount": 18,
+      "promptTokenCount": 31,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 31
+        }
+      ],
+      "thoughtsTokenCount": 97,
+      "totalTokenCount": 146
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Json Mode" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "[{\"recipe_name\": \"Chocolate Chip Cookies\"}, {\"recipe_name\": \"Oatmeal Raisin Cookies\"}, {\"recipe_name\": \"Peanut Butter Cookies\"}, {\"recipe_name\": \"Snickerdoodles\"}, {\"recipe_name\": \"Sugar Cookies\"}]"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "5iL5aMaiGKOdz7IPyY3_mAk",
+    "usageMetadata": {
+      "candidatesTokenCount": 52,
+      "promptTokenCount": 7,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 7
+        }
+      ],
+      "thoughtsTokenCount": 143,
+      "totalTokenCount": 202
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Function Calling" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "enable_lights",
+                "args": {}
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "MCP5aKr0Hcuhz7IPnrO_0QU",
+    "usageMetadata": {
+      "candidatesTokenCount": 5,
+      "promptTokenCount": 142,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 142
+        }
+      ],
+      "thoughtsTokenCount": 64,
+      "totalTokenCount": 211
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Generation Config" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "At its core, AI works by learning patterns from data. A model is shown many examples, makes predictions, measures how wrong those predictions are, and adjusts its internal parameters to do better next time. After enough training, it can apply those patterns to new inputs it has never seen."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "VyP5aNmbBPKcz7IPxLWx2As",
+    "usageMetadata": {
+      "candidatesTokenCount": 61,
+      "promptTokenCount": 4,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 4
+        }
+      ],
+      "thoughtsTokenCount": 289,
+      "totalTokenCount": 354
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Safety Settings" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "\"Ah, Jupiterians Football Club: proof that even with the biggest planet behind you, you can still find a way to come in last.\""
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "eyP5aL3oJ_Wjz7IPgsGQ6Q0",
+    "usageMetadata": {
+      "candidatesTokenCount": 30,
+      "promptTokenCount": 26,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 26
+        }
+      ],
+      "thoughtsTokenCount": 211,
+      "totalTokenCount": 267
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="System Instruction" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "Mrrrow! Hello there, human. I am Neko. Have you come to offer me a treat, or perhaps a warm sunbeam to nap in?"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "niP5aIz3Kuqgz7IP1oOa8Qw",
+    "usageMetadata": {
+      "candidatesTokenCount": 28,
+      "promptTokenCount": 13,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 13
+        }
+      ],
+      "thoughtsTokenCount": 120,
+      "totalTokenCount": 161
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Cache" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "The transcript covers the Apollo 11 mission from launch to splashdown. It records the crew's communications with Mission Control during translunar flight, the lunar module's descent and landing at Tranquility Base, the moonwalk, and the return journey to Earth."
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "xCL5aOf8IbChz7IP_e6y-Ao",
+    "usageMetadata": {
+      "cacheTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 323386
+        }
+      ],
+      "cachedContentTokenCount": 323386,
+      "candidatesTokenCount": 58,
+      "promptTokenCount": 323394,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 323394
+        }
+      ],
+      "thoughtsTokenCount": 512,
+      "totalTokenCount": 323964
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab label="Code Execution" %}
+  ```json
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "executableCode": {
+                "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprimes = []\nn = 2\nwhile len(primes) < 50:\n    if is_prime(n):\n        primes.append(n)\n    n += 1\n\nprint(sum(primes))\n",
+                "language": "PYTHON"
+              }
+            },
+            {
+              "codeExecutionResult": {
+                "outcome": "OUTCOME_OK",
+                "output": "5117\n"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "responseId": "CyP5aI_ODZ-iz7IPhq7G2Q4",
+    "usageMetadata": {
+      "candidatesTokenCount": 121,
+      "promptTokenCount": 30,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 30
+        }
+      ],
+      "thoughtsTokenCount": 236,
+      "toolUsePromptTokenCount": 158,
+      "totalTokenCount": 545
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% /tabs %}
+
+  {% /right-column %}
+
+{% /two-column-layout %}
 
 ## Data Models  {% class="hide-from-toc" id="data-models" %}
 
@@ -4179,7 +4779,7 @@ the message turn.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -4566,7 +5166,7 @@ the message turn.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -4655,6 +5255,32 @@ the message turn.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 

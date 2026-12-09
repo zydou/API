@@ -7,19 +7,20 @@
 # Interactions API: Breaking changes migration guide (May 2026)
 
 {% callout type="warning" %}
-  **Breaking changes**: The changes described in this guide are
-  breaking changes to the Interactions API. The legacy schema will be
-  removed on **June 8, 2026**. Use the
-  `Api-Revision` request header to
-  [manage your migration](/docs/interactions-breaking-changes-may-2026#how-to-migrate).
+  This guide documents a completed migration. The Interactions API removed the
+  legacy `outputs` schema on June 8, 2026, and `steps` is the only supported
+  schema. Requests with the `Api-Revision: 2026-05-07` header or from Python or
+  JavaScript SDK versions earlier than 2.0.0 fail with an HTTP `400`
+  (`invalid_request`) error. For upgrade instructions, see
+  [How to migrate to the new schema](/docs/interactions-breaking-changes-may-2026#how-to-migrate).
 
 {% /callout %}
 
-The `v1beta` Interactions API is introducing breaking changes that restructure the
-API shape to support future capabilities like mid-flight steering and
-asynchronous tool calls. This page explains what's changing and provides
-before-and-after code examples to help you migrate. There are two categories
-of changes:
+If you maintain a legacy `v1beta` Interactions API integration, use this
+historical reference to update your code. In May 2026, the API restructured its
+schema to support capabilities such as mid-flight steering and asynchronous tool
+calls. This guide documents what changed with before-and-after code examples
+across two categories of changes:
 
 1. [**Steps schema**](/docs/interactions-breaking-changes-may-2026#steps-schema): A new `steps` array replaces the
    `outputs` array, providing a structured timeline of each interaction turn.
@@ -137,10 +138,8 @@ returns the full step timeline, including the initial `user_input` step.
 
   {% tab filename="sample.sh" label="REST" %}
   ```bash
-  # Opt-in needed before May 26th
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
-    {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
     -d '{
       "model": "gemini-3.8-flash",
       "input": "Tell me a joke."
@@ -419,10 +418,8 @@ moves them into the `steps` array. The following examples use Google Search.
 
   {% tab filename="sample.sh" label="REST" %}
   ```bash
-  # Opt-in needed before May 26th
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
-    {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
     -d '{
       "model": "gemini-3.8-flash",
       "input": "Who won the last Super Bowl?",
@@ -493,6 +490,10 @@ Streaming exposes new event types:
 `interaction.status_update` is unchanged. It carries the new `status` (for
 example `in_progress` or `requires_action`). Every event names its type in
 the `event_type` field of the JSON payload, matching the SSE `event:` line.
+
+`interaction.requires_action` and `interaction.failed` are
+[webhook event names](/docs/webhooks#event-catalog), whereas SSE streams report
+status transitions through the `interaction.status_update` event.
 
 #### Deprecated event types  {% id="deprecated-event-types" %}
 
@@ -625,11 +626,9 @@ unary calls where you receive the complete function call object at once.
 
   {% tab filename="sample.sh" label="REST" %}
   ```bash
-  {{ '**' }}# Opt-in needed before May 26th{{ '**' }}
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -H "Accept: text/event-stream" \
-    {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
     -d '{
       "model": "gemini-3.8-flash",
       "input": "Tell me a story.",
@@ -816,10 +815,8 @@ MIME type and JSON schema inside a `response_format` object with
 
   {% tab filename="sample.sh" label="REST" %}
   ```bash
-  # Opt-in needed before May 26th
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
-    {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
     -d '{
       "model": "gemini-3.8-flash",
       "input": "Summarize this article.",
@@ -939,10 +936,8 @@ image output settings in a `response_format` entry with `"type": "image"`.
 
   {% tab filename="sample.sh" label="REST" %}
   ```bash
-  # Opt-in needed before May 26th
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
-    {{ '**' }}-H "Api-Revision: 2026-05-20" \{{ '**' }}
     -d '{
       "model": "gemini-3.8-flash",
       "input": "Generate an image of a sunset over the ocean.",
@@ -1061,10 +1056,8 @@ The new schema replaces `response_modalities: ["audio"]` with a `response_format
 
   {% tab filename="sample.sh" label="REST" %}
   ```bash
-  # Opt-in needed before May 26th
   curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
-    -H "Api-Revision: 2026-05-20" \
     -d '{
       "model": "gemini-3.1-flash-tts-preview",
       "input": "Say cheerfully: Have a wonderful day!",
@@ -1091,32 +1084,31 @@ The new schema replaces `response_modalities: ["audio"]` with a `response_format
 
 ### SDK users  {% id="sdk-users" %}
 
-Upgrade to the latest SDK version (Python ≥2.0.0, JavaScript ≥2.0.0). The
-SDK automatically opts you into the new schema — no code changes needed beyond
-updating how you read responses (see examples above). Note that only the new
-schema is supported in these SDK versions. Older SDK versions
-(Python 1.x.x, JavaScript 1.x.x) will continue to work until the legacy
-schema is removed on **June 8, 2026**.
+Upgrade to Python `google-genai` 2.0.0 or later, or JavaScript `@google/genai`
+2.0.0 or later. These versions support only the `steps` schema, so update your
+response parsing and `response_format` configuration as shown in the examples.
+Interactions API requests from Python 1.x.x or JavaScript 1.x.x SDK versions
+return an HTTP `400` (`invalid_request`) error.
 
 ### REST API users  {% id="raw-api-users" %}
 
-Add the `Api-Revision: 2026-05-20` header to your requests to opt in to
-the new schema now. After **May 26**, the new schema becomes the default for all
-requests. You can temporarily opt out with `Api-Revision: 2026-05-07`
-until **June 8**, when the API permanently removes the legacy schema.
+You don't need to send an `Api-Revision` header. All Interactions API requests
+use the `steps` schema, and the legacy `outputs` schema is no longer available.
+Requests that send the `Api-Revision: 2026-05-07` header return an HTTP `400`
+(`invalid_request`) error.
 
 ### Timeline  {% id="timeline" %}
 
 | Date | Phase | SDK users | REST API users |
 | --- | --- | --- | --- |
-| **May 7** | Opt-in | New SDK version available (Python ≥2.0.0, JS ≥2.0.0). Upgrade to get the new schema automatically. | Add `Api-Revision: 2026-05-20` header to opt in. Default remains legacy. |
-| **May 26** | Default flip | No action needed if already upgraded. Older SDKs (Python 1.x.x, JS 1.x.x) still work but return legacy responses. | New schema is now the default. Send `Api-Revision: 2026-05-07` header to opt out. |
-| **June 8** | Sunset | Python 1.x.x and JS 1.x.x SDK versions will break for Interactions API calls. | Legacy schema removed for Interactions API. `Api-Revision` header ignored. |
+| **May 7, 2026** | Opt-in | Python and JavaScript SDK versions 2.0.0 or later became available with the `steps` schema. | Sending the `Api-Revision: 2026-05-20` header opted requests into the `steps` schema. The legacy `outputs` schema remained the default. |
+| **May 26, 2026** | Default flip | Upgraded SDKs required no changes. Older SDKs (Python 1.x.x, JavaScript 1.x.x) still returned legacy responses. | The `steps` schema became the default. Sending the `Api-Revision: 2026-05-07` header opted requests into the legacy schema. |
+| **June 8, 2026** | Sunset | Interactions API calls from Python 1.x.x and JavaScript 1.x.x SDKs stopped working. Requests from these versions return an HTTP `400` (`invalid_request`) error. | The API removed the legacy `outputs` schema. You don't need an `Api-Revision` header, and sending the `Api-Revision: 2026-05-07` header returns an HTTP `400` (`invalid_request`) error. |
 
 {% callout type="note" %}
-  **Note**: New features shipped after May 7 will only
-  appear in `steps` responses. Users on the legacy `outputs`
-  schema will not receive new capabilities until they migrate.
+  All features introduced after May 7, 2026, use the `steps` schema. The API no
+  longer supports the legacy `outputs` schema. To use the Interactions API,
+  migrate to the `steps` schema.
 
 {% /callout %}
 

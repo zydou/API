@@ -619,6 +619,13 @@ and **Deprecated agents** sections.
 
   ---
 
+  * `gemini-nano-banana-3`
+  * December 8, 2026
+  * No shutdown date announced
+  * 
+
+  ---
+
   * `gemini-nano-banana-2.1`
   * October 6, 2026
   * No shutdown date announced
@@ -636,7 +643,7 @@ and **Deprecated agents** sections.
   * `gemini-3.1-flash-image`
   * May 28, 2026
   * No shutdown date announced
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
@@ -666,7 +673,7 @@ and **Deprecated agents** sections.
   * `gemini-3.1-flash-image-preview`
   * February 26, 2026
   * June 25, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
@@ -680,14 +687,14 @@ and **Deprecated agents** sections.
   * `gemini-2.5-flash-image-preview`
   * May 7, 2025
   * January 15, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
   * `gemini-2.0-flash-preview-image-generation`
   * May 7, 2025
   * November 14, 2025
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 {% /table %}
 
 ## Imagen models  {% id="imagen-models" %}
@@ -705,42 +712,42 @@ and **Deprecated agents** sections.
   * `imagen-4.0-generate-001`
   * June 24, 2025
   * August 17, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
   * `imagen-4.0-ultra-generate-001`
   * June 24, 2025
   * August 17, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
   * `imagen-4.0-fast-generate-001`
   * June 24, 2025
   * August 17, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
   * `imagen-4.0-generate-preview-06-06`
   * June 24, 2025
   * February 17, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
   * `imagen-4.0-ultra-generate-preview-06-06`
   * June 24, 2025
   * February 17, 2026
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 
   ---
 
   * `imagen-3.0-generate-002`
   * February 6, 2025
   * November 10, 2025
-  * `gemini-nano-banana-2.1`
+  * `gemini-nano-banana-3`
 {% /table %}
 
 ## Veo models  {% id="veo-models" %}
@@ -885,6 +892,26 @@ and **Deprecated agents** sections.
 
 ### Preview models  {% id="lyria-preview-models" %}
 
+{% callout type="caution" %}
+  `lyria-realtime-exp` is deprecated and will shut down on December 15, 2026.
+  Starting on that date, it will no longer be available in the Gemini API or
+  Google AI Studio. API requests won't automatically reroute. Live Music sessions
+  will fail with WebSocket close errors, and REST calls to `lyria-realtime-exp`
+  will return HTTP `4xx` errors.
+
+  `lyria-realtime-exp` is the only model on the
+  [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint).
+  Real-time streaming music generation and the Google GenAI SDK
+  `live.music.connect` methods will retire on the same date.
+
+  Remove or disable Live Music API and `live.music.connect` calls before December
+  15, 2026. For non-real-time music generation, use the
+  [`lyria-3.5`](/docs/models/lyria-3.5) or
+  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
+  [Generate music with Lyria 3.5](/docs/music-generation).
+
+{% /callout %}
+
 {% table %}
   * Model
   * Release date
@@ -909,8 +936,8 @@ and **Deprecated agents** sections.
 
   * `lyria-realtime-exp`
   * May 20, 2025
-  * No shutdown date announced
-  * 
+  * December 15, 2026
+  * None (`lyria-realtime-exp` and the Live Music API `BidiGenerateMusic` endpoint will shut down on December 15, 2026, with no automatic rerouting. For non-real-time music generation, see [`lyria-3.5`](/docs/models/lyria-3.5) and [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview).)
 {% /table %}
 
 ## Robotics models  {% id="robotics-models" %}

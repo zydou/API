@@ -6,31 +6,32 @@
 
 # Real-time music generation using Lyria RealTime
 
-{% callout type="note" %}
-  Lyria RealTime is an [experimental model](/docs/models#experimental).
+{% callout type="caution" %}
+  Lyria RealTime (`lyria-realtime-exp`) and the
+  [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint) are
+  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
+  December 15, 2026. Starting on that date, `lyria-realtime-exp` will no longer be
+  available in the Gemini API or Google AI Studio. Live Music API sessions will
+  fail with WebSocket close errors, and REST calls to `lyria-realtime-exp` will
+  return HTTP `4xx` errors.
 
-{% /callout %}
+  The API won't automatically reroute requests, and there is no drop-in real-time
+  streaming replacement. The Google GenAI SDK `live.music.connect` methods will no
+  longer work on the same date. Remove or disable Live Music API and
+  `live.music.connect` calls before December 15, 2026.
 
-The Gemini API, using
-[Lyria Realtime](https://deepmind.google/technologies/lyria/realtime/),
-provides access to a state-of-the-art, real-time, streaming music
-generation model. It allows developers to build applications where users
-can interactively create, continuously steer, and perform instrumental
-music.
-
-Lyria Realtime music generation uses a persistent, bidirectional,
-low-latency streaming connection using
-[WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API).
-
-To experience what can be built using Lyria Realtime, try it on AI Studio
-using the [Prompt DJ](https://aistudio.google.com/apps/bundled/promptdj) or the
-[MIDI DJ](https://aistudio.google.com/apps/bundled/promptdj-midi) apps.
-
-{% callout type="note" %}
-  Looking for non-streaming music generation? See
+  For non-real-time music generation, use the
+  [`lyria-3.5`](/docs/models/lyria-3.5) or
+  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
   [Generate music with Lyria 3.5](/docs/music-generation).
 
 {% /callout %}
+
+[Lyria RealTime](https://deepmind.google/technologies/lyria/realtime/) is a
+deprecated experimental model for real-time, streaming music generation that
+shuts down on December 15, 2026. It uses a persistent, bidirectional
+[WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
+connection that lets you generate and steer instrumental music.
 
 ## Generate and control music  {% id="generate-music" %}
 
@@ -153,11 +154,6 @@ The following code demonstrates how to generate music:
   
   await main();
   ```
-
-  Objective: For a more complete code sample, try the
-    [Prompt DJ](https://aistudio.google.com/apps/bundled/promptdj)
-    and [MIDI DJ](https://aistudio.google.com/apps/bundled/promptdj-midi) apps on
-    AI Studio
 
   You can then use `session.play()`, `session.pause()`, `session.stop()` and
     `session.reset_context()` to start, pause, stop or reset the session.

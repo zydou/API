@@ -229,17 +229,17 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
 
   {% /card %}
 
-  {% card description="High-efficiency image generation and editing model with improved visual quality, typography, and multi-turn consistency." title="Nano Banana 2.1" variant="model-card" %}
+  {% card description="High-efficiency image generation and editing model with native alpha transparency, layer decomposition, and object segmentation." title="Nano Banana 3" variant="model-card" %}
   {% section class="model-specs" %}
-  *   *Model code* **gemini-nano-banana-2.1**
+  *   *Model code* **gemini-nano-banana-3**
   *   *Context* **128K tokens**
-  *   *Max output* **32K tokens**
-  *   *Modalities* **Text, Image, Video, PDF → Image, Text**
+  *   *Max output* **64K tokens**
+  *   *Modalities* **Text, Image, Video → Image, Text**
 
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-2.1" tooltip="Try Nano Banana 2.1 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-nano-banana-2.1" icon="arrow_forward" tooltip="View Nano Banana 2.1 model details" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" tooltip="Try Nano Banana 3 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-nano-banana-3" icon="arrow_forward" tooltip="View Nano Banana 3 model details" variant="icon-primary" /%}
 
   {% /section %}
 
@@ -264,7 +264,7 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-nano-banana-2.1",
+      model="gemini-nano-banana-3",
       input="Generate an image of a nano banana dish in a fancy restaurant",
       response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "2K"},
   )
@@ -283,7 +283,7 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-nano-banana-2.1",
+    model: "gemini-nano-banana-3",
     input: "Generate an image of a nano banana dish in a fancy restaurant",
     response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
   });
@@ -304,7 +304,9 @@ Compare reasoning depth, latency, and cost across our lineup in [Choosing a mode
         using text, image, or interleaved multimodal prompts.
 
   {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Up to 4K resolution** with flexible aspect ratios
+  *   {% icon name="check" /%} **Native alpha transparency**, layer decomposition,
+      and object segmentation
+  *   {% icon name="check" /%} **Up to 8K resolution** with flexible aspect ratios
   *   {% icon name="check" /%} **Multi-turn editing** and character consistency
   *   {% icon name="check" /%} **Search-grounded** visual accuracy and text
       rendering

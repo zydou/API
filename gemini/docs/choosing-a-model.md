@@ -204,7 +204,7 @@ For scoring, media generation, real-time audio, embeddings, or robotics, use a p
 | Workload | Start with |
 | :--- | :--- |
 | Classification, routing, and scoring | [`gemini-decision-1`](/docs/decisions-api) |
-| Image generation and editing | [`gemini-nano-banana-2.1`](/docs/image-generation) |
+| Image generation and editing | [`gemini-nano-banana-3`](/docs/image-generation) |
 | Video generation and editing | [`gemini-omni-1.2-flash`](/docs/omni) |
 | Real-time voice and video agents | [`gemini-4-live`](/docs/live-api) |
 | Real-time speech-to-speech translation | [`gemini-4-live-translate`](/docs/live-api/live-translate) |

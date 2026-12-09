@@ -4,7 +4,64 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Agents in AI Studio playground
+# Agents in Google AI Studio
+
+Google AI Studio provides two visual surfaces for working with Gemini Managed
+Agents:
+
+*   **[Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)**
+    (**Dashboard > Observe > Agents**): Observe, configure, trigger, and debug
+    API-deployed Managed Agents scoped to your Google Cloud project.
+*   **[AI Studio Playground](/docs/aistudio-agents#ai-studio-playground):**
+    Prototype and test managed agents interactively with pre-built templates
+    without writing API calls.
+
+## Managed Agents Dashboard  {% id="managed-agents-dashboard" %}
+
+Once you deploy Managed Agents with the Interactions API or Gemini API SDKs,
+open the [Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)
+(**Dashboard > Observe > Agents**) to manage them in one console.
+
+Select a Google Cloud project from the project switcher in the top bar (or land
+directly on a project with deployed agents), search or filter agents in the left
+rail by name, ID, or description, and open any agent to inspect five tabs:
+
+{% table %}
+  * Tab
+  * What you can do
+
+  ---
+
+  * **Configuration**
+  * Inline-edit display name, description, model, system instructions, built-in tools (Code Execution, Google Search, URL Context), and custom function schemas, and view configured MCP servers. Use **Get code** in the header to export matching SDK snippets.
+
+  ---
+
+  * **Triggers**
+  * List, create, edit, pause, or delete Scheduled (Cron) and Webhook triggers, inspect execution history, and run any scheduled trigger on demand with **Run now**.
+
+  ---
+
+  * **Interactions**
+  * Trace chronological API and trigger-initiated runs with status indicators, interaction counts, token usage, and step-by-step tool calls.
+
+  ---
+
+  * **Files & environment**
+  * Browse, search, upload, and edit `/workspace` and environment files in the built-in file explorer.
+
+  ---
+
+  * **Network & credentials**
+  * Inspect read-only outbound network egress domain allowlists and verify bound credentials attached to your agent's environment (write-only secrets stay hidden).
+{% /table %}
+
+{% callout type="tip" %}
+  **Quick actions:** Use the header toolbar on any agent to open the **Agents documentation**, export ready-to-run SDK snippets with **Get code**, or copy the Agent ID and Environment ID from the overflow menu.
+
+{% /callout %}
+
+## AI Studio Playground  {% id="ai-studio-playground" %}
 
 Google AI Studio Playground provides a visual interface to prototype and learn
 how to build managed agents without having to create and write API calls.

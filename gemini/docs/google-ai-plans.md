@@ -19,7 +19,7 @@ Both plans also include monthly promotional Google Cloud credits from the [Googl
 | Plan | AI Studio daily quota | Model access | Monthly API credits |
 | :--- | :--- | :--- | :--- |
 | **Free** | Modest quota | Basic access, including [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen). | None |
-| **AI Pro** | Higher quota | Access to [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini Nano Banana 2.1](/docs/models/gemini-nano-banana-2.1), and [Lyria 3.5](/docs/models/lyria-3.5). | $10/month |
+| **AI Pro** | Higher quota | Access to [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3), and [Lyria 3.5](/docs/models/lyria-3.5). | $10/month |
 | **AI Ultra** | Highest quota | Highest limits and frontier models, including [Gemini 4 Carbon](/docs/models/gemini-4-carbon) and [Gemini 4 Neon](/docs/models/gemini-4-neon). | $40/month (Ultra 5x) or $100/month (Ultra 20x) |
 
 ## Claim monthly API credits in AI Studio  {% id="claim-api-credits" %}

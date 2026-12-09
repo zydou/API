@@ -23,8 +23,12 @@ API](/docs/interactions-overview), supporting multimodal inputs (text and
 images), and produce **44.1 kHz high-fidelity stereo** audio.
 
 {% callout type="note" %}
-  Looking for real-time, streaming music generation? See [Real-time music
-  generation with Lyria RealTime](/docs/realtime-music-generation).
+  [Lyria RealTime](/docs/realtime-music-generation) (`lyria-realtime-exp`) and
+  the [Live Music API](/api-reference/live-music) are
+  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
+  December 15, 2026, with no automatic rerouting. The `lyria-3.5` and
+  `lyria-3-clip-preview` models remain available for non-real-time music
+  generation.
 
 {% /callout %}
 
@@ -1568,9 +1572,6 @@ To learn how to craft effective prompts for music genres, instruments, song stru
 *   See the [Lyria prompt guide](/docs/lyria-prompt-guide) for in-depth prompting strategies and keyword vocabularies,
 
 *   Check [pricing](/docs/pricing) for Lyria 3.5 models,
-
-*   Try [real-time, streaming music generation](/docs/realtime-music-generation)
-    with Lyria RealTime,
 
 *   Generate multi-speaker conversations with the [TTS
     models](/docs/speech-generation),

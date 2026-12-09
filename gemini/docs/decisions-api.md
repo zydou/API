@@ -734,8 +734,9 @@ Content = TextContent | ImageContent | AudioContent | VideoContent | DocumentCon
 
 *   Inline data accepts base64-encoded bytes (up to 100 MB per request, or
     50 MB for PDFs).
-*   URI inputs accept [Files API](/docs/files) URIs (`file.uri`) and public or
-    signed HTTPS URLs (up to 15 MB per external URL).
+*   URI inputs accept [Files API](/docs/files) URIs (`file.uri`), public
+    YouTube URLs (for video), and public or signed HTTPS URLs (up to 15 MB per
+    external URL).
 *   Always set the MIME type to the real file format. The API rejects generic
     octet-stream types and content that doesn't match the block type.
 *   The API concatenates adjacent text blocks in `input` and `instructions` in
@@ -1124,11 +1125,12 @@ audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_
 
 ### Video  {% id="video" %}
 
-Pass video through the [Files API](/docs/files), a public or signed HTTPS URL,
-or inline base64 bytes. Set resolution to low when fine visual detail isn't
-needed.
+Pass video through the [Files API](/docs/files), a public YouTube URL, a public
+or signed HTTPS URL, or inline base64 bytes. Set resolution to low when fine
+visual detail isn't needed.
 
-This example checks an MP4 video clip at low resolution:
+This example compares a public MP4 clip and a public YouTube video at low
+resolution:
 
 {% tabs %}
   {% tab filename="decisions.py" label="Python" %}
@@ -1140,22 +1142,36 @@ This example checks an MP4 video clip at low resolution:
   result = client.decisions.create(
       model="gemini-decision-1",
       input=[
+          {"type": "text", "text": "Clip A:"},
           {
               "type": "video",
               "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
               "mime_type": "video/mp4",
               "resolution": "low",
           },
+          {"type": "text", "text": "\nClip B:"},
+          {
+              "type": "video",
+              "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+              "mime_type": "video/mp4",
+              "resolution": "low",
+          },
       ],
       questions={
-          "shows_fire": {
-              "type": "noul",
-              "instructions": "Does the video show fire or flames?",
+          "has_fire": {
+              "type": "choice",
+              "instructions": "Which clip shows fire or flames?",
+              "criteria": {
+                  "clip_a": "Clip A only",
+                  "clip_b": "Clip B only",
+                  "both": "Both clips",
+                  "neither": "Neither clip",
+              },
           },
       },
   )
   
-  print(result.answers["shows_fire"].noul)
+  print(result.answers["has_fire"].choice, result.answers["has_fire"].confidence)
   ```
 
   {% /tab %}
@@ -1169,23 +1185,37 @@ This example checks an MP4 video clip at low resolution:
   const result = await ai.decisions.create({
     model: "gemini-decision-1",
     input: [
+      { type: "text", text: "Clip A:" },
       {
         type: "video",
         uri: "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
         mime_type: "video/mp4",
         resolution: "low",
       },
+      { type: "text", text: "\nClip B:" },
+      {
+        type: "video",
+        uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+        mime_type: "video/mp4",
+        resolution: "low",
+      },
     ],
     questions: {
-      shows_fire: {
-        type: "noul",
-        instructions: "Does the video show fire or flames?",
+      has_fire: {
+        type: "choice",
+        instructions: "Which clip shows fire or flames?",
+        criteria: {
+          clip_a: "Clip A only",
+          clip_b: "Clip B only",
+          both: "Both clips",
+          neither: "Neither clip",
+        },
       },
     },
   });
   
-  const answer = result.answers?.shows_fire;
-  if (answer?.type === "noul") console.log(answer.noul);
+  const answer = result.answers?.has_fire;
+  if (answer?.type === "choice") console.log(answer.choice, answer.confidence);
   ```
 
   {% /tab %}
@@ -1198,17 +1228,31 @@ This example checks an MP4 video clip at low resolution:
     -d '{
       "model": "gemini-decision-1",
       "input": [
+        {"type": "text", "text": "Clip A:"},
         {
           "type": "video",
           "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
           "mime_type": "video/mp4",
           "resolution": "low"
+        },
+        {"type": "text", "text": "\nClip B:"},
+        {
+          "type": "video",
+          "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+          "mime_type": "video/mp4",
+          "resolution": "low"
         }
       ],
       "questions": {
-        "shows_fire": {
-          "type": "noul",
-          "instructions": "Does the video show fire or flames?"
+        "has_fire": {
+          "type": "choice",
+          "instructions": "Which clip shows fire or flames?",
+          "criteria": {
+            "clip_a": "Clip A only",
+            "clip_b": "Clip B only",
+            "both": "Both clips",
+            "neither": "Neither clip"
+          }
         }
       }
     }'
@@ -1335,9 +1379,9 @@ with an error message that names the rule you exceeded.
     [Gemini Decision 1](/docs/models/gemini-decision-1) only.
 *   Question instructions accept text only. Media inside questions isn't
     supported.
-*   The Decisions API doesn't support YouTube URLs or direct Cloud Storage
-    (`gs://`) URIs. Pass media using a [Files API](/docs/files) URI, a public or
-    signed HTTPS URL, or inline base64 bytes.
+*   The Decisions API doesn't support direct Cloud Storage (`gs://`) URIs. Pass
+    media using a [Files API](/docs/files) URI, a public YouTube URL (for
+    video), a public or signed HTTPS URL, or inline base64 bytes.
 *   Conversation history, thought, and tool-call blocks aren't supported as
     input blocks. Serialize multi-turn context as text.
 *   The Decisions API doesn't support context caching,

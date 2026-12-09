@@ -768,6 +768,7 @@ A trigger configuration that is scheduled to run an agent.
   Possible values:
 
   - `image/jpeg`: JPEG image format.
+  - `image/png`: PNG image format.
 
   {% /details %}
 
@@ -827,6 +828,23 @@ A trigger configuration that is scheduled to run an agent.
   - `1K`: 1K image size.
   - `2K`: 2K image size.
   - `4K`: 4K image size.
+  - `8K`: 8K image size.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **background**: `string enum`
+
+  Background transparency mode for the image output.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `auto`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+  - `transparent`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+  - `opaque`: Generates an image with an opaque background.
 
   {% /details %}
 

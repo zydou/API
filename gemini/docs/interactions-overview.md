@@ -471,6 +471,7 @@ guide](/docs/logs-datasets) for more.
 | Gemini 3.1 Flash-Lite | Model | `gemini-3.1-flash-lite` |
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
+| Gemini Nano Banana 3 | Model | `gemini-nano-banana-3` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
@@ -502,7 +503,7 @@ page.
 *   **Multi-turn model compatibility**: When mixing different models in a
     conversation (either stateful or stateless), subsequent models must support
     the output modalities of the previous models as input. For example, if you
-    generate an image using `gemini-3.1-flash-image`, you cannot continue that
+    generate an image using `gemini-nano-banana-3`, you cannot continue that
     conversation with a model that doesn't accept image inputs (such as a
     text-only model or a music-generation model like Lyria).
 

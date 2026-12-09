@@ -11,9 +11,9 @@
 
 {% /callout %}
 
-The Live API is a stateful API
-that uses [WebSockets](https://en.wikipedia.org/wiki/WebSocket).
-In this section, you'll find additional details regarding the WebSockets API.
+The Live API is a stateful API that uses
+[WebSockets](https://en.wikipedia.org/wiki/WebSocket). In this section,
+you'll find additional details regarding the WebSockets API.
 
 ## Methods  {% id="methods" %}
 
@@ -927,9 +927,9 @@ Voice activity detected in audio stream.
 
 Ephemeral authentication tokens can be obtained by calling
 `AuthTokenService.CreateToken` and then used with
-`GenerativeService.BidiGenerateContentConstrained`, either by passing the token
-in an `access_token` query parameter, or in an HTTP `Authorization` header with
-"`Token `" prefixed to it.
+`GenerativeService.BidiGenerateContentConstrained`, either by passing the
+token in an `access_token` query parameter, or in an HTTP `Authorization`
+header with "`Token `" prefixed to it.
 
 See [Creating an ephemeral auth token](/api-reference/generate-content/create-token)
 for the request, and [`AuthToken`](/api-reference/generate-content#Resource:AuthToken)

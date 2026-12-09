@@ -252,6 +252,10 @@ The Interaction resource.
 
   {% /details %}
 
+  **stream_function_call_arguments**: `boolean`
+
+  When true, the arguments of a single function call stream out in multiple `arguments_delta` pieces. Independent of the tool choice mode.
+
   {% details %}
   {% summary %}
   **thinking_level**: `ThinkingLevel`
@@ -479,6 +483,56 @@ The Interaction resource.
   The speaker's name, it should match the speaker name given in the prompt.
 
   {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **cache_control**: `RequestCacheControl` or `string enum`
+
+  Input only. Request-level prefix caching controls for this turn. When omitted, the project or platform default applies. Not stored or inherited across `previous_interaction_id` turns.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **RequestCacheControl**
+
+  {% /summary %}
+
+  Request-level prefix caching controls.
+
+  {% details %}
+  {% summary %}
+  **mode**: {% mark %}required{% /mark %} `string enum`
+
+  Request-level prefix caching mode. Omitting `cache_control` applies the project or platform default.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `off`: Disables all cache writes for this turn while still allowing cached-read lookups.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `off`: Disables all cache writes for this turn while still allowing cached-read lookups.
 
   {% /details %}
 
@@ -1659,6 +1713,75 @@ The content of the response.
 
   {% details %}
   {% summary %}
+  **annotations**: `ImageAnnotation array`
+
+  Metadata and annotations for this image.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **ImageMetadata**
+
+  {% /summary %}
+
+  Metadata describing how the model uses an input image.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `image_metadata`
+
+  {% details %}
+  {% summary %}
+  **reference_type**: `string enum`
+
+  How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `base_image`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `mask`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ImageUrlCitation**
+
+  {% /summary %}
+
+  A URL citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_citation`
+
+  **url**: `string`
+
+  The URL.
+
+  **title**: `string`
+
+  The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
   **mime_type**: `string enum`
 
   The mime type of the image.
@@ -1885,6 +2008,10 @@ The content of the response.
   **title**: `string`
 
   The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
 
   **start_index**: `integer`
 
@@ -4725,6 +4852,8 @@ A tool that can be used by the model.
   {% section class="api-ref-property-list" %}
   **index**: {% mark %}required{% /mark %} `integer`
 
+  The 0-based index of the step to which this delta applies.
+
   {% hr /%}
 
   {% details %}
@@ -5149,6 +5278,85 @@ A tool that can be used by the model.
 
   {% details %}
   {% summary %}
+  **ImageAnnotationDelta**
+
+  {% /summary %}
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `image_annotation_delta`
+
+  {% details %}
+  {% summary %}
+  **annotations**: `ImageAnnotation array`
+
+  Citation information for model-generated image content.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **ImageMetadata**
+
+  {% /summary %}
+
+  Metadata describing how the model uses an input image.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `image_metadata`
+
+  {% details %}
+  {% summary %}
+  **reference_type**: `string enum`
+
+  How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `base_image`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `mask`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ImageUrlCitation**
+
+  {% /summary %}
+
+  A URL citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_citation`
+
+  **url**: `string`
+
+  The URL.
+
+  **title**: `string`
+
+  The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
   **ImageDelta**
 
   {% /summary %}
@@ -5470,6 +5678,10 @@ A tool that can be used by the model.
   **title**: `string`
 
   The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
 
   **start_index**: `integer`
 
@@ -6000,6 +6212,8 @@ A tool that can be used by the model.
   {% section class="api-ref-property-list" %}
   **index**: {% mark %}required{% /mark %} `integer`
 
+  The 0-based index of the step.
+
   {% hr /%}
 
   **step**: {% mark %}required{% /mark %} [`Step`](/api-reference/interactions-api#Resource:Step)
@@ -6051,6 +6265,8 @@ A tool that can be used by the model.
   {% left-column %}
   {% section class="api-ref-property-list" %}
   **index**: {% mark %}required{% /mark %} `integer`
+
+  The 0-based index of the step that stopped.
 
   {% hr /%}
 
@@ -6599,6 +6815,7 @@ A tool that can be used by the model.
   Possible values:
 
   - `image/jpeg`: JPEG image format.
+  - `image/png`: PNG image format.
 
   {% /details %}
 
@@ -6664,6 +6881,25 @@ A tool that can be used by the model.
   - `1K`: 1K image size.
   - `2K`: 2K image size.
   - `4K`: 4K image size.
+  - `8K`: 8K image size.
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **background**: `string enum`
+
+  Background transparency mode for the image output.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `auto`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+  - `transparent`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+  - `opaque`: Generates an image with an opaque background.
 
   {% /details %}
 
@@ -9371,6 +9607,75 @@ An image content block.
 
   {% details %}
   {% summary %}
+  **annotations**: `ImageAnnotation array`
+
+  Metadata and annotations for this image.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **ImageMetadata**
+
+  {% /summary %}
+
+  Metadata describing how the model uses an input image.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `image_metadata`
+
+  {% details %}
+  {% summary %}
+  **reference_type**: `string enum`
+
+  How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `base_image`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `mask`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ImageUrlCitation**
+
+  {% /summary %}
+
+  A URL citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_citation`
+
+  **url**: `string`
+
+  The URL.
+
+  **title**: `string`
+
+  The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
   **mime_type**: `string enum`
 
   The mime type of the image.
@@ -9593,6 +9898,10 @@ A text content block.
   **title**: `string`
 
   The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
 
   **start_index**: `integer`
 

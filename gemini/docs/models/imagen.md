@@ -7,7 +7,10 @@
 # Imagen 4
 
 {% callout type="warning" %}
-  The Imagen 4 standard, ultra, and fast endpoints are [deprecated](/docs/deprecations) and will be shut down on **August 17, 2026**; migrate to [Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image) to avoid service interruptions.
+   The Imagen 4 standard, ultra, and fast endpoints
+  were [shut down](/docs/deprecations) on August 17, 2026. Migrate to
+  [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3) for image generation.
+  
 
 {% /callout %}
 
@@ -20,8 +23,8 @@ require precise text rendering and complex lighting.
 
 ## Documentation  {% id="documentation" %}
 
-Visit the [Imagen](/docs/image-generation) page for full coverage of
-features and capabilities.
+Visit the [Imagen](/docs/image-generation) page for full coverage of features
+and capabilities.
 
 ## imagen-4.0-generate-001  {% id="imagen-40-generate-001" %}
 

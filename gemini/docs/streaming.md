@@ -1588,7 +1588,7 @@ The Interactions API supports agents like Deep Research. Agents use `background=
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.1-flash-image-preview"),
+              Model: interactions.Model("gemini-nano-banana-3"),
               Input: interactions.NewInteractionsInput("Generate a watercolor illustration of a lighthouse at sunset and describe the scene."),
               ResponseFormat: genai.Ptr(interactions.NewCreateModelInteractionResponseFormat([]interactions.ResponseFormat{
                   interactions.NewResponseFormat(interactions.TextResponseFormat{}),
@@ -1693,7 +1693,7 @@ data: [DONE]
 
 The Interactions API supports streaming multiple output modalities simultaneously. By requesting both `text` and `image` in the `response_format`, you can receive interleaved text and generated images in the same stream.
 
-The following example uses `gemini-3.1-flash-image` (Nano Banana 2) to search for information and generate a story with interleaved illustrations.
+The following example uses `gemini-nano-banana-3` (Nano Banana 3) to search for information and generate a story with interleaved illustrations.
 
 {% tabs %}
   {% tab label="Python" %}
@@ -1703,7 +1703,7 @@ The following example uses `gemini-3.1-flash-image` (Nano Banana 2) to search fo
   client = genai.Client()
   
   stream = client.interactions.create(
-      model="gemini-3.1-flash-image",
+      model="gemini-nano-banana-3",
       tools=[{"type": "google_search", "search_types": ["web_search", "image_search"]}],
       input="Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images.",
       response_format=[
@@ -1730,7 +1730,7 @@ The following example uses `gemini-3.1-flash-image` (Nano Banana 2) to search fo
   const client = new GoogleGenAI({});
   
   const stream = await client.interactions.create({
-      model: "gemini-3.1-flash-image",
+      model: "gemini-nano-banana-3",
       tools: [{ type: "google_search", search_types: ["web_search", "image_search"] }],
       input: "Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images.",
       response_format: [
@@ -1780,7 +1780,7 @@ The following example uses `gemini-3.1-flash-image` (Nano Banana 2) to search fo
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.1-flash-image"))
+          .model(Model.of("gemini-nano-banana-3"))
           .tools(
               Arrays.asList(
                   GoogleSearch.builder()
@@ -1916,7 +1916,7 @@ The following example uses `gemini-3.1-flash-image` (Nano Banana 2) to search fo
     -H "Content-Type: application/json" \
     --no-buffer \
     -d '{
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-nano-banana-3",
       "input": "Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images.",
       "stream": true,
       "tools": [
@@ -1939,7 +1939,7 @@ The following example uses `gemini-3.1-flash-image` (Nano Banana 2) to search fo
 
 ```none
 event: interaction.created
-data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-3.1-flash-image"},"event_type":"interaction.created"}
+data: {"interaction":{"id":"v1_...","status":"in_progress","object":"interaction","model":"gemini-nano-banana-3"},"event_type":"interaction.created"}
 
 event: interaction.status_update
 data: {"interaction_id":"v1_...","status":"in_progress","event_type":"interaction.status_update"}

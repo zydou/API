@@ -435,7 +435,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -822,7 +822,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -911,6 +911,32 @@ Updates a batch of GenerateContent requests for batch processing.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 
@@ -1265,7 +1291,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -1652,7 +1678,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -1741,6 +1767,32 @@ Updates a batch of GenerateContent requests for batch processing.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 
@@ -2630,6 +2682,23 @@ Updates a batch of GenerateContent requests for batch processing.
 
   Optional. The IETF [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language code that the user configured the app to use. Used for speech recognition and synthesis. Valid values are: `de-DE`, `en-AU`, `en-GB`, `en-IN`, `en-US`, `es-US`, `fr-FR`, `hi-IN`, `pt-BR`, `ar-XA`, `es-ES`, `fr-CA`, `id-ID`, `it-IT`, `ja-JP`, `tr-TR`, `vi-VN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `ta-IN`, `te-IN`, `nl-NL`, `ko-KR`, `cmn-CN`, `pl-PL`, `ru-RU`, and `th-TH`.
 
+  {% details %}
+  {% summary %}
+  **textNormalization**: `string enum`
+
+  Optional. Controls text normalization before speech synthesis.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TEXT_NORMALIZATION_UNSPECIFIED`: Unspecified text normalization mode. Defaults to `AUTO`.
+  - `AUTO`: Automatically determines whether to apply text normalization based on the model and speech mode.
+  - `ENABLED`: Enables text normalization for numbers, currencies, dates, and units.
+  - `DISABLED`: Disables text normalization for pre-normalized or phonetic inputs.
+
+  {% /details %}
+
   {% /details %}
 
   {% details %}
@@ -2684,6 +2753,39 @@ Updates a batch of GenerateContent requests for batch processing.
   **imageSize**: `string`
 
   Optional. Specifies the size of generated images. Supported values are `512`, `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+
+  {% details %}
+  {% summary %}
+  **background**: `string enum`
+
+  Optional. Background transparency mode for generated images.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `BACKGROUND_UNSPECIFIED`: Default value. Treated as `AUTO`.
+  - `AUTO`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+  - `TRANSPARENT`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+  - `OPAQUE`: Generates an image with an opaque background.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **task**: `string enum`
+
+  Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TASK_UNSPECIFIED`: The model decides what to do from the prompt and input images.
+  - `UPSCALE`: Upscales the input images to `image_size` without changing their content. Returns one image per input image, in input order.
+  - `SVG_LAYERING`: Generates an image as separate SVG layers.
+
+  {% /details %}
 
   {% /details %}
 
@@ -2820,6 +2922,7 @@ Updates a batch of GenerateContent requests for batch processing.
 
   - `MIME_TYPE_UNSPECIFIED`: Default value. This value is unused.
   - `IMAGE_JPEG`: JPEG image format.
+  - `IMAGE_PNG`: PNG image format.
 
   {% /details %}
 
@@ -3456,7 +3559,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -3843,7 +3946,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -3932,6 +4035,32 @@ Updates a batch of GenerateContent requests for batch processing.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 
@@ -4286,7 +4415,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -4673,7 +4802,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -4762,6 +4891,32 @@ Updates a batch of GenerateContent requests for batch processing.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 
@@ -5651,6 +5806,23 @@ Updates a batch of GenerateContent requests for batch processing.
 
   Optional. The IETF [BCP-47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) language code that the user configured the app to use. Used for speech recognition and synthesis. Valid values are: `de-DE`, `en-AU`, `en-GB`, `en-IN`, `en-US`, `es-US`, `fr-FR`, `hi-IN`, `pt-BR`, `ar-XA`, `es-ES`, `fr-CA`, `id-ID`, `it-IT`, `ja-JP`, `tr-TR`, `vi-VN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `ta-IN`, `te-IN`, `nl-NL`, `ko-KR`, `cmn-CN`, `pl-PL`, `ru-RU`, and `th-TH`.
 
+  {% details %}
+  {% summary %}
+  **textNormalization**: `string enum`
+
+  Optional. Controls text normalization before speech synthesis.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TEXT_NORMALIZATION_UNSPECIFIED`: Unspecified text normalization mode. Defaults to `AUTO`.
+  - `AUTO`: Automatically determines whether to apply text normalization based on the model and speech mode.
+  - `ENABLED`: Enables text normalization for numbers, currencies, dates, and units.
+  - `DISABLED`: Disables text normalization for pre-normalized or phonetic inputs.
+
+  {% /details %}
+
   {% /details %}
 
   {% details %}
@@ -5705,6 +5877,39 @@ Updates a batch of GenerateContent requests for batch processing.
   **imageSize**: `string`
 
   Optional. Specifies the size of generated images. Supported values are `512`, `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+
+  {% details %}
+  {% summary %}
+  **background**: `string enum`
+
+  Optional. Background transparency mode for generated images.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `BACKGROUND_UNSPECIFIED`: Default value. Treated as `AUTO`.
+  - `AUTO`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+  - `TRANSPARENT`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+  - `OPAQUE`: Generates an image with an opaque background.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **task**: `string enum`
+
+  Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TASK_UNSPECIFIED`: The model decides what to do from the prompt and input images.
+  - `UPSCALE`: Upscales the input images to `image_size` without changing their content. Returns one image per input image, in input order.
+  - `SVG_LAYERING`: Generates an image as separate SVG layers.
+
+  {% /details %}
 
   {% /details %}
 
@@ -5841,6 +6046,7 @@ Updates a batch of GenerateContent requests for batch processing.
 
   - `MIME_TYPE_UNSPECIFIED`: Default value. This value is unused.
   - `IMAGE_JPEG`: JPEG image format.
+  - `IMAGE_PNG`: PNG image format.
 
   {% /details %}
 
@@ -6472,7 +6678,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -6859,7 +7065,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -6948,6 +7154,32 @@ Updates a batch of GenerateContent requests for batch processing.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 
@@ -7497,7 +7729,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -7884,7 +8116,7 @@ Updates a batch of GenerateContent requests for batch processing.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -7973,6 +8205,32 @@ Updates a batch of GenerateContent requests for batch processing.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 

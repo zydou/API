@@ -124,16 +124,16 @@ Pick the current recommended model ID when starting a project across text, image
 
   {% /card %}
 
-  {% card description="Conversational image generation, multi-turn editing, character consistency, and accurate text rendering up to 4K." icon="banana_spark" title=Images (Nano Banana) variant="stacked-icon" %}
+  {% card description="Conversational image generation and multi-turn editing with native alpha transparency, layer decomposition, object segmentation, and up to 8K resolution." icon="banana_spark" title=Images (Nano Banana) variant="stacked-icon" %}
   {% section class="model-specs" %}
-  *   *Default high-efficiency* **[`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1)**
+  *   *Default high-efficiency* **[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3)**
   *   *Studio 4K and layouts* **[`gemini-3-pro-image`](/docs/models/gemini-3-pro-image)**
   *   *Ultra-low latency* **[`gemini-3.1-flash-lite-image`](/docs/models/gemini-3.1-flash-lite-image)**
 
   {% /section %}
 
   {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-2.1" tooltip="Try Nano Banana 2.1 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/image-generation" icon="arrow_forward" tooltip="Read image generation guide" variant="icon-primary" /%}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" tooltip="Try Nano Banana 3 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/image-generation" icon="arrow_forward" tooltip="Read image generation guide" variant="icon-primary" /%}
 
   {% /section %}
 

@@ -2691,23 +2691,23 @@ Generate images:
   {% tab label="Python" %}
   ```python
   from google import genai
+  from google.genai import types
   
   client = genai.Client()
   
-  gen_images = client.models.generate_images(
-      model='gemini-2.5-flash-image',
-      prompt='Robot holding a red skateboard',
-      config=types.GenerateImagesConfig(
-          number_of_images= 1,
-          safety_filter_level= "BLOCK_LOW_AND_ABOVE",
-          person_generation= "ALLOW_ADULT",
-          aspect_ratio= "3:4",
-      )
+  response = client.models.generate_content(
+      model="gemini-nano-banana-3",
+      contents="Robot holding a red skateboard",
+      config=types.GenerateContentConfig(
+          response_modalities=["IMAGE"],
+          image_config=types.ImageConfig(aspect_ratio="3:4"),
+      ),
   )
   
-  for n, image in enumerate(gen_images.generated_images):
-      pathlib.Path(f'{n}.png').write_bytes(
-          image.image.image_bytes)
+  for part in response.parts:
+      if part.inline_data is not None:
+          image = part.as_image()
+          image.save("generated_image.png")
   ```
 
   {% /tab %}

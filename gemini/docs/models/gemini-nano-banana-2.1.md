@@ -6,26 +6,28 @@
 
 # Gemini Nano Banana 2.1
 
-**Gemini Nano Banana 2.1** (`gemini-nano-banana-2.1`) is the latest
-high-efficiency image generation and conversational editing model. An update
-to Nano Banana 2
+**Gemini Nano Banana 2.1** (`gemini-nano-banana-2.1`) is a high-efficiency image
+generation and conversational editing model. An update to Nano Banana 2
 ([Gemini 3.1 Flash Image](/docs/models/gemini-3.1-flash-image)), it maintains
-Flash-level speed and cost efficiency while delivering significant
-improvements in visual quality, prompt adherence, multi-turn character
-consistency, and text rendering. It serves as the more efficient counterpart to
-[Gemini 3 Pro Image](/docs/models/gemini-3-pro-image) (Nano Banana Pro).
+Flash-level speed and cost efficiency while delivering significant improvements
+in visual quality, prompt adherence, multi-turn character consistency, and text
+rendering. It serves as the more efficient counterpart to
+[Gemini 3 Pro Image](/docs/models/gemini-3-pro-image) (Nano Banana Pro). For new
+projects that need native alpha transparency, layer decomposition, or object
+segmentation, use [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3)
+(`gemini-nano-banana-3`).
 
 **Key updates:**
 
-* Improved visual quality and realism across `1K`, `2K`, and `4K` output
-  resolutions (default `1K`)
-* Fixed tiling artifacts on wide and panoramic aspect ratios (`1:4`, `4:1`,
-  `1:8`, `8:1`) at `2K` and `4K` resolutions
-* Enhanced text rendering and infographic layout accuracy
-* Multi-image fusion supporting up to 14 reference images (character consistency
-  for up to 4 characters and object fidelity for up to 10 objects)
-* Grounding with Google Web and Image Search
-* Configurable Thinking levels (`minimal`, `medium` default, and `high`)
+*   Improved visual quality and realism across `1K`, `2K`, and `4K` output
+    resolutions (default `1K`)
+*   Fixed tiling artifacts on wide and panoramic aspect ratios (`1:4`, `4:1`,
+    `1:8`, `8:1`) at `2K` and `4K` resolutions
+*   Enhanced text rendering and infographic layout accuracy
+*   Multi-image fusion supporting up to 14 reference images (character
+    consistency for up to 4 characters and object fidelity for up to 10 objects)
+*   Grounding with Google Web and Image Search
+*   Configurable Thinking levels (`minimal`, `medium` default, and `high`)
 
 {% button href="https://aistudio.google.com?model=gemini-nano-banana-2.1" variant="ais" %}Try in Google AI Studio{% /button %}
 
@@ -40,8 +42,8 @@ consistency, and text rendering. It serves as the more efficient counterpart to
 
 ## Documentation  {% id="documentation" %}
 
-Visit the [Image generation](/docs/image-generation) page for full
-coverage of features and capabilities.
+Visit the [Image generation](/docs/image-generation) page for full coverage of
+features and capabilities.
 
 ## gemini-nano-banana-2.1  {% id="gemini-nano-banana-2-1" %}
 

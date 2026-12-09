@@ -15,9 +15,14 @@ executes code, manages files, and browses the web autonomously.
 
   {% card description="Capabilities, tools, multimodal input, and pricing for the\ndefault agent." href="/docs/antigravity-agent" icon="smart_toy" title="Antigravity Agent" /%}
 
-  {% card description="Visual playground for prototyping agents without writing code." href="/docs/aistudio-agents" icon="experiment" title="Agents in AI Studio" /%}
+  {% card description="Observe and manage deployed agents in the dashboard, or prototype in Playground." href="/docs/aistudio-agents" icon="experiment" title="Agents in AI Studio" /%}
 
 {% /card-grid %}
+
+{% callout type="tip" %}
+  **Observe and manage deployed agents visually:** See the [Managed Agents Dashboard](/docs/agents#managed-agents-dashboard) section below or the [Agents in Google AI Studio guide](/docs/aistudio-agents#managed-agents-dashboard).
+
+{% /callout %}
 
 ## Available managed agents  {% id="managed-agents" %}
 
@@ -35,6 +40,29 @@ executes code, manages files, and browses the web autonomously.
 To invoke and manage Gemini managed agents directly from the shell or CI
 pipelines without adding an SDK dependency, use the [Gemini API CLI](/docs/cli)
 (`gemini-api`).
+
+## Managed Agents Dashboard  {% id="managed-agents-dashboard" %}
+
+Every managed agent you create through the API or CLI appears under **Observe >
+Agents** in Google AI Studio on the
+[Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard). Use the
+dashboard to manage and observe deployed agents without writing custom tooling:
+
+*   **Configuration**: Inline-edit an agent's display name, description, model,
+    system instructions, built-in tools, and custom function tools, and view
+    configured MCP servers.
+*   **Triggers**: Create, edit, and delete scheduled (Cron) and Webhook
+    triggers, and run scheduled (Cron) triggers on demand to test end-to-end
+    execution.
+*   **Interactions**: Review recent agent runs with structured turns, tool
+    calls, token usage, and linked triggers.
+*   **Files & environment**: Browse persistent `/workspace` files in the agent's
+    sandboxed Linux environment.
+*   **Network & credentials**: Verify outbound network allowlists and bound
+    write-only credentials.
+
+For a full walkthrough of every tab, see
+[Agents in Google AI Studio](/docs/aistudio-agents#managed-agents-dashboard).
 
 ## Security and best practices  {% id="security-best-practices" %}
 

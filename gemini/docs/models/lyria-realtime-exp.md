@@ -6,18 +6,41 @@
 
 # Lyria RealTime experimental
 
-An experimental engine for high-fidelity musical synthesis, offering innovative
-capabilities for generating and transforming audio content. Lyria RealTime
-is best for AI-assisted songwriting, unique instrumental generation, and
-creative audio workflows that require deep control over melody and rhythm, with
-no vocals.
+{% callout type="caution" %}
+  Lyria RealTime (`lyria-realtime-exp`) is
+  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
+  December 15, 2026. Starting on that date, it will no longer be available in the
+  Gemini API or Google AI Studio. API requests won't automatically reroute. Live
+  Music sessions will fail with WebSocket close errors, and REST calls to
+  `lyria-realtime-exp` will return HTTP `4xx` errors.
 
-{% button href="https://deepmind.google/models/lyria/lyria-realtime/" variant="primary" %}Try Lyria RealTime{% /button %}
+  The [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint)
+  supports only the `lyria-realtime-exp` model. Real-time streaming music
+  generation will end, and the Google GenAI SDK `live.music.connect` methods will
+  no longer work on the same date.
+
+  Remove or disable calls to `lyria-realtime-exp` before December 15, 2026. For
+  non-real-time music generation, use the [`lyria-3.5`](/docs/models/lyria-3.5) or
+  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
+  [Generate music with Lyria 3.5](/docs/music-generation).
+
+{% /callout %}
+
+Lyria RealTime (`lyria-realtime-exp`) is a deprecated experimental model for
+real-time streaming music generation. The model will shut down on December 15,
+2026. It streams 48 kHz stereo PCM audio over WebSockets with weighted prompt
+steering. It generates instrumental audio by default and supports an optional
+`VOCALIZATION` generation mode.
 
 ## Documentation  {% id="documentation" %}
 
-Visit the [Realtime music generation](/docs/realtime-music-generation)
-page for full coverage of features and capabilities.
+The
+[Real-time music generation using Lyria RealTime](/docs/realtime-music-generation)
+guide remains available for reference before shutdown on December 15, 2026.
+For non-real-time music generation alternatives using the
+[`lyria-3.5`](/docs/models/lyria-3.5) and
+[`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models, see
+[Generate music with Lyria 3.5](/docs/music-generation).
 
 ## lyria-realtime-exp  {% id="lyria-realtime-exp" %}
 
@@ -67,7 +90,7 @@ page for full coverage of features and capabilities.
     {% /section %}
 
   * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Experimental: `lyria-realtime-exp`
+    Deprecated (Experimental): `lyria-realtime-exp` (shuts down on December 15, 2026, with no automatic rerouting)
 
   ---
 

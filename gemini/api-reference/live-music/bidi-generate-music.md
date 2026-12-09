@@ -6,8 +6,20 @@
 
 # Starting a Live Music session
 
-{% callout type="note" %}
-  **Preview:** The Live Music API is in preview.
+{% callout type="caution" %}
+  The Live Music API (`BidiGenerateMusic` endpoint) and its only model,
+  [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp), are
+  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
+  December 15, 2026. Starting on that date, Live Music API sessions will fail with
+  WebSocket close errors. The API won't automatically reroute requests.
+
+  Remove or disable Live Music API and Google GenAI SDK `live.music.connect` calls
+  before December 15, 2026. There is no drop-in real-time streaming replacement.
+
+  For non-real-time music generation, use the
+  [`lyria-3.5`](/docs/models/lyria-3.5) or
+  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
+  [Generate music with Lyria 3.5](/docs/music-generation).
 
 {% /callout %}
 
@@ -49,9 +61,9 @@ one** of the fields from the following object set:
 ```json
 {
   "setup": BidiGenerateMusicSetup,
-  "client_content": BidiGenerateMusicClientContent,
-  "music_generation_config": BidiGenerateMusicGenerationConfig,
-  "playback_control": BidiGenerateMusicPlaybackControl
+  "clientContent": BidiGenerateMusicClientContent,
+  "musicGenerationConfig": BidiGenerateMusicGenerationConfig,
+  "playbackControl": BidiGenerateMusicPlaybackControl
 }
 ```
 

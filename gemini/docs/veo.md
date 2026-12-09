@@ -17,7 +17,7 @@
 
 {% /callout %}
 
-> To learn about video understanding, see the [Video understanding](/docs/video-understanding) guide.
+To learn about video understanding, see the [Video understanding](/docs/video-understanding) guide.
 
 [Veo 3.1](https://deepmind.google/models/veo/) is a model for generating 8-second videos (720p, 1080p, or 4k) with natively generated audio. You can access
 this model programmatically using the Gemini API. To learn more about the
@@ -971,7 +971,7 @@ are also more expensive (see [pricing](/docs/pricing)).
 ## Image to video generation  {% id="generate-from-images" %}
 
 The following code demonstrates generating an image using
-[Gemini 3.1 Flash Image aka Nano Banana 2](/docs/image-generation),
+[Gemini Nano Banana 3](/docs/image-generation),
 then using that image as the
 starting frame for generating a video with Veo 3.1.
 
@@ -985,9 +985,9 @@ starting frame for generating a video with Veo 3.1.
   
   prompt = "Panning wide shot of a calico kitten sleeping in the sunshine"
   
-  # Step 1: Generate an image with Nano Banana 2.
+  # Step 1: Generate an image with Nano Banana 3.
   image = client.models.generate_content(
-      model="gemini-3.1-flash-image-preview",
+      model="gemini-nano-banana-3",
       contents=prompt,
       config={"response_modalities":['IMAGE']}
   )
@@ -1021,9 +1021,9 @@ starting frame for generating a video with Veo 3.1.
   
   const prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
   
-  // Step 1: Generate an image with Nano Banana 2.
+  // Step 1: Generate an image with Nano Banana 3.
   const imageResponse = await ai.models.generateContent({
-    model: "gemini-3.1-flash-image-preview",
+    model: "gemini-nano-banana-3",
     contents: prompt,
     config: { responseModalities: ["IMAGE"] },
   });
@@ -1084,10 +1084,10 @@ starting frame for generating a video with Veo 3.1.
   
       prompt := "Panning wide shot of a calico kitten sleeping in the sunshine"
   
-      // Step 1: Generate an image with Nano Banana 2.
+      // Step 1: Generate an image with Nano Banana 3.
       imageResponse, err := client.Models.GenerateContent(
           ctx,
-          "gemini-3.1-flash-image-preview",
+          "gemini-nano-banana-3",
           prompt,
           nil, // GenerateImagesConfig
       )
@@ -1139,10 +1139,10 @@ starting frame for generating a video with Veo 3.1.
   
   String prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
   
-  // Step 1: Generate an image with Nano Banana 2.
+  // Step 1: Generate an image with Nano Banana 3.
   GenerateContentResponse imageResponse =
       client.models.generateContent(
-          "gemini-3.1-flash-image-preview",
+          "gemini-nano-banana-3",
           prompt,
           GenerateContentConfig.builder().responseModalities("IMAGE").build());
   
