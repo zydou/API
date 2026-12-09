@@ -54,7 +54,7 @@ If the second line prints `cma-server`, go on. If it prints another name, read [
   </Step>
 
   <Step title="Set the new version in your values files">
-    If a values file sets `image.tag`, change it to the new version.
+    If a values file sets `image.tag`, change it to the new version. If it sets `image.reference` in the server chart or `image.references` in the sandbox chart, point it at the new version’s images.
   </Step>
 
   <Step title="Stop every server, if the upgrade needs it">
@@ -199,7 +199,7 @@ The `kubectl` commands in this section use the `$server` variable from [Upgrade 
 
 * **After a patch upgrade:** [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Both releases use the same schema.
 
-* **After a minor or major upgrade:** Open `CHANGELOG.md` in the new archive. Read the section of every release that came after the one that you’re going back to.
+* **After a minor or major upgrade:** Open `CHANGELOG.md` in the new archive. Read the section of every release that came after the one that you’re going back to. Before your first command, also read the steps that those sections give or point to for going back or restoring. Follow this page’s steps, plus each step that the page lacks, such as stopping dispatchers or setting privileges again on the restored database.
 
   * If a section says that the old release can’t start on the migrated database, restore the backup.
   * Otherwise, deploy the old release again. If that fails with `cannot downgrade`, restore the backup.
@@ -210,15 +210,25 @@ The `kubectl` commands in this section use the `$server` variable from [Upgrade 
 
 ### Deploy the old release again
 
-* **Kubernetes:** Go to the old archive’s top directory. Run the two `helm upgrade` commands from [Upgrade on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes), with the values files as they were for that release. For example, if you added `earlierNames` for the upgrade, take it out. Run the second command only when the first succeeds.
-* **Docker Compose:** Run `docker compose down` in the new release’s Compose directory, and then `docker compose up --build -d` in the old one.
+<Tabs>
+  <Tab title="Kubernetes">
+    In the old release’s sandbox values files, set `dispatcher.retentionDays` to `0`, and leave it there until the new release runs again. Otherwise, going back can delete session files that the new release kept.
 
-If the old release can’t run on the changed schema, the log shows `cannot downgrade`:
+    Go to the old archive’s top directory. Run the two `helm upgrade` commands from [Upgrade on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes), with the values files as they were for that release. For example, if you added `earlierNames` for the upgrade, take it out. Run the second command only when the first succeeds.
 
-* **Kubernetes:** The migration Job fails, and the servers stay as they are. [If the upgrade fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-upgrade-fails) says how to read the Job’s log.
-* **Docker Compose:** The server doesn’t start. Read the log with `docker compose logs migrate`.
+    If the old release can’t run on the changed schema, the log shows `cannot downgrade`. The migration Job fails, and the servers stay as they are. [If the upgrade fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-upgrade-fails) says how to read the Job’s log.
+  </Tab>
 
-On Docker Compose, the output of `docker compose logs` might instead show `stored value is encrypted but no encryption key is configured`. In that case, the old release’s `.env` has no `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` line. Copy that line from the new release’s `.env`, and run `docker compose up --build -d` again.
+  <Tab title="Docker Compose">
+    Set `CMA_SANDBOX_WORKSPACE_KEEP=0` in the `.env` file of both releases’ Compose directories, and leave it there until the new release runs again. Unset it in your shell. Otherwise, going back can delete session files that the new release kept.
+
+    Run `docker compose down` in the new release’s Compose directory, and then `docker compose up --build -d` in the old one.
+
+    If the old release can’t run on the changed schema, the log shows `cannot downgrade`, and the server doesn’t start. Read the log with `docker compose logs migrate`.
+
+    The output of `docker compose logs` might instead show `stored value is encrypted but no encryption key is configured`. In that case, the old release’s `.env` has no `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` line. Copy that line from the new release’s `.env`, and run `docker compose up --build -d` again.
+  </Tab>
+</Tabs>
 
 ### Restore the backup on Kubernetes
 
@@ -261,7 +271,7 @@ Your database server needs room for a second copy of the database. For `<role>` 
   </Step>
 
   <Step title="Deploy the old release">
-    Follow the Kubernetes item of [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). The first command also restores the server count. If it fails but `kubectl -n cma-server get pods` shows that the old servers are ready, see [If the key check fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-key-check-fails).
+    Follow the Kubernetes tab of [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). The first command also restores the server count. If it fails but `kubectl -n cma-server get pods` shows that the old servers are ready, see [If the key check fails](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#if-the-key-check-fails).
   </Step>
 
   <Step title="Delete the database that you set aside">
@@ -312,7 +322,9 @@ If the log shows that line, delete the Secret with `kubectl -n cma delete secret
   </Step>
 
   <Step title="Start the old release">
-    Run `docker compose up --build -d`.
+    First, set `CMA_SANDBOX_WORKSPACE_KEEP=0` as the Docker Compose tab of [Deploy the old release again](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#deploy-the-old-release-again) says. Otherwise, the stack counts a session’s idle time from the backup and can remove the files of a session that has run since.
+
+    Then, run `docker compose up --build -d`.
   </Step>
 
   <Step title="Delete the database that you set aside">

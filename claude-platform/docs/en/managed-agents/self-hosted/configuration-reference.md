@@ -32,7 +32,7 @@ After you edit the file, restart your servers and check that they started:
   </Tab>
 
   <Tab title="Kubernetes">
-    1. Run `helm upgrade` with every values file and `--set` value that your servers use now, because Helm can drop those that you leave out.
+    1. Use the installed release’s archive, not a newer one. Unless your values set `image.tag` or `image.reference`, the chart deploys its own release’s image. A newer archive can therefore upgrade your servers and your database without the backup that [Upgrade self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) calls for. Helm can also drop any values file or `--set` value that you leave out. From the archive’s top directory, run `helm upgrade cma-server kubernetes/server/chart --namespace cma-server --wait` with every values file and `--set` value that your servers use now.
     2. Restart the servers with `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
     3. Check the result with `kubectl -n cma-server rollout status deployment -l anthropic.com/role=server --timeout=5m`, and fix a failure right away. If the new servers can’t start, the old ones keep the old settings only until they restart.
   </Tab>

@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/threads/retrieve
 
 # Get Session Thread
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/threads/retrieve.md) of this page.
+
 **GET** `/v1/sessions/{session_id}/threads/{thread_id}`
 
 Get Session Thread
@@ -123,9 +125,13 @@ Get Session Thread
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
+  - `"ce-connectors-2026-09-16"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
