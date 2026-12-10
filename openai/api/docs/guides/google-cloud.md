@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Access to OpenAI models through Google Cloud is currently in **private preview**. To use them in your project, [request access](https://openai.com/form/openai-on-google-cloud/).
+Use [this form](https://openai.com/form/openai-on-google-cloud/) to request access to OpenAI models through Google Cloud.
 
 OpenAI models are available on the Gemini platform through Google Cloud, with usage billed to your Google Cloud account. The models run within Google Cloud’s security perimeter, and your organization manages access through Google Cloud IAM.
 
