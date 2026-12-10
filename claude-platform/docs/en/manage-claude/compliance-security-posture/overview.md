@@ -24,6 +24,8 @@ To work with current results from the endpoint, use these pages:
 * To verify stored events, see [Check stored Security posture events against current results](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/check-events-against-results).
 * If the endpoint and the page disagree, see [How an attestation shows in the response](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#how-an-attestation-shows-in-the-response).
 
+To learn who can see the Security posture page, attest on it, or turn it off and on, see [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles).
+
 If the Security posture page refuses to save an attestation because of its comment, see [Refused saves on the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/refused-saves).
 
 To understand the data, read on.
@@ -51,6 +53,8 @@ An attestation is a person’s recorded statement of how the organization stands
 * Failed (`control_failed`): the control is not in place.
 
 Someone who can attest does so on the page. The API reads attestations and cannot make them. The page can ask a question when someone attests and sometimes requires an answer. It stores the answer with the attestation as its comment, up to 2,000 characters (see [What Anthropic stores when someone attests](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview#what-anthropic-stores-when-someone-attests)). An Activity Feed activity never includes the comment or shows that one exists. The endpoint returns no comments either.
+
+To learn who can attest, see [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles).
 
 When someone saves an attestation, Security posture gives the attestation an end date that falls 90 days after the save. If that person chooses to save the attestation without an end date, the attestation gets none.
 
@@ -93,8 +97,6 @@ The page, the endpoint, and the feed do not always show the same thing, because 
 
 ## Availability
 
-Security posture is in beta.
-
 **If your organization is on Claude Enterprise, Security posture is available to it, and its parent organization has the Compliance API enabled,** the Activity Feed records attestation activities for it, and the endpoint returns your organization’s results.
 
 You also need a Compliance Access Key with the matching scope. These pages assume you have read [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access) and [Query the Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed).
@@ -102,6 +104,8 @@ You also need a Compliance Access Key with the matching scope. These pages assum
 **If your organization is on another plan or is a Claude Console organization,** the Activity Feed records no Security posture activities for it, and the endpoint returns 404.
 
 **If the Security posture page has been turned off for your organization,** the endpoint returns 404 for your organization until the page is turned on. Even a key for the parent organization gets that 404.
+
+To learn who can turn the Security posture page on, see [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles).
 
 For some organizations, the endpoint returns 404 even when all three conditions hold and the page has not been turned off.
 

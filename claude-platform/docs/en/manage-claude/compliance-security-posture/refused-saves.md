@@ -42,7 +42,7 @@ Some organizations cannot save a comment with an attestation because of data-han
 
 Do not try the save again, and do not ask another member to try it:
 
-* The page can refuse the save again. A reload does not end the refusal, and the refusal can apply to every member who can attest.
+* The page can refuse the save again. A reload does not end the refusal, and the refusal can apply to every member who can attest, an Owner included.
 * In some cases, the page does not refuse the save. Then, saving the attestation again can delete the comment without showing it first.
 
 Nobody in your organization can read the comment on the page, in the report that you download from it, or through the Compliance API.
@@ -61,7 +61,7 @@ Reload the page and try again.
   Do not clear the attestation. Clearing might not end the message, which can then still be on every attestation. It also deletes any comment on the attestation, and the deletion cannot be undone.
 </Warning>
 
-The message appears on every attestation with or without a comment, and it does not depend on your role.
+The message appears on every attestation with or without a comment, and it does not depend on your role. An Owner might get the message too.
 
 The message has more than one cause:
 
@@ -80,7 +80,7 @@ For the other costs of clearing, see [Before you clear an attestation](https://p
 
 Clearing also ends an attestation that is still in effect. Afterward, the page does not always offer a way to attest on the control again.
 
-A member who can attest on the page can clear an attestation.
+A member who can attest on the page can clear an attestation. For the roles, see the table in [Roles for the Security posture page](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles#how-it-works).
 
 In the control’s details, **Clear attestation** is in the actions menu at the end of the attestation’s line. Some attestations have a button with a trash icon in place of the menu. An attestation that has ended on an automatic control or an information-only control is one of them.
 
