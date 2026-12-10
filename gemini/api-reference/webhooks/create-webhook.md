@@ -7,7 +7,7 @@
 # Creating a webhook
 
 {% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+  You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/create-webhook?api-version=v1) is also available.
 
 {% /callout %}
 

@@ -28,33 +28,77 @@ success, sequence steps, and trigger corrections.
 The following example prompt asks the model to identify the completion moment
 for a given task in a video:
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_moment_finding.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="task_video.mp4")
+  
+  prompt = """
+  At what timestamp (in seconds) does the task reach successful completion?
+  Return a JSON object: {"completion_time_seconds": <float>}.
+  If the task is not completed, return {"completion_time_seconds": null}.
+  """
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      input=[
+          {
+              "type": "video",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": prompt}
+      ],
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="task_video.mp4")
-
-prompt = """
-At what timestamp (in seconds) does the task reach successful completion?
-Return a JSON object: {"completion_time_seconds": <float>}.
-If the task is not completed, return {"completion_time_seconds": null}.
-"""
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "video",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
+  {% tab filename="robotics_moment_finding.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  let uploadedFile = await client.files.upload({ file: "task_video.mp4" });
+  while (uploadedFile.state === "PROCESSING") {
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    uploadedFile = await client.files.get({ name: uploadedFile.name });
+  }
+  if (uploadedFile.state === "FAILED") {
+    throw new Error("Video processing failed.");
+  }
+  
+  const prompt = `
+  At what timestamp (in seconds) does the task reach successful completion?
+  Return a JSON object: {"completion_time_seconds": <float>}.
+  If the task is not completed, return {"completion_time_seconds": null}.
+  `;
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "video",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
     ],
-)
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 The following shows example frames from a moment-finding video, with the
 model identifying the task completion timestamp:
@@ -71,33 +115,77 @@ restarting an entire workflow.
 The following example prompt asks the model to classify the current progress
 level from a video:
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_progress_classification.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="task_video.mp4")
+  
+  prompt = """
+  Watch this video and classify the task progress level at the final frame.
+  Return a JSON object with the progress bracket:
+  {"progress_level": "0-20" | "20-40" | "40-60" | "60-80" | "80-100"}.
+  """
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      input=[
+          {
+              "type": "video",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": prompt}
+      ],
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="task_video.mp4")
-
-prompt = """
-Watch this video and classify the task progress level at the final frame.
-Return a JSON object with the progress bracket:
-{"progress_level": "0-20" | "20-40" | "40-60" | "60-80" | "80-100"}.
-"""
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "video",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
+  {% tab filename="robotics_progress_classification.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  let uploadedFile = await client.files.upload({ file: "task_video.mp4" });
+  while (uploadedFile.state === "PROCESSING") {
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    uploadedFile = await client.files.get({ name: uploadedFile.name });
+  }
+  if (uploadedFile.state === "FAILED") {
+    throw new Error("Video processing failed.");
+  }
+  
+  const prompt = `
+  Watch this video and classify the task progress level at the final frame.
+  Return a JSON object with the progress bracket:
+  {"progress_level": "0-20" | "20-40" | "40-60" | "60-80" | "80-100"}.
+  `;
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "video",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
     ],
-)
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 The following shows example frames from a progress classification video, with
 the model assigning a progress bracket:

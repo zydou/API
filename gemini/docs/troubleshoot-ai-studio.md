@@ -61,8 +61,8 @@ age requirement:
 * **Check your birthday:** Confirm your date of birth is set to 18 or older in
   your [birthday settings](https://myaccount.google.com/birthday).
 * **Verify your age:** Complete
-  [age verification](https://myaccount.google.com/age-verification) on your
-  Google Account. For verification options, see
+  [age verification](https://accounts.google.com/AccountChooser?faa=1&continue=https://myaccount.google.com/age-verification%3Favl%3D1%26p%3D68)
+  on your Google Account. For verification options, see
   [Verify your age on your Google Account](https://support.google.com/accounts/answer/10071085).
 * **Match your ID date of birth:** If you verify your age with an ID, confirm
   your [birthday](https://myaccount.google.com/birthday) matches the date on

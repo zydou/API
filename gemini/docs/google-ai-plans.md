@@ -63,7 +63,7 @@ If you want to build and deploy full-stack apps without setting up Cloud Billing
 ## Limitations  {% id="limitations" %}
 
 * **Personal Google Accounts only:** The plans on this page apply to personal Google Accounts. AI Pro and AI Ultra benefits in AI Studio are [not included in Google Workspace](https://one.google.com/about/google-ai-plans/#:~:text=I%E2%80%99m%20a%20Google%20Workspace%20customer%2C%20can%20I%20sign%20up%20for%20Google%20AI%20plans%3F) plans and those associated with them. For higher rate limits and access to all models, a [Gemini API key](https://aistudio.google.com/apikey) is the recommended alternative.
-* **Subscription quota vs. API credits:** Your Google AI plan daily quota applies only within the Google AI Studio web interface. Claimed Google Cloud credits apply to Gemini API requests made with a paid API key, both in AI Studio and in external applications.
+* **Subscription quota vs. API credits:** Your AI Studio subscription quota applies inside the Google AI Studio web interface. Personal Google AI Ultra subscribers also receive an added monthly allowance for [eligible third-party coding agents](/docs/google-ai-plan-in-other-apps) during the fixed 30-day pilot (through January 9, 2027). Subscribing during this period does not affect your Google AI Ultra plan access to Google apps after the pilot. Claimed Google Cloud credits apply to Gemini API requests made with a paid API key, both in AI Studio and in external applications.
 * **Different from API billing:** Google AI plans for AI Studio are separate from [Gemini API usage tiers](/docs/billing), which govern API rate limits and spend caps.
 * **Primary subscriber only:** Monthly API credits are issued only to the primary subscriber's Google Account and can be applied to a single Cloud Billing account. Family plan members and Google AI Plus plans are not eligible for Google Developer Program API credits.
 * **Google One AI credits:** [Google One AI credits](https://support.google.com/googleone/answer/16287445) are a separate consumer credit system. They do not work in AI Studio and do not overlap with Google Cloud credits.
@@ -72,6 +72,7 @@ If you want to build and deploy full-stack apps without setting up Cloud Billing
 
 ## What's next  {% id="whats-next" %}
 
+* [Use your Google AI Ultra plan in eligible coding agents](/docs/google-ai-plan-in-other-apps) during the fixed 30-day pilot (through January 9, 2027).
 * Follow the visual guide to [claim Google AI plan credits in AI Studio](https://aistudio.google.com/learn/claim-google-ai-plan-credits-in-ai-studio).
 * Understand [Gemini API billing, Prepay, and spend caps](/docs/billing).
 * Learn more about [AI Studio Build mode](/docs/aistudio-build-mode).

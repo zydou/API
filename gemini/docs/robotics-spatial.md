@@ -51,6 +51,39 @@ normalized `[y, x]` coordinates:
 
   {% /tab %}
 
+  {% tab filename="robotics_spatial.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const PROMPT = `
+    Point to no more than 10 items in the image. The label returned
+    should be an identifying name for the object detected.
+    The answer should follow the json format: [{"point": <point>,
+    "label": <label1>}, ...]. The points are in [y, x] format
+    normalized to 0-1000.
+  `;
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "my-image.png" });
+  
+  const imageResponse = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: PROMPT },
+    ],
+    generation_config: { thinking_level: "high" },
+  });
+  
+  console.log(imageResponse.output_text);
+  ```
+
+  {% /tab %}
+
   {% tab filename="robotics_spatial.sh" label="REST" %}
   ```bash
   # First, ensure you have the image file locally.
@@ -156,6 +189,46 @@ for a list of supported video formats.
 
   {% /tab %}
 
+  {% tab filename="robotics_tracking.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  let uploadedFile = await client.files.upload({ file: "my-video.mp4" });
+  while (uploadedFile.state === "PROCESSING") {
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    uploadedFile = await client.files.get({ name: uploadedFile.name });
+  }
+  if (uploadedFile.state === "FAILED") {
+    throw new Error("Video processing failed.");
+  }
+  
+  const prompt = `
+    Point to the red ball in every frame where it appears.
+    The answer should follow the json format: [{"point": [y, x],
+    "label": <label>}, ...]. The points are in [y, x] format
+    normalized to 0-1000. Return one entry per frame that contains
+    the object.
+  `;
+  
+  const imageResponse = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "video",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
+    ],
+  });
+  
+  console.log(imageResponse.output_text);
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Object detection and bounding boxes  {% id="object-detection-bounding-boxes" %}
@@ -197,6 +270,39 @@ which provide more spatial detail for detected objects.
 
   {% /tab %}
 
+  {% tab filename="robotics_bounding_boxes.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "my-image.png" });
+  
+  const prompt = `
+    Detect all objects in this image and return bounding boxes.
+    The answer should follow the JSON format:
+    [{"label": <label>, "y": <y_min>, "x": <x_min>,
+      "y2": <y_max>, "x2": <x_max>}, ...]
+    where coordinates are normalized to 0-1000.
+  `;
+  
+  const imageResponse = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
+    ],
+  });
+  
+  console.log(imageResponse.output_text);
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 ## Trajectories  {% id="trajectories" %}
@@ -217,6 +323,18 @@ only the prompt.
             [{"step": <int>, "point": [y, x], "action": <description>}, ...]
             where coordinates are normalized to 0-1000.
           """
+  ```
+
+  {% /tab %}
+
+  {% tab filename="robotics_trajectories.js" label="JavaScript" %}
+  ```javascript
+  const prompt = `
+    Generate a trajectory for the robotic arm to pick up the red pen
+    and place it in the organizer. Return a list of waypoints as JSON:
+    [{"step": <int>, "point": [y, x], "action": <description>}, ...]
+    where coordinates are normalized to 0-1000.
+  `;
   ```
 
   {% /tab %}
@@ -257,6 +375,39 @@ space for another item.
   )
   
   print(image_response.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab filename="robotics_spatial_reasoning.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({
+    file: "path/to/image-with-objects.jpg",
+  });
+  
+  const prompt = `
+    Point to the object that I need to remove to make room for my laptop
+    The answer should follow the JSON format: [{"point": <point>,
+    "label": <label1>}, ...]. The points are in [y, x] format normalized to 0-1000.
+  `;
+  
+  const imageResponse = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
+    ],
+  });
+  
+  console.log(imageResponse.output_text);
   ```
 
   {% /tab %}
@@ -309,6 +460,40 @@ of steps to pack a lunch bag.
   )
   
   print(image_response.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab filename="robotics_packing.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({
+    file: "path/to/image-of-lunch.jpg",
+  });
+  
+  const prompt = `
+    Explain how to pack the lunch box and lunch bag. Point to each
+    object that you refer to. Each point should be in the format:
+    [{"point": [y, x], "label": }], where the coordinates are
+    normalized between 0-1000.
+  `;
+  
+  const imageResponse = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
+    ],
+  });
+  
+  console.log(imageResponse.output_text);
   ```
 
   {% /tab %}

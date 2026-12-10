@@ -346,6 +346,11 @@ Polling checks the interaction status periodically using non-blocking GET reques
 
 {% /tabs %}
 
+{% callout type="note" %}
+  `output_text` is an SDK-only convenience property (`outputText()` in Java, `OutputText` in Go) and is not included in raw REST responses. When polling via REST directly, read the `text` content items from one or more trailing `model_output` steps in `steps`.
+
+{% /callout %}
+
 ### Streaming pattern  {% id="streaming-pattern" %}
 
 If a network interruption disconnects a stream, streaming can resume from the last received event. Each delta contains a unique `event_id` in its payload. Passing this ID as `last_event_id` resumes the stream from that event.

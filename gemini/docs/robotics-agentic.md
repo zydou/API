@@ -29,30 +29,64 @@ level.
 The following example sets the thinking level to `high` for a complex counting
 task:
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_thinking.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="scene.jpeg")
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      input=[
+          {
+              "type": "image",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": "Identify and count all objects on the table."}
+      ],
+      generation_config={
+          "thinking_level": "high"  # Use "minimal" or "low" for faster spatial tasks
+      }
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="scene.jpeg")
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": "Identify and count all objects on the table."}
+  {% tab filename="robotics_thinking.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "scene.jpeg" });
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: "Identify and count all objects on the table." },
     ],
-    generation_config={
-        "thinking_level": "high"  # Use "minimal" or "low" for faster spatial tasks
-    }
-)
+    generation_config: {
+      thinking_level: "high", // Use "minimal" or "low" for faster spatial tasks
+    },
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 See [Thinking](/docs/thinking) for details.
 
@@ -61,35 +95,74 @@ See [Thinking](/docs/thinking) for details.
 The following example uses code execution to zoom and crop an
 image for a clearer view when detecting objects and returning bounding boxes.
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_zoom_crop.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="sorting.jpeg")
+  
+  prompt = """
+  Return JSON in the format {label: val, y: val, x: val, y2: val, x2: val} for
+  the compostable objects in this scene. Please Zoom and crop the image for a
+  clearer view. Return an annotated image of the final result with the bounding
+  boxes drawn on it to the API caller as a part of your process.
+  """
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      input=[
+          {
+              "type": "image",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": prompt}
+      ],
+      tools=[{"type": "code_execution"}]
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="sorting.jpeg")
-
-prompt = """
-Return JSON in the format {label: val, y: val, x: val, y2: val, x2: val} for
-the compostable objects in this scene. Please Zoom and crop the image for a
-clearer view. Return an annotated image of the final result with the bounding
-boxes drawn on it to the API caller as a part of your process.
-"""
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
+  {% tab filename="robotics_zoom_crop.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "sorting.jpeg" });
+  
+  const prompt = `
+  Return JSON in the format {label: val, y: val, x: val, y2: val, x2: val} for
+  the compostable objects in this scene. Please Zoom and crop the image for a
+  clearer view. Return an annotated image of the final result with the bounding
+  boxes drawn on it to the API caller as a part of your process.
+  `;
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
     ],
-    tools=[{"type": "code_execution"}]
-)
+    tools: [{ type: "code_execution" }],
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 The model output would be similar to the following json response:
 
@@ -113,94 +186,212 @@ The following example demonstrates how to use the model to read an analog gauge
 and perform time calculations. It uses a system instruction to enforce a JSON
 output.
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_gauge.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="gauge.jpeg")
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+      input=[
+          {
+              "type": "image",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": """Read the current value from this gauge. Then, calculate how long
+          it will take at the current rate for the value to reach maximum.
+          Reply in JSON: {"current_value": val, "max_value": val,
+          "time_to_max_minutes": val}"""}
+      ],
+      tools=[{"type": "code_execution"}]
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="gauge.jpeg")
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": """Read the current value from this gauge. Then, calculate how long
-        it will take at the current rate for the value to reach maximum.
-        Reply in JSON: {"current_value": val, "max_value": val,
-        "time_to_max_minutes": val}"""}
+  {% tab filename="robotics_gauge.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "gauge.jpeg" });
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    system_instruction:
+      "Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      {
+        type: "text",
+        text: `Read the current value from this gauge. Then, calculate how long
+          it will take at the current rate for the value to reach maximum.
+          Reply in JSON: {"current_value": val, "max_value": val,
+          "time_to_max_minutes": val}`,
+      },
     ],
-    tools=[{"type": "code_execution"}]
-)
+    tools: [{ type: "code_execution" }],
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 ## Measure fluid in a container  {% id="measuring-fluid" %}
 
 The following example demonstrates how to use code execution to measure the
 level of fluid in a container.
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_fluid.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="fluid.jpeg")
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+      input=[
+          {
+              "type": "image",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": """Measure the amount of fluid in the container. Reply in JSON:
+          {"fluid_level_ml": val, "container_capacity_ml": val,
+          "percentage_full": val}"""}
+      ],
+      tools=[{"type": "code_execution"}]
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="fluid.jpeg")
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": """Measure the amount of fluid in the container. Reply in JSON:
-        {"fluid_level_ml": val, "container_capacity_ml": val,
-        "percentage_full": val}"""}
+  {% tab filename="robotics_fluid.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "fluid.jpeg" });
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    system_instruction:
+      "Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      {
+        type: "text",
+        text: `Measure the amount of fluid in the container. Reply in JSON:
+          {"fluid_level_ml": val, "container_capacity_ml": val,
+          "percentage_full": val}`,
+      },
     ],
-    tools=[{"type": "code_execution"}]
-)
+    tools: [{ type: "code_execution" }],
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 ## Read markings on a circuit board  {% id="reading-circuit-board" %}
 
 The following example demonstrates how to use code execution to read the
 markings on a circuit board.
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_circuit_board.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  uploaded_file = client.files.upload(file="circuit_board.jpeg")
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+      input=[
+          {
+              "type": "image",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": """Read all visible component labels and markings on this circuit
+          board. Reply in JSON: {"components": [{"label": val,
+          "location": [y, x]}]}"""}
+      ],
+      tools=[{"type": "code_execution"}]
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-uploaded_file = client.files.upload(file="circuit_board.jpeg")
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    system_instruction="Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": """Read all visible component labels and markings on this circuit
-        board. Reply in JSON: {"components": [{"label": val,
-        "location": [y, x]}]}"""}
+  {% tab filename="robotics_circuit_board.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  const uploadedFile = await client.files.upload({ file: "circuit_board.jpeg" });
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    system_instruction:
+      "Be precise. When JSON is requested, reply with ONLY that JSON (no preface, no code block).",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      {
+        type: "text",
+        text: `Read all visible component labels and markings on this circuit
+          board. Reply in JSON: {"components": [{"label": val,
+          "location": [y, x]}]}`,
+      },
     ],
-    tools=[{"type": "code_execution"}]
-)
+    tools: [{ type: "code_execution" }],
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 ![](https://www.gstatic.com/cloud-cms/ff8225012208552392922fd97916c147.png)
 
@@ -210,35 +401,74 @@ The following example demonstrates how to use code execution to annotate an
 image (e.g., drawing arrows for disposal instructions) and return the modified
 image.
 
-```python
-from google import genai
+{% tabs %}
+  {% tab filename="robotics_annotation.py" label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  # Load your image
+  uploaded_file = client.files.upload(file="sorting.jpeg")
+  
+  prompt = """
+  Look at this image and return it as an annotated version using arrows of
+  different colors to represent which items should go in which bins for
+  disposal. You must return the final image to the API caller.
+  """
+  
+  interaction = client.interactions.create(
+      model="gemini-robotics-er-2-preview",
+      input=[
+          {
+              "type": "image",
+              "uri": uploaded_file.uri,
+              "mime_type": uploaded_file.mime_type
+          },
+          {"type": "text", "text": prompt}
+      ],
+      tools=[{"type": "code_execution"}]
+  )
+  
+  print(interaction.output_text)
+  ```
 
-client = genai.Client()
+  {% /tab %}
 
-# Load your image
-uploaded_file = client.files.upload(file="sorting.jpeg")
-
-prompt = """
-Look at this image and return it as an annotated version using arrows of
-different colors to represent which items should go in which bins for
-disposal. You must return the final image to the API caller.
-"""
-
-interaction = client.interactions.create(
-    model="gemini-robotics-er-2-preview",
-    input=[
-        {
-            "type": "image",
-            "uri": uploaded_file.uri,
-            "mime_type": uploaded_file.mime_type
-        },
-        {"type": "text", "text": prompt}
+  {% tab filename="robotics_annotation.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  
+  // Load your image
+  const uploadedFile = await client.files.upload({ file: "sorting.jpeg" });
+  
+  const prompt = `
+  Look at this image and return it as an annotated version using arrows of
+  different colors to represent which items should go in which bins for
+  disposal. You must return the final image to the API caller.
+  `;
+  
+  const interaction = await client.interactions.create({
+    model: "gemini-robotics-er-2-preview",
+    input: [
+      {
+        type: "image",
+        uri: uploadedFile.uri,
+        mime_type: uploadedFile.mimeType,
+      },
+      { type: "text", text: prompt },
     ],
-    tools=[{"type": "code_execution"}]
-)
+    tools: [{ type: "code_execution" }],
+  });
+  
+  console.log(interaction.output_text);
+  ```
 
-print(interaction.output_text)
-```
+  {% /tab %}
+
+{% /tabs %}
 
 The following is an example image input.
 

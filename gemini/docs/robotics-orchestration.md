@@ -69,6 +69,67 @@ This example uses the following mock robot API:
 
   {% /tab %}
 
+  {% tab filename="robotics_orchestration.js" label="JavaScript" %}
+  ```javascript
+  import * as fs from "node:fs";
+  import { GoogleGenAI } from "@google/genai";
+  
+  const client = new GoogleGenAI();
+  const MODEL_ID = "gemini-robotics-er-2-preview";
+  
+  function move({ x, y, high }) {
+    console.log(
+      `Mock Robot: Moving to coordinates: ${x}, ${y}, ${
+        high ? "high above table" : "down at table level"
+      }`
+    );
+  }
+  
+  function setGripperState({ opened }) {
+    console.log(`Mock Robot: ${opened ? "Opening gripper" : "Closing gripper"}`);
+  }
+  
+  const robotOriginY = 300;
+  const robotOriginX = 500;
+  
+  const moveFunction = {
+    type: "function",
+    name: "move",
+    description: "Moves the arm to the given coordinates.",
+    parameters: {
+      type: "object",
+      properties: {
+        x: { type: "integer", description: "X coordinate relative to the origin" },
+        y: { type: "integer", description: "Y coordinate relative to the origin" },
+        high: {
+          type: "boolean",
+          description:
+            "Set to True to lift the robot arm above the scene for avoiding obstacles. Set to False to place the gripper on the surface.",
+        },
+      },
+      required: ["x", "y", "high"],
+    },
+  };
+  
+  const setGripperStateFunction = {
+    type: "function",
+    name: "setGripperState",
+    description: "Opens or closes the robot's gripper.",
+    parameters: {
+      type: "object",
+      properties: {
+        opened: {
+          type: "boolean",
+          description: "True opens the gripper, False closes the gripper.",
+        },
+      },
+      required: ["opened"],
+    },
+  };
+  ```
+
+  {% /tab %}
+
 {% /tabs %}
 
 The following example sends the prompt and image to the model with the tool
@@ -147,8 +208,98 @@ model stops calling functions or the step limit is reached.
           model=MODEL_ID,
           previous_interaction_id=interaction.id,
           tools=[move_function, set_gripper_state_function],
-          input=function_results
+          input=function_results,
+          generation_config={"thinking_level": "low"},
       )
+  ```
+
+  {% /tab %}
+
+  {% tab filename="robotics_orchestration_loop.js" label="JavaScript" %}
+  ```javascript
+  const imgB64 = fs.readFileSync("robot-api-example.png", { encoding: "base64" });
+  
+  const prompt =
+    "You are a robotic arm with six degrees-of-freedom. " +
+    `The origin point for calculating the moves is at normalized point y=${robotOriginY}, x=${robotOriginX}. ` +
+    "Use this as the new (0,0) for calculating moves, allowing x and y to be negative.\n\n" +
+    "Find the blue block and the orange bowl. Calculate their coordinates relative to the origin.\n" +
+    "Perform a pick and place operation where you pick up the blue block and place it into the orange bowl. " +
+    "Call the appropriate sequence of functions to complete this operation.";
+  
+  // 1. Initial Interaction
+  let interaction = await client.interactions.create({
+    model: MODEL_ID,
+    input: [
+      {
+        type: "user_input",
+        content: [
+          { type: "image", data: imgB64, mime_type: "image/png" },
+          { type: "text", text: prompt },
+        ],
+      },
+    ],
+    tools: [moveFunction, setGripperStateFunction],
+    generation_config: { thinking_level: "low" },
+  });
+  
+  console.log("\n--- Executing Orchestrated Plan ---");
+  
+  const maxSteps = 15; // Safety limit to prevent infinite loops
+  let stepCount = 0;
+  
+  // 2. The Agentic Loop
+  while (stepCount < maxSteps) {
+    stepCount += 1;
+  
+    // Check if the model wants to call any functions
+    const toolCalls = (interaction.steps || []).filter(
+      (step) => step.type === "function_call"
+    );
+  
+    if (toolCalls.length === 0) {
+      // If no tools were called, the model is finished with the sequence
+      console.log("Sequence complete.");
+      if (interaction.output_text) {
+        console.log(`Model Summary: ${interaction.output_text}`);
+      }
+      break;
+    }
+  
+    const functionResults = [];
+  
+    for (const step of toolCalls) {
+      const functionName = step.name;
+      const args = step.arguments;
+  
+      // Execute the mock function
+      if (functionName === "move") {
+        move(args);
+      } else if (functionName === "setGripperState") {
+        setGripperState(args);
+      } else {
+        console.log(`Unknown function: ${functionName}`);
+      }
+  
+      // 3. Create a result object to tell the model the function succeeded
+      functionResults.push({
+        type: "function_result",
+        name: step.name,
+        call_id: step.id,
+        result: [{ type: "text", text: '{"status": "success"}' }],
+      });
+    }
+  
+    // 4. Send the results back to the model, passing previous_interaction_id
+    // so it remembers the conversation history and generates the NEXT step
+    interaction = await client.interactions.create({
+      model: MODEL_ID,
+      previous_interaction_id: interaction.id,
+      tools: [moveFunction, setGripperStateFunction],
+      input: functionResults,
+      generation_config: { thinking_level: "low" },
+    });
+  }
   ```
 
   {% /tab %}

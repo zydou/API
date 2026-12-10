@@ -151,9 +151,11 @@ the agent loop, and returns the result. You'll define three parameters:
 
 The response returns an `Interaction` object. Store `interaction.id` and
 `interaction.environment_id` to continue the conversation in the same sandbox.
-Use `interaction.output_text` to access the agent's final response.
-`interaction.steps` lists each step the agent took (reasoning, tool calls, code
-execution).
+In the SDKs, use the client-side `interaction.output_text` convenience property
+to access the agent's final response. Raw REST responses omit `output_text`, so
+read the `text` content items from one or more trailing `model_output` steps in
+`steps`. `interaction.steps` lists each step the agent took (reasoning, tool
+calls, code execution).
 
 ## Continue the conversation (multi-turn)  {% id="continue-conversation" %}
 

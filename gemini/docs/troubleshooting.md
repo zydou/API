@@ -165,7 +165,7 @@ prompt and system instruction workarounds instead.
 Your API requests may return `403 PERMISSION_DENIED` ("Your project has been
 denied access"). Your project status in
 [Google AI Studio](https://aistudio.google.com/) may also show **Verification
-needed**, **Restricted**, **Free tier unavailable**, **Payment needed**, or
+needed**, **Restricted**, **Free tier unavailable**, **Billing issue**, or
 **Unavailable**. The following sections describe how to troubleshoot
 each type. Refer to the section that applies to your project:
 
@@ -195,14 +195,16 @@ tier. If your project is restricted from using the free tier:
     [Gemini API pricing](/docs/pricing), or deducts it from eligible Google
     Cloud credits.
 
-### Cloud Billing account payment required  {% id="payment-needed" %}
+### Cloud Billing account payment or verification issue  {% id="payment-needed" %}
 
-If your project is already linked to a Cloud Billing account and shows **Payment
-needed** (or returns `403 PERMISSION_DENIED` citing an outstanding balance):
+If your project is already linked to a Cloud Billing account and shows **Billing
+issue** (or returns `403 PERMISSION_DENIED` citing a payment or verification
+issue):
 
 *   Visit the [AI Studio Billing page](https://aistudio.google.com/billing) or
     the [Google Cloud Billing Console](https://console.cloud.google.com/billing)
-    to resolve any past-due balance or update your payment method.
+    to review any verification prompts, update your payment method, or resolve
+    a past-due balance.
 *   Once your billing account is back in good standing, your project regains
     API access automatically.
 
