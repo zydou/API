@@ -54,7 +54,9 @@ Which workspace a credential acts in depends on its type and its [OAuth scopes](
 | Federation or login token whose only scope is `org:admin` | None. |
 | Admin API key | None. |
 
-The last two rows are organization-level credentials. A block that uses one can’t set `workspace_id`. Some [personal keys and service account keys](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
+The credentials in the last two rows are organization-level. A block that uses one can’t set `workspace_id`.
+
+Some [personal keys and service account keys](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
 
 A login with only `org:admin` isn’t tied to a workspace. A federation token with only that scope is tied to one, but you can’t pin it with `workspace_id`. For such a token to manage [organization webhooks](https://platform.claude.com/docs/en/manage-claude/organization-webhooks#before-you-begin), that workspace must be your organization’s [default workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work). The table’s first row says how a federation token gets its workspace.
 
@@ -77,6 +79,8 @@ The organization resources manage your organization’s [workspaces](https://pla
 | `anthropic_federation_rule_workspace` | Disables the rule in that workspace. A rule with `applies_to_all_workspaces` set to `true` stays enabled there, as [Federation rules](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#federation-rules) describes. |
 | `anthropic_external_key` | Deletes the key configuration, but only while no workspace, archived or not, uses the key. Attaching the key to a workspace is one-way. To stop managing the key, use a `removed` block with `lifecycle { destroy = false }`. |
 | `anthropic_beta_telemetry_destination` | Deletes the destination. |
+
+The `anthropic_beta_claude_tag_*` resources manage Claude Tag in Slack for a Claude Enterprise organization. They take an Enterprise Admin API key, not the credentials under [Credentials for each resource](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Give them a configuration or a provider block of their own, pinned to the Claude Enterprise organization. If other provider blocks share the configuration, set `profile` in each, so that they don’t pick up that key from `ANTHROPIC_API_KEY` (see [Multiple identities](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). See [Manage settings with Terraform](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#manage-settings-with-terraform).
 
 Use `anthropic_workspace_member` for people with an organization role such as user or developer. Organization admins and billing members already hold a role in every workspace. The API rejects adding them to a workspace or removing them from one.
 
