@@ -46,7 +46,7 @@ export GOOGLE_CLOUD_ACCESS_TOKEN="$(gcloud auth application-default print-access
 
 When the access token expires, run this command again to get a new one using your saved sign-in.
 
-Send the request with cURL or the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk), replacing `your-project-id` with your project ID.
+Send the request with cURL or the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk), replacing `your-project-id` with your project ID.
 
 Responses API request on Google Cloud
 

@@ -21,7 +21,9 @@ Local tokenizers like [tiktoken](https://github.com/openai/tiktoken) work for pl
 - **Tools and schemas** add tokens that are hard to count locally
 - **Model-specific behavior** can change tokenization (for example, reasoning, caching)
 
-The token counting API handles all of these. Use the same payload you would send to `responses.create` and get an accurate count. Then plug the result into your message validation or cost estimation flow.
+Use the same model and input for `responses.input_tokens.count` and `responses.create`. If you send instructions or tool definitions, include them in both requests. Pass `max_output_tokens` only to `responses.create`. The count endpoint doesn't accept it.
+
+Add the input count to your planned output budget. The total must fit in the model's [context window](https://developers.openai.com/api/docs/guides/conversation-state.md#managing-the-context-window). The output budget must also fit within the model's output limit.
 
 ## Count tokens in basic messages
 
@@ -577,7 +579,7 @@ YAML
 ```
 
 
-You can use `file_id` (from the [Files API](https://developers.openai.com/api/reference/resources/files)) or `image_url` (a URL or base64 data URL). See [images and vision](https://developers.openai.com/api/docs/guides/images-vision) for details.
+You can use `file_id` (from the [Files API](https://developers.openai.com/api/reference/resources/files)) or `image_url` (a URL or base64 data URL). See [images and vision](https://developers.openai.com/api/docs/guides/images-vision.md) for details.
 
 ## Count tokens with tools
 
@@ -781,7 +783,7 @@ YAML
 
 ## Count tokens with files
 
-[File inputs](https://developers.openai.com/api/docs/guides/file-inputs) are supported. Pass `file_id`, `file_url`, or `file_data` as you would for `responses.create`. The token count reflects the model’s full processed input.
+[File inputs](https://developers.openai.com/api/docs/guides/file-inputs.md) are supported. Pass `file_id`, `file_url`, or `file_data` as you would for `responses.create`. The token count reflects the model’s full processed input.
 
 ## Understand output token counts
 
