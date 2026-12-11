@@ -6,9 +6,9 @@
 
 # Audio transcription
 
-The Gemini API converts speech in audio files into text using the Gemini 3.5 Transcribe model (`gemini-3.5-transcribe`). Based on Gemini's audio understanding capabilities, it delivers accurate transcription with automatic language identification, speaker diarization, word-level timestamps, and custom vocabulary hints. It also provides a [smart transcription](/docs/transcribe#transcription-modes) mode featuring disfluency removal and smart formatting.
+The Gemini API converts speech in audio files into text using [Gemini Transcribe 1](/docs/models/gemini-transcribe-1) (`gemini-transcribe-1`). It transcribes recordings up to 8 hours long across up to 93 languages with word-level timestamps, speaker diarization (up to 8 speakers), custom vocabulary (up to 1,000 terms), and [Smart transcription](/docs/transcribe#transcription-modes) with voice editing.
 
-To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcribe`:
+To transcribe an audio file, upload the audio and pass it to `gemini-transcribe-1`:
 
 {% tabs %}
   {% tab filename="transcribe_quickstart.py" label="Python" %}
@@ -20,8 +20,14 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
   audio_file = client.files.upload(file="path/to/sample.mp3")
   
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
-      input=[audio_file],
+      model="gemini-transcribe-1",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
   )
   
   print(response.output_text)
@@ -41,7 +47,7 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
   });
   
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
+    model: "gemini-transcribe-1",
     input: [
       {
         type: "audio",
@@ -84,7 +90,7 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -97,7 +103,9 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
           log.Fatal(err)
       }
   
-      fmt.Println(res.Interaction.GetOutputText())
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
   }
   ```
 
@@ -110,11 +118,12 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "models/gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
-          "type": "file",
-          "file_uri": "YOUR_FILE_URI"
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
         }
       ]
     }'
@@ -125,23 +134,23 @@ To transcribe an audio file, upload the audio and pass it to `gemini-3.5-transcr
 {% /tabs %}
 
 {% callout type="note" %}
-  For real-time, low-latency streaming speech recognition from a microphone or live audio stream, see [Live transcription](/docs/live-api/live-transcribe) using the Live API and `gemini-3.5-transcribe-live`.
+  For real-time streaming transcription, see [Live transcription](/docs/live-api/live-transcribe) with `gemini-transcribe-live-1`.
 
 {% /callout %}
 
 ## Overview  {% id="overview" %}
 
-Gemini 3.5 Transcribe is optimized for speech-to-text tasks. It handles diverse accents, background noise, and multi-language conversations.
+Gemini Transcribe 1 handles pre-recorded audio with diverse accents, background noise, and multilingual speech:
 
-Key capabilities include:
-
-*   **Automatic speech recognition (ASR):** Automatically detects languages across [85+ locales](/docs/transcribe#supported-languages). Handles intra-sentence and inter-sentential code-switching without manual configuration.
-*   **Custom vocabulary:** Biases recognition toward domain-specific terms, acronyms, and proper names by passing up to 1,000 phrases.
-*   **Speaker diarization:** Distinguishes between multiple speakers and attributes spoken segments to distinct labels.
-*   **Word-level timestamps:** Generates precise start and end time offsets for each recognized word.
-*   **Smart transcription:** Cleans up disfluencies, filler words, repetitions, and applies structured formatting.
-*   **Voice editing:** Enabled by default in Smart transcription mode. Edits, rewrites, or formats dictated speech or existing reference text (`source_text`) using spoken instructions.
-*   **Formatting and normalization:** Applies capitalization, punctuation, and inverse text normalization, such as converting "twenty six million dollars" to "$26M".
+*   **Long-form audio:** Transcribes recordings up to 8 hours in a single request.
+*   **Automatic speech recognition (ASR):** Detects up to [93 languages](/docs/transcribe#supported-languages) automatically and handles code-switching.
+*   **Custom vocabulary:** Biases recognition toward up to 1,000 domain terms, acronyms, and proper nouns.
+*   **Speaker diarization:** Separates and labels up to 8 speakers on recordings up to 15 minutes.
+*   **Word-level timestamps:** Returns start and end offsets for each word across recordings up to 8 hours.
+*   **Smart transcription:** Removes filler words and applies structured formatting.
+*   **Voice editing:** Enabled by default in Smart mode to edit, rewrite, or format dictated speech or `source_text` using spoken instructions.
+*   **Formatting and normalization:** Applies capitalization, punctuation, and inverse text normalization (such as converting "twenty six million dollars" to "$26M").
+*   **Silence filtering:** Ignores background silence and transcribes speech faithfully.
 
 For general audio reasoning or question answering over audio content, use [Audio understanding](/docs/audio). For text-to-speech audio synthesis, use [Text-to-speech](/docs/speech-generation).
 
@@ -158,30 +167,57 @@ To use automatic detection, omit `language_codes` or provide an empty list:
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
+  audio_file = client.files.upload(file="path/to/sample.mp3")
+  
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
-      input=[audio_file],
+      model="gemini-transcribe-1",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
       generation_config={
           "transcription_config": {
               "language_codes": [],
           }
       },
   )
+  
+  print(response.output_text)
   ```
 
   {% /tab %}
 
   {% tab filename="transcribe_language_auto.js" label="JavaScript" %}
   ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const audioFile = await ai.files.upload({
+    file: "path/to/sample.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
-    input: [audioFile],
-    generationConfig: {
-      transcriptionConfig: {
-        languageCodes: [],
+    model: "gemini-transcribe-1",
+    input: [
+      {
+        type: "audio",
+        uri: audioFile.uri,
+        mime_type: audioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
+        language_codes: [],
       },
     },
   });
+  
+  console.log(response.output_text);
   ```
 
   {% /tab %}
@@ -214,7 +250,7 @@ To use automatic detection, omit `language_codes` or provide an empty list:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -232,7 +268,9 @@ To use automatic detection, omit `language_codes` or provide an empty list:
           log.Fatal(err)
       }
   
-      fmt.Println(res.Interaction.GetOutputText())
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
   }
   ```
 
@@ -244,11 +282,12 @@ To use automatic detection, omit `language_codes` or provide an empty list:
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "models/gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
-          "type": "file",
-          "file_uri": "YOUR_FILE_URI"
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
         }
       ],
       "generation_config": {
@@ -280,8 +319,8 @@ If you know the language in advance, specify BCP-47 language codes in `language_
   {% tab filename="transcribe_language_hint.js" label="JavaScript" %}
   ```javascript
   const generationConfig = {
-    transcriptionConfig: {
-      languageCodes: ["es-ES"],
+    transcription_config: {
+      language_codes: ["es-ES"],
     },
   };
   ```
@@ -325,12 +364,7 @@ If you know the language in advance, specify BCP-47 language codes in `language_
 
 ## Custom vocabulary  {% id="custom-vocabulary" %}
 
-You can steer the speech model toward uncommon words, technical jargon, brand names, or proper nouns. Supply up to 1,000 terms in the `custom_vocabulary` array (best results are typically achieved with up to 100 terms):
-
-{% callout type="note" %}
-  You cannot combine `custom_vocabulary` with speaker diarization or word-level timestamps. The API rejects requests that include `custom_vocabulary` with either feature.
-
-{% /callout %}
+Pass up to 1,000 uncommon terms, acronyms, brand names, or proper nouns in `custom_vocabulary` to improve recognition accuracy:
 
 {% tabs %}
   {% tab filename="transcribe_custom_vocab.py" label="Python" %}
@@ -339,30 +373,57 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
+  audio_file = client.files.upload(file="path/to/sample.mp3")
+  
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
-      input=[audio_file],
+      model="gemini-transcribe-1",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
       generation_config={
           "transcription_config": {
               "custom_vocabulary": ["Gemini", "Kubernetes", "BigQuery"],
           }
       },
   )
+  
+  print(response.output_text)
   ```
 
   {% /tab %}
 
   {% tab filename="transcribe_custom_vocab.js" label="JavaScript" %}
   ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const audioFile = await ai.files.upload({
+    file: "path/to/sample.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
-    input: [audioFile],
-    generationConfig: {
-      transcriptionConfig: {
-        customVocabulary: ["Gemini", "Kubernetes", "BigQuery"],
+    model: "gemini-transcribe-1",
+    input: [
+      {
+        type: "audio",
+        uri: audioFile.uri,
+        mime_type: audioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
+        custom_vocabulary: ["Gemini", "Kubernetes", "BigQuery"],
       },
     },
   });
+  
+  console.log(response.output_text);
   ```
 
   {% /tab %}
@@ -395,7 +456,7 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -413,7 +474,9 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
           log.Fatal(err)
       }
   
-      fmt.Println(res.Interaction.GetOutputText())
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
   }
   ```
 
@@ -425,11 +488,12 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "models/gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
-          "type": "file",
-          "file_uri": "YOUR_FILE_URI"
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
         }
       ],
       "generation_config": {
@@ -446,7 +510,12 @@ You can steer the speech model toward uncommon words, technical jargon, brand na
 
 ## Speaker diarization  {% id="speaker-diarization" %}
 
-Speaker diarization identifies different voices in the recording and tags each segment with a speaker identifier like `spk_1` or `spk_2`. Up to 8 speakers are supported (attribution for 3 or more speakers is experimental).
+Speaker diarization identifies different voices and tags each segment with a speaker label such as `spk:0` or `spk:1`. Gemini Transcribe 1 supports up to 8 speakers on recordings up to 15 minutes.
+
+{% callout type="note" %}
+  Speaker diarization supports recordings up to 15 minutes. For longer audio, disable diarization or split recordings into segments of 15 minutes or less.
+
+{% /callout %}
 
 Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
 
@@ -457,9 +526,17 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
+  audio_file = client.files.upload(file="path/to/sample.mp3")
+  
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
-      input=[audio_file],
+      model="gemini-transcribe-1",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
       generation_config={
           "transcription_config": {
               "mode": {
@@ -469,24 +546,43 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
           }
       },
   )
+  
+  print(response.output_text)
   ```
 
   {% /tab %}
 
   {% tab filename="transcribe_diarization.js" label="JavaScript" %}
   ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const audioFile = await ai.files.upload({
+    file: "path/to/sample.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
-    input: [audioFile],
-    generationConfig: {
-      transcriptionConfig: {
+    model: "gemini-transcribe-1",
+    input: [
+      {
+        type: "audio",
+        uri: audioFile.uri,
+        mime_type: audioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
         mode: {
           type: "verbatim",
-          diarizationMode: "speaker",
+          diarization_mode: "speaker",
         },
       },
     },
   });
+  
+  console.log(response.output_text);
   ```
 
   {% /tab %}
@@ -519,7 +615,7 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -539,7 +635,9 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
           log.Fatal(err)
       }
   
-      fmt.Println(res.Interaction.GetOutputText())
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
   }
   ```
 
@@ -551,11 +649,12 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "models/gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
-          "type": "file",
-          "file_uri": "YOUR_FILE_URI"
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
         }
       ],
       "generation_config": {
@@ -575,12 +674,7 @@ Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
 
 ## Word-level timestamps  {% id="word-timestamps" %}
 
-Word-level timestamps provide exact start and end offsets for every recognized word in the audio stream.
-
-{% callout type="note" %}
-  Enabling word-level timestamps may degrade overall transcription accuracy.
-
-{% /callout %}
+Word-level timestamps provide start and end offsets for every recognized word in recordings up to 8 hours long, enabling synced captions, searchable transcripts, and audio playback navigation.
 
 Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mode`:
 
@@ -591,9 +685,17 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
+  audio_file = client.files.upload(file="path/to/sample.mp3")
+  
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
-      input=[audio_file],
+      model="gemini-transcribe-1",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
       generation_config={
           "transcription_config": {
               "mode": {
@@ -603,24 +705,43 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
           }
       },
   )
+  
+  print(response.output_text)
   ```
 
   {% /tab %}
 
   {% tab filename="transcribe_timestamps.js" label="JavaScript" %}
   ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const audioFile = await ai.files.upload({
+    file: "path/to/sample.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
-    input: [audioFile],
-    generationConfig: {
-      transcriptionConfig: {
+    model: "gemini-transcribe-1",
+    input: [
+      {
+        type: "audio",
+        uri: audioFile.uri,
+        mime_type: audioFile.mimeType,
+      },
+    ],
+    generation_config: {
+      transcription_config: {
         mode: {
           type: "verbatim",
-          timestampGranularities: ["word"],
+          timestamp_granularities: ["word"],
         },
       },
     },
   });
+  
+  console.log(response.output_text);
   ```
 
   {% /tab %}
@@ -653,7 +774,7 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -673,7 +794,9 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
           log.Fatal(err)
       }
   
-      fmt.Println(res.Interaction.GetOutputText())
+      if text := res.Interaction.GetOutputText(); text != nil {
+          fmt.Println(*text)
+      }
   }
   ```
 
@@ -685,11 +808,12 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "models/gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
-          "type": "file",
-          "file_uri": "YOUR_FILE_URI"
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
         }
       ],
       "generation_config": {
@@ -707,7 +831,7 @@ Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mod
 
 {% /tabs %}
 
-You can combine `diarization_mode` and `timestamp_granularities` in a single request to receive both speaker labels and word timestamps:
+For recordings up to 15 minutes, you can combine `diarization_mode` and `timestamp_granularities` in a single request to receive both speaker labels and word timestamps:
 
 {% tabs %}
   {% tab filename="transcribe_diarization_timestamps.py" label="Python" %}
@@ -728,11 +852,11 @@ You can combine `diarization_mode` and `timestamp_granularities` in a single req
   {% tab filename="transcribe_diarization_timestamps.js" label="JavaScript" %}
   ```javascript
   const generationConfig = {
-    transcriptionConfig: {
+    transcription_config: {
       mode: {
         type: "verbatim",
-        diarizationMode: "speaker",
-        timestampGranularities: ["word"],
+        diarization_mode: "speaker",
+        timestamp_granularities: ["word"],
       },
     },
   };
@@ -785,13 +909,13 @@ You can combine `diarization_mode` and `timestamp_granularities` in a single req
 
 ## Transcription modes  {% id="transcription-modes" %}
 
-Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
+Gemini Transcribe 1 supports two transcription modes via the `mode` parameter:
 
-*   **`verbatim` (default)**: Returns an exact word-for-word transcript of everything spoken, preserving raw filler words ("um", "uh", "like", "you know"), repetitions, pauses, and false starts. Required when using timestamps or speaker diarization.
-*   **`smart` (Smart transcription)**: Optimizes the transcript for reading by applying intelligent post-processing:
+*   **`verbatim` (default)**: Returns a literal transcript of spoken audio. Required when using timestamps or speaker diarization.
+*   **`smart` (Smart transcription)**: Optimizes the transcript for reading by applying post-processing:
     *   **Disfluency removal**: Strips conversational filler words, stuttering, and false starts.
     *   **Inline self-corrections**: Resolves spoken corrections directly (for example, *"Let's meet on Tuesday, actually no, Wednesday at two"* becomes *"Let's meet on Wednesday at 2:00 PM"*).
-    *   **Automatic structured formatting**: Automatically structures spoken thoughts into paragraphs, numbered lists, bullet points, formatted dates, currencies, and numbers.
+    *   **Automatic structured formatting**: Structures spoken thoughts into paragraphs, numbered lists, bullet points, formatted dates, currencies, and numbers.
     *   **Grammatical cleanup**: Applies natural punctuation, sentence casing, and flow.
     *   **Voice editing (enabled by default)**: Applies spoken editing, rewriting, and formatting commands to dictated speech or existing reference text (`source_text`).
 
@@ -824,9 +948,17 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
   
   client = genai.Client(http_options={"api_version": "v1beta"})
   
+  audio_file = client.files.upload(file="path/to/sample.mp3")
+  
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
-      input=[audio_file],
+      model="gemini-transcribe-1",
+      input=[
+          {
+              "type": "audio",
+              "uri": audio_file.uri,
+              "mime_type": audio_file.mime_type,
+          }
+      ],
       generation_config={
           "transcription_config": {
               "mode": "smart",
@@ -840,8 +972,17 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
 
   {% tab filename="transcribe_smart_mode.js" label="JavaScript" %}
   ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  
+  const audioFile = await ai.files.upload({
+    file: "path/to/sample.mp3",
+    config: { mimeType: "audio/mp3" },
+  });
+  
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
+    model: "gemini-transcribe-1",
     input: [
       {
         type: "audio",
@@ -888,7 +1029,7 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -920,11 +1061,12 @@ Gemini 3.5 Transcribe supports two transcription modes via the `mode` parameter:
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "models/gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
-          "type": "file",
-          "file_uri": "YOUR_FILE_URI"
+          "type": "audio",
+          "uri": "YOUR_FILE_URI",
+          "mime_type": "audio/mp3"
         }
       ],
       "generation_config": {
@@ -962,7 +1104,7 @@ Setting `"mode": "smart"` enables voice editing by default for new dictation. To
   audio_file = client.files.upload(file="path/to/edit_command.mp3")
   
   response = client.interactions.create(
-      model="gemini-3.5-transcribe",
+      model="gemini-transcribe-1",
       input=[
           {
               "type": "audio",
@@ -997,7 +1139,7 @@ Setting `"mode": "smart"` enables voice editing by default for new dictation. To
   });
   
   const response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
+    model: "gemini-transcribe-1",
     input: [
       {
         type: "audio",
@@ -1048,7 +1190,7 @@ Setting `"mode": "smart"` enables voice editing by default for new dictation. To
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.5-transcribe"),
+              Model: interactions.Model("gemini-transcribe-1"),
               Input: interactions.NewInteractionsInput([]interactions.Content{
                   interactions.NewContent(interactions.AudioContent{
                       URI:      genai.Ptr(audioFile.URI),
@@ -1082,7 +1224,7 @@ Setting `"mode": "smart"` enables voice editing by default for new dictation. To
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "gemini-3.5-transcribe",
+      "model": "gemini-transcribe-1",
       "input": [
         {
           "type": "audio",
@@ -1170,7 +1312,7 @@ Because each unary `interactions.create` request is independent, `source_text` i
   # Turn 1: Spoken instruction "Make it more professional."
   turn1_audio = client.files.upload(file="path/to/turn1_edit.mp3")
   turn1_response = client.interactions.create(
-      model="gemini-3.5-transcribe",
+      model="gemini-transcribe-1",
       input=[
           {
               "type": "audio",
@@ -1194,7 +1336,7 @@ Because each unary `interactions.create` request is independent, `source_text` i
   # Spoken instruction "Add a sentence inviting the team to visit on Friday."
   turn2_audio = client.files.upload(file="path/to/turn2_edit.mp3")
   turn2_response = client.interactions.create(
-      model="gemini-3.5-transcribe",
+      model="gemini-transcribe-1",
       input=[
           {
               "type": "audio",
@@ -1232,7 +1374,7 @@ Because each unary `interactions.create` request is independent, `source_text` i
     config: { mimeType: "audio/mp3" },
   });
   const turn1Response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
+    model: "gemini-transcribe-1",
     input: [
       {
         type: "audio",
@@ -1258,7 +1400,7 @@ Because each unary `interactions.create` request is independent, `source_text` i
     config: { mimeType: "audio/mp3" },
   });
   const turn2Response = await ai.interactions.create({
-    model: "gemini-3.5-transcribe",
+    model: "gemini-transcribe-1",
     input: [
       {
         type: "audio",
@@ -1292,7 +1434,12 @@ Because each unary `interactions.create` request is independent, `source_text` i
 
 The complete transcript text is returned in `response.output_text`.
 
-When `timestamp_granularities` or `diarization_mode` is enabled, the API also returns detailed word-level annotations attached to the interaction content.
+In `verbatim` mode, the API also returns `word_info` annotations attached to the interaction content. When `timestamp_granularities` is set to `["word"]`, each `word_info` entry corresponds to a single word with `start_offset` and `end_offset`. When `timestamp_granularities` is omitted (plain verbatim or diarization-only), each `word_info` entry spans a full segment (`text` holds the segment text, with `speaker` and/or `language_code` and no timestamp offsets).
+
+{% callout type="note" %}
+  `start_index` and `end_index` on `word_info` are **UTF-8 byte offsets** into `content.text`, not character or UTF-16 code-unit indices. Encode `content.text` to UTF-8 bytes before slicing by these offsets when handling non-ASCII text.
+
+{% /callout %}
 
 Here is how to extract and iterate over word timestamps and speaker turns:
 
@@ -1415,14 +1562,16 @@ Here is how to extract and iterate over word timestamps and speaker turns:
               {
                 "type": "word_info",
                 "text": "Hello",
-                "speaker": "spk_1",
+                "speaker": "spk:0",
+                "language_code": "en",
                 "start_offset": "0.100s",
                 "end_offset": "0.400s"
               },
               {
                 "type": "word_info",
                 "text": "world",
-                "speaker": "spk_1",
+                "speaker": "spk:0",
+                "language_code": "en",
                 "start_offset": "0.500s",
                 "end_offset": "0.800s"
               }
@@ -1440,9 +1589,9 @@ Here is how to extract and iterate over word timestamps and speaker turns:
 
 ## Supported languages  {% id="supported-languages" %}
 
-The following languages and BCP-47 language codes are supported for Gemini 3.5 Transcribe:
+Gemini Transcribe 1 supports automatic language detection and code-switching across up to 93 languages, including the following BCP-47 locales:
 
-| Language | BCP-47 Code | Language | BCP-47 Code |
+| Language | BCP-47 code | Language | BCP-47 code |
 | :--- | :--- | :--- | :--- |
 | Afrikaans | `af-ZA` | Japanese | `ja-JP` |
 | Amharic | `am-ET` | Javanese | `jv-ID` |
@@ -1483,13 +1632,13 @@ The following languages and BCP-47 language codes are supported for Gemini 3.5 T
 | Hindi | `hi-IN` | Telugu | `te-IN` |
 | Hungarian | `hu-HU` | Thai | `th-TH` |
 | Icelandic | `is-IS` | Turkish | `tr-TR` |
-| Indian English | `en-IN` | Ukrainian | `uk-UA` |
-| Indonesian | `id-ID` | Uzbek | `uz-UZ` |
-| Italian | `it-IT` | Vietnamese | `vi-VN` |
+| Indonesian | `id-ID` | Ukrainian | `uk-UA` |
+| Italian | `it-IT` | Uzbek | `uz-UZ` |
+| Vietnamese | `vi-VN` |  |  |
 
 ## Supported audio formats  {% id="supported-formats" %}
 
-Gemini 3.5 Transcribe supports the following audio format MIME types:
+Gemini Transcribe 1 supports the following audio format MIME types:
 
 * WAV - `audio/wav`
 * MP3 - `audio/mp3`
@@ -1499,13 +1648,11 @@ Gemini 3.5 Transcribe supports the following audio format MIME types:
 * FLAC - `audio/flac`
 * MPEG - `audio/mpeg`
 * M4A - `audio/m4a`
-* L16 - `audio/l16`
+* L16 (little-endian PCM) - `audio/l16;rate=<Hz>` (explicit `;rate=<Hz>` parameter required, for example `audio/l16;rate=16000`; expects `s16le` samples)
 * Opus - `audio/opus`
-* ALAW - `audio/alaw`
-* MULAW - `audio/mulaw`
 * WebM - `audio/webm`
 
-For the complete list of supported MIME types and parameter schemas, see the [Interactions API reference](/api-reference/interactions-api#Resource:Content).
+Container-wrapped G.711 (A-law / μ-law inside WAV or AU) is supported via its container MIME type (such as `audio/wav`); raw headerless `audio/alaw` and `audio/mulaw` are not supported. For the complete list of supported MIME types and parameter schemas, see the [Interactions API reference](/api-reference/interactions-api#Resource:Content).
 
 ## Parameter reference  {% id="parameter-reference" %}
 
@@ -1513,35 +1660,36 @@ Configure transcription by setting fields within the `transcription_config` obje
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `language_codes` | Array of strings | BCP-47 language codes (e.g., `["en-US"]`). If omitted or empty (`[]`), the model automatically detects the language and handles code-switching. |
-| `custom_vocabulary` | Array of strings | Up to 1,000 custom terms, acronyms, or proper names to bias speech recognition. Incompatible with speaker diarization and word-level timestamps. |
+| `language_codes` | Array of strings | BCP-47 language codes (for example, `["en-US"]`). If omitted or empty (`[]`), the model automatically detects the language and handles code-switching. |
+| `custom_vocabulary` | Array of strings | Up to 1,000 custom terms, acronyms, or proper names to bias speech recognition. |
 | `mode` | Object or String | Transcription mode configuration. Accepts `"smart"` (enables Smart transcription and voice editing by default), a smart mode object (`{"type": "smart", ...}`), or a verbatim mode object (`{"type": "verbatim", ...}`). Defaults to verbatim transcription. |
 | `mode.type` | String | Mode identifier when `mode` is an object. Set to `"smart"` or `"verbatim"`. |
 | `mode.source_text` | String | *(Smart mode only)* Optional pre-existing reference text (up to 64 KiB) to edit, rewrite, or format using spoken voice instructions. |
-| `mode.timestamp_granularities` | Array of strings | *(Verbatim mode only)* Granularity of timestamps to return. Pass `["word"]` to enable word start and end offsets. Incompatible with custom vocabulary. |
-| `mode.diarization_mode` | String | *(Verbatim mode only)* Diarization mode. Pass `"speaker"` to identify and label distinct speakers. Incompatible with custom vocabulary. |
+| `mode.timestamp_granularities` | Array of strings | *(Verbatim mode only)* Granularity of timestamps to return. Pass `["word"]` to enable word start and end offsets for audio up to 8 hours. |
+| `mode.diarization_mode` | String | *(Verbatim mode only)* Diarization mode. Pass `"speaker"` to identify and label up to 8 distinct speakers on audio up to 15 minutes. |
 
 ## Best practices  {% id="best-practices" %}
 
-*   **Provide clean audio:** Ensure audio recordings have clear voice separation and avoid severe clipping.
+*   **Provide clean audio:** Use recordings with clear voice separation and avoid severe clipping.
 *   **Provide language hints when known:** If you know the audio language in advance, specify `language_codes` to maximize accuracy.
-*   **Target custom vocabulary:** Include only distinct domain terms, brand names, or proper nouns in `custom_vocabulary` rather than common everyday words.
+*   **Target custom vocabulary:** Include distinct domain terms, product names, or proper nouns in `custom_vocabulary` rather than common words.
 *   **Choose the right file input method:** Upload local recordings with `client.files.upload`, or skip the upload step by passing [external HTTP or signed URLs](/docs/file-input-methods#external-urls) (up to 15 MB), [registered Google Cloud Storage URIs](/docs/file-input-methods#registration) (up to 2 GB), or [inline base64 audio](/docs/file-input-methods#inline-data). See [File input methods](/docs/file-input-methods) for details.
+*   **Use background mode for multi-hour recordings:** For long recordings (for example, 1–8 hours), set `background=True` in `client.interactions.create(...)` and poll `client.interactions.get(interaction.id)` until `status == "completed"` to avoid synchronous HTTP request timeouts.
 
 ## Limitations  {% id="limitations" %}
 
-*   **Audio duration:** Standard unary requests support audio files up to 1 hour. Audio processing is limited to 30 minutes when features like speaker diarization or word-level timestamps are enabled. Audio exceeding these limits is truncated at the limit while still returning `status: "completed"`, so split longer recordings into chunks of 30 minutes or less before sending requests.
-*   **Word-level timestamps:** Enabling word-level timestamps may degrade overall transcription accuracy.
-*   **Speaker diarization:** Speaker diarization supports up to 8 speakers. Speaker attribution for 3 or more speakers is experimental.
-*   **Custom vocabulary:** You can provide up to 1,000 terms in `custom_vocabulary`, but best results are typically achieved with up to 100 terms. You cannot combine `custom_vocabulary` with speaker diarization or word-level timestamps; the API rejects requests that specify `custom_vocabulary` alongside either feature.
+*   **Audio duration:** Transcription and word-level timestamps support recordings up to 8 hours per request.
+*   **Speaker diarization:** Supports up to 8 speakers on recordings up to 15 minutes. For longer recordings, disable diarization or split the audio into segments of 15 minutes or less.
+*   **Custom vocabulary:** Supports up to 1,000 terms in `custom_vocabulary`.
 *   **Mode compatibility:** Smart transcription (`"smart"`) cannot be combined with `timestamp_granularities` or `diarization_mode`.
 *   **Voice editing (`source_text`):** Voice editing is enabled by default in `"smart"` mode. Passing pre-existing `source_text` requires setting `mode` to a smart mode object (`{"type": "smart", "source_text": "..."}`), with a maximum `source_text` size of 64 KiB (65,536 bytes).
 
 ## What's next  {% id="whats-next" %}
 
-*   Stream real-time audio with the [Live transcription guide](/docs/live-api/live-transcribe) using the Live API.
+*   Review the [Gemini Transcribe 1 model page](/docs/models/gemini-transcribe-1) for token limits and migration guidance from `gemini-3.5-transcribe`.
+*   Stream real-time audio with the [Live transcription guide](/docs/live-api/live-transcribe) using `gemini-transcribe-live-1`.
 *   Explore [Audio understanding](/docs/audio) to analyze, summarize, or query audio content.
 *   Learn how to synthesize audio from text using [Text-to-speech](/docs/speech-generation).
-*   Check the [Pricing page](/docs/pricing#gemini-3.5-transcribe) for model pricing and token limits.
+*   Check the [Pricing page](/docs/pricing#gemini-transcribe-1) for model pricing.
 *   Compare [File input methods](/docs/file-input-methods) and the [Files API](/docs/files) guide for passing and managing audio files.
 

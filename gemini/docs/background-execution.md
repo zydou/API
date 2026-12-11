@@ -355,6 +355,8 @@ Polling checks the interaction status periodically using non-blocking GET reques
 
 If a network interruption disconnects a stream, streaming can resume from the last received event. Each delta contains a unique `event_id` in its payload. Passing this ID as `last_event_id` resumes the stream from that event.
 
+For standard Gemini models, set `stream` to `true` in the create request to receive events from the start of generation. Creating with `stream` set to `true` returns the SSE event stream directly instead of an `Interaction` object; consume that stream and read the interaction ID from the `interaction.created` event if you need to reconnect later with `get` (`GET /interactions/{id}?stream=true`) and `last_event_id`. If you create the interaction without `stream` set to `true`, the API can hold events and deliver them in batches, so a stream opened later can stay idle for several minutes before events arrive.
+
 {% callout type="note" %}
   Managed-agent streams (such as `antigravity-preview-09-2026`) do not emit `event_id` resume cursors yet, so reconnecting replays from `interaction.created`.
 

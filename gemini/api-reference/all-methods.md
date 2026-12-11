@@ -68,6 +68,14 @@ See the [Gemini Agents API reference](/api-reference/agents) for request and res
 
   ---
 
+  * [Creating an agent template](/api-reference/agents/create-agent-template)
+  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/agents/templates`
+
+    Creates a new AgentTemplate.
+
+
+  ---
+
   * [Listing agents](/api-reference/agents/list-agents)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents`
 
@@ -76,10 +84,50 @@ See the [Gemini Agents API reference](/api-reference/agents) for request and res
 
   ---
 
+  * [Listing agent templates](/api-reference/agents/list-agent-templates)
+  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/templates`
+
+    Lists all AgentTemplates.
+
+
+  ---
+
+  * [Getting an agent template](/api-reference/agents/get-agent-template)
+  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/templates/{templatesId}`
+
+    Gets a specific AgentTemplate.
+
+
+  ---
+
   * [Getting an agent](/api-reference/agents/get-agent)
   *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/{agentsId}`
 
     Gets a specific Agent.
+
+
+  ---
+
+  * [Updating an agent template](/api-reference/agents/update-agent-template)
+  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/agents/templates/{templatesId}`
+
+    Updates an existing AgentTemplate by creating a new immutable version.
+
+
+  ---
+
+  * [Updating an agent](/api-reference/agents/update-agent)
+  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/agents/{agentsId}`
+
+    Updates an existing Agent.
+
+
+  ---
+
+  * [Deleting an agent template](/api-reference/agents/delete-agent-template)
+  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/agents/templates/{templatesId}`
+
+    Deletes an AgentTemplate and all its versions.
 
 
   ---

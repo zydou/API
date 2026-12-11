@@ -97,14 +97,38 @@ See the following:
 
 ```python
 async with client.aio.live.connect(model='...', config=config) as session:
-    await session.send(input='Hello world!', end_of_turn=True)
+    await session.send_realtime_input(text='Hello world!')
     async for message in session.receive():
         print(message)
 ```
+
+For multi-turn or continuous audio streams in Python, wrap
+`async for message in session.receive():` inside a `while True:` loop, because
+`session.receive()` ends after each completed turn.
 
 Server messages may have a [`usageMetadata`](/api-reference/live#LiveUsageMetadata) field but will
 otherwise include **exactly one** of the other fields from the
 [`BidiGenerateContentServerMessage`](/api-reference/live#BidiGenerateContentServerMessage)
 message. (The `messageType` union is not expressed in JSON so the field will
 appear at the top-level of the message.)
+
+## Session lifecycle and close codes  {% id="session-lifecycle" %}
+
+* **120-second client inactivity timeout:** Sessions with no post-setup client
+  messages (or active model output after client input) for 120 seconds close
+  immediately with WebSocket close code `1008` (`POLICY_VIOLATION`, HTTP
+  `409 ABORTED`, reason `"Session closed due to client inactivity."`) and no
+  [`GoAway`](/api-reference/live#GoAway) message. WebSocket Ping/Pong frames do
+  not reset the inactivity timer.
+* **Session duration and `GoAway`:** General conversational Live sessions have
+  a ~10-minute connection lifetime (use
+  [`SessionResumptionConfig`](/api-reference/live#SessionResumptionConfig) to
+  resume across connections); `gemini-4-live-translate` sessions support up to
+  60 minutes of continuous streaming with transparent server-side connection
+  refreshes and send [`GoAway`](/api-reference/live#GoAway) (~50 seconds before
+  disconnect).
+* **Clean close:** Always close the session cleanly (`session.close()` or
+  `websocket.close(1000)`) when finished or paused. See
+  [WebSocket close codes](/api-reference/live#websocket-close-codes) and
+  [Session management](/docs/live-api/session-management).
 

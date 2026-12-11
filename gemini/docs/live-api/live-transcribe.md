@@ -6,9 +6,9 @@
 
 # Live transcription with Gemini Live API
 
-The Gemini Live API supports low-latency, real-time speech-to-text transcription using the [`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe) model. By connecting to the Live API over WebSockets or using the Google Gen AI SDK, you can stream continuous audio input and receive incremental, real-time text transcriptions as speech occurs.
+The Gemini Live API provides low-latency streaming speech-to-text using [`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1). Stream 8 kHz or 16 kHz PCM audio over WebSockets or the Google Gen AI SDK to receive interim and finalized transcripts across 88 languages.
 
-{% button href="https://aistudio.google.com/live?model=gemini-3.5-transcribe-live" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/cookbook" icon="code" variant="primary" %}Open the Colab cookbook{% /button %} {% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
+{% button href="https://aistudio.google.com/live?model=gemini-transcribe-live-1" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/cookbook" icon="code" variant="primary" %}Open the Colab cookbook{% /button %} {% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
 
 By leveraging the Gemini Live API, developer platforms such as
 [Agora](https://docs.agora.io/en/ai/models/asr/gemini),
@@ -31,12 +31,12 @@ While both use the Live API bidirectional streaming connection, Live Transcripti
 | **Primary role** | Conversational assistant that listens, reasons, and speaks back. | Real-time speech-to-text pipeline that transcribes incoming audio. |
 | **Response modality** | Spoken audio and text (`response_modalities=["AUDIO"]`). | Streaming text transcriptions (`response_modalities=["TEXT"]`). |
 | **Interaction style** | Turn-based dialogue with pause detection and interruptions. | Continuous stream processing as the speaker talks. |
-| **Supported features** | Function calling, Google Search, system instructions, input audio transcription with speech biasing (`custom_vocabulary`) on `gemini-3.8-live`. | Speech biasing (`custom_vocabulary`), language detection, manual & hybrid VAD, Smart transcription, voice editing (`source_text`). |
-| **Input stream** | Multimodal: audio, video, images, text. | Audio input (raw 16-bit PCM). |
+| **Supported features** | Function calling, Google Search, system instructions, input audio transcription with speech biasing (`custom_vocabulary`) on `gemini-4-live`. | Speech biasing (`custom_vocabulary`), language detection, automatic/manual/hybrid VAD, Smart transcription, voice editing (`source_text`). |
+| **Input stream** | Multimodal: audio, video, images, text. | Audio input (raw 16-bit PCM at 8 kHz or 16 kHz). |
 
 ## Get started  {% id="get-started" %}
 
-The following examples demonstrate how to open a bidirectional streaming session with `gemini-3.5-transcribe-live` and receive real-time transcriptions.
+The following examples demonstrate how to open a bidirectional streaming session with `gemini-transcribe-live-1` and receive real-time transcriptions.
 
 {% tabs %}
   {% tab filename="live_transcribe_quickstart.py" label="Python" %}
@@ -46,7 +46,7 @@ The following examples demonstrate how to open a bidirectional streaming session
   from google.genai import types
   
   client = genai.Client(http_options={"api_version": "v1beta"})
-  model = "gemini-3.5-transcribe-live"
+  model = "gemini-transcribe-live-1"
   
   config = types.LiveConnectConfig(
       response_modalities=["TEXT"],
@@ -76,7 +76,7 @@ The following examples demonstrate how to open a bidirectional streaming session
   import { GoogleGenAI, Modality } from '@google/genai';
   
   const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-3.5-transcribe-live';
+  const model = 'gemini-transcribe-live-1';
   
   const config = {
     responseModalities: [Modality.TEXT],
@@ -111,7 +111,7 @@ The following examples demonstrate how to open a bidirectional streaming session
   {% tab filename="live_transcribe_quickstart_ws.js" label="WebSockets" %}
   ```javascript
   const API_KEY = "YOUR_API_KEY";
-  const MODEL_NAME = "gemini-3.5-transcribe-live";
+  const MODEL_NAME = "gemini-transcribe-live-1";
   const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
   
   const websocket = new WebSocket(WS_URL);
@@ -179,19 +179,21 @@ The following example demonstrates how to display streaming interim partials and
 
   {% tab filename="live_transcribe_interim.js" label="JavaScript" %}
   ```javascript
-  onmessage: (message) => {
-    const content = message.serverContent;
-    if (!content) return;
+  const callbacks = {
+    onmessage: (message) => {
+      const content = message.serverContent;
+      if (!content) return;
   
-    if (content.interimInputTranscription) {
-      // Update live subtitle preview on screen
-      renderInterimPreview(content.interimInputTranscription.text);
-    }
+      if (content.interimInputTranscription) {
+        // Update live subtitle preview on screen
+        renderInterimPreview(content.interimInputTranscription.text);
+      }
   
-    if (content.inputTranscription) {
-      // Replace active transcript buffer in SMART mode, or append in VERBATIM mode
-      commitFinalTranscript(content.inputTranscription.text ?? '');
-    }
+      if (content.inputTranscription) {
+        // Replace active transcript buffer in SMART mode, or append in VERBATIM mode
+        commitFinalTranscript(content.inputTranscription.text ?? '');
+      }
+    },
   };
   ```
 
@@ -217,11 +219,11 @@ The following example demonstrates how to display streaming interim partials and
 
 ## Sending audio  {% id="sending-audio" %}
 
-Stream audio chunks over the active connection as raw 16-bit PCM audio.
+Stream raw 16-bit PCM audio at 16 kHz or 8 kHz (telephony). `gemini-transcribe-live-1` handles noisy environments, background chatter, short replies, and alphanumeric codes.
 
-*   **Audio format:** Raw 16-bit PCM at 16kHz (mono, little-endian).
-*   **Chunk size:** Send audio in chunks of 100ms (1,024 to 2,048 frames).
-*   **MIME type:** `audio/pcm;rate=16000` (or the matching sample rate).
+*   **Audio format:** Raw 16-bit PCM at 16 kHz or 8 kHz (mono, little-endian).
+*   **Chunk size:** 100 ms chunks (1,024 to 2,048 frames at 16 kHz, or 800 frames at 8 kHz).
+*   **MIME type:** `audio/pcm;rate=16000` or `audio/pcm;rate=8000` (matching your sample rate).
 
 {% tabs %}
   {% tab filename="live_transcribe_send_audio.py" label="Python" %}
@@ -286,7 +288,7 @@ Stream audio chunks over the active connection as raw 16-bit PCM audio.
 
 ### Automatic language detection  {% id="automatic-language-detection" %}
 
-By default, omitting `language_codes` or setting `language_codes=[]` enables automatic language identification. The model dynamically detects the spoken language across utterances, including multilingual conversations and code-switching.
+Omit `language_codes` or pass `language_codes=[]` to detect spoken languages automatically across 88 languages, including multilingual speech and code-switching.
 
 {% tabs %}
   {% tab filename="live_transcribe_auto_lang.py" label="Python" %}
@@ -317,7 +319,7 @@ By default, omitting `language_codes` or setting `language_codes=[]` enables aut
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -366,7 +368,7 @@ Provide explicit BCP-47 language codes (for example, `["es-ES"]` for Spanish or 
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -384,7 +386,7 @@ Provide explicit BCP-47 language codes (for example, `["es-ES"]` for Spanish or 
 
 ### Custom vocabulary biasing  {% id="custom-vocabulary-biasing" %}
 
-Provide a list of up to 1,000 phrases, proper nouns, brand names, or technical terms in `custom_vocabulary` to bias speech recognition toward specific terminology (best results are typically achieved with up to 100 terms).
+Pass up to 1,000 domain terms, brand names, or proper nouns in `custom_vocabulary` to improve recognition of specific terminology.
 
 {% tabs %}
   {% tab filename="live_transcribe_custom_vocab.py" label="Python" %}
@@ -417,7 +419,7 @@ Provide a list of up to 1,000 phrases, proper nouns, brand names, or technical t
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -476,7 +478,7 @@ Configure transcription output formatting using the `mode` parameter in `input_a
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -555,7 +557,7 @@ Setting `mode` to `"SMART"` in `input_audio_transcription` enables voice editing
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -773,7 +775,7 @@ For example, across a multi-turn session seeded with `source_text`:
   // 1. Seed initial sourceText once in the setup message
   websocket.send(JSON.stringify({
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -822,7 +824,7 @@ For example, across a multi-turn session seeded with `source_text`:
 
 ### Automatic VAD (Default)  {% id="automatic-vad-default" %}
 
-By default, server-side automatic Voice Activity Detection detects when a speaker begins and stops speaking.
+Server-side automatic Voice Activity Detection detects when a speaker starts and stops talking while filtering background noise and chatter.
 
 ### Hybrid VAD  {% id="hybrid-vad" %}
 
@@ -877,7 +879,7 @@ By default, server-side automatic Voice Activity Detection detects when a speake
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -962,7 +964,7 @@ For walkie-talkie interfaces or push-to-talk buttons, disable automatic VAD enti
   ```javascript
   const setupMessage = {
     setup: {
-      model: 'models/gemini-3.5-transcribe-live',
+      model: 'models/gemini-transcribe-live-1',
       generationConfig: {
         responseModalities: ['TEXT'],
       },
@@ -1022,7 +1024,7 @@ Create a constrained ephemeral token on your server before initiating the client
           "uses": 1,
           "expire_time": expire_time,
           "live_connect_constraints": {
-              "model": "gemini-3.5-transcribe-live",
+              "model": "gemini-transcribe-live-1",
               "config": {
                   "response_modalities": ["TEXT"],
                   "input_audio_transcription": {
@@ -1048,7 +1050,7 @@ Create a constrained ephemeral token on your server before initiating the client
       uses: 1,
       expireTime: expireTime,
       liveConnectConstraints: {
-        model: 'gemini-3.5-transcribe-live',
+        model: 'gemini-transcribe-live-1',
         config: {
           responseModalities: ['TEXT'],
           inputAudioTranscription: {
@@ -1070,13 +1072,13 @@ Create a constrained ephemeral token on your server before initiating the client
     -d '{
       "uses": 1,
       "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-      "liveConnectConstraints": {
-        "model": "models/gemini-3.5-transcribe-live",
-        "config": {
-          "responseModalities": ["TEXT"],
-          "inputAudioTranscription": {
-            "languageCodes": []
-          }
+      "bidiGenerateContentSetup": {
+        "model": "models/gemini-transcribe-live-1",
+        "generationConfig": {
+          "responseModalities": ["TEXT"]
+        },
+        "inputAudioTranscription": {
+          "languageCodes": []
         }
       }
     }'
@@ -1086,9 +1088,16 @@ Create a constrained ephemeral token on your server before initiating the client
 
 {% /tabs %}
 
+{% callout type="important" %}
+  Raw WebSocket clients connecting with an ephemeral token must use the `BidiGenerateContentConstrained` endpoint (connecting to `BidiGenerateContent` fails with `WS 1008`):
+
+  `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${EPHEMERAL_TOKEN}`
+
+{% /callout %}
+
 ## Supported languages  {% id="supported-languages" %}
 
-The following languages and BCP-47 language codes are supported for Gemini 3.5 Transcribe Live:
+Gemini Transcribe Live 1 supports automatic language detection and code-switching across 88 languages, including the following BCP-47 locales:
 
 | Language | BCP-47 Code | Language | BCP-47 Code |
 | :--- | :--- | :--- | :--- |
@@ -1131,9 +1140,9 @@ The following languages and BCP-47 language codes are supported for Gemini 3.5 T
 | Hindi | `hi-IN` | Telugu | `te-IN` |
 | Hungarian | `hu-HU` | Thai | `th-TH` |
 | Icelandic | `is-IS` | Turkish | `tr-TR` |
-| Indian English | `en-IN` | Ukrainian | `uk-UA` |
-| Indonesian | `id-ID` | Uzbek | `uz-UZ` |
-| Italian | `it-IT` | Vietnamese | `vi-VN` |
+| Indonesian | `id-ID` | Ukrainian | `uk-UA` |
+| Italian | `it-IT` | Uzbek | `uz-UZ` |
+| Vietnamese | `vi-VN` |  |  |
 
 ## Parameter reference  {% id="parameter-reference" %}
 
@@ -1152,22 +1161,23 @@ Configure live transcription using fields in `input_audio_transcription` and `re
 | Field | Description |
 | :--- | :--- |
 | `server_content.interim_input_transcription` | Low-latency, interim partial transcription hypothesis emitted continuously while the user is actively speaking. In `"SMART"` mode, streams the literal spoken instruction rather than the edited document, so do not overwrite your active document buffer with interim text. |
-| `server_content.input_transcription` | Finalized, authoritative input transcript emitted when a speech turn finishes. In `"SMART"` mode, contains the complete updated replacement text for the session so far (replacing prior turns' text, unlike `"VERBATIM"` which emits only the current speech segment). If a voice edit clears all text, `text` is unset (treat as `""`). |
+| `server_content.input_transcription` | Finalized, authoritative input transcript emitted when a speech turn finishes, along with the detected BCP-47 `language_code` when available. In `"SMART"` mode, contains the complete updated replacement text for the session so far (replacing prior turns' text, unlike `"VERBATIM"` which emits only the current speech segment). If a voice edit clears all text, `text` is unset (treat as `""`). |
 
 ## Limitations  {% id="limitations" %}
 
 *   **Session duration:** Live transcription sessions support continuous streaming for up to 10 minutes.
 *   **Speaker diarization:** Speaker diarization is not supported in live streaming sessions. For speaker diarization, use the non-streaming [Audio transcription](/docs/transcribe#speaker-diarization) endpoint.
-*   **Word-level timestamps:** Word-level timestamps are not supported over the Live API. The Live API emits utterance-level timestamps (`interim_input_transcription` and `input_transcription`).
-*   **Custom vocabulary:** You can provide up to 1,000 terms in `custom_vocabulary`, but best results are typically achieved with up to 100 terms.
-*   **Mode compatibility:** Smart transcription (`"mode": "SMART"`) removes filler words and formats intent-aware text, but cannot be combined with word annotations.
-*   **Voice editing (`source_text`):** Voice editing across turns is enabled by default when `mode` is set to `"SMART"`. Passing initial `source_text` is supported only on `input_audio_transcription` when `mode` is explicitly set to `"SMART"`, with a maximum `source_text` size of 64 KiB (65,536 bytes).
+*   **Word-level timestamps:** Word-level timestamps are not supported over the Live API. The Live API streams interim and finalized utterance transcripts (`interim_input_transcription` and `input_transcription`) without timestamp offsets. For word-level timestamps, use [Gemini Transcribe 1](/docs/transcribe#word-timestamps).
+*   **Custom vocabulary:** Supports up to 1,000 terms in `custom_vocabulary`.
+*   **Unsupported parameters:** Setting `word_timestamp=true` or `diarization=true` in `input_audio_transcription` on the Live API returns `400 INVALID_ARGUMENT` in all modes.
+*   **Voice editing (`source_text`):** Voice editing across turns is enabled by default when `mode` is set to `"SMART"`. Passing initial `source_text` is supported only on `input_audio_transcription` when `mode` is explicitly set to `"SMART"`, with a maximum `source_text` size of 64 KiB (65,536 bytes). Live `"SMART"` voice editing has an effective 8,192-token per-turn output cap, so editing long documents (~30+ KiB) can silently truncate output.
 
 ## What's next  {% id="whats-next" %}
 
+*   View the [Gemini Transcribe Live 1 model page](/docs/models/gemini-transcribe-live-1) for specs, pricing, and migration notes.
 *   Read the [Gemini Transcribe documentation](/docs/transcribe) for non-streaming audio files.
 *   Read the [Live API overview](/docs/live-api) for conversational voice agents.
 *   Read the [Live translation guide](/docs/live-api/live-translate) for real-time speech-to-speech translation.
-*   Check the [Pricing page](/docs/pricing#gemini-3.5-transcribe-live) for Live API streaming pricing.
+*   Check the [Pricing page](/docs/pricing#gemini-transcribe-live-1) for Live API streaming pricing.
 *   Explore the [Live API capabilities guide](/docs/live-api/capabilities).
 

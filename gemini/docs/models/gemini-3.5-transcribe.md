@@ -6,6 +6,16 @@
 
 # Gemini 3.5 Transcribe
 
+{% callout type="note" %}
+  [Gemini Transcribe 1](/docs/models/gemini-transcribe-1) (`gemini-transcribe-1`)
+  and [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1)
+  (`gemini-transcribe-live-1`) are now available. See the
+  [Gemini Transcribe 1](/docs/models/gemini-transcribe-1#migrating) and
+  [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1#migrating)
+  migration guides to upgrade.
+
+{% /callout %}
+
 Gemini 3.5 Transcribe is a speech-to-text model based on Gemini's audio understanding capabilities. It provides low-latency, accurate transcription with utterance-based language detection, speaker diarization, word-level timestamps, Smart transcription (including voice editing), and custom vocabulary speech biasing.
 
 {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-transcribe" variant="ais" %}

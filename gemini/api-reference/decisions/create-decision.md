@@ -344,6 +344,73 @@ Each question is answered independently, and the response contains one calibrate
 
   {% details %}
   {% summary %}
+  **annotations**: `ImageAnnotation array`
+
+  Metadata and annotations for this image.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **ImageMetadata**
+
+  {% /summary %}
+
+  Metadata describing how the model uses an input image.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `image_metadata`
+
+  {% details %}
+  {% summary %}
+  **reference_type**: `string enum`
+
+  How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `base_image`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `mask`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **ImageUrlCitation**
+
+  {% /summary %}
+
+  A URL citation annotation.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `url_citation`
+
+  **url**: `string`
+
+  The URL.
+
+  **title**: `string`
+
+  The title of the URL.
+
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
   **mime_type**: `string enum`
 
   The mime type of the image.
@@ -543,6 +610,10 @@ Each question is answered independently, and the response contains one calibrate
 
   The title of the URL.
 
+  **image_url**: `string`
+
+  The URL of the image from the source used for grounding.
+
   **start_index**: `integer`
 
   Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
@@ -580,6 +651,10 @@ Each question is answered independently, and the response contains one calibrate
   **speaker**: `string`
 
   Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+
+  **language_code**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
   **start_index**: `integer`
 

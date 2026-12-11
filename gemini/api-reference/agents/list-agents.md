@@ -32,6 +32,12 @@ Lists all Agents.
 
   **page_token**: `string`
 
+  {% hr /%}
+
+  **template**: `string`
+
+  Optional. Restricts results to agents instantiated from this template. "{id}" matches any version, "{id}@v{version}" matches agents pinned to a version, and "{id}@latest" matches agents that follow the latest version.
+
   {% /section %}
 
   {% /left-column %}
@@ -454,6 +460,213 @@ New format:
 
   {% details %}
   {% summary %}
+  **environment**: `EnvironmentConfig` or `string`
+
+  Input only. The environment to provision for the agent (replaces `base_environment`). The provisioned environment is returned in `environment_id`.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **EnvironmentConfig**
+
+  {% /summary %}
+
+  Configuration for a custom environment.
+
+  **type**: {% mark %}required{% /mark %} `object`
+
+  Value: `remote`
+
+  {% details %}
+  {% summary %}
+  **sources**: `Source array`
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
+
+  {% /summary %}
+
+  Possible values:
+
+  - `gcs`: A Cloud Storage bucket.
+  - `inline`: Inline content.
+  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+
+  {% /details %}
+
+  **source**: `string`
+
+  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+
+  **target**: `string`
+
+  Where the source should appear in the environment.
+
+  **content**: `string`
+
+  The inline content if `type` is `INLINE`.
+
+  **encoding**: `string`
+
+  Optional encoding for inline content (e.g. `base64`).
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+
+  Network configuration for the environment.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **EnvironmentNetworkEgressAllowlist**
+
+  {% /summary %}
+
+  Network egress configuration for the environment.
+
+  {% details %}
+  {% summary %}
+  **allowlist**: `EgressRule array` or `string enum`
+
+  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **EgressRule array**
+
+  {% /summary %}
+
+  A single domain allowlist rule with optional header injection.
+
+  **domain**: {% mark %}required{% /mark %} `string`
+
+  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+
+  **transform**: `object`
+
+  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+
+  **credential**: `string`
+
+  Optional. Reference to a server-managed Credential resource by ID.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `disabled`: All network egress is blocked.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string enum**
+
+  {% /summary %}
+
+  Possible values:
+
+  - `disabled`: All network egress is blocked.
+
+  {% /details %}
+
+  {% /details %}
+
+  **environment_id**: `string`
+
+  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
+
+  {% details %}
+  {% summary %}
+  **env**: `object` or `string`
+
+  Environment variables to set in the sandbox environment.
+
+  {% /summary %}
+
+  **Possible Types:** {% class="api-ref-label" %}
+
+  {% details %}
+  {% summary %}
+  **string**
+
+  {% /summary %}
+
+  A direct string value.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
+
+  The compute lifecycle mode for this environment.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `on_demand`: The compute lifecycle mode for this environment.
+  - `self_hosted`: The compute lifecycle mode for this environment.
+
+  {% /details %}
+
+  **custom_config**: `object`
+
+  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **string**
+
+  {% /summary %}
+
+  A direct string value.
+
+  {% /details %}
+
+  {% /details %}
+
+  {% hr /%}
+
+  **environment_id**: `string`
+
+  Output only. ID of the environment provisioned for this agent at create time. Interactions with the agent run in this environment.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
   **tools**: `AgentTool array`
 
   The tools available to the agent.
@@ -619,6 +832,12 @@ New format:
   {% /details %}
 
   {% /details %}
+
+  {% hr /%}
+
+  **template**: `string`
+
+  Optional template version the agent is instantiated from (e.g. "video-agent@v1" or "video-agent@latest").
 
 {% /section %}
 

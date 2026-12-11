@@ -588,7 +588,7 @@ Cached content can be only used with model it was created for.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -975,7 +975,7 @@ Cached content can be only used with model it was created for.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -1047,6 +1047,10 @@ Cached content can be only used with model it was created for.
 
   {% /details %}
 
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
+
   {% /details %}
 
   {% details %}
@@ -1064,6 +1068,32 @@ Cached content can be only used with model it was created for.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 
@@ -1420,7 +1450,7 @@ Cached content can be only used with model it was created for.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -1807,7 +1837,7 @@ Cached content can be only used with model it was created for.
   {% summary %}
   **level**: `string enum`
 
-  The tokenization quality used for given media. for Gemini API support .
+  The tokenization quality used for given media.
 
   {% /summary %}
 
@@ -1879,6 +1909,10 @@ Cached content can be only used with model it was created for.
 
   {% /details %}
 
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
+
   {% /details %}
 
   {% details %}
@@ -1896,6 +1930,32 @@ Cached content can be only used with model it was created for.
   **style**: `string`
 
   Optional. Optional style instruction for the speech synthesis.
+
+  {% /details %}
+
+  {% details %}
+  {% summary %}
+  **imageMetadata**: `ImageMetadata`
+
+  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **referenceType**: `string enum`
+
+  Optional. How the model uses this image.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
+
+  {% /details %}
 
   {% /details %}
 

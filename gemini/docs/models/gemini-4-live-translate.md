@@ -19,6 +19,15 @@ voice across long sessions. Voices created via the Voices API
 (`POST /v1beta/voices`) are not supported. Improved speaker echo handling also
 helps the model ignore its own translated audio on speakers and wearables.
 
+{% callout type="important" %}
+  **Live API (WebSocket) and audio-only input:** `gemini-4-live-translate` is only
+  available through the [Live API](/docs/live-api) (`BidiGenerateContent` /
+  `BidiGenerateContentConstrained` over WebSockets) and accepts **audio input
+  only**. Unary `generateContent`, `streamGenerateContent`, and the Interactions
+  API are **not supported** and return `400`.
+
+{% /callout %}
+
 {% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" variant="ais" %}
   Try in Google AI Studio
 
@@ -59,13 +68,17 @@ voice selection, and configuration details.
   ---
 
   *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+  {% icon name="token_auto" /%}Token and session limits{% sup %}[[*]](/docs/tokens){% /sup %}
 
     {% /section %}
 
   *     **Input token limit** 16,384
 
     **Output token limit** 32,768
+
+    **Maximum session duration** 60 minutes (sends [`GoAway`](/docs/live-api/session-management#goaway-message) ~50 seconds before disconnect)
+
+    **Client inactivity timeout** 120 seconds (closes with WebSocket `1008` / HTTP `409 ABORTED`, no `GoAway`; see [Session lifecycle](/docs/live-api/live-translate#session-lifecycle))
 
 
   ---
@@ -112,6 +125,13 @@ voice selection, and configuration details.
   {% /section %}
 
   {% section %}
+  [**`generateContent`**](/api-reference/generate-content)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
   [**Grounding with Google Maps**](/docs/maps-grounding)
 
   {% badge type="not-supported" /%}
@@ -127,6 +147,13 @@ voice selection, and configuration details.
 
   {% section %}
   [**Image generation**](/docs/image-generation)
+
+  {% badge type="not-supported" /%}
+
+  {% /section %}
+
+  {% section %}
+  [**Interactions API**](/docs/interactions-overview)
 
   {% badge type="not-supported" /%}
 

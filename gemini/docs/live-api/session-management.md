@@ -16,18 +16,65 @@ that can arise when using the Live API.
 
 ## Session lifetime  {% id="maximum-session-duration" %}
 
-Without compression, audio-only sessions are limited to 15 minutes,
-and audio-video sessions are limited to 2 minutes. Exceeding these limits
-will terminate the session (and therefore, the connection), but you can use
-[context window compression](/docs/live-api/session-management#context-window-compression) to extend sessions to
-an unlimited amount of time.
+Without compression, general audio-only sessions (such as `gemini-4-live`) are
+limited to 15 minutes, and audio-video sessions are limited to 2 minutes.
+Exceeding these limits will terminate the session (and therefore, the
+connection), but you can use
+[context window compression](/docs/live-api/session-management#context-window-compression)
+to extend sessions to an unlimited amount of time.
 
-The lifetime of a connection is limited as well, to around 10 minutes. When the
-connection terminates, the session terminates as well. In this case, you can
-configure a single session to stay active over multiple connections using
+The lifetime of a single WebSocket connection is limited as well, to around 10
+minutes for conversational Live models. When the connection terminates, the
+session terminates as well. In this case, you can configure a single session to
+stay active over multiple connections using
 [session resumption](/docs/live-api/session-management#session-resumption).
-You'll also receive a [GoAway message](/docs/live-api/session-management#goaway-message) before the
+You'll also receive a
+[GoAway message](/docs/live-api/session-management#goaway-message) before the
 connection ends, allowing you to take further actions.
+
+{% callout type="note" %}
+  **Gemini 4 Live Translate (`gemini-4-live-translate`):** Live Translate sessions
+  support up to **60 minutes** of continuous streaming, with transparent
+  server-side connection refreshes across the session—manual `sessionResumption`
+  and `contextWindowCompression` are not required. Before reaching the 60-minute
+  limit (or during server maintenance), the server sends a
+  [`GoAway`](/docs/live-api/session-management#goaway-message) message with
+  `timeLeft` (typically ~50 seconds) so you can open a new session cleanly. See
+  [Live translation session lifecycle](/docs/live-api/live-translate#session-lifecycle).
+
+{% /callout %}
+
+## Client inactivity timeout  {% id="inactivity-timeout" %}
+
+Live API sessions enforce a **120-second client inactivity timeout**. If the
+server receives no post-setup client messages (or active model turn output
+following client input) for 120 seconds, it closes the session automatically:
+
+*   **Close code and status:** The server terminates the WebSocket with close
+    code **`1008`** (`POLICY_VIOLATION`, reason
+    `"Session closed due to client inactivity."`), recorded as HTTP
+    **`409 ABORTED`** in API logs and server errors.
+*   **No `GoAway` message:** Unlike max-duration or maintenance disconnects,
+    inactivity timeouts close immediately without sending a prior `GoAway`
+    message.
+*   **WebSocket Ping/Pong does not reset the timer:** Protocol-level WebSocket
+    Ping/Pong control frames do not count as session activity and will not keep
+    an idle session alive.
+*   **Starts immediately after setup:** Opening a session without sending any
+    post-setup input (`realtimeInput` or `clientContent`) times out after 120
+    seconds. Do not pre-warm idle connection pools or open sessions before user
+    media permissions (such as microphone access) are granted.
+*   **Pausing and muting guidance:** Sending `audio_stream_end=True`
+    (`audioStreamEnd: true`) signals the end of speech, but leaving the session
+    idle for more than 120 seconds afterward still triggers a `1008` close.
+    When pausing or muting for long periods, close the session cleanly
+    (`session.close()` / `websocket.close(1000)`) and reconnect when input
+    resumes—or stream 16kHz PCM silence chunks (billed at standard audio input
+    token rates) if you must keep the connection open.
+*   **Close upstream sessions on client disconnect:** In server-proxy setups,
+    always close the upstream Gemini Live session as soon as the downstream
+    client WebSocket closes so idle sessions do not linger until the 120-second
+    timeout.
 
 ## Context window compression  {% id="context-window-compression" %}
 
@@ -224,18 +271,23 @@ Resumption tokens are valid for 2 hr after the last sessions termination.
 
 ## Receiving a message before the session disconnects  {% id="goaway-message" %}
 
-The server sends a [GoAway](/api-reference/live#GoAway) message that signals that the current
-connection will soon be terminated. This message includes the [timeLeft](/api-reference/live#GoAway),
-indicating the remaining time and lets you take further action before the
-connection will be terminated as ABORTED.
+The server sends a [GoAway](/api-reference/live#GoAway) message before a
+planned disconnect (such as approaching the maximum session duration or server
+maintenance). This message includes [`timeLeft`](/api-reference/live#GoAway),
+indicating the remaining time so you can wrap up or open a new session before
+the connection terminates. Note that the
+[120-second client inactivity timeout](/docs/live-api/session-management#inactivity-timeout)
+closes immediately with WebSocket `1008` (`409 ABORTED`) and does **not** send
+a `GoAway` message.
 
 {% tabs %}
   {% tab label="Python" %}
   ```python
-  async for response in session.receive():
-      if response.go_away is not None:
-          # The connection will soon be terminated
-          print(response.go_away.time_left)
+  while True:
+      async for response in session.receive():
+          if response.go_away is not None:
+              # The connection will soon be terminated; reconnect before time_left expires
+              print(response.go_away.time_left)
   ```
 
   {% /tab %}

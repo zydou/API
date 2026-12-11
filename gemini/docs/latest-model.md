@@ -156,10 +156,10 @@ Pick the current recommended model ID when starting a project across text, image
 
   {% card description="Sub-second bidirectional voice agents, expressive text-to-speech in 130 languages, and diarized transcription." icon="graphic_eq" title="Audio and speech" variant="stacked-icon" %}
   {% section class="model-specs" %}
-  *   *Live voice agents* **[`gemini-4-live`](/docs/models/gemini-4-live)**
-  *   *Live speech translation* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)**
+  *   *Live voice agents (Live API / WebSocket only)* **[`gemini-4-live`](/docs/models/gemini-4-live)**
+  *   *Live speech translation (Live API / WebSocket only, audio input)* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)**
   *   *Studio text-to-speech* **[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts)**
-  *   *Speech-to-text* **[`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe)**
+  *   *Speech-to-text* **[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1), [`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1)**
 
   {% /section %}
 
@@ -174,7 +174,7 @@ Pick the current recommended model ID when starting a project across text, image
 
 ## Quickstart  {% class="hide-from-toc" id="quickstart" %}
 
-Send your first request using the Google GenAI SDK and the [Interactions API](/docs/interactions-overview). Swap `model` to test any tier.
+Send your first request using the Google GenAI SDK and the [Interactions API](/docs/interactions-overview). Swap `model` to test any general-purpose tier above (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.5-flash-lite`). Live API models (`gemini-4-live` and `gemini-4-live-translate`) require WebSocket connections via the [Live API](/docs/live-api) (`BidiGenerateContent`) and are not supported by the Interactions API or `generateContent`.
 
 {% tabs %}
   {% tab filename="quickstart.py" label="Python" %}

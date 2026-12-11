@@ -952,6 +952,10 @@ A resource representing a batch of `GenerateContent` requests.
 
   {% /details %}
 
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
+
   {% /details %}
 
   {% details %}
@@ -1807,6 +1811,10 @@ A resource representing a batch of `GenerateContent` requests.
   Optional. End offset in time of the word relative to the start of the audio.
 
   {% /details %}
+
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
 
   {% /details %}
 
@@ -3054,7 +3062,7 @@ A resource representing a batch of `GenerateContent` requests.
   {% summary %}
   **translationConfig**: `TranslationConfig`
 
-  Optional. Config for translation.
+  Optional. Config for real-time speech-to-speech translation. Supported only by the Live API (`BidiGenerateContent` / `BidiGenerateContentConstrained` over WebSockets) with Live Translate models such as `gemini-4-live-translate`. Not supported by unary `generateContent`, `streamGenerateContent`, or the Batch API.
 
   {% /summary %}
 
@@ -3156,6 +3164,31 @@ A resource representing a batch of `GenerateContent` requests.
   Usage:
 
   - Safety identifiers from aggregators: Use the key `safety_identifier` (e.g. `{"safety_identifier": "user_session_123"}`)
+
+  {% details %}
+  {% summary %}
+  **cacheControl**: `RequestCacheControl`
+
+  Optional. Request-level prefix caching controls. When omitted, the project or platform default applies. Cannot be combined with `cached_content` unless `mode` is `OFF` (returns `INVALID_ARGUMENT`).
+
+  {% /summary %}
+
+  {% details %}
+  {% summary %}
+  **mode**: {% mark %}required{% /mark %} `string enum`
+
+  Request-level prefix caching mode. Omitting `cache_control` applies the project or platform default.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `MODE_UNSPECIFIED`: Unspecified caching mode. Set `mode` explicitly when `cache_control` is provided on the request.
+  - `OFF`: Disables all cache writes for this request while still allowing cached-read lookups.
+
+  {% /details %}
+
+  {% /details %}
 
   {% /details %}
 
@@ -4070,6 +4103,10 @@ A resource representing a batch of `GenerateContent` requests.
   Optional. End offset in time of the word relative to the start of the audio.
 
   {% /details %}
+
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
 
   {% /details %}
 
@@ -5121,6 +5158,10 @@ A resource representing a batch of `GenerateContent` requests.
   Optional. End offset in time of the word relative to the start of the audio.
 
   {% /details %}
+
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
 
   {% /details %}
 

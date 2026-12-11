@@ -26,7 +26,7 @@ Use the `code` field in your application logic to handle errors programmatically
 | `not_found` | 404 Not Found | The requested resource was not found. | Verify the resource path and parameters. |
 | `model_not_found` | 404 Not Found | The specified model was not found. | Verify the model name or fall back to a different model. |
 | `already_exists` | 409 Conflict | The entity you attempted to create already exists. | Check if the resource already exists before re-creating. |
-| `aborted` | 409 Conflict | The operation was aborted due to a conflict or concurrency check failure. | Retry the request at a higher application level. |
+| `aborted` | 409 Conflict | The operation was aborted due to a conflict, concurrency check failure, or Live API session termination (such as the 120-second client inactivity timeout). | For REST calls, retry at a higher application level. For Live API sessions, see [Live API WebSocket close codes](/docs/api-errors#live-api-websocket-close-codes). |
 | `rate_limit_exceeded` | 429 Too Many Requests | You have exceeded the per-minute or per-second request or token limit. | Wait and retry with exponential backoff. |
 | `quota_exceeded` | 429 Too Many Requests | You have exceeded your daily quota. | Wait until the quota resets or request a quota increase. |
 | `too_many_requests` | 429 Too Many Requests | You have made too many requests in a short period of time. | Wait and retry with exponential backoff. |
@@ -122,6 +122,26 @@ For streaming requests (`stream: true`), the API sends error events over the Ser
 ```
 
 For the full SSE event schema, see the [Interactions API Reference](/api-reference/interactions-api).
+
+## Live API WebSocket close codes  {% id="live-api-websocket-close-codes" %}
+
+The [Live API](/docs/live-api) (`BidiGenerateContent` / `BidiGenerateContentConstrained`) communicates over persistent WebSockets and maps backend HTTP/gRPC statuses to standard RFC 6455 WebSocket close codes. Always handle `onclose` and `onerror` callbacks (or `APIError` exceptions in Python) and inspect both the close `code` and `reason`.
+
+| WebSocket Close Code | Name | Mapped HTTP / gRPC Statuses | Common Live API causes | Recommended action |
+| :--- | :--- | :--- | :--- | :--- |
+| `1000` | Normal Closure | `200 OK`, `499 CANCELLED` | Normal client-initiated close (`session.close()`, `websocket.close(1000)`) or clean server stream completion. | No error. Open a new session when needed. |
+| `1006` | Abnormal Closure | Transport disconnect (no close frame) | Network interruption, intermediate proxy disconnect, or abrupt TCP close without a WebSocket close handshake. | Reconnect with exponential backoff. Pass the latest resumption token if [session resumption](/docs/live-api/session-management#session-resumption) is enabled. |
+| `1007` | Invalid Frame Payload Data | `400 INVALID_ARGUMENT`, `400 FAILED_PRECONDITION` | Malformed JSON or unsupported setup/runtime parameter (for example, invalid BCP-47 `targetLanguageCode`, unsupported voice ID, or text input sent to an audio-only model like `gemini-4-live-translate`). | Fix the setup payload or input modality before reconnecting. Do not retry the same invalid request. |
+| `1008` | Policy Violation | `401 UNAUTHENTICATED`, `403 PERMISSION_DENIED`, `404 NOT_FOUND`, `409 ABORTED`, `409 ALREADY_EXISTS`, `412 Precondition Failed`, `501 UNIMPLEMENTED` | **120-second client inactivity timeout** (`"Session closed due to client inactivity."`, `409 ABORTED`), unheeded `GoAway` past drain deadline on models such as `gemini-4-live-translate` and `gemini-3.1-flash-live-preview` (`409 ABORTED`), invalid/expired API key or ephemeral token, unsupported model/region, or duplicate concurrent session on the same resumption handle (`409 ALREADY_EXISTS`). | Inspect the close `reason`. For inactivity timeouts, close sessions during pauses and reconnect on demand ([inactivity timeout guide](/docs/live-api/session-management#inactivity-timeout)). For auth/config errors, verify credentials and model access. |
+| `1011` | Internal Error | `429 RESOURCE_EXHAUSTED`, `500 INTERNAL`, `503 UNAVAILABLE`, `504 DEADLINE_EXCEEDED` | Session exceeded maximum duration or unheeded `GoAway` past drain deadline on models such as `gemini-4-live` (`504 DEADLINE_EXCEEDED`), rate/quota limit exceeded, or transient server error. | Wait and reconnect with exponential backoff; verify [rate limits](/docs/rate-limits) and handle [`GoAway`](/docs/live-api/session-management#goaway-message) notices before max session duration. |
+
+### Live API `409` (`ABORTED` and `ALREADY_EXISTS`) conditions  {% id="live-api-409-aborted" %}
+
+In API logs and telemetry for Live API sessions, HTTP `409` (delivered over WebSockets as close code `1008`) occurs in these main scenarios:
+
+* **Client inactivity timeout (120 seconds, `409 ABORTED`):** No post-setup client messages (or active model output after client input) arrived for 120 seconds. Closes immediately with `1008` (`"Session closed due to client inactivity."`) and **no `GoAway` message**. Protocol-level WebSocket Ping/Pong frames do not reset this timer. See [Client inactivity timeout](/docs/live-api/session-management#inactivity-timeout).
+* **Session deadline after `GoAway` (`409 ABORTED` / `504 DEADLINE_EXCEEDED`):** Remaining connected past the `timeLeft` drain window signaled in a [`GoAway`](/docs/live-api/session-management#goaway-message) message closes with `409 ABORTED` (WebSocket `1008`) on models such as `gemini-4-live-translate` and `gemini-3.1-flash-live-preview`, or `504 DEADLINE_EXCEEDED` (WebSocket `1011`) on models such as `gemini-4-live`.
+* **Concurrent session conflict (`409 ALREADY_EXISTS`):** A second connection attempted to attach to an already active session resumption handle on conversational Live models.
 
 ## What's next  {% id="whats-next" %}
 

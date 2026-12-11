@@ -655,7 +655,7 @@ from the model given an input [`GenerateContentRequest`](/api-reference/generate
   {% summary %}
   **translationConfig**: `TranslationConfig`
 
-  Optional. Config for translation.
+  Optional. Config for real-time speech-to-speech translation. Supported only by the Live API (`BidiGenerateContent` / `BidiGenerateContentConstrained` over WebSockets) with Live Translate models such as `gemini-4-live-translate`. Not supported by unary `generateContent`, `streamGenerateContent`, or the Batch API.
 
   {% /summary %}
 
@@ -3640,6 +3640,10 @@ the message turn.
   Optional. End offset in time of the word relative to the start of the audio.
 
   {% /details %}
+
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
 
   {% /details %}
 

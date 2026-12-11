@@ -475,6 +475,7 @@ guide](/docs/logs-datasets) for more.
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
+| Gemini Transcribe 1 | Model | `gemini-transcribe-1` |
 | Gemma 4 31B IT | Model | `gemma-4-31b-it` |
 | Gemma 4 26B MoE IT | Model | `gemma-4-26b-a4b-it` |
 | Lyria 3.5 | Model | `lyria-3.5` |

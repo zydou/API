@@ -209,7 +209,7 @@ For scoring, media generation, real-time audio, embeddings, or robotics, use a p
 | Real-time voice and video agents | [`gemini-4-live`](/docs/live-api) |
 | Real-time speech-to-speech translation | [`gemini-4-live-translate`](/docs/live-api/live-translate) |
 | Text-to-speech | [`gemini-3.8-flash-tts`](/docs/speech-generation) |
-| Speech-to-text | [`gemini-3.5-transcribe`](/docs/transcribe) |
+| Speech-to-text | [`gemini-transcribe-1`](/docs/transcribe), [`gemini-transcribe-live-1`](/docs/live-api/live-transcribe) |
 | Multimodal embeddings | [`gemini-embedding-2`](/docs/embeddings) |
 | Music generation | [`lyria-3.5`](/docs/music-generation) |
 | Robotics | [`gemini-robotics-er-2-preview`](/docs/robotics-overview) |
@@ -229,6 +229,7 @@ Use these targets when upgrading from deprecated or earlier Gemini models. Check
 | `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` | [Migrate to Gemini 3.5 Flash-Lite](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-5-flash-lite) |
 | `gemini-2.5-pro` | `gemini-4-hydrogen` (or `gemini-4-carbon` for your hardest problems) | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-4-hydrogen#migrate-from-gemini-3-8-flash) |
 | `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-4-hydrogen` or `gemini-3.5-flash-lite` | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-4-hydrogen#migrate-from-gemini-3-8-flash) |
+| `gemini-3.5-transcribe`, `gemini-3.5-transcribe-live` | `gemini-transcribe-1` or `gemini-transcribe-live-1` | [Gemini Transcribe 1](/docs/models/gemini-transcribe-1#migrating), [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1#migrating) |
 
 ## What's next  {% id="whats-next" %}
 
