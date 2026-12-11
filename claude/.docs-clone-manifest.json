@@ -1,2015 +1,2015 @@
 {
   "version": 1,
-  "fetched": "2026-12-10T16:09:07+00:00",
+  "fetched": "2026-12-11T17:21:20+00:00",
   "site": "https://code.claude.com",
   "entries": {
-    "docs/en/advisor": {
-      "url": "https://code.claude.com/docs/en/advisor.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:05 GMT",
-      "size": 17787,
-      "sha256": "f9a472827f8e576ff18f1b6106ab55a10b5bad8d82d5f5c9500856a6417ed9ae",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
     "docs/en/accessibility": {
       "url": "https://code.claude.com/docs/en/accessibility.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:04 GMT",
-      "size": 13555,
-      "sha256": "acade0d590b49968495e1b13e0e4e4a9724e5ec61774be0d3faf80f8736de395",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:16 GMT",
+      "size": 13935,
+      "sha256": "a4605caaaa85e969b26abfc74b2bb1b010d0a953e7929bd46415b87106335a7d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/admin-setup": {
-      "url": "https://code.claude.com/docs/en/admin-setup.md",
+    "docs/en/advisor": {
+      "url": "https://code.claude.com/docs/en/advisor.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:59 GMT",
-      "size": 34238,
-      "sha256": "655f4c7a7304b5253e2669c500aa347368c7e91fb31d6fd0fcfdc62673d0cb7f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agents": {
-      "url": "https://code.claude.com/docs/en/agents.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:05 GMT",
-      "size": 9359,
-      "sha256": "9a1af6d1ee11f44d720777c195d176ccc4310f78e23cc9adae6c84190ce65fad",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/analytics": {
-      "url": "https://code.claude.com/docs/en/analytics.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:06 GMT",
-      "size": 11486,
-      "sha256": "db0a432e95d3e7619dc461f3c4f6392d6e2ccfdc2777565d09c438da1a99e707",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:16 GMT",
+      "size": 18167,
+      "sha256": "f459269c60e924ddc95eadfcbbf28540571aad8391c3f545fc52539afcc4adc7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/agent-teams": {
       "url": "https://code.claude.com/docs/en/agent-teams.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:05 GMT",
-      "size": 44982,
-      "sha256": "a9aa9d96de2f0ee3eb38e107c45ffab0de9f50e7247be41809e91b899aff5e86",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 15:56:24 GMT",
+      "size": 45362,
+      "sha256": "52ce0ae24bf9ea9a70f15c06d519832c77ce685660329d41332f243a82fea785",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/amazon-bedrock": {
-      "url": "https://code.claude.com/docs/en/amazon-bedrock.md",
+    "docs/en/agents": {
+      "url": "https://code.claude.com/docs/en/agents.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:05 GMT",
-      "size": 49371,
-      "sha256": "5b7f9c7b60bd1b9a4e38f483d0f7a33debf4ab27e93d9f2dcf2a694e809ce5d7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 9739,
+      "sha256": "90daa13b09c801068cf5cb9de712a4b09e1dbb19fd7f8a7c4f623a6053c302d4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/analytics": {
+      "url": "https://code.claude.com/docs/en/analytics.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:20 GMT",
+      "size": 11872,
+      "sha256": "6df631d7b011adb3ddc1ff4a8e323e02331552052a6bae3639412315a0613939",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/admin-setup": {
+      "url": "https://code.claude.com/docs/en/admin-setup.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:25 GMT",
+      "size": 34707,
+      "sha256": "b45f37ce3daa01b1ce8d9dd846bf17e5753277e62d739ab5f0fb4f3312170630",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/agent-view": {
       "url": "https://code.claude.com/docs/en/agent-view.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:58 GMT",
-      "size": 141875,
-      "sha256": "1c13c019f7235131fa7cdec8611b677de2dfd65e840f478af9f10d317ed8618e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 15:56:09 GMT",
+      "size": 142211,
+      "sha256": "86bfe051e60564a45895d3d5c424e2cb16bdb3318a0f9e502191bd90ed3f9cf0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/amazon-bedrock": {
+      "url": "https://code.claude.com/docs/en/amazon-bedrock.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 49751,
+      "sha256": "7ab224f2a3990d3c1eeb6818c66cb6fd7304bbdd5752e77730b5feb9a9dea971",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/approvals": {
       "url": "https://code.claude.com/docs/en/approvals.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:06 GMT",
-      "size": 9405,
-      "sha256": "61dea1681f16e5cc249bb35976d3173047e414665372fedbf26f690d68daba3a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 9912,
+      "sha256": "6106875567cd6e44b4af9217792fce153edca0b459d4e57c5f42dc4425125909",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/approvals-classifiers": {
       "url": "https://code.claude.com/docs/en/approvals-classifiers.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:08 GMT",
-      "size": 22244,
-      "sha256": "4a9e14bed14b56ff030b21cc740dfa49690849b484d456819f89f8c197ceac22",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/approvals-github-rules": {
-      "url": "https://code.claude.com/docs/en/approvals-github-rules.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:07 GMT",
-      "size": 10493,
-      "sha256": "157b125d857c5354371820d14cf12e8ad5fa6ef750467e93ec9c8c4f2a60ea7b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/approvals-pull-requests": {
-      "url": "https://code.claude.com/docs/en/approvals-pull-requests.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:07 GMT",
-      "size": 13361,
-      "sha256": "c283da0a151d6ebad42a68ffaca4f05515e90a38f824adc32bcc099380ed4364",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/approvals-troubleshooting": {
-      "url": "https://code.claude.com/docs/en/approvals-troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:08 GMT",
-      "size": 9478,
-      "sha256": "c5db60cf81cc4633e9b16175e1e5c40280e11d225139edbaffaef98838b0a6af",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/approvals-setup": {
-      "url": "https://code.claude.com/docs/en/approvals-setup.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:07 GMT",
-      "size": 16363,
-      "sha256": "0b6795324c7a2031d33303dc349f93c2daff8e9f729578b9b1a98774b426c96f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/auto-mode-config": {
-      "url": "https://code.claude.com/docs/en/auto-mode-config.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:09 GMT",
-      "size": 34863,
-      "sha256": "8267dd820f2614775ed50944452d8a3044939750cc97962ccbfe3e7f9417cf7b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/artifacts": {
-      "url": "https://code.claude.com/docs/en/artifacts.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:08 GMT",
-      "size": 46785,
-      "sha256": "d1c552c67b78d16478e839415c3681b0e5d0806f941b2e562360ec25c725a0a3",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/authentication": {
-      "url": "https://code.claude.com/docs/en/authentication.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:08 GMT",
-      "size": 37985,
-      "sha256": "d4126e07614ff05d318816164793501af2f6d0d07344b1dbef2e7d4d59f9bdb7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/auto-mode-classifier-billing": {
-      "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:09 GMT",
-      "size": 7897,
-      "sha256": "f781619a171e50fe7d13d92cb1235ced152cc378098bf61053e48ad875807fc3",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/best-practices": {
-      "url": "https://code.claude.com/docs/en/best-practices.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:09 GMT",
-      "size": 52779,
-      "sha256": "b65c6f05f7a6d39108d17fd848b2c75c99823b9f2dc4e93e514c8837d25a0c96",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/champion-kit": {
-      "url": "https://code.claude.com/docs/en/champion-kit.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:10 GMT",
-      "size": 16482,
-      "sha256": "8de3a0d73bd100ff945a85f1d6d7d485ba6a910fba2a2f5950f57e1de133eeb9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/channels": {
-      "url": "https://code.claude.com/docs/en/channels.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:09 GMT",
-      "size": 23351,
-      "sha256": "27c5f1167420ec4f235989290ae5bf13f8c53f29c648aba3b171b7e2dba20436",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-apps-gateway-config": {
-      "url": "https://code.claude.com/docs/en/claude-apps-gateway-config.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:11 GMT",
-      "size": 162107,
-      "sha256": "ac3ffa4c181da985f1fd72a2360c905562539a5b6ec964bce6bf64101622843b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-apps-gateway-on-aws": {
-      "url": "https://code.claude.com/docs/en/claude-apps-gateway-on-aws.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:12 GMT",
-      "size": 52010,
-      "sha256": "74b83ef155db03ce9d835f84acb3f6cb09ca391d11e9e5ff344ff467857e1664",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-apps-gateway-spend-limits": {
-      "url": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:20 GMT",
-      "size": 17483,
-      "sha256": "c6068636762a19e472d58ff1325b08700218854b353ddedf2e125838b67615ee",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/changelog": {
-      "url": "https://code.claude.com/docs/en/changelog.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:09 GMT",
-      "size": 1621151,
-      "sha256": "83f18954908ec57860b2c29c48c15bf792604c14d8a363e91e406b226f717926",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-code-on-the-web": {
-      "url": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:12 GMT",
-      "size": 50214,
-      "sha256": "14adc1623bf29f3ef8659ab63f356f176b2f0dedf2e4cba0c1155dbfec475747",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-directory": {
-      "url": "https://code.claude.com/docs/en/claude-directory.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:13 GMT",
-      "size": 46465,
-      "sha256": "2c6065c4babc0184b07c7ca1f86db344f998f1ba24235cec8e079effd7e9d9ae",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-models-on-google-cloud-anthropic-managed": {
-      "url": "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:13 GMT",
-      "size": 11431,
-      "sha256": "93d2f97537090dd788a4367d30787605dce0259560516e835b7354492435308c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-security": {
-      "url": "https://code.claude.com/docs/en/claude-security.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:14 GMT",
-      "size": 30069,
-      "sha256": "cc76c915edec0775b9489438a630b24b927282db2afcf1f5354e39cff56e56ab",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-projects": {
-      "url": "https://code.claude.com/docs/en/claude-projects.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:12 GMT",
-      "size": 69098,
-      "sha256": "1a54ea1bb5542dbda62fbfe4c4a1c19f8d4de00221c6286e97f0467debe3fc24",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-platform-on-aws": {
-      "url": "https://code.claude.com/docs/en/claude-platform-on-aws.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:13 GMT",
-      "size": 12322,
-      "sha256": "09d97383f9105bd27df852dfbae412b21c657171449f186c47a12403c2441e9d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-ship": {
-      "url": "https://code.claude.com/docs/en/claude-ship.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:14 GMT",
-      "size": 7928,
-      "sha256": "b6a165db0f4a53d3f3e2ab64dec3eeb8663a053a5f2214f2b7549e8a0d5c76a0",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/cli-reference": {
-      "url": "https://code.claude.com/docs/en/cli-reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:16 GMT",
-      "size": 53015,
-      "sha256": "500e4512f1a650b1a16b623ab346f6d9ddd0de801a317039124ea3cb1441084e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/cloud-environments": {
-      "url": "https://code.claude.com/docs/en/cloud-environments.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:15 GMT",
-      "size": 66427,
-      "sha256": "f1f9590f07633a507f4e58a49fdfdacd84670e6e564544e902fbe47fc6ad94c5",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review-costs": {
-      "url": "https://code.claude.com/docs/en/code-review-costs.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:15 GMT",
-      "size": 6887,
-      "sha256": "3f68461ca312bba1497e1e20780e5f8947bf30009b7d0f096dadd61ce08e6d07",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review": {
-      "url": "https://code.claude.com/docs/en/code-review.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:15 GMT",
-      "size": 10636,
-      "sha256": "cc2a094a01a5779e46b17509c65080e87247f61ed9ab571829f48c85323aa551",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review-customize": {
-      "url": "https://code.claude.com/docs/en/code-review-customize.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:14 GMT",
-      "size": 17596,
-      "sha256": "e1e3adb75d52125bdf8594b35f7c4ff7a4296ba86477bd5ee6dd866632d57d64",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-mode": {
-      "url": "https://code.claude.com/docs/en/code-mode.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:16 GMT",
-      "size": 36564,
-      "sha256": "6dea4556f6c92996a4aab9edc407e8b558989a06f2976f832c46202f500ff14f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review-local": {
-      "url": "https://code.claude.com/docs/en/code-review-local.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:15 GMT",
-      "size": 14615,
-      "sha256": "7374024f82d7d4687266f6a54bf555c4d99c00713ea1c382cfa7b31b574e31b9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review-pull-requests": {
-      "url": "https://code.claude.com/docs/en/code-review-pull-requests.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:16 GMT",
-      "size": 15771,
-      "sha256": "e5844df948731d809cbd86bd6ded685cce2ba5664a71a846bac7c59642f5d68b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review-setup": {
-      "url": "https://code.claude.com/docs/en/code-review-setup.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:23 GMT",
-      "size": 16493,
-      "sha256": "2930715410d0bf2847ab06f0119ed51d809121c4b29ab797b4fc726f651f2060",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/communications-kit": {
-      "url": "https://code.claude.com/docs/en/communications-kit.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:16 GMT",
-      "size": 21589,
-      "sha256": "1febfbf16539ea9cf1a2f3d31da0d52ec8459a195d425ee09b74e168115be910",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/code-review-troubleshooting": {
-      "url": "https://code.claude.com/docs/en/code-review-troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:17 GMT",
-      "size": 11952,
-      "sha256": "694064133efd01824d7c12e4f4b1f226e08e41047a0cd0100c54beaba58af921",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/common-workflows": {
-      "url": "https://code.claude.com/docs/en/common-workflows.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:17 GMT",
-      "size": 18164,
-      "sha256": "d13ca382c20de13bee78e6309040804c7efe21076075ab750711c6b1417e1c52",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/commands": {
-      "url": "https://code.claude.com/docs/en/commands.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:17 GMT",
-      "size": 59998,
-      "sha256": "2c474cb3acc67cb415107562cbaf9f468bd7b4b85e5ead21fd54bba6edd56336",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/channels-reference": {
-      "url": "https://code.claude.com/docs/en/channels-reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:11 GMT",
-      "size": 47402,
-      "sha256": "b713bccdab35a431f8ee36e9bafd87938792cf7b5b670fd0b12b1e2cf6c11c10",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/computer-use": {
-      "url": "https://code.claude.com/docs/en/computer-use.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:30 GMT",
-      "size": 12916,
-      "sha256": "02dbb4dacfce8bd77763490caf6458ad0fda374e253c0edbf7cf8b937e714320",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/context-window": {
-      "url": "https://code.claude.com/docs/en/context-window.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:17 GMT",
-      "size": 11363,
-      "sha256": "b7c84c237a89df765da72bf667368534aa26fd21f5c2e9bba41962fa6471d417",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/corporate-launcher": {
-      "url": "https://code.claude.com/docs/en/corporate-launcher.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:18 GMT",
-      "size": 15401,
-      "sha256": "bb8d1a8d8d9056a04a34ea228cba21dd3cf8d2d3b00dff5947d74f274cf9ea0f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/costs": {
-      "url": "https://code.claude.com/docs/en/costs.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:18 GMT",
-      "size": 47415,
-      "sha256": "03f59bf7bbc0bbf0845c33b1d66baf002b0e68d92a8cbb2c5eb7dfb45fee003f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/cross-session-messaging": {
-      "url": "https://code.claude.com/docs/en/cross-session-messaging.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:18 GMT",
-      "size": 37108,
-      "sha256": "9933f7998850568aeee04380a2b4479060c5b6d2368e3f0b1683057e7f4224cb",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/data-usage": {
-      "url": "https://code.claude.com/docs/en/data-usage.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:21 GMT",
-      "size": 18838,
-      "sha256": "8853a1986ffd64711ec5c3cc24d96b8b63cbe5f20c6b5ddfd5644669aa2f59bf",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/deep-links": {
-      "url": "https://code.claude.com/docs/en/deep-links.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:19 GMT",
-      "size": 14224,
-      "sha256": "7935e65d70a2a7168c68575a430630b807a2627222dc288b735af615af72aa3d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/desktop": {
-      "url": "https://code.claude.com/docs/en/desktop.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:19 GMT",
-      "size": 276540,
-      "sha256": "768dd0d6f3ae9488c406771afcc4a2f09c0ed1736c77df1129ec556313f85dcd",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/desktop-ios-simulator": {
-      "url": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:30 GMT",
-      "size": 15918,
-      "sha256": "d16db26ea6e27ea1fb93d137f2e7678c4309ba770099c6a7d8a6ebc3069ba618",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/desktop-quickstart": {
-      "url": "https://code.claude.com/docs/en/desktop-quickstart.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:20 GMT",
-      "size": 11875,
-      "sha256": "899368d31a736073398f88c7544133c15293a91bc82446e9a0a11e755d73825e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/desktop-scheduled-tasks": {
-      "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:20 GMT",
-      "size": 16858,
-      "sha256": "574ba3e6eccff3ee0531822e151ef0af3e8d88f4530f8852f6bb17d68b5ba086",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/desktop-wsl": {
-      "url": "https://code.claude.com/docs/en/desktop-wsl.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:19 GMT",
-      "size": 4559,
-      "sha256": "efa04a4e102c09f869992edda1df44811e0f67a190cfdc6019d62bd31045bd81",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/devcontainer": {
-      "url": "https://code.claude.com/docs/en/devcontainer.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:21 GMT",
-      "size": 18529,
-      "sha256": "bf6a1f6dd2786d04c9179c645a6611e4ef53f8cdf4e07061846e35078dbc53af",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/desktop-linux": {
-      "url": "https://code.claude.com/docs/en/desktop-linux.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:19 GMT",
-      "size": 12610,
-      "sha256": "cf9cf84192ba6667f035d0baba6612e030dbfc5df9e847d4c6874e6b0300e8ae",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/env-vars": {
-      "url": "https://code.claude.com/docs/en/env-vars.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:21 GMT",
-      "size": 196463,
-      "sha256": "b6354cb905ed9f710153aca17975cb3a2b2a58efeeebae5444893517fde8ca6b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/feature-availability": {
-      "url": "https://code.claude.com/docs/en/feature-availability.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:34 GMT",
-      "size": 29817,
-      "sha256": "a2f83d669ef7adbbdca91969955979f73d0b15f7ff4208edb066384bd50f14c4",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/errors": {
-      "url": "https://code.claude.com/docs/en/errors.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:21 GMT",
-      "size": 665937,
-      "sha256": "6f2d338c8cbe48b942ebe2d81bd33480ffdb356d01a6f0e490d2fea99cf72bbf",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/fullscreen": {
-      "url": "https://code.claude.com/docs/en/fullscreen.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:22 GMT",
-      "size": 30683,
-      "sha256": "b1b77ad4a1ef82781aca2ee96d3fff165c7efbb74df1d17d4c46df27d6f8419d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/features-overview": {
-      "url": "https://code.claude.com/docs/en/features-overview.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:21 GMT",
-      "size": 29635,
-      "sha256": "16ce5910e73be49a9846bcf91991de08a1da23090c631db6f1ede6eba48fd9f4",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/gateways": {
-      "url": "https://code.claude.com/docs/en/gateways.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:22 GMT",
-      "size": 9519,
-      "sha256": "e43db69c4b2a776380ef19c83378a145c85cbf295827387fadfdba09fa5ed130",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/github-actions": {
-      "url": "https://code.claude.com/docs/en/github-actions.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:24 GMT",
-      "size": 30269,
-      "sha256": "becd68f0328c253ec67bb31e1d56c0d001b29844159de218b8a7bd52cacb4514",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/github-actions-cloud-providers": {
-      "url": "https://code.claude.com/docs/en/github-actions-cloud-providers.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:47 GMT",
-      "size": 17450,
-      "sha256": "d16a2f3e470216502b254e47b9cc6b9858eadc53f97563ee347da699d017d25a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/github-enterprise-server": {
-      "url": "https://code.claude.com/docs/en/github-enterprise-server.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:24 GMT",
-      "size": 21937,
-      "sha256": "25a9785c22e95455cb752f0be7a0b885727843f3b41df0fc1fbf49826e348420",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/glossary": {
-      "url": "https://code.claude.com/docs/en/glossary.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:25 GMT",
-      "size": 29840,
-      "sha256": "f1d9df80debc1d5dc52a7dfa1c25747ae44120edb79d1e0cb8a1beeffbdd8b9b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/goal": {
-      "url": "https://code.claude.com/docs/en/goal.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:23 GMT",
-      "size": 15551,
-      "sha256": "754b2254943b367a336805638cb3ae5381d087542528e0b58b09d7bf181d08ad",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/google-vertex-ai": {
-      "url": "https://code.claude.com/docs/en/google-vertex-ai.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:25 GMT",
-      "size": 24199,
-      "sha256": "d434cef6927fec6142a329545b79de250d65d9e0077e46aa0bf399338ec7e163",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/hipaa-setup": {
-      "url": "https://code.claude.com/docs/en/hipaa-setup.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:26 GMT",
-      "size": 23098,
-      "sha256": "62bbeb1328e60c61dd28dc28d81900c8d59583ff7f1606d585173fcef5ca42b0",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/headless": {
-      "url": "https://code.claude.com/docs/en/headless.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:34 GMT",
-      "size": 41086,
-      "sha256": "5266276b44b2c3e81754534b0a37243938c821002069f4d583589fcd3a10a506",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/hooks-guide": {
-      "url": "https://code.claude.com/docs/en/hooks-guide.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:27 GMT",
-      "size": 67688,
-      "sha256": "d95afdeb2215086749560b909fe1edf146944ceff5da44633ee81bcdccc573b4",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/hooks": {
-      "url": "https://code.claude.com/docs/en/hooks.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:25 GMT",
-      "size": 305045,
-      "sha256": "f9a03d5c8704ff3ed21dff2170ded3518ae59901fcfcfd306ae43dc4a1b6fac8",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/how-claude-code-works": {
-      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:26 GMT",
-      "size": 19705,
-      "sha256": "d49f8bfde2753709d3ea5aa2f40f20431b496752d989a3822135b6e191ad52ee",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/interactive-mode": {
-      "url": "https://code.claude.com/docs/en/interactive-mode.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:26 GMT",
-      "size": 79128,
-      "sha256": "fa9132775c12d0954758356c1d5da6ce699eb8f3bc7839a827bc69af360b7703",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/keybindings": {
-      "url": "https://code.claude.com/docs/en/keybindings.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:25 GMT",
-      "size": 40928,
-      "sha256": "02f3d1ae9b2209505a54b3a2994348eb3aa0938aca70933f8cc507c4acfb7e2b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/large-codebases": {
-      "url": "https://code.claude.com/docs/en/large-codebases.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:27 GMT",
-      "size": 35499,
-      "sha256": "25ce393ba851cfc6da2eb05804fec4edabaffa6747848f803abf44d22ac1163f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/legal-and-compliance": {
-      "url": "https://code.claude.com/docs/en/legal-and-compliance.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:28 GMT",
-      "size": 7142,
-      "sha256": "1a7c59468a71304f19e6ce74c8d23b7d71382b81daa5d1c7afe524cc644d6e16",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/llm-gateway-rollout": {
-      "url": "https://code.claude.com/docs/en/llm-gateway-rollout.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:24 GMT",
-      "size": 30445,
-      "sha256": "c1a11971392682cb7a94ac4160b450100ad2b483ff354cee8ba28c6c84444d36",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/managed-settings": {
-      "url": "https://code.claude.com/docs/en/managed-settings.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:29 GMT",
-      "size": 69100,
-      "sha256": "99217cecd86ce9886a98e05c330181026d436858c696a9be39b4a14f8de3e078",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/managed-mcp": {
-      "url": "https://code.claude.com/docs/en/managed-mcp.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:04 GMT",
-      "size": 48818,
-      "sha256": "09ea029b2a4dfb11860d0b18800f6a4762721a47d9c2f1e248e175c64ea0d356",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/mcp": {
-      "url": "https://code.claude.com/docs/en/mcp.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:28 GMT",
-      "size": 189582,
-      "sha256": "4ac050d40510b1980401379101e9766493615596f4ff973f83405c1c7cef197b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/mcp-quickstart": {
-      "url": "https://code.claude.com/docs/en/mcp-quickstart.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:29 GMT",
-      "size": 25719,
-      "sha256": "0a3ffc60b10adc9e73f7447fbb4094b216d799b04559a744f1c219ef3308b66a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/memory": {
-      "url": "https://code.claude.com/docs/en/memory.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:28 GMT",
-      "size": 55868,
-      "sha256": "1904f68379976bcaa266b80ea25230b38fa46db1477026081c6792ac6faa628e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/microsoft-foundry": {
-      "url": "https://code.claude.com/docs/en/microsoft-foundry.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:50 GMT",
-      "size": 11298,
-      "sha256": "39909e00e247c30bedefb16ea1e8863387120e6ea9bfbc35293efb082d490a3a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/mobile": {
-      "url": "https://code.claude.com/docs/en/mobile.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:29 GMT",
-      "size": 10983,
-      "sha256": "aea9519ae4218cc1b527d3dbd3965fbcebde7575e91b24666441cb819774ae06",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/output-styles": {
-      "url": "https://code.claude.com/docs/en/output-styles.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:30 GMT",
-      "size": 16967,
-      "sha256": "15518795e8b844cc8cfdc5af3958c598ad1d0a2195691d8e1394187b5f82183c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/network-config": {
-      "url": "https://code.claude.com/docs/en/network-config.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:31 GMT",
-      "size": 37653,
-      "sha256": "843bf7d6506bd345e70b8fffee2bbc2ad296836ac42dccbdd57da7f23d160252",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/model-config": {
-      "url": "https://code.claude.com/docs/en/model-config.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:30 GMT",
-      "size": 144798,
-      "sha256": "c29e70fc5b62e24e4951ddd2f76632b7680c10881614104c74d75b7a2dae9a2f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/overview": {
-      "url": "https://code.claude.com/docs/en/overview.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:49 GMT",
-      "size": 17607,
-      "sha256": "1d29d549acd4d8bc5eb6523f96a61866e55b0c01609178fcd49b725d5eaa6788",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/permissions": {
-      "url": "https://code.claude.com/docs/en/permissions.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:30 GMT",
-      "size": 94267,
-      "sha256": "971b73ebb566c8c59a9f322f3def9887f093bc41fffabe8be51b2bc2b2428a51",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/permission-modes": {
-      "url": "https://code.claude.com/docs/en/permission-modes.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:30 GMT",
-      "size": 122618,
-      "sha256": "24503d2136f97e7f0c651b46ace6daea1fa905618b80ea4eced225de3d0f653f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/platforms": {
-      "url": "https://code.claude.com/docs/en/platforms.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:17 GMT",
-      "size": 9167,
-      "sha256": "41af8bffd07355a50c6bc224d50fa4d5bedbcebee5d95d877f2d216be0d63314",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugin-evals": {
-      "url": "https://code.claude.com/docs/en/plugin-evals.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:41 GMT",
-      "size": 66547,
-      "sha256": "72b135bf1d33f4f2a18b3720348c1027692e6a9e8cb610ef1fb689a3b1583a6a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/pr-steward-pull-requests": {
-      "url": "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:40 GMT",
-      "size": 15589,
-      "sha256": "b402abde9465e44b52a940b6affcfbc732625acb057f7b085aa5bfc3fe292c4c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/pr-steward": {
-      "url": "https://code.claude.com/docs/en/pr-steward.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:39 GMT",
-      "size": 6686,
-      "sha256": "710a7a29fa1496cf717b2c2a6ec8da1e9468b6fe93bc8b52f5ad4a7ae0783474",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/pr-steward-setup": {
-      "url": "https://code.claude.com/docs/en/pr-steward-setup.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:40 GMT",
-      "size": 16957,
-      "sha256": "617712ee48b0ccded91596e77009e57844f39d00710036bca89231245117650f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/pr-steward-security": {
-      "url": "https://code.claude.com/docs/en/pr-steward-security.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:40 GMT",
-      "size": 5749,
-      "sha256": "1fab6f2fbcdb1c4852b814e1b2048e7ce7f9ea41b671f049bf7716a7b48f008c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/pr-steward-troubleshooting": {
-      "url": "https://code.claude.com/docs/en/pr-steward-troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:41 GMT",
-      "size": 10905,
-      "sha256": "83d480e5b3a1df204cd0542fca6f04b3e44ef41907e544242bc1906ae661c771",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/prompt-caching": {
-      "url": "https://code.claude.com/docs/en/prompt-caching.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:41 GMT",
-      "size": 44240,
-      "sha256": "05faebb066285d571c14baf94b578cf499eb92303baf53fac89ebfe37a409716",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/prompt-library": {
-      "url": "https://code.claude.com/docs/en/prompt-library.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:42 GMT",
-      "size": 14163,
-      "sha256": "bcdb764f2cbaddd0f800e5a06e30027326d03726708e7f54caea9d511a71df3a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/sandbox-environments": {
-      "url": "https://code.claude.com/docs/en/sandbox-environments.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:19 GMT",
-      "size": 18776,
-      "sha256": "fecc6b73af5b63c2ac1de2b3959b4b2cf01b912adf938096deed4311f10d4579",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/sandboxing": {
-      "url": "https://code.claude.com/docs/en/sandboxing.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:42 GMT",
-      "size": 124148,
-      "sha256": "dfbcee8911a33f4e1dcfd316d439ee2d43597f6313f7af0f05612541c73548e7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/scheduled-tasks": {
-      "url": "https://code.claude.com/docs/en/scheduled-tasks.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:42 GMT",
-      "size": 20233,
-      "sha256": "d78450ac2ca6c93022f539288d6ded9bc90f412a91400d35fee951b0a88a3249",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:43 GMT",
-      "size": 21742,
-      "sha256": "33bed9e7f6541408584e9a6bd8ebb42bc4e3fb05d7131bfce8105e0980ff9ef9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/security-guidance": {
-      "url": "https://code.claude.com/docs/en/security-guidance.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:43 GMT",
-      "size": 19626,
-      "sha256": "6ff8dc81a2f5bb3f0668457bad61994f4eb33d5499a70f2b2d1ca405ea0d30b7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments-configuration": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments-configuration.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:44 GMT",
-      "size": 107569,
-      "sha256": "9fe37ea2328007ac53a263a8d47a35fa967950a452f38dddac776b07b8fa3ce5",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments-identity": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments-identity.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:43 GMT",
-      "size": 18752,
-      "sha256": "cdc61ddd74e52d57db4485537975dbcd8ad08dc6efbd981680b2bdbe110022df",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments-quickstart": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments-quickstart.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:44 GMT",
-      "size": 16918,
-      "sha256": "91f9ade3421b25722758c98bcb07bca55334f3e8c936d85bca0c7d91ea22a1de",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments-deploy": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments-deploy.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:20 GMT",
-      "size": 134625,
-      "sha256": "cecdfa80a9c3d013eb9c9ff05cb25ca46e0b266bd71d7e854cd9c9cc67f6efaa",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments-testing": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments-testing.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:44 GMT",
-      "size": 16440,
-      "sha256": "b3c6e8a5d7872e279c8228218555bd8ec42232c995093c21a513796cc9a0d8d7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/sessions": {
-      "url": "https://code.claude.com/docs/en/sessions.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:44 GMT",
-      "size": 33608,
-      "sha256": "f9ea81e3fa17b0744e137ad823c2d0f19d304d969e42a8df64791da5bb747077",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/settings": {
-      "url": "https://code.claude.com/docs/en/settings.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:45 GMT",
-      "size": 45849,
-      "sha256": "24a7bd558e58b36053e0a5eda733bd439513848f56cbc8c7d4af915b0df5e160",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/server-managed-settings": {
-      "url": "https://code.claude.com/docs/en/server-managed-settings.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:45 GMT",
-      "size": 59449,
-      "sha256": "e5462291c3c75e88420e347502cdee7fe58928a868026f254f04cb475033bb26",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/settings-example": {
-      "url": "https://code.claude.com/docs/en/settings-example.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:22 GMT",
-      "size": 15358,
-      "sha256": "779d963aa24c4fd060012e9c0c6107e1ddb7f6ce76067ce208c2c529403af247",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/setup": {
-      "url": "https://code.claude.com/docs/en/setup.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:18 GMT",
-      "size": 35775,
-      "sha256": "c6fb67029d8a6c0c2e8b92a5e9dfd945a0a75058b4aee55a7da4ccef824848a3",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/ship-command": {
-      "url": "https://code.claude.com/docs/en/ship-command.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:46 GMT",
-      "size": 27386,
-      "sha256": "77257535992c555ea26555b0092543a420e3522709a285f864c0ae8307692ca6",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/settings-reference": {
-      "url": "https://code.claude.com/docs/en/settings-reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:45 GMT",
-      "size": 484576,
-      "sha256": "888da67cbc29fa093055656eec66320cb3cc982809dda0d5707609889b33609a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/ship-command-troubleshooting": {
-      "url": "https://code.claude.com/docs/en/ship-command-troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:40 GMT",
-      "size": 30543,
-      "sha256": "06cb0b00f5749df72b024aefe8f7ecac3f4506a30e374a9d52ab233cbd0f7caa",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/statusline": {
-      "url": "https://code.claude.com/docs/en/statusline.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:48 GMT",
-      "size": 62774,
-      "sha256": "644a3d97e576706a8c78b999fb258b5fcb68fd971fae790fe13351a3c061f464",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/sub-agents": {
-      "url": "https://code.claude.com/docs/en/sub-agents.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:47 GMT",
-      "size": 113781,
-      "sha256": "bc18f2f53ed18aada219af07974a68e9daf4de20a076b2d2a2ebf4bffe0d93b8",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/skills": {
-      "url": "https://code.claude.com/docs/en/skills.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:48 GMT",
-      "size": 112563,
-      "sha256": "330522635026e0a67a55f2fdcfdd3b4bf5dfef2d78a333913da62492d3ccacbf",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/third-party-integrations": {
-      "url": "https://code.claude.com/docs/en/third-party-integrations.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:31 GMT",
-      "size": 12414,
-      "sha256": "a3b23a32d17b8a8eb9d852dbccae06560c65013c8a7592a6bd3d6b8aa3c7dbac",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/tools-reference": {
-      "url": "https://code.claude.com/docs/en/tools-reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:47 GMT",
-      "size": 99552,
-      "sha256": "94abf9b387f8caf2b95df4ddf4e1879908ea36b42f77c573803ffc4e92ad470b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/troubleshoot-install": {
-      "url": "https://code.claude.com/docs/en/troubleshoot-install.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:28 GMT",
-      "size": 83890,
-      "sha256": "29864717cc47535f5295ef579a888facbdb3db33f1b2bce841235535733a1e2f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/troubleshooting": {
-      "url": "https://code.claude.com/docs/en/troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:47 GMT",
-      "size": 16618,
-      "sha256": "65aa9c8f6946cbf225ea46eff8894a3ee15c2da8e44401a9101aed5ad7ede428",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/ultrareview": {
-      "url": "https://code.claude.com/docs/en/ultrareview.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:48 GMT",
-      "size": 20154,
-      "sha256": "9f64dcb6aecb2a165726c54dd0c5072b48b123e83880feb59bdd9d48989f3b52",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/vs-code": {
-      "url": "https://code.claude.com/docs/en/vs-code.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:48 GMT",
-      "size": 24236,
-      "sha256": "afa06ceb7cb4b27c1dae1b6951b58432c1244355b8645b7f94e143403eb2d0d2",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/voice-dictation": {
-      "url": "https://code.claude.com/docs/en/voice-dictation.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:47 GMT",
-      "size": 22539,
-      "sha256": "064781744719c20086369890d6a047f3906a9e3bdbec01f6573f817a0438f3c9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/vs-code-settings": {
-      "url": "https://code.claude.com/docs/en/vs-code-settings.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:26 GMT",
-      "size": 33080,
-      "sha256": "ccb5ae139b4c887f70c1dbd164736c2b30c1f08edc317aca17be79b52bcc84c1",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/vs-code-guide": {
-      "url": "https://code.claude.com/docs/en/vs-code-guide.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:49 GMT",
-      "size": 28319,
-      "sha256": "24258f83307bf2237bb73bb5e069a8473c95d5efd80e2ccdd74b26332de1833b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/vs-code-troubleshooting": {
-      "url": "https://code.claude.com/docs/en/vs-code-troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:40 GMT",
-      "size": 22811,
-      "sha256": "ae7ec7d8edcb61709414f8fb6faa233a02e0ea1aa765f7f0cf1c632c893bea73",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/web-quickstart": {
-      "url": "https://code.claude.com/docs/en/web-quickstart.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:49 GMT",
-      "size": 26227,
-      "sha256": "57fafa36024e2b2339b8c427994be40fb234760a1bf63fa561ca91fcb999f944",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/workflows": {
-      "url": "https://code.claude.com/docs/en/workflows.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:48 GMT",
-      "size": 45838,
-      "sha256": "491c5045ceb5eaa965fc893f26e5a5a1b3a78c5da58b457b1c0bf75bec5d31c9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/worktrees": {
-      "url": "https://code.claude.com/docs/en/worktrees.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:49 GMT",
-      "size": 46361,
-      "sha256": "8529a45145026de8f2e0812ed855bd0d94cc2199d02556693119b5a3dc3e6516",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 22624,
+      "sha256": "993009825f5a3941b45cee3fd10c2bd464a98d52c4e4aa3317bbde029b11a703",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/approvals-policy": {
       "url": "https://code.claude.com/docs/en/approvals-policy.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:10 GMT",
-      "size": 32791,
-      "sha256": "5436a05d76d0280c4fe8c5d9013c5ac974db52f7a3c0f30a1d0c41eea3f09e9c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 40619,
+      "sha256": "cec9e7d4dfb4532f938ff5db06a40e67ae7769074eb5d7e2928f804a33c4bff1",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/zero-data-retention": {
-      "url": "https://code.claude.com/docs/en/zero-data-retention.md",
+    "docs/en/approvals-pull-requests": {
+      "url": "https://code.claude.com/docs/en/approvals-pull-requests.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:06 GMT",
-      "size": 9367,
-      "sha256": "bcf625ad2e9383b2c600306ca659d53615cc51b5bf50b4f260cd4a9c52f2bb8d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 13626,
+      "sha256": "e3078d86235d9748d5fa2974841a7b5ce5355614569bc4b95e69365f6eea38cb",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/checkpointing": {
-      "url": "https://code.claude.com/docs/en/checkpointing.md",
+    "docs/en/approvals-github-rules": {
+      "url": "https://code.claude.com/docs/en/approvals-github-rules.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:10 GMT",
-      "size": 10259,
-      "sha256": "44dcea0848a5149811962d931891c9942f7e744349160f2688f18128aa54470e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 11420,
+      "sha256": "02f15ef2776c818edb027e0284cc5b59a22c52e7684cb941eb103bea7574c859",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/approvals-troubleshooting": {
+      "url": "https://code.claude.com/docs/en/approvals-troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 10057,
+      "sha256": "1a84fd69b684d43d197d8cecba50ddfb6e7bd9a0b524dcb674f5faf2c07e667f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/approvals-setup": {
+      "url": "https://code.claude.com/docs/en/approvals-setup.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 17219,
+      "sha256": "865a1b4c8fd417996c48833ae18152137c9219f27e6455ed73dd74151e3cb6d6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/artifacts": {
+      "url": "https://code.claude.com/docs/en/artifacts.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:21 GMT",
+      "size": 47054,
+      "sha256": "5d18f6d70c4bc7f3daa7352efbf35d937a0a393d7230b85b5e9e331e3e9cd9f6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/authentication": {
+      "url": "https://code.claude.com/docs/en/authentication.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 37761,
+      "sha256": "cf9f2f83ca675d58f616851be30bfa9e589232a35bd5b721e1589f558b6afcbf",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/auto-mode-classifier-billing": {
+      "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 8277,
+      "sha256": "0c64e707a41ea86f1dc3d7c8925422b090ee38678327f85a73723ce8a2d43092",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/champion-kit": {
+      "url": "https://code.claude.com/docs/en/champion-kit.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 16862,
+      "sha256": "d9ac9536ab3c57653ea19a898ea0103aa4872c4b7bf50f27a49bb2b8b671e745",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/auto-mode-config": {
+      "url": "https://code.claude.com/docs/en/auto-mode-config.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 35748,
+      "sha256": "c1f60ac3e2122c175e02d2f0bb9d0879b4e1704cb8ff501b82d337453451d316",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/channels": {
+      "url": "https://code.claude.com/docs/en/channels.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 23871,
+      "sha256": "0493f749724f5ebad4219bbe0896f31a97f44a1cf390779d50a15aa5f6f71e3f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/best-practices": {
+      "url": "https://code.claude.com/docs/en/best-practices.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 53132,
+      "sha256": "7d7373e9f1754eb7053cf7749ab8cbc77e2e27016689e6a0564a0ba102967e7f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/channels-reference": {
+      "url": "https://code.claude.com/docs/en/channels-reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:52:00 GMT",
+      "size": 47693,
+      "sha256": "baefc86f8964fdcc2f023eb5dce4dc6c798e6cefcdfd75d4d530ce6994b3daca",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/chrome": {
       "url": "https://code.claude.com/docs/en/chrome.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:12 GMT",
-      "size": 24505,
-      "sha256": "9175b241a95156c75af38abebf175dd6f669fb1950410d0f215c32c1cf27463e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/fast-mode": {
-      "url": "https://code.claude.com/docs/en/fast-mode.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:23 GMT",
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
       "size": 24885,
-      "sha256": "59db3059c16d67289fb7445bd0c0ab0635e95317e1dd07631243b9751daedd7d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "sha256": "b520ac77af55669670be590e1e3fd4d2d87bb17a4a93971ae40eda8ccd2af427",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/claude-apps-gateway": {
       "url": "https://code.claude.com/docs/en/claude-apps-gateway.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:18 GMT",
-      "size": 64971,
-      "sha256": "76b307add6f80de48d932fc8d88ee251a02d772c03c6ae4b602f05358a92ff00",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 65344,
+      "sha256": "5fd5ae6f6ab010ef4f5cc2897ba02fc3c932ec56ea45184afe3c490c7f727a6d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/debug-your-config": {
-      "url": "https://code.claude.com/docs/en/debug-your-config.md",
+    "docs/en/claude-apps-gateway-config": {
+      "url": "https://code.claude.com/docs/en/claude-apps-gateway-config.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:21 GMT",
-      "size": 19304,
-      "sha256": "f421f91bcd8cf922aeb282c3cbe7c1e1eee408c0a84f58c3751bd83072e121d1",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 162232,
+      "sha256": "19d3f46c44e5bfed4e31f6f011a57446616e8eb47fbc32d933638d05ebc9dd27",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/gitlab-ci-cd": {
-      "url": "https://code.claude.com/docs/en/gitlab-ci-cd.md",
+    "docs/en/claude-apps-gateway-on-aws": {
+      "url": "https://code.claude.com/docs/en/claude-apps-gateway-on-aws.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:28 GMT",
-      "size": 18524,
-      "sha256": "3f55e2765d87e229999f8b478bd3890689d625598d8e3bcccce3f9a1add79cf6",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/jetbrains": {
-      "url": "https://code.claude.com/docs/en/jetbrains.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:27 GMT",
-      "size": 12704,
-      "sha256": "85fec5731ca45f94e501d772071a6b36c1e7d4c5e56c21b6e6d52d4683318996",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/llm-gateway": {
-      "url": "https://code.claude.com/docs/en/llm-gateway.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:26 GMT",
-      "size": 8091,
-      "sha256": "18085351a5aa7a2e4327a11d0d95bb0aaea53e3feee9a6fe019c694c50619ce7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/llm-gateway-connect": {
-      "url": "https://code.claude.com/docs/en/llm-gateway-connect.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:17 GMT",
-      "size": 46672,
-      "sha256": "9f06642a6ad3b4bfd8be6d0154300ac6a5d266293edaadb3a20ae03165995dc8",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/llm-gateway-protocol": {
-      "url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:48 GMT",
-      "size": 58046,
-      "sha256": "3db2671fb77eb18b5dd40b6bf3b60346349b6bfb2a3c795ae7747b681bfe06ff",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/remote-control": {
-      "url": "https://code.claude.com/docs/en/remote-control.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:30 GMT",
-      "size": 67456,
-      "sha256": "d891ff0bae6995c6d34c4a973841d471ffcceb475b6da4971fd77f2947169abc",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/routines": {
-      "url": "https://code.claude.com/docs/en/routines.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:44 GMT",
-      "size": 50650,
-      "sha256": "9b9fbcf4767aa8d15aa45be229e471586fe80fb62d5e8c1a66c8e21b17e62eed",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/monitoring-usage": {
-      "url": "https://code.claude.com/docs/en/monitoring-usage.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:27 GMT",
-      "size": 189090,
-      "sha256": "ed2cfbea1827e0125090011ecb1b9029193cb0ac462b4db3bd44c27bf3cd8a19",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/security": {
-      "url": "https://code.claude.com/docs/en/security.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:46 GMT",
-      "size": 15578,
-      "sha256": "a216909395a0ab0e185689f84000810bafbbde3eb72a0ed2448f8768891726e5",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/share-sessions": {
-      "url": "https://code.claude.com/docs/en/share-sessions.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:43 GMT",
-      "size": 8680,
-      "sha256": "0104dc0c3c142ff3a52bd71c366078d163fc69d82f204b49e3487e69a81ef2fa",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/self-hosted-environments-reference": {
-      "url": "https://code.claude.com/docs/en/self-hosted-environments-reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:45 GMT",
-      "size": 61690,
-      "sha256": "ce3a3f623af1f37f902e6170226d81e2a749a50d634cffc90aec614ca957f31a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/quickstart": {
-      "url": "https://code.claude.com/docs/en/quickstart.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:11 GMT",
-      "size": 12768,
-      "sha256": "db50a4785ade1e8037bac1118a51d17289867142a1e7e36eeff2ce876ad83d8d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/terminal-config": {
-      "url": "https://code.claude.com/docs/en/terminal-config.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:11 GMT",
-      "size": 27983,
-      "sha256": "68ad8b7567a8e5eca3b073487657628ebb346dee090f988e1bbc0613e3619aca",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/claude-apps-gateway-on-gcp": {
-      "url": "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:41 GMT",
-      "size": 22868,
-      "sha256": "01e508fb97defedbd83dce3763d92c20b14dfa473abf64bfda6ed6172624c994",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/slack": {
-      "url": "https://code.claude.com/docs/en/slack.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:03 GMT",
-      "size": 1099,
-      "sha256": "588c3948b8791b141c97cfa48946bcc7c2525e372b506778109755d7ec418f11",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 15:49:56 GMT",
+      "size": 52390,
+      "sha256": "5069c1b62823209c02089017bb29014adeb1e6755807aecaf165863d59506bc2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/claude-apps-gateway-deploy": {
       "url": "https://code.claude.com/docs/en/claude-apps-gateway-deploy.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:03 GMT",
-      "size": 81417,
-      "sha256": "0f6aea1f1f7ac9048eeed3f007fd9ba8d1c8c6114005760f4ba19486913f0600",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 81815,
+      "sha256": "199fbf3919f423eed25785b964deb0585d71cfa4c20f9945ce3846331ec107ac",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-apps-gateway-spend-limits": {
+      "url": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 17863,
+      "sha256": "73c438acfe6c39852d108c54266c417c2f65e3712247d3f67e8feac3276358d2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/changelog": {
+      "url": "https://code.claude.com/docs/en/changelog.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:22 GMT",
+      "size": 1636490,
+      "sha256": "561e4242924961de131288c21895370599a753490cebe3f1b5b4612fd131f458",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-code-on-the-web": {
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:49 GMT",
+      "size": 50654,
+      "sha256": "b2d1235096b9edf1e0e413e6a9d7b36f58700d46e2ebc53ac9ecd2b84c883f83",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-directory": {
+      "url": "https://code.claude.com/docs/en/claude-directory.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:24 GMT",
+      "size": 47333,
+      "sha256": "bb8288080171719596b8eb94f0b9b75da05b5ec4d111481dabe792c04e4a31a0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-platform-on-aws": {
+      "url": "https://code.claude.com/docs/en/claude-platform-on-aws.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:24 GMT",
+      "size": 12702,
+      "sha256": "9c26fc49f14f0394f929aff2d3a9aee67786f3e3cc03fce2f378ee5aaf36b5d5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-models-on-google-cloud-anthropic-managed": {
+      "url": "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:49:56 GMT",
+      "size": 11811,
+      "sha256": "fc71c0152936785c2e8e369d9124821381f32b43b88e82e6553652982a140510",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-projects": {
+      "url": "https://code.claude.com/docs/en/claude-projects.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:26 GMT",
+      "size": 69407,
+      "sha256": "feb13d738fb0098e23ca48bbd1aa6e7297efc3bc4e3ea06992b2e30350a1cc38",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-ship": {
+      "url": "https://code.claude.com/docs/en/claude-ship.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:24 GMT",
+      "size": 8308,
+      "sha256": "8080d3926f0132198e75c8ba75a7919a9ed43e5041d18f48f537f1e3f359b28a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-security": {
+      "url": "https://code.claude.com/docs/en/claude-security.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:25 GMT",
+      "size": 30449,
+      "sha256": "53b4bea37d2b3a729d927db79f1d366d021c64f7287928cf521801be793595bc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/cloud-environments": {
+      "url": "https://code.claude.com/docs/en/cloud-environments.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:25 GMT",
+      "size": 67229,
+      "sha256": "821b4b054f16ebf21cb4a158c0b23a83a65c3bf42e4c082ca7b23b2d1d51a135",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/cli-reference": {
+      "url": "https://code.claude.com/docs/en/cli-reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:24 GMT",
+      "size": 53663,
+      "sha256": "d2085dccb7837cbd82b859204517c956389978afbd0a3123b6aa24c15cecefcc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-mode": {
+      "url": "https://code.claude.com/docs/en/code-mode.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:25 GMT",
+      "size": 36944,
+      "sha256": "0a08fb04fe0407482c94528ff971ce39d022c00ab9168e570a99849330dbb0ea",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review": {
+      "url": "https://code.claude.com/docs/en/code-review.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 11016,
+      "sha256": "e601e2f4aece056964a2fbcd1603a8b9d3e1ad26cf851c0f1a1596770c2c0de8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review-costs": {
+      "url": "https://code.claude.com/docs/en/code-review-costs.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 7267,
+      "sha256": "39a966e42a5b8c1c6e88a3cf655475fcbf73c93e577c803a97d7d60ca6bd2b43",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review-pull-requests": {
+      "url": "https://code.claude.com/docs/en/code-review-pull-requests.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 16151,
+      "sha256": "83cb25ff8bbd5a5abbc12520799ced45f889cd1d08b082b482cf0d8cfcf3fd51",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review-customize": {
+      "url": "https://code.claude.com/docs/en/code-review-customize.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:24 GMT",
+      "size": 17976,
+      "sha256": "c15bec2b06be6f0209a4506b735ac23a1736ea65eda5d6d74d3b697be840600c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review-local": {
+      "url": "https://code.claude.com/docs/en/code-review-local.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 14882,
+      "sha256": "bd1f3c4c739546785a69efbfb450c6c7173a1f86e567711b371f2520d07b28a9",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review-troubleshooting": {
+      "url": "https://code.claude.com/docs/en/code-review-troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:25 GMT",
+      "size": 12332,
+      "sha256": "5583c723ec9a13d62bbd2b5239fa82ec02605418a68ccd531f3e5312c274db93",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/commands": {
+      "url": "https://code.claude.com/docs/en/commands.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 59888,
+      "sha256": "6b5aa92c753f3a6920ef815582afc28713de0a29a88c5614bf693d85bcb1baf4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/code-review-setup": {
+      "url": "https://code.claude.com/docs/en/code-review-setup.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:25 GMT",
+      "size": 16873,
+      "sha256": "d0867f462491d2e15ba915a837f959e0064675911cf58974a77709ffcf6a0ffd",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/communications-kit": {
+      "url": "https://code.claude.com/docs/en/communications-kit.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 21969,
+      "sha256": "548c723abe234d059f9425e9e94fe2bcad4db9485d60e0fe40d1135e6f6c0ee1",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/common-workflows": {
+      "url": "https://code.claude.com/docs/en/common-workflows.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 18544,
+      "sha256": "413827305b202d1fc2bc3d72000cef8a3801e482a917eae984129996bc11a46d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/context-window": {
+      "url": "https://code.claude.com/docs/en/context-window.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 11586,
+      "sha256": "f671e36ef391dd7eb267d1c173758e1143ee228d8131bb7b696c6b28b4617c50",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/corporate-launcher": {
+      "url": "https://code.claude.com/docs/en/corporate-launcher.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 15781,
+      "sha256": "7edf6a92eb918f99a95f4d6dc294be39b67da491a6dd1fdcadefdd2b8f97ba0e",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/computer-use": {
+      "url": "https://code.claude.com/docs/en/computer-use.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:58 GMT",
+      "size": 13176,
+      "sha256": "613a1b27d6ca1e88982a36dcba1024828ae5e683d38d594a6a910f4fc65383af",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/costs": {
+      "url": "https://code.claude.com/docs/en/costs.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 47713,
+      "sha256": "590f44a3fd00188190a62486c535b98f32ab6bb6fdc4c8c12a9fa6ccb225a677",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/data-usage": {
+      "url": "https://code.claude.com/docs/en/data-usage.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:25 GMT",
+      "size": 19218,
+      "sha256": "89c7c82a987f70fbabe87960f66735b693232fc90af2cd62273e8dc5475ffdf7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/cross-session-messaging": {
+      "url": "https://code.claude.com/docs/en/cross-session-messaging.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:26 GMT",
+      "size": 37488,
+      "sha256": "1a6b3bc0494aeb2e81a80787b4ad2f097d5fed01e7323c1781367ffc0fb01faa",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/deep-links": {
+      "url": "https://code.claude.com/docs/en/deep-links.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 14539,
+      "sha256": "f4bff996b1d2989a3d28c839d76d520bdb38361719fed711aaf48c9fa5aea95f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/debug-your-config": {
+      "url": "https://code.claude.com/docs/en/debug-your-config.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 19644,
+      "sha256": "b67b7278ff6316c8b6b9bf22458d3cad8bb358041e34401a8610822084f75c97",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/desktop-ios-simulator": {
+      "url": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:50:09 GMT",
+      "size": 16386,
+      "sha256": "39733d2be58076375126c52dc5078b91a777809388c3b739716abef9d7851fad",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/desktop-linux": {
+      "url": "https://code.claude.com/docs/en/desktop-linux.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:57:14 GMT",
+      "size": 12977,
+      "sha256": "89ac5f6bcd3796625be2aeb4f9f8f84e96247843bca164911b4dbde5aedbca97",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/desktop": {
+      "url": "https://code.claude.com/docs/en/desktop.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:27 GMT",
+      "size": 274454,
+      "sha256": "bd948674eff2203934d2062456b7296b8ec30c0b846c9d5363e52ab8c9ce0cb8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/desktop-wsl": {
+      "url": "https://code.claude.com/docs/en/desktop-wsl.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:28 GMT",
+      "size": 4939,
+      "sha256": "1847183a1f9f9f17f74c09810c24832fb7767197fcc70f9156534a993d169c95",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/desktop-quickstart": {
+      "url": "https://code.claude.com/docs/en/desktop-quickstart.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:28 GMT",
+      "size": 12255,
+      "sha256": "e771040cf1fca3d7119119e9fbad9e1ff5a0e2088387c6f9f464f475596adc72",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/desktop-scheduled-tasks": {
+      "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:57:35 GMT",
+      "size": 17238,
+      "sha256": "32409a0a2482c72585800166cbafc03ea0fc470d5fc5251de73aa99f952a04eb",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/devcontainer": {
+      "url": "https://code.claude.com/docs/en/devcontainer.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:28 GMT",
+      "size": 18909,
+      "sha256": "3d9bec507ca981aa0e3ad6935ead950f75213e47b253f934828ce376d51d2a73",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/env-vars": {
+      "url": "https://code.claude.com/docs/en/env-vars.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:28 GMT",
+      "size": 196791,
+      "sha256": "c485c9c4aeca96bbc4fb5e4149976bafeef182a980c66859be4423f8c53eb0d5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/feature-availability": {
+      "url": "https://code.claude.com/docs/en/feature-availability.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:25 GMT",
+      "size": 29930,
+      "sha256": "87defc22a275eb5156a552a4e2fc59b3d978c68e28246b713060927d994022b5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/fast-mode": {
+      "url": "https://code.claude.com/docs/en/fast-mode.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 25265,
+      "sha256": "665e55212c8784bc06113ceff2fb604ae43f1fb6ecb449c3dc6ad1a43915a18c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/fullscreen": {
+      "url": "https://code.claude.com/docs/en/fullscreen.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:28 GMT",
+      "size": 31063,
+      "sha256": "0ddccf81154c5eef715e153dd929611f56eda7001c31d43950848dbc2496891c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/features-overview": {
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 29931,
+      "sha256": "49fef5b9816d2b19810dc3f46f25917b65f261e35db8f1b7e1c55ef6bcd1bda3",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/github-actions-cloud-providers": {
+      "url": "https://code.claude.com/docs/en/github-actions-cloud-providers.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 17830,
+      "sha256": "0943d5e812a5af8c6d9726d4e8130dd2ec86d98a7688e9e8bf485c753245b7f0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/gateways": {
+      "url": "https://code.claude.com/docs/en/gateways.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 9899,
+      "sha256": "7605d6382cdcb436e11f8b71facf512db2a1ad5894b5dca3b91dacba0f7327af",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/github-actions": {
+      "url": "https://code.claude.com/docs/en/github-actions.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 30366,
+      "sha256": "bd8c5f5849e082763c0ce52e5cf397e6da4820809005b667dd6a3ff89de8714b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/errors": {
+      "url": "https://code.claude.com/docs/en/errors.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:28 GMT",
+      "size": 667353,
+      "sha256": "32886d697a22eaa45160728e5b3b02171c8b81cfdea6ec9193f2bd2e31d17e2d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/github-enterprise-server": {
+      "url": "https://code.claude.com/docs/en/github-enterprise-server.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 22317,
+      "sha256": "5a8078c732019c75c92ec2d861c5bc1f407a93886fe363aa71e403846738e56e",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/gitlab-ci-cd": {
+      "url": "https://code.claude.com/docs/en/gitlab-ci-cd.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:29 GMT",
+      "size": 18904,
+      "sha256": "e10e02a6c2df6acb9171c1fdadf8e1ed1a413c30f16fd0080703ff37ba6c7cba",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/google-vertex-ai": {
+      "url": "https://code.claude.com/docs/en/google-vertex-ai.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:30 GMT",
+      "size": 24579,
+      "sha256": "90d40db14a63ae1654526d404721d00284e8c44c594481dba91cf242c024ed87",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/glossary": {
+      "url": "https://code.claude.com/docs/en/glossary.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:30 GMT",
+      "size": 34664,
+      "sha256": "de2ca8de2c63548720c12cce05625fdba17bac6b3b7449a908c662fba7925268",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/goal": {
+      "url": "https://code.claude.com/docs/en/goal.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:30 GMT",
+      "size": 16091,
+      "sha256": "3b16964c763760a7e18b5b559e458a0efe1ce663472e44a707d5b7b7ef7b21b7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/headless": {
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:30 GMT",
+      "size": 41720,
+      "sha256": "5ba5a5cdb701cff7e2c42c7721b7873580f15c0f52c3b13db4d7d7318ddcc657",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/hipaa-setup": {
+      "url": "https://code.claude.com/docs/en/hipaa-setup.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:55:20 GMT",
+      "size": 23478,
+      "sha256": "06a3465c9b0f80101889834d97563f38b3eb80cc579598501909c7895cfa744b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/hooks": {
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:55:20 GMT",
+      "size": 304885,
+      "sha256": "486a448bba6a941f4d58ea8ad9c15ec980ef8f838917ed1c81e5bfb039508f53",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/how-claude-code-works": {
+      "url": "https://code.claude.com/docs/en/how-claude-code-works.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 20085,
+      "sha256": "ef20b16d842c0538b094e9b22ac115620a306d2c57983f98940e03f3c8c1832f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/hooks-guide": {
+      "url": "https://code.claude.com/docs/en/hooks-guide.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:30 GMT",
+      "size": 68216,
+      "sha256": "d9034c09b125ea0bd10611e7e1f67bb1e85a3b7654b005c86c4ad5a16e1173de",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/jetbrains": {
+      "url": "https://code.claude.com/docs/en/jetbrains.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:30 GMT",
+      "size": 13084,
+      "sha256": "f38ddeb699791c83c7091c0c54dbe1afcd3718182a5257cde9fe9beea85a3c02",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/interactive-mode": {
+      "url": "https://code.claude.com/docs/en/interactive-mode.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 79508,
+      "sha256": "e27857bd9d55e10df7b9d5147681c23af513eea22776d00df01a7e72b620c9f7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/keybindings": {
+      "url": "https://code.claude.com/docs/en/keybindings.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 42171,
+      "sha256": "933220e09c6bab2827e27dcf856e1c1a96eb897fa4a2034ea5f386f066f07ff1",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/llm-gateway-protocol": {
+      "url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 58426,
+      "sha256": "db08d3f26b8e9b76db849db72707240cd4011fe87dfa5e43f6a9d267b810e206",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/llm-gateway-connect": {
+      "url": "https://code.claude.com/docs/en/llm-gateway-connect.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 46994,
+      "sha256": "df7866c4880dbc756b33608a6168ccd24f300bd2b35e857b84544f67da9d4889",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/llm-gateway-rollout": {
+      "url": "https://code.claude.com/docs/en/llm-gateway-rollout.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:55:20 GMT",
+      "size": 30825,
+      "sha256": "2e9d4bc5c217432d81064fef599f16112519e45f60cab61ef08bf5c89dd9292d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/mcp-quickstart": {
+      "url": "https://code.claude.com/docs/en/mcp-quickstart.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:32 GMT",
+      "size": 26099,
+      "sha256": "d70cc7b5ada7ac164289f19c43cece5f7534c2ba6bcd3c97297ad5f6b875d1a6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/mcp": {
+      "url": "https://code.claude.com/docs/en/mcp.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:32 GMT",
+      "size": 191147,
+      "sha256": "c5567f7c85e3b1112d75268b5eda4dff8e19bfe4e729a2754790ab1e61878cd4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/microsoft-foundry": {
+      "url": "https://code.claude.com/docs/en/microsoft-foundry.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:32 GMT",
+      "size": 11764,
+      "sha256": "303755fd891c74ef32b69527e5c27211f942c7b5557f8f97ef2b21239d2bec8b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/mobile": {
+      "url": "https://code.claude.com/docs/en/mobile.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:55:20 GMT",
+      "size": 10094,
+      "sha256": "c1dcc2f3ea5f9a70cec132dfa49f6e11a3ff1b1d1fb178512410ceb728739be8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/model-config": {
+      "url": "https://code.claude.com/docs/en/model-config.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:33 GMT",
+      "size": 145178,
+      "sha256": "2d0e04f86d8b4a1932494e61e26b1b4ef4307c55fe14508c753b4140cbc8aa12",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/monitoring-usage": {
+      "url": "https://code.claude.com/docs/en/monitoring-usage.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:57:14 GMT",
+      "size": 189447,
+      "sha256": "943e314867a867b54090f5deda20c84d962e10f3607f45a475d4b28bf6a97580",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/network-config": {
+      "url": "https://code.claude.com/docs/en/network-config.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:23 GMT",
+      "size": 38033,
+      "sha256": "4e15ab2808a4325737aec72916758b47e04b8e0c6ec81620dbbd30c87092ced8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/output-styles": {
+      "url": "https://code.claude.com/docs/en/output-styles.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:33 GMT",
+      "size": 17347,
+      "sha256": "4bbebc2133dfb7fa3bdabbb917ccfa61d23b9ca0d157ab259690b00c785e1c80",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/overview": {
+      "url": "https://code.claude.com/docs/en/overview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:49:40 GMT",
+      "size": 17834,
+      "sha256": "02ec42b22ae33b43c92ef8737e7c24b3ce5afd569389efabaa26db5d4d407d14",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/platforms": {
+      "url": "https://code.claude.com/docs/en/platforms.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:33 GMT",
+      "size": 9112,
+      "sha256": "95451c26edb9b081753c894015ae89b0a8f0b0eb28fd2fd39d3a3820cd2fd9ba",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugin-evals": {
+      "url": "https://code.claude.com/docs/en/plugin-evals.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 66927,
+      "sha256": "5b76ef5aa2e12e5d3c027b4e8af671557a9fd9ffa932a5e2505964cad3161cd4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/pr-steward": {
+      "url": "https://code.claude.com/docs/en/pr-steward.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 7066,
+      "sha256": "c6b86dc522cd69bc145a8e0d59a2a769fd5dbf564d4d09ee9e87492b15cf249c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/permissions": {
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:33 GMT",
+      "size": 94758,
+      "sha256": "ae163be1fcc99fdc3e8a190ae610c38b6b415d93b8a87ef9b58d0caee0f984c6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/pr-steward-pull-requests": {
+      "url": "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 15969,
+      "sha256": "8d2c50037ba63c36852e2a088c93c72298c561bd37e80c1e1ed278f1b7451b47",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/pr-steward-security": {
+      "url": "https://code.claude.com/docs/en/pr-steward-security.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 6129,
+      "sha256": "45029ca0971299eef5bac89ebfc2d50f0f8359e378a8deb1932e347b91e40f87",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/pr-steward-setup": {
+      "url": "https://code.claude.com/docs/en/pr-steward-setup.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 17337,
+      "sha256": "d795809b58ddc4f421b838151953f447a5ec6923e98384a248cc373b1d6fe0d7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/pr-steward-troubleshooting": {
+      "url": "https://code.claude.com/docs/en/pr-steward-troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 11285,
+      "sha256": "738079bc7292e192cc792b730f26fce8e1c7026060e0086d98cce2c4ae5562ad",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/prompt-caching": {
+      "url": "https://code.claude.com/docs/en/prompt-caching.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 44620,
+      "sha256": "766ac10e2232f5fa8bd0d073526f0371c40e17f23de971a5f926ae76d1b68a43",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/remote-control": {
+      "url": "https://code.claude.com/docs/en/remote-control.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 68206,
+      "sha256": "2c18d90d7e7c9fb071f395ce8f1de28740417178e02f099a19b0841d1a03ef00",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/quickstart": {
+      "url": "https://code.claude.com/docs/en/quickstart.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 13148,
+      "sha256": "e9e7275e522cdf9d8e1fcbd23cfcb595fbf0c6b3d30ffd06e5d81e1727315a7a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/sandboxing": {
+      "url": "https://code.claude.com/docs/en/sandboxing.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 124752,
+      "sha256": "d5d8ebbf50846a9b8fc4c1834b92e8a082df45361e54f17a70b36e5a767fee32",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/scheduled-tasks": {
+      "url": "https://code.claude.com/docs/en/scheduled-tasks.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 20613,
+      "sha256": "e640f8ac0a2bdb985b38e2a66bdb7e7880496e78ab1b76f03d4b182bb9ad2b4f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/routines": {
+      "url": "https://code.claude.com/docs/en/routines.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 50952,
+      "sha256": "dd53eaf1ac09519e7e117af62a183747dd01fd196324b800156a40ff2e9b616a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/security": {
+      "url": "https://code.claude.com/docs/en/security.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 15958,
+      "sha256": "e9af422c987b2d0a7a8a9eeedfea186b6700fee364be77a7c4769caf468fb991",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/security-guidance": {
+      "url": "https://code.claude.com/docs/en/security-guidance.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:40 GMT",
+      "size": 20006,
+      "sha256": "82d2c6bb8c1249a65ff67aa2a6ec8c81f1c54c5419b6a2fbf067348a2226b5da",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 22122,
+      "sha256": "ec09735e43fb3cc7c53c0ca75970a74eeb6686c0dd0730f66b33248bd5742fd2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments-identity": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-identity.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:40 GMT",
+      "size": 19132,
+      "sha256": "074828ad7382180c0f2acdabba760c961a5420b60aada066b987179fec9e107a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments-configuration": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-configuration.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 107949,
+      "sha256": "36a362d8c8a008fcee2fdd0404f0a7c1c4dffabc43402e04f0cf1882fccd3419",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments-reference": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:40 GMT",
+      "size": 63011,
+      "sha256": "cce6df9fb4728f8e099ae744b95c0a0e5c05bc1edf86e9e01269961bb5fe032a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments-deploy": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-deploy.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 140535,
+      "sha256": "adce0ff83c82cb41a237afb451653cec884bfbd458e43036fe06ff6b3cef11be",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/sessions": {
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:23 GMT",
+      "size": 34017,
+      "sha256": "1df512333baf99e9d2293427d37e72d9f811b97cab8977c34572db55d6f43ba2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/server-managed-settings": {
+      "url": "https://code.claude.com/docs/en/server-managed-settings.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:46 GMT",
+      "size": 59829,
+      "sha256": "42593835663a1968ab599bd0ab6c3cc430837741aab7b4d442495231d7796bc8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments-testing": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-testing.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:40 GMT",
+      "size": 16820,
+      "sha256": "d9b8584dc3d4866693486f1ced8a94aeccca0c7e06c13a3b0d279bd1c78e7eab",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/setup": {
+      "url": "https://code.claude.com/docs/en/setup.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:41 GMT",
+      "size": 36794,
+      "sha256": "8a4855b5f4afca000b661a95fde32af80fe471a895c1fdfa5c1a6c0b75c797af",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/settings-reference": {
+      "url": "https://code.claude.com/docs/en/settings-reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:41 GMT",
+      "size": 486597,
+      "sha256": "3bb9ae1d23ba5321882dbbd7c9da7da0736e3fc5807a710301cccb038c625cdd",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/ship-command-troubleshooting": {
+      "url": "https://code.claude.com/docs/en/ship-command-troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:58:09 GMT",
+      "size": 30923,
+      "sha256": "1ff5b660ee48c0520592d04d7446112eeb856db65cf405999e7934917faa10e1",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/ship-command": {
+      "url": "https://code.claude.com/docs/en/ship-command.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:41 GMT",
+      "size": 27766,
+      "sha256": "81f7a674b9119c87678651b6cce098621d8670ddae847bc33a6d39819f2c5dd2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/skills": {
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:55:20 GMT",
+      "size": 112798,
+      "sha256": "a33cfd58d67b9583f9554d5225373421c5b0096c0ca757e10d55e9d3a7968bd4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/statusline": {
+      "url": "https://code.claude.com/docs/en/statusline.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:49:50 GMT",
+      "size": 63154,
+      "sha256": "38a4cddd20897937fd4a5c96f192b04d537c8f8dec441a52e729b177de75c919",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/terminal-config": {
+      "url": "https://code.claude.com/docs/en/terminal-config.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:41 GMT",
+      "size": 28360,
+      "sha256": "301d44cf509ef17c79d3f0cfc29a2655a48b2040a296c750415d2bc5595c5f2a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/third-party-integrations": {
+      "url": "https://code.claude.com/docs/en/third-party-integrations.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:33 GMT",
+      "size": 12794,
+      "sha256": "a5bb630b1b1efb2e831a5cc0cb90ac7ac18a9da064f70bcadc805bc2e63ae4bf",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/sub-agents": {
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:41 GMT",
+      "size": 113669,
+      "sha256": "33791adc95fbcbfc824b62fb75fddf72517ea086cd467dc6fc2b979c98c31fd2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/tools-reference": {
+      "url": "https://code.claude.com/docs/en/tools-reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:42 GMT",
+      "size": 99950,
+      "sha256": "fd1383bd863ca9ca360c8acd3099ab2e8c70fcad84bc597dc7f8d23fe78c6abc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/troubleshooting": {
+      "url": "https://code.claude.com/docs/en/troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:42 GMT",
+      "size": 16968,
+      "sha256": "52e0702f10142c6a44011166ae56ee339a5bd39b2cb0e4e37731809396f114a3",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/troubleshoot-install": {
+      "url": "https://code.claude.com/docs/en/troubleshoot-install.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:42 GMT",
+      "size": 83314,
+      "sha256": "a1be8c770eb1f2ce47984702b28803dbbed2ed4be03854064eb6461d8a262b4c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/ultrareview": {
+      "url": "https://code.claude.com/docs/en/ultrareview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:57:21 GMT",
+      "size": 20525,
+      "sha256": "47e2eb4a028084032664f1fd669bb64af29fffe20c8a1ca060164bddd9daf20b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/voice-dictation": {
+      "url": "https://code.claude.com/docs/en/voice-dictation.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:42 GMT",
+      "size": 22790,
+      "sha256": "f8ab9676fc3524a3524ef883c8ae253fa137f97796a87e9783f961798b67a2e8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/vs-code": {
+      "url": "https://code.claude.com/docs/en/vs-code.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:57:25 GMT",
+      "size": 24616,
+      "sha256": "e10cac656ac7292452849f98753d3004e833c13a5b9e265e1022e7674511e704",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/vs-code-guide": {
+      "url": "https://code.claude.com/docs/en/vs-code-guide.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:42 GMT",
+      "size": 28699,
+      "sha256": "cdf3d8a3dc4543c34b069421c062d6b709e87026aacae5b42fcab6500443e984",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/vs-code-settings": {
+      "url": "https://code.claude.com/docs/en/vs-code-settings.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:42 GMT",
+      "size": 33460,
+      "sha256": "fc14df51a2ceec51e0ef4b8745813133607f5d939163fed054bbd196a4caa25c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/web-quickstart": {
+      "url": "https://code.claude.com/docs/en/web-quickstart.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:23 GMT",
+      "size": 26780,
+      "sha256": "6b9e9c1826de8a66df8615a18738d00958702e27431ab6d070e44fd9d6cee8ca",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/vs-code-troubleshooting": {
+      "url": "https://code.claude.com/docs/en/vs-code-troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:43 GMT",
+      "size": 23441,
+      "sha256": "16d24e808dfeaf3fdb9dcfcd2c060fb83b3fd9e524d6e7c53c15cbb7242ce226",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/workflows": {
+      "url": "https://code.claude.com/docs/en/workflows.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:43 GMT",
+      "size": 46139,
+      "sha256": "6fc09521dc1b9eafe48e01caabec33eeba431f93dfa321f526811c0eec11ddbd",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/zero-data-retention": {
+      "url": "https://code.claude.com/docs/en/zero-data-retention.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:41 GMT",
+      "size": 9747,
+      "sha256": "bf9db69c3eb5269c0ff52384c86c0d337f7bd959224bc376d4516931698354bf",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/legal-and-compliance": {
+      "url": "https://code.claude.com/docs/en/legal-and-compliance.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 7522,
+      "sha256": "3b3ddd00b4adacc661ec0a4ed6a4771c63b24bf8445b6ca5d9f3b789ae04d541",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/large-codebases": {
+      "url": "https://code.claude.com/docs/en/large-codebases.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:32 GMT",
+      "size": 35879,
+      "sha256": "0363bbbe7a2871664f7e95201776f42ce96ec88f29eac1e81b75a58f5fbe8cb4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/worktrees": {
+      "url": "https://code.claude.com/docs/en/worktrees.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 46238,
+      "sha256": "443bc7d793859e5e4cce5f5634690ae16fd3f1b00b07ca9a62605f625d27f2a5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/managed-settings": {
+      "url": "https://code.claude.com/docs/en/managed-settings.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:09 GMT",
+      "size": 69147,
+      "sha256": "5f9c36f21e2538c12b0ec0c70199293afa6e7fb9d93e87fd58d88aeb96fcae4c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/managed-mcp": {
+      "url": "https://code.claude.com/docs/en/managed-mcp.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:32 GMT",
+      "size": 48885,
+      "sha256": "259453bf815f874e34fbf810916d52307c6ca863d9075c7b47934c45eaeef336",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/memory": {
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 54931,
+      "sha256": "78d56c7f4c661cd15883a7e845613c4eba30663e0dda45e5ba2936c746d74bca",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/sandbox-environments": {
+      "url": "https://code.claude.com/docs/en/sandbox-environments.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:39 GMT",
+      "size": 19156,
+      "sha256": "7c29810823291c561a291b466cf98506dd5f535d72e425a7c9b2acf2cd078a6b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/prompt-library": {
+      "url": "https://code.claude.com/docs/en/prompt-library.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:33 GMT",
+      "size": 14543,
+      "sha256": "56b7455173a82d01a642dc4c3cf68bf238562161c65c93c93b11d07e7bca166a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/self-hosted-environments-quickstart": {
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-quickstart.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 15:56:58 GMT",
+      "size": 17326,
+      "sha256": "d0df5fc88e7129a41515ae9391030db54823483df1733a9b6adcb1aaf116a6e4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/permission-modes": {
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:38 GMT",
+      "size": 123387,
+      "sha256": "a1d2e0b7163969a7d820de7f197f6e21cf2cbc072a8d35be61eb3919907c07cc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/settings-example": {
+      "url": "https://code.claude.com/docs/en/settings-example.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:31 GMT",
+      "size": 15600,
+      "sha256": "01e4f9d561a2525cedd89c007d97e59b780adbc258d10abfd694af8316677169",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/settings": {
+      "url": "https://code.claude.com/docs/en/settings.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:40 GMT",
+      "size": 46229,
+      "sha256": "387cf0278f1b1b2787881392bea0ae60f63d051ad3053cf4d882e896eaa63913",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/checkpointing": {
+      "url": "https://code.claude.com/docs/en/checkpointing.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 10639,
+      "sha256": "58384937b1aed7902b2f74d76db983c6474bcd990d346b1aa2c4d1084a6978fc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/llm-gateway": {
+      "url": "https://code.claude.com/docs/en/llm-gateway.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:41 GMT",
+      "size": 8471,
+      "sha256": "a25b724806a0f5123e6c23b3f842ea4f2f8c810b98f97ab847d10b65a6e60ba6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/share-sessions": {
+      "url": "https://code.claude.com/docs/en/share-sessions.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:23 GMT",
+      "size": 8973,
+      "sha256": "08d72087ed0fd8f8c489c29ae8bc933c84726690be56e38beff01f811722a414",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/claude-apps-gateway-on-gcp": {
+      "url": "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 23248,
+      "sha256": "f2296ba6a98fee7f50aeb0932f0cac48de1a13857483d6919aa6ddc77fad32dc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/slack": {
+      "url": "https://code.claude.com/docs/en/slack.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 1479,
+      "sha256": "07e91bff1e2c595a999553d7e4e05859e82af92ccf38edaaa1ed4beed1b6751c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new": {
       "url": "https://code.claude.com/docs/en/whats-new.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:03 GMT",
-      "size": 14925,
-      "sha256": "db2c9a0a34bbbebe57bf8b1e168287f305fdebd15590ea45b580806e6dfeb6f2",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 15305,
+      "sha256": "d155597ede8ee631b1f2b1b881c1d28d57eeaa3a82f6f973e712dd3a08c24e69",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/ultraplan": {
+      "url": "https://code.claude.com/docs/en/ultraplan.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 1482,
+      "sha256": "14a7e6cfc7d7545c2cd7a88bb6aa52612ba97050ce9ee8a7444f6cb607d0179a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/terminal-guide": {
       "url": "https://code.claude.com/docs/en/terminal-guide.md",
       "etag": null,
       "last_modified": null,
-      "size": 14803,
-      "sha256": "2649e503abcf0d842141c8d4d8c9d66ee4c6cc659cc25f5ce955341c735df363",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/ultraplan": {
-      "url": "https://code.claude.com/docs/en/ultraplan.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:03 GMT",
-      "size": 1102,
-      "sha256": "b66c0940e5addcbd0c57adad502e0704ff4b4caac75627bc4bf469cd9d504248",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "size": 15281,
+      "sha256": "e9135262c139f9b0bfcb64b727e7d89d2b596ac394627dfa619733f88e8690f7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/agent-sdk/cost-tracking": {
       "url": "https://code.claude.com/docs/en/agent-sdk/cost-tracking.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:59 GMT",
-      "size": 26965,
-      "sha256": "33162fd50e80cef6285d81742eaf4629de96a5a4354ab5f2e147dfb8a83af0d7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/examples": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/examples.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:00 GMT",
-      "size": 2203,
-      "sha256": "59fd222b1ed054bab4164c16bf796ce8a12361f088eeaf455f851b07aaae34ef",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/claude-code-features": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/claude-code-features.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:59 GMT",
-      "size": 21001,
-      "sha256": "e04af6c479a646fbc83108fa46bb1ce0fd6ddbe3176110554c651bcae649e255",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/custom-tools": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:59 GMT",
-      "size": 40616,
-      "sha256": "40608c8ab50d134103a2f6f5679a65357c84eb3c9f2c81f1389d28daaabb17a9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/hooks": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:01 GMT",
-      "size": 50289,
-      "sha256": "007d5955ceb0699a36c032e346eb89bee96ea861aa84429b641129bcf8203d1d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:16 GMT",
+      "size": 27345,
+      "sha256": "7b8f9c2117e28ff35cac44310461630e0282e4a8122b18f2bf8caf94ced88545",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/agent-sdk/agent-loop": {
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:39 GMT",
-      "size": 41178,
-      "sha256": "a9d6876038fdfc5712ce1a542d7af81014be3c42828919ee4fbb9c8a17b1006a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 41561,
+      "sha256": "bb3f754bcd6d3d1f8d8977cdc021772aa08410515e380b1c9c02f123e769d1d7",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/agent-sdk/file-checkpointing": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/file-checkpointing.md",
+    "docs/en/agent-sdk/claude-code-features": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/claude-code-features.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:00 GMT",
-      "size": 28133,
-      "sha256": "004c69ad606b2e96872840ecf1a1bb63068e55c29a488d351ba2d38fba3ca760",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 21381,
+      "sha256": "fc407c532d34083385c38b07994eea9673e8433f4fd83cce4bc6021fbe3eb2e2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/agent-sdk/hosting": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/hosting.md",
+    "docs/en/agent-sdk/custom-tools": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:01 GMT",
-      "size": 24637,
-      "sha256": "3e842678b2a756f917cfbcfeef079f79350398b83d2001d3cd4faf364aebecdb",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/modifying-system-prompts": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:47 GMT",
-      "size": 36122,
-      "sha256": "d374e71289b3ad67fc9a7230f89e8d12898ca3d5d3c7246851c0ba3f7eada623",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/mcp": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/mcp.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:01 GMT",
-      "size": 39355,
-      "sha256": "7c6fd9dd82be0ac7a99b8f4b48dd216daa04ff737452e00cd9087a83e2b08191",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/observability": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/observability.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:01 GMT",
-      "size": 18280,
-      "sha256": "4a2bff3d2cb551c7da8651112b18c570fcd7cb3ae471e97772f7f0d397fed43b",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/overview": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:02 GMT",
-      "size": 7319,
-      "sha256": "4908597571a88b0193d8af716b378fd835c0f4c8f2fe4663c2527eb567282bd1",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/permissions": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:00 GMT",
-      "size": 35243,
-      "sha256": "c45a6637d365fa34681b6eccbbda415ce984e4a8ab7f38f9109bad3a35226fe2",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/plugins": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/plugins.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:02 GMT",
-      "size": 13624,
-      "sha256": "337f70944e0f4f32c075058f45a37acdc6584bb3fd2bb26ecfd2f26380e755cb",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/quickstart": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/quickstart.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:02 GMT",
-      "size": 15535,
-      "sha256": "e8a2557bbe4714cf3add3635a1763a1f35de625ce276c8bd50ba128365fd8587",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/python": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/python.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:02 GMT",
-      "size": 166710,
-      "sha256": "cb55ecb9435c4707ecdff306d734d237b1f5c1624d952e05eab3add978e4371c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/session-storage": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/session-storage.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:02 GMT",
-      "size": 24492,
-      "sha256": "aad8fcb8fc251ec9d040d0719b48f6b7bd95f7657b7fe33c72747751b6afe085",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/secure-deployment": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:40 GMT",
-      "size": 21453,
-      "sha256": "d8c0f1df483fbb989d9707758360f2f908f1b6700ae84945e0534136a89dbc22",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/sessions": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:00 GMT",
-      "size": 22803,
-      "sha256": "0902a0dbab5be8a9837ea07de4b73b0996e347c4ad7f9d1137e5f4ab00ef499c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/skills": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/skills.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:03 GMT",
-      "size": 28254,
-      "sha256": "bc30319933ebedb5fac484a39afd485c37bda955f49e7f93190fa716dcc4c45e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/streaming-output": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/streaming-output.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:03 GMT",
-      "size": 15074,
-      "sha256": "355c4b90fa6b286dd1ed7f94e08cfbcfc750e8616a7615d0e119a63e10a66309",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/streaming-vs-single-mode": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:03 GMT",
-      "size": 14942,
-      "sha256": "73778bdf1d0dd00fdf5df56a89daa9313eebe9c0fe03675a91d93aba652b35d2",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/structured-outputs": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:03 GMT",
-      "size": 22004,
-      "sha256": "e9e1254217642a03b1b5dc046b43102443b7c7cfcfc3c0590efb9468f8b5ae75",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/tool-search": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/tool-search.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:36 GMT",
-      "size": 11578,
-      "sha256": "53192262923b7b10fe3d4ebcd036e818b6389d51f1e5e491e6febaf5ee31f153",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/subagents": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:03 GMT",
-      "size": 42626,
-      "sha256": "ab60fe43f8961b693ce126e5084d156472731753f5123f72431f141330b3d771",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/todo-tracking": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/todo-tracking.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:03 GMT",
-      "size": 19082,
-      "sha256": "b4f595ba02232c17c2383d44be552c911bfb4b0c08334c8e3a6180eb45c8ef85",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/troubleshooting": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/troubleshooting.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:04 GMT",
-      "size": 18639,
-      "sha256": "b85bf351a9780c38f4f63f36e8db606530d1af4bedebd3bc319c727c140928a1",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/typescript-v2-preview": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:01 GMT",
-      "size": 12462,
-      "sha256": "85c0e2f72d5e22d75c0d5e93e66f1262306de4b835fdaaab6ea6f667d9b15d82",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/migration-guide": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/migration-guide.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:04 GMT",
-      "size": 7093,
-      "sha256": "68ba58d76121042cb53262a27c8ed7e6f8a1f7713474806742c23b2e85a8da27",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/agent-sdk/user-input": {
-      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:03:37 GMT",
-      "size": 35298,
-      "sha256": "99bde24192b3aa537a32313e5c5a7612752543e391529615bbcd1fb6a782650e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:16 GMT",
+      "size": 40996,
+      "sha256": "e2228f43abf791d056f9742144e207377b9ad131145060a4f05f5856804a9051",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/agent-sdk/configuration": {
       "url": "https://code.claude.com/docs/en/agent-sdk/configuration.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:04 GMT",
-      "size": 19116,
-      "sha256": "296ce6777ddff9960c56d434ed880ceda8e8532af566ce759f9f2ad0c02eef03",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:16 GMT",
+      "size": 19496,
+      "sha256": "75fe8c5dab872053c78705118dcc7cc48f0000b4c70d9aa7c8ce5510ec16673d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/file-checkpointing": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/file-checkpointing.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 28513,
+      "sha256": "806d30d344026e8bb3ae6fd5992952f40493058899c6b7cf82718ed260ee0973",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/hooks": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 50590,
+      "sha256": "c2155a07560d753c33ba558a08c0a46927859daff7e6eed57a1c51d942de066e",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/mcp": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/mcp.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 39735,
+      "sha256": "3462964da52b82880dbf0b728028e5dfba8ba729fee07495fd2edab2200e4df5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/hosting": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/hosting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 25061,
+      "sha256": "70541e1a89a4e7c2026a97c1a067e88835df5eed39a9214bb5adc824e2e77910",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/migration-guide": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/migration-guide.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 7473,
+      "sha256": "7cc2fa1254fa495160a492d49bf35d19a8fe89bb5d9100f69b6c20dcda8bc042",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/modifying-system-prompts": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 36707,
+      "sha256": "cdeac15dd699ba3a5c1cd0f74110bdb0ee286ec6398b71a87523bc0de8c3e55e",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/observability": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/observability.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 18660,
+      "sha256": "1e060ced6bba1983ccf69f97202474b37f3cda5aefac97092f6b71b6bf527586",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/overview": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 7699,
+      "sha256": "1fd7bc3f6393f38bd64ed4a655c47cc70f01b88284e16beadb104885fe541083",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/permissions": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 35439,
+      "sha256": "8a767db67bad1fb0cfb9dee2dc973c7b853ce29f94f84aa6ff81045e98a24bf5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/plugins": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/plugins.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 14004,
+      "sha256": "6bf29ce3c480dc3f2f949085aca283b0d091f9edb00973c3668a45bae9c56fe4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/python": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/python.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 167209,
+      "sha256": "0d5971eb4a8c3e0976dd06fcfbb20fd9f1249b4d7c8fffaab9d5a733d905ed28",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/examples": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/examples.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:17 GMT",
+      "size": 2583,
+      "sha256": "ae3c831c2ff865610defb45a95b2b19b36ee69ea5585ab2843d7aa025916c470",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/quickstart": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/quickstart.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 15915,
+      "sha256": "f30d4a69766654e19dade44543948e611f29ae2839d798d3ab7571c587962aa6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/secure-deployment": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 21833,
+      "sha256": "6e9e3d7b1bf38e32d24439d2c3c9b03e59dd9f12205ac0d694ddd97dcef5ee14",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/session-storage": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/session-storage.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 24949,
+      "sha256": "539768d57fe47cb5e5e5da73361f289419c93655009f476e67258fe85eb07c57",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/sessions": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/sessions.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 23183,
+      "sha256": "22b6f7de4f6d67d04006248e16f9a5fd7f9e1ba83a40c36d0c2b3222fd799a4a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/skills": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/skills.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:18 GMT",
+      "size": 28634,
+      "sha256": "c1b489d101b648a24823259434938f81443e1ab3cb46f5b606356ad7874a798b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/streaming-output": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/streaming-output.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 15454,
+      "sha256": "c6683ab9ead3f49d47538146e9288bcf4d481f4dc18604f9619a09a1dc858770",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/streaming-vs-single-mode": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 15322,
+      "sha256": "cd319267d096aca43dfa2e0bfe781587fcf7cf47b7d138e19efa1adac4dfc506",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/structured-outputs": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:20 GMT",
+      "size": 22384,
+      "sha256": "bf8ca2c10754acb27dbd34a927729acd1e1361b631ee205b223402926d8f9b83",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/todo-tracking": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/todo-tracking.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:20 GMT",
+      "size": 19462,
+      "sha256": "1da9298de59b0a622e3f409d73e04a0bf911d8a644a8644bfa5db1e2b4c6031d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/tool-search": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/tool-search.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:20 GMT",
+      "size": 11958,
+      "sha256": "da751c57a9cdea0c44a166b14609ea0124b92d43ec6cebb83b3037b0d60dcba8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/troubleshooting": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/troubleshooting.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 19019,
+      "sha256": "d07e3650ddfa824c5243516c81a9ccbfe342c70f3085c88c86d67e6cbd98b58b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/typescript-v2-preview": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:20 GMT",
+      "size": 12842,
+      "sha256": "4325b24b3547b65c9f6a9ed7778da19430a467081edf9332fde38b7ddd01b007",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/user-input": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/user-input.md",
+      "etag": null,
+      "last_modified": null,
+      "size": 35692,
+      "sha256": "ad5a4e180e33eaea231f83497b8900ad06e3e3b70f6747541b4479898bbbc0dd",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/agent-sdk/subagents": {
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:19 GMT",
+      "size": 43006,
+      "sha256": "5cb7b54d5e72f136d9085290d0e06cf5fd9209edd5a14b65fb25a603de0880cb",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/agent-sdk/typescript": {
       "url": "https://code.claude.com/docs/en/agent-sdk/typescript.md",
       "etag": null,
-      "last_modified": null,
-      "size": 343478,
-      "sha256": "39f8ba964dff9bc0b35747fa83dd88212f8fe4993b365c32faa77c7a4831b450",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:20 GMT",
+      "size": 345046,
+      "sha256": "45e4c1e2d3039bd27a33289693d09e3f1d64f612e38c950f796431469bca2a21",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/cli-hints": {
       "url": "https://code.claude.com/docs/en/plugins/cli-hints.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:32 GMT",
-      "size": 6815,
-      "sha256": "440eea747eb12314d2d2ceaa4025229c97155fc94f88846c0dfef2c3d2dc9e5a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/cli-reference": {
-      "url": "https://code.claude.com/docs/en/plugins/cli-reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:33 GMT",
-      "size": 71475,
-      "sha256": "6bc9a8dc6b8b0e75eaba569fe5657653537a8d59abbc0a5bed3262c9e2621ec7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/code-intelligence": {
-      "url": "https://code.claude.com/docs/en/plugins/code-intelligence.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:33 GMT",
-      "size": 11824,
-      "sha256": "b14539f17f647dad98c8ce23458a48d8c297befd011c686b4577176f9d70fb63",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/components": {
-      "url": "https://code.claude.com/docs/en/plugins/components.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:31 GMT",
-      "size": 39489,
-      "sha256": "daf2aa556a5275f3b489332e7581e3218a87bc19f653f100f668a979c6274ac8",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/create": {
-      "url": "https://code.claude.com/docs/en/plugins/create.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:32 GMT",
-      "size": 26038,
-      "sha256": "fbc755e70bf4759e0853d2debdb00b610e9149234f827d464316235aed3a91af",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/create-marketplace": {
-      "url": "https://code.claude.com/docs/en/plugins/create-marketplace.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:33 GMT",
-      "size": 15800,
-      "sha256": "f1d6c094b0fca4dd07b08b0e9523b5d634679585506361e1be04ad8b0387b730",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/dependencies": {
-      "url": "https://code.claude.com/docs/en/plugins/dependencies.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:34 GMT",
-      "size": 17956,
-      "sha256": "77cdd7c4313e16ae4893e063c283bc93a8655f0e607a3e8432b9d4a3acacf29c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:04:24 GMT",
+      "size": 7195,
+      "sha256": "7755e17542f40d763f3a290d62d9f198eff663410c8548abafe82845d9903aa0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/anthropic-marketplaces": {
       "url": "https://code.claude.com/docs/en/plugins/anthropic-marketplaces.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:32 GMT",
-      "size": 8933,
-      "sha256": "5ffd3a341cfcc18a16d920f2742d8a28f7b311f314138805c6ab200c2c8dcd71",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:34 GMT",
+      "size": 9313,
+      "sha256": "970d65e6e5d5b92c13a49aaf2bcbfb23a563beab50a8942eff5ed3d164e6a9fb",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/install": {
-      "url": "https://code.claude.com/docs/en/plugins/install.md",
+    "docs/en/plugins/code-intelligence": {
+      "url": "https://code.claude.com/docs/en/plugins/code-intelligence.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:38 GMT",
-      "size": 36420,
-      "sha256": "d9ba4040ddc7db9ebfedd6f477df7d38f614164f57c666048aeeafa39b2cf118",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:34 GMT",
+      "size": 12204,
+      "sha256": "e2bd9992c7f19460b68d70f26cee8a7185582ae97d0c2c2ffc39360f08c65fe3",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/loading": {
-      "url": "https://code.claude.com/docs/en/plugins/loading.md",
+    "docs/en/plugins/cli-reference": {
+      "url": "https://code.claude.com/docs/en/plugins/cli-reference.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:34 GMT",
-      "size": 48157,
-      "sha256": "27e53aaab55e63b68d025f0bc42ef5ebd092f70fab16e026507772efb5384085",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:34 GMT",
+      "size": 71855,
+      "sha256": "d025bfa5b2b1d1455f519b6acd6a0ccecf63f71daff80030806ae5fedbd7d3c4",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/marketplace-reference": {
-      "url": "https://code.claude.com/docs/en/plugins/marketplace-reference.md",
+    "docs/en/plugins/components": {
+      "url": "https://code.claude.com/docs/en/plugins/components.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:38 GMT",
-      "size": 49588,
-      "sha256": "dd058e2ef120149731dd908972870f8e3a50958fae88b3931c0283141e99e772",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:04:25 GMT",
+      "size": 40062,
+      "sha256": "0b68b8e39ff71211586e6d28a181c3027502cc403eaa7b148387c774ec451f0f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/overview": {
-      "url": "https://code.claude.com/docs/en/plugins/overview.md",
+    "docs/en/plugins/create": {
+      "url": "https://code.claude.com/docs/en/plugins/create.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:34 GMT",
-      "size": 14453,
-      "sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:33 GMT",
+      "size": 26418,
+      "sha256": "0743227398a8699e2b955bcde25c56b0d4532fc127941c8beb7de184ac79c3af",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/measure": {
-      "url": "https://code.claude.com/docs/en/plugins/measure.md",
+    "docs/en/plugins/create-marketplace": {
+      "url": "https://code.claude.com/docs/en/plugins/create-marketplace.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:28 GMT",
-      "size": 13315,
-      "sha256": "c0dd167e94fc7b0a79949b1f7b50176d2fe7630680afeee66d69d4d869d4c93e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 15:55:20 GMT",
+      "size": 16180,
+      "sha256": "3d67746a706ba89be791bb5badc7cbd4c33b09dbde285a19d676c724522b1eec",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/dependencies": {
+      "url": "https://code.claude.com/docs/en/plugins/dependencies.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:34 GMT",
+      "size": 18336,
+      "sha256": "5a7de105a4a22b24586ebd3e1c967625c4431fef7ea4e89090cf773cbcbc3a42",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/host-marketplace": {
       "url": "https://code.claude.com/docs/en/plugins/host-marketplace.md",
       "etag": null,
-      "last_modified": null,
-      "size": 40005,
-      "sha256": "74e7072e49d56e2edcb4ee758dccdaea48b05752d23c8f44f9af6d9934986c8e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 40385,
+      "sha256": "dfcc1205ea6988a6eed65d6c8508378a2661e74f109e7f19b814565db97366c0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/org": {
-      "url": "https://code.claude.com/docs/en/plugins/org.md",
+    "docs/en/plugins/install": {
+      "url": "https://code.claude.com/docs/en/plugins/install.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:34 GMT",
-      "size": 46793,
-      "sha256": "80e47944b79e9d27ebac8ffde862643d47e638919e5b3c71e33bce51e09a8a0d",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 36800,
+      "sha256": "bd92205d5e1c7140213223ad8b8572ee5e3bc08defbb23200dd034c6804a059e",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
-    "docs/en/plugins/publish": {
-      "url": "https://code.claude.com/docs/en/plugins/publish.md",
+    "docs/en/plugins/loading": {
+      "url": "https://code.claude.com/docs/en/plugins/loading.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:39 GMT",
-      "size": 19560,
-      "sha256": "84e709e566a80aa8d4aa431d571853468667d4a4bc90169f2b272ebc77f165e3",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/relevance": {
-      "url": "https://code.claude.com/docs/en/plugins/relevance.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:39 GMT",
-      "size": 13305,
-      "sha256": "016108622d6ec14ed2b9b4bdf3a4f123193cea79880cd08f374ab498d68fbd90",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/security": {
-      "url": "https://code.claude.com/docs/en/plugins/security.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:39 GMT",
-      "size": 14851,
-      "sha256": "f7cbbf51ed611d45dc56a50a065b75248ed60ac91e27a4982ce9a4f9d31ba5d9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 48537,
+      "sha256": "3175cd674f752d37e6f8530887b516aa6d78625b723b7b57548d417455365c7b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/manifest-reference": {
       "url": "https://code.claude.com/docs/en/plugins/manifest-reference.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:38 GMT",
-      "size": 44270,
-      "sha256": "e92215368409de675db0d77465d560670b2aac462d6534be2220aacbea65dec8",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": null,
+      "size": 44650,
+      "sha256": "d23e5643601753fc115fb669a1d03b59e05f8ad16419a7ea65295ddb7df2dcb8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/measure": {
+      "url": "https://code.claude.com/docs/en/plugins/measure.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 13695,
+      "sha256": "4b77c634f86daca8d09e3f21c3ff0f55c19ed1d093644b3a019eefd283053225",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/org": {
+      "url": "https://code.claude.com/docs/en/plugins/org.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 47445,
+      "sha256": "dc612c26c0f248fb6d67689662c68033caa1410e5e2d724845cd0830ffcee902",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/overview": {
+      "url": "https://code.claude.com/docs/en/plugins/overview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 14833,
+      "sha256": "859ebc14522424a04b1300f0480d6c8f20195188f143793369dca178e2498452",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/publish": {
+      "url": "https://code.claude.com/docs/en/plugins/publish.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 19940,
+      "sha256": "aa118ad387111210fe5dc4a183d7652e4c54a50866bcaf76f5f9f7efc39f39dc",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/marketplace-reference": {
+      "url": "https://code.claude.com/docs/en/plugins/marketplace-reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:24 GMT",
+      "size": 49968,
+      "sha256": "ad014020c483328158f158bf3f4d6e57437b0eb52621d999e2d39fc8438416f5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/relevance": {
+      "url": "https://code.claude.com/docs/en/plugins/relevance.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 13685,
+      "sha256": "ccc804d6a98efc7169a699f83cbe9e955d570fe079e5968f95323713d05dad85",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/security": {
+      "url": "https://code.claude.com/docs/en/plugins/security.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:04:24 GMT",
+      "size": 15231,
+      "sha256": "f424b5173c84d6784280d2842a4cf73008c8e8d130350ef71c1d5b9418c5962f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/troubleshooting": {
       "url": "https://code.claude.com/docs/en/plugins/troubleshooting.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:33 GMT",
-      "size": 100875,
-      "sha256": "9ae0f13406d6f66a1d4ee67d9566fbc895899aff98e7e97a165703d4bbfb03c7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/mods/admin": {
-      "url": "https://code.claude.com/docs/en/plugins/mods/admin.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:35 GMT",
-      "size": 46212,
-      "sha256": "75c40b6c2a7f5aafa2d8c5828991df80077a49a8a405c47bd5b03d5c99e00b4a",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/mods/api": {
-      "url": "https://code.claude.com/docs/en/plugins/mods/api.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:36 GMT",
-      "size": 41889,
-      "sha256": "9dd7a917e98018179be93766ee28dbd08a1f4b6b5ed6f1fca9934d80125dc8a9",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:37 GMT",
+      "size": 101117,
+      "sha256": "eb79791564401279f3abd07c8b25e143d39b3617cd6b767b694dee064f4cc728",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/mods/create": {
       "url": "https://code.claude.com/docs/en/plugins/mods/create.md",
       "etag": null,
-      "last_modified": null,
-      "size": 25995,
-      "sha256": "95878cb153b8a47b521515d841a6f7b4bb50f88441ce737154f332638db2f31e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 26375,
+      "sha256": "3743070605f1e9404ff4d284265b3aad65b581742f7c306cc747c120ab542f94",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/mods/events": {
       "url": "https://code.claude.com/docs/en/plugins/mods/events.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:35 GMT",
-      "size": 37966,
-      "sha256": "1935e766ed6ed862e2e55298a8c379176cb5d17f8419e7e3782a1d0222d6d0c6",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 38346,
+      "sha256": "a1f497e619bfdc391fb11d0f5f950be16af4b8d9397be23566ca74777546c03b",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/mods/api": {
+      "url": "https://code.claude.com/docs/en/plugins/mods/api.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 42269,
+      "sha256": "a10a610c05edf59a15bae4068883fba9feac3bdfccd7b03a8f2c649525e0d315",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/mods/gallery": {
       "url": "https://code.claude.com/docs/en/plugins/mods/gallery.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:36 GMT",
-      "size": 21486,
-      "sha256": "d4858b1d7b24ca082a32a1f8be10002926c1a36024d01391d0b538451eb2ba15",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/mods/overview": {
-      "url": "https://code.claude.com/docs/en/plugins/mods/overview.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:37 GMT",
-      "size": 26265,
-      "sha256": "00a9b6547c9dd792625a8178caea503324f0c27f0b2fffad2e0921660398b3f2",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/plugins/mods/reference": {
-      "url": "https://code.claude.com/docs/en/plugins/mods/reference.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:36 GMT",
-      "size": 24851,
-      "sha256": "81eddfc28c88684ffda92c483378dc0ea76a92d5dc78a85a5e9c99cf0e806872",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 21752,
+      "sha256": "a671dac0fe57fb67eaae40a0b79c01e95b603ea3d2aba3b052e1f2cc3808c9fe",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/mods/interface": {
       "url": "https://code.claude.com/docs/en/plugins/mods/interface.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:37 GMT",
-      "size": 90669,
-      "sha256": "c9d755f49c91df668ecc948ad4893234889c9adc794719b5f7fc5d5971793edf",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 91304,
+      "sha256": "e3a717cd75d1bc3831750bcfdbb648dd5cd8e1e208566eb38da028f944089d35",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/mods/overview": {
+      "url": "https://code.claude.com/docs/en/plugins/mods/overview.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 26645,
+      "sha256": "3b1c67ddfdb94c64f906d56221222e67ae7ef3f5f109c05ef60d769e0ace3849",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/mods/reference": {
+      "url": "https://code.claude.com/docs/en/plugins/mods/reference.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:35 GMT",
+      "size": 25231,
+      "sha256": "d3437620103281d8e4deb401c16eadf1d0f090c8ee134508fcf63188471ba9d8",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/plugins/mods/admin": {
+      "url": "https://code.claude.com/docs/en/plugins/mods/admin.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 46592,
+      "sha256": "a27b77f27d045dbbb5e8a423f6003695a945507ed89e8947eae693787806d505",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/mods/test": {
       "url": "https://code.claude.com/docs/en/plugins/mods/test.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:37 GMT",
-      "size": 29591,
-      "sha256": "ac7bf7a30dd62639cb3d53b4313793b121920f9b8f77ec1e76b0f335540c450f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 16:05:36 GMT",
+      "size": 29971,
+      "sha256": "5910babc32203ce853de991d81bcf40186e29269a942b02ed091223b0170f66a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/plugins/mods/troubleshoot": {
       "url": "https://code.claude.com/docs/en/plugins/mods/troubleshoot.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:04:35 GMT",
-      "size": 42163,
-      "sha256": "75dac73d768ce9b79ce7293ba22540a3cd7ba81da98784bb618869fdd1f2b1a5",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w22": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w22.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5244,
-      "sha256": "ab1ac269d68e79ad437bc38973adb2fe693fd5e21a93ae4637215d841dbb58de",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": null,
+      "size": 42543,
+      "sha256": "8292f58af6b9b409c5f94b8bf56c8fb344f7898df34a9e7191bce22fbd1fe1dd",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w19": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w19.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 3521,
-      "sha256": "83887648f971a02707094897959aaecc8cec68f456f11859f3fb09e96cdd6e5c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 3901,
+      "sha256": "8bdbbb07d85256e122d3ca439350c4b71f1075a9f9cba4de8fe992defe6b2239",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w22": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w22.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5624,
+      "sha256": "36da74369226e725094f56dbeae10f8149c8d2f120341028d12acd9793d9e4b3",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w23": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w23.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:04 GMT",
-      "size": 4738,
-      "sha256": "f011ca8d44110be6e10ceb79cf4c9b3b28cd5ce889d33fad9d0ffb9a623eed56",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5118,
+      "sha256": "6977343400169f1890470f0e27c9c7752e927d6c2249e7187b050e0cbdea32d6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w13": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w13.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5321,
-      "sha256": "cee080e16e3009aa260022aa49d79d115a537299898c4628148d60a6b3e0b9a5",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5701,
+      "sha256": "5e754749ed5d3a970958bf7ed4dd03031632d876939edfe4f43a62c38bbf0709",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w18": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w18.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:04 GMT",
-      "size": 4782,
-      "sha256": "d85f8611ddf7f2b08140356eab5b90d58e235b1b710f013309f808e7fb1dccfa",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5162,
+      "sha256": "33cf190fe46aad321a6e7d4fc26f2727dc4ead08563d33760f51bae97685337f",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w14": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w14.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5521,
-      "sha256": "3164c9dcbde6fd84e58dcb801ce96a1b7fc73872337eeea491f5ae9fe36b95fe",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5901,
+      "sha256": "0b8cc6470ea9346b12f62f0ec29e9d3e17198f3178a9e9b8fe62d0554b450f1d",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w28": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w28.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 3198,
-      "sha256": "68a42a8dcd04f494bfea73ce7bc095ccef6fb0dd6edaf671d69da327d17064bf",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 3578,
+      "sha256": "b1cecc33b7418a4dc1b1d905f53b8d8996a84ca1199060a10427839ac2f145d2",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w17": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w17.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5243,
-      "sha256": "b4b3bca9f13cc9ac1c627b07d820fb37054fd6e650b512ad197b0a0d1865d8ef",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5623,
+      "sha256": "90d04e0e8f17cde670515f76ef84beb74bf729a5f1744493bf7697fc0362585a",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w25": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w25.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 3912,
-      "sha256": "0d764a626db8e2855e632e37fa1b8abbdef4b1f63f9c1bc103d4d203c9bcc0f0",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 4292,
+      "sha256": "156a646de3fbcd10d56cd04c213639e4cf033b3c1aa8c4023eb69375e48ef0c0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w36": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w36.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 6986,
-      "sha256": "08d12f2df480f2db588de93fccf05662e0373a0c247f580452b3bf2646049bb3",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w21": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w21.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 3404,
-      "sha256": "6e5826cf338fa5f68a97d73afea04a8c8d456e6f75ed6734f6e2180639f1269f",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w27": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w27.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 4957,
-      "sha256": "deb070b5a5d43dd05acecf875c77d963b536c878aa47ca07f417af8df9282278",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 7366,
+      "sha256": "c3c71d958ad846d681c10972c39a4672920e0cb7c380a39dab01c7f61d9a2315",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w24": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w24.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 3898,
-      "sha256": "d10c924c0c80f70d2c7fed570293d62726d6113501de53886fa42b2371db4e95",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w15": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w15.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5349,
-      "sha256": "fe046e667e970468aa05b990d44d63ec44a731ee6ce272438f25baf38e49b92e",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w29": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w29.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 4282,
-      "sha256": "7e4c7e7afa05cae71f9c003b498d937c79ec9233c0cdac2e62d81afb118985f7",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w16": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w16.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 6311,
-      "sha256": "9aa831f6babb9b37636ca50036f69bd63597175ee88644b8cca0c90db7879dc1",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 4278,
+      "sha256": "2a953aa3c9552fa487dd14703a4ecad576022045675fb0b51fe3d2188c213ab5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w37": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w37.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 4937,
-      "sha256": "4a9101e39417a57ec3bd35c192e962200f24cfb295521cd22b54dbb41a3aeb31",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 5317,
+      "sha256": "d003365ec6d7f43bbe5d1a00b887a932c9be1f8e31d71c3db91921f0f6f90df9",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w21": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w21.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 3784,
+      "sha256": "6b8d40fe9e6eaecc63d2debb82f42e45768cd91727f205fd766028359d9af4df",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w27": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w27.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5337,
+      "sha256": "bd05c96cd5adc81069a935b4ea3bbde0e75ebc69a0f493ab841f05c5de0330d5",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w15": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w15.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 5729,
+      "sha256": "8b7429d6b23f0999b6b850d6e5a6936e9f4c7d3229f80c6535732f9d8e1e5504",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w29": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w29.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:17 GMT",
+      "size": 4662,
+      "sha256": "4a16d7edf35a5c593da4e8221321c9462e9081344c00159b1fd5c843e74c2da0",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w16": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w16.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 6691,
+      "sha256": "63f0cff470f2118812097482ec2fb26d50143030464c927488d75f8d91face76",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w32": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w32.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 6956,
-      "sha256": "e0b6f80669ced9401411912aa477fb46f4d8fc0b05fa4664bfd4ac186a67e98c",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 7336,
+      "sha256": "4fceec877eb53a625d644cc08042c58dead878d23ffa439a9db232cc267cf382",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w35": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w35.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 6689,
-      "sha256": "d8ff37f32c5da0e18f11d88e702de6a0ddff563e41de4664864c1d0f71ab4683",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 7069,
+      "sha256": "cff71d21a057a5701eabb69da70928f60b9e2d745599b8d9e7039c13a810d3d6",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w30": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w30.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5444,
-      "sha256": "e045a0ada6dfe54fd8ad2cfb50c42399dffcf64c0c9f72ad16b4938629dcd466",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 5824,
+      "sha256": "0ea4e38da63f48bb0e38f9e146a62722c4c0cd80c326b65dbea00433d2605edf",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w33": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w33.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 5969,
-      "sha256": "6bea94c459d97d1740749fc7bcf032cb094fbfce646eb8844986a32227360e16",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/index": {
-      "url": "https://code.claude.com/docs/en/whats-new/index.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 14925,
-      "sha256": "db2c9a0a34bbbebe57bf8b1e168287f305fdebd15590ea45b580806e6dfeb6f2",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
-    },
-    "docs/en/whats-new/2026-w34": {
-      "url": "https://code.claude.com/docs/en/whats-new/2026-w34.md",
-      "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 6561,
-      "sha256": "738e0ed5bd823822b6c9b2721cd1c7eb6cdebab180274f85eb67f5336ca4f337",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 6349,
+      "sha256": "636f10b7ea9b960990e343166ae15928fe4ff46ec5bf26470e4c4f73b7561564",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w20": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w20.md",
       "etag": null,
-      "last_modified": "Thu, 10 Dec 2026 16:09:05 GMT",
-      "size": 4952,
-      "sha256": "77fc81e1ebd952d913527ce298cb60a6afb0b0bebfa0f90595f5f9690019c845",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 5332,
+      "sha256": "515a9453aa5c0355f1439704b8e644360f33a4db34a7b3e5a6635873a75a7580",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     },
     "docs/en/whats-new/2026-w26": {
       "url": "https://code.claude.com/docs/en/whats-new/2026-w26.md",
       "etag": null,
       "last_modified": null,
-      "size": 3337,
-      "sha256": "a590f78a3d8a12f2340ab39e43022af61eb9c90104ebd75c7f56bccc9e969885",
-      "fetched_at": "2026-12-10T16:09:07+00:00"
+      "size": 3717,
+      "sha256": "1db611e59124e53011221cac2823603c5785e92a7fc6d25d1d83bd99b1975e4c",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/2026-w34": {
+      "url": "https://code.claude.com/docs/en/whats-new/2026-w34.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 6941,
+      "sha256": "cd853d4da7f4359b355ca1bfd0d02afc0eca0cfd7d85870795b1821bd1a0c7af",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
+    },
+    "docs/en/whats-new/index": {
+      "url": "https://code.claude.com/docs/en/whats-new/index.md",
+      "etag": null,
+      "last_modified": "Fri, 11 Dec 2026 17:21:18 GMT",
+      "size": 15305,
+      "sha256": "d155597ede8ee631b1f2b1b881c1d28d57eeaa3a82f6f973e712dd3a08c24e69",
+      "fetched_at": "2026-12-11T17:21:20+00:00"
     }
   }
 }
