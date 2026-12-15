@@ -205,6 +205,7 @@ The following table lists error messages and the section or step for each.
 | `403` with `x-deny-reason: host_not_allowed` in a cloud session or cloud scheduled task | [Network](#host-not-allowed-in-a-cloud-session) |
 | `proxy refused the connection` | [Network](#the-proxy-refused-the-connection) |
 | `403` with `GitHub GraphQL is not available from Claude Code sessions` in a cloud session | [GitHub proxy](https://code.claude.com/docs/en/cloud-environments.md#github-proxy) |
+| `403` with `Access restricted by network policy. Contact IT Administrator.` in a cloud session or cloud scheduled task | [Fix blocked Claude API calls](https://code.claude.com/docs/en/cloud-environments.md#call-the-claude-api) |
 | `ENOTFOUND` with `In this cloud session a host fails to resolve like this` | [Network](#host-not-allowed-in-a-cloud-session) |
 | `The cloud environments service returned an empty response` / `The cloud environments service returned a response in an unexpected format` | [Network](#the-cloud-environments-service-returned-an-empty-or-unexpected-response) |
 | `Failed to fetch session from Sessions API: Failed to fetch session logs` | [Network](#failed-to-fetch-session-from-sessions-api) |
@@ -589,13 +590,12 @@ The following table lists error messages and the section or step for each.
 | `A message is still queued` / `A /clear is still queued`, when you rewind code in VS Code | Stop Claude, then follow the rest of the message. |
 | `Diffs didn’t load` / `Couldn’t load the diff view or code colors`, in VS Code | Click a diff to try again, or reload the window. |
 | `Settings file is empty, and another program may still be writing it: <path>`, in VS Code | Try again in a minute. If the message repeats, put `{}` in the file. |
-| `Session was interrupted`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
-| `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
-| `Folder not found on <host>`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
-| `<host> doesn’t have this conversation` / `<host> doesn’t have this conversation right now`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
-| `Claude no longer has the earlier messages`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
-| `Couldn’t create a worktree on <host>`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
-| `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | [SSH session stops or fails to start](https://code.claude.com/docs/en/desktop.md#ssh-session-stops-or-fails-to-start) |
+| `Session was interrupted`, in an SSH session in the Desktop app | [Error cards in a session](https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md#ssh-session-stops-or-fails-to-start) |
+| `Claude Code on <host> stopped when its sign-in ended` / `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [Task stopped while you were away](https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md#limits-while-desktop-is-disconnected) |
+| `<host> doesn’t have this conversation` / `<host> doesn’t have this conversation right now`, in an SSH session in the Desktop app | [Error cards in a session](https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md#ssh-session-stops-or-fails-to-start) |
+| `Claude no longer has the earlier messages`, in an SSH session in the Desktop app | Select **Start fresh**, or send your next message, which starts fresh. |
+| `Couldn’t create a worktree on <host>`, in an SSH session in the Desktop app | Check the card's details for the cause, then select **Try again** or send a message. |
+| `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | Select **Try again**, or send your message again, to reinstall Claude Code on the remote machine. |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
 | `Claude Code could not be started from <command>: it is the <system> build, and this computer needs the <build> build` | If you set [`claudeCode.claudeProcessWrapper`](https://code.claude.com/docs/en/vs-code-settings#extension-settings), point it at a program built for `<build>`. Otherwise, install the VS Code extension package for `<build>`. |
 | `The Claude Code program for this computer, the <build> build, could not be found` / `Claude Code couldn’t start. The program for this computer, the <build> build, couldn’t be found` | [Wrapper and IDE errors](#the-claude-code-program-for-this-computer-could-not-be-found) |
@@ -1247,7 +1247,7 @@ Credit balance too low · Add funds: https://platform.claude.com/settings/billin
 
 ### Could not update your spend limit
 
-The server rejected a spend limit change you made from the prompt that appears when you reach your spend limit.
+The server rejected a spend limit change you made.
 
 ```text theme={null}
 Could not update your spend limit: <reason from the server>
@@ -2458,6 +2458,8 @@ This error is not a client-side network problem. Cloud sessions and [cloud sched
 
 **What to do:**
 
+If your organization has the unified HIPAA configuration applied, skip these steps and follow [Network access with that configuration](https://code.claude.com/docs/en/cloud-environments.md#network-access-with-the-unified-hipaa-configuration).
+
 These steps change one of your own environments. An [organization-shared environment](https://code.claude.com/docs/en/cloud-environments.md#organization-shared-environments) opens read-only in the selector, so ask an Owner to change its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings).
 
 * Open your environment for editing, either from the [cloud scheduled task's form](https://code.claude.com/docs/en/routines.md#environments-and-network-access) or from the [environment selector](https://code.claude.com/docs/en/cloud-environments.md#configure-your-environment) where you start cloud sessions.
@@ -3485,7 +3487,7 @@ Cloud sessions are disabled by your organization's policy. Contact your organiza
 
 The message appears when you [create a cloud session from the terminal](https://code.claude.com/docs/en/claude-code-on-the-web.md#from-terminal-to-cloud) and when you submit a command that needs cloud sessions, such as `/teleport`, `/remote-env`, or `/web-setup`. Before v2.1.268, submitting one of those commands returned [`Unknown command`](#unknown-command) instead.
 
-If the message instead names a credential this session is using and ends with `Cloud sessions use your claude.ai login.`, see [Cloud sessions use your claude.ai login](#cloud-sessions-use-your-claude-ai-login). If Claude Code couldn't load your organization's policy at all, you see [a different message](#couldnt-verify-your-organizations-policy-for-cloud-sessions) instead.
+If your organization has the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, see [Cloud sessions and Remote Control under the HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration). If the message instead names a credential this session is using and ends with `Cloud sessions use your claude.ai login.`, see [Cloud sessions use your claude.ai login](#cloud-sessions-use-your-claude-ai-login). If Claude Code couldn't load your organization's policy at all, you see [a different message](#couldnt-verify-your-organizations-policy-for-cloud-sessions) instead.
 
 **What to do:**
 
