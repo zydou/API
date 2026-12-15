@@ -2,6 +2,12 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+GPT-5.3-Codex is
+  [deprecated](https://developers.openai.com/api/docs/deprecations#2026-10-01-gpt-53-codex-gpt-51-gpt-54-nano)
+  and shuts down on **April 1, 2027**. The examples below cover existing
+  integrations. For new projects, start with
+  [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol).
+
 ## Introduction
 
 GPT-5.3-Codex advances the frontier of intelligence and efficiency for agentic coding. Follow this guide closely to ensure you’re getting the best performance possible from this model. This guide is for anyone using the model directly via the API for maximum customizability; we also have the [Codex SDK](https://developers.openai.com/codex/codex-sdk/) for simpler integrations.

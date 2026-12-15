@@ -15,7 +15,7 @@ OpenAI’s text embeddings measure the relatedness of text strings. Embeddings a
 
 An embedding is a vector (list) of floating point numbers. The [distance](#which-distance-function-should-i-use) between two vectors measures their relatedness. Small distances suggest high relatedness and large distances suggest low relatedness.
 
-Visit our [pricing page](https://openai.com/api/pricing/) to learn about embeddings pricing. Requests are billed based on the number of [tokens](https://platform.openai.com/tokenizer) in the [input](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings/create-input).
+Visit our [pricing page](https://openai.com/api/pricing/) to learn about embeddings pricing. Requests are billed based on the number of [tokens](https://developers.openai.com/api/docs/tokenizer.md) in the [input](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings/create-input).
 
 ## How to get embeddings
 
@@ -960,7 +960,7 @@ ${article}
 Question: Which athletes won the gold medal in curling at the 2022 Winter Olympics?`;
 
 const response = await client.chat.completions.create({
-  model: "gpt-4.1-mini",
+  model: "gpt-6-luna",
   messages: [
     {
       role: "system",
@@ -968,7 +968,6 @@ const response = await client.chat.completions.create({
     },
     { role: "user", content: question },
   ],
-  temperature: 0,
 });
 
 console.log(response.choices[0].message.content);
@@ -993,7 +992,6 @@ response = client.chat.completions.create(
         {"role": "user", "content": query},
     ],
     model=GPT_MODEL,
-    temperature=0,
 )
 
 print(response.choices[0].message.content)
@@ -1017,7 +1015,7 @@ func main() {
 func run() error {
 	client := openai.NewClient()
 	completion, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: "gpt-4.1-mini", Temperature: openai.Float(0), Messages: []openai.ChatCompletionMessageParamUnion{
+		Model: "gpt-6-luna", Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.SystemMessage("You answer questions about the 2022 Winter Olympics."),
 			openai.UserMessage("Use the article to answer the question. If the answer cannot be found, write \"I don't know.\"\n\nArticle: At the 2022 Winter Olympics, Great Britain won women's curling and Sweden won men's curling.\n\nQuestion: Which athletes won the gold medal in curling at the 2022 Winter Olympics?")},
 	})
@@ -1045,10 +1043,9 @@ String question =
 
 ChatCompletionCreateParams params =
     ChatCompletionCreateParams.builder()
-        .model("gpt-4.1-mini")
+        .model("gpt-6-luna")
         .addSystemMessage("You answer questions about the 2022 Winter Olympics.")
         .addUserMessage(question)
-        .temperature(0)
         .build();
 
 client.chat().completions().create(params).choices().stream()
@@ -1060,14 +1057,13 @@ client.chat().completions().create(params).choices().stream()
 using OpenAI.Chat;
 
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
-string model = "gpt-4.1-mini";
+string model = "gpt-6-luna";
 ChatClient client = new(model, key);
 
 string article = "At the 2022 Winter Olympics, Great Britain won women's curling and Sweden won men's curling.";
 string query = $"Use the article to answer the question. If the answer cannot be found, write I don't know.\nArticle: {article}\nQuestion: Which athletes won the gold medal in curling at the 2022 Winter Olympics?";
 ChatCompletion result = await client.CompleteChatAsync(
-    [new SystemChatMessage("You answer questions about the 2022 Winter Olympics."), new UserChatMessage(query)],
-    new ChatCompletionOptions { Temperature = 0 });
+    [new SystemChatMessage("You answer questions about the 2022 Winter Olympics."), new UserChatMessage(query)]);
 Console.WriteLine(result.Content[0].Text);
 ```
 
@@ -1086,7 +1082,7 @@ question = <<~QUESTION
 QUESTION
 
 response = client.chat.completions.create(
-  model: "gpt-4.1-mini",
+  model: "gpt-6-luna",
   messages: [
     {
       role: :system,
@@ -1096,8 +1092,7 @@ response = client.chat.completions.create(
       role: :user,
       content: question
     }
-  ],
-  temperature: 0
+  ]
 )
 
 puts(response.choices.fetch(0).message.content)

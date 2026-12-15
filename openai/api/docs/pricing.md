@@ -15,6 +15,14 @@
 Flagship models
 
 
+    
+
+
+Use **Short** for up to 272,000 input tokens. Above that, use **Long** where available. For [GPT‑6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), Long rates apply to the entire request.
+
+    
+
+
   
 
   
@@ -131,8 +139,6 @@ Ultrafast
 | gpt-6.2-sol | $6.00 | $30.00 | $0.30 | $7.50 | $15.00 | $12.00 | $45.00 | $0.60 | $15.00 | $30.00 |
 | gpt-6-astra | $60.00 | $300.00 | $6.00 | $75.00 | $150.00 | $120.00 | $450.00 | $12.00 | $150.00 | $300.00 |
 | gpt-6.1-sol | $12.00 | $60.00 | $0.60 | $15.00 | $30.00 | $24.00 | $90.00 | $1.20 | $30.00 | $60.00 |
-
-Short context: ≤272K input tokens. Long context: >272K input tokens.
 
 
       
@@ -406,16 +412,22 @@ Speech and transcription
 
 ### Grouped Pricing Table data
 
-| Model | Details | Input | Output | Estimated cost |
+| Model | Use case | Audio input | Text input | Text output | Estimated cost |
+| --- | --- | --- | --- | --- | --- |
+| gpt-realtime-translate | Live translation | - | - | - | $0.034 / minute |
+| gpt-live-transcribe | Live transcription | - | - | - | $0.017 / minute |
+| gpt-realtime-whisper | Live transcription | - | - | - | $0.017 / minute |
+| gpt-transcribe | Transcription | - | - | - | $0.0045 / minute |
+| gpt-4o-transcribe | Transcription | $6.00 | $2.50 | $10.00 | $0.006 / minute |
+| gpt-4o-mini-transcribe | Transcription | $3.00 | $1.25 | $5.00 | $0.003 / minute |
+| gpt-4o-transcribe-diarize | Transcription + diarization | $6.00 | $2.50 | $10.00 | $0.006 / minute |
+| Whisper | Transcription | - | - | - | $0.006 / minute |
+
+
+### Grouped Pricing Table data
+
+| Model | Modality | Input | Output | Estimated cost |
 | --- | --- | --- | --- | --- |
-| gpt-realtime-translate | Live translation | - | - | $0.034 / minute |
-| gpt-live-transcribe | Live transcription | - | - | $0.017 / minute |
-| gpt-realtime-whisper | Live transcription | - | - | $0.017 / minute |
-| gpt-transcribe | Transcription | - | - | $0.0045 / minute |
-| gpt-4o-transcribe | Transcription | $2.50 | $10.00 | $0.006 / minute |
-| gpt-4o-mini-transcribe | Transcription | $1.25 | $5.00 | $0.003 / minute |
-| gpt-4o-transcribe-diarize | Transcription + diarization | $2.50 | $10.00 | $0.006 / minute |
-| Whisper | Transcription | - | - | $0.006 / minute |
 | gpt-audio-1.5 | Audio | $32.00 | $64.00 | - |
 | gpt-audio-1.5 | Text | $2.50 | $10.00 | - |
 | gpt-audio-mini | Audio | $10.00 | $20.00 | - |
@@ -647,8 +659,8 @@ Prices per 1M tokens.
   
 
 
-Fine-tuning is closed to new users. Existing users can continue training for the coming months.
-Fine-tuned models remain available for inference until their base models are deprecated.
+Fine-tuning is closed to new users. Starting December 15, 2026, you can't submit new self-serve fine-tuning jobs.
+Fine-tuned models remain available for inference until their base models shut down.
 [Deprecation timeline](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning).
 
   

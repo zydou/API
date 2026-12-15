@@ -2,6 +2,12 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+GPT-4.1 is
+  [deprecated](https://developers.openai.com/api/docs/deprecations#2026-10-14-gpt-4-series-model-deprecations)
+  and shuts down on **January 14, 2027**. The examples below cover existing
+  integrations. For new projects, start with
+  [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna).
+
 ## Introduction
 
 The GPT-4.1 family of models represents a significant step forward from GPT-4o in capabilities across coding, instruction following, and long context. In this prompting guide, we collate a series of important prompting tips derived from extensive internal testing to help developers fully leverage the improved abilities of this new model family.

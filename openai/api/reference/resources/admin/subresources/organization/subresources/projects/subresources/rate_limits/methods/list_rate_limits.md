@@ -1,0 +1,108 @@
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+## List project rate limits
+
+**get** `/organization/projects/{project_id}/rate_limits`
+
+Returns the rate limits per model for a project.
+
+### Path Parameters
+
+- `project_id: string`
+
+  The ID of the project.
+
+### Query Parameters
+
+- `after: optional string`
+
+  A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list.
+
+- `before: optional string`
+
+  A cursor for use in pagination. `before` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, beginning with obj_foo, your subsequent call can include before=obj_foo in order to fetch the previous page of the list.
+
+- `limit: optional integer (default: 100)`
+
+  A limit on the number of objects to be returned. The default is 100.
+
+### Returns
+
+- `data: array of ProjectRateLimit`
+
+  - `id: string`
+
+    The identifier, which can be referenced in API endpoints.
+
+  - `max_requests_per_1_minute: integer`
+
+    The maximum requests per minute.
+
+  - `max_tokens_per_1_minute: integer`
+
+    The maximum tokens per minute.
+
+  - `model: string`
+
+    The model this rate limit applies to.
+
+  - `object: "project.rate_limit"`
+
+    The object type, which is always `project.rate_limit`
+
+    - `"project.rate_limit"`
+
+  - `batch_1_day_max_input_tokens: optional integer`
+
+    The maximum batch input tokens per day. Only present for relevant models.
+
+  - `max_audio_megabytes_per_1_minute: optional integer`
+
+    The maximum audio megabytes per minute. Only present for relevant models.
+
+  - `max_images_per_1_minute: optional integer`
+
+    The maximum images per minute. Only present for relevant models.
+
+  - `max_requests_per_1_day: optional integer`
+
+    The maximum requests per day. Only present for relevant models.
+
+- `has_more: boolean`
+
+- `object: "list"`
+
+  - `"list"`
+
+- `first_id: optional string or null`
+
+- `last_id: optional string or null`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/projects/proj_abc/rate_limits?after=rl_xxx&limit=20 \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "list",
+    "data": [
+        {
+          "object": "project.rate_limit",
+          "id": "rl-ada",
+          "model": "ada",
+          "max_requests_per_1_minute": 600,
+          "max_tokens_per_1_minute": 150000,
+          "max_images_per_1_minute": 10
+        }
+    ],
+    "first_id": "rl-ada",
+    "last_id": "rl-ada",
+    "has_more": false
+}
+```

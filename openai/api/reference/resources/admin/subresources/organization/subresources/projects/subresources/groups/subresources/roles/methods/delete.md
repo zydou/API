@@ -1,0 +1,48 @@
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+## Unassign project role from group
+
+**delete** `/projects/{project_id}/groups/{group_id}/roles/{role_id}`
+
+Unassigns a project role from a group within a project.
+
+### Path Parameters
+
+- `project_id: string`
+
+  The ID of the project to modify.
+
+- `group_id: string`
+
+  The ID of the group whose project role assignment should be removed.
+
+- `role_id: string`
+
+  The ID of the project role to remove from the group.
+
+### Returns
+
+- `deleted: boolean`
+
+  Whether the assignment was removed.
+
+- `object: string`
+
+  Identifier for the deleted assignment, such as `group.role.deleted` or `user.role.deleted`.
+
+### Example
+
+```http
+curl -X DELETE https://api.openai.com/v1/projects/proj_abc123/groups/group_01J1F8ABCDXYZ/roles/role_01J1F8PROJ \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "group.role.deleted",
+    "deleted": true
+}
+```

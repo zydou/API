@@ -609,7 +609,7 @@ Schema name: `SessionEventAgentSessionCreated`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -626,6 +626,8 @@ Schema name: `SessionEventAgentSessionCreated`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -1673,7 +1675,7 @@ Schema name: `SessionEventAgentSessionCreated`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -4684,7 +4686,7 @@ Schema name: `SessionEventAgentSessionExpired`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -4701,6 +4703,8 @@ Schema name: `SessionEventAgentSessionExpired`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -5748,7 +5752,7 @@ Schema name: `SessionEventAgentSessionExpired`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -5944,7 +5948,7 @@ Schema name: `SessionEventAgentSessionIdle`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -5961,6 +5965,8 @@ Schema name: `SessionEventAgentSessionIdle`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -7008,7 +7014,7 @@ Schema name: `SessionEventAgentSessionIdle`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -7204,7 +7210,7 @@ Schema name: `SessionEventAgentSessionBudgetReached`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -7221,6 +7227,8 @@ Schema name: `SessionEventAgentSessionBudgetReached`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -8268,7 +8276,7 @@ Schema name: `SessionEventAgentSessionBudgetReached`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -8464,7 +8472,7 @@ Schema name: `SessionEventAgentSessionInProgress`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -8481,6 +8489,8 @@ Schema name: `SessionEventAgentSessionInProgress`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -9528,7 +9538,7 @@ Schema name: `SessionEventAgentSessionInProgress`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -9724,7 +9734,7 @@ Schema name: `SessionEventAgentSessionRequiresAction`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -9741,6 +9751,8 @@ Schema name: `SessionEventAgentSessionRequiresAction`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -10788,7 +10800,7 @@ Schema name: `SessionEventAgentSessionRequiresAction`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -10984,7 +10996,7 @@ Schema name: `SessionEventAgentSessionFailed`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -11001,6 +11013,8 @@ Schema name: `SessionEventAgentSessionFailed`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -12048,7 +12062,7 @@ Schema name: `SessionEventAgentSessionFailed`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 

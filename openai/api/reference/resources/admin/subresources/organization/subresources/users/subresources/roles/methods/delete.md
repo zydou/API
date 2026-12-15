@@ -1,0 +1,44 @@
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+## Unassign organization role from user
+
+**delete** `/organization/users/{user_id}/roles/{role_id}`
+
+Unassigns an organization role from a user within the organization.
+
+### Path Parameters
+
+- `user_id: string`
+
+  The ID of the user to modify.
+
+- `role_id: string`
+
+  The ID of the organization role to remove from the user.
+
+### Returns
+
+- `deleted: boolean`
+
+  Whether the assignment was removed.
+
+- `object: string`
+
+  Identifier for the deleted assignment, such as `group.role.deleted` or `user.role.deleted`.
+
+### Example
+
+```http
+curl -X DELETE https://api.openai.com/v1/organization/users/user_abc123/roles/role_01J1F8ROLE01 \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "user.role.deleted",
+    "deleted": true
+}
+```

@@ -1,0 +1,267 @@
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+## Costs
+
+**get** `/organization/costs`
+
+Get costs details for the organization.
+
+### Query Parameters
+
+- `start_time: integer`
+
+  Start time (Unix seconds) of the query time range, inclusive.
+
+- `api_key_ids: optional array of string`
+
+  Return only costs for these API keys.
+
+- `bucket_width: optional "1d" (default: "1d")`
+
+  Width of each time bucket in response. Currently only `1d` is supported, default to `1d`.
+
+  - `"1d"`
+
+- `end_time: optional integer`
+
+  End time (Unix seconds) of the query time range, exclusive.
+
+- `group_by: optional array of "project_id" or "user_id" or "line_item" or 3 more`
+
+  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
+
+  - `"project_id"`
+
+  - `"user_id"`
+
+  - `"line_item"`
+
+  - `"api_key_id"`
+
+  - `"api_source"`
+
+  - `"completion_window"`
+
+- `limit: optional integer (default: 7)`
+
+  A limit on the number of buckets to be returned. Limit can range between 1 and 180, and the default is 7.
+
+- `line_items: optional array of string`
+
+  Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.3-astra, input_tokens`.
+
+- `page: optional string`
+
+  A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.
+
+- `project_ids: optional array of string`
+
+  Return only costs for these projects.
+
+### Returns
+
+- `data: array of object { end_time, object, results, start_time }`
+
+  - `end_time: integer`
+
+  - `object: "bucket" (default: "bucket")`
+
+    - `"bucket"`
+
+  - `results: array of object { amount, line_item, object, 9 more }`
+
+    - `amount: object { currency, value }`
+
+      - `currency: string`
+
+      - `value: number`
+
+    - `line_item: string or null`
+
+    - `object: "organization.costs.result" (default: "organization.costs.result")`
+
+      - `"organization.costs.result"`
+
+    - `project_id: string or null`
+
+    - `api_key_id: optional string or null`
+
+    - `api_source: optional string or null`
+
+      API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.
+
+    - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+      The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.
+
+      - `"2h"`
+
+      - `"8h"`
+
+      - `"unlabeled"`
+
+    - `model: optional string or null`
+
+      The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.
+
+    - `quantity: optional number or null`
+
+    - `quantity_unit: optional string or "tokens" or "1000_tokens" or "duration_seconds" or 5 more or null`
+
+      - `string`
+
+      - `"tokens" or "1000_tokens" or "duration_seconds" or 5 more`
+
+        - `"tokens"`
+
+        - `"1000_tokens"`
+
+        - `"duration_seconds"`
+
+        - `"duration_minutes"`
+
+        - `"duration_hours"`
+
+        - `"gibibyte_hours"`
+
+        - `"images"`
+
+        - `"characters"`
+
+    - `token_type: optional string or null`
+
+      The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.
+
+    - `user_id: optional string or null`
+
+  - `start_time: integer`
+
+- `has_more: boolean`
+
+- `next_page: string or null`
+
+- `object: "page" (default: "page")`
+
+  - `"page"`
+
+### Example
+
+```http
+curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — default
+
+```json
+{
+  "object": "page",
+  "data": [
+    {
+      "object": "bucket",
+      "start_time": 1796256000,
+      "end_time": 1796342400,
+      "results": [
+        {
+          "object": "organization.costs.result",
+          "amount": {
+            "value": 0.06,
+            "currency": "usd"
+          },
+          "line_item": null,
+          "model": null,
+          "token_type": null,
+          "completion_window": null,
+          "project_id": null
+        }
+      ]
+    }
+  ],
+  "has_more": false,
+  "next_page": null
+}
+```
+
+### Costs by line item and completion window
+
+```http
+curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400&group_by=line_item&group_by=completion_window" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "page",
+    "data": [
+        {
+            "object": "bucket",
+            "start_time": 1796256000,
+            "end_time": 1796342400,
+            "results": [
+                {
+                    "object": "organization.costs.result",
+                    "amount": {
+                        "value": 0.06,
+                        "currency": "usd"
+                    },
+                    "line_item": "gpt-6.3-astra, input_tokens",
+                    "model": "gpt-6.3-astra",
+                    "token_type": "input",
+                    "completion_window": "2h",
+                    "project_id": null,
+                    "api_key_id": null,
+                    "quantity": 10000,
+                    "quantity_unit": "tokens"
+                }
+            ]
+        }
+    ],
+    "has_more": false,
+    "next_page": null
+}
+```
+
+### Total costs
+
+```http
+curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400" \
+-H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+-H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "page",
+    "data": [
+        {
+            "object": "bucket",
+            "start_time": 1796256000,
+            "end_time": 1796342400,
+            "results": [
+                {
+                    "object": "organization.costs.result",
+                    "amount": {
+                        "value": 0.06,
+                        "currency": "usd"
+                    },
+                    "line_item": null,
+                    "model": null,
+                    "token_type": null,
+                    "completion_window": null,
+                    "project_id": null,
+                    "api_key_id": null,
+                    "quantity": null,
+                    "quantity_unit": null
+                }
+            ]
+        }
+    ],
+    "has_more": false,
+    "next_page": null
+}
+```
