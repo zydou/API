@@ -20,33 +20,33 @@ before
 [choosing the access credentials](https://developers.google.com/workspace/guides/create-credentials#choose_the_access_credential_that_is_right_for_you)
 that are appropriate for your app.
 
-## Objectives  {% id="objectives" %}
+## Objectives {#objectives}
 
 * Set up your cloud project for OAuth
 * Set up application-default-credentials
 * Manage credentials in your program instead of using `gcloud auth`
 
-## Prerequisites  {% id="prerequisites" %}
+## Prerequisites {#prerequisites}
 
 To run this quickstart, you need:
 
 * [A Google Cloud project](https://developers.google.com/workspace/guides/create-project)
 * [A local installation of the gcloud CLI](https://cloud.google.com/sdk/docs/install)
 
-## Set up your cloud project  {% id="set-cloud" %}
+## Set up your cloud project {#set-cloud}
 
 To complete this quickstart, you first need to setup your Cloud project.
 
-### 1. Enable the API  {% id="enable-api" %}
+### 1. Enable the API {#enable-api}
 
 Before using Google APIs, you need to turn them on in a Google Cloud project.
 
 * In the Google Cloud console, enable the Google Generative Language API.
 
-  {% button href="https://console.cloud.google.com/flows/enableapi?apiid=generativelanguage.googleapis.com" variant="primary" %}Enable the API{% /button %}
+  [Enable the API](https://console.cloud.google.com/flows/enableapi?apiid=generativelanguage.googleapis.com)
 
 
-### 2. Configure the OAuth consent screen  {% id="configure-oauth" %}
+### 2. Configure the OAuth consent screen {#configure-oauth}
 
 Next configure the project's OAuth consent screen and add yourself as a test
 user. If you've already completed this step for your Cloud project, skip to the
@@ -55,7 +55,7 @@ next section.
 1. In the Google Cloud console, go to **Menu** >
    **Google Auth platform** > **Overview**.
 
-{% button href="https://console.developers.google.com/auth/overview" variant="primary" %}Go to the Google Auth platform{% /button %}
+[Go to the Google Auth platform](https://console.developers.google.com/auth/overview)
 
 1. Complete the project configuration form and set the user type to **External**
    in the **Audience** section.
@@ -81,7 +81,7 @@ next section.
 
 
 
-### 3. Authorize credentials for a desktop application  {% id="authorize-credentials" %}
+### 3. Authorize credentials for a desktop application {#authorize-credentials}
 
 To authenticate as an end user and access user data in your app, you need to
 create one or more OAuth 2.0 Client IDs. A client ID is used to identify a
@@ -91,7 +91,7 @@ you must create a separate client ID for each platform.
 1. In the Google Cloud console, go to **Menu** > **Google Auth platform** >
    **Clients**.
 
-{% button href="https://console.developers.google.com/auth/clients" variant="primary" %}Go to Credentials{% /button %}
+[Go to Credentials](https://console.developers.google.com/auth/clients)
 
 1. Click **Create Client**.
 
@@ -111,7 +111,7 @@ you must create a separate client ID for each platform.
    and move it to your working directory.
 
 
-## Set up Application Default Credentials  {% id="set-application-default" %}
+## Set up Application Default Credentials {#set-application-default}
 
 To convert the `client_secret.json` file into usable credentials, pass its
 location the `gcloud auth application-default login` command's
@@ -129,13 +129,10 @@ verified this app."** dialog. This is normal, choose **"continue"**.
 This places the resulting token in a well known location so it can be accessed
 by `gcloud` or the client libraries.
 
-{% callout type="note" %}
-  Note: If running on Colab include `--no-browser` and carefully follow the
-  instructions it prints (don't just click the link). Also make sure your local
-  `gcloud --version` is the
-  [latest](https://cloud.google.com/sdk/docs/release-notes) to match Colab.
-
-{% /callout %}
+> Note: If running on Colab include `--no-browser` and carefully follow the
+> instructions it prints (don't just click the link). Also make sure your local
+> `gcloud --version` is the
+> [latest](https://cloud.google.com/sdk/docs/release-notes) to match Colab.
 
 ```bash
 gcloud auth application-default login \
@@ -147,7 +144,7 @@ gcloud auth application-default login \
 Once you have the Application Default Credentials (ADC) set, the client
 libraries in most languages need minimal to no help to find them.
 
-### Curl  {% id="curl" %}
+### Curl {#curl}
 
 The quickest way to test that this is working is to use it to access the REST
 API using curl:
@@ -162,7 +159,7 @@ curl -X GET https://generativelanguage.googleapis.com/v1/models \
     -H "x-goog-user-project: ${project_id}" | grep '"name"'
 ```
 
-### Python  {% id="python" %}
+### Python {#python}
 
 In python the client libraries should find them automatically:
 
@@ -179,7 +176,7 @@ client = genai.Client()
 print('Available base models:', [m.name for m in client.models.list()])
 ```
 
-## Manage credentials yourself [Python]  {% id="manage-credentials" %}
+## Manage credentials yourself [Python] {#manage-credentials}
 
 In many cases you won't have the `gcloud` command available to create the access
 token from the Client ID (`client_secret.json`). Google provides libraries in
@@ -188,7 +185,7 @@ demonstrates the process, in python. There are equivalent examples of this sort
 of procedure, for other languages, available in the
 [Drive API documentation](https://developers.google.com/drive/api/quickstart/python)
 
-### 1. Install the necessary libraries  {% id="install-libs" %}
+### 1. Install the necessary libraries {#install-libs}
 
 Install the Google client library for Python, and the Gemini client library.
 
@@ -198,7 +195,7 @@ pip install --upgrade -q google-api-python-client google-auth-httplib2 google-au
 pip install google-genai
 ```
 
-### 2. Write the credential manager  {% id="write-credentials" %}
+### 2. Write the credential manager {#write-credentials}
 
 To minimize the number of times you have to click through the authorization
 screens, create a file called `load_creds.py` in your working directory to
@@ -243,7 +240,7 @@ def load_creds():
     return creds
 ```
 
-### 3. Write your program  {% id="write-program" %}
+### 3. Write your program {#write-program}
 
 Now create your `script.py`:
 
@@ -260,7 +257,7 @@ print()
 print('Available base models:', [m.name for m in client.models.list()])
 ```
 
-### 4. Run your program  {% id="run-program" %}
+### 4. Run your program {#run-program}
 
 In your working directory, run the sample:
 
@@ -275,11 +272,8 @@ to authorize access.
    sign in. If you're signed in to multiple accounts, **be sure to select the
    account you set as a "Test Account" when configuring your project.**
 
-{% callout type="note" %}
-  Note: The simplified project setup in this tutorial triggers a **"Google
-  hasn't verified this app."** dialog. This is normal, choose **"continue"**.
-
-{% /callout %}
+> Note: The simplified project setup in this tutorial triggers a **"Google
+> hasn't verified this app."** dialog. This is normal, choose **"continue"**.
 
 1. Authorization information is stored in the file system, so the next time you
    run the sample code, you aren't prompted for authorization.

@@ -6,181 +6,183 @@
 
 # Gemini Robotics ER 1.5
 
-{% callout type="note" %}
-  Note: This version is planned for [deprecation soon](/docs/deprecations). See
-  the [models](/docs/models) page for the latest model version.
-
-{% /callout %}
+> **Warning:**
+> 
+> `gemini-robotics-er-1.5-preview` is deprecated and was shut down on April 30,
+> 2026. Migrate to
+> [Gemini Robotics ER 2](/docs/models/gemini-robotics-er-2-preview)
+> (`gemini-robotics-er-2-preview`). See the
+> [deprecations](/docs/deprecations#robotics-deprecated-models) page for details.
 
 Gemini Robotics ER 1.5 is a vision-language model (VLM) that brings Gemini's
 agentic capabilities to robotics. It's designed for advanced reasoning in the
 physical world, allowing robots to interpret complex visual data, perform
 spatial reasoning, and plan actions from natural language commands.
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-robotics-er-1.5-preview" variant="ais" %}Try in Google AI Studio{% /button %}
-
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Robotics](/docs/robotics-overview) page for full coverage
 of features and capabilities.
 
-## gemini-robotics-er-1.5-preview  {% id="gemini-robotics-er-15-preview" %}
+## gemini-robotics-er-1.5-preview {#gemini-robotics-er-15-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-robotics-er-1.5-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-robotics-er-1.5-preview`
 
-  * **Inputs**
-    Text, images, video, audio
-    **Output**
-    Text
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+</td>
+<td>
 
-    {% /section %}
+**Inputs**
+Text, images, video, audio
+**Output**
+Text
 
-  * **Input token limit**
-    1,048,576
-    **Output token limit**
-    65,536
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Token limits[[*]](/docs/tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+<td>
 
-    {% /section %}
+**Input token limit**
+1,048,576
+**Output token limit**
+65,536
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation) Not supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Capabilities
 
-  {% section %}
-  [**Code execution**](/docs/code-execution) Supported
+</td>
+<td>
 
-  {% /section %}
+[**Audio generation**](/docs/speech-generation)
+Not supported
 
-  {% section %}
-  [**Context caching**](/docs/caching) Not supported
+[**Code execution**](/docs/code-execution)
+Supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
+Not supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling) Supported
+[**Function calling**](/docs/function-calling)
+Supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
+Not supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding) Not supported
+[**Grounding with Google Search**](/docs/google-search)
+Supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
+Not supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search) Supported
+[**Live API**](/docs/live-api)
+Not supported
 
-  {% /section %}
+[**Structured outputs**](/docs/structured-output)
+Supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation) Not supported
+[**Thinking**](/docs/thinking)
+Supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
+Supported
 
-  {% section %}
-  [**Live API**](/docs/live-api) Not supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output) Supported
+</td>
+<td>
 
-  {% /section %}
+[**Batch API**](/docs/batch-api)
+Not supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking) Supported
+[**Flex inference**](/docs/flex-inference)
+Not supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
+Not supported
 
-  {% section %}
-  [**URL context**](/docs/url-context) Supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Shut down: `gemini-robotics-er-1.5-preview`
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api) Not supported
+September 2025
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference) Not supported
+Knowledge cutoff
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference) Not supported
+January 2025
 
-  {% /section %}
-
-    {% /section %}
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
-
-    {% /section %}
-
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Preview: `gemini-robotics-er-1.5-preview`
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
-
-    {% /section %}
-
-  * September 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
-
-    {% /section %}
-
-  * January 2025
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

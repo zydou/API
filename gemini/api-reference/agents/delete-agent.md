@@ -6,122 +6,99 @@
 
 # Deleting an agent
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/agents/{agentsId}`
+`DELETE` `https://generativelanguage.googleapis.com/v1beta/agents/{agentsId}`
 
 Deletes an Agent.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **agentsId**: {% mark %}required{% /mark %} `string`
+**agentsId**: required `string`
 
-  The name of the agent to delete.
+The name of the agent to delete.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X DELETE https://generativelanguage.googleapis.com/v1beta/agents/ag_abc123 \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X DELETE https://generativelanguage.googleapis.com/v1beta/agents/ag_abc123 \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+Python
 
-  {% /tab %}
+```python
+import uuid
+from google import genai
 
-  {% tab label="Python" %}
-  ```python
-  import uuid
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  
-  client.agents.delete(agent_id)
-  print("Agent deleted successfully.")
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
-  
-  
-  await ai.agents.delete(agentId);
-  console.log('Agent deleted successfully.');
-  ```
+client.agents.delete(agent_id)
+print("Agent deleted successfully.")
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.agents.Agent;
-  import com.google.genai.types.HttpOptions;
-  
-  Client client =
-      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  
-  client.agents.delete(agentId);
-  System.out.println("Agent deleted successfully.");
-  ```
+```javascript
+import {GoogleGenAI} from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{
-          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-  
-      _, err = client.Agents.Delete(ctx, operations.DeleteAgentRequest{ID: agentID})
-      if err != nil {
-          log.Fatal(err)
-      }
-      fmt.Println("Agent deleted successfully.")
-  }
-  ```
 
-  {% /tab %}
+await ai.agents.delete(agentId);
+console.log('Agent deleted successfully.');
+```
 
-  {% /tabs %}
+Java
 
-  {% /right-column %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.agents.Agent;
+import com.google.genai.types.HttpOptions;
 
-{% /two-column-layout %}
+Client client =
+    Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
 
-## Response  {% class="hide-from-toc" id="response" %}
 
-{% section class="api-ref-property-list" /%}
+client.agents.delete(agentId);
+System.out.println("Agent deleted successfully.");
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{
+        HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+
+    _, err = client.Agents.Delete(ctx, operations.DeleteAgentRequest{ID: agentID})
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println("Agent deleted successfully.")
+}
+```
+
+## Response {#response .hide-from-toc}
 

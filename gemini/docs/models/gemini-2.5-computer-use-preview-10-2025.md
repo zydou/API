@@ -6,81 +6,109 @@
 
 # Gemini 2.5 computer use model
 
-{% callout type="warning" %}
-  This model was [shut down](/docs/deprecations) on **July 28, 2026**; migrate to
-  [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) or other
-  [Gemini 3](/docs/models#gemini-3) models with built-in
-  [computer use](/docs/computer-use) support to avoid service interruptions.
-
-{% /callout %}
+> **Warning:**
+> 
+> This model was [shut down](/docs/deprecations) on **July 28, 2026**; migrate to
+> [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) or other
+> [Gemini 3](/docs/models#gemini-3) models with built-in
+> [computer use](/docs/computer-use) support to avoid service interruptions.
 
 An agentic capability model designed for direct interface interaction, allowing
 Gemini to perceive and navigate digital environments. Gemini 2.5 Computer Use is
 best for browser automation, multi-step software tasks, and UI testing that
 requires visual reasoning and precise cursor control.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Computer use](/docs/computer-use) page for full coverage
 of features and capabilities.
 
-## gemini-2.5-computer-use-preview-10-2025  {% id="gemini-25-computer-use-preview-10-2025" %}
+## gemini-2.5-computer-use-preview-10-2025 {#gemini-25-computer-use-preview-10-2025}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Gemini API**
-    `gemini-2.5-computer-use-preview-10-2025`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Gemini API**
+`gemini-2.5-computer-use-preview-10-2025`
 
-  * **Input**
-    Image, text
-    **Output**
-    Text
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+</td>
+<td>
 
-    {% /section %}
+**Input**
+Image, text
+**Output**
+Text
 
-  * **Input token limit**
-    128,000
-    **Output token limit**
-    64,000
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Token limits[[*]](/docs/tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+<td>
 
-    {% /section %}
+**Input token limit**
+128,000
+**Output token limit**
+64,000
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Shut down: `gemini-2.5-computer-use-preview-10-2025`
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Versions
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Shut down: `gemini-2.5-computer-use-preview-10-2025`
 
-  * October 2025
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
+
+Latest update
+
+</td>
+<td>
+
+October 2025
+
+</td>
+</tr>
+</tbody>
+</table>
 

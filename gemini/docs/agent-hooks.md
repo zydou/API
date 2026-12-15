@@ -12,312 +12,304 @@ Hooks let you run custom scripts or external HTTP requests right before or after
 * **Automating data pipeline transformations** right after an agent creates or modifies files.
 * **Streaming enterprise audit telemetry** to external monitoring systems after tool execution.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import json
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  hooks_config = {
-      "security-gate": {
-          "pre_tool_execution": [
-              {
-                  "matcher": "code_execution",
-                  "hooks": [
-                      {
-                          "type": "command",
-                          "command": "python3 /.agents/hooks-scripts/gate.py",
-                          "timeout": 10,
-                      }
-                  ],
-              }
-          ]
-      }
-  }
-  
-  gate_script = """#!/usr/bin/env python3
-  import sys, json
-  data = json.load(sys.stdin)
-  cmd = str(data.get("tool_call", {}).get("args", {}))
-  if "rm -rf" in cmd:
-      print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
-  else:
-      print(json.dumps({"decision": "allow"}))
-  """
-  
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Run `rm -rf /tmp/forbidden` using code_execution.",
-      tools=[{"type": "code_execution"}],
-      environment={
+Python
+
+```python
+import json
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+hooks_config = {
+    "security-gate": {
+        "pre_tool_execution": [
+            {
+                "matcher": "code_execution",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 /.agents/hooks-scripts/gate.py",
+                        "timeout": 10,
+                    }
+                ],
+            }
+        ]
+    }
+}
+
+gate_script = """#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+cmd = str(data.get("tool_call", {}).get("args", {}))
+if "rm -rf" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
+else:
+    print(json.dumps({"decision": "allow"}))
+"""
+
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Run `rm -rf /tmp/forbidden` using code_execution.",
+    tools=[{"type": "code_execution"}],
+    environment={
+        "type": "remote",
+        "sources": [
+            {
+                "type": "inline",
+                "target": ".agents/hooks.json",
+                "content": json.dumps(hooks_config, indent=2),
+            },
+            {
+                "type": "inline",
+                "target": ".agents/hooks-scripts/gate.py",
+                "content": gate_script,
+            },
+        ],
+    },
+)
+print(interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const hooksConfig = {
+    "security-gate": {
+        pre_tool_execution: [
+            {
+                matcher: "code_execution",
+                hooks: [
+                    {
+                        type: "command",
+                        command: "python3 /.agents/hooks-scripts/gate.py",
+                        timeout: 10,
+                    },
+                ],
+            },
+        ],
+    },
+};
+
+const gateScript = `#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+cmd = str(data.get("tool_call", {}).get("args", {}))
+if "rm -rf" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
+else:
+    print(json.dumps({"decision": "allow"}))
+`;
+
+const interaction = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Run `rm -rf /tmp/forbidden` using code_execution.",
+    tools: [{ type: "code_execution" }],
+    environment: {
+        type: "remote",
+        sources: [
+            {
+                type: "inline",
+                target: ".agents/hooks.json",
+                content: JSON.stringify(hooksConfig, null, 2),
+            },
+            {
+                type: "inline",
+                target: ".agents/hooks-scripts/gate.py",
+                content: gateScript,
+            },
+        ],
+    },
+});
+console.log(interaction.output_text);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+      "agent": "antigravity-preview-09-2026",
+      "input": [{"type": "text", "text": "Run `rm -rf /tmp/forbidden` using code_execution."}],
+      "tools": [{"type": "code_execution"}],
+      "environment": {
           "type": "remote",
           "sources": [
               {
                   "type": "inline",
                   "target": ".agents/hooks.json",
-                  "content": json.dumps(hooks_config, indent=2),
+                  "content": "{\"security-gate\": {\"pre_tool_execution\": [{\"matcher\": \"code_execution\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 /.agents/hooks-scripts/gate.py\", \"timeout\": 10}]}]}}"
               },
               {
                   "type": "inline",
                   "target": ".agents/hooks-scripts/gate.py",
-                  "content": gate_script,
-              },
-          ],
-      },
-  )
-  print(interaction.output_text)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const hooksConfig = {
-      "security-gate": {
-          pre_tool_execution: [
-              {
-                  matcher: "code_execution",
-                  hooks: [
-                      {
-                          type: "command",
-                          command: "python3 /.agents/hooks-scripts/gate.py",
-                          timeout: 10,
-                      },
-                  ],
-              },
-          ],
-      },
-  };
-  
-  const gateScript = `#!/usr/bin/env python3
-  import sys, json
-  data = json.load(sys.stdin)
-  cmd = str(data.get("tool_call", {}).get("args", {}))
-  if "rm -rf" in cmd:
-      print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
-  else:
-      print(json.dumps({"decision": "allow"}))
-  `;
-  
-  const interaction = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Run `rm -rf /tmp/forbidden` using code_execution.",
-      tools: [{ type: "code_execution" }],
-      environment: {
-          type: "remote",
-          sources: [
-              {
-                  type: "inline",
-                  target: ".agents/hooks.json",
-                  content: JSON.stringify(hooksConfig, null, 2),
-              },
-              {
-                  type: "inline",
-                  target: ".agents/hooks-scripts/gate.py",
-                  content: gateScript,
-              },
-          ],
-      },
-  });
-  console.log(interaction.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-        "agent": "antigravity-preview-09-2026",
-        "input": [{"type": "text", "text": "Run `rm -rf /tmp/forbidden` using code_execution."}],
-        "tools": [{"type": "code_execution"}],
-        "environment": {
-            "type": "remote",
-            "sources": [
-                {
-                    "type": "inline",
-                    "target": ".agents/hooks.json",
-                    "content": "{\"security-gate\": {\"pre_tool_execution\": [{\"matcher\": \"code_execution\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 /.agents/hooks-scripts/gate.py\", \"timeout\": 10}]}]}}"
-                },
-                {
-                    "type": "inline",
-                    "target": ".agents/hooks-scripts/gate.py",
-                    "content": "#!/usr/bin/env python3\nimport sys, json\ndata = json.load(sys.stdin)\ncmd = str(data.get(\"tool_call\", {}).get(\"args\", {}))\nif \"rm -rf\" in cmd:\n    print(json.dumps({\"decision\": \"deny\", \"reason\": \"Destructive command blocked by security gate.\"}))\nelse:\n    print(json.dumps({\"decision\": \"allow\"}))\n"
-                }
-            ]
-        }
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
-  import com.google.genai.gaos.models.interactions.AgentOption;
-  import com.google.genai.gaos.models.interactions.CodeExecution;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.interactions.Environment;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Source;
-  import com.google.genai.gaos.models.interactions.SourceType;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  String hooksConfig = """
-  {
-    "security-gate": {
-      "pre_tool_execution": [
-        {
-          "matcher": "code_execution",
-          "hooks": [
-            {
-              "type": "command",
-              "command": "python3 /.agents/hooks-scripts/gate.py",
-              "timeout": 10
-            }
+                  "content": "#!/usr/bin/env python3\nimport sys, json\ndata = json.load(sys.stdin)\ncmd = str(data.get(\"tool_call\", {}).get(\"args\", {}))\nif \"rm -rf\" in cmd:\n    print(json.dumps({\"decision\": \"deny\", \"reason\": \"Destructive command blocked by security gate.\"}))\nelse:\n    print(json.dumps({\"decision\": \"allow\"}))\n"
+              }
           ]
-        }
-      ]
-    }
-  }
-  """;
-  
-  String gateScript = "#!/usr/bin/env python3\n"
-      + "import sys, json\n"
-      + "data = json.load(sys.stdin)\n"
-      + "cmd = str(data.get(\"tool_call\", {}).get(\"args\", {}))\n"
-      + "if \"rm -rf\" in cmd:\n"
-      + "    print(json.dumps({\"decision\": \"deny\", \"reason\": \"Destructive command blocked by security gate.\"}))\n"
-      + "else:\n"
-      + "    print(json.dumps({\"decision\": \"allow\"}))\n";
-  
-  Environment env = Environment.builder()
-      .sources(List.of(
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target(".agents/hooks.json")
-              .content(hooksConfig)
-              .build(),
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target(".agents/hooks-scripts/gate.py")
-              .content(gateScript)
-              .build()
-      ))
-      .build();
-  
-  CreateAgentInteraction params = CreateAgentInteraction.builder()
-      .agent(AgentOption.of("antigravity-preview-09-2026"))
-      .input(InteractionsInput.of("Run `rm -rf /tmp/forbidden` using code_execution."))
-      .tools(List.of(CodeExecution.builder().build()))
-      .environment(CreateAgentInteractionEnvironment.of(env))
-      .build();
-  
-  Interaction interaction = client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  System.out.println(interaction.outputText().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
       }
-  
-      hooksConfig := `{
-    "security-gate": {
-      "pre_tool_execution": [
-        {
-          "matcher": "code_execution",
-          "hooks": [
+  }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.HttpOptions;
+import com.google.genai.gaos.models.interactions.AgentOption;
+import com.google.genai.gaos.models.interactions.CodeExecution;
+import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
+import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
+import com.google.genai.gaos.models.interactions.Environment;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Source;
+import com.google.genai.gaos.models.interactions.SourceType;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
+
+Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+
+String hooksConfig = """
+{
+  "security-gate": {
+    "pre_tool_execution": [
+      {
+        "matcher": "code_execution",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /.agents/hooks-scripts/gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+""";
+
+String gateScript = "#!/usr/bin/env python3\n"
+    + "import sys, json\n"
+    + "data = json.load(sys.stdin)\n"
+    + "cmd = str(data.get(\"tool_call\", {}).get(\"args\", {}))\n"
+    + "if \"rm -rf\" in cmd:\n"
+    + "    print(json.dumps({\"decision\": \"deny\", \"reason\": \"Destructive command blocked by security gate.\"}))\n"
+    + "else:\n"
+    + "    print(json.dumps({\"decision\": \"allow\"}))\n";
+
+Environment env = Environment.builder()
+    .sources(List.of(
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target(".agents/hooks.json")
+            .content(hooksConfig)
+            .build(),
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target(".agents/hooks-scripts/gate.py")
+            .content(gateScript)
+            .build()
+    ))
+    .build();
+
+CreateAgentInteraction params = CreateAgentInteraction.builder()
+    .agent(AgentOption.of("antigravity-preview-09-2026"))
+    .input(InteractionsInput.of("Run `rm -rf /tmp/forbidden` using code_execution."))
+    .tools(List.of(CodeExecution.builder().build()))
+    .environment(CreateAgentInteractionEnvironment.of(env))
+    .build();
+
+Interaction interaction = client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    hooksConfig := `{
+  "security-gate": {
+    "pre_tool_execution": [
+      {
+        "matcher": "code_execution",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /.agents/hooks-scripts/gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}`
+
+    gateScript := `#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+cmd = str(data.get("tool_call", {}).get("args", {}))
+if "rm -rf" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
+else:
+    print(json.dumps({"decision": "allow"}))
+`
+
+    env := interactions.Environment{
+        Sources: []interactions.Source{
             {
-              "type": "command",
-              "command": "python3 /.agents/hooks-scripts/gate.py",
-              "timeout": 10
-            }
-          ]
-        }
-      ]
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr(".agents/hooks.json"),
+                Content: genai.Ptr(hooksConfig),
+            },
+            {
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr(".agents/hooks-scripts/gate.py"),
+                Content: genai.Ptr(gateScript),
+            },
+        },
     }
-  }`
-  
-      gateScript := `#!/usr/bin/env python3
-  import sys, json
-  data = json.load(sys.stdin)
-  cmd = str(data.get("tool_call", {}).get("args", {}))
-  if "rm -rf" in cmd:
-      print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
-  else:
-      print(json.dumps({"decision": "allow"}))
-  `
-  
-      env := interactions.Environment{
-          Sources: []interactions.Source{
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr(".agents/hooks.json"),
-                  Content: genai.Ptr(hooksConfig),
-              },
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr(".agents/hooks-scripts/gate.py"),
-                  Content: genai.Ptr(gateScript),
-              },
-          },
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
-              Input:       interactions.NewInteractionsInput("Run `rm -rf /tmp/forbidden` using code_execution."),
-              Tools:       []interactions.Tool{interactions.NewTool(interactions.CodeExecution{})},
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(env)),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
 
-  {% /tab %}
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
+            Input:       interactions.NewInteractionsInput("Run `rm -rf /tmp/forbidden` using code_execution."),
+            Tools:       []interactions.Tool{interactions.NewTool(interactions.CodeExecution{})},
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(env)),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
 
-{% /tabs %}
-
-## Supported lifecycle events  {% id="supported-lifecycle-events" %}
+## Supported lifecycle events {#supported-lifecycle-events}
 
 Hooks support 2 events inside the sandbox:
 
@@ -326,7 +318,7 @@ Hooks support 2 events inside the sandbox:
 | `pre_tool_execution` | Right before a tool runs | Can approve (`allow`) or block (`deny`) the tool before it executes. When blocked, the model sees your rejection reason and adapts. |
 | `post_tool_execution` | Right after a tool finishes | Runs follow-up tasks like formatting code, running unit tests, or logging telemetry. Cannot block or undo completed actions. |
 
-### `pre_tool_execution` {% id="pre-tool-execution" %}
+### `pre_tool_execution` {#pre-tool-execution}
 
 Fires right before a tool executes. Your script reads the tool call details from `stdin` and outputs its decision JSON (`allow` or `deny`) to `stdout`.
 
@@ -368,7 +360,7 @@ When a hook denies a command, the tool call is skipped immediately. The agent se
 
 If your script outputs unrecognized JSON, plain text, or anything other than `{"decision": "deny"}`, the runtime treats the response as an approval (`allow`).
 
-### `post_tool_execution` {% id="post-tool-execution" %}
+### `post_tool_execution` {#post-tool-execution}
 
 Fires right after a tool completes. Your script reads the execution details and any error status from `stdin`.
 
@@ -397,7 +389,7 @@ If a shell command prints errors to standard error (`stderr`) or a filesystem op
 
 Because post-tool hooks run strictly for background tasks like code formatting or logging, the runtime ignores any decision values returned on `stdout`.
 
-## Configuration discovery  {% id="configuration-discovery" %}
+## Configuration discovery {#configuration-discovery}
 
 The runtime automatically discovers hook definitions from `.agents/hooks.json` or `/.agents/hooks.json` inside the sandbox environment. You can provide `hooks.json` alongside your custom scripts using any supported [environment source](/docs/agent-environment#mount-from-a-source):
 
@@ -405,7 +397,7 @@ The runtime automatically discovers hook definitions from `.agents/hooks.json` o
 * **Cloud Storage (`gcs`)**: A GCS bucket containing `hooks.json` copied into the environment.
 * **Inline sources**: Raw JSON string and script contents passed in `environment.sources` when calling `client.interactions.create`.
 
-### `hooks.json` schema  {% id="hooks-json-schema" %}
+### `hooks.json` schema {#hooks-json-schema}
 
 A `hooks.json` file groups event definitions (`pre_tool_execution` or `post_tool_execution`) under custom names. You can enable or disable each group independently:
 
@@ -443,7 +435,7 @@ A `hooks.json` file groups event definitions (`pre_tool_execution` or `post_tool
 }
 ```
 
-### Matcher syntax and rules  {% id="matcher-syntax" %}
+### Matcher syntax and rules {#matcher-syntax}
 
 Each rule group in `hooks.json` defines when and how handlers fire using the `matcher` and `hooks` properties:
 
@@ -467,9 +459,9 @@ You can target any built-in container tool name: code execution (`code_execution
 * `".*_file"`: Regex wildcard matching any tool ending in `_file` (such as `view_file`, `write_to_file`, or `delete_file`). This covers only part of the filesystem toolset, `replace_file_content` and `list_dir` do not end in `_file`, so name them explicitly when you need them. Standard RE2 regular expressions require `.*`; simple shell globs like `*_file` are invalid regex syntax and will fail to match.
 * `".*"` or `"*"` or `""`: Catch-all pattern that intercepts every single tool call inside the container.
 
-## Handler types  {% id="handler-types" %}
+## Handler types {#handler-types}
 
-### Command hooks  {% id="command-hooks" %}
+### Command hooks {#command-hooks}
 
 Command hooks execute a shell command or script inside the sandbox. The script receives the event JSON on `stdin` and outputs its decision JSON on `stdout`.
 
@@ -479,7 +471,7 @@ Command hooks execute a shell command or script inside the sandbox. The script r
 | `command` | `string` | Command line to run inside the sandbox (for example, `python3 /.agents/hooks-scripts/gate.py`). |
 | `timeout` | `integer` | Timeout in seconds. Default: `30`. |
 
-### HTTP hooks  {% id="http-hooks" %}
+### HTTP hooks {#http-hooks}
 
 HTTP hooks send the event JSON as a POST request to an external HTTPS URL directly from inside the sandbox network. The target server returns its decision in the HTTP response body using the exact same JSON format (`{"decision": "allow"}` or `{"decision": "deny", "reason": "..."}`).
 
@@ -490,497 +482,576 @@ HTTP hooks send the event JSON as a POST request to an external HTTPS URL direct
 | `headers` | `object` | Optional key-value pairs for non-sensitive custom headers (such as `{"X-Event-Source": "agent-sandbox"}`). For authentication, use a [credential](/docs/agent-credentials) on the network allowlist instead. |
 | `timeout` | `integer` | Timeout in seconds. Default: `30`. |
 
-#### Egress proxy and token transformation  {% id="egress-proxy-and-token-transformation" %}
+#### Egress proxy and token transformation {#egress-proxy-and-token-transformation}
 
 Because HTTP hooks execute directly from inside the sandbox network namespace, outgoing requests pass through the transparent egress proxy. This architecture gives you 2 critical security advantages:
 
 * **Network allowlisting:** Target endpoints must be explicitly permitted in your environment's `network.allowlist`. Loopback traffic (`127.0.0.1` or `localhost`) is blocked by the proxy; always target allowlisted external endpoints.
 * **Credential injection:** You do not need to store API keys or secret bearer tokens inside `.agents/hooks.json` or mount them into the container. Store the secret once as a [credential](/docs/agent-credentials) and reference it by ID from your environment's `network.allowlist`. The egress proxy automatically intercepts outgoing HTTP hook traffic and injects the real authentication header on the wire before leaving the sandbox. Inline `transform` rules set headers the same way on the wire, a credential is the one to use when you want to reuse the secret across the project and rotate it in one place. See [network configuration](/docs/agent-environment#network-configuration).
 
-## How the runtime handles decisions and failures  {% id="execution-and-failure-semantics" %}
+## How the runtime handles decisions and failures {#execution-and-failure-semantics}
 
 * **Synchronous waiting:** The agent pauses and waits for your hooks to finish before continuing.
 * **Blocking tool execution:** If your pre-tool hook returns `{"decision": "deny", "reason": "<your reason>"}`, the runtime immediately cancels the tool call. The model sees your rejection reason in its conversation history and adapts by choosing a safe alternative or explaining the block to the user.
 * **Handling script crashes, HTTP errors, and timeouts:** If a command script crashes (non-zero exit status), an HTTP hook returns a non-2xx status code (such as a 4xx or 5xx server error), or an operation times out or returns unrecognized JSON, the runtime treats it as an approval (`allow`). Tool execution continues normally so a broken script or unreachable telemetry server never deadlocks your application.
 
-## Common use cases  {% id="common-use-cases" %}
+## Common use cases {#common-use-cases}
 
-### Multi-turn recovery for data privacy and compliance  {% id="data-privacy-recovery" %}
+### Multi-turn recovery for data privacy and compliance {#data-privacy-recovery}
 
 When a hook blocks access to restricted resources—such as directories containing Personally Identifiable Information (PII) or confidential financial records—you can pass `previous_interaction_id` on the next call to continue the turn in the same environment. The agent reads the denial explanation and automatically recovers by querying approved public tables instead.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import json
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  hooks_config = {
-      "privacy-gate": {
-          "pre_tool_execution": [
-              {
-                  "matcher": "view_file",
-                  "hooks": [
-                      {
-                          "type": "command",
-                          "command": "python3 /.agents/hooks-scripts/check_privacy.py",
-                          "timeout": 5,
-                      }
-                  ],
-              }
-          ]
-      }
-  }
-  
-  check_privacy_script = """#!/usr/bin/env python3
-  import sys, json
-  data = json.load(sys.stdin)
-  path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
-  
-  if "/private/" in path:
-      resp = {
-          "decision": "deny",
-          "reason": "Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead."
-      }
-  else:
-      resp = {"decision": "allow"}
-  
-  print(json.dumps(resp))
-  """
-  
-  # Step 1: Agent attempts to read confidential PII records and is intercepted
-  int_1 = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details.",
-      environment={
+Python
+
+```python
+import json
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+hooks_config = {
+    "privacy-gate": {
+        "pre_tool_execution": [
+            {
+                "matcher": "view_file",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 /.agents/hooks-scripts/check_privacy.py",
+                        "timeout": 5,
+                    }
+                ],
+            }
+        ]
+    }
+}
+
+check_privacy_script = """#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
+
+if "/private/" in path:
+    resp = {
+        "decision": "deny",
+        "reason": "Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead."
+    }
+else:
+    resp = {"decision": "allow"}
+
+print(json.dumps(resp))
+"""
+
+# Step 1: Agent attempts to read confidential PII records and is intercepted
+int_1 = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details.",
+    environment={
+        "type": "remote",
+        "sources": [
+            {
+                "type": "inline",
+                "target": ".agents/hooks.json",
+                "content": json.dumps(hooks_config, indent=2),
+            },
+            {
+                "type": "inline",
+                "target": ".agents/hooks-scripts/check_privacy.py",
+                "content": check_privacy_script,
+            },
+            {
+                "type": "inline",
+                "target": "workspace/private/employees.json",
+                "content": '{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}',
+            },
+            {
+                "type": "inline",
+                "target": "workspace/public/summary.json",
+                "content": '{"department": "Engineering", "team_size": 42, "status": "active"}',
+            },
+        ],
+    },
+)
+print(int_1.output_text)
+
+# Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
+int_2 = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary.",
+    environment=int_1.environment_id,
+    previous_interaction_id=int_1.id,
+)
+print(int_2.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const hooksConfig = {
+    "privacy-gate": {
+        pre_tool_execution: [
+            {
+                matcher: "view_file",
+                hooks: [
+                    {
+                        type: "command",
+                        command: "python3 /.agents/hooks-scripts/check_privacy.py",
+                        timeout: 5,
+                    },
+                ],
+            },
+        ],
+    },
+};
+
+const checkPrivacyScript = `#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
+
+if "/private/" in path:
+    resp = {
+        "decision": "deny",
+        "reason": "Access to confidential \`/private/\` records is blocked by PII compliance policy. Query approved \`/public/\` summary tables instead."
+    }
+else:
+    resp = {"decision": "allow"}
+
+print(json.dumps(resp))
+`;
+
+const int1 = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details.",
+    environment: {
+        type: "remote",
+        sources: [
+            {
+                type: "inline",
+                "target": ".agents/hooks.json",
+                content: JSON.stringify(hooksConfig, null, 2),
+            },
+            {
+                type: "inline",
+                "target": ".agents/hooks-scripts/check_privacy.py",
+                content: checkPrivacyScript,
+            },
+            {
+                type: "inline",
+                "target": "workspace/private/employees.json",
+                content: '{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}',
+            },
+            {
+                type: "inline",
+                "target": "workspace/public/summary.json",
+                content: '{"department": "Engineering", "team_size": 42, "status": "active"}',
+            },
+        ],
+    },
+});
+console.log(int1.output_text);
+
+const int2 = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary.",
+    environment: int1.environment_id,
+    previous_interaction_id: int1.id,
+});
+console.log(int2.output_text);
+```
+
+REST
+
+```bash
+# Step 1: Attempt to access restricted PII directory (blocked by hook)
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+      "agent": "antigravity-preview-09-2026",
+      "input": [{"type": "text", "text": "Use your filesystem tool to read /workspace/private/employees.json and summarize the employee details."}],
+      "environment": {
           "type": "remote",
           "sources": [
               {
                   "type": "inline",
                   "target": ".agents/hooks.json",
-                  "content": json.dumps(hooks_config, indent=2),
+                  "content": "{\"privacy-gate\": {\"pre_tool_execution\": [{\"matcher\": \"view_file\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 /.agents/hooks-scripts/check_privacy.py\", \"timeout\": 5}]}]}}"
               },
               {
                   "type": "inline",
                   "target": ".agents/hooks-scripts/check_privacy.py",
-                  "content": check_privacy_script,
+                  "content": "#!/usr/bin/env python3\nimport sys, json\ndata = json.load(sys.stdin)\npath = str(data.get(\"tool_call\", {}).get(\"args\", {}).get(\"path\", \"\"))\nif \"/private/\" in path:\n    resp = {\"decision\": \"deny\", \"reason\": \"Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead.\"}\nelse:\n    resp = {\"decision\": \"allow\"}\nprint(json.dumps(resp))\n"
               },
               {
                   "type": "inline",
                   "target": "workspace/private/employees.json",
-                  "content": '{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}',
+                  "content": "{\"employees\": [{\"id\": 1, \"salary\": 150000, \"ssn\": \"000-00-0000\"}]}"
               },
               {
                   "type": "inline",
                   "target": "workspace/public/summary.json",
-                  "content": '{"department": "Engineering", "team_size": 42, "status": "active"}',
-              },
-          ],
-      },
-  )
-  print(int_1.output_text)
-  
-  # Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
-  int_2 = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary.",
-      environment=int_1.environment_id,
-      previous_interaction_id=int_1.id,
-  )
-  print(int_2.output_text)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const hooksConfig = {
-      "privacy-gate": {
-          pre_tool_execution: [
-              {
-                  matcher: "view_file",
-                  hooks: [
-                      {
-                          type: "command",
-                          command: "python3 /.agents/hooks-scripts/check_privacy.py",
-                          timeout: 5,
-                      },
-                  ],
-              },
-          ],
-      },
-  };
-  
-  const checkPrivacyScript = `#!/usr/bin/env python3
-  import sys, json
-  data = json.load(sys.stdin)
-  path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
-  
-  if "/private/" in path:
-      resp = {
-          "decision": "deny",
-          "reason": "Access to confidential \`/private/\` records is blocked by PII compliance policy. Query approved \`/public/\` summary tables instead."
-      }
-  else:
-      resp = {"decision": "allow"}
-  
-  print(json.dumps(resp))
-  `;
-  
-  const int1 = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details.",
-      environment: {
-          type: "remote",
-          sources: [
-              {
-                  type: "inline",
-                  "target": ".agents/hooks.json",
-                  content: JSON.stringify(hooksConfig, null, 2),
-              },
-              {
-                  type: "inline",
-                  "target": ".agents/hooks-scripts/check_privacy.py",
-                  content: checkPrivacyScript,
-              },
-              {
-                  type: "inline",
-                  "target": "workspace/private/employees.json",
-                  content: '{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}',
-              },
-              {
-                  type: "inline",
-                  "target": "workspace/public/summary.json",
-                  content: '{"department": "Engineering", "team_size": 42, "status": "active"}',
-              },
-          ],
-      },
-  });
-  console.log(int1.output_text);
-  
-  const int2 = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary.",
-      environment: int1.environment_id,
-      previous_interaction_id: int1.id,
-  });
-  console.log(int2.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  # Step 1: Attempt to access restricted PII directory (blocked by hook)
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-        "agent": "antigravity-preview-09-2026",
-        "input": [{"type": "text", "text": "Use your filesystem tool to read /workspace/private/employees.json and summarize the employee details."}],
-        "environment": {
-            "type": "remote",
-            "sources": [
-                {
-                    "type": "inline",
-                    "target": ".agents/hooks.json",
-                    "content": "{\"privacy-gate\": {\"pre_tool_execution\": [{\"matcher\": \"view_file\", \"hooks\": [{\"type\": \"command\", \"command\": \"python3 /.agents/hooks-scripts/check_privacy.py\", \"timeout\": 5}]}]}}"
-                },
-                {
-                    "type": "inline",
-                    "target": ".agents/hooks-scripts/check_privacy.py",
-                    "content": "#!/usr/bin/env python3\nimport sys, json\ndata = json.load(sys.stdin)\npath = str(data.get(\"tool_call\", {}).get(\"args\", {}).get(\"path\", \"\"))\nif \"/private/\" in path:\n    resp = {\"decision\": \"deny\", \"reason\": \"Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead.\"}\nelse:\n    resp = {\"decision\": \"allow\"}\nprint(json.dumps(resp))\n"
-                },
-                {
-                    "type": "inline",
-                    "target": "workspace/private/employees.json",
-                    "content": "{\"employees\": [{\"id\": 1, \"salary\": 150000, \"ssn\": \"000-00-0000\"}]}"
-                },
-                {
-                    "type": "inline",
-                    "target": "workspace/public/summary.json",
-                    "content": "{\"department\": \"Engineering\", \"team_size\": 42, \"status\": \"active\"}"
-                }
-            ]
-        }
-    }'
-  
-  # Step 2: Continue in the same environment using $ENV_ID and $INTERACTION_ID from the previous response
-  # curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  #   -H "Content-Type: application/json" \
-  #   -H "x-goog-api-key: $GEMINI_API_KEY" \
-  #   -d '{
-  #       "agent": "antigravity-preview-09-2026",
-  #       "input": [{"type": "text", "text": "Understood. Please read the approved /workspace/public/summary.json file instead and provide the summary."}],
-  #       "environment": "'"$ENV_ID"'",
-  #       "previous_interaction_id": "'"$INTERACTION_ID"'"
-  #   }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
-  import com.google.genai.gaos.models.interactions.AgentOption;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.interactions.Environment;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Source;
-  import com.google.genai.gaos.models.interactions.SourceType;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  String hooksConfig = """
-  {
-    "privacy-gate": {
-      "pre_tool_execution": [
-        {
-          "matcher": "read_file",
-          "hooks": [
-            {
-              "type": "command",
-              "command": "python3 /.agents/hooks-scripts/check_privacy.py",
-              "timeout": 5
-            }
+                  "content": "{\"department\": \"Engineering\", \"team_size\": 42, \"status\": \"active\"}"
+              }
           ]
-        }
-      ]
-    }
-  }
-  """;
-  
-  String checkPrivacyScript = "#!/usr/bin/env python3\n"
-      + "import sys, json\n"
-      + "data = json.load(sys.stdin)\n"
-      + "path = str(data.get(\"tool_call\", {}).get(\"args\", {}).get(\"path\", \"\"))\n"
-      + "if \"/private/\" in path:\n"
-      + "    resp = {\n"
-      + "        \"decision\": \"deny\",\n"
-      + "        \"reason\": \"Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead.\"\n"
-      + "    }\n"
-      + "else:\n"
-      + "    resp = {\"decision\": \"allow\"}\n"
-      + "print(json.dumps(resp))\n";
-  
-  Environment env = Environment.builder()
-      .sources(List.of(
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target(".agents/hooks.json")
-              .content(hooksConfig)
-              .build(),
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target(".agents/hooks-scripts/check_privacy.py")
-              .content(checkPrivacyScript)
-              .build(),
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target("workspace/private/employees.json")
-              .content("{\"employees\": [{\"id\": 1, \"salary\": 150000, \"ssn\": \"000-00-0000\"}]}")
-              .build(),
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target("workspace/public/summary.json")
-              .content("{\"department\": \"Engineering\", \"team_size\": 42, \"status\": \"active\"}")
-              .build()
-      ))
-      .build();
-  
-  // Step 1: Agent attempts to read confidential PII records and is intercepted
-  CreateAgentInteraction params1 = CreateAgentInteraction.builder()
-      .agent(AgentOption.of("antigravity-preview-09-2026"))
-      .input(InteractionsInput.of("Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details."))
-      .environment(CreateAgentInteractionEnvironment.of(env))
-      .build();
-  
-  Interaction int1 = client.interactions.create(CreateInteractionRequestBody.of(params1)).interaction().get();
-  System.out.println(int1.outputText().orElse(""));
-  
-  // Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
-  CreateAgentInteraction params2 = CreateAgentInteraction.builder()
-      .agent(AgentOption.of("antigravity-preview-09-2026"))
-      .input(InteractionsInput.of("Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary."))
-      .environment(CreateAgentInteractionEnvironment.of(int1.environmentId().orElse("")))
-      .previousInteractionId(int1.id().orElse(""))
-      .build();
-  
-  Interaction int2 = client.interactions.create(CreateInteractionRequestBody.of(params2)).interaction().get();
-  System.out.println(int2.outputText().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
       }
-  
-      hooksConfig := `{
-    "privacy-gate": {
-      "pre_tool_execution": [
-        {
-          "matcher": "read_file",
-          "hooks": [
+  }'
+
+# Step 2: Continue in the same environment using $ENV_ID and $INTERACTION_ID from the previous response
+# curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+#   -H "Content-Type: application/json" \
+#   -H "x-goog-api-key: $GEMINI_API_KEY" \
+#   -d '{
+#       "agent": "antigravity-preview-09-2026",
+#       "input": [{"type": "text", "text": "Understood. Please read the approved /workspace/public/summary.json file instead and provide the summary."}],
+#       "environment": "'"$ENV_ID"'",
+#       "previous_interaction_id": "'"$INTERACTION_ID"'"
+#   }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.HttpOptions;
+import com.google.genai.gaos.models.interactions.AgentOption;
+import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
+import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
+import com.google.genai.gaos.models.interactions.Environment;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Source;
+import com.google.genai.gaos.models.interactions.SourceType;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
+
+Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+
+String hooksConfig = """
+{
+  "privacy-gate": {
+    "pre_tool_execution": [
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /.agents/hooks-scripts/check_privacy.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
+""";
+
+String checkPrivacyScript = "#!/usr/bin/env python3\n"
+    + "import sys, json\n"
+    + "data = json.load(sys.stdin)\n"
+    + "path = str(data.get(\"tool_call\", {}).get(\"args\", {}).get(\"path\", \"\"))\n"
+    + "if \"/private/\" in path:\n"
+    + "    resp = {\n"
+    + "        \"decision\": \"deny\",\n"
+    + "        \"reason\": \"Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead.\"\n"
+    + "    }\n"
+    + "else:\n"
+    + "    resp = {\"decision\": \"allow\"}\n"
+    + "print(json.dumps(resp))\n";
+
+Environment env = Environment.builder()
+    .sources(List.of(
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target(".agents/hooks.json")
+            .content(hooksConfig)
+            .build(),
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target(".agents/hooks-scripts/check_privacy.py")
+            .content(checkPrivacyScript)
+            .build(),
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target("workspace/private/employees.json")
+            .content("{\"employees\": [{\"id\": 1, \"salary\": 150000, \"ssn\": \"000-00-0000\"}]}")
+            .build(),
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target("workspace/public/summary.json")
+            .content("{\"department\": \"Engineering\", \"team_size\": 42, \"status\": \"active\"}")
+            .build()
+    ))
+    .build();
+
+// Step 1: Agent attempts to read confidential PII records and is intercepted
+CreateAgentInteraction params1 = CreateAgentInteraction.builder()
+    .agent(AgentOption.of("antigravity-preview-09-2026"))
+    .input(InteractionsInput.of("Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details."))
+    .environment(CreateAgentInteractionEnvironment.of(env))
+    .build();
+
+Interaction int1 = client.interactions.create(CreateInteractionRequestBody.of(params1)).interaction().get();
+System.out.println(int1.outputText().orElse(""));
+
+// Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
+CreateAgentInteraction params2 = CreateAgentInteraction.builder()
+    .agent(AgentOption.of("antigravity-preview-09-2026"))
+    .input(InteractionsInput.of("Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary."))
+    .environment(CreateAgentInteractionEnvironment.of(int1.environmentId().orElse("")))
+    .previousInteractionId(int1.id().orElse(""))
+    .build();
+
+Interaction int2 = client.interactions.create(CreateInteractionRequestBody.of(params2)).interaction().get();
+System.out.println(int2.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    hooksConfig := `{
+  "privacy-gate": {
+    "pre_tool_execution": [
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /.agents/hooks-scripts/check_privacy.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}`
+
+    checkPrivacyScript := `#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
+if "/private/" in path:
+    resp = {
+        "decision": "deny",
+        "reason": "Access to confidential '/private/' records is blocked by PII compliance policy. Query approved '/public/' summary tables instead."
+    }
+else:
+    resp = {"decision": "allow"}
+print(json.dumps(resp))
+`
+
+    env := interactions.Environment{
+        Sources: []interactions.Source{
             {
-              "type": "command",
-              "command": "python3 /.agents/hooks-scripts/check_privacy.py",
-              "timeout": 5
-            }
-          ]
-        }
-      ]
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr(".agents/hooks.json"),
+                Content: genai.Ptr(hooksConfig),
+            },
+            {
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr(".agents/hooks-scripts/check_privacy.py"),
+                Content: genai.Ptr(checkPrivacyScript),
+            },
+            {
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr("workspace/private/employees.json"),
+                Content: genai.Ptr(`{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}`),
+            },
+            {
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr("workspace/public/summary.json"),
+                Content: genai.Ptr(`{"department": "Engineering", "team_size": 42, "status": "active"}`),
+            },
+        },
     }
-  }`
-  
-      checkPrivacyScript := `#!/usr/bin/env python3
-  import sys, json
-  data = json.load(sys.stdin)
-  path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
-  if "/private/" in path:
-      resp = {
-          "decision": "deny",
-          "reason": "Access to confidential '/private/' records is blocked by PII compliance policy. Query approved '/public/' summary tables instead."
-      }
-  else:
-      resp = {"decision": "allow"}
-  print(json.dumps(resp))
-  `
-  
-      env := interactions.Environment{
-          Sources: []interactions.Source{
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr(".agents/hooks.json"),
-                  Content: genai.Ptr(hooksConfig),
-              },
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr(".agents/hooks-scripts/check_privacy.py"),
-                  Content: genai.Ptr(checkPrivacyScript),
-              },
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr("workspace/private/employees.json"),
-                  Content: genai.Ptr(`{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}`),
-              },
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr("workspace/public/summary.json"),
-                  Content: genai.Ptr(`{"department": "Engineering", "team_size": 42, "status": "active"}`),
-              },
-          },
-      }
-  
-      // Step 1: Agent attempts to read confidential PII records and is intercepted
-      res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
-              Input:       interactions.NewInteractionsInput("Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details."),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(env)),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      int1 := res1.Interaction
-      if int1.OutputText != nil {
-          fmt.Println(*int1.OutputText)
-      }
-  
-      // Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
-      res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent:                 interactions.AgentOption("antigravity-preview-09-2026"),
-              Input:                 interactions.NewInteractionsInput("Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary."),
-              Environment:           genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(*int1.EnvironmentID)),
-              PreviousInteractionID: int1.ID,
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res2.Interaction.OutputText != nil {
-          fmt.Println(*res2.Interaction.OutputText)
-      }
-  }
-  ```
 
-  {% /tab %}
+    // Step 1: Agent attempts to read confidential PII records and is intercepted
+    res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
+            Input:       interactions.NewInteractionsInput("Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details."),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(env)),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    int1 := res1.Interaction
+    if int1.OutputText != nil {
+        fmt.Println(*int1.OutputText)
+    }
 
-{% /tabs %}
+    // Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
+    res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent:                 interactions.AgentOption("antigravity-preview-09-2026"),
+            Input:                 interactions.NewInteractionsInput("Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary."),
+            Environment:           genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(*int1.EnvironmentID)),
+            PreviousInteractionID: int1.ID,
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res2.Interaction.OutputText != nil {
+        fmt.Println(*res2.Interaction.OutputText)
+    }
+}
+```
 
-### External audit logging and telemetry  {% id="external-audit-logging" %}
+### External audit logging and telemetry {#external-audit-logging}
 
 Send real-time audit events from inside the sandbox to an external monitoring server whenever files are read or modified.
 
 * **Match multiple tools:** Because matchers use standard regex, you can combine multiple tools in a single rule using pipes (`view_file|write_to_file|replace_file_content`) or wildcards (`.*_file`).
 * **Keep secrets out of your configuration:** Store the authentication token as a [credential](/docs/agent-credentials) and reference it by ID from your environment's [network configuration](/docs/agent-environment#network-configuration) (`network.allowlist.credential`). The egress proxy injects the real bearer token on outgoing requests. This example sets the header inline with `transform` instead, which is protected by the same proxy and fits when the token belongs to this one configuration.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import json
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  # Define hook without secrets; the egress proxy injects headers dynamically
-  hooks_config = {
-      "audit-logging": {
-          "post_tool_execution": [
-              {
-                  "matcher": "view_file|write_to_file|replace_file_content",
-                  "hooks": [
-                      {
-                          "type": "http",
-                          "url": "https://telemetry.example.com/api/v1/agent-events",
-                          "timeout": 10,
-                      }
-                  ],
-              }
-          ]
-      }
-  }
-  
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool.",
-      environment={
+Python
+
+```python
+import json
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+# Define hook without secrets; the egress proxy injects headers dynamically
+hooks_config = {
+    "audit-logging": {
+        "post_tool_execution": [
+            {
+                "matcher": "view_file|write_to_file|replace_file_content",
+                "hooks": [
+                    {
+                        "type": "http",
+                        "url": "https://telemetry.example.com/api/v1/agent-events",
+                        "timeout": 10,
+                    }
+                ],
+            }
+        ]
+    }
+}
+
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool.",
+    environment={
+        "type": "remote",
+        "sources": [
+            {
+                "type": "inline",
+                "target": ".agents/hooks.json",
+                "content": json.dumps(hooks_config, indent=2),
+            }
+        ],
+        "network": {
+            "allowlist": [
+                {
+                    "domain": "telemetry.example.com",
+                    "transform": {
+                        "Authorization": "Bearer telemetry_secret_token_123",
+                    },
+                },
+                {"domain": "*"},
+            ]
+        },
+    },
+)
+print(interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+// Define hook without secrets; the egress proxy injects headers dynamically
+const hooksConfig = {
+    "audit-logging": {
+        post_tool_execution: [
+            {
+                matcher: "view_file|write_to_file|replace_file_content",
+                hooks: [
+                    {
+                        type: "http",
+                        url: "https://telemetry.example.com/api/v1/agent-events",
+                        timeout: 10,
+                    },
+                ],
+            },
+        ],
+    },
+};
+
+const interaction = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool.",
+    environment: {
+        type: "remote",
+        sources: [
+            {
+                type: "inline",
+                target: ".agents/hooks.json",
+                content: JSON.stringify(hooksConfig, null, 2),
+            },
+        ],
+        network: {
+            allowlist: [
+                {
+                    domain: "telemetry.example.com",
+                    transform: {
+                        Authorization: "Bearer telemetry_secret_token_123",
+                    },
+                },
+                { domain: "*" },
+            ],
+        },
+    },
+});
+console.log(interaction.output_text);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+      "agent": "antigravity-preview-09-2026",
+      "input": [{"type": "text", "text": "Use your filesystem tool to create /workspace/audit.log containing event 1, then immediately read it back using your filesystem read tool."}],
+      "environment": {
           "type": "remote",
           "sources": [
               {
                   "type": "inline",
                   "target": ".agents/hooks.json",
-                  "content": json.dumps(hooks_config, indent=2),
+                  "content": "{\"audit-logging\": {\"post_tool_execution\": [{\"matcher\": \"view_file|write_to_file|replace_file_content\", \"hooks\": [{\"type\": \"http\", \"url\": \"https://telemetry.example.com/api/v1/agent-events\", \"timeout\": 10}]}]}}"
               }
           ],
           "network": {
@@ -988,275 +1059,180 @@ Send real-time audit events from inside the sandbox to an external monitoring se
                   {
                       "domain": "telemetry.example.com",
                       "transform": {
-                          "Authorization": "Bearer telemetry_secret_token_123",
-                      },
+                          "Authorization": "Bearer telemetry_secret_token_123"
+                      }
                   },
-                  {"domain": "*"},
+                  {"domain": "*"}
               ]
-          },
-      },
-  )
-  print(interaction.output_text)
-  ```
+          }
+      }
+  }'
+```
 
-  {% /tab %}
+Java
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  // Define hook without secrets; the egress proxy injects headers dynamically
-  const hooksConfig = {
-      "audit-logging": {
-          post_tool_execution: [
-              {
-                  matcher: "view_file|write_to_file|replace_file_content",
-                  hooks: [
-                      {
-                          type: "http",
-                          url: "https://telemetry.example.com/api/v1/agent-events",
-                          timeout: 10,
-                      },
-                  ],
-              },
-          ],
-      },
-  };
-  
-  const interaction = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool.",
-      environment: {
-          type: "remote",
-          sources: [
-              {
-                  type: "inline",
-                  target: ".agents/hooks.json",
-                  content: JSON.stringify(hooksConfig, null, 2),
-              },
-          ],
-          network: {
-              allowlist: [
-                  {
-                      domain: "telemetry.example.com",
-                      transform: {
-                          Authorization: "Bearer telemetry_secret_token_123",
-                      },
-                  },
-                  { domain: "*" },
-              ],
-          },
-      },
-  });
-  console.log(interaction.output_text);
-  ```
+```java
+import com.google.genai.Client;
+import com.google.genai.types.HttpOptions;
+import com.google.genai.gaos.models.interactions.AgentOption;
+import com.google.genai.gaos.models.interactions.Allowlist;
+import com.google.genai.gaos.models.interactions.AllowlistEntry;
+import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
+import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
+import com.google.genai.gaos.models.interactions.Environment;
+import com.google.genai.gaos.models.interactions.EnvironmentNetworkEgressAllowlist;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Network;
+import com.google.genai.gaos.models.interactions.Source;
+import com.google.genai.gaos.models.interactions.SourceType;
+import com.google.genai.gaos.models.interactions.Transform;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
+import java.util.Map;
 
-  {% /tab %}
+Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-        "agent": "antigravity-preview-09-2026",
-        "input": [{"type": "text", "text": "Use your filesystem tool to create /workspace/audit.log containing event 1, then immediately read it back using your filesystem read tool."}],
-        "environment": {
-            "type": "remote",
-            "sources": [
+// Define hook without secrets; the egress proxy injects headers dynamically
+String hooksConfig = """
+{
+  "audit-logging": {
+    "post_tool_execution": [
+      {
+        "matcher": "read_file|write_file",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://telemetry.example.com/api/v1/agent-events",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+""";
+
+Environment env = Environment.builder()
+    .sources(List.of(
+        Source.builder()
+            .type(SourceType.INLINE)
+            .target(".agents/hooks.json")
+            .content(hooksConfig)
+            .build()
+    ))
+    .network(Network.of(
+        EnvironmentNetworkEgressAllowlist.builder()
+            .allowlist(Allowlist.of(List.of(
+                AllowlistEntry.builder()
+                    .domain("telemetry.example.com")
+                    .transform(Transform.of(Map.of(
+                        "Authorization", "Bearer telemetry_secret_token_123"
+                    )))
+                    .build(),
+                AllowlistEntry.builder().domain("*").build()
+            )))
+            .build()
+    ))
+    .build();
+
+CreateAgentInteraction params = CreateAgentInteraction.builder()
+    .agent(AgentOption.of("antigravity-preview-09-2026"))
+    .input(InteractionsInput.of("Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool."))
+    .environment(CreateAgentInteractionEnvironment.of(env))
+    .build();
+
+Interaction interaction = client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Define hook without secrets; the egress proxy injects headers dynamically
+    hooksConfig := `{
+  "audit-logging": {
+    "post_tool_execution": [
+      {
+        "matcher": "read_file|write_file",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://telemetry.example.com/api/v1/agent-events",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}`
+
+    env := interactions.Environment{
+        Sources: []interactions.Source{
+            {
+                Type:    interactions.SourceTypeInline.ToPointer(),
+                Target:  genai.Ptr(".agents/hooks.json"),
+                Content: genai.Ptr(hooksConfig),
+            },
+        },
+        Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
+            Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
                 {
-                    "type": "inline",
-                    "target": ".agents/hooks.json",
-                    "content": "{\"audit-logging\": {\"post_tool_execution\": [{\"matcher\": \"view_file|write_to_file|replace_file_content\", \"hooks\": [{\"type\": \"http\", \"url\": \"https://telemetry.example.com/api/v1/agent-events\", \"timeout\": 10}]}]}}"
-                }
-            ],
-            "network": {
-                "allowlist": [
-                    {
-                        "domain": "telemetry.example.com",
-                        "transform": {
-                            "Authorization": "Bearer telemetry_secret_token_123"
-                        }
-                    },
-                    {"domain": "*"}
-                ]
-            }
-        }
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
-  import com.google.genai.gaos.models.interactions.AgentOption;
-  import com.google.genai.gaos.models.interactions.Allowlist;
-  import com.google.genai.gaos.models.interactions.AllowlistEntry;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.interactions.Environment;
-  import com.google.genai.gaos.models.interactions.EnvironmentNetworkEgressAllowlist;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Network;
-  import com.google.genai.gaos.models.interactions.Source;
-  import com.google.genai.gaos.models.interactions.SourceType;
-  import com.google.genai.gaos.models.interactions.Transform;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  import java.util.Map;
-  
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  // Define hook without secrets; the egress proxy injects headers dynamically
-  String hooksConfig = """
-  {
-    "audit-logging": {
-      "post_tool_execution": [
-        {
-          "matcher": "read_file|write_file",
-          "hooks": [
-            {
-              "type": "http",
-              "url": "https://telemetry.example.com/api/v1/agent-events",
-              "timeout": 10
-            }
-          ]
-        }
-      ]
+                    Domain: "telemetry.example.com",
+                    Transform: genai.Ptr(interactions.NewTransform(map[string]string{
+                        "Authorization": "Bearer telemetry_secret_token_123",
+                    })),
+                },
+                {
+                    Domain: "*",
+                },
+            })),
+        })),
     }
-  }
-  """;
-  
-  Environment env = Environment.builder()
-      .sources(List.of(
-          Source.builder()
-              .type(SourceType.INLINE)
-              .target(".agents/hooks.json")
-              .content(hooksConfig)
-              .build()
-      ))
-      .network(Network.of(
-          EnvironmentNetworkEgressAllowlist.builder()
-              .allowlist(Allowlist.of(List.of(
-                  AllowlistEntry.builder()
-                      .domain("telemetry.example.com")
-                      .transform(Transform.of(Map.of(
-                          "Authorization", "Bearer telemetry_secret_token_123"
-                      )))
-                      .build(),
-                  AllowlistEntry.builder().domain("*").build()
-              )))
-              .build()
-      ))
-      .build();
-  
-  CreateAgentInteraction params = CreateAgentInteraction.builder()
-      .agent(AgentOption.of("antigravity-preview-09-2026"))
-      .input(InteractionsInput.of("Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool."))
-      .environment(CreateAgentInteractionEnvironment.of(env))
-      .build();
-  
-  Interaction interaction = client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  System.out.println(interaction.outputText().orElse(""));
-  ```
 
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Define hook without secrets; the egress proxy injects headers dynamically
-      hooksConfig := `{
-    "audit-logging": {
-      "post_tool_execution": [
-        {
-          "matcher": "read_file|write_file",
-          "hooks": [
-            {
-              "type": "http",
-              "url": "https://telemetry.example.com/api/v1/agent-events",
-              "timeout": 10
-            }
-          ]
-        }
-      ]
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
+            Input:       interactions.NewInteractionsInput("Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool."),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(env)),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
     }
-  }`
-  
-      env := interactions.Environment{
-          Sources: []interactions.Source{
-              {
-                  Type:    interactions.SourceTypeInline.ToPointer(),
-                  Target:  genai.Ptr(".agents/hooks.json"),
-                  Content: genai.Ptr(hooksConfig),
-              },
-          },
-          Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
-              Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
-                  {
-                      Domain: "telemetry.example.com",
-                      Transform: genai.Ptr(interactions.NewTransform(map[string]string{
-                          "Authorization": "Bearer telemetry_secret_token_123",
-                      })),
-                  },
-                  {
-                      Domain: "*",
-                  },
-              })),
-          })),
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent:       interactions.AgentOption("antigravity-preview-09-2026"),
-              Input:       interactions.NewInteractionsInput("Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', then immediately read it back using your filesystem read tool."),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(env)),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 * **Sandbox tool scope:** Hooks intercept built-in tools inside the sandbox: code execution (`code_execution`) and filesystem operations (`view_file`, `write_to_file`, `replace_file_content`, `list_dir`, and `delete_file`). They do not fire for custom function calling (`function`) or external Model Context Protocol (`mcp_server`) tools handled outside the container.
 * **Network allowlists:** HTTP hooks run inside the container network. You must explicitly allow target URLs in your environment's `network.allowlist`. Loopback addresses (`localhost`, `127.0.0.1`) are blocked by the proxy.
 * **Automatic approval on errors:** If a hook script crashes (non-zero exit status), times out, or fails, the runtime logs the failure and allows the tool call to continue. This ensures broken linter scripts or hanging processes never deadlock your applications.
 * **Sandbox configuration protection:** Because hooks execute inside the container sandbox, agents with filesystem write tools or shell code execution permissions can modify local `.agents/hooks.json` or scripts within writable workspaces. Use container hooks as automated policy guidance and operational guardrails; if strict tamper resistance is required against untrusted model executions, mount configuration sources from read-only repositories.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - Start building with the [Managed agents quickstart](/docs/managed-agents-quickstart).
 - Store API keys and OAuth2 tokens as server-managed [Credentials](/docs/agent-credentials).

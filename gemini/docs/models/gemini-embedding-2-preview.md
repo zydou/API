@@ -6,17 +6,16 @@
 
 # Gemini Embedding 2 preview model
 
-{% callout type="caution" %}
-  Gemini Embedding 2 Preview (`gemini-embedding-2-preview`) is
-  [deprecated](/docs/deprecations#embedding-deprecated-models). Effective
-  November 6, 2026, API requests to `gemini-embedding-2-preview` route to
-  [Gemini Embedding 2 (`gemini-embedding-2`)](/docs/models/gemini-embedding-2)
-  at [Gemini Embedding 2 rates](/docs/pricing#gemini-embedding-2). Update your
-  model string to `gemini-embedding-2`. `gemini-embedding-2` uses the same API
-  schema, pricing, and embedding space, so no other code changes or vector
-  re-indexing are needed.
-
-{% /callout %}
+> **Caution:**
+> 
+> Gemini Embedding 2 Preview (`gemini-embedding-2-preview`) is
+> [deprecated](/docs/deprecations#embedding-deprecated-models). Effective
+> November 6, 2026, API requests to `gemini-embedding-2-preview` route to
+> [Gemini Embedding 2 (`gemini-embedding-2`)](/docs/models/gemini-embedding-2)
+> at [Gemini Embedding 2 rates](/docs/pricing#gemini-embedding-2). Update your
+> model string to `gemini-embedding-2`. `gemini-embedding-2` uses the same API
+> schema, pricing, and embedding space, so no other code changes or vector
+> re-indexing are needed.
 
 Our first multimodal embedding model, providing efficient numerical mapping of
 text, images, video, audio, and PDFs into a single unified embedding space. The
@@ -24,162 +23,336 @@ Gemini Embedding 2 model is best for cross-modal semantic search, document
 retrieval, and recommendation systems that require fast, scalable similarity
 calculations across large multimodal datasets.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Embeddings](/docs/embeddings) page for full coverage
 of features and capabilities.
 
-## gemini-embedding-2-preview  {% id="gemini-embedding-2-preview" %}
+## gemini-embedding-2-preview {#gemini-embedding-2-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Gemini API**
-    `gemini-embedding-2-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Gemini API**
+`gemini-embedding-2-preview`
 
-  *     **Input** Text, image, video, audio, PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text embeddings
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Input**
+Text, image, video, audio, PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text embeddings
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 8,192
+Token limits[[*]](/docs/tokens)
 
-    **Output dimension size** Flexible, supports: 128 - 3072, Recommended: 768, 1536, 3072
+</td>
+<td>
 
+**Input token limit**
+8,192
 
-  ---
+**Output dimension size**
+Flexible, supports: 128 - 3072, Recommended: 768, 1536, 3072
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Versions
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+</td>
+<td>
 
-    *   Deprecated: `gemini-embedding-2-preview` (effective November 6, 2026, routes to `gemini-embedding-2`)
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
+*   Deprecated: `gemini-embedding-2-preview` (effective November 6, 2026, routes to `gemini-embedding-2`)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  * March 2026
+March 2026
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Pricing
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-embedding-2-preview#pricing) below.
-{% /table %}
+See [Pricing](/docs/models/gemini-embedding-2-preview#pricing) below.
 
-## Pricing  {% id="pricing" %}
+</td>
+</tr>
+</tbody>
+</table>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+## Pricing {#pricing}
 
-  ---
+Standard
 
-  * Text input price
-  * Free of charge
-  * $0.20
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Image input price
-  * Free of charge
-  * $0.45 ($0.00012 per image)
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * Audio input price
-  * Free of charge
-  * $6.50 ($0.00016 per second)
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Video input price
-  * Free of charge
-  * $12.00 ($0.00079 per frame)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Text input price
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+<th>
 
-  {% /tab %}
+Free of charge
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</th>
+<th>
 
-  ---
+$0.20
 
-  * Text input price
-  * Not available
-  * $0.10
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Image input price
 
-  * Image input price
-  * Not available
-  * $0.225 ($0.00006 per image)
+</td>
+<td>
 
-  ---
+Free of charge
 
-  * Audio input price
-  * Not available
-  * $3.25 ($0.00008 per second)
+</td>
+<td>
 
-  ---
+$0.45 ($0.00012 per image)
 
-  * Video input price
-  * Not available
-  * $6.00 ($0.000395 per frame)
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Audio input price
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</td>
+<td>
 
-  {% /tab %}
+Free of charge
 
-{% /tabs %}
+</td>
+<td>
+
+$6.50 ($0.00016 per second)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Video input price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$12.00 ($0.00079 per frame)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Batch
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Text input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.10
+
+</th>
+</tr>
+<tr>
+<td>
+
+Image input price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.225 ($0.00006 per image)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Audio input price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$3.25 ($0.00008 per second)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Video input price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$6.00 ($0.000395 per frame)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
 

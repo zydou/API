@@ -6,39 +6,37 @@
 
 # Starting a Live Music session
 
-{% callout type="caution" %}
-  The Live Music API (`BidiGenerateMusic` endpoint) and its only model,
-  [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp), are
-  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
-  December 15, 2026. Starting on that date, Live Music API sessions will fail with
-  WebSocket close errors. The API won't automatically reroute requests.
+> **Warning:**
+> 
+> The Live Music API (`BidiGenerateMusic` endpoint) and its only model,
+> [`lyria-realtime-exp`](/docs/models/lyria-realtime-exp), are
+> [deprecated](/docs/deprecations#lyria-models) and were shut down on
+> December 15, 2026. Live Music API sessions fail with WebSocket close errors,
+> and the API doesn't automatically reroute requests.
+> 
+> Remove or disable Live Music API and Google GenAI SDK `live.music.connect`
+> calls. There is no drop-in real-time streaming replacement.
+> 
+> For non-real-time music generation, use the
+> [`lyria-3.5`](/docs/models/lyria-3.5) or
+> [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
+> [Music generation](/docs/music-generation).
 
-  Remove or disable Live Music API and Google GenAI SDK `live.music.connect` calls
-  before December 15, 2026. There is no drop-in real-time streaming replacement.
+`WSS` `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateMusic`
 
-  For non-real-time music generation, use the
-  [`lyria-3.5`](/docs/models/lyria-3.5) or
-  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
-  [Generate music with Lyria 3.5](/docs/music-generation).
-
-{% /callout %}
-
-{% mark class="http-wss" %}{% icon name="sync_alt" /%}`WSS`{% /mark %} `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateMusic`
-
-A WebSocket connection establishes a session to keep a real-time communication
-with the model. After a client initiates a new connection the session can
-exchange messages with the server to:
+A WebSocket connection established a session for real-time communication with
+the model. After a client initiated a connection, the session exchanged messages
+with the server to:
 
 *   Send prompts and controls to steer music generation.
 *   Send music playback controls.
 *   Receive audio chunks.
 
-{% callout type="note" %}
-  The URL is for version `v1beta`.
+> **Note:**
+> 
+> The URL is for version `v1beta`.
 
-{% /callout %}
-
-## Session configuration  {% id="session-configuration" %}
+## Session configuration {#session-configuration}
 
 The initial message after connection sets the model to use during the session.
 
@@ -52,7 +50,7 @@ vary. You can look up the
 }
 ```
 
-## Send messages  {% id="send-messages" %}
+## Send messages {#send-messages}
 
 To exchange messages over the WebSocket connection, the client must send a JSON
 object over an open WebSocket connection. The JSON object must have **exactly
@@ -67,7 +65,7 @@ one** of the fields from the following object set:
 }
 ```
 
-### Supported client messages  {% id="client-messages" %}
+### Supported client messages {#client-messages}
 
 See the supported client messages in the following table:
 
@@ -78,7 +76,7 @@ See the supported client messages in the following table:
 | [`BidiGenerateMusicGenerationConfig`](/api-reference/live-music#BidiGenerateMusicGenerationConfig) | Configuration for music generation |
 | [`BidiGenerateMusicPlaybackControl`](/api-reference/live-music#BidiGenerateMusicPlaybackControl) | Playback control signals for model generation |
 
-## Receive messages  {% id="receive-messages" %}
+## Receive messages {#receive-messages}
 
 To receive messages from the server, listen for the WebSocket 'message' event,
 and then parse the result according to the definition of the supported server

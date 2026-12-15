@@ -6,77 +6,112 @@
 
 # Antigravity preview
 
-{% callout type="warning" %}
-  `antigravity-preview-05-2026` is [deprecated](/docs/deprecations#managed-agents) and will be shut down on October 5, 2026. Migrate to [`antigravity-preview-09-2026`](/docs/models/antigravity-preview-09-2026).
-
-{% /callout %}
+> **Warning:**
+> 
+> `antigravity-preview-05-2026` is
+> [deprecated](/docs/deprecations#managed-agents-deprecated-agents) and
+> automatically routes requests to
+> [`antigravity-preview-09-2026`](/docs/models/antigravity-preview-09-2026).
+> Migrate to `antigravity-preview-09-2026`; if you run local tools
+> (`local_environment`) or parse `function_call` steps, see the
+> [September 17, 2026 release notes](/docs/changelog#09-17-2026) for breaking
+> local-tool schema changes.
 
 A powerful general-purpose managed agent designed for autonomous, multi-step
 workflows. This model plans, reasons, runs code, manages files, and searches the
 web inside a secure, isolated Linux sandbox hosted by Google.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Antigravity Agent](/docs/antigravity-agent) page for full
 coverage of features, capabilities, and code samples.
 
-## antigravity-preview-05-2026  {% id="antigravity-preview-05-2026" %}
+## antigravity-preview-05-2026 {#antigravity-preview-05-2026}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Agent code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Interactions API**
-    `antigravity-preview-05-2026`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Agent code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Interactions API**
+`antigravity-preview-05-2026`
 
-  * **Input**
-    Text, Image
-    **Output**
-    Text
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+</td>
+<td>
 
-    {% /section %}
+**Input**
+Text, Image
+**Output**
+Text
 
-  * **Input context window**
-    1,048,576 (compacted at ~135k)
-    **Output token limit**
-    65,536
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Token limits[[*]](/docs/tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+<td>
 
-    {% /section %}
+**Input context window**
+1,048,576 (compacted at ~135k)
+**Output token limit**
+65,536
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Preview: `antigravity-preview-05-2026`
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Versions
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Shut down: `antigravity-preview-05-2026`
 
-  * May 2026
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
+
+Latest update
+
+</td>
+<td>
+
+May 2026
+
+</td>
+</tr>
+</tbody>
+</table>
 

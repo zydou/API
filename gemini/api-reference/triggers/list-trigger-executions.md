@@ -6,162 +6,113 @@
 
 # Listing trigger executions
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/triggers/{triggerId}/executions`
+`GET` `https://generativelanguage.googleapis.com/v1beta/triggers/{triggerId}/executions`
 
 Lists executions for a trigger.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **triggerId**: {% mark %}required{% /mark %} `string`
+**triggerId**: required `string`
 
-  The trigger ID to list executions from.
+The trigger ID to list executions from.
 
-  {% hr /%}
+**filter**: `string`
 
-  **filter**: `string`
+Optional. Filter expression.
 
-  Optional. Filter expression.
+**page_size**: `integer`
 
-  {% hr /%}
+The maximum number of executions to return per page.
 
-  **page_size**: `integer`
+**page_token**: `string`
 
-  The maximum number of executions to return per page.
+A page token from a previous call to list trigger executions.
 
-  {% hr /%}
+**Example request** {.example-heading}
 
-  **page_token**: `string`
+REST
 
-  A page token from a previous call to list trigger executions.
+```sh
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/triggers/$TRIGGER_ID/executions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% /section %}
+## Response {#response .hide-from-toc}
 
-  {% /left-column %}
+**trigger_executions**: `TriggerExecution array`
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+The list of trigger executions.
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/triggers/$TRIGGER_ID/executions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+**id**: required `string`
 
-  {% /tab %}
+Output only. Identifier. The ID of the trigger execution.
 
-  {% /tabs %}
+**trigger_id**: required `string`
 
-  {% /right-column %}
+Output only. Identifier. The ID of the trigger that created this execution.
 
-{% /two-column-layout %}
+**scheduled_time**: `string`
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+Output only. The time when the execution was scheduled to run.
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **trigger_executions**: `TriggerExecution array`
+**start_time**: `string`
 
-  The list of trigger executions.
+Output only. The time when the execution started.
 
-  {% /summary %}
+**end_time**: `string`
 
-  **id**: {% mark %}required{% /mark %} `string`
+Output only. The time when the execution finished.
 
-  Output only. Identifier. The ID of the trigger execution.
+**status**: `string enum`
 
-  **trigger_id**: {% mark %}required{% /mark %} `string`
+Output only. The status of the execution.
 
-  Output only. Identifier. The ID of the trigger that created this execution.
+Possible values:
 
-  **scheduled_time**: `string`
+- `in_progress`: The execution is currently in progress.
+- `completed`: The execution completed successfully.
+- `failed`: The execution failed.
+- `skipped`: The execution was skipped (e.g., previous execution still running).
+- `timed_out`: The execution timed out.
 
-  Output only. The time when the execution was scheduled to run.
+**interaction_id**: `string`
 
-  **start_time**: `string`
+Output only. The ID of the interaction created by this execution, if any.
 
-  Output only. The time when the execution started.
+**environment_id**: `string`
 
-  **end_time**: `string`
+Output only. The environment ID used for the execution.
 
-  Output only. The time when the execution finished.
+**error**: `string`
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+Output only. The error message if the execution failed.
 
-  Output only. The status of the execution.
+**next_page_token**: `string`
 
-  {% /summary %}
+A token to retrieve the next page of trigger executions. Pass it as `page_token` in the next request. If empty, there are no more pages.
 
-  Possible values:
+**Example response** {.example-heading}
 
-  - `in_progress`: The execution is currently in progress.
-  - `completed`: The execution completed successfully.
-  - `failed`: The execution failed.
-  - `skipped`: The execution was skipped (e.g., previous execution still running).
-  - `timed_out`: The execution timed out.
-
-  {% /details %}
-
-  **interaction_id**: `string`
-
-  Output only. The ID of the interaction created by this execution, if any.
-
-  **environment_id**: `string`
-
-  Output only. The environment ID used for the execution.
-
-  **error**: `string`
-
-  Output only. The error message if the execution failed.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **next_page_token**: `string`
-
-  A token to retrieve the next page of trigger executions. Pass it as `page_token` in the next request. If empty, there are no more pages.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "trigger_executions": [
-      {
-        "id": "string",
-        "trigger_id": "string",
-        "scheduled_time": "string",
-        "start_time": "string",
-        "end_time": "string",
-        "status": "in_progress",
-        "interaction_id": "string",
-        "environment_id": "string",
-        "error": "string"
-      }
-    ],
-    "next_page_token": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "trigger_executions": [
+    {
+      "id": "string",
+      "trigger_id": "string",
+      "scheduled_time": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "status": "in_progress",
+      "interaction_id": "string",
+      "environment_id": "string",
+      "error": "string"
+    }
+  ],
+  "next_page_token": "string"
+}
+```
 

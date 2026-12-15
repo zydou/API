@@ -46,12 +46,12 @@ gemini_llm = LLM(
 )
 ```
 
-## Define components  {% id="components" %}
+## Define components {#components}
 
 Build CrewAI applications using **Tools**, **Agents**, **Tasks**, and the
 **Crew** itself. The following sections explain each of these components.
 
-### Tools  {% id="tools" %}
+### Tools {#tools}
 
 Tools are capabilities that agents can use to interact with the outside world or
 perform specific actions. Here, you define a placeholder tool to simulate
@@ -88,7 +88,7 @@ class CustomerSupportDataTool(BaseTool):
 support_data_tool = CustomerSupportDataTool()
 ```
 
-### Agents  {% id="agents" %}
+### Agents {#agents}
 
 Agents are the individual AI workers in your crew. Each agent has a specific
 `role`, `goal`, `backstory`, assigned `llm`, and optional `tools`. For more
@@ -140,7 +140,7 @@ report_writer = Agent(
 )
 ```
 
-### Tasks  {% id="tasks" %}
+### Tasks {#tasks}
 
 Tasks define the specific assignments for the agents. Each task has a
 `description`, `expected_output`, and is assigned to an `agent`. Tasks are run
@@ -207,7 +207,7 @@ Ensure the report is easy to understand, focuses on actionable insights, and is 
 )
 ```
 
-### Crew  {% id="crew" %}
+### Crew {#crew}
 
 The `Crew` brings the agents and tasks together, defining the workflow process
 (such as "sequential").
@@ -223,7 +223,7 @@ support_analysis_crew = Crew(
 )
 ```
 
-## Run the crew  {% id="run-crew" %}
+## Run the crew {#run-crew}
 
 Finally, kick off the crew execution with any necessary inputs.
 

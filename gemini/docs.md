@@ -4,1374 +4,1092 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-{% two-column-layout %}
-  {% left-column %}
-# Welcome to Gemini API  {% class="h0" %}
+# Welcome to Gemini API {.h0}
 
-  Go from a quick prompt to production apps and agents with the Gemini API.
-    Tackle complex coding and multimodal reasoning with Gemini, score calibrated
-    decisions with the Decisions API, or hand multi-step work to a managed agent.
-    Stream voice and video with the Live API, or generate images with Nano Banana,
-    video with Gemini Omni, and music with Lyria.
+Go from a quick prompt to production apps and agents with the Gemini API.
+Tackle complex coding and multimodal reasoning with Gemini, score calibrated
+decisions with the Decisions API, or hand multi-step work to a managed agent.
+Stream voice and video with the Live API, or generate images with Nano Banana,
+video with Gemini Omni, and music with Lyria.
 
-  {% button href="/docs/get-started" size="large" variant="ais" %}Get Started{% /button %} {% button href="https://aistudio.google.com/apikey" size="large" variant="primary" %}Create API Key{% /button %}
+[Get Started](/docs/get-started) [Create API Key](https://aistudio.google.com/apikey)
 
-  {% /left-column %}
+Agents
 
-  {% right-column %}
-  {% tabs %}
-  {% tab label="Agents" %}
-  ```bash
-  # Set up your coding agent with these tools
-  
-  # Search live docs with the MCP server
-  npx add-mcp "https://gemini-api-docs-mcp.dev"
-  
-  # Add skills for current SDK syntax and rules
-  npx skills add google-gemini/gemini-skills --skill gemini-api-dev
-  
-  # In Antigravity, install both with one plugin
-  agy plugin install https://github.com/google-gemini/gemini-skills
-  
-  # Let your agent call the API from the terminal
-  curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
-  ```
+```bash
+# Set up your coding agent with these tools
 
-  {% /tab %}
+# Search live docs with the MCP server
+npx add-mcp "https://gemini-api-docs-mcp.dev"
 
-  {% tab filename="main.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-carbon",
-      input="Explain how AI works in a few words"
-  )
-  
-  print(interaction.output_text)
-  ```
+# Add skills for current SDK syntax and rules
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev
 
-  {% /tab %}
+# In Antigravity, install both with one plugin
+agy plugin install https://github.com/google-gemini/gemini-skills
 
-  {% tab filename="index.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-carbon",
-    input: "Explain how AI works in a few words",
-  });
-  
-  console.log(interaction.output_text);
-  ```
+# Let your agent call the API from the terminal
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
+```
 
-  {% /tab %}
+Python
 
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-carbon",
-      "input": "Explain how AI works in a few words"
-    }'
-  ```
+```python
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-carbon"))
-          .input(InteractionsInput.of("Explain how AI works in a few words"))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+interaction = client.interactions.create(
+    model="gemini-4-carbon",
+    input="Explain how AI works in a few words"
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-carbon"),
-              Input: interactions.NewInteractionsInput("Explain how AI works in a few words"),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api generate "Explain how AI works in a few words" -m gemini-4-carbon
-  ```
+const ai = new GoogleGenAI({});
 
-  {% /tab %}
+const interaction = await ai.interactions.create({
+  model: "gemini-4-carbon",
+  input: "Explain how AI works in a few words",
+});
 
-  {% /tabs %}
+console.log(interaction.output_text);
+```
 
-  {% /right-column %}
+REST
 
-{% /two-column-layout %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-carbon",
+    "input": "Explain how AI works in a few words"
+  }'
+```
 
-## Meet the models  {% class="hide-from-toc" id="meet-the-models" %}
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-carbon"))
+        .input(InteractionsInput.of("Explain how AI works in a few words"))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-carbon"),
+            Input: interactions.NewInteractionsInput("Explain how AI works in a few words"),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+CLI
+
+```bash
+gemini-api generate "Explain how AI works in a few words" -m gemini-4-carbon
+```
+
+## Meet the models {#meet-the-models .hide-from-toc}
 
 Compare reasoning depth, latency, and cost across our lineup in [Choosing a model](/docs/choosing-a-model).
 
-{% card-grid columns="3" %}
-  {% card description="Our most capable reasoning model with a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Carbon" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-4-carbon**
-  *   *Context* **1M tokens**
-  *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
+Gemini 4 Carbon — Our most capable reasoning model with a shared 1M context window and long decodes up to 1M tokens.
 
-  {% /section %}
+*   *Model code* **gemini-4-carbon**
+*   *Context* **1M tokens**
+*   *Max output* **64K / 1M tokens**
+*   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon" tooltip="Try Gemini 4 Carbon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-carbon" icon="arrow_forward" tooltip="View Gemini 4 Carbon model details" variant="icon-primary" /%}
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon) [/docs/models/gemini-4-carbon](/docs/models/gemini-4-carbon)
 
-  {% /section %}
+Gemini 4 Neon — Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a shared 1M context window and long decodes up to 1M tokens.
 
-  {% /card %}
+*   *Model code* **gemini-4-neon**
+*   *Context* **1M tokens**
+*   *Max output* **64K / 1M tokens**
+*   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
-  {% card description="Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows, featuring a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Neon" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-4-neon**
-  *   *Context* **1M tokens**
-  *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon) [/docs/models/gemini-4-neon](/docs/models/gemini-4-neon)
 
-  {% /section %}
+Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a shared 1M context window and long decodes up to 1M tokens.
 
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon" tooltip="Try Gemini 4 Neon in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-neon" icon="arrow_forward" tooltip="View Gemini 4 Neon model details" variant="icon-primary" /%}
+*   *Model code* **gemini-4-hydrogen**
+*   *Context* **1M tokens**
+*   *Max output* **64K / 1M tokens**
+*   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
 
-  {% /section %}
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
 
-  {% /card %}
+Gemini Decision 1 — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
 
-  {% card description="Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows, featuring a shared 1M context window and long decodes up to 1M tokens." title="Gemini 4 Hydrogen" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-4-hydrogen**
-  *   *Context* **1M tokens**
-  *   *Max output* **64K / 1M tokens**
-  *   *Modalities* **Text, Image, Audio, Video, Documents (PDF, Office, OpenDocument)**
+*   *Model code* **gemini-decision-1**
+*   *Context* **262K tokens**
+*   *Max output* **0 tokens (1,000 questions)**
+*   *Modalities* **Text, Image, Audio, Video, PDF**
 
-  {% /section %}
+[Try in AI Studio](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) [/docs/models/gemini-decision-1](/docs/models/gemini-decision-1)
 
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen" tooltip="Try Gemini 4 Hydrogen in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-4-hydrogen" icon="arrow_forward" tooltip="View Gemini 4 Hydrogen model details" variant="icon-primary" /%}
+Nano Banana 3 — High-efficiency image generation and editing model with native alpha transparency, layer decomposition, and object segmentation.
 
-  {% /section %}
+*   *Model code* **gemini-nano-banana-3**
+*   *Context* **128K tokens**
+*   *Max output* **64K tokens**
+*   *Modalities* **Text, Image, Video → Image, Text**
 
-  {% /card %}
+[Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3) [/docs/models/gemini-nano-banana-3](/docs/models/gemini-nano-banana-3)
 
-  {% card description="Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens." title="Gemini Decision 1" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-decision-1**
-  *   *Context* **262K tokens**
-  *   *Max output* **0 tokens (1,000 questions)**
-  *   *Modalities* **Text, Image, Audio, Video, PDF**
+[View all models](/docs/models)
 
-  {% /section %}
+## Explore Capabilities {#explore-capabilities .hide-from-toc}
 
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground" tooltip="Try Gemini Decision 1 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-decision-1" icon="arrow_forward" tooltip="View Gemini Decision 1 model details" variant="icon-primary" /%}
+Image
 
-  {% /section %}
+Python
 
-  {% /card %}
+```python
+import base64
+from google import genai
 
-  {% card description="High-efficiency image generation and editing model with native alpha transparency, layer decomposition, and object segmentation." title="Nano Banana 3" variant="model-card" %}
-  {% section class="model-specs" %}
-  *   *Model code* **gemini-nano-banana-3**
-  *   *Context* **128K tokens**
-  *   *Max output* **64K tokens**
-  *   *Modalities* **Text, Image, Video → Image, Text**
+client = genai.Client()
 
-  {% /section %}
+interaction = client.interactions.create(
+    model="gemini-nano-banana-3",
+    input="Generate an image of a nano banana dish in a fancy restaurant",
+    response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "2K"},
+)
 
-  {% section class="card-actions" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" tooltip="Try Nano Banana 3 in AI Studio" variant="primary" %}Try in AI Studio{% /button %} {% button href="/docs/models/gemini-nano-banana-3" icon="arrow_forward" tooltip="View Nano Banana 3 model details" variant="icon-primary" /%}
+with open("nano_banana.png", "wb") as f:
+    f.write(base64.b64decode(interaction.output_image.data))
+```
 
-  {% /section %}
+JavaScript
 
-  {% /card %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
 
-  {% card href="/docs/models" title="View all models" variant="view-more" /%}
+const ai = new GoogleGenAI({});
 
-{% /card-grid %}
+const interaction = await ai.interactions.create({
+  model: "gemini-nano-banana-3",
+  input: "Generate an image of a nano banana dish in a fancy restaurant",
+  response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
+});
 
-## Explore Capabilities  {% class="hide-from-toc" id="explore-capabilities" %}
+fs.writeFileSync("nano_banana.png", Buffer.from(interaction.output_image.data, "base64"));
+```
 
-{% tabs variant="showcase" %}
-  {% tab label="Image" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="image_gen.py" label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-nano-banana-3",
-      input="Generate an image of a nano banana dish in a fancy restaurant",
-      response_format={"type": "image", "aspect_ratio": "16:9", "image_size": "2K"},
-  )
-  
-  with open("nano_banana.png", "wb") as f:
-      f.write(base64.b64decode(interaction.output_image.data))
-  ```
-
-  {% /tab %}
-
-  {% tab filename="image_gen.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import * as fs from "node:fs";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-nano-banana-3",
-    input: "Generate an image of a nano banana dish in a fancy restaurant",
-    response_format: { type: "image", aspect_ratio: "16:9", image_size: "2K" },
-  });
-  
-  fs.writeFileSync("nano_banana.png", Buffer.from(interaction.output_image.data, "base64"));
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /left-column %}
-
-  {% right-column class="capability-details" %}
 ### Image generation
 
-  Generate and edit highly contextual images natively with Nano Banana models
-        using text, image, or interleaved multimodal prompts.
+Generate and edit highly contextual images natively with Nano Banana models
+using text, image, or interleaved multimodal prompts.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Native alpha transparency**, layer decomposition,
-      and object segmentation
-  *   {% icon name="check" /%} **Up to 8K resolution** with flexible aspect ratios
-  *   {% icon name="check" /%} **Multi-turn editing** and character consistency
-  *   {% icon name="check" /%} **Search-grounded** visual accuracy and text
-      rendering
+*    **Native alpha transparency**, layer decomposition,
+    and object segmentation
+*    **Up to 8K resolution** with flexible aspect ratios
+*    **Multi-turn editing** and character consistency
+*    **Search-grounded** visual accuracy and text
+    rendering
 
-  {% /section %}
+[Read docs](/docs/image-generation)
 
-  {% button href="/docs/image-generation" tooltip="Read Image generation docs" variant="ais" %}Read docs{% /button %}
+Video
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+import base64
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Video" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="video_gen.py" label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-omni-1.2-flash",
-      input="A cinematic close-up of two people talking by a window in the rain",
-  )
-  
-  with open("dialogue_example.mp4", "wb") as f:
-      f.write(base64.b64decode(interaction.output_video.data))
-  ```
+interaction = client.interactions.create(
+    model="gemini-omni-1.2-flash",
+    input="A cinematic close-up of two people talking by a window in the rain",
+)
 
-  {% /tab %}
+with open("dialogue_example.mp4", "wb") as f:
+    f.write(base64.b64decode(interaction.output_video.data))
+```
 
-  {% tab filename="video_gen.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import * as fs from "node:fs";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-omni-1.2-flash",
-    input: "A cinematic close-up of two people talking by a window in the rain",
-  });
-  
-  if (interaction.output_video?.data) {
-    fs.writeFileSync(
-      "dialogue_example.mp4",
-      Buffer.from(interaction.output_video.data, "base64")
-    );
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
 
-  {% /tabs %}
+const ai = new GoogleGenAI({});
 
-  {% /left-column %}
+const interaction = await ai.interactions.create({
+  model: "gemini-omni-1.2-flash",
+  input: "A cinematic close-up of two people talking by a window in the rain",
+});
 
-  {% right-column class="capability-details" %}
+if (interaction.output_video?.data) {
+  fs.writeFileSync(
+    "dialogue_example.mp4",
+    Buffer.from(interaction.output_video.data, "base64")
+  );
+}
+```
+
 ### Video generation
 
-  Create high-definition video with natively synchronized dialogue, sound effects,
-        and ambient audio from text or image prompts.
+Create high-definition video with natively synchronized dialogue, sound effects,
+and ambient audio from text or image prompts.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Native audio & dialogue** synchronized to motion
-  *   {% icon name="check" /%} **Frame interpolation** with first and last frame
-      control
-  *   {% icon name="check" /%} **Reference images** to preserve character and
-      style
+*    **Native audio & dialogue** synchronized to motion
+*    **Frame interpolation** with first and last frame
+    control
+*    **Reference images** to preserve character and
+    style
 
-  {% /section %}
+[Read docs](/docs/video)
 
-  {% button href="/docs/video" tooltip="Read Video generation docs" variant="ais" %}Read docs{% /button %}
+Voice
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+import asyncio
+from google import genai
+from google.genai import types
 
-  {% /tab %}
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% tab label="Voice" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="live_agent.py" label="Python" %}
-  ```python
-  import asyncio
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  async def main():
-      config = types.LiveConnectConfig(response_modalities=["AUDIO"])
-      async with client.aio.live.connect(
-          model="gemini-4-live", config=config
-      ) as session:
-          await session.send_client_content(
-              turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
-          )
-          async for response in session.receive():
-              if response.data is not None:
-                  # Stream raw PCM audio bytes to speaker
-                  pass
-  
-  asyncio.run(main())
-  ```
+async def main():
+    config = types.LiveConnectConfig(response_modalities=["AUDIO"])
+    async with client.aio.live.connect(
+        model="gemini-4-live", config=config
+    ) as session:
+        await session.send_client_content(
+            turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
+        )
+        async for response in session.receive():
+            if response.data is not None:
+                # Stream raw PCM audio bytes to speaker
+                pass
 
-  {% /tab %}
+asyncio.run(main())
+```
 
-  {% tab filename="live_agent.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI, Modality } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const session = await ai.live.connect({
-    model: "gemini-4-live",
-    config: { responseModalities: [Modality.AUDIO] },
-    callbacks: {
-      onmessage: (message) => {
-        if (message.serverContent?.modelTurn) {
-          // Handle low-latency streaming audio chunks
-        }
-      },
+JavaScript
+
+```javascript
+import { GoogleGenAI, Modality } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const session = await ai.live.connect({
+  model: "gemini-4-live",
+  config: { responseModalities: [Modality.AUDIO] },
+  callbacks: {
+    onmessage: (message) => {
+      if (message.serverContent?.modelTurn) {
+        // Handle low-latency streaming audio chunks
+      }
     },
-  });
-  
-  session.sendClientContent({
-    turns: [{ parts: [{ text: "Hello! Tell me a quick fun fact." }] }],
-  });
-  ```
+  },
+});
 
-  {% /tab %}
+session.sendClientContent({
+  turns: [{ parts: [{ text: "Hello! Tell me a quick fun fact." }] }],
+});
+```
 
-  {% /tabs %}
-
-  {% /left-column %}
-
-  {% right-column class="capability-details" %}
 ### Voice agents with Live API
 
-  Build real-time, bidirectional voice and video agents with sub-second latency,
-        natural barge-in, and live tool calling.
+Build real-time, bidirectional voice and video agents with sub-second latency,
+natural barge-in, and live tool calling.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Real-time WebSocket streaming** for audio and
-      video
-  *   {% icon name="check" /%} **Natural voice activity detection** and
-      interruption handling
-  *   {% icon name="check" /%} **Expressive multilingual voices** with proactive
-      audio
+*    **Real-time WebSocket streaming** for audio and
+    video
+*    **Natural voice activity detection** and
+    interruption handling
+*    **Expressive multilingual voices** with proactive
+    audio
 
-  {% /section %}
+[Read docs](/docs/live-api)
 
-  {% button href="/docs/live-api" tooltip="Read Live API docs" variant="ais" %}Read docs{% /button %}
+Interactive worlds
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+import asyncio
+from google import genai
 
-  {% /tab %}
 
-  {% tab label="Interactive worlds" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="world_gen.py" label="Python" %}
-  ```python
-  import asyncio
-  from google import genai
-  
-  
-  async def main():
-      client = genai.Client(http_options={"api_version": "v1beta"})
-      interaction = await client.aio.interactions.create(
-          model="genie-4", api_version="v1beta"
-      )
-      async with client.aio.interactions.connect(
-          interaction.id, api_version="v1beta"
-      ) as session:
-          await session.send(
-              {
-                  "event_type": "world_setup",
-                  "world_prompt": {
-                      "text": "First-person POV on a cobblestone bridge inside a living oil painting at twilight. Audio: Water lapping against stone, leaves rustling.",
-                  },
-              }
-          )
-          frames = 0
-          async for event in session.receive():
-              if event.event_type == "step.delta" and getattr(event.delta, "type", None) == "video":
-                  frames += 1
-                  if frames == 1:
-                      await session.send(
-                          {"event_type": "user_action", "action": "key_down", "input": "key_w"}
-                      )
-                  elif frames == 72:
-                      await session.complete()
-              elif event.event_type == "interaction.completed":
-                  break
-  
-  
-  asyncio.run(main())
-  ```
+async def main():
+    client = genai.Client(http_options={"api_version": "v1beta"})
+    interaction = await client.aio.interactions.create(
+        model="genie-4", api_version="v1beta"
+    )
+    async with client.aio.interactions.connect(
+        interaction.id, api_version="v1beta"
+    ) as session:
+        await session.send(
+            {
+                "event_type": "world_setup",
+                "world_prompt": {
+                    "text": "First-person POV on a cobblestone bridge inside a living oil painting at twilight. Audio: Water lapping against stone, leaves rustling.",
+                },
+            }
+        )
+        frames = 0
+        async for event in session.receive():
+            if event.event_type == "step.delta" and getattr(event.delta, "type", None) == "video":
+                frames += 1
+                if frames == 1:
+                    await session.send(
+                        {"event_type": "user_action", "action": "key_down", "input": "key_w"}
+                    )
+                elif frames == 72:
+                    await session.complete()
+            elif event.event_type == "interaction.completed":
+                break
 
-  {% /tab %}
 
-  {% tab filename="world_gen.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  // Connect in browser using an interaction-scoped authToken from your server
-  const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
-  const session = await clientAi.interactions.connect(interactionId, {
-    transport: "webrtc",
-    api_version: "v1beta",
-  });
-  
-  session.transport.setVideoElement(document.querySelector("#world-video"));
-  
-  await session.send({
-    event_type: "world_setup",
-    world_prompt: {
-      text: "First-person POV on a cobblestone bridge inside a living oil painting at twilight. Audio: Water lapping against stone, leaves rustling.",
-    },
-  });
-  
-  await session.send({
-    event_type: "user_action",
-    action: "key_down",
-    input: "key_w",
-  });
-  // Call await session.complete() when the user exits to stop billing
-  ```
+asyncio.run(main())
+```
 
-  {% /tab %}
+JavaScript
 
-  {% /tabs %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% /left-column %}
+// Connect in browser using an interaction-scoped authToken from your server
+const clientAi = new GoogleGenAI({ apiKey: authToken, apiVersion: "v1beta" });
+const session = await clientAi.interactions.connect(interactionId, {
+  transport: "webrtc",
+  api_version: "v1beta",
+});
 
-  {% right-column class="capability-details" %}
+session.transport.setVideoElement(document.querySelector("#world-video"));
+
+await session.send({
+  event_type: "world_setup",
+  world_prompt: {
+    text: "First-person POV on a cobblestone bridge inside a living oil painting at twilight. Audio: Water lapping against stone, leaves rustling.",
+  },
+});
+
+await session.send({
+  event_type: "user_action",
+  action: "key_down",
+  input: "key_w",
+});
+// Call await session.complete() when the user exits to stop billing
+```
+
 ### Interactive world generation
 
-  Stream steerable `24 fps` `16:9` worlds with synchronized `48 kHz` stereo audio
-        over WebRTC and WebSockets using Genie 4 on the Interactions API.
+Stream steerable `24 fps` `16:9` worlds with synchronized `48 kHz` stereo audio
+over WebRTC and WebSockets using Genie 4 on the Interactions API.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Real-time keyboard & camera control** (`WASD` and
-      arrow keys)
-  *   {% icon name="check" /%} **Live natural-language world shifts** and spoken
-      dialogue
-  *   {% icon name="check" /%} **Text and 16:9 reference image** world seeding
+*    **Real-time keyboard & camera control** (`WASD` and
+    arrow keys)
+*    **Live natural-language world shifts** and spoken
+    dialogue
+*    **Text and 16:9 reference image** world seeding
 
-  {% /section %}
+[Read docs](/docs/genie)
 
-  {% button href="/docs/genie" tooltip="Read Genie 4 interactive world generation docs" variant="ais" %}Read docs{% /button %}
+Decisions
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+from google import genai
 
-  {% /tab %}
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% tab label="Decisions" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
-      questions={
-          "is_damaged": {
-              "type": "noul",
-              "instructions": "Did the item arrive damaged?",
-          },
-      },
-  )
-  
-  answer = result.answers["is_damaged"]
-  print(f"P(damaged)={answer.noul:.2f} confidence={answer.confidence:.2f}")
-  ```
-
-  {% /tab %}
-
-  {% tab filename="decisions.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
-    questions: {
-      is_damaged: {
-        type: "noul",
-        instructions: "Did the item arrive damaged?",
-      },
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
+    questions={
+        "is_damaged": {
+            "type": "noul",
+            "instructions": "Did the item arrive damaged?",
+        },
     },
-  });
-  
-  const answer = result.answers?.is_damaged;
-  if (answer?.type === "noul") {
-    console.log(`P(damaged)=${answer.noul} confidence=${answer.confidence}`);
-  }
-  ```
+)
 
-  {% /tab %}
+answer = result.answers["is_damaged"]
+print(f"P(damaged)={answer.noul:.2f} confidence={answer.confidence:.2f}")
+```
 
-  {% /tabs %}
+JavaScript
 
-  {% /left-column %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% right-column class="capability-details" %}
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
+  questions: {
+    is_damaged: {
+      type: "noul",
+      instructions: "Did the item arrive damaged?",
+    },
+  },
+});
+
+const answer = result.answers?.is_damaged;
+if (answer?.type === "noul") {
+  console.log(`P(damaged)=${answer.noul} confidence=${answer.confidence}`);
+}
+```
+
 ### Calibrated decisions
 
-  Evaluate typed yes/no, single-select, and rubric score questions over text,
-        images, video, audio, and PDFs with [Gemini Decision 1](/docs/models/gemini-decision-1)
-        and zero output tokens.
+Evaluate typed yes/no, single-select, and rubric score questions over text,
+images, video, audio, and PDFs with [Gemini Decision 1](/docs/models/gemini-decision-1)
+and zero output tokens.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Calibrated probabilities** across yes/no, choice,
-      and ordered score rubrics
-  *   {% icon name="check" /%} **Up to 1,000 independent questions** over shared
-      input in a single prefill pass
-  *   {% icon name="check" /%} **Zero output tokens** across text, image, audio,
-      video, and PDF inputs
+*    **Calibrated probabilities** across yes/no, choice,
+    and ordered score rubrics
+*    **Up to 1,000 independent questions** over shared
+    input in a single prefill pass
+*    **Zero output tokens** across text, image, audio,
+    video, and PDF inputs
 
-  {% /section %}
+[Read docs](/docs/decisions-api)
 
-  {% button href="/docs/decisions-api" tooltip="Read Decisions API docs" variant="ais" %}Read docs{% /button %}
+Thinking
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Thinking" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="thinking.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Find the flaw in this distributed lock protocol and fix it.",
-      generation_config={
-          "thinking_level": "high",
-          "thinking_summaries": "auto",
-      },
-  )
-  
-  for step in interaction.steps:
-      if step.type == "thought":
-          for summary in step.summary or []:
-              print("Thought summary:", summary.text)
-  print("Answer:", interaction.output_text)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="thinking.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Find the flaw in this distributed lock protocol and fix it.",
-    generation_config: {
-      thinking_level: "high",
-      thinking_summaries: "auto",
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Find the flaw in this distributed lock protocol and fix it.",
+    generation_config={
+        "thinking_level": "high",
+        "thinking_summaries": "auto",
     },
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === "thought") {
-      for (const summary of step.summary ?? []) {
-        console.log("Thought summary:", summary.text);
-      }
+)
+
+for step in interaction.steps:
+    if step.type == "thought":
+        for summary in step.summary or []:
+            print("Thought summary:", summary.text)
+print("Answer:", interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Find the flaw in this distributed lock protocol and fix it.",
+  generation_config: {
+    thinking_level: "high",
+    thinking_summaries: "auto",
+  },
+});
+
+for (const step of interaction.steps) {
+  if (step.type === "thought") {
+    for (const summary of step.summary ?? []) {
+      console.log("Thought summary:", summary.text);
     }
   }
-  console.log("Answer:", interaction.output_text);
-  ```
+}
+console.log("Answer:", interaction.output_text);
+```
 
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /left-column %}
-
-  {% right-column class="capability-details" %}
 ### Adaptive thinking
 
-  Control how deeply Gemini reasons before responding—from low-latency `low`
-        thinking to deep multi-step `xhigh` reasoning.
+Control how deeply Gemini reasons before responding—from low-latency `low`
+thinking to deep multi-step `xhigh` reasoning.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Configurable thinking levels** (minimal, low,
-      medium, high, xhigh)
-  *   {% icon name="check" /%} **Transparent thought summaries** streamed in real
-      time
-  *   {% icon name="check" /%} **Interleaved reasoning** across tool calls and
-      code execution
+*    **Configurable thinking levels** (minimal, low,
+    medium, high, xhigh)
+*    **Transparent thought summaries** streamed in real
+    time
+*    **Interleaved reasoning** across tool calls and
+    code execution
 
-  {% /section %}
+[Read docs](/docs/thinking)
 
-  {% button href="/docs/thinking" tooltip="Read Adaptive thinking docs" variant="ais" %}Read docs{% /button %}
+Tools
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Tools" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="tools.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Who won the latest F1 Grand Prix and what were the lap times?",
-      tools=[{"type": "google_search"}, {"type": "code_execution"}],
-  )
-  
-  print(interaction.output_text)
-  ```
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Who won the latest F1 Grand Prix and what were the lap times?",
+    tools=[{"type": "google_search"}, {"type": "code_execution"}],
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% tab filename="tools.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Who won the latest F1 Grand Prix and what were the lap times?",
-    tools: [{ type: "google_search" }, { type: "code_execution" }],
-  });
-  
-  console.log(interaction.output_text);
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% /tabs %}
+const ai = new GoogleGenAI({});
 
-  {% /left-column %}
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Who won the latest F1 Grand Prix and what were the lap times?",
+  tools: [{ type: "google_search" }, { type: "code_execution" }],
+});
 
-  {% right-column class="capability-details" %}
+console.log(interaction.output_text);
+```
+
 ### Built-in tools & function calling
 
-  Connect Gemini to live information, computation, and your own backend APIs with
-        hosted tools and custom function declarations.
+Connect Gemini to live information, computation, and your own backend APIs with
+hosted tools and custom function declarations.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Google Search & URL Context** for live web
-      grounding
-  *   {% icon name="check" /%} **Code Execution** in a secure Python sandbox
-  *   {% icon name="check" /%} **Custom Function Calling** for parallel multi-tool
-      orchestration
+*    **Google Search & URL Context** for live web
+    grounding
+*    **Code Execution** in a secure Python sandbox
+*    **Custom Function Calling** for parallel multi-tool
+    orchestration
 
-  {% /section %}
+[Read docs](/docs/tools)
 
-  {% button href="/docs/tools" tooltip="Read Tools and function calling docs" variant="ais" %}Read docs{% /button %}
+Structured
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+from google import genai
+from pydantic import BaseModel, Field
 
-  {% /tab %}
+class FeedbackAnalysis(BaseModel):
+    sentiment: str = Field(description="positive, neutral, or negative")
+    summary: str = Field(description="One-sentence summary of the feedback.")
+    action_items: list[str]
 
-  {% tab label="Structured" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="structured.py" label="Python" %}
-  ```python
-  from google import genai
-  from pydantic import BaseModel, Field
-  
-  class FeedbackAnalysis(BaseModel):
-      sentiment: str = Field(description="positive, neutral, or negative")
-      summary: str = Field(description="One-sentence summary of the feedback.")
-      action_items: list[str]
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="The new dashboard is fast, but exporting CSVs fails on mobile.",
-      response_format={
-          "type": "text",
-          "mime_type": "application/json",
-          "schema": FeedbackAnalysis.model_json_schema(),
-      },
-  )
-  
-  print(interaction.output_text)
-  ```
+client = genai.Client()
 
-  {% /tab %}
-
-  {% tab filename="structured.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import { z } from "zod";
-  
-  const FeedbackSchema = z.object({
-    sentiment: z.enum(["positive", "neutral", "negative"]),
-    summary: z.string(),
-    actionItems: z.array(z.string()),
-  });
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "The new dashboard is fast, but exporting CSVs fails on mobile.",
-    response_format: {
-      type: "text",
-      mime_type: "application/json",
-      schema: z.toJSONSchema(FeedbackSchema),
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="The new dashboard is fast, but exporting CSVs fails on mobile.",
+    response_format={
+        "type": "text",
+        "mime_type": "application/json",
+        "schema": FeedbackAnalysis.model_json_schema(),
     },
-  });
-  
-  console.log(JSON.parse(interaction.output_text));
-  ```
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% /tabs %}
+JavaScript
 
-  {% /left-column %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+import { z } from "zod";
 
-  {% right-column class="capability-details" %}
+const FeedbackSchema = z.object({
+  sentiment: z.enum(["positive", "neutral", "negative"]),
+  summary: z.string(),
+  actionItems: z.array(z.string()),
+});
+
+const ai = new GoogleGenAI({});
+
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "The new dashboard is fast, but exporting CSVs fails on mobile.",
+  response_format: {
+    type: "text",
+    mime_type: "application/json",
+    schema: z.toJSONSchema(FeedbackSchema),
+  },
+});
+
+console.log(JSON.parse(interaction.output_text));
+```
+
 ### Structured outputs
 
-  Constrain Gemini responses to follow a strict JSON Schema, Pydantic model, or
-        Zod type for reliable downstream automation.
+Constrain Gemini responses to follow a strict JSON Schema, Pydantic model, or
+Zod type for reliable downstream automation.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Guaranteed JSON Schema** compliance on every
-      response
-  *   {% icon name="check" /%} **Native Pydantic & Zod** schema integration
-  *   {% icon name="check" /%} **Compatible with tools** like Google Search and
-      Code Execution
+*    **Guaranteed JSON Schema** compliance on every
+    response
+*    **Native Pydantic & Zod** schema integration
+*    **Compatible with tools** like Google Search and
+    Code Execution
 
-  {% /section %}
+[Read docs](/docs/structured-output)
 
-  {% button href="/docs/structured-output" tooltip="Read Structured outputs docs" variant="ais" %}Read docs{% /button %}
+Long context
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Long context" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="long_context.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  uploaded_file = client.files.upload(file="full_codebase_archive.txt")
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "document",
-              "uri": uploaded_file.uri,
-              "mime_type": uploaded_file.mime_type,
-          },
-          {
-              "type": "text",
-              "text": "Trace how authentication tokens are refreshed across all services.",
-          },
-      ],
-  )
-  
-  print(interaction.output_text)
-  ```
+uploaded_file = client.files.upload(file="full_codebase_archive.txt")
 
-  {% /tab %}
-
-  {% tab filename="long_context.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const uploadedFile = await ai.files.upload({
-    file: "full_codebase_archive.txt",
-    config: { mimeType: "text/plain" },
-  });
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "document",
-        uri: uploadedFile.uri,
-        mime_type: uploadedFile.mimeType,
-      },
-      {
-        type: "text",
-        text: "Trace how authentication tokens are refreshed across all services.",
-      },
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
+        {
+            "type": "document",
+            "uri": uploaded_file.uri,
+            "mime_type": uploaded_file.mime_type,
+        },
+        {
+            "type": "text",
+            "text": "Trace how authentication tokens are refreshed across all services.",
+        },
     ],
-  });
-  
-  console.log(interaction.output_text);
-  ```
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% /tabs %}
+JavaScript
 
-  {% /left-column %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% right-column class="capability-details" %}
+const ai = new GoogleGenAI({});
+
+const uploadedFile = await ai.files.upload({
+  file: "full_codebase_archive.txt",
+  config: { mimeType: "text/plain" },
+});
+
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "document",
+      uri: uploadedFile.uri,
+      mime_type: uploadedFile.mimeType,
+    },
+    {
+      type: "text",
+      text: "Trace how authentication tokens are refreshed across all services.",
+    },
+  ],
+});
+
+console.log(interaction.output_text);
+```
+
 ### Long context
 
-  Input up to 1 million tokens of code, video, audio, or documents in a single
-        prompt for deep cross-file reasoning and in-context learning.
+Input up to 1 million tokens of code, video, audio, or documents in a single
+prompt for deep cross-file reasoning and in-context learning.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **1M+ token context window** (~50,000 lines of code
-      or 8 novels)
-  *   {% icon name="check" /%} **Near-perfect recall** across long multimodal
-      inputs
-  *   {% icon name="check" /%} **Context caching** to reduce cost and latency on
-      repeated prompts
+*    **1M+ token context window** (~50,000 lines of code
+    or 8 novels)
+*    **Near-perfect recall** across long multimodal
+    inputs
+*    **Context caching** to reduce cost and latency on
+    repeated prompts
 
-  {% /section %}
+[Read docs](/docs/long-context)
 
-  {% button href="/docs/long-context" tooltip="Read Long context docs" variant="ais" %}Read docs{% /button %}
+Function calling
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+from google import genai
 
-  {% /tab %}
-
-  {% tab label="Function calling" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="function_calling.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  schedule_meeting = {
-      "type": "function",
-      "name": "schedule_meeting",
-      "description": "Schedules a meeting with attendees at a given date and time.",
-      "parameters": {
-          "type": "object",
-          "properties": {
-              "attendees": {"type": "array", "items": {"type": "string"}},
-              "date": {"type": "string"},
-              "time": {"type": "string"},
-              "topic": {"type": "string"},
-          },
-          "required": ["attendees", "date", "time", "topic"],
-      },
-  }
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
-      tools=[schedule_meeting],
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(step.name, step.arguments)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="function_calling.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const scheduleMeeting = {
-    type: "function",
-    name: "schedule_meeting",
-    description: "Schedules a meeting with attendees at a given date and time.",
-    parameters: {
-      type: "object",
-      properties: {
-        attendees: { type: "array", items: { type: "string" } },
-        date: { type: "string" },
-        time: { type: "string" },
-        topic: { type: "string" },
-      },
-      required: ["attendees", "date", "time", "topic"],
+schedule_meeting = {
+    "type": "function",
+    "name": "schedule_meeting",
+    "description": "Schedules a meeting with attendees at a given date and time.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "attendees": {"type": "array", "items": {"type": "string"}},
+            "date": {"type": "string"},
+            "time": {"type": "string"},
+            "topic": {"type": "string"},
+        },
+        "required": ["attendees", "date", "time", "topic"],
     },
-  };
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
-    tools: [scheduleMeeting],
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === "function_call") {
-      console.log(step.name, step.arguments);
-    }
+}
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
+    tools=[schedule_meeting],
+)
+
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(step.name, step.arguments)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const scheduleMeeting = {
+  type: "function",
+  name: "schedule_meeting",
+  description: "Schedules a meeting with attendees at a given date and time.",
+  parameters: {
+    type: "object",
+    properties: {
+      attendees: { type: "array", items: { type: "string" } },
+      date: { type: "string" },
+      time: { type: "string" },
+      topic: { type: "string" },
+    },
+    required: ["attendees", "date", "time", "topic"],
+  },
+};
+
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Schedule a meeting with Bob and Alice tomorrow at 10:00 AM about Q3 planning.",
+  tools: [scheduleMeeting],
+});
+
+for (const step of interaction.steps) {
+  if (step.type === "function_call") {
+    console.log(step.name, step.arguments);
   }
-  ```
+}
+```
 
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /left-column %}
-
-  {% right-column class="capability-details" %}
 ### Function calling
 
-  Connect Gemini to your own APIs, databases, and backend services with structured
-        function declarations and automatic argument extraction.
+Connect Gemini to your own APIs, databases, and backend services with structured
+function declarations and automatic argument extraction.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Parallel & compositional** multi-step function
-      calls
-  *   {% icon name="check" /%} **Strict schema adherence** for tool arguments
-  *   {% icon name="check" /%} **Seamless integration** with built-in tools and
-      thinking
+*    **Parallel & compositional** multi-step function
+    calls
+*    **Strict schema adherence** for tool arguments
+*    **Seamless integration** with built-in tools and
+    thinking
 
-  {% /section %}
+[Read docs](/docs/function-calling)
 
-  {% button href="/docs/function-calling" tooltip="Read Function calling docs" variant="ais" %}Read docs{% /button %}
+Document understanding
 
-  {% /right-column %}
+Python
 
-  {% /two-column-layout %}
+```python
+import base64
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Document understanding" %}
-  {% two-column-layout class="capability-panel" %}
-  {% left-column %}
-  {% tabs %}
-  {% tab filename="document_understanding.py" label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client()
-  
-  with open("financial_report.pdf", "rb") as f:
-      pdf_base64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "document",
-              "data": pdf_base64,
-              "mime_type": "application/pdf",
-          },
-          {
-              "type": "text",
-              "text": "Summarize the key revenue drivers and extract the Q4 table.",
-          },
-      ],
-  )
-  
-  print(interaction.output_text)
-  ```
+with open("financial_report.pdf", "rb") as f:
+    pdf_base64 = base64.b64encode(f.read()).decode("utf-8")
 
-  {% /tab %}
-
-  {% tab filename="document_understanding.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import * as fs from "node:fs";
-  
-  const ai = new GoogleGenAI({});
-  
-  const pdfData = fs.readFileSync("financial_report.pdf", {
-    encoding: "base64",
-  });
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "document",
-        data: pdfData,
-        mime_type: "application/pdf",
-      },
-      {
-        type: "text",
-        text: "Summarize the key revenue drivers and extract the Q4 table.",
-      },
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
+        {
+            "type": "document",
+            "data": pdf_base64,
+            "mime_type": "application/pdf",
+        },
+        {
+            "type": "text",
+            "text": "Summarize the key revenue drivers and extract the Q4 table.",
+        },
     ],
-  });
-  
-  console.log(interaction.output_text);
-  ```
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% /tabs %}
+JavaScript
 
-  {% /left-column %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
 
-  {% right-column class="capability-details" %}
+const ai = new GoogleGenAI({});
+
+const pdfData = fs.readFileSync("financial_report.pdf", {
+  encoding: "base64",
+});
+
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "document",
+      data: pdfData,
+      mime_type: "application/pdf",
+    },
+    {
+      type: "text",
+      text: "Summarize the key revenue drivers and extract the Q4 table.",
+    },
+  ],
+});
+
+console.log(interaction.output_text);
+```
+
 ### Document understanding
 
-  Process up to 1,000 pages of PDFs with native visual and textual comprehension
-        across tables, charts, diagrams, and layouts.
+Process up to 1,000 pages of PDFs with native visual and textual comprehension
+across tables, charts, diagrams, and layouts.
 
-  {% section class="capability-highlights" %}
-  *   {% icon name="check" /%} **Native vision-based PDF parsing** beyond plain
-      OCR
-  *   {% icon name="check" /%} **Up to 1,000 pages** per document in a single
-      request
-  *   {% icon name="check" /%} **Structured extraction** of complex tables, forms,
-      and figures
+*    **Native vision-based PDF parsing** beyond plain
+    OCR
+*    **Up to 1,000 pages** per document in a single
+    request
+*    **Structured extraction** of complex tables, forms,
+    and figures
 
-  {% /section %}
+[Read docs](/docs/document-processing)
 
-  {% button href="/docs/document-processing" tooltip="Read Document understanding docs" variant="ais" %}Read docs{% /button %}
+## Create agents {#create-agents .hide-from-toc}
 
-  {% /right-column %}
+Managed Agents give Gemini a workspace to plan and complete tasks on its own. In
+a single request, Gemini can write and run code, search the web, and create
+files in a hosted sandbox environment. Start with our prebuilt Antigravity
+agent, or customize it with your own instructions and tools.
 
-  {% /two-column-layout %}
+[Agents quickstart](/docs/managed-agents-quickstart) [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=antigravity-preview-09-2026)
 
-  {% /tab %}
+Python
 
-{% /tabs %}
+```python
+from google import genai
 
-## Create agents  {% class="hide-from-toc" id="create-agents" %}
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-{% two-column-layout %}
-  {% left-column %}
-  Managed Agents give Gemini a workspace to plan and complete tasks on its own. In
-    a single request, Gemini can write and run code, search the web, and create
-    files in a hosted sandbox environment. Start with our prebuilt Antigravity
-    agent, or customize it with your own instructions and tools.
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input=(
+        "Research the top 5 sustainable fashion brands, "
+        "compare their materials and pricing tiers, and "
+        "build an interactive dashboard in analysis.html."
+    ),
+    environment="remote"
+)
 
-  {% button href="/docs/managed-agents-quickstart" variant="ais" %}Agents quickstart{% /button %} {% button href="https://aistudio.google.com/prompts/new_chat?model=antigravity-preview-09-2026" tooltip="Try Managed Agents in AI Studio" variant="primary" %}Try in AI Studio{% /button %}
+print(interaction.output_text)
+```
 
-  {% /left-column %}
+JavaScript
 
-  {% right-column %}
-  {% tabs %}
-  {% tab filename="agent.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input=(
-          "Research the top 5 sustainable fashion brands, "
-          "compare their materials and pricing tiers, and "
-          "build an interactive dashboard in analysis.html."
-      ),
-      environment="remote"
-  )
-  
-  print(interaction.output_text)
-  ```
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% /tab %}
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
-  {% tab filename="agent.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const interaction = await ai.interactions.create({
-    agent: "antigravity-preview-09-2026",
-    input:
-      "Research the top 5 sustainable fashion brands, " +
-      "compare their materials and pricing tiers, and " +
-      "build an interactive dashboard in analysis.html.",
-    environment: "remote",
-  });
-  
-  console.log(interaction.output_text);
-  ```
+const interaction = await ai.interactions.create({
+  agent: "antigravity-preview-09-2026",
+  input:
+    "Research the top 5 sustainable fashion brands, " +
+    "compare their materials and pricing tiers, and " +
+    "build an interactive dashboard in analysis.html.",
+  environment: "remote",
+});
 
-  {% /tab %}
+console.log(interaction.output_text);
+```
 
-  {% tab filename="agent.sh" label="REST" %}
-  ```bash
-  curl -X POST \
-    "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "agent": "antigravity-preview-09-2026",
-      "input": "Research the top 5 sustainable fashion brands, compare their materials and pricing tiers, and build an interactive dashboard in analysis.html.",
-      "environment": "remote"
-    }'
-  ```
+REST
 
-  {% /tab %}
+```bash
+curl -X POST \
+  "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "agent": "antigravity-preview-09-2026",
+    "input": "Research the top 5 sustainable fashion brands, compare their materials and pricing tiers, and build an interactive dashboard in analysis.html.",
+    "environment": "remote"
+  }'
+```
 
-  {% tab filename="AgentQuickstart.java" label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
-  import com.google.genai.gaos.models.interactions.AgentOption;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-  import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  CreateAgentInteraction params =
-      CreateAgentInteraction.builder()
-          .agent(AgentOption.of("antigravity-preview-09-2026"))
-          .input(
-              InteractionsInput.of(
-                  "Research the top 5 sustainable fashion brands, "
-                      + "compare their materials and pricing tiers, and "
-                      + "build an interactive dashboard in analysis.html."))
-          .environment(CreateAgentInteractionEnvironment.of("remote"))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params))
-          .interaction()
-          .get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+Java
 
-  {% /tab %}
+```java
+import com.google.genai.Client;
+import com.google.genai.types.HttpOptions;
+import com.google.genai.gaos.models.interactions.AgentOption;
+import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
+import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent: interactions.AgentOption("antigravity-preview-09-2026"),
-              Input: interactions.NewInteractionsInput(
-                  "Research the top 5 sustainable fashion brands, " +
-                      "compare their materials and pricing tiers, and " +
-                      "build an interactive dashboard in analysis.html.",
-              ),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
 
-  {% /tab %}
+CreateAgentInteraction params =
+    CreateAgentInteraction.builder()
+        .agent(AgentOption.of("antigravity-preview-09-2026"))
+        .input(
+            InteractionsInput.of(
+                "Research the top 5 sustainable fashion brands, "
+                    + "compare their materials and pricing tiers, and "
+                    + "build an interactive dashboard in analysis.html."))
+        .environment(CreateAgentInteractionEnvironment.of("remote"))
+        .build();
 
-  {% tab filename="agent.sh" label="CLI" %}
-  ```bash
-  gemini-api agent run "Research the top 5 sustainable fashion brands, compare their materials and pricing tiers, and build an interactive dashboard in analysis.html." \
-    --agent antigravity-preview-09-2026 \
-    --body '{"environment":"remote"}'
-  ```
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params))
+        .interaction()
+        .get();
 
-  {% /tab %}
+System.out.println(interaction.outputText().orElse(""));
+```
 
-  {% /tabs %}
+Go
 
-  {% /right-column %}
+```go
+package main
 
-{% /two-column-layout %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-## Interactions API  {% class="hide-from-toc" id="interactions-api" %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent: interactions.AgentOption("antigravity-preview-09-2026"),
+            Input: interactions.NewInteractionsInput(
+                "Research the top 5 sustainable fashion brands, " +
+                    "compare their materials and pricing tiers, and " +
+                    "build an interactive dashboard in analysis.html.",
+            ),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+CLI
+
+```bash
+gemini-api agent run "Research the top 5 sustainable fashion brands, compare their materials and pricing tiers, and build an interactive dashboard in analysis.html." \
+  --agent antigravity-preview-09-2026 \
+  --body '{"environment":"remote"}'
+```
+
+## Interactions API {#interactions-api .hide-from-toc}
 
 The **Interactions API** has become our default interface as of June 2026 and is
 the best way to build with Gemini models and agents going forward. If you're
 starting a new project, you should use the Interactions API. While it remains
 supported, the `generateContent` API is now considered legacy.
 
-{% card-grid columns="3" %}
-  {% card description="Learn how the Interactions API manages conversation state, messages, and output formats." href="/docs/interactions-overview" icon="hub" title="Interactions Overview" variant="stacked-icon" /%}
+[Interactions Overview](/docs/interactions-overview) — Learn how the Interactions API manages conversation state, messages, and output formats.
 
-  {% card description="Step-by-step guide to transition your code from generateContent to the Interactions API." href="/docs/migrate-to-interactions" icon="swap_horiz" title="Migration Guide" variant="stacked-icon" /%}
+[Migration Guide](/docs/migrate-to-interactions) — Step-by-step guide to transition your code from generateContent to the Interactions API.
 
-  {% card description="Stream real-time tokens, incremental thoughts, and tool call events." href="/docs/streaming" icon="sensors" title="Streaming" variant="stacked-icon" /%}
+[Streaming](/docs/streaming) — Stream real-time tokens, incremental thoughts, and tool call events.
 
-{% /card-grid %}
-
-## Build in Google AI Studio  {% class="hide-from-toc" id="google-ai-studio" %}
+## Build in Google AI Studio {#google-ai-studio .hide-from-toc}
 
 Prototype prompts and managed agents in Playground, vibe-code full-stack web
 and Android apps in Build mode, and manage your plans, keys, and billing from
 one workspace.
 
-{% card-grid columns="3" %}
-  {% card description="Explore Playground, Build mode, agents, and account tools in Google AI Studio." href="/docs/ai-studio" icon="experiment" title="AI Studio overview" variant="stacked-icon" /%}
+[AI Studio overview](/docs/ai-studio) — Explore Playground, Build mode, agents, and account tools in Google AI Studio.
 
-  {% card description="Generate, iterate on, and publish full-stack web apps and native Android apps from a prompt." href="/docs/aistudio-build-mode" icon="rocket_launch" title="Build apps" variant="stacked-icon" /%}
+[Build apps](/docs/aistudio-build-mode) — Generate, iterate on, and publish full-stack web apps and native Android apps from a prompt.
 
-  {% card description="Diagnose access blocks, age verification, quota issues, and Google Cloud IAM permissions." href="/docs/troubleshoot-ai-studio" icon="tune" title="Troubleshoot AI Studio" variant="stacked-icon" /%}
-
-{% /card-grid %}
+[Troubleshoot AI Studio](/docs/troubleshoot-ai-studio) — Diagnose access blocks, age verification, quota issues, and Google Cloud IAM permissions.
 

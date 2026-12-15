@@ -6,15 +6,14 @@
 
 # Interactions API: Breaking changes migration guide (May 2026)
 
-{% callout type="warning" %}
-  This guide documents a completed migration. The Interactions API removed the
-  legacy `outputs` schema on June 8, 2026, and `steps` is the only supported
-  schema. Requests with the `Api-Revision: 2026-05-07` header or from Python or
-  JavaScript SDK versions earlier than 2.0.0 fail with an HTTP `400`
-  (`invalid_request`) error. For upgrade instructions, see
-  [How to migrate to the new schema](/docs/interactions-breaking-changes-may-2026#how-to-migrate).
-
-{% /callout %}
+> **Warning:**
+> 
+> This guide documents a completed migration. The Interactions API removed the
+> legacy `outputs` schema on June 8, 2026, and `steps` is the only supported
+> schema. Requests with the `Api-Revision: 2026-05-07` header or from Python or
+> JavaScript SDK versions earlier than 2.0.0 fail with an HTTP `400`
+> (`invalid_request`) error. For upgrade instructions, see
+> [How to migrate to the new schema](/docs/interactions-breaking-changes-may-2026#how-to-migrate).
 
 If you maintain a legacy `v1beta` Interactions API integration, use this
 historical reference to update your code. In May 2026, the API restructured its
@@ -31,7 +30,7 @@ across two categories of changes:
 Follow the steps in [How to migrate to the new schema](/docs/interactions-breaking-changes-may-2026#how-to-migrate) to
 update your integration.
 
-## Core change: `outputs` to `steps` {% id="steps-schema" %}
+## Core change: `outputs` to `steps` {#steps-schema}
 
 The new schema replaces the `outputs` array with a `steps` array.
 
@@ -41,266 +40,242 @@ The new schema replaces the `outputs` array with a `steps` array.
 `POST /interactions` returns only output steps. `GET /interactions/{id}`
 returns the full step timeline, including the initial `user_input` step.
 
-### Basic input/output (unary)  {% id="basic-unary" %}
+### Basic input/output (unary) {#basic-unary}
 
 #### Before (legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Request
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash", input="Tell me a joke."
-  )
-  
-  # Response access
-  print(interaction.outputs[-1].text)
-  ```
+Python
 
-  {% /tab %}
+```python
+# Request
+interaction = client.interactions.create(
+    model="gemini-3.8-flash", input="Tell me a joke."
+)
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Request
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Tell me a joke.'
-  });
-  
-  // Response access
-  console.log(interaction.outputs[-1].text);
-  ```
+# Response access
+print(interaction.outputs[-1].text)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Tell me a joke."
-    }'
-  ```
+```javascript
+// Request
+const interaction = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Tell me a joke.'
+});
 
-  ```none
-  // Response
-  {
-    "id": "int_123",
-    "role": "model",
-    {{ '<strong>' }}"outputs": [
-      {
-        "type": "text",
-        "text": "Why did the chicken cross the road?"
-      }
-    ]{{ '</strong>' }}
-  }
-  ```
+// Response access
+console.log(interaction.outputs[-1].text);
+```
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Tell me a joke."
+  }'
+```
+
+```none
+// Response
+{
+  "id": "int_123",
+  "role": "model",
+  {{ '<strong>' }}"outputs": [
+    {
+      "type": "text",
+      "text": "Why did the chicken cross the road?"
+    }
+  ]{{ '</strong>' }}
+}
+```
 
 #### After (new schema)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Request
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash", input="Tell me a joke."
-  )
-  
-  # Response access (Recommended sugar)
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+# Request
+interaction = client.interactions.create(
+    model="gemini-3.8-flash", input="Tell me a joke."
+)
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Request
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Tell me a joke.'
-  });
-  
-  // Response access (Recommended sugar)
-  console.log(interaction.output_text);
-  ```
+# Response access (Recommended sugar)
+print(interaction.output_text)
+```
 
-  Note: For details on SDK convenience properties (including `.output_text`,
-    `.output_image`, and `.output_audio`), see
-    [Access outputs with SDK convenience properties](/docs/interactions-overview#sdk-sugar)
-    in the overview.
+JavaScript
 
-  {% /tab %}
+```javascript
+// Request
+const interaction = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Tell me a joke.'
+});
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Tell me a joke."
-    }'
-  ```
+// Response access (Recommended sugar)
+console.log(interaction.output_text);
+```
 
-  ```html
-  // POST Response
-  {
-    "id": "int_123",
-    {{ '<strong>' }}"steps": [
-      {
-        "type": "model_output",
-        "content": [
-          {
-            "type": "text",
-            "text": "Why did the chicken cross the road?"
-          }
-        ]
-      }
-    ]{{ '</strong>' }}
-  }
-  
-  // GET /v1beta/interactions/int_123 (returns full timeline including input)
-  {
-    "id": "int_123",
-    "steps": [
-      {
-        "type": "user_input",
-        "content": [
-          { "type": "text", "text": "Tell me a joke." }
-        ]
-      },
-      {
-        "type": "model_output",
-        "content": [
-          {
-            "type": "text",
-            "text": "Why did the chicken cross the road?"
-          }
-        ]
-      }
-    ]
-  }
-  ```
+Note: For details on SDK convenience properties (including `.output_text`,
+`.output_image`, and `.output_audio`), see
+[Access outputs with SDK convenience properties](/docs/interactions-overview#sdk-sugar)
+in the overview.
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Tell me a joke."
+  }'
+```
 
-### Function calling  {% id="function-calling" %}
+```html
+// POST Response
+{
+  "id": "int_123",
+  {{ '<strong>' }}"steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "Why did the chicken cross the road?"
+        }
+      ]
+    }
+  ]{{ '</strong>' }}
+}
+
+// GET /v1beta/interactions/int_123 (returns full timeline including input)
+{
+  "id": "int_123",
+  "steps": [
+    {
+      "type": "user_input",
+      "content": [
+        { "type": "text", "text": "Tell me a joke." }
+      ]
+    },
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "Why did the chicken cross the road?"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Function calling {#function-calling}
 
 The request structure remains unchanged, but the response replaces the flat
 `outputs` content with structured steps.
 
 #### Before (legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Accessing function call in legacy schema
-  for output in interaction.outputs:
-      if output.type == "function_call":
-          print(f"Calling {output.name} with {output.arguments}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# Accessing function call in legacy schema
+for output in interaction.outputs:
+    if output.type == "function_call":
+        print(f"Calling {output.name} with {output.arguments}")
+```
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Accessing function call in legacy schema
-  for (const output of interaction.outputs) {
-      if (output.type === 'function_call') {
-          console.log(`Calling ${output.name} with ${JSON.stringify(output.arguments)}`);
-      }
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+// Accessing function call in legacy schema
+for (const output of interaction.outputs) {
+    if (output.type === 'function_call') {
+        console.log(`Calling ${output.name} with ${JSON.stringify(output.arguments)}`);
+    }
+}
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```json
-  // Response
-  {
-    "id": "int_001",
-    "role": "model",
-    "status": "requires_action",
-    {{ '<strong>' }}"outputs": [
-      {
-        "type": "thought",
-        "signature": "abc123..."
-      },
-      {
-        "type": "function_call",
-        "id": "fc_1",
-        "name": "get_weather",
-        "arguments": { "location": "Boston, MA" }
-      }
-    ]{{ '</strong>' }}
-  }
-  ```
+REST
 
-  {% /tab %}
-
-{% /tabs %}
+```json
+// Response
+{
+  "id": "int_001",
+  "role": "model",
+  "status": "requires_action",
+  {{ '<strong>' }}"outputs": [
+    {
+      "type": "thought",
+      "signature": "abc123..."
+    },
+    {
+      "type": "function_call",
+      "id": "fc_1",
+      "name": "get_weather",
+      "arguments": { "location": "Boston, MA" }
+    }
+  ]{{ '</strong>' }}
+}
+```
 
 #### After (new schema)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Accessing function call in new steps schema
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(f"Calling {step.name} with {step.arguments}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# Accessing function call in new steps schema
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Calling {step.name} with {step.arguments}")
+```
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Accessing function call in new steps schema
-  for (const step of interaction.steps) {
-      if (step.type === 'function_call') {
-          console.log(`Calling ${step.name} with ${JSON.stringify(step.arguments)}`);
-      }
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+// Accessing function call in new steps schema
+for (const step of interaction.steps) {
+    if (step.type === 'function_call') {
+        console.log(`Calling ${step.name} with ${JSON.stringify(step.arguments)}`);
+    }
+}
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```json
-  // POST Response
-  {
-    "id": "int_001",
-    "status": "requires_action",
-    {{ '<strong>' }}"steps": [
-      {
-        "type": "thought",
-        "summary": [{
-          "type": "text",
-          "text": "I need to check the weather in Boston..."
-        }],
-        "signature": "abc123..."
-      },
-      {
-        "type": "function_call",
-        "id": "fc_1",
-        "name": "get_weather",
-        "arguments": { "location": "Boston, MA" }
-      }
-    ]{{ '</strong>' }}
-  }
-  ```
+REST
 
-  {% /tab %}
+```json
+// POST Response
+{
+  "id": "int_001",
+  "status": "requires_action",
+  {{ '<strong>' }}"steps": [
+    {
+      "type": "thought",
+      "summary": [{
+        "type": "text",
+        "text": "I need to check the weather in Boston..."
+      }],
+      "signature": "abc123..."
+    },
+    {
+      "type": "function_call",
+      "id": "fc_1",
+      "name": "get_weather",
+      "arguments": { "location": "Boston, MA" }
+    }
+  ]{{ '</strong>' }}
+}
+```
 
-{% /tabs %}
-
-### Server-side tools  {% id="server-side-tools" %}
+### Server-side tools {#server-side-tools}
 
 Server-side tools (like Google Search or Code Execution) now yield specific
 step types in the `steps` array. While the legacy schema returned these
@@ -309,177 +284,165 @@ moves them into the `steps` array. The following examples use Google Search.
 
 #### Before (legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Accessing search results in legacy schema
-  for output in interaction.outputs:
-      if output.type == "google_search_call":
-          print(f"Searched for: {output.arguments.queries}")
-      elif output.type == "google_search_result":
-          print(f"Found results: {output.result.rendered_content}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# Accessing search results in legacy schema
+for output in interaction.outputs:
+    if output.type == "google_search_call":
+        print(f"Searched for: {output.arguments.queries}")
+    elif output.type == "google_search_result":
+        print(f"Found results: {output.result.rendered_content}")
+```
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Accessing search results in legacy schema
-  for (const output of interaction.outputs) {
-      if (output.type === 'google_search_call') {
-          console.log(`Searched for: ${output.arguments.queries}`);
-      } else if (output.type === 'google_search_result') {
-          console.log(`Found results: ${output.result.renderedContent}`);
+JavaScript
+
+```javascript
+// Accessing search results in legacy schema
+for (const output of interaction.outputs) {
+    if (output.type === 'google_search_call') {
+        console.log(`Searched for: ${output.arguments.queries}`);
+    } else if (output.type === 'google_search_result') {
+        console.log(`Found results: ${output.result.renderedContent}`);
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Who won the last Super Bowl?",
+    "tools": [
+      { "type": "google_search" }
+    ]
+  }'
+```
+
+```html
+// Response
+{
+  "id": "int_456",
+  {{ '<strong>' }}"outputs": [
+    {
+      "type": "google_search_call",
+      "id": "gs_1",
+      "arguments": { "queries": ["last Super Bowl winner"] }
+    },
+    {
+      "type": "google_search_result",
+      "call_id": "gs_1",
+      "result": {
+        "rendered_content": "...",
+        "url": "https://www.nfl.com/super-bowl"
       }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Who won the last Super Bowl?",
-      "tools": [
-        { "type": "google_search" }
-      ]
-    }'
-  ```
-
-  ```html
-  // Response
-  {
-    "id": "int_456",
-    {{ '<strong>' }}"outputs": [
-      {
-        "type": "google_search_call",
-        "id": "gs_1",
-        "arguments": { "queries": ["last Super Bowl winner"] }
-      },
-      {
-        "type": "google_search_result",
-        "call_id": "gs_1",
-        "result": {
-          "rendered_content": "...",
-          "url": "https://www.nfl.com/super-bowl"
+    },
+    {
+      "type": "text",
+      "text": "The Kansas City Chiefs won the last Super Bowl.",
+      "annotations": [
+        {
+          "start_index": 4,
+          "end_index": 22,
+          "source": "https://www.nfl.com/super-bowl"
         }
-      },
-      {
-        "type": "text",
-        "text": "The Kansas City Chiefs won the last Super Bowl.",
-        "annotations": [
-          {
-            "start_index": 4,
-            "end_index": 22,
-            "source": "https://www.nfl.com/super-bowl"
-          }
-        ]
-      }
-    ]{{ '</strong>' }},
-    "status": "completed"
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+      ]
+    }
+  ]{{ '</strong>' }},
+  "status": "completed"
+}
+```
 
 #### After (new schema)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Accessing search results in new steps schema
-  for step in interaction.steps:
-      if step.type == "google_search_call":
-          print(f"Searched for: {step.arguments.queries}")
-      elif step.type == "google_search_result":
-          print(f"Found results: {step.result[0].search_suggestions}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# Accessing search results in new steps schema
+for step in interaction.steps:
+    if step.type == "google_search_call":
+        print(f"Searched for: {step.arguments.queries}")
+    elif step.type == "google_search_result":
+        print(f"Found results: {step.result[0].search_suggestions}")
+```
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Accessing search results in new steps schema
-  for (const step of interaction.steps) {
-      if (step.type === 'google_search_call') {
-          console.log(`Searched for: ${step.arguments.queries}`);
-      } else if (step.type === 'google_search_result') {
-          console.log(`Found results: ${step.result[0].search_suggestions}`);
-      }
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+// Accessing search results in new steps schema
+for (const step of interaction.steps) {
+    if (step.type === 'google_search_call') {
+        console.log(`Searched for: ${step.arguments.queries}`);
+    } else if (step.type === 'google_search_result') {
+        console.log(`Found results: ${step.result[0].search_suggestions}`);
+    }
+}
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Who won the last Super Bowl?",
-      "tools": [
-        { "type": "google_search" }
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Who won the last Super Bowl?",
+    "tools": [
+      { "type": "google_search" }
+    ]
+  }'
+```
+
+```html
+// POST Response
+{
+  "id": "int_456",
+  {{ '<strong>' }}"steps": [
+    {
+      "type": "google_search_call",
+      "id": "gs_1",
+      "arguments": { "queries": ["last Super Bowl winner"] },
+      "signature": "abc123..."
+    },
+    {
+      "type": "google_search_result",
+      "call_id": "gs_1",
+      "result": {
+        "search_suggestions": "..."
+      },
+      "signature": "abc123..."
+    },
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "The Kansas City Chiefs won the last Super Bowl.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.nfl.com/super-bowl",
+              "title": "NFL.com",
+              "start_index": 4,
+              "end_index": 22
+            }
+          ]
+        }
       ]
-    }'
-  ```
+    }
+  ]{{ '</strong>' }},
+  "status": "completed"
+}
+```
 
-  ```html
-  // POST Response
-  {
-    "id": "int_456",
-    {{ '<strong>' }}"steps": [
-      {
-        "type": "google_search_call",
-        "id": "gs_1",
-        "arguments": { "queries": ["last Super Bowl winner"] },
-        "signature": "abc123..."
-      },
-      {
-        "type": "google_search_result",
-        "call_id": "gs_1",
-        "result": {
-          "search_suggestions": "..."
-        },
-        "signature": "abc123..."
-      },
-      {
-        "type": "model_output",
-        "content": [
-          {
-            "type": "text",
-            "text": "The Kansas City Chiefs won the last Super Bowl.",
-            "annotations": [
-              {
-                "type": "url_citation",
-                "url": "https://www.nfl.com/super-bowl",
-                "title": "NFL.com",
-                "start_index": 4,
-                "end_index": 22
-              }
-            ]
-          }
-        ]
-      }
-    ]{{ '</strong>' }},
-    "status": "completed"
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### Streaming  {% id="streaming" %}
+### Streaming {#streaming}
 
 Streaming exposes new event types:
 
-#### New event types  {% id="event-types" %}
+#### New event types {#event-types}
 
 -  `interaction.created`
 -  `interaction.completed`
@@ -495,7 +458,7 @@ the `event_type` field of the JSON payload, matching the SSE `event:` line.
 [webhook event names](/docs/webhooks#event-catalog), whereas SSE streams report
 status transitions through the `interaction.status_update` event.
 
-#### Deprecated event types  {% id="deprecated-event-types" %}
+#### Deprecated event types {#deprecated-event-types}
 
 The following legacy event types are replaced by the new events listed above:
 
@@ -511,163 +474,151 @@ stream the arguments as partial JSON strings (using `arguments_delta`). You
 must accumulate these deltas to get the full arguments. This differs from
 unary calls where you receive the complete function call object at once.
 
-#### Examples  {% id="streaming-examples" %}
+#### Examples {#streaming-examples}
 
 ##### Before (Legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Legacy streaming used content.delta
-  stream = client.interactions.create(
-      model="gemini-3.8-flash",
-      input="Explain quantum entanglement in simple terms.",
-      stream=True,
-  )
-  
-  for chunk in stream:
-      if chunk.event_type == "content.delta":
-          if chunk.delta.type == "text":
-              print(chunk.delta.text, end="", flush=True)
-  ```
+Python
 
-  {% /tab %}
+```python
+# Legacy streaming used content.delta
+stream = client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Explain quantum entanglement in simple terms.",
+    stream=True,
+)
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Legacy streaming used content.delta
-  const stream = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Explain quantum entanglement in simple terms.',
-      stream: true,
-  });
-  
-  for await (const chunk of stream) {
-      if (chunk.event_type === 'content.delta') {
-          if (chunk.delta.type === 'text') {
-              process.stdout.write(chunk.delta.text);
-          }
-      }
-  }
-  ```
+for chunk in stream:
+    if chunk.event_type == "content.delta":
+        if chunk.delta.type == "text":
+            print(chunk.delta.text, end="", flush=True)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Explain quantum entanglement in simple terms.",
-      "stream": true
-    }'
-  ```
+```javascript
+// Legacy streaming used content.delta
+const stream = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Explain quantum entanglement in simple terms.',
+    stream: true,
+});
 
-  ```none
-  // Response (SSE Lines)
-  // event: interaction.start
-  // data: {"id": "int_123", "status": "in_progress"}
-  //
-  // event: content.start
-  // data: {"index": 0, "type": "text"}
-  //
-  // event: content.delta
-  // data: {"delta": {"type": "text", "text": "Quantum entanglement is..."}}
-  //
-  // event: content.stop
-  // data: {"index": 0}
-  //
-  // event: interaction.complete
-  // data: {"id": "int_123", "status": "done", "usage": {"total_tokens": 42}}
-  ```
+for await (const chunk of stream) {
+    if (chunk.event_type === 'content.delta') {
+        if (chunk.delta.type === 'text') {
+            process.stdout.write(chunk.delta.text);
+        }
+    }
+}
+```
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Explain quantum entanglement in simple terms.",
+    "stream": true
+  }'
+```
+
+```none
+// Response (SSE Lines)
+// event: interaction.start
+// data: {"id": "int_123", "status": "in_progress"}
+//
+// event: content.start
+// data: {"index": 0, "type": "text"}
+//
+// event: content.delta
+// data: {"delta": {"type": "text", "text": "Quantum entanglement is..."}}
+//
+// event: content.stop
+// data: {"index": 0}
+//
+// event: interaction.complete
+// data: {"id": "int_123", "status": "done", "usage": {"total_tokens": 42}}
+```
 
 ##### After (New Schema)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  # Consuming stream and handling new event types
-  for event in client.interactions.create(
-      model="gemini-3.8-flash",
-      input="Tell me a story.",
-      stream=True,
-  ):
-      if event.event_type == "step.delta":  # CHANGED: step.delta instead of content.delta
-          if event.delta.type == "text":
-              print(event.delta.text, end="")
-  ```
+Python
 
-  {% /tab %}
+```python
+# Consuming stream and handling new event types
+for event in client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Tell me a story.",
+    stream=True,
+):
+    if event.event_type == "step.delta":  # CHANGED: step.delta instead of content.delta
+        if event.delta.type == "text":
+            print(event.delta.text, end="")
+```
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  // Consuming stream and handling new event types
-  const stream = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Tell me a story.',
-      stream: true,
-  });
-  
-  for await (const event of stream) {
-      if (event.event_type === 'step.delta') {  // CHANGED: step.delta instead of content.delta
-          if (event.delta.type === 'text') {
-              process.stdout.write(event.delta.text);
-          }
-      }
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+// Consuming stream and handling new event types
+const stream = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Tell me a story.',
+    stream: true,
+});
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -H "Accept: text/event-stream" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Tell me a story.",
-      "stream": true
-    }'
-  ```
+for await (const event of stream) {
+    if (event.event_type === 'step.delta') {  // CHANGED: step.delta instead of content.delta
+        if (event.delta.type === 'text') {
+            process.stdout.write(event.delta.text);
+        }
+    }
+}
+```
 
-  ```none
-  // Response (SSE Lines)
-  // event: interaction.created
-  // data: {"interaction": {"id": "int_xyz", "status": "in_progress", "object": "interaction", "model": "gemini-3.8-flash"}, "event_type": "interaction.created"}
-  //
-  // event: interaction.status_update
-  // data: {"interaction_id": "int_xyz", "status": "in_progress", "event_type": "interaction.status_update"}
-  //
-  // event: step.start
-  // data: {"index": 0, "step": {"type": "thought", "signature": "abc123..."}, "event_type": "step.start"}
-  //
-  // event: step.stop
-  // data: {"index": 0, "event_type": "step.stop"}
-  //
-  // event: step.start
-  // data: {"index": 1, "step": {"content": [{"text": "Once upon", "type": "text"}], "type": "model_output"}, "event_type": "step.start"}
-  //
-  // event: step.delta
-  // data: {"index": 1, "delta": {"text": " a time...", "type": "text"}, "event_type": "step.delta"}
-  //
-  // event: step.stop
-  // data: {"index": 1, "event_type": "step.stop"}
-  //
-  // event: interaction.completed
-  // data: {"interaction": {"id": "int_xyz", "status": "completed", "usage": {"total_input_tokens": 10, "total_output_tokens": 5, "total_tokens": 15}}, "event_type": "interaction.completed"} // NEW: Dedicated completion event
-  ```
+REST
 
-  {% /tab %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Tell me a story.",
+    "stream": true
+  }'
+```
 
-{% /tabs %}
+```none
+// Response (SSE Lines)
+// event: interaction.created
+// data: {"interaction": {"id": "int_xyz", "status": "in_progress", "object": "interaction", "model": "gemini-3.8-flash"}, "event_type": "interaction.created"}
+//
+// event: interaction.status_update
+// data: {"interaction_id": "int_xyz", "status": "in_progress", "event_type": "interaction.status_update"}
+//
+// event: step.start
+// data: {"index": 0, "step": {"type": "thought", "signature": "abc123..."}, "event_type": "step.start"}
+//
+// event: step.stop
+// data: {"index": 0, "event_type": "step.stop"}
+//
+// event: step.start
+// data: {"index": 1, "step": {"content": [{"text": "Once upon", "type": "text"}], "type": "model_output"}, "event_type": "step.start"}
+//
+// event: step.delta
+// data: {"index": 1, "delta": {"text": " a time...", "type": "text"}, "event_type": "step.delta"}
+//
+// event: step.stop
+// data: {"index": 1, "event_type": "step.stop"}
+//
+// event: interaction.completed
+// data: {"interaction": {"id": "int_xyz", "status": "completed", "usage": {"total_input_tokens": 10, "total_output_tokens": 5, "total_tokens": 15}}, "event_type": "interaction.completed"} // NEW: Dedicated completion event
+```
 
-### Stateless Conversation History  {% id="stateless-history" %}
+### Stateless Conversation History {#stateless-history}
 
 If you manage conversation history manually on the client side (stateless use
 case), you must update how you string along previous turns.
@@ -675,14 +626,14 @@ case), you must update how you string along previous turns.
 - **Legacy**: Developers often collected the `outputs` array from responses and sent them back in the `input` field on the next turn.
 - **New schema**: You should now collect the `steps` array from the response and pass it in the `input` field of the next request, appending your new user turn as a `user_input` step.
 
-## Output format configuration: `response_format` changes  {% id="output-format-config" %}
+## Output format configuration: `response_format` changes {#output-format-config}
 
 The updated API consolidates all output format controls into a unified,
 polymorphic `response_format` field. This centralizes output configuration at
 the top level and keeps `generation_config` focused on model behavior (like
 temperature, top_p, and thinking).
 
-### Key changes  {% id="response-format-changes" %}
+### Key changes {#response-format-changes}
 
 - **The API removes `response_mime_type`.** You now specify the MIME type
   per format entry inside `response_format`.
@@ -694,7 +645,7 @@ temperature, top_p, and thinking).
   You now specify image output settings like `aspect_ratio` and `image_size`
   in a `response_format` entry with `"type": "image"`.
 
-### Structured output (JSON)  {% id="structured-output" %}
+### Structured output (JSON) {#structured-output}
 
 The new schema removes the `response_mime_type` field. Instead, specify the
 MIME type and JSON schema inside a `response_format` object with
@@ -702,387 +653,351 @@ MIME type and JSON schema inside a `response_format` object with
 
 #### Before (legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash",
-      input="Summarize this article.",
-      response_mime_type="application/json",
-      response_format={
-          "type": "object",
-          "properties": {
-              "summary": {"type": "string"}
-          }
-      },
-  )
-  
-  print(interaction.outputs[-1].text)
-  ```
+Python
 
-  {% /tab %}
+```python
+interaction = client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Summarize this article.",
+    response_mime_type="application/json",
+    response_format={
+        "type": "object",
+        "properties": {
+            "summary": {"type": "string"}
+        }
+    },
+)
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Summarize this article.',
-      response_mime_type: 'application/json',
-      response_format: {
-          type: 'object',
-          properties: {
-              summary: { type: 'string' }
-          }
-      },
-  });
-  
-  console.log(interaction.outputs[-1].text);
-  ```
+print(interaction.outputs[-1].text)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Summarize this article.",
-      "response_mime_type": "application/json",
-      "response_format": {
+```javascript
+const interaction = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Summarize this article.',
+    response_mime_type: 'application/json',
+    response_format: {
+        type: 'object',
+        properties: {
+            summary: { type: 'string' }
+        }
+    },
+});
+
+console.log(interaction.outputs[-1].text);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Summarize this article.",
+    "response_mime_type": "application/json",
+    "response_format": {
+      "type": "object",
+      "properties": {
+        "summary": { "type": "string" }
+      }
+    }
+  }'
+```
+
+#### After (new schema)
+
+Python
+
+```python
+interaction = client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Summarize this article.",
+    # response_mime_type is removed -- specify mime_type inside response_format
+    response_format={
+        "type": "text",
+        "mime_type": "application/json",
+        "schema": {
+            "type": "object",
+            "properties": {
+                "summary": {"type": "string"}
+            }
+        }
+    },
+)
+
+# Print response
+print(interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+const interaction = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Summarize this article.',
+    // response_mime_type is removed -- specify mime_type inside response_format
+    response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+            type: 'object',
+            properties: {
+                summary: { type: 'string' }
+            }
+        }
+    },
+});
+
+// Print response
+console.log(interaction.output_text);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Summarize this article.",
+    "response_format": {
+      "type": "text",
+      "mime_type": "application/json",
+      "schema": {
         "type": "object",
         "properties": {
           "summary": { "type": "string" }
         }
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-#### After (new schema)
-
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash",
-      input="Summarize this article.",
-      # response_mime_type is removed -- specify mime_type inside response_format
-      response_format={
-          "type": "text",
-          "mime_type": "application/json",
-          "schema": {
-              "type": "object",
-              "properties": {
-                  "summary": {"type": "string"}
-              }
-          }
-      },
-  )
-  
-  # Print response
-  print(interaction.output_text)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Summarize this article.',
-      // response_mime_type is removed -- specify mime_type inside response_format
-      response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-              type: 'object',
-              properties: {
-                  summary: { type: 'string' }
-              }
-          }
-      },
-  });
-  
-  // Print response
-  console.log(interaction.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Summarize this article.",
-      "response_format": {
-        "type": "text",
-        "mime_type": "application/json",
-        "schema": {
-          "type": "object",
-          "properties": {
-            "summary": { "type": "string" }
-          }
-        }
-      }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### Image configuration  {% id="image-config" %}
+### Image configuration {#image-config}
 
 The new schema removes `image_config` from `generation_config`. You now specify
 image output settings in a `response_format` entry with `"type": "image"`.
 
 #### Before (legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash",
-      input="Generate an image of a sunset over the ocean.",
-      generation_config={
-          "image_config": {
-              "aspect_ratio": "1:1",
-              "image_size": "1K"
-          }
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Generate an image of a sunset over the ocean.',
-      generation_config: {
-          image_config: {
-              aspect_ratio: '1:1',
-              image_size: '1K'
-          }
-      },
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Generate an image of a sunset over the ocean.",
-      "generation_config": {
+```python
+interaction = client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Generate an image of a sunset over the ocean.",
+    generation_config={
         "image_config": {
-          "aspect_ratio": "1:1",
-          "image_size": "1K"
+            "aspect_ratio": "1:1",
+            "image_size": "1K"
         }
+    },
+)
+```
+
+JavaScript
+
+```javascript
+const interaction = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Generate an image of a sunset over the ocean.',
+    generation_config: {
+        image_config: {
+            aspect_ratio: '1:1',
+            image_size: '1K'
+        }
+    },
+});
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Generate an image of a sunset over the ocean.",
+    "generation_config": {
+      "image_config": {
+        "aspect_ratio": "1:1",
+        "image_size": "1K"
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 #### After (new schema)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash",
-      input="Generate an image of a sunset over the ocean.",
-      # image_config is removed from generation_config -- use response_format
-      response_format={
-          "type": "image",
-          "mime_type": "image/jpeg",
-          "aspect_ratio": "1:1",
-          "image_size": "1K"
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.8-flash',
-      input: 'Generate an image of a sunset over the ocean.',
-      // image_config is removed from generation_config -- use response_format
-      response_format: {
-          type: 'image',
-          mime_type: 'image/jpeg',
-          aspect_ratio: '1:1',
-          image_size: '1K'
-      },
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Generate an image of a sunset over the ocean.",
-      "response_format": {
+```python
+interaction = client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Generate an image of a sunset over the ocean.",
+    # image_config is removed from generation_config -- use response_format
+    response_format={
         "type": "image",
         "mime_type": "image/jpeg",
         "aspect_ratio": "1:1",
         "image_size": "1K"
-      }
-    }'
-  ```
+    },
+)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+const interaction = await client.interactions.create({
+    model: 'gemini-3.8-flash',
+    input: 'Generate an image of a sunset over the ocean.',
+    // image_config is removed from generation_config -- use response_format
+    response_format: {
+        type: 'image',
+        mime_type: 'image/jpeg',
+        aspect_ratio: '1:1',
+        image_size: '1K'
+    },
+});
+```
 
-### Audio configuration  {% id="audio-config" %}
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash",
+    "input": "Generate an image of a sunset over the ocean.",
+    "response_format": {
+      "type": "image",
+      "mime_type": "image/jpeg",
+      "aspect_ratio": "1:1",
+      "image_size": "1K"
+    }
+  }'
+```
+
+### Audio configuration {#audio-config}
 
 The new schema replaces `response_modalities: ["audio"]` with a `response_format` entry of `"type": "audio"`.
 
 #### Before (legacy)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-3.1-flash-tts-preview",
-      input="Say cheerfully: Have a wonderful day!",
-      response_modalities=["audio"],
-      generation_config={
-          "speech_config": [
-              {"voice": "Kore"}
-          ]
-      }
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.1-flash-tts-preview',
-      input: 'Say cheerfully: Have a wonderful day!',
-      response_modalities: ['audio'],
-      generation_config: {
-          speech_config: [
-              { voice: 'Kore' }
-          ]
-      },
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.1-flash-tts-preview",
-      "input": "Say cheerfully: Have a wonderful day!",
-      "response_modalities": ["audio"],
-      "generation_config": {
+```python
+interaction = client.interactions.create(
+    model="gemini-3.1-flash-tts-preview",
+    input="Say cheerfully: Have a wonderful day!",
+    response_modalities=["audio"],
+    generation_config={
         "speech_config": [
-          { "voice": "Kore" }
+            {"voice": "Kore"}
         ]
-      }
-    }'
-  ```
+    }
+)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+const interaction = await client.interactions.create({
+    model: 'gemini-3.1-flash-tts-preview',
+    input: 'Say cheerfully: Have a wonderful day!',
+    response_modalities: ['audio'],
+    generation_config: {
+        speech_config: [
+            { voice: 'Kore' }
+        ]
+    },
+});
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.1-flash-tts-preview",
+    "input": "Say cheerfully: Have a wonderful day!",
+    "response_modalities": ["audio"],
+    "generation_config": {
+      "speech_config": [
+        { "voice": "Kore" }
+      ]
+    }
+  }'
+```
 
 #### After (new schema)
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-3.1-flash-tts-preview",
-      input="Say cheerfully: Have a wonderful day!",
-      # response_modalities is removed -- use response_format
-      response_format={
-          "type": "audio"
-      },
-      generation_config={
-          "speech_config": [
-              {"voice": "Kore"}
-          ]
-      }
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      model: 'gemini-3.1-flash-tts-preview',
-      input: 'Say cheerfully: Have a wonderful day!',
-      // response_modalities is removed -- use response_format
-      response_format: {
-          type: 'audio'
-      },
-      generation_config: {
-          speech_config: [
-              { voice: 'Kore' }
-          ]
-      },
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.1-flash-tts-preview",
-      "input": "Say cheerfully: Have a wonderful day!",
-      "response_format": {
+```python
+interaction = client.interactions.create(
+    model="gemini-3.1-flash-tts-preview",
+    input="Say cheerfully: Have a wonderful day!",
+    # response_modalities is removed -- use response_format
+    response_format={
         "type": "audio"
-      },
-      "generation_config": {
+    },
+    generation_config={
         "speech_config": [
-          { "voice": "Kore" }
+            {"voice": "Kore"}
         ]
-      }
-    }'
-  ```
+    }
+)
+```
 
-  To request multiple output modalities (for example, text and audio together),
-    pass an array of format entries to `response_format` instead of a single
-    object.
+JavaScript
 
-  {% /tab %}
+```javascript
+const interaction = await client.interactions.create({
+    model: 'gemini-3.1-flash-tts-preview',
+    input: 'Say cheerfully: Have a wonderful day!',
+    // response_modalities is removed -- use response_format
+    response_format: {
+        type: 'audio'
+    },
+    generation_config: {
+        speech_config: [
+            { voice: 'Kore' }
+        ]
+    },
+});
+```
 
-{% /tabs %}
+REST
 
-## How to migrate to the new schema  {% id="how-to-migrate" %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?key=$GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.1-flash-tts-preview",
+    "input": "Say cheerfully: Have a wonderful day!",
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        { "voice": "Kore" }
+      ]
+    }
+  }'
+```
 
-### SDK users  {% id="sdk-users" %}
+To request multiple output modalities (for example, text and audio together),
+pass an array of format entries to `response_format` instead of a single
+object.
+
+## How to migrate to the new schema {#how-to-migrate}
+
+### SDK users {#sdk-users}
 
 Upgrade to Python `google-genai` 2.0.0 or later, or JavaScript `@google/genai`
 2.0.0 or later. These versions support only the `steps` schema, so update your
@@ -1090,14 +1005,14 @@ response parsing and `response_format` configuration as shown in the examples.
 Interactions API requests from Python 1.x.x or JavaScript 1.x.x SDK versions
 return an HTTP `400` (`invalid_request`) error.
 
-### REST API users  {% id="raw-api-users" %}
+### REST API users {#raw-api-users}
 
 You don't need to send an `Api-Revision` header. All Interactions API requests
 use the `steps` schema, and the legacy `outputs` schema is no longer available.
 Requests that send the `Api-Revision: 2026-05-07` header return an HTTP `400`
 (`invalid_request`) error.
 
-### Timeline  {% id="timeline" %}
+### Timeline {#timeline}
 
 | Date | Phase | SDK users | REST API users |
 | --- | --- | --- | --- |
@@ -1105,14 +1020,13 @@ Requests that send the `Api-Revision: 2026-05-07` header return an HTTP `400`
 | **May 26, 2026** | Default flip | Upgraded SDKs required no changes. Older SDKs (Python 1.x.x, JavaScript 1.x.x) still returned legacy responses. | The `steps` schema became the default. Sending the `Api-Revision: 2026-05-07` header opted requests into the legacy schema. |
 | **June 8, 2026** | Sunset | Interactions API calls from Python 1.x.x and JavaScript 1.x.x SDKs stopped working. Requests from these versions return an HTTP `400` (`invalid_request`) error. | The API removed the legacy `outputs` schema. You don't need an `Api-Revision` header, and sending the `Api-Revision: 2026-05-07` header returns an HTTP `400` (`invalid_request`) error. |
 
-{% callout type="note" %}
-  All features introduced after May 7, 2026, use the `steps` schema. The API no
-  longer supports the legacy `outputs` schema. To use the Interactions API,
-  migrate to the `steps` schema.
+> **Note:**
+> 
+> All features introduced after May 7, 2026, use the `steps` schema. The API no
+> longer supports the legacy `outputs` schema. To use the Interactions API,
+> migrate to the `steps` schema.
 
-{% /callout %}
-
-## Migration Checklist  {% id="migration-checklist" %}
+## Migration Checklist {#migration-checklist}
 
 ### Steps schema (`steps`)
 

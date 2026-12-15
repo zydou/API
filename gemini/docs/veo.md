@@ -6,16 +6,15 @@
 
 # Generate videos with Veo 3.1 in Gemini API
 
-{% callout type="warning" %}
-   Veo 3.1 Preview (`veo-3.1-generate-preview`,
-  `veo-3.1-fast-generate-preview`, and `veo-3.1-lite-generate-preview`) in the
-  Gemini API was [shut down](/docs/deprecations) on **October 22, 2026**. Migrate
-  to [Gemini Omni Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`)
-  or the GA models available through the
-  [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate)
-  to avoid service interruptions. 
-
-{% /callout %}
+> **Warning:**
+> 
+>  Veo 3.1 Preview (`veo-3.1-generate-preview`,
+> `veo-3.1-fast-generate-preview`, and `veo-3.1-lite-generate-preview`) in the
+> Gemini API was [shut down](/docs/deprecations) on **October 22, 2026**. Migrate
+> to [Gemini Omni Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`)
+> or the GA models available through the
+> [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate)
+> to avoid service interruptions.
 
 To learn about video understanding, see the [Video understanding](/docs/video-understanding) guide.
 
@@ -38,757 +37,726 @@ several new capabilities:
 For more information about writing effective text prompts for video generation,
 see the [Veo prompt guide](/docs/veo#prompt-guide)
 
-## Text to video generation  {% id="generate-from-text" %}
+## Text to video generation {#generate-from-text}
 
 The following examples show how you can generate a video with [dialogue](/docs/veo#dialogue), [cinematic realism](/docs/veo#realism), or [creative animation](/docs/veo#style):
 
-### Dialogue & sound effects  {% id="dialogue" %}
+### Dialogue & sound effects {#dialogue}
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client()
-  
-  prompt = """A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.
-  A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'"""
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the generated video.
-  generated_video = operation.response.generated_videos[0]
-  client.files.download(file=generated_video.video, destination="dialogue_example.mp4")
-  print("Generated video saved to dialogue_example.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
+from google.genai import types
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = `A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.
-  A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'`;
-  
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      prompt: prompt,
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the generated video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "dialogue_example.mp4",
-      });
-      console.log(`Generated video saved to dialogue_example.mp4`);
-  }
-  ```
+client = genai.Client()
 
-  {% /tab %}
+prompt = """A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.
+A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'"""
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the generated video.
+generated_video = operation.response.generated_videos[0]
+client.files.download(file=generated_video.video, destination="dialogue_example.mp4")
+print("Generated video saved to dialogue_example.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = `A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.
+A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'`;
+
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    prompt: prompt,
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the generated video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "dialogue_example.mp4",
+    });
+    console.log(`Generated video saved to dialogue_example.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    prompt := `A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.
+    A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'`
+
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+        nil,
+        nil,
+    )
+
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+    log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Download the generated video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "dialogue_example.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.GenerateVideosOperation;
+import com.google.genai.types.GeneratedVideo;
+
+Client client = new Client();
+
+String prompt =
+    "A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.\n"
+        + "A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'";
+
+GenerateVideosOperation operation =
+    client.models.generateVideos("veo-3.1-generate-preview", prompt, null, null);
+
+// Poll the operation status until the video is ready.
+while (!operation.done().orElse(false)) {
+  System.out.println("Waiting for video generation to complete...");
+  Thread.sleep(10000);
+  operation = client.operations.getVideosOperation(operation, null);
+}
+
+// Download the generated video.
+GeneratedVideo generatedVideo = operation.response().get().generatedVideos().get().get(0);
+client.files.download(generatedVideo, "dialogue_example.mp4", null);
+System.out.println("Generated video saved to dialogue_example.mp4");
+```
+
+REST
+
+```shell
+# Note: This script uses jq to parse the JSON response.
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+        "prompt": "A close up of two people staring at a cryptic drawing on a wall, torchlight flickering. A man murmurs, \"This must be it. That'\''s the secret code.\" The woman looks at him and whispering excitedly, \"What did you find?\""
       }
-  
-      prompt := `A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.
-      A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'`
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-          nil,
-          nil,
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-      log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    ]
+  }' | jq -r .name)
+
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
+
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
+
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
+
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o dialogue_example.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 5 seconds before checking again.
+  sleep 10
+done
+```
+
+### Cinematic realism {#realism}
+
+Python
+
+```python
+import time
+from google import genai
+from google.genai import types
+
+client = genai.Client()
+
+prompt = """Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.
+The convertible accelerates fast and the engine roars loudly."""
+
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the generated video.
+generated_video = operation.response.generated_videos[0]
+client.files.download(file=generated_video.video, destination="realism_example.mp4")
+print("Generated video saved to realism_example.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = `Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.
+The convertible accelerates fast and the engine roars loudly.`;
+
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    prompt: prompt,
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the generated video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "realism_example.mp4",
+    });
+    console.log(`Generated video saved to realism_example.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    prompt := `Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.
+  The convertible accelerates fast and the engine roars loudly.`
+
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+        nil,
+        nil,
+    )
+
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+    log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Download the generated video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "realism_example.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.GenerateVideosOperation;
+import com.google.genai.types.GeneratedVideo;
+
+Client client = new Client();
+
+String prompt =
+    "Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.\n"
+        + "The convertible accelerates fast and the engine roars loudly.";
+
+GenerateVideosOperation operation =
+    client.models.generateVideos("veo-3.1-generate-preview", prompt, null, null);
+
+// Poll the operation status until the video is ready.
+while (!operation.done().orElse(false)) {
+  System.out.println("Waiting for video generation to complete...");
+  Thread.sleep(10000);
+  operation = client.operations.getVideosOperation(operation, null);
+}
+
+// Download the generated video.
+GeneratedVideo generatedVideo = operation.response().get().generatedVideos().get().get(0);
+client.files.download(generatedVideo, "realism_example.mp4", null);
+System.out.println("Generated video saved to realism_example.mp4");
+```
+
+REST
+
+```shell
+# Note: This script uses jq to parse the JSON response.
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+        "prompt": "Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below. The convertible accelerates fast and the engine roars loudly."
       }
-  
-      // Download the generated video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "dialogue_example.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
+    ]
+  }' | jq -r .name)
 
-  {% /tab %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
 
-  {% tab filename="sample.java" label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.GenerateVideosOperation;
-  import com.google.genai.types.GeneratedVideo;
-  
-  Client client = new Client();
-  
-  String prompt =
-      "A close up of two people staring at a cryptic drawing on a wall, torchlight flickering.\n"
-          + "A man murmurs, 'This must be it. That's the secret code.' The woman looks at him and whispering excitedly, 'What did you find?'";
-  
-  GenerateVideosOperation operation =
-      client.models.generateVideos("veo-3.1-generate-preview", prompt, null, null);
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done().orElse(false)) {
-    System.out.println("Waiting for video generation to complete...");
-    Thread.sleep(10000);
-    operation = client.operations.getVideosOperation(operation, null);
-  }
-  
-  // Download the generated video.
-  GeneratedVideo generatedVideo = operation.response().get().generatedVideos().get().get(0);
-  client.files.download(generatedVideo, "dialogue_example.mp4", null);
-  System.out.println("Generated video saved to dialogue_example.mp4");
-  ```
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
 
-  {% /tab %}
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-          "prompt": "A close up of two people staring at a cryptic drawing on a wall, torchlight flickering. A man murmurs, \"This must be it. That'\''s the secret code.\" The woman looks at him and whispering excitedly, \"What did you find?\""
-        }
-      ]
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o dialogue_example.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 5 seconds before checking again.
-    sleep 10
-  done
-  ```
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o realism_example.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 5 seconds before checking again.
+  sleep 10
+done
+```
 
-  {% /tab %}
+### Creative animation {#style}
 
-{% /tabs %}
+Python
 
-### Cinematic realism  {% id="realism" %}
+```python
+import time
+from google import genai
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client()
-  
-  prompt = """Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.
-  The convertible accelerates fast and the engine roars loudly."""
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the generated video.
-  generated_video = operation.response.generated_videos[0]
-  client.files.download(file=generated_video.video, destination="realism_example.mp4")
-  print("Generated video saved to realism_example.mp4")
-  ```
+client = genai.Client()
+prompt = "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet."
 
-  {% /tab %}
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+)
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = `Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.
-  The convertible accelerates fast and the engine roars loudly.`;
-  
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      prompt: prompt,
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the generated video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "realism_example.mp4",
-      });
-      console.log(`Generated video saved to realism_example.mp4`);
-  }
-  ```
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
 
-  {% /tab %}
+# Download the generated video.
+generated_video = operation.response.generated_videos[0]
+client.files.download(file=generated_video.video, destination="style_example.mp4")
+print("Generated video saved to style_example.mp4")
+```
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet.";
+
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    prompt: prompt,
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the generated video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "style_example.mp4",
+    });
+    console.log(`Generated video saved to style_example.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    prompt := `A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet.`
+
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+        nil,
+        nil,
+    )
+
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+    log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Download the generated video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "style_example.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.GenerateVideosOperation;
+import com.google.genai.types.GeneratedVideo;
+
+Client client = new Client();
+
+String prompt =
+    "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet.";
+
+GenerateVideosOperation operation =
+    client.models.generateVideos("veo-3.1-generate-preview", prompt, null, null);
+
+// Poll the operation status until the video is ready.
+while (!operation.done().orElse(false)) {
+  System.out.println("Waiting for video generation to complete...");
+  Thread.sleep(10000);
+  operation = client.operations.getVideosOperation(operation, null);
+}
+
+// Download the generated video.
+GeneratedVideo generatedVideo = operation.response().get().generatedVideos().get().get(0);
+client.files.download(generatedVideo, "style_example.mp4", null);
+System.out.println("Generated video saved to style_example.mp4");
+```
+
+REST
+
+```shell
+# Note: This script uses jq to parse the JSON response.
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+        "prompt": "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet."
       }
-  
-      prompt := `Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.
-    The convertible accelerates fast and the engine roars loudly.`
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-          nil,
-          nil,
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-      log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the generated video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "realism_example.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
+    ]
+  }' | jq -r .name)
 
-  {% /tab %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
 
-  {% tab filename="sample.java" label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.GenerateVideosOperation;
-  import com.google.genai.types.GeneratedVideo;
-  
-  Client client = new Client();
-  
-  String prompt =
-      "Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below.\n"
-          + "The convertible accelerates fast and the engine roars loudly.";
-  
-  GenerateVideosOperation operation =
-      client.models.generateVideos("veo-3.1-generate-preview", prompt, null, null);
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done().orElse(false)) {
-    System.out.println("Waiting for video generation to complete...");
-    Thread.sleep(10000);
-    operation = client.operations.getVideosOperation(operation, null);
-  }
-  
-  // Download the generated video.
-  GeneratedVideo generatedVideo = operation.response().get().generatedVideos().get().get(0);
-  client.files.download(generatedVideo, "realism_example.mp4", null);
-  System.out.println("Generated video saved to realism_example.mp4");
-  ```
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
 
-  {% /tab %}
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-          "prompt": "Drone shot following a classic red convertible driven by a man along a winding coastal road at sunset, waves crashing against the rocks below. The convertible accelerates fast and the engine roars loudly."
-        }
-      ]
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o realism_example.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 5 seconds before checking again.
-    sleep 10
-  done
-  ```
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o style_example.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 5 seconds before checking again.
+  sleep 10
+done
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-### Creative animation  {% id="style" %}
-
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  prompt = "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet."
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the generated video.
-  generated_video = operation.response.generated_videos[0]
-  client.files.download(file=generated_video.video, destination="style_example.mp4")
-  print("Generated video saved to style_example.mp4")
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet.";
-  
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      prompt: prompt,
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the generated video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "style_example.mp4",
-      });
-      console.log(`Generated video saved to style_example.mp4`);
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      prompt := `A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet.`
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-          nil,
-          nil,
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-      log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the generated video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "style_example.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.java" label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.GenerateVideosOperation;
-  import com.google.genai.types.GeneratedVideo;
-  
-  Client client = new Client();
-  
-  String prompt =
-      "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet.";
-  
-  GenerateVideosOperation operation =
-      client.models.generateVideos("veo-3.1-generate-preview", prompt, null, null);
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done().orElse(false)) {
-    System.out.println("Waiting for video generation to complete...");
-    Thread.sleep(10000);
-    operation = client.operations.getVideosOperation(operation, null);
-  }
-  
-  // Download the generated video.
-  GeneratedVideo generatedVideo = operation.response().get().generatedVideos().get().get(0);
-  client.files.download(generatedVideo, "style_example.mp4", null);
-  System.out.println("Generated video saved to style_example.mp4");
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-          "prompt": "A whimsical stop-motion animation of a tiny robot tending to a garden of glowing mushrooms on a miniature planet."
-        }
-      ]
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o style_example.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 5 seconds before checking again.
-    sleep 10
-  done
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-## Control the aspect ratio  {% id="aspect-ratio" %}
+## Control the aspect ratio {#aspect-ratio}
 
 Veo 3.1 lets you create landscape (`16:9`, the default setting) or portrait
 (`9:16`) videos. You can tell the model which one you want using the
 `aspect_ratio` parameter:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client()
-  
-  prompt = """A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video."""
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-      config=types.GenerateVideosConfig(
-        aspect_ratio="9:16",
-      ),
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the generated video.
-  generated_video = operation.response.generated_videos[0]
-  client.files.download(file=generated_video.video, destination="pizza_making.mp4")
-  print("Generated video saved to pizza_making.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
+from google.genai import types
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = `A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video.`;
-  
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      prompt: prompt,
-      config: {
-        aspectRatio: "9:16",
-      },
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the generated video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "pizza_making.mp4",
-      });
-      console.log(`Generated video saved to pizza_making.mp4`);
-  }
-  ```
+client = genai.Client()
 
-  {% /tab %}
+prompt = """A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video."""
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      prompt := `A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video.`
-  
-    videoConfig := &genai.GenerateVideosConfig{
-        AspectRatio: "9:16",
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+    config=types.GenerateVideosConfig(
+      aspect_ratio="9:16",
+    ),
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the generated video.
+generated_video = operation.response.generated_videos[0]
+client.files.download(file=generated_video.video, destination="pizza_making.mp4")
+print("Generated video saved to pizza_making.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = `A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video.`;
+
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    prompt: prompt,
+    config: {
+      aspectRatio: "9:16",
+    },
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the generated video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "pizza_making.mp4",
+    });
+    console.log(`Generated video saved to pizza_making.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
     }
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-          nil,
-          videoConfig,
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-      log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the generated video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "pizza_making.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
+
+    prompt := `A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video.`
+
+  videoConfig := &genai.GenerateVideosConfig{
+      AspectRatio: "9:16",
   }
-  ```
 
-  {% /tab %}
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+        nil,
+        videoConfig,
+    )
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-          "prompt": "A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video."
-        }
-      ],
-      "parameters": {
-        "aspectRatio": "9:16"
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+    log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Download the generated video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "pizza_making.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
+
+REST
+
+```shell
+# Note: This script uses jq to parse the JSON response.
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+        "prompt": "A montage of pizza making: a chef tossing and flattening the floury dough, ladling rich red tomato sauce in a spiral, sprinkling mozzarella cheese and pepperoni, and a final shot of the bubbling golden-brown pizza, upbeat electronic music with a rhythmical beat is playing, high energy professional video."
       }
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o pizza_making.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 5 seconds before checking again.
-    sleep 10
-  done
-  ```
+    ],
+    "parameters": {
+      "aspectRatio": "9:16"
+    }
+  }' | jq -r .name)
 
-  {% /tab %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
 
-{% /tabs %}
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
 
-## Control the resolution  {% id="resolution" %}
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
+
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o pizza_making.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 5 seconds before checking again.
+  sleep 10
+done
+```
+
+## Control the resolution {#resolution}
 
 Veo 3.1 can also directly generate 720p, 1080p or 4k videos (4k not available
 for Veo 3.1 Lite).
@@ -798,388 +766,373 @@ are also more expensive (see [pricing](/docs/pricing)).
 
 [Video extension](/docs/veo#extending-veo-videos) is also limited to 720p videos.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client()
-  
-  prompt = """A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon's colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon."""
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-      config=types.GenerateVideosConfig(
-        resolution="4k",
-      ),
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the generated video.
-  generated_video = operation.response.generated_videos[0]
-  client.files.download(file=generated_video.video, destination="4k_grand_canyon.mp4")
-  print("Generated video saved to 4k_grand_canyon.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
+from google.genai import types
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = `A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon's colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon.`;
-  
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      prompt: prompt,
-      config: {
-        resolution: "4k",
-      },
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the generated video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "4k_grand_canyon.mp4",
-      });
-      console.log(`Generated video saved to 4k_grand_canyon.mp4`);
-  }
-  ```
+client = genai.Client()
 
-  {% /tab %}
+prompt = """A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon's colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon."""
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      prompt := `A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon's colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon.`
-  
-    videoConfig := &genai.GenerateVideosConfig{
-        Resolution: "4k",
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+    config=types.GenerateVideosConfig(
+      resolution="4k",
+    ),
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the generated video.
+generated_video = operation.response.generated_videos[0]
+client.files.download(file=generated_video.video, destination="4k_grand_canyon.mp4")
+print("Generated video saved to 4k_grand_canyon.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = `A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon's colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon.`;
+
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    prompt: prompt,
+    config: {
+      resolution: "4k",
+    },
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the generated video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "4k_grand_canyon.mp4",
+    });
+    console.log(`Generated video saved to 4k_grand_canyon.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
     }
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-          nil,
-          videoConfig,
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-      log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the generated video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "4k_grand_canyon.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
+
+    prompt := `A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon's colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon.`
+
+  videoConfig := &genai.GenerateVideosConfig{
+      Resolution: "4k",
   }
-  ```
 
-  {% /tab %}
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+        nil,
+        videoConfig,
+    )
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-          "prompt": "A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon'\''s colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon."
-        }
-      ],
-      "parameters": {
-        "resolution": "4k"
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+    log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Download the generated video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "4k_grand_canyon.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
+
+REST
+
+```shell
+# Note: This script uses jq to parse the JSON response.
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+        "prompt": "A stunning drone view of the Grand Canyon during a flamboyant sunset that highlights the canyon'\''s colors. The drone slowly flies towards the sun then accelerates, dives and flies inside the canyon."
       }
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o 4k_grand_canyon.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 5 seconds before checking again.
-    sleep 10
-  done
-  ```
+    ],
+    "parameters": {
+      "resolution": "4k"
+    }
+  }' | jq -r .name)
 
-  {% /tab %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
 
-{% /tabs %}
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
 
-## Image to video generation  {% id="generate-from-images" %}
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
+
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o 4k_grand_canyon.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 5 seconds before checking again.
+  sleep 10
+done
+```
+
+## Image to video generation {#generate-from-images}
 
 The following code demonstrates generating an image using
 [Gemini Nano Banana 3](/docs/image-generation),
 then using that image as the
 starting frame for generating a video with Veo 3.1.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  
-  prompt = "Panning wide shot of a calico kitten sleeping in the sunshine"
-  
-  # Step 1: Generate an image with Nano Banana 3.
-  image = client.models.generate_content(
-      model="gemini-nano-banana-3",
-      contents=prompt,
-      config={"response_modalities":['IMAGE']}
-  )
-  
-  # Step 2: Generate video with Veo 3.1 using the image.
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-      image=image.parts[0].as_image(),
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the video.
-  video = operation.response.generated_videos[0]
-  client.files.download(file=video.video, destination="veo3_with_image_input.mp4")
-  print("Generated video saved to veo3_with_image_input.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
-  
-  // Step 1: Generate an image with Nano Banana 3.
-  const imageResponse = await ai.models.generateContent({
-    model: "gemini-nano-banana-3",
-    contents: prompt,
-    config: { responseModalities: ["IMAGE"] },
+client = genai.Client()
+
+prompt = "Panning wide shot of a calico kitten sleeping in the sunshine"
+
+# Step 1: Generate an image with Nano Banana 3.
+image = client.models.generate_content(
+    model="gemini-nano-banana-3",
+    contents=prompt,
+    config={"response_modalities":['IMAGE']}
+)
+
+# Step 2: Generate video with Veo 3.1 using the image.
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+    image=image.parts[0].as_image(),
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the video.
+video = operation.response.generated_videos[0]
+client.files.download(file=video.video, destination="veo3_with_image_input.mp4")
+print("Generated video saved to veo3_with_image_input.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
+
+// Step 1: Generate an image with Nano Banana 3.
+const imageResponse = await ai.models.generateContent({
+  model: "gemini-nano-banana-3",
+  contents: prompt,
+  config: { responseModalities: ["IMAGE"] },
+});
+
+const inlineData = imageResponse.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+
+// Step 2: Generate video with Veo 3.1 using the image.
+let operation = await ai.models.generateVideos({
+  model: "veo-3.1-generate-preview",
+  prompt: prompt,
+  image: {
+    imageBytes: inlineData?.data || '',
+    mimeType: inlineData?.mimeType || "image/png",
+  },
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+  console.log("Waiting for video generation to complete...")
+  await new Promise((resolve) => setTimeout(resolve, 10000));
+  operation = await ai.operations.getVideosOperation({
+    operation: operation,
   });
-  
-  const inlineData = imageResponse.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-  
-  // Step 2: Generate video with Veo 3.1 using the image.
-  let operation = await ai.models.generateVideos({
-    model: "veo-3.1-generate-preview",
-    prompt: prompt,
-    image: {
-      imageBytes: inlineData?.data || '',
-      mimeType: inlineData?.mimeType || "image/png",
-    },
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-    console.log("Waiting for video generation to complete...")
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    operation = await ai.operations.getVideosOperation({
-      operation: operation,
+}
+
+// Download the video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "veo3_with_image_input.mp4",
     });
-  }
-  
-  // Download the video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "veo3_with_image_input.mp4",
-      });
-      console.log(`Generated video saved to veo3_with_image_input.mp4`);
-  }
-  ```
+    console.log(`Generated video saved to veo3_with_image_input.mp4`);
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      prompt := "Panning wide shot of a calico kitten sleeping in the sunshine"
-  
-      // Step 1: Generate an image with Nano Banana 3.
-      imageResponse, err := client.Models.GenerateContent(
-          ctx,
-          "gemini-nano-banana-3",
-          prompt,
-          nil, // GenerateImagesConfig
-      )
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Step 2: Generate video with Veo 3.1 using the image.
-      operation, err := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-          imageResponse.GeneratedImages[0].Image,
-          nil, // GenerateVideosConfig
-      )
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-          log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "veo3_with_image_input.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "log"
+    "os"
+    "time"
 
-  {% tab filename="sample.java" label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.Blob;
-  import com.google.genai.types.GenerateContentConfig;
-  import com.google.genai.types.GenerateContentResponse;
-  import com.google.genai.types.GenerateVideosOperation;
-  import com.google.genai.types.GeneratedVideo;
-  import com.google.genai.types.Image;
-  
-  Client client = new Client();
-  
-  String prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
-  
-  // Step 1: Generate an image with Nano Banana 3.
-  GenerateContentResponse imageResponse =
-      client.models.generateContent(
-          "gemini-nano-banana-3",
-          prompt,
-          GenerateContentConfig.builder().responseModalities("IMAGE").build());
-  
-  Blob inlineData = imageResponse.parts().get(0).inlineData().get();
-  Image image =
-      Image.builder()
-          .imageBytes(inlineData.data().get())
-          .mimeType(inlineData.mimeType().orElse("image/png"))
-          .build();
-  
-  // Step 2: Generate video with Veo 3.1 using the image.
-  GenerateVideosOperation operation =
-      client.models.generateVideos("veo-3.1-generate-preview", prompt, image, null);
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done().orElse(false)) {
-    System.out.println("Waiting for video generation to complete...");
-    Thread.sleep(10000);
-    operation = client.operations.getVideosOperation(operation, null);
-  }
-  
-  // Download the video.
-  GeneratedVideo video = operation.response().get().generatedVideos().get().get(0);
-  client.files.download(video, "veo3_with_image_input.mp4", null);
-  System.out.println("Generated video saved to veo3_with_image_input.mp4");
-  ```
+    "google.golang.org/genai"
+)
 
-  {% /tab %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    prompt := "Panning wide shot of a calico kitten sleeping in the sunshine"
 
-### Using reference images  {% id="reference-images" %}
+    // Step 1: Generate an image with Nano Banana 3.
+    imageResponse, err := client.Models.GenerateContent(
+        ctx,
+        "gemini-nano-banana-3",
+        prompt,
+        nil, // GenerateImagesConfig
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% callout type="note" %}
-  This feature is available for Veo 3.1 models only.
+    // Step 2: Generate video with Veo 3.1 using the image.
+    operation, err := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+        imageResponse.GeneratedImages[0].Image,
+        nil, // GenerateVideosConfig
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /callout %}
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+        log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Download the video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "veo3_with_image_input.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.Blob;
+import com.google.genai.types.GenerateContentConfig;
+import com.google.genai.types.GenerateContentResponse;
+import com.google.genai.types.GenerateVideosOperation;
+import com.google.genai.types.GeneratedVideo;
+import com.google.genai.types.Image;
+
+Client client = new Client();
+
+String prompt = "Panning wide shot of a calico kitten sleeping in the sunshine";
+
+// Step 1: Generate an image with Nano Banana 3.
+GenerateContentResponse imageResponse =
+    client.models.generateContent(
+        "gemini-nano-banana-3",
+        prompt,
+        GenerateContentConfig.builder().responseModalities("IMAGE").build());
+
+Blob inlineData = imageResponse.parts().get(0).inlineData().get();
+Image image =
+    Image.builder()
+        .imageBytes(inlineData.data().get())
+        .mimeType(inlineData.mimeType().orElse("image/png"))
+        .build();
+
+// Step 2: Generate video with Veo 3.1 using the image.
+GenerateVideosOperation operation =
+    client.models.generateVideos("veo-3.1-generate-preview", prompt, image, null);
+
+// Poll the operation status until the video is ready.
+while (!operation.done().orElse(false)) {
+  System.out.println("Waiting for video generation to complete...");
+  Thread.sleep(10000);
+  operation = client.operations.getVideosOperation(operation, null);
+}
+
+// Download the video.
+GeneratedVideo video = operation.response().get().generatedVideos().get().get(0);
+client.files.download(video, "veo3_with_image_input.mp4", null);
+System.out.println("Generated video saved to veo3_with_image_input.mp4");
+```
+
+### Using reference images {#reference-images}
+
+> **Note:**
+> 
+> This feature is available for Veo 3.1 models only.
 
 Veo 3.1 now accepts up to 3 reference images to guide your generated video's
 content. Provide images of a person, character, or product to
@@ -1193,436 +1146,412 @@ For example, using these three images generated with
 | :--- | :--- | :--- |
 |  |  |  |
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  
-  prompt = "The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress's long train glides and floats gracefully on the water's surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy."
-  
-  dress_reference = types.VideoGenerationReferenceImage(
-    image=dress_image, # Generated separately with Nano Banana
-    reference_type="asset"
-  )
-  
-  sunglasses_reference = types.VideoGenerationReferenceImage(
-    image=glasses_image, # Generated separately with Nano Banana
-    reference_type="asset"
-  )
-  
-  woman_reference = types.VideoGenerationReferenceImage(
-    image=woman_image, # Generated separately with Nano Banana
-    reference_type="asset"
-  )
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-      config=types.GenerateVideosConfig(
-        reference_images=[dress_reference, glasses_reference, woman_reference],
-      ),
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the video.
-  video = operation.response.generated_videos[0]
-  client.files.download(file=video.video, destination="veo3.1_with_reference_images.mp4")
-  print("Generated video saved to veo3.1_with_reference_images.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI, VideoGenerationReferenceType } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = "The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress's long train glides and floats gracefully on the water's surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy.";
-  
-  // dressImage, glassesImage, womanImage generated separately with Nano Banana
-  // and available as objects like { imageBytes: "...", mimeType: "image/png" }
-  
-  let operation = await ai.models.generateVideos({
-    model: "veo-3.1-generate-preview",
-    prompt: prompt,
-    config: {
-      referenceImages: [
-        { image: dressImage, referenceType: VideoGenerationReferenceType.ASSET },
-        { image: glassesImage, referenceType: VideoGenerationReferenceType.ASSET },
-        { image: womanImage, referenceType: VideoGenerationReferenceType.ASSET },
-      ],
-    },
+client = genai.Client()
+
+prompt = "The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress's long train glides and floats gracefully on the water's surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy."
+
+dress_reference = types.VideoGenerationReferenceImage(
+  image=dress_image, # Generated separately with Nano Banana
+  reference_type="asset"
+)
+
+sunglasses_reference = types.VideoGenerationReferenceImage(
+  image=glasses_image, # Generated separately with Nano Banana
+  reference_type="asset"
+)
+
+woman_reference = types.VideoGenerationReferenceImage(
+  image=woman_image, # Generated separately with Nano Banana
+  reference_type="asset"
+)
+
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+    config=types.GenerateVideosConfig(
+      reference_images=[dress_reference, glasses_reference, woman_reference],
+    ),
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the video.
+video = operation.response.generated_videos[0]
+client.files.download(file=video.video, destination="veo3.1_with_reference_images.mp4")
+print("Generated video saved to veo3.1_with_reference_images.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI, VideoGenerationReferenceType } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = "The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress's long train glides and floats gracefully on the water's surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy.";
+
+// dressImage, glassesImage, womanImage generated separately with Nano Banana
+// and available as objects like { imageBytes: "...", mimeType: "image/png" }
+
+let operation = await ai.models.generateVideos({
+  model: "veo-3.1-generate-preview",
+  prompt: prompt,
+  config: {
+    referenceImages: [
+      { image: dressImage, referenceType: VideoGenerationReferenceType.ASSET },
+      { image: glassesImage, referenceType: VideoGenerationReferenceType.ASSET },
+      { image: womanImage, referenceType: VideoGenerationReferenceType.ASSET },
+    ],
+  },
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+  console.log("Waiting for video generation to complete...");
+  await new Promise((resolve) => setTimeout(resolve, 10000));
+  operation = await ai.operations.getVideosOperation({
+    operation: operation,
   });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-    console.log("Waiting for video generation to complete...");
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    operation = await ai.operations.getVideosOperation({
-      operation: operation,
+}
+
+// Download the video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "veo3.1_with_reference_images.mp4",
     });
-  }
-  
-  // Download the video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "veo3.1_with_reference_images.mp4",
-      });
-      console.log(`Generated video saved to veo3.1_with_reference_images.mp4`);
-  }
-  ```
+    console.log(`Generated video saved to veo3.1_with_reference_images.mp4`);
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-    prompt := `The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress's long train glides and floats gracefully on the water's surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy.`
-  
-    // dressImage, glassesImage, womanImage generated separately with Nano Banana
-    // and available as *genai.Image objects.
-    var dressImage, glassesImage, womanImage *genai.Image
-  
-    dressReference := &genai.VideoGenerationReferenceImage{
-      Image: dressImage,
-      ReferenceType: "asset",
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
     }
-    sunglassesReference := &genai.VideoGenerationReferenceImage{
-      Image: glassesImage,
-      ReferenceType: "asset",
-    }
-    womanReference := &genai.VideoGenerationReferenceImage{
-      Image: womanImage,
-      ReferenceType: "asset",
-    }
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-      nil, // image
-          &genai.GenerateVideosConfig{
-        ReferenceImages: []*genai.VideoGenerationReferenceImage{
-          dressReference,
-          sunglassesReference,
-          womanReference,
-        },
+
+  prompt := `The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress's long train glides and floats gracefully on the water's surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy.`
+
+  // dressImage, glassesImage, womanImage generated separately with Nano Banana
+  // and available as *genai.Image objects.
+  var dressImage, glassesImage, womanImage *genai.Image
+
+  dressReference := &genai.VideoGenerationReferenceImage{
+    Image: dressImage,
+    ReferenceType: "asset",
+  }
+  sunglassesReference := &genai.VideoGenerationReferenceImage{
+    Image: glassesImage,
+    ReferenceType: "asset",
+  }
+  womanReference := &genai.VideoGenerationReferenceImage{
+    Image: womanImage,
+    ReferenceType: "asset",
+  }
+
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+    nil, // image
+        &genai.GenerateVideosConfig{
+      ReferenceImages: []*genai.VideoGenerationReferenceImage{
+        dressReference,
+        sunglassesReference,
+        womanReference,
       },
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-          log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "veo3.1_with_reference_images.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
+    },
+    )
 
-  {% /tab %}
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+        log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # It assumes dress_image_base64, glasses_image_base64, and woman_image_base64
-  # contain base64-encoded image data.
-  
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-        "prompt": "The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress'\''s long train glides and floats gracefully on the water'\''s surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy.",
-        "referenceImages": [
-          {
-            "image": {"inlineData": {"mimeType": "image/png", "data": "'"$dress_image_base64"'"}},
-            "referenceType": "asset"
-          },
-          {
-            "image": {"inlineData": {"mimeType": "image/png", "data": "'"$glasses_image_base64"'"}},
-            "referenceType": "asset"
-          },
-          {
-            "image": {"inlineData": {"mimeType": "image/png", "data": "'"$woman_image_base64"'"}},
-            "referenceType": "asset"
-          }
-        ]
-      }],
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o veo3.1_with_reference_images.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 10 seconds before checking again.
-    sleep 10
-  done
-  ```
+    // Download the video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "veo3.1_with_reference_images.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```shell
+# Note: This script uses jq to parse the JSON response.
+# It assumes dress_image_base64, glasses_image_base64, and woman_image_base64
+# contain base64-encoded image data.
 
-### Using first and last frames  {% id="using-first-and-last-video-frames" %}
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
 
-{% callout type="note" %}
-  This feature is available for Veo 3.1 models only
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+      "prompt": "The video opens with a medium, eye-level shot of a beautiful woman with dark hair and warm brown eyes. She wears a magnificent, high-fashion flamingo dress with layers of pink and fuchsia feathers, complemented by whimsical pink, heart-shaped sunglasses. She walks with serene confidence through the crystal-clear, shallow turquoise water of a sun-drenched lagoon. The camera slowly pulls back to a medium-wide shot, revealing the breathtaking scene as the dress'\''s long train glides and floats gracefully on the water'\''s surface behind her. The cinematic, dreamlike atmosphere is enhanced by the vibrant colors of the dress against the serene, minimalist landscape, capturing a moment of pure elegance and high-fashion fantasy.",
+      "referenceImages": [
+        {
+          "image": {"inlineData": {"mimeType": "image/png", "data": "'"$dress_image_base64"'"}},
+          "referenceType": "asset"
+        },
+        {
+          "image": {"inlineData": {"mimeType": "image/png", "data": "'"$glasses_image_base64"'"}},
+          "referenceType": "asset"
+        },
+        {
+          "image": {"inlineData": {"mimeType": "image/png", "data": "'"$woman_image_base64"'"}},
+          "referenceType": "asset"
+        }
+      ]
+    }],
+  }' | jq -r .name)
 
-{% /callout %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
+
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
+
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
+
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o veo3.1_with_reference_images.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 10 seconds before checking again.
+  sleep 10
+done
+```
+
+### Using first and last frames {#using-first-and-last-video-frames}
+
+> **Note:**
+> 
+> This feature is available for Veo 3.1 models only
 
 Veo 3.1 lets you create videos using interpolation, or specifying the first and
 last frames of the video. For information about writing effective text prompts
 for video generation, see the [Veo prompt guide](/docs/veo#use-reference-images).
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  
-  prompt = "A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence."
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt=prompt,
-      image=first_image, # The starting frame is passed as a primary input
-      config=types.GenerateVideosConfig(
-        last_frame=last_image # The ending frame is passed as a generation constraint in the config
-      ),
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the video.
-  video = operation.response.generated_videos[0]
-  client.files.download(file=video.video, destination="veo3.1_with_interpolation.mp4")
-  print("Generated video saved to veo3.1_with_interpolation.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = "A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence.";
-  
+client = genai.Client()
+
+prompt = "A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence."
+
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt=prompt,
+    image=first_image, # The starting frame is passed as a primary input
+    config=types.GenerateVideosConfig(
+      last_frame=last_image # The ending frame is passed as a generation constraint in the config
+    ),
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the video.
+video = operation.response.generated_videos[0]
+client.files.download(file=video.video, destination="veo3.1_with_interpolation.mp4")
+print("Generated video saved to veo3.1_with_interpolation.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = "A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence.";
+
+// firstImage and lastImage generated separately with Nano Banana
+// and available as objects like { imageBytes: "...", mimeType: "image/png" }
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    prompt: prompt,
+    image: firstImage, // The starting frame is passed as a primary input
+    config: {
+      lastFrame: lastImage, // The ending frame is passed as a generation constraint in the config
+    },
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "veo3.1_with_interpolation.mp4",
+    });
+    console.log(`Generated video saved to veo3.1_with_interpolation.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+  prompt := `A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence.`
+
   // firstImage and lastImage generated separately with Nano Banana
-  // and available as objects like { imageBytes: "...", mimeType: "image/png" }
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      prompt: prompt,
-      image: firstImage, // The starting frame is passed as a primary input
-      config: {
-        lastFrame: lastImage, // The ending frame is passed as a generation constraint in the config
-      },
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "veo3.1_with_interpolation.mp4",
-      });
-      console.log(`Generated video saved to veo3.1_with_interpolation.mp4`);
-  }
-  ```
+  // and available as *genai.Image objects.
+  var firstImage, lastImage *genai.Image
 
-  {% /tab %}
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+    firstImage, // The starting frame is passed as a primary input
+        &genai.GenerateVideosConfig{
+      LastFrame: lastImage, // The ending frame is passed as a generation constraint in the config
+    },
+    )
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-    prompt := `A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence.`
-  
-    // firstImage and lastImage generated separately with Nano Banana
-    // and available as *genai.Image objects.
-    var firstImage, lastImage *genai.Image
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-      firstImage, // The starting frame is passed as a primary input
-          &genai.GenerateVideosConfig{
-        LastFrame: lastImage, // The ending frame is passed as a generation constraint in the config
-      },
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-          log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "veo3.1_with_interpolation.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+        log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
 
-  {% /tab %}
+    // Download the video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "veo3.1_with_interpolation.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # It assumes first_image_base64 and last_image_base64
-  # contain base64-encoded image data.
-  
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  # The starting frame is passed as a primary input
-  # The ending frame is passed as a generation constraint in the config
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-        "prompt": "A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence.",
-        "image": {"inlineData": {"mimeType": "image/png", "data": "'"$first_image_base64"'"}},
-        "lastFrame": {"inlineData": {"mimeType": "image/png", "data": "'"$last_image_base64"'"}}
-      }],
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o veo3.1_with_interpolation.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 10 seconds before checking again.
-    sleep 10
-  done
-  ```
+REST
 
-  {% table %}
-  * `first_image` {% align="left" %}
-  * `last_image` {% align="left" %}
-  * veo3.1_with_interpolation.mp4 {% align="left" %}
+```shell
+# Note: This script uses jq to parse the JSON response.
+# It assumes first_image_base64 and last_image_base64
+# contain base64-encoded image data.
 
-  ---
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
 
-  *  {% align="left" %}
-  *  {% align="left" %}
-  *  {% align="left" %}
-  {% /table %}
+# Send request to generate video and capture the operation name into a variable.
+# The starting frame is passed as a primary input
+# The ending frame is passed as a generation constraint in the config
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+      "prompt": "A cinematic, haunting video. A ghostly woman with long white hair and a flowing dress swings gently on a rope swing beneath a massive, gnarled tree in a foggy, moonlit clearing. The fog thickens and swirls around her, and she slowly fades away, vanishing completely. The empty swing is left swaying rhythmically on its own in the eerie silence.",
+      "image": {"inlineData": {"mimeType": "image/png", "data": "'"$first_image_base64"'"}},
+      "lastFrame": {"inlineData": {"mimeType": "image/png", "data": "'"$last_image_base64"'"}}
+    }],
+  }' | jq -r .name)
 
-  {% /tab %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
 
-{% /tabs %}
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
 
-## Extending Veo videos  {% id="extending-veo-videos" %}
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
 
-{% callout type="note" %}
-  This feature is available for Veo 3.1 & Veo 3.1 Fast models only, not
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o veo3.1_with_interpolation.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 10 seconds before checking again.
+  sleep 10
+done
+```
 
-{% /callout %}
+| `first_image` | `last_image` | veo3.1_with_interpolation.mp4 |
+| :--- | :--- | :--- |
+|  |  |  |
+
+## Extending Veo videos {#extending-veo-videos}
+
+> **Note:**
+> 
+> This feature is available for Veo 3.1 & Veo 3.1 Fast models only, not
 
 Veo 3.1 Lite.
 
@@ -1655,193 +1584,186 @@ prompt:
 | :--- | :--- |
 | An origami butterfly flaps its wings and flies out of the french doors into the garden. |  |
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  
-  prompt = "Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower."
-  
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      video=operation.response.generated_videos[0].video, # This must be a video from a previous generation
-      prompt=prompt,
-      config=types.GenerateVideosConfig(
-          number_of_videos=1,
-          resolution="720p"
-      ),
-  )
-  
-  # Poll the operation status until the video is ready.
-  while not operation.done:
-      print("Waiting for video generation to complete...")
-      time.sleep(10)
-      operation = client.operations.get(operation)
-  
-  # Download the video.
-  video = operation.response.generated_videos[0]
-  client.files.download(file=video.video, destination="veo3.1_extension.mp4")
-  print("Generated video saved to veo3.1_extension.mp4")
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const prompt = "Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower.";
-  
+client = genai.Client()
+
+prompt = "Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower."
+
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    video=operation.response.generated_videos[0].video, # This must be a video from a previous generation
+    prompt=prompt,
+    config=types.GenerateVideosConfig(
+        number_of_videos=1,
+        resolution="720p"
+    ),
+)
+
+# Poll the operation status until the video is ready.
+while not operation.done:
+    print("Waiting for video generation to complete...")
+    time.sleep(10)
+    operation = client.operations.get(operation)
+
+# Download the video.
+video = operation.response.generated_videos[0]
+client.files.download(file=video.video, destination="veo3.1_extension.mp4")
+print("Generated video saved to veo3.1_extension.mp4")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const prompt = "Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower.";
+
+// butterflyVideo must be a video from a previous generation
+// available as an object like { videoBytes: "...", mimeType: "video/mp4" }
+let operation = await ai.models.generateVideos({
+    model: "veo-3.1-generate-preview",
+    video: butterflyVideo,
+    prompt: prompt,
+    config: {
+        numberOfVideos: 1,
+        resolution: "720p",
+    },
+});
+
+// Poll the operation status until the video is ready.
+while (!operation.done) {
+    console.log("Waiting for video generation to complete...")
+    await new Promise((resolve) => setTimeout(resolve, 10000));
+    operation = await ai.operations.getVideosOperation({
+        operation: operation,
+    });
+}
+
+// Download the video.
+const video = operation.response?.generatedVideos?.[0]?.video;
+if (video) {
+    await ai.files.download({
+        file: video,
+        downloadPath: "veo3.1_extension.mp4",
+    });
+    console.log(`Generated video saved to veo3.1_extension.mp4`);
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+    "os"
+    "time"
+
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+  prompt := `Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower.`
+
   // butterflyVideo must be a video from a previous generation
-  // available as an object like { videoBytes: "...", mimeType: "video/mp4" }
-  let operation = await ai.models.generateVideos({
-      model: "veo-3.1-generate-preview",
-      video: butterflyVideo,
-      prompt: prompt,
-      config: {
-          numberOfVideos: 1,
-          resolution: "720p",
-      },
-  });
-  
-  // Poll the operation status until the video is ready.
-  while (!operation.done) {
-      console.log("Waiting for video generation to complete...")
-      await new Promise((resolve) => setTimeout(resolve, 10000));
-      operation = await ai.operations.getVideosOperation({
-          operation: operation,
-      });
-  }
-  
-  // Download the video.
-  const video = operation.response?.generatedVideos?.[0]?.video;
-  if (video) {
-      await ai.files.download({
-          file: video,
-          downloadPath: "veo3.1_extension.mp4",
-      });
-      console.log(`Generated video saved to veo3.1_extension.mp4`);
-  }
-  ```
+  // available as a *genai.Video object.
+  var butterflyVideo *genai.Video
 
-  {% /tab %}
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        prompt,
+    nil, // image
+    butterflyVideo,
+        &genai.GenerateVideosConfig{
+      NumberOfVideos: 1,
+      Resolution: "720p",
+    },
+    )
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "os"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-    prompt := `Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower.`
-  
-    // butterflyVideo must be a video from a previous generation
-    // available as a *genai.Video object.
-    var butterflyVideo *genai.Video
-  
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          prompt,
-      nil, // image
-      butterflyVideo,
-          &genai.GenerateVideosConfig{
-        NumberOfVideos: 1,
-        Resolution: "720p",
-      },
-      )
-  
-      // Poll the operation status until the video is ready.
-      for !operation.Done {
-          log.Println("Waiting for video generation to complete...")
-          time.Sleep(10 * time.Second)
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Download the video.
-      video := operation.Response.GeneratedVideos[0]
-      client.Files.Download(ctx, video.Video, nil)
-      fname := "veo3.1_extension.mp4"
-      _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
-      log.Printf("Generated video saved to %s\n", fname)
-  }
-  ```
+    // Poll the operation status until the video is ready.
+    for !operation.Done {
+        log.Println("Waiting for video generation to complete...")
+        time.Sleep(10 * time.Second)
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
 
-  {% /tab %}
+    // Download the video.
+    video := operation.Response.GeneratedVideos[0]
+    client.Files.Download(ctx, video.Video, nil)
+    fname := "veo3.1_extension.mp4"
+    _ = os.WriteFile(fname, video.Video.VideoBytes, 0644)
+    log.Printf("Generated video saved to %s\n", fname)
+}
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # It assumes butterfly_video_base64 contains base64-encoded
-  # video data from a previous generation.
-  
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-        "prompt": "Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower.",
-        "video": {"inlineData": {"mimeType": "video/mp4", "data": "'"$butterfly_video_base64"'"}}
-      }],
-      "parameters": {
-        "numberOfVideos": 1,
-        "resolution": "720p"
-      }
-    }' | jq -r .name)
-  
-  # Poll the operation status until the video is ready
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Extract the download URI from the final response.
-      video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
-      echo "Downloading video from: ${video_uri}"
-  
-      # Download the video using the URI and API key and follow redirects.
-      curl -L -o veo3.1_extension.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
-      break
-    fi
-    # Wait for 10 seconds before checking again.
-    sleep 10
-  done
-  ```
+REST
 
-  For information about writing effective text prompts for video generation, see
-    the [Veo prompt guide](/docs/veo#extend-prompt).
+```shell
+# Note: This script uses jq to parse the JSON response.
+# It assumes butterfly_video_base64 contains base64-encoded
+# video data from a previous generation.
 
-  {% /tab %}
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
 
-{% /tabs %}
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+      "prompt": "Track the butterfly into the garden as it lands on an orange origami flower. A fluffy white puppy runs up and gently pats the flower.",
+      "video": {"inlineData": {"mimeType": "video/mp4", "data": "'"$butterfly_video_base64"'"}}
+    }],
+    "parameters": {
+      "numberOfVideos": 1,
+      "resolution": "720p"
+    }
+  }' | jq -r .name)
 
-## Handling asynchronous operations  {% id="handling-asynchronous-operations" %}
+# Poll the operation status until the video is ready
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
+
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
+
+  if [ "${is_done}" = "true" ]; then
+    # Extract the download URI from the final response.
+    video_uri=$(echo "${status_response}" | jq -r '.response.generateVideoResponse.generatedSamples[0].video.uri')
+    echo "Downloading video from: ${video_uri}"
+
+    # Download the video using the URI and API key and follow redirects.
+    curl -L -o veo3.1_extension.mp4 -H "x-goog-api-key: $GEMINI_API_KEY" "${video_uri}"
+    break
+  fi
+  # Wait for 10 seconds before checking again.
+  sleep 10
+done
+```
+
+For information about writing effective text prompts for video generation, see
+the [Veo prompt guide](/docs/veo#extend-prompt).
+
+## Handling asynchronous operations {#handling-asynchronous-operations}
 
 Video generation is a computationally intensive task. When you send a request
 to the API, it starts a long-running job and immediately returns an `operation`
@@ -1851,180 +1773,172 @@ object. You must then poll until the video is ready, which is indicated by the
 The core of this process is a polling loop, which periodically checks the job's
 status.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client()
-  
-  # After starting the job, you get an operation object.
-  operation = client.models.generate_videos(
-      model="veo-3.1-generate-preview",
-      prompt="A cinematic shot of a majestic lion in the savannah.",
-  )
-  
-  # Alternatively, you can use operation.name to get the operation.
-  operation = types.GenerateVideosOperation(name=operation.name)
-  
-  # This loop checks the job status every 10 seconds.
-  while not operation.done:
-      time.sleep(10)
-      # Refresh the operation object to get the latest status.
-      operation = client.operations.get(operation)
-  
-  # Once done, the result is in operation.response.
-  # ... process and download your video ...
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
+from google.genai import types
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  // After starting the job, you get an operation object.
-  let operation = await ai.models.generateVideos({
-    model: "veo-3.1-generate-preview",
-    prompt: "A cinematic shot of a majestic lion in the savannah.",
-  });
-  
-  // Alternatively, you can use operation.name to get the operation.
-  // operation = types.GenerateVideosOperation(name=operation.name)
-  
-  // This loop checks the job status every 10 seconds.
-  while (!operation.done) {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      // Refresh the operation object to get the latest status.
-      operation = await ai.operations.getVideosOperation({ operation });
-  }
-  
-  // Once done, the result is in operation.response.
-  // ... process and download your video ...
-  ```
+client = genai.Client()
 
-  {% /tab %}
+# After starting the job, you get an operation object.
+operation = client.models.generate_videos(
+    model="veo-3.1-generate-preview",
+    prompt="A cinematic shot of a majestic lion in the savannah.",
+)
 
-  {% tab filename="sample.go" label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-      "time"
-  
-      "google.golang.org/genai"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // After starting the job, you get an operation object.
-      operation, _ := client.Models.GenerateVideos(
-          ctx,
-          "veo-3.1-generate-preview",
-          "A cinematic shot of a majestic lion in the savannah.",
-          nil,
-          nil,
-      )
-  
-      // This loop checks the job status every 10 seconds.
-      for !operation.Done {
-          time.Sleep(10 * time.Second)
-          // Refresh the operation object to get the latest status.
-          operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
-      }
-  
-      // Once done, the result is in operation.Response.
-      // ... process and download your video ...
-  }
-  ```
+# Alternatively, you can use operation.name to get the operation.
+operation = types.GenerateVideosOperation(name=operation.name)
 
-  {% /tab %}
+# This loop checks the job status every 10 seconds.
+while not operation.done:
+    time.sleep(10)
+    # Refresh the operation object to get the latest status.
+    operation = client.operations.get(operation)
 
-  {% tab filename="sample.java" label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.types.GenerateVideosOperation;
-  
-  Client client = new Client();
-  
-  // After starting the job, you get an operation object.
-  GenerateVideosOperation operation =
-      client.models.generateVideos(
-          "veo-3.1-generate-preview",
-          "A cinematic shot of a majestic lion in the savannah.",
-          null,
-          null);
-  
-  // Alternatively, you can use operation.name to construct the operation.
-  operation = GenerateVideosOperation.builder().name(operation.name().get()).build();
-  
-  // This loop checks the job status every 10 seconds.
-  while (!operation.done().orElse(false)) {
-    Thread.sleep(10000);
+# Once done, the result is in operation.response.
+# ... process and download your video ...
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+// After starting the job, you get an operation object.
+let operation = await ai.models.generateVideos({
+  model: "veo-3.1-generate-preview",
+  prompt: "A cinematic shot of a majestic lion in the savannah.",
+});
+
+// Alternatively, you can use operation.name to get the operation.
+// operation = types.GenerateVideosOperation(name=operation.name)
+
+// This loop checks the job status every 10 seconds.
+while (!operation.done) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     // Refresh the operation object to get the latest status.
-    operation = client.operations.getVideosOperation(operation, null);
-  }
-  
-  // Once done, the result is in operation.response().
-  // ... process and download your video ...
-  ```
+    operation = await ai.operations.getVideosOperation({ operation });
+}
 
-  {% /tab %}
+// Once done, the result is in operation.response.
+// ... process and download your video ...
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Note: This script uses jq to parse the JSON response.
-  # GEMINI API Base URL
-  BASE_URL="https://generativelanguage.googleapis.com/v1beta"
-  
-  # Send request to generate video and capture the operation name into a variable.
-  operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X "POST" \
-    -d '{
-      "instances": [{
-          "prompt": "A cinematic shot of a majestic lion in the savannah."
-        }
-      ]
-    }' | jq -r .name)
-  
-  # This loop checks the job status every 10 seconds.
-  while true; do
-    # Get the full JSON status and store it in a variable.
-    status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
-  
-    # Check the "done" field from the JSON stored in the variable.
-    is_done=$(echo "${status_response}" | jq .done)
-  
-    if [ "${is_done}" = "true" ]; then
-      # Once done, the result is in status_response.
-      # ... process and download your video ...
-      echo "Video generation complete."
-      break
-    fi
-    # Wait for 10 seconds before checking again.
-    echo "Waiting for video generation to complete..."
-    sleep 10
-  done
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-{% /tabs %}
+import (
+    "context"
+    "log"
+    "time"
 
-## Veo API parameters and specifications  {% id="veo-model-parameters" %}
+    "google.golang.org/genai"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // After starting the job, you get an operation object.
+    operation, _ := client.Models.GenerateVideos(
+        ctx,
+        "veo-3.1-generate-preview",
+        "A cinematic shot of a majestic lion in the savannah.",
+        nil,
+        nil,
+    )
+
+    // This loop checks the job status every 10 seconds.
+    for !operation.Done {
+        time.Sleep(10 * time.Second)
+        // Refresh the operation object to get the latest status.
+        operation, _ = client.Operations.GetVideosOperation(ctx, operation, nil)
+    }
+
+    // Once done, the result is in operation.Response.
+    // ... process and download your video ...
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.types.GenerateVideosOperation;
+
+Client client = new Client();
+
+// After starting the job, you get an operation object.
+GenerateVideosOperation operation =
+    client.models.generateVideos(
+        "veo-3.1-generate-preview",
+        "A cinematic shot of a majestic lion in the savannah.",
+        null,
+        null);
+
+// Alternatively, you can use operation.name to construct the operation.
+operation = GenerateVideosOperation.builder().name(operation.name().get()).build();
+
+// This loop checks the job status every 10 seconds.
+while (!operation.done().orElse(false)) {
+  Thread.sleep(10000);
+  // Refresh the operation object to get the latest status.
+  operation = client.operations.getVideosOperation(operation, null);
+}
+
+// Once done, the result is in operation.response().
+// ... process and download your video ...
+```
+
+REST
+
+```shell
+# Note: This script uses jq to parse the JSON response.
+# GEMINI API Base URL
+BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+
+# Send request to generate video and capture the operation name into a variable.
+operation_name=$(curl -s "${BASE_URL}/models/veo-3.1-generate-preview:predictLongRunning" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X "POST" \
+  -d '{
+    "instances": [{
+        "prompt": "A cinematic shot of a majestic lion in the savannah."
+      }
+    ]
+  }' | jq -r .name)
+
+# This loop checks the job status every 10 seconds.
+while true; do
+  # Get the full JSON status and store it in a variable.
+  status_response=$(curl -s -H "x-goog-api-key: $GEMINI_API_KEY" "${BASE_URL}/${operation_name}")
+
+  # Check the "done" field from the JSON stored in the variable.
+  is_done=$(echo "${status_response}" | jq .done)
+
+  if [ "${is_done}" = "true" ]; then
+    # Once done, the result is in status_response.
+    # ... process and download your video ...
+    echo "Video generation complete."
+    break
+  fi
+  # Wait for 10 seconds before checking again.
+  echo "Waiting for video generation to complete..."
+  sleep 10
+done
+```
+
+## Veo API parameters and specifications {#veo-model-parameters}
 
 These are the parameters you can set in your API request to control the video
 generation process.
@@ -2046,7 +1960,7 @@ generation process.
 Note that the `seed` parameter is also available for Veo 3 models.
 It doesn't guarantee determinism, but slightly improves it.
 
-## Model features  {% id="model-features" %}
+## Model features {#model-features}
 
 | Feature | Veo 3.1 & Veo 3.1 Fast | Veo 3.1 Lite | Veo 3 & Veo 3 Fast |
 | :--- | :--- | :--- | :--- |
@@ -2058,7 +1972,7 @@ It doesn't guarantee determinism, but slightly improves it.
 | **Videos per request:** Number of videos generated per request. | 1 | 1 | 1 |
 | **Status:** Model availability | [Preview](/docs/models#preview) | [Preview](/docs/models#preview) | [Stable](/docs/models#stable) |
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 * **Multi-video prompting:** Referencing or reasoning across multiple videos is not currently supported. Attempting multi-video prompting may result in degraded model performance or unexpected outputs.
 * **Language support:** English (EN) is fully supported, but other languages have not been evaluated, so they may work but results can vary.
@@ -2079,18 +1993,18 @@ It doesn't guarantee determinism, but slightly improves it.
   because of safety filters or other processing issues with the audio. You
   will not be charged if your video is blocked from generating.
 
-## Veo prompt guide  {% id="prompt-guide" %}
+## Veo prompt guide {#prompt-guide}
 
 This section contains examples of videos you can create using Veo, and shows you
 how to modify prompts to produce distinct results.
 
-### Safety filters  {% id="safety-filters" %}
+### Safety filters {#safety-filters}
 
 Veo applies safety filters across Gemini to help ensure that
 generated videos and uploaded photos don't contain offensive content.
 Prompts that violate our [terms and guidelines](/docs/usage-policies#abuse-monitoring) are blocked.
 
-### Prompt writing basics  {% id="basics" %}
+### Prompt writing basics {#basics}
 
 Good prompts are descriptive and clear. To get the most out of Veo, start with
 identifying your core idea, refine your idea by adding keywords and modifiers,
@@ -2116,7 +2030,7 @@ The following elements should be included in your prompt:
 * **Ambiance**: \[Optional\] How the color and light contribute to the scene,
   such as *blue tones*, *night*, or *warm tones*.
 
-#### More tips for writing prompts  {% id="more-tips" %}
+#### More tips for writing prompts {#more-tips}
 
 * **Use descriptive language**: Use adjectives and adverbs to paint a clear
   picture for Veo.
@@ -2127,7 +2041,7 @@ The following elements should be included in your prompt:
 *For more comprehensive prompting strategies, visit [Introduction to
 prompt design](/docs/prompting-strategies).*
 
-### Prompting for audio  {% id="audio" %}
+### Prompting for audio {#audio}
 
 You can provide Veo with cues for sound effects, ambient noise, and dialogue.
 The model captures the nuance of these cues to generate a synchronized
@@ -2148,9 +2062,9 @@ levels of detail.
 | **More detail (Dialogue and ambience)** A wide shot of a misty Pacific Northwest forest. Two exhausted hikers, a man and a woman, push through ferns when the man stops abruptly, staring at a tree. Close-up: Fresh, deep claw marks are gouged into the tree's bark. Man: (Hand on his hunting knife) "That's no ordinary bear." Woman: (Voice tight with fear, scanning the woods) "Then what is it?" A rough bark, snapping twigs, footsteps on the damp earth. A lone bird chirps. |  |
 | **Less detail (Dialogue)** Paper Cut-Out Animation. New Librarian: "Where do you keep the forbidden books?" Old Curator: "We don't. They keep us." |  |
 
-{% button href="https://deepmind.google/models/veo/" variant="primary" %}Try Veo{% /button %}
+[Try Veo](https://deepmind.google/models/veo/)
 
-### Prompting with reference images  {% id="use-reference-images" %}
+### Prompting with reference images {#use-reference-images}
 
 You can use one or more images as inputs to guide your generated videos, using
 Veo's [image-to-video](/docs/veo#generate-from-images)
@@ -2189,7 +2103,7 @@ you define the starting and ending frame. Upload an image or use a frame from a
 previous video generation to make sure your scene begins and concludes exactly
 as you envision it.
 
-### Prompting for extension  {% id="extend-prompt" %}
+### Prompting for extension {#extend-prompt}
 
 To [extend](/docs/veo#extending-veo-videos) your Veo-generated
 video with Veo 3.1 (not available for Veo 3.1 Lite), use the video as an input
@@ -2204,12 +2118,12 @@ the last 1 second of video.
 | **Input video (Generated by Veo 3.1)** The paraglider takes off from the top of the mountain and starts gliding down the mountains overlooking the flower covered valleys below. |  |
 | **Output Video (Generated by Veo 3.1)** Extend this video with the paraglider slowly descending. |  |
 
-### Example prompts and output  {% id="examples" %}
+### Example prompts and output {#examples}
 
 This section presents several prompts, highlighting how descriptive details can
 elevate the outcome of each video.
 
-#### Icicles  {% id="icicles" %}
+#### Icicles {#icicles}
 
 This video demonstrates how you can use the elements of
 [prompt writing basics](/docs/veo#basics) in your prompt.
@@ -2218,7 +2132,7 @@ This video demonstrates how you can use the elements of
 | :--- | :--- |
 | Close up shot (composition) of melting icicles (subject) on a frozen rock wall (context) with cool blue tones (ambiance), zoomed in (camera motion) maintaining close-up detail of water drips (action). |  |
 
-#### Man on the phone  {% id="man-on-the-phone" %}
+#### Man on the phone {#man-on-the-phone}
 
 These videos demonstrate how you can revise your prompt with increasingly
 specific details to get Veo to refine the output to your liking.
@@ -2228,18 +2142,18 @@ specific details to get Veo to refine the output to your liking.
 | **Less detail** The camera dollies to show a close up of a desperate man in a green trench coat. He's making a call on a rotary-style wall phone with a green neon light. It looks like a movie scene. |  |
 | **More detail** A close-up cinematic shot follows a desperate man in a weathered green trench coat as he dials a rotary phone mounted on a gritty brick wall, bathed in the eerie glow of a green neon sign. The camera dollies in, revealing the tension in his jaw and the desperation etched on his face as he struggles to make the call. The shallow depth of field focuses on his furrowed brow and the black rotary phone, blurring the background into a sea of neon colors and indistinct shadows, creating a sense of urgency and isolation. |  |
 
-#### Snow leopard  {% id="snow-leopard" %}
+#### Snow leopard {#snow-leopard}
 
 | Prompt | Generated output |
 | :--- | :--- |
 | **Simple prompt:** A cute creature with snow leopard-like fur is walking in winter forest, 3D cartoon style render. |  |
 | **Detailed prompt:** Create a short 3D animated scene in a joyful cartoon style. A cute creature with snow leopard-like fur, large expressive eyes, and a friendly, rounded form happily prances through a whimsical winter forest. The scene should feature rounded, snow-covered trees, gentle falling snowflakes, and warm sunlight filtering through the branches. The creature's bouncy movements and wide smile should convey pure delight. Aim for an upbeat, heartwarming tone with bright, cheerful colors and playful animation. |  |
 
-### Examples by writing elements  {% id="element-examples" %}
+### Examples by writing elements {#element-examples}
 
 These examples show you how to refine your prompts by each basic element.
 
-#### Subject and context  {% id="subject" %}
+#### Subject and context {#subject}
 
 Specify the main focus (subject) and the background or environment (context).
 
@@ -2248,7 +2162,7 @@ Specify the main focus (subject) and the background or environment (context).
 | An architectural rendering of a white concrete apartment building with flowing organic shapes, seamlessly blending with lush greenery and futuristic elements |  |
 | A satellite floating through outer space with the moon and some stars in the background. |  |
 
-#### Action  {% id="action" %}
+#### Action {#action}
 
 Specify what the subject is doing (e.g., walking, running, or turning their
 head).
@@ -2257,7 +2171,7 @@ head).
 | :--- | :--- |
 | A wide shot of a woman walking along the beach, looking content and relaxed towards the horizon at sunset. |  |
 
-#### Style  {% id="style" %}
+#### Style {#style}
 
 Add keywords to steer the generation toward a specific aesthetic (e.g., surreal,
 vintage, futuristic, film noir).
@@ -2266,7 +2180,7 @@ vintage, futuristic, film noir).
 | :--- | :--- |
 | Film noir style, man and woman walk on the street, mystery, cinematic, black and white. |  |
 
-#### Camera motion and composition  {% id="camera-motion" %}
+#### Camera motion and composition {#camera-motion}
 
 Specify how the camera moves (POV shot, aerial view, tracking drone view) and
 how the shot is framed (wide shot, close-up, low angle).
@@ -2276,7 +2190,7 @@ how the shot is framed (wide shot, close-up, low angle).
 | A POV shot from a vintage car driving in the rain, Canada at night, cinematic. |  |
 | Extreme close-up of a an eye with city reflected in it. |  |
 
-#### Ambiance  {% id="ambiance" %}
+#### Ambiance {#ambiance}
 
 Color palettes and lighting influence the mood. Try terms like "muted orange
 warm tones," "natural light," "sunrise," or "cool blue tones."
@@ -2286,7 +2200,7 @@ warm tones," "natural light," "sunrise," or "cool blue tones."
 | A close-up of a girl holding adorable golden retriever puppy in the park, sunlight. |  |
 | Cinematic close-up shot of a sad woman riding a bus in the rain, cool blue tones, sad mood. |  |
 
-### Aspect ratios  {% id="aspect-ratios" %}
+### Aspect ratios {#aspect-ratios}
 
 Veo lets you specify the aspect ratio for your video.
 
@@ -2295,276 +2209,398 @@ Veo lets you specify the aspect ratio for your video.
 | **Widescreen (16:9)** Create a video with a tracking drone view of a man driving a red convertible car in Palm Springs, 1970s, warm sunlight, long shadows. |  |
 | **Portrait (9:16)** Create a video highlighting the smooth motion of a majestic Hawaiian waterfall within a lush rainforest. Focus on realistic water flow, detailed foliage, and natural lighting to convey tranquility. Capture the rushing water, misty atmosphere, and dappled sunlight filtering through the dense canopy. Use smooth, cinematic camera movements to showcase the waterfall and its surroundings. Aim for a peaceful, realistic tone, transporting the viewer to the serene beauty of the Hawaiian rainforest. |  |
 
-## Model versions  {% id="model-versions" %}
+## Model versions {#model-versions}
 
 Check out the [Pricing](/docs/pricing) page and
 [Rate limits](https://aistudio.google.com/rate-limit) for more Veo
 model-specific usage details.
 
-{% tabs %}
-  {% tab title=Veo 3.1 Preview (Deprecated) %}
-  {% table %}
-  * Property
-  * Description
+Veo 3.1 Preview (Deprecated)
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  * **Gemini API**
-  `veo-3.1-generate-preview`
+Description
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+Model code
 
-  {% /section %}
+</th>
+<th>
 
-  * **Input**
-  Text, Image
-  **Output**
-  Video with audio
+**Gemini API**
+`veo-3.1-generate-preview`
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+Supported data types
 
-  {% /section %}
+</td>
+<td>
 
-  * **Text input**
-  1,024 tokens
-  **Output video**
-  1
+**Input**
+Text, Image
+**Output**
+Video with audio
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Limits
 
-  {% /section %}
+</td>
+<td>
 
-  * January 2026
-  {% /table %}
+**Text input**
+1,024 tokens
+**Output video**
+1
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title=Veo 3.1 Fast Preview (Deprecated) %}
-  {% table %}
-  * Property
-  * Description
+Latest update
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+January 2026
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  * **Gemini API**
-  `veo-3.1-fast-generate-preview`
+Veo 3.1 Fast Preview (Deprecated)
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  * **Input**
-  Text, Image
-  **Output**
-  Video with audio
+Description
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+Model code
 
-  {% /section %}
+</th>
+<th>
 
-  * **Text input**
-  1,024 tokens
-  **Output video**
-  1
+**Gemini API**
+`veo-3.1-fast-generate-preview`
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Supported data types
 
-  {% /section %}
+</td>
+<td>
 
-  * January 2026
-  {% /table %}
+**Input**
+Text, Image
+**Output**
+Video with audio
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title=Veo 3.1 Lite Preview (Deprecated) %}
-  {% table %}
-  * Property
-  * Description
+Limits
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+**Text input**
+1,024 tokens
+**Output video**
+1
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Gemini API**
-  `veo-3.1-lite-generate-preview`
+Latest update
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+January 2026
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  * **Input**
-  Text, image
-  **Output**
-  Video with audio
+Veo 3.1 Lite Preview (Deprecated)
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  * **Text input**
-  1,024 tokens
-  **Output video**
-  1
+Description
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Model code
 
-  {% /section %}
+</th>
+<th>
 
-  * March 2026
-  {% /table %}
+**Gemini API**
+`veo-3.1-lite-generate-preview`
 
-  {% /tab %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% tab title=Veo 3 (Deprecated) %}
-  {% table %}
-  * Property
-  * Description
+Supported data types
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+**Input**
+Text, image
+**Output**
+Video with audio
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Gemini API**
-  `veo-3.0-generate-001`
+Limits
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+**Text input**
+1,024 tokens
+**Output video**
+1
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Input**
-  Text, Image
-  **Output**
-  Video with audio
+Latest update
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+March 2026
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  * **Text input**
-  1,024 tokens
-  **Output video**
-  1
+Veo 3 (Deprecated)
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  * July 2025
-  {% /table %}
+Description
 
-  {% /tab %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% tab title=Veo 3 Fast (Deprecated) %}
-  {% table %}
-  * Property
-  * Description
+Model code
 
-  ---
+</th>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+**Gemini API**
+`veo-3.0-generate-001`
 
-  {% /section %}
+</th>
+</tr>
+<tr>
+<td>
 
-  * **Gemini API**
-  `veo-3.0-fast-generate-001`
+Supported data types
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+**Input**
+Text, Image
+**Output**
+Video with audio
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Input**
-  Text, Image
-  **Output**
-  Video with audio
+Limits
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+**Text input**
+1,024 tokens
+**Output video**
+1
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Text input**
-  1,024 tokens
-  **Output video**
-  1
+Latest update
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+July 2025
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  * July 2025
-  {% /table %}
+Veo 3 Fast (Deprecated)
 
-  {% /tab %}
+<table>
+<thead>
+<tr>
+<th>
 
-{% /tabs %}
+Property
+
+</th>
+<th>
+
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Model code
+
+</th>
+<th>
+
+**Gemini API**
+`veo-3.0-fast-generate-001`
+
+</th>
+</tr>
+<tr>
+<td>
+
+Supported data types
+
+</td>
+<td>
+
+**Input**
+Text, Image
+**Output**
+Video with audio
+
+</td>
+</tr>
+<tr>
+<td>
+
+Limits
+
+</td>
+<td>
+
+**Text input**
+1,024 tokens
+**Output video**
+1
+
+</td>
+</tr>
+<tr>
+<td>
+
+Latest update
+
+</td>
+<td>
+
+July 2025
+
+</td>
+</tr>
+</tbody>
+</table>
 
 Veo Fast versions allow developers to create videos with sound while maintaining
 high quality and optimizing for speed and business use cases. They're ideal for
 backend services that programmatically generate ads, tools for rapid A/B testing
 of creative concepts, or apps that need to quickly produce social media content.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Get started with the Veo 3.1 API by experimenting in the [Veo Quickstart Colab](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Veo.ipynb)
   and the [Veo 3.1 applet](https://aistudio.google.com/apps/bundled/veo_studio).

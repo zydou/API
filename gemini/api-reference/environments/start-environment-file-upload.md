@@ -6,88 +6,61 @@
 
 # Uploading an environment file
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-put" %}{% icon name="north_east" /%}`PUT`{% /mark %} `https://generativelanguage.googleapis.com/upload/v1beta/environments/{environment}/files/{path}`
+`PUT` `https://generativelanguage.googleapis.com/upload/v1beta/environments/{environment}/files/{path}`
 
 Starts a resumable upload session for a file in an environment workspace.
 Upload the file bytes to the URL returned in the `X-Goog-Upload-URL`
 response header, using the resumable upload protocol.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **X-Goog-Upload-Command**: {% mark %}required{% /mark %} `string`
+**X-Goog-Upload-Command**: required `string`
 
-  Command that starts the resumable upload session.
+Command that starts the resumable upload session.
 
-  Default: `start`
+Default: `start`
 
-  {% hr /%}
+**X-Goog-Upload-Header-Content-Length**: required `integer`
 
-  **X-Goog-Upload-Header-Content-Length**: {% mark %}required{% /mark %} `integer`
+Total number of file bytes that will be uploaded to the session URL.
 
-  Total number of file bytes that will be uploaded to the session URL.
+**X-Goog-Upload-Header-Content-Type**: required `string`
 
-  {% hr /%}
+MIME type of the file that will be uploaded to the session URL.
 
-  **X-Goog-Upload-Header-Content-Type**: {% mark %}required{% /mark %} `string`
+**X-Goog-Upload-Protocol**: required `string`
 
-  MIME type of the file that will be uploaded to the session URL.
+Resumable upload protocol selector.
 
-  {% hr /%}
+Default: `resumable`
 
-  **X-Goog-Upload-Protocol**: {% mark %}required{% /mark %} `string`
+**extract**: `boolean`
 
-  Resumable upload protocol selector.
+Optional. If true, treats the uploaded file as a tar/tar.gz archive and unpacks it into `path`.
 
-  Default: `resumable`
+**overwrite**: `boolean`
 
-  {% hr /%}
+Optional. Whether to overwrite the destination file if it already exists.
 
-  **extract**: `boolean`
+**Example request** {.example-heading}
 
-  Optional. If true, treats the uploaded file as a tar/tar.gz archive and unpacks it into `path`.
+REST
 
-  {% hr /%}
+```sh
+curl -i -X PUT \
+  'https://generativelanguage.googleapis.com/upload/v1beta/environments/env_abc123/files/main.py?overwrite=true' \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'X-Goog-Upload-Protocol: resumable' \
+  -H 'X-Goog-Upload-Command: start' \
+  -H "X-Goog-Upload-Header-Content-Length: $(wc -c < main.py)" \
+  -H 'X-Goog-Upload-Header-Content-Type: text/x-python'
+```
 
-  **overwrite**: `boolean`
-
-  Optional. Whether to overwrite the destination file if it already exists.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
-
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -i -X PUT \
-    'https://generativelanguage.googleapis.com/upload/v1beta/environments/env_abc123/files/main.py?overwrite=true' \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'X-Goog-Upload-Protocol: resumable' \
-    -H 'X-Goog-Upload-Command: start' \
-    -H "X-Goog-Upload-Header-Content-Length: $(wc -c < main.py)" \
-    -H 'X-Goog-Upload-Header-Content-Type: text/x-python'
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-## Response  {% class="hide-from-toc" id="response" %}
+## Response {#response .hide-from-toc}
 
 Empty response.
 

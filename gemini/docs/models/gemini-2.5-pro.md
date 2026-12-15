@@ -6,220 +6,205 @@
 
 # Gemini 2.5 Pro
 
-{% callout type="caution" %}
-  Gemini 2.5 Pro (`gemini-2.5-pro`) is
-  [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer
-  available to select in Google AI Studio. API requests to `gemini-2.5-pro`
-  automatically route to the replacement model,
-  [Gemini 3.8 Flash (`gemini-3.8-flash`)](/docs/models/gemini-3.8-flash), at
-  [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
-
-  Update your model string to `gemini-3.8-flash` and review the
-  [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
-  Breaking API changes include function calling and `thought_signature`
-  validation, `thinking_level` replacing `thinking_budget`, and removed sampling
-  parameters and prefilled model turns.
-
-{% /callout %}
+> **Caution:**
+> 
+> Gemini 2.5 Pro (`gemini-2.5-pro`) is
+> [deprecated](/docs/deprecations#gemini-2.5-pro-models) and is no longer
+> available to select in Google AI Studio. API requests to `gemini-2.5-pro`
+> automatically route to the replacement model,
+> [Gemini 3.8 Flash (`gemini-3.8-flash`)](/docs/models/gemini-3.8-flash), at
+> [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).
+> 
+> Update your model string to `gemini-3.8-flash` and review the
+> [Gemini 3.8 Flash migration guide](/docs/whats-new-gemini-3.8#migrate-to-gemini-3-8-flash).
+> Breaking API changes include function calling and `thought_signature`
+> validation, `thinking_level` replacing `thinking_budget`, and removed sampling
+> parameters and prefilled model turns.
 
 Gemini 2.5 Pro is a deprecated earlier-generation thinking model that reasoned
 over complex problems in code, math, and STEM. It also analyzed large datasets,
 codebases, and documents using long context.
 
-## gemini-2.5-pro  {% id="gemini-25-pro" %}
+## gemini-2.5-pro {#gemini-25-pro}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-2.5-pro`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-2.5-pro`
 
-  *     **Inputs** Audio, images, video, text, and PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Audio, images, video, text, and PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 1,048,576
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 65,536
+</td>
+<td>
 
+**Input token limit**
+1,048,576
 
-  ---
+**Output token limit**
+65,536
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+supported
 
-  {% badge type="supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+supported
 
-  {% badge type="supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+supported
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   Deprecated: `gemini-2.5-pro` (automatically routed to `gemini-3.8-flash`)
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+June 2025
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Knowledge cutoff
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+January 2025
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-    {% /section %}
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
-
-    {% /section %}
-
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
-
-    *   Deprecated: `gemini-2.5-pro` (automatically routed to `gemini-3.8-flash`)
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
-
-    {% /section %}
-
-  * June 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
-
-    {% /section %}
-
-  * January 2025
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

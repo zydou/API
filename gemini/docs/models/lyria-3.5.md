@@ -6,230 +6,256 @@
 
 # Lyria 3.5
 
-Lyria 3.5 is Google's flagship music generation model. It is
-optimized for generating full-length songs with complex structural coherence,
-including multiple verses, choruses, and bridges. It generates high-quality,
-44.1 kHz stereo audio from text prompts or image inputs.
+Lyria 3.5 is a previous-generation music generation model optimized for
+generating full-length songs with complex structural coherence, including
+multiple verses, choruses, and bridges. It generates 44.1 kHz stereo audio from
+text prompts or image inputs. For 48 kHz audio, instrumental audio references,
+and multi-turn song and stem editing, see [Lyria 4](/docs/models/lyria-4).
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=lyria-3.5" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=lyria-3.5)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Music Generation](/docs/music-generation) guide for full coverage of
 features and capabilities.
 
-## lyria-3.5  {% id="lyria-35" %}
+## lyria-3.5 {#lyria-35}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `lyria-3.5`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`lyria-3.5`
 
-  *     **Inputs** Text and Image
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Audio (MP3), Text (Lyrics)
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text and Image
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Audio (MP3), Text (Lyrics)
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Input token limit**
-    131,072
+Token limits[[*]](/docs/tokens)
 
-  ---
+</td>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+**Input token limit**
+131,072
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+Capabilities
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[**Audio generation**](/docs/speech-generation)
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+supported
 
-  {% badge type="not-supported" /%}
+[**Code execution**](/docs/code-execution)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+[**Context caching**](/docs/caching)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**File search**](/docs/file-search)
 
-  {% section %}
-  [**File search**](/docs/file-search)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Function calling**](/docs/function-calling)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Image generation**](/docs/image-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+[**Live API**](/docs/live-api)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Structured outputs**](/docs/structured-output)
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Thinking**](/docs/thinking)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+[**URL context**](/docs/url-context)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+Consumption options
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[**Batch API**](/docs/batch-api)
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Flex inference**](/docs/flex-inference)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+[**Priority inference**](/docs/priority-inference)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Versions
 
+</td>
+<td>
 
-  ---
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+*   Stable: `lyria-3.5`
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+Latest update
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+September 2026
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+See [Pricing](/docs/models/lyria-3.5#pricing) below.
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% /section %}
+## Pricing {#pricing}
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
+Feature
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Free Tier
 
-    {% /section %}
+</th>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Paid Tier, per request in USD
 
-    *   Stable: `lyria-3.5`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
+Lyria 3.5 (Full Song)
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Not available
 
-    {% /section %}
+</th>
+<th>
 
-  * September 2026
+$0.08 per song
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Used to improve our products
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/lyria-3.5#pricing) below.
-{% /table %}
+[Yes](/docs/terms)
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per request in USD
+[No](/docs/terms)
 
-  ---
-
-  * Lyria 3.5 (Full Song)
-  * Not available
-  * $0.08 per song
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

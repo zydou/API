@@ -6,229 +6,211 @@
 
 # Gemini 3.5 Flash
 
-{% callout type="caution" %}
-   **Deprecated:** Gemini 3.5 Flash
-  (`gemini-3.5-flash`) is deprecated and has been replaced by
-  [Gemini 3.6 Flash (`gemini-3.6-flash`)](/docs/models/gemini-3.6-flash). It is no
-  longer available to select in Google AI Studio, and API requests to
-  `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your
-  model string to `gemini-3.6-flash` (or
-  [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash)). 
-
-{% /callout %}
+> **Caution:**
+> 
+>  **Deprecated:** Gemini 3.5 Flash
+> (`gemini-3.5-flash`) is deprecated and has been replaced by
+> [Gemini 3.6 Flash (`gemini-3.6-flash`)](/docs/models/gemini-3.6-flash). It is no
+> longer available to select in Google AI Studio, and API requests to
+> `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your
+> model string to `gemini-3.6-flash` (or
+> [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash)).
 
 Gemini 3.5 Flash is a deprecated earlier-generation Flash model that provided
 sustained frontier-level intelligence optimized for real-world tasks at a higher
 speed and lower cost.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the
 [What's new in Gemini 3.5 Flash](/docs/whats-new-gemini-3.5)
 page for full coverage of features and capabilities.
 
-## gemini-3.5-flash  {% id="gemini-35-flash" %}
+## gemini-3.5-flash {#gemini-35-flash}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.5-flash`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.5-flash`
 
-  *     **Inputs** Text, Image, Video, Audio, and PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, Image, Video, Audio, and PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 1,048,576
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 65,536
+</td>
+<td>
 
+**Input token limit**
+1,048,576
 
-  ---
+**Output token limit**
+65,536
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Computer use**](/docs/computer-use)
 
-  {% section %}
-  [**Computer use**](/docs/computer-use)
+supported
 
-  {% badge type="supported" /%}
+[**Context caching**](/docs/caching)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+[**File search**](/docs/file-search)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Function calling**](/docs/function-calling)
 
-  {% section %}
-  [**File search**](/docs/file-search)
+supported
 
-  {% badge type="supported" /%}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+not-supported
 
-  {% badge type="supported" /%}
+[**Live API**](/docs/live-api)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+[**Structured outputs**](/docs/structured-output)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Thinking**](/docs/thinking)
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+supported
 
-  {% badge type="not-supported" /%}
+[**URL context**](/docs/url-context)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+[**Batch API**](/docs/batch-api)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+supported
 
-  {% badge type="supported" /%}
+[**Priority inference**](/docs/priority-inference)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Versions
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
+*   Deprecated: `gemini-3.5-flash` (automatically routed to `gemini-3.6-flash`)
+*   Preview: `gemini-3-flash-preview`
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+May 2026
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Model card
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[Model card](https://deepmind.google/models/model-cards/gemini-3-5-flash/)
 
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="supported" /%}
-
-  {% /section %}
-
-    {% /section %}
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
-
-    {% /section %}
-
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
-
-    *   Deprecated: `gemini-3.5-flash` (automatically routed to `gemini-3.6-flash`)
-    *   Preview: `gemini-3-flash-preview`
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
-
-    {% /section %}
-
-  * May 2026
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
-
-    {% /section %}
-
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-5-flash/)
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

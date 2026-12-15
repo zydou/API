@@ -6,75 +6,102 @@
 
 # Veo 3.1 Lite preview
 
-{% callout type="warning" %}
-   `veo-3.1-lite-generate-preview` was
-  [shut down](/docs/deprecations) on **October 22, 2026**; migrate to
-  [Gemini Omni Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`) or
-  the GA models available through the
-  [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate)
-  to avoid service interruptions. 
-
-{% /callout %}
+> **Warning:**
+> 
+>  `veo-3.1-lite-generate-preview` was
+> [shut down](/docs/deprecations) on **October 22, 2026**; migrate to
+> [Gemini Omni Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`) or
+> the GA models available through the
+> [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate)
+> to avoid service interruptions.
 
 Veo 3.1 Lite Preview is a high-efficiency, developer-first video model providing
 high-fidelity video generation, editing, and cinematic control. It leverages the
 state-of-the-art Veo 3.1 model to democratize professional-grade video AI by
 offering a scalable, programmable interface for creators and enterprises.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Video generation](/docs/video) page for full coverage of
 features and capabilities. Note that Veo 3.1 Lite Preview does not support
 [4K outputs](/docs/veo#resolution) or
 [Extension](/docs/veo#extending-veo-videos).
 
-## veo-3.1-lite-generate-preview  {% id="veo-31-lite-generate-preview" %}
+## veo-3.1-lite-generate-preview {#veo-31-lite-generate-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Gemini API**
-    `veo-3.1-lite-generate-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Gemini API**
+`veo-3.1-lite-generate-preview`
 
-  *     **Input** Text, Image
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Video with audio
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Input**
+Text, Image
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+**Output**
+Video with audio
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Text input** 1,024 tokens
+Limits
 
-    **Output video** 1
+</td>
+<td>
 
+**Text input**
+1,024 tokens
 
-  ---
+**Output video**
+1
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  * March 2026
-{% /table %}
+</td>
+<td>
+
+March 2026
+
+</td>
+</tr>
+</tbody>
+</table>
 

@@ -18,13 +18,13 @@ open sourced in the following repositories:
 If you encounter API key issues, verify that you have set up
 your API key correctly per the [API key setup guide](/docs/api-key).
 
-## Error codes  {% id="error-codes" %}
+## Error codes {#error-codes}
 
 For a complete reference of all error codes, including HTTP status codes,
 generation blocked codes, and content error codes, see the
 [API errors](/docs/api-errors) page.
 
-## Tool retrieval errors  {% id="tool-retrieval-errors" %}
+## Tool retrieval errors {#tool-retrieval-errors}
 
 Requests that use [tool retrieval](/docs/tool-retrieval) return `400` in these
 cases:
@@ -69,7 +69,7 @@ that use `previous_interaction_id`. The API doesn't store tool declarations
 between requests. See
 [Send the full tools array on every request](/docs/tool-retrieval#resend-tools).
 
-## Retry strategy  {% id="retry-strategy" %}
+## Retry strategy {#retry-strategy}
 
 If you receive an error indicating that you should retry your request (such as a `429 RESOURCE_EXHAUSTED` or `503 UNAVAILABLE`), we recommend implementing an exponential backoff strategy. This means you wait a short time before the first retry, and then gradually increase the wait time between subsequent retries.
 
@@ -82,7 +82,7 @@ If you are making direct REST API requests or customizing your retry logic, foll
 * **Retry on specific errors:** Only retry on transient errors (like `429`, `408`, or `5xx`). Do not retry on client errors (like `400`, `402`, or `403`) as they indicate issues like invalid API keys, depleted Prepay credits, or bad syntax.
 * **Set maximum retries:** Define a maximum number of retry attempts to prevent infinite loops.
 
-## Check your API calls for model parameter errors  {% id="check-api" %}
+## Check your API calls for model parameter errors {#check-api}
 
 Verify that your model parameters are within the following values:
 
@@ -98,12 +98,12 @@ In addition to checking parameter values, make sure you're using the correct
 model that supports the features you need. For example, if a feature is in Beta
 release, it will only be available in the `/v1beta` API version.
 
-## Check if you have the right model  {% id="check-if" %}
+## Check if you have the right model {#check-if}
 
 Verify that you are using a supported model listed on our [models
 page](/docs/models).
 
-## Higher latency or token usage with thinking models  {% id="high-latency-or-token-usage" %}
+## Higher latency or token usage with thinking models {#high-latency-or-token-usage}
 
 Higher latency or token usage often occurs because Gemini 3.x models have
 thinking enabled by default. Deprecated Gemini 2.5 models also use default
@@ -118,7 +118,7 @@ thinking level or turn off thinking.
 For configuration details and code samples, see the
 [thinking guide](/docs/thinking#thinking-levels).
 
-## Safety issues  {% id="safety-issues" %}
+## Safety issues {#safety-issues}
 
 If you see a prompt was blocked because of a safety setting in your API call,
 review the prompt with respect to the filters you set in the API call.
@@ -126,25 +126,24 @@ review the prompt with respect to the filters you set in the API call.
 If you see `BlockedReason.OTHER`, the query or response may violate the [terms
 of service](/docs/terms) or be otherwise unsupported.
 
-## Recitation issue  {% id="recitation-issue" %}
+## Recitation issue {#recitation-issue}
 
 If you see the model stops generating output due to the RECITATION reason, this
 means the model output may resemble certain data. To fix this, try to make
 prompt / context as unique as possible. For earlier models that support
 sampling parameters, you can also use a higher temperature.
 
-{% callout type="note" %}
-  The `temperature`, `top_p`, and `top_k` parameters control how earlier models
-  generate responses. Gemini 4 and Gemini 3.6+ models ignore custom values for
-  `temperature`, `top_p`, and `top_k` and return deprecation warning headers (and
-  will return `400` errors in a future release). Remove `temperature`, `top_p`,
-  and `top_k` from your request configurations. For earlier Gemini 3 models, keep
-  these parameters at their default values to avoid degraded reasoning
-  performance.
+> **Note:**
+> 
+> The `temperature`, `top_p`, and `top_k` parameters control how earlier models
+> generate responses. Gemini 4 and Gemini 3.6+ models ignore custom values for
+> `temperature`, `top_p`, and `top_k` and return deprecation warning headers (and
+> will return `400` errors in a future release). Remove `temperature`, `top_p`,
+> and `top_k` from your request configurations. For earlier Gemini 3 models, keep
+> these parameters at their default values to avoid degraded reasoning
+> performance.
 
-{% /callout %}
-
-## Repetitive tokens issue  {% id="repetitive-tokens" %}
+## Repetitive tokens issue {#repetitive-tokens}
 
 If you see repeated output tokens, try the following suggestions to help
 reduce or eliminate them. Temperature adjustments apply only to earlier models
@@ -160,7 +159,7 @@ prompt and system instruction workarounds instead.
 | Repetitive tool calling | This can occur if the model loses the context of previous thoughts and/or call an unavailable endpoint that it's forced to. | Instruct the model to maintain state within its thought process. Add this to the end of your system instructions: When thinking silently: ALWAYS start the thought with a brief (one sentence) recap of the current progress on the task. In particular, consider whether the task is already done. |
 | Repetitive text that's not part of structured output | This can occur if the model gets stuck on a request that it can't resolve. | If thinking is turned on, avoid giving explicit orders for how to think through a problem in the instructions. Just ask for the final output. For earlier models that support sampling parameters, try a higher temperature >= 0.8. Add instructions like "Be concise", "Don't repeat yourself", or "Provide the answer once". |
 
-## Project restricted or unavailable  {% id="project-unavailable" %}
+## Project restricted or unavailable {#project-unavailable}
 
 Your API requests may return `403 PERMISSION_DENIED` ("Your project has been
 denied access"). Your project status in
@@ -169,7 +168,7 @@ needed**, **Restricted**, **Free tier unavailable**, **Billing issue**, or
 **Unavailable**. The following sections describe how to troubleshoot
 each type. Refer to the section that applies to your project:
 
-### Project or account verification required  {% id="verification-required" %}
+### Project or account verification required {#verification-required}
 
 If your project shows **Verification needed** or returns `403 PERMISSION_DENIED`
 with `FREE_TIER_VERIFICATION_REQUIRED`, or if Google AI Studio asks you to
@@ -180,7 +179,7 @@ verify your account after unusual activity, do one of the following:
 *   [Set up billing](/docs/billing#setup-billing) to use the paid tier without
     verifying a device.
 
-### Gemini API free tier unavailability  {% id="free-tier-unavailable" %}
+### Gemini API free tier unavailability {#free-tier-unavailable}
 
 Not all Google Cloud projects or accounts are eligible for the Gemini API free
 tier. If your project is restricted from using the free tier:
@@ -195,7 +194,7 @@ tier. If your project is restricted from using the free tier:
     [Gemini API pricing](/docs/pricing), or deducts it from eligible Google
     Cloud credits.
 
-### Cloud Billing account payment or verification issue  {% id="payment-needed" %}
+### Cloud Billing account payment or verification issue {#payment-needed}
 
 If your project is already linked to a Cloud Billing account and shows **Billing
 issue** (or returns `403 PERMISSION_DENIED` citing a payment or verification
@@ -208,7 +207,7 @@ issue):
 *   Once your billing account is back in good standing, your project regains
     API access automatically.
 
-### Leaked or blocked API keys  {% id="api-key-leaked-or-blocked" %}
+### Leaked or blocked API keys {#api-key-leaked-or-blocked}
 
 If the `403 PERMISSION_DENIED` error states that your API key was reported as
 leaked or blocked:
@@ -217,7 +216,7 @@ leaked or blocked:
     generate a new API key and update your application credentials.
 *   Never embed API keys directly in client-side code or public repositories.
 
-### Project or billing account policy suspension  {% id="policy-suspension" %}
+### Project or billing account policy suspension {#policy-suspension}
 
 If Google suspends your Google Cloud project or Cloud Billing account for a
 policy violation, check the associated email address. Visit the
@@ -225,16 +224,15 @@ policy violation, check the associated email address. Visit the
 suspension notices and follow the
 [Project Suspension Guidelines](https://cloud.google.com/resource-manager/docs/project-suspension-guidelines).
 
-{% callout type="note" %}
-  Read-only metadata endpoints such as `models.list` (`GET /v1beta/models`) only
-  validate that your API key exists and don't check project tier eligibility or
-  billing status. A `200 OK` response from `models.list` doesn't guarantee that
-  inference calls (`generateContent`, `streamGenerateContent`, or `interactions`)
-  are enabled for your project.
+> **Note:**
+> 
+> Read-only metadata endpoints such as `models.list` (`GET /v1beta/models`) only
+> validate that your API key exists and don't check project tier eligibility or
+> billing status. A `200 OK` response from `models.list` doesn't guarantee that
+> inference calls (`generateContent`, `streamGenerateContent`, or `interactions`)
+> are enabled for your project.
 
-{% /callout %}
-
-## Blocked or non-working API keys  {% id="api-keys-not-working" %}
+## Blocked or non-working API keys {#api-keys-not-working}
 
 This section describes how to check whether your Gemini API key is blocked
 and what to do about it.
@@ -285,26 +283,26 @@ my API keys are leaked?**
   Studio](/docs/api-key) and we will work on communicating
   proactively when we identify your API keys are leaked for immediate action.
 
-## Improve model output  {% id="improve-model" %}
+## Improve model output {#improve-model}
 
 For higher quality model outputs, explore writing more structured prompts. The
 [prompt engineering guide](/docs/prompting-strategies) page
 introduces some basic concepts, strategies, and best practices to get you
 started.
 
-## Understand token limits  {% id="understand-token" %}
+## Understand token limits {#understand-token}
 
 Read through our [Token guide](/docs/tokens) to better understand how
 to count tokens and their limits.
 
-## Known issues  {% id="known-issues" %}
+## Known issues {#known-issues}
 
 * The API supports only a number of select languages. Submitting prompts in
   unsupported languages can produce unexpected or even blocked responses. See
   [model detail pages](/docs/models) for
   updates.
 
-## File a bug  {% id="file-bug" %}
+## File a bug {#file-bug}
 
 Join the discussion on the
 [Google AI developer forum](https://discuss.ai.google.dev)

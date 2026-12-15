@@ -6,3666 +6,2809 @@
 
 # Gemini Decisions API
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
-
-{% /callout %}
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
 The Decisions API evaluates a batch of structured decision questions against a shared input in a single request. Each question is one of three types: a binary (true / false) `noul` question, a single-select `choice` question over mutually exclusive options, or a quantitative `score` question over a rubric of discrete levels. The response contains a calibrated answer for each question, keyed by the question IDs from the request, including a confidence score and, for `choice` and `score` questions, the probability of each option or level.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a decision](/api-reference/decisions/create-decision)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/decisions`
+</th>
+<th>
 
-    Evaluates a batch of structured decision questions against a shared input.
+HTTP request
 
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-## Data Models  {% id="data-models" %}
+[Creating a decision](/api-reference/decisions/create-decision)
 
-### CreateDecisionResponse  {% id="Resource:CreateDecisionResponse" %}
+</th>
+<th>
+
+`POST` `/v1beta/decisions`
+
+Evaluates a batch of structured decision questions against a shared input.
+
+</th>
+</tr>
+</tbody>
+</table>
+
+## Data Models {#data-models}
+
+### CreateDecisionResponse {#Resource:CreateDecisionResponse}
 
 The response from evaluating a batch of decision questions.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **answers**: `object`
+**answers**: `object`
 
-  Output only. Decision answers keyed by the question identifiers from `questions`.
+Output only. Decision answers keyed by the question identifiers from `questions`.
 
-  {% hr /%}
+**usage**: `Usage`
 
-  {% details %}
-  {% summary %}
-  **usage**: `Usage`
+Output only. Token usage statistics for this decision evaluation request.
 
-  Output only. Token usage statistics for this decision evaluation request.
+**total_input_tokens**: `integer`
 
-  {% /summary %}
+Number of tokens in the prompt (context).
 
-  **total_input_tokens**: `integer`
+**initial_input_tokens**: `integer`
 
-  Number of tokens in the prompt (context).
+Number of input tokens used in the first turn of this interaction.
 
-  **initial_input_tokens**: `integer`
+**input_tokens_by_modality**: `ModalityTokens array`
 
-  Number of input tokens used in the first turn of this interaction.
+A breakdown of input token usage by modality.
 
-  {% details %}
-  {% summary %}
-  **input_tokens_by_modality**: `ModalityTokens array`
+**modality**: `ResponseModality`
 
-  A breakdown of input token usage by modality.
+The modality associated with the token count.
 
-  {% /summary %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  The modality associated with the token count.
+**tokens**: `integer`
 
-  {% /summary %}
+Number of tokens for the modality.
 
-  Possible values:
+**total_cached_tokens**: `integer`
 
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
+Number of tokens in the cached part of the prompt (the cached content).
 
-  {% /details %}
+**cached_tokens_by_modality**: `ModalityTokens array`
 
-  **tokens**: `integer`
+A breakdown of cached token usage by modality.
 
-  Number of tokens for the modality.
+**modality**: `ResponseModality`
 
-  {% /details %}
+The modality associated with the token count.
 
-  **total_cached_tokens**: `integer`
+Possible values:
 
-  Number of tokens in the cached part of the prompt (the cached content).
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  {% details %}
-  {% summary %}
-  **cached_tokens_by_modality**: `ModalityTokens array`
+**tokens**: `integer`
 
-  A breakdown of cached token usage by modality.
+Number of tokens for the modality.
 
-  {% /summary %}
+**total_output_tokens**: `integer`
 
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
+Total number of tokens across all the generated responses.
 
-  The modality associated with the token count.
+**output_tokens_by_modality**: `ModalityTokens array`
 
-  {% /summary %}
+A breakdown of output token usage by modality.
 
-  Possible values:
+**modality**: `ResponseModality`
 
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
+The modality associated with the token count.
 
-  {% /details %}
+Possible values:
 
-  **tokens**: `integer`
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  Number of tokens for the modality.
+**tokens**: `integer`
 
-  {% /details %}
+Number of tokens for the modality.
 
-  **total_output_tokens**: `integer`
+**total_tool_use_tokens**: `integer`
 
-  Total number of tokens across all the generated responses.
+Number of tokens present in tool-use prompt(s).
 
-  {% details %}
-  {% summary %}
-  **output_tokens_by_modality**: `ModalityTokens array`
+**tool_use_tokens_by_modality**: `ModalityTokens array`
 
-  A breakdown of output token usage by modality.
+A breakdown of tool-use token usage by modality.
 
-  {% /summary %}
+**modality**: `ResponseModality`
 
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
+The modality associated with the token count.
 
-  The modality associated with the token count.
+Possible values:
 
-  {% /summary %}
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  Possible values:
+**tokens**: `integer`
 
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
+Number of tokens for the modality.
 
-  {% /details %}
+**total_thought_tokens**: `integer`
 
-  **tokens**: `integer`
+Number of tokens of thoughts for thinking models.
 
-  Number of tokens for the modality.
+**total_tokens**: `integer`
 
-  {% /details %}
+Total token count for the interaction request (prompt + responses + other internal tokens).
 
-  **total_tool_use_tokens**: `integer`
+**grounding_tool_count**: `GroundingToolCount array`
 
-  Number of tokens present in tool-use prompt(s).
+Grounding tool count.
 
-  {% details %}
-  {% summary %}
-  **tool_use_tokens_by_modality**: `ModalityTokens array`
+**type**: `string enum`
 
-  A breakdown of tool-use token usage by modality.
+The grounding tool type associated with the count.
 
-  {% /summary %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
+- `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+- `google_maps`: Grounding with Google Maps.
 
-  The modality associated with the token count.
+**count**: `integer`
 
-  {% /summary %}
+The number of grounding tool counts.
 
-  Possible values:
+**prompt_feedback**: [`PromptFeedback`](/api-reference/decisions#Resource:PromptFeedback)
 
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
+Output only. Feedback from input content filters. If `prompt_feedback.block_reason` is set, the prompt (`input` and question text) was blocked by the input policy, no decisions were evaluated, and `answers` is empty.
 
-  {% /details %}
-
-  **tokens**: `integer`
-
-  Number of tokens for the modality.
-
-  {% /details %}
-
-  **total_thought_tokens**: `integer`
-
-  Number of tokens of thoughts for thinking models.
-
-  **total_tokens**: `integer`
-
-  Total token count for the interaction request (prompt + responses + other internal tokens).
-
-  {% details %}
-  {% summary %}
-  **grounding_tool_count**: `GroundingToolCount array`
-
-  Grounding tool count.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
-
-  The grounding tool type associated with the count.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
-  - `google_maps`: Grounding with Google Maps.
-
-  {% /details %}
-
-  **count**: `integer`
-
-  The number of grounding tool counts.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **prompt_feedback**: [`PromptFeedback`](/api-reference/decisions#Resource:PromptFeedback)
-
-  Output only. Feedback from input content filters. If `prompt_feedback.block_reason` is set, the prompt (`input` and question text) was blocked by the input policy, no decisions were evaluated, and `answers` is empty.
-
-{% /section %}
-
-### Question  {% id="Resource:Question" %}
+### Question {#Resource:Question}
 
 A single decision question.
 
 **Polymorphic Types:**
 
-{% details %}
-  {% summary %}
-  **[ChoiceQuestion](/api-reference/decisions#Resource:ChoiceQuestion)**
+**[ChoiceQuestion](/api-reference/decisions#Resource:ChoiceQuestion)**
 
-  {% /summary %}
+A single-select categorical decision question over mutually exclusive
+options.
 
-  A single-select categorical decision question over mutually exclusive
-  options.
+**criteria**: required `object`
 
-  {% section class="api-ref-property-list" %}
-  **criteria**: {% mark %}required{% /mark %} `object`
+Mutually exclusive options to choose from (between 2 and 255 options), mapping option ID to optional description or rubric criteria. Option IDs must be non-empty with no control characters or leading/trailing whitespace.
 
-  Mutually exclusive options to choose from (between 2 and 255 options), mapping option ID to optional description or rubric criteria. Option IDs must be non-empty with no control characters or leading/trailing whitespace.
+**instructions**: required `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
 
-  {% hr /%}
+Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
 
-  {% details %}
-  {% summary %}
-  **instructions**: {% mark %}required{% /mark %} `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
+**Possible Types:** {.api-ref-label}
 
-  Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
+**DecisionInstructionContent**
 
-  {% /summary %}
+A text content block.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**text**: required `string`
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent**
+The text content.
 
-  {% /summary %}
+**type**: required `object`
 
-  A text content block.
+Value: `text`
 
-  **text**: {% mark %}required{% /mark %} `string`
+**annotations**: `Annotation array`
 
-  The text content.
+Citation information for model-generated content.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**Possible Types:** {.api-ref-label}
 
-  Value: `text`
+**FileCitation**
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+A file citation annotation.
 
-  Citation information for model-generated content.
+**type**: required `object`
 
-  {% /summary %}
+Value: `file_citation`
 
-  **Possible Types:** {% class="api-ref-label" %}
+**document_uri**: `string`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+The URI of the file.
 
-  {% /summary %}
+**file_name**: `string`
 
-  A file citation annotation.
+The name of the file.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**source**: `string`
 
-  Value: `file_citation`
+Source attributed for a portion of the text.
 
-  **document_uri**: `string`
+**custom_metadata**: `object`
 
-  The URI of the file.
+User provided metadata about the retrieved context.
 
-  **file_name**: `string`
+**page_number**: `integer`
 
-  The name of the file.
+Page number of the cited document, if applicable.
 
-  **source**: `string`
+**media_id**: `string`
 
-  Source attributed for a portion of the text.
+Media ID in-case of image citations, if applicable.
 
-  **custom_metadata**: `object`
+**start_index**: `integer`
 
-  User provided metadata about the retrieved context.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **page_number**: `integer`
+**end_index**: `integer`
 
-  Page number of the cited document, if applicable.
+End of the attributed segment, exclusive.
 
-  **media_id**: `string`
+**PlaceCitation**
 
-  Media ID in-case of image citations, if applicable.
+A place citation annotation.
 
-  **start_index**: `integer`
+**type**: required `object`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Value: `place_citation`
 
-  **end_index**: `integer`
+**place_id**: `string`
 
-  End of the attributed segment, exclusive.
+The ID of the place, in `places/{place_id}` format.
 
-  {% /details %}
+**name**: `string`
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+Title of the place.
 
-  {% /summary %}
+**url**: `string`
 
-  A place citation annotation.
+URI reference of the place.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**review_snippets**: `ReviewSnippet array`
 
-  Value: `place_citation`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  **place_id**: `string`
+**title**: `string`
 
-  The ID of the place, in `places/{place_id}` format.
+Title of the review.
 
-  **name**: `string`
+**url**: `string`
 
-  Title of the place.
+A link that corresponds to the user review on Google Maps.
 
-  **url**: `string`
+**review_id**: `string`
 
-  URI reference of the place.
+The ID of the review snippet.
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+**start_index**: `integer`
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  **title**: `string`
+End of the attributed segment, exclusive.
 
-  Title of the review.
+**SpeechAnnotation**
 
-  **url**: `string`
+Speech annotation for text content.
 
-  A link that corresponds to the user review on Google Maps.
+**type**: required `object`
 
-  **review_id**: `string`
+Value: `speech_metadata`
 
-  The ID of the review snippet.
+**speaker**: `string`
 
-  {% /details %}
+The speaker to associate with this turn.
 
-  **start_index**: `integer`
+**style**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Style instruction for the speech synthesis.
 
-  **end_index**: `integer`
+**start_index**: `integer`
 
-  End of the attributed segment, exclusive.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /details %}
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**UrlCitation**
 
-  Speech annotation for text content.
+A URL citation annotation.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `speech_metadata`
+Value: `url_citation`
 
-  **speaker**: `string`
+**url**: `string`
 
-  The speaker to associate with this turn.
+The URL.
 
-  **style**: `string`
+**title**: `string`
 
-  Style instruction for the speech synthesis.
+The title of the URL.
 
-  **start_index**: `integer`
+**image_url**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The URL of the image from the source used for grounding.
 
-  **end_index**: `integer`
+**start_index**: `integer`
 
-  End of the attributed segment, exclusive.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /details %}
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**WordInfo**
 
-  A URL citation annotation.
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `url_citation`
+Value: `word_info`
 
-  **url**: `string`
+**text**: `string`
 
-  The URL.
+The transcribed word.
 
-  **title**: `string`
+**start_offset**: `string`
 
-  The title of the URL.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **image_url**: `string`
+**end_offset**: `string`
 
-  The URL of the image from the source used for grounding.
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **start_index**: `integer`
+**speaker**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  **end_index**: `integer`
+**language_code**: `string`
 
-  End of the attributed segment, exclusive.
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% /details %}
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+End of the attributed segment, exclusive.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**DecisionInstructionContent array**
 
-  Value: `word_info`
+A text content block.
 
-  **text**: `string`
+**text**: required `string`
 
-  The transcribed word.
+The text content.
 
-  **start_offset**: `string`
+**type**: required `object`
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+Value: `text`
 
-  **end_offset**: `string`
+**annotations**: `Annotation array`
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+Citation information for model-generated content.
 
-  **speaker**: `string`
+**Possible Types:** {.api-ref-label}
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+**FileCitation**
 
-  **language_code**: `string`
+A file citation annotation.
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+**type**: required `object`
 
-  **start_index**: `integer`
+Value: `file_citation`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**document_uri**: `string`
 
-  **end_index**: `integer`
+The URI of the file.
 
-  End of the attributed segment, exclusive.
+**file_name**: `string`
 
-  {% /details %}
+The name of the file.
 
-  {% /details %}
+**source**: `string`
 
-  {% /details %}
+Source attributed for a portion of the text.
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent array**
+**custom_metadata**: `object`
 
-  {% /summary %}
+User provided metadata about the retrieved context.
 
-  A text content block.
+**page_number**: `integer`
 
-  **text**: {% mark %}required{% /mark %} `string`
+Page number of the cited document, if applicable.
 
-  The text content.
+**media_id**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Media ID in-case of image citations, if applicable.
 
-  Value: `text`
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Citation information for model-generated content.
+**end_index**: `integer`
 
-  {% /summary %}
+End of the attributed segment, exclusive.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**PlaceCitation**
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+A place citation annotation.
 
-  {% /summary %}
+**type**: required `object`
 
-  A file citation annotation.
+Value: `place_citation`
 
-  **type**: {% mark %}required{% /mark %} `object`
+**place_id**: `string`
 
-  Value: `file_citation`
+The ID of the place, in `places/{place_id}` format.
 
-  **document_uri**: `string`
+**name**: `string`
 
-  The URI of the file.
+Title of the place.
 
-  **file_name**: `string`
+**url**: `string`
 
-  The name of the file.
+URI reference of the place.
 
-  **source**: `string`
+**review_snippets**: `ReviewSnippet array`
 
-  Source attributed for a portion of the text.
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  **custom_metadata**: `object`
+**title**: `string`
 
-  User provided metadata about the retrieved context.
+Title of the review.
 
-  **page_number**: `integer`
+**url**: `string`
 
-  Page number of the cited document, if applicable.
+A link that corresponds to the user review on Google Maps.
 
-  **media_id**: `string`
+**review_id**: `string`
 
-  Media ID in-case of image citations, if applicable.
+The ID of the review snippet.
 
-  **start_index**: `integer`
+**start_index**: `integer`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **end_index**: `integer`
+**end_index**: `integer`
 
-  End of the attributed segment, exclusive.
+End of the attributed segment, exclusive.
 
-  {% /details %}
+**SpeechAnnotation**
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+Speech annotation for text content.
 
-  {% /summary %}
+**type**: required `object`
 
-  A place citation annotation.
+Value: `speech_metadata`
 
-  **type**: {% mark %}required{% /mark %} `object`
+**speaker**: `string`
 
-  Value: `place_citation`
+The speaker to associate with this turn.
 
-  **place_id**: `string`
+**style**: `string`
 
-  The ID of the place, in `places/{place_id}` format.
+Style instruction for the speech synthesis.
 
-  **name**: `string`
+**start_index**: `integer`
 
-  Title of the place.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **url**: `string`
+**end_index**: `integer`
 
-  URI reference of the place.
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+**UrlCitation**
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+A URL citation annotation.
 
-  {% /summary %}
+**type**: required `object`
 
-  **title**: `string`
+Value: `url_citation`
 
-  Title of the review.
+**url**: `string`
 
-  **url**: `string`
+The URL.
 
-  A link that corresponds to the user review on Google Maps.
+**title**: `string`
 
-  **review_id**: `string`
+The title of the URL.
 
-  The ID of the review snippet.
+**image_url**: `string`
 
-  {% /details %}
+The URL of the image from the source used for grounding.
 
-  **start_index**: `integer`
+**start_index**: `integer`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **end_index**: `integer`
+**end_index**: `integer`
 
-  End of the attributed segment, exclusive.
+End of the attributed segment, exclusive.
 
-  {% /details %}
+**WordInfo**
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  {% /summary %}
+**type**: required `object`
 
-  Speech annotation for text content.
+Value: `word_info`
 
-  **type**: {% mark %}required{% /mark %} `object`
+**text**: `string`
 
-  Value: `speech_metadata`
+The transcribed word.
 
-  **speaker**: `string`
+**start_offset**: `string`
 
-  The speaker to associate with this turn.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **style**: `string`
+**end_offset**: `string`
 
-  Style instruction for the speech synthesis.
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **start_index**: `integer`
+**speaker**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  **end_index**: `integer`
+**language_code**: `string`
 
-  End of the attributed segment, exclusive.
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% /details %}
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  A URL citation annotation.
+End of the attributed segment, exclusive.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**string**
 
-  Value: `url_citation`
+A direct string value.
 
-  **url**: `string`
+**type**: required `object`
 
-  The URL.
+Value: `choice`
 
-  **title**: `string`
+**[NoulQuestion](/api-reference/decisions#Resource:NoulQuestion)**
 
-  The title of the URL.
+A binary (true / false) decision question.
 
-  **image_url**: `string`
+**instructions**: required `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
 
-  The URL of the image from the source used for grounding.
+Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
 
-  **start_index**: `integer`
+**Possible Types:** {.api-ref-label}
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**DecisionInstructionContent**
 
-  **end_index**: `integer`
+A text content block.
 
-  End of the attributed segment, exclusive.
+**text**: required `string`
 
-  {% /details %}
+The text content.
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+**type**: required `object`
 
-  {% /summary %}
+Value: `text`
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+**annotations**: `Annotation array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Citation information for model-generated content.
 
-  Value: `word_info`
+**Possible Types:** {.api-ref-label}
 
-  **text**: `string`
+**FileCitation**
 
-  The transcribed word.
+A file citation annotation.
 
-  **start_offset**: `string`
+**type**: required `object`
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+Value: `file_citation`
 
-  **end_offset**: `string`
+**document_uri**: `string`
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+The URI of the file.
 
-  **speaker**: `string`
+**file_name**: `string`
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+The name of the file.
 
-  **language_code**: `string`
+**source**: `string`
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+Source attributed for a portion of the text.
 
-  **start_index**: `integer`
+**custom_metadata**: `object`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+User provided metadata about the retrieved context.
 
-  **end_index**: `integer`
+**page_number**: `integer`
 
-  End of the attributed segment, exclusive.
+Page number of the cited document, if applicable.
 
-  {% /details %}
+**media_id**: `string`
 
-  {% /details %}
+Media ID in-case of image citations, if applicable.
 
-  {% /details %}
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **string**
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  A direct string value.
+End of the attributed segment, exclusive.
 
-  {% /details %}
+**PlaceCitation**
 
-  {% /details %}
+A place citation annotation.
 
-  {% hr /%}
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `place_citation`
 
-  Value: `choice`
+**place_id**: `string`
 
-  {% /section %}
+The ID of the place, in `places/{place_id}` format.
 
-{% /details %}
+**name**: `string`
 
-{% details %}
-  {% summary %}
-  **[NoulQuestion](/api-reference/decisions#Resource:NoulQuestion)**
+Title of the place.
 
-  {% /summary %}
+**url**: `string`
 
-  A binary (true / false) decision question.
+URI reference of the place.
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **instructions**: {% mark %}required{% /mark %} `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
+**review_snippets**: `ReviewSnippet array`
 
-  Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  {% /summary %}
+**title**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Title of the review.
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent**
+**url**: `string`
 
-  {% /summary %}
+A link that corresponds to the user review on Google Maps.
 
-  A text content block.
+**review_id**: `string`
 
-  **text**: {% mark %}required{% /mark %} `string`
+The ID of the review snippet.
 
-  The text content.
+**start_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Value: `text`
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+End of the attributed segment, exclusive.
 
-  Citation information for model-generated content.
+**SpeechAnnotation**
 
-  {% /summary %}
+Speech annotation for text content.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+Value: `speech_metadata`
 
-  {% /summary %}
+**speaker**: `string`
 
-  A file citation annotation.
+The speaker to associate with this turn.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**style**: `string`
 
-  Value: `file_citation`
+Style instruction for the speech synthesis.
 
-  **document_uri**: `string`
+**start_index**: `integer`
 
-  The URI of the file.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **file_name**: `string`
+**end_index**: `integer`
 
-  The name of the file.
+End of the attributed segment, exclusive.
 
-  **source**: `string`
+**UrlCitation**
 
-  Source attributed for a portion of the text.
+A URL citation annotation.
 
-  **custom_metadata**: `object`
+**type**: required `object`
 
-  User provided metadata about the retrieved context.
+Value: `url_citation`
 
-  **page_number**: `integer`
+**url**: `string`
 
-  Page number of the cited document, if applicable.
+The URL.
 
-  **media_id**: `string`
+**title**: `string`
 
-  Media ID in-case of image citations, if applicable.
+The title of the URL.
 
-  **start_index**: `integer`
+**image_url**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The URL of the image from the source used for grounding.
 
-  **end_index**: `integer`
+**start_index**: `integer`
 
-  End of the attributed segment, exclusive.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /details %}
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**WordInfo**
 
-  A place citation annotation.
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `place_citation`
+Value: `word_info`
 
-  **place_id**: `string`
+**text**: `string`
 
-  The ID of the place, in `places/{place_id}` format.
+The transcribed word.
 
-  **name**: `string`
+**start_offset**: `string`
 
-  Title of the place.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **url**: `string`
+**end_offset**: `string`
 
-  URI reference of the place.
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+**speaker**: `string`
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  {% /summary %}
+**language_code**: `string`
 
-  **title**: `string`
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  Title of the review.
+**start_index**: `integer`
 
-  **url**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  A link that corresponds to the user review on Google Maps.
+**end_index**: `integer`
 
-  **review_id**: `string`
+End of the attributed segment, exclusive.
 
-  The ID of the review snippet.
+**DecisionInstructionContent array**
 
-  {% /details %}
+A text content block.
 
-  **start_index**: `integer`
+**text**: required `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The text content.
 
-  **end_index**: `integer`
+**type**: required `object`
 
-  End of the attributed segment, exclusive.
+Value: `text`
 
-  {% /details %}
+**annotations**: `Annotation array`
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+Citation information for model-generated content.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  Speech annotation for text content.
+**FileCitation**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A file citation annotation.
 
-  Value: `speech_metadata`
+**type**: required `object`
 
-  **speaker**: `string`
+Value: `file_citation`
 
-  The speaker to associate with this turn.
+**document_uri**: `string`
 
-  **style**: `string`
+The URI of the file.
 
-  Style instruction for the speech synthesis.
+**file_name**: `string`
 
-  **start_index**: `integer`
+The name of the file.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**source**: `string`
 
-  **end_index**: `integer`
+Source attributed for a portion of the text.
 
-  End of the attributed segment, exclusive.
+**custom_metadata**: `object`
 
-  {% /details %}
+User provided metadata about the retrieved context.
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+**page_number**: `integer`
 
-  {% /summary %}
+Page number of the cited document, if applicable.
 
-  A URL citation annotation.
+**media_id**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Media ID in-case of image citations, if applicable.
 
-  Value: `url_citation`
+**start_index**: `integer`
 
-  **url**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  The URL.
+**end_index**: `integer`
 
-  **title**: `string`
+End of the attributed segment, exclusive.
 
-  The title of the URL.
+**PlaceCitation**
 
-  **image_url**: `string`
+A place citation annotation.
 
-  The URL of the image from the source used for grounding.
+**type**: required `object`
 
-  **start_index**: `integer`
+Value: `place_citation`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**place_id**: `string`
 
-  **end_index**: `integer`
+The ID of the place, in `places/{place_id}` format.
 
-  End of the attributed segment, exclusive.
+**name**: `string`
 
-  {% /details %}
+Title of the place.
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+**url**: `string`
 
-  {% /summary %}
+URI reference of the place.
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+**review_snippets**: `ReviewSnippet array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  Value: `word_info`
+**title**: `string`
 
-  **text**: `string`
+Title of the review.
 
-  The transcribed word.
+**url**: `string`
 
-  **start_offset**: `string`
+A link that corresponds to the user review on Google Maps.
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**review_id**: `string`
 
-  **end_offset**: `string`
+The ID of the review snippet.
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**start_index**: `integer`
 
-  **speaker**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+**end_index**: `integer`
 
-  **language_code**: `string`
+End of the attributed segment, exclusive.
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+**SpeechAnnotation**
 
-  **start_index**: `integer`
+Speech annotation for text content.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**type**: required `object`
 
-  **end_index**: `integer`
+Value: `speech_metadata`
 
-  End of the attributed segment, exclusive.
+**speaker**: `string`
 
-  {% /details %}
+The speaker to associate with this turn.
 
-  {% /details %}
+**style**: `string`
 
-  {% /details %}
+Style instruction for the speech synthesis.
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent array**
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  A text content block.
+**end_index**: `integer`
 
-  **text**: {% mark %}required{% /mark %} `string`
+End of the attributed segment, exclusive.
 
-  The text content.
+**UrlCitation**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A URL citation annotation.
 
-  Value: `text`
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+Value: `url_citation`
 
-  Citation information for model-generated content.
+**url**: `string`
 
-  {% /summary %}
+The URL.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**title**: `string`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+The title of the URL.
 
-  {% /summary %}
+**image_url**: `string`
 
-  A file citation annotation.
+The URL of the image from the source used for grounding.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**start_index**: `integer`
 
-  Value: `file_citation`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **document_uri**: `string`
+**end_index**: `integer`
 
-  The URI of the file.
+End of the attributed segment, exclusive.
 
-  **file_name**: `string`
+**WordInfo**
 
-  The name of the file.
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  **source**: `string`
+**type**: required `object`
 
-  Source attributed for a portion of the text.
+Value: `word_info`
 
-  **custom_metadata**: `object`
+**text**: `string`
 
-  User provided metadata about the retrieved context.
+The transcribed word.
 
-  **page_number**: `integer`
+**start_offset**: `string`
 
-  Page number of the cited document, if applicable.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **media_id**: `string`
+**end_offset**: `string`
 
-  Media ID in-case of image citations, if applicable.
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **start_index**: `integer`
+**speaker**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  **end_index**: `integer`
+**language_code**: `string`
 
-  End of the attributed segment, exclusive.
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% /details %}
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  A place citation annotation.
+End of the attributed segment, exclusive.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**string**
 
-  Value: `place_citation`
+A direct string value.
 
-  **place_id**: `string`
+**type**: required `object`
 
-  The ID of the place, in `places/{place_id}` format.
+Value: `noul`
 
-  **name**: `string`
+**criteria**: `Criteria`
 
-  Title of the place.
+Optional. Optional criteria for the `true` and `false` outcomes.
 
-  **url**: `string`
+**true_description**: `string`
 
-  URI reference of the place.
+Optional. Optional criteria or description for the `true` outcome.
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+**false_description**: `string`
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+Optional. Optional criteria or description for the `false` outcome.
 
-  {% /summary %}
+**[ScoreQuestion](/api-reference/decisions#Resource:ScoreQuestion)**
 
-  **title**: `string`
+A quantitative rubric scoring question over discrete numeric levels.
 
-  Title of the review.
+**criteria**: required `string array`
 
-  **url**: `string`
+Discrete score levels in the rubric (between 2 and 255 non-empty levels), where 0-based index `i` corresponds to numeric level value `i` and rubric description `criteria[i]`.
 
-  A link that corresponds to the user review on Google Maps.
+**instructions**: required `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
 
-  **review_id**: `string`
+Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
 
-  The ID of the review snippet.
+**Possible Types:** {.api-ref-label}
 
-  {% /details %}
+**DecisionInstructionContent**
 
-  **start_index**: `integer`
+A text content block.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**text**: required `string`
 
-  **end_index**: `integer`
+The text content.
 
-  End of the attributed segment, exclusive.
+**type**: required `object`
 
-  {% /details %}
+Value: `text`
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+**annotations**: `Annotation array`
 
-  {% /summary %}
+Citation information for model-generated content.
 
-  Speech annotation for text content.
+**Possible Types:** {.api-ref-label}
 
-  **type**: {% mark %}required{% /mark %} `object`
+**FileCitation**
 
-  Value: `speech_metadata`
+A file citation annotation.
 
-  **speaker**: `string`
+**type**: required `object`
 
-  The speaker to associate with this turn.
+Value: `file_citation`
 
-  **style**: `string`
+**document_uri**: `string`
 
-  Style instruction for the speech synthesis.
+The URI of the file.
 
-  **start_index**: `integer`
+**file_name**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The name of the file.
 
-  **end_index**: `integer`
+**source**: `string`
 
-  End of the attributed segment, exclusive.
+Source attributed for a portion of the text.
 
-  {% /details %}
+**custom_metadata**: `object`
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+User provided metadata about the retrieved context.
 
-  {% /summary %}
+**page_number**: `integer`
 
-  A URL citation annotation.
+Page number of the cited document, if applicable.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**media_id**: `string`
 
-  Value: `url_citation`
+Media ID in-case of image citations, if applicable.
 
-  **url**: `string`
+**start_index**: `integer`
 
-  The URL.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **title**: `string`
+**end_index**: `integer`
 
-  The title of the URL.
+End of the attributed segment, exclusive.
 
-  **image_url**: `string`
+**PlaceCitation**
 
-  The URL of the image from the source used for grounding.
+A place citation annotation.
 
-  **start_index**: `integer`
+**type**: required `object`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Value: `place_citation`
 
-  **end_index**: `integer`
+**place_id**: `string`
 
-  End of the attributed segment, exclusive.
+The ID of the place, in `places/{place_id}` format.
 
-  {% /details %}
+**name**: `string`
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+Title of the place.
 
-  {% /summary %}
+**url**: `string`
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+URI reference of the place.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**review_snippets**: `ReviewSnippet array`
 
-  Value: `word_info`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  **text**: `string`
+**title**: `string`
 
-  The transcribed word.
+Title of the review.
 
-  **start_offset**: `string`
+**url**: `string`
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+A link that corresponds to the user review on Google Maps.
 
-  **end_offset**: `string`
+**review_id**: `string`
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+The ID of the review snippet.
 
-  **speaker**: `string`
+**start_index**: `integer`
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **language_code**: `string`
+**end_index**: `integer`
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+End of the attributed segment, exclusive.
 
-  **start_index**: `integer`
+**SpeechAnnotation**
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Speech annotation for text content.
 
-  **end_index**: `integer`
+**type**: required `object`
 
-  End of the attributed segment, exclusive.
+Value: `speech_metadata`
 
-  {% /details %}
+**speaker**: `string`
 
-  {% /details %}
+The speaker to associate with this turn.
 
-  {% /details %}
+**style**: `string`
 
-  {% details %}
-  {% summary %}
-  **string**
+Style instruction for the speech synthesis.
 
-  {% /summary %}
+**start_index**: `integer`
 
-  A direct string value.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /details %}
+**end_index**: `integer`
 
-  {% /details %}
+End of the attributed segment, exclusive.
 
-  {% hr /%}
+**UrlCitation**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A URL citation annotation.
 
-  Value: `noul`
+**type**: required `object`
 
-  {% hr /%}
+Value: `url_citation`
 
-  {% details %}
-  {% summary %}
-  **criteria**: `Criteria`
+**url**: `string`
 
-  Optional. Optional criteria for the `true` and `false` outcomes.
+The URL.
 
-  {% /summary %}
+**title**: `string`
 
-  **true_description**: `string`
+The title of the URL.
 
-  Optional. Optional criteria or description for the `true` outcome.
+**image_url**: `string`
 
-  **false_description**: `string`
+The URL of the image from the source used for grounding.
 
-  Optional. Optional criteria or description for the `false` outcome.
+**start_index**: `integer`
 
-  {% /details %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /section %}
+**end_index**: `integer`
 
-{% /details %}
+End of the attributed segment, exclusive.
 
-{% details %}
-  {% summary %}
-  **[ScoreQuestion](/api-reference/decisions#Resource:ScoreQuestion)**
+**WordInfo**
 
-  {% /summary %}
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  A quantitative rubric scoring question over discrete numeric levels.
+**type**: required `object`
 
-  {% section class="api-ref-property-list" %}
-  **criteria**: {% mark %}required{% /mark %} `string array`
+Value: `word_info`
 
-  Discrete score levels in the rubric (between 2 and 255 non-empty levels), where 0-based index `i` corresponds to numeric level value `i` and rubric description `criteria[i]`.
+**text**: `string`
 
-  {% hr /%}
+The transcribed word.
 
-  {% details %}
-  {% summary %}
-  **instructions**: {% mark %}required{% /mark %} `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
+**start_offset**: `string`
 
-  Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  {% /summary %}
+**end_offset**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent**
+**speaker**: `string`
 
-  {% /summary %}
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  A text content block.
+**language_code**: `string`
 
-  **text**: {% mark %}required{% /mark %} `string`
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  The text content.
+**start_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Value: `text`
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+End of the attributed segment, exclusive.
 
-  Citation information for model-generated content.
+**DecisionInstructionContent array**
 
-  {% /summary %}
+A text content block.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**text**: required `string`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+The text content.
 
-  {% /summary %}
+**type**: required `object`
 
-  A file citation annotation.
+Value: `text`
 
-  **type**: {% mark %}required{% /mark %} `object`
+**annotations**: `Annotation array`
 
-  Value: `file_citation`
+Citation information for model-generated content.
 
-  **document_uri**: `string`
+**Possible Types:** {.api-ref-label}
 
-  The URI of the file.
+**FileCitation**
 
-  **file_name**: `string`
+A file citation annotation.
 
-  The name of the file.
+**type**: required `object`
 
-  **source**: `string`
+Value: `file_citation`
 
-  Source attributed for a portion of the text.
+**document_uri**: `string`
 
-  **custom_metadata**: `object`
+The URI of the file.
 
-  User provided metadata about the retrieved context.
+**file_name**: `string`
 
-  **page_number**: `integer`
+The name of the file.
 
-  Page number of the cited document, if applicable.
+**source**: `string`
 
-  **media_id**: `string`
+Source attributed for a portion of the text.
 
-  Media ID in-case of image citations, if applicable.
+**custom_metadata**: `object`
 
-  **start_index**: `integer`
+User provided metadata about the retrieved context.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**page_number**: `integer`
 
-  **end_index**: `integer`
+Page number of the cited document, if applicable.
 
-  End of the attributed segment, exclusive.
+**media_id**: `string`
 
-  {% /details %}
+Media ID in-case of image citations, if applicable.
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  A place citation annotation.
+**end_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+End of the attributed segment, exclusive.
 
-  Value: `place_citation`
+**PlaceCitation**
 
-  **place_id**: `string`
+A place citation annotation.
 
-  The ID of the place, in `places/{place_id}` format.
+**type**: required `object`
 
-  **name**: `string`
+Value: `place_citation`
 
-  Title of the place.
+**place_id**: `string`
 
-  **url**: `string`
+The ID of the place, in `places/{place_id}` format.
 
-  URI reference of the place.
+**name**: `string`
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+Title of the place.
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+**url**: `string`
 
-  {% /summary %}
+URI reference of the place.
 
-  **title**: `string`
+**review_snippets**: `ReviewSnippet array`
 
-  Title of the review.
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  **url**: `string`
+**title**: `string`
 
-  A link that corresponds to the user review on Google Maps.
+Title of the review.
 
-  **review_id**: `string`
+**url**: `string`
 
-  The ID of the review snippet.
+A link that corresponds to the user review on Google Maps.
 
-  {% /details %}
+**review_id**: `string`
 
-  **start_index**: `integer`
+The ID of the review snippet.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**start_index**: `integer`
 
-  **end_index**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  End of the attributed segment, exclusive.
+**end_index**: `integer`
 
-  {% /details %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+**SpeechAnnotation**
 
-  {% /summary %}
+Speech annotation for text content.
 
-  Speech annotation for text content.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `speech_metadata`
 
-  Value: `speech_metadata`
+**speaker**: `string`
 
-  **speaker**: `string`
+The speaker to associate with this turn.
 
-  The speaker to associate with this turn.
+**style**: `string`
 
-  **style**: `string`
+Style instruction for the speech synthesis.
 
-  Style instruction for the speech synthesis.
+**start_index**: `integer`
 
-  **start_index**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**end_index**: `integer`
 
-  **end_index**: `integer`
+End of the attributed segment, exclusive.
 
-  End of the attributed segment, exclusive.
+**UrlCitation**
 
-  {% /details %}
+A URL citation annotation.
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+**type**: required `object`
 
-  {% /summary %}
+Value: `url_citation`
 
-  A URL citation annotation.
+**url**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+The URL.
 
-  Value: `url_citation`
+**title**: `string`
 
-  **url**: `string`
+The title of the URL.
 
-  The URL.
+**image_url**: `string`
 
-  **title**: `string`
+The URL of the image from the source used for grounding.
 
-  The title of the URL.
+**start_index**: `integer`
 
-  **image_url**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  The URL of the image from the source used for grounding.
+**end_index**: `integer`
 
-  **start_index**: `integer`
+End of the attributed segment, exclusive.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**WordInfo**
 
-  **end_index**: `integer`
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  End of the attributed segment, exclusive.
+**type**: required `object`
 
-  {% /details %}
+Value: `word_info`
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+**text**: `string`
 
-  {% /summary %}
+The transcribed word.
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+**start_offset**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Value: `word_info`
+**end_offset**: `string`
 
-  **text**: `string`
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  The transcribed word.
+**speaker**: `string`
 
-  **start_offset**: `string`
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**language_code**: `string`
 
-  **end_offset**: `string`
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**start_index**: `integer`
 
-  **speaker**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+**end_index**: `integer`
 
-  **language_code**: `string`
+End of the attributed segment, exclusive.
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+**string**
 
-  **start_index**: `integer`
+A direct string value.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**type**: required `object`
 
-  **end_index**: `integer`
+Value: `score`
 
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent array**
-
-  {% /summary %}
-
-  A text content block.
-
-  **text**: {% mark %}required{% /mark %} `string`
-
-  The text content.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `text`
-
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
-
-  Citation information for model-generated content.
-
-  {% /summary %}
-
-  **Possible Types:** {% class="api-ref-label" %}
-
-  {% details %}
-  {% summary %}
-  **FileCitation**
-
-  {% /summary %}
-
-  A file citation annotation.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `file_citation`
-
-  **document_uri**: `string`
-
-  The URI of the file.
-
-  **file_name**: `string`
-
-  The name of the file.
-
-  **source**: `string`
-
-  Source attributed for a portion of the text.
-
-  **custom_metadata**: `object`
-
-  User provided metadata about the retrieved context.
-
-  **page_number**: `integer`
-
-  Page number of the cited document, if applicable.
-
-  **media_id**: `string`
-
-  Media ID in-case of image citations, if applicable.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
-
-  {% /summary %}
-
-  A place citation annotation.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `place_citation`
-
-  **place_id**: `string`
-
-  The ID of the place, in `places/{place_id}` format.
-
-  **name**: `string`
-
-  Title of the place.
-
-  **url**: `string`
-
-  URI reference of the place.
-
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
-
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
-
-  {% /summary %}
-
-  **title**: `string`
-
-  Title of the review.
-
-  **url**: `string`
-
-  A link that corresponds to the user review on Google Maps.
-
-  **review_id**: `string`
-
-  The ID of the review snippet.
-
-  {% /details %}
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
-
-  {% /summary %}
-
-  Speech annotation for text content.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `speech_metadata`
-
-  **speaker**: `string`
-
-  The speaker to associate with this turn.
-
-  **style**: `string`
-
-  Style instruction for the speech synthesis.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **UrlCitation**
-
-  {% /summary %}
-
-  A URL citation annotation.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `url_citation`
-
-  **url**: `string`
-
-  The URL.
-
-  **title**: `string`
-
-  The title of the URL.
-
-  **image_url**: `string`
-
-  The URL of the image from the source used for grounding.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **WordInfo**
-
-  {% /summary %}
-
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `word_info`
-
-  **text**: `string`
-
-  The transcribed word.
-
-  **start_offset**: `string`
-
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **end_offset**: `string`
-
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **speaker**: `string`
-
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
-
-  **language_code**: `string`
-
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `score`
-
-  {% /section %}
-
-{% /details %}
-
-### NoulQuestion  {% id="Resource:NoulQuestion" %}
+### NoulQuestion {#Resource:NoulQuestion}
 
 A binary (true / false) decision question.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **instructions**: {% mark %}required{% /mark %} `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
+**instructions**: required `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
 
-  Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
+Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  **Possible Types:** {% class="api-ref-label" %}
+**DecisionInstructionContent**
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent**
+A text content block.
 
-  {% /summary %}
+**text**: required `string`
 
-  A text content block.
+The text content.
 
-  **text**: {% mark %}required{% /mark %} `string`
+**type**: required `object`
 
-  The text content.
+Value: `text`
 
-  **type**: {% mark %}required{% /mark %} `object`
+**annotations**: `Annotation array`
 
-  Value: `text`
+Citation information for model-generated content.
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+**Possible Types:** {.api-ref-label}
 
-  Citation information for model-generated content.
+**FileCitation**
 
-  {% /summary %}
+A file citation annotation.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+Value: `file_citation`
 
-  {% /summary %}
+**document_uri**: `string`
 
-  A file citation annotation.
+The URI of the file.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**file_name**: `string`
 
-  Value: `file_citation`
+The name of the file.
 
-  **document_uri**: `string`
+**source**: `string`
 
-  The URI of the file.
+Source attributed for a portion of the text.
 
-  **file_name**: `string`
+**custom_metadata**: `object`
 
-  The name of the file.
+User provided metadata about the retrieved context.
 
-  **source**: `string`
+**page_number**: `integer`
 
-  Source attributed for a portion of the text.
+Page number of the cited document, if applicable.
 
-  **custom_metadata**: `object`
+**media_id**: `string`
 
-  User provided metadata about the retrieved context.
+Media ID in-case of image citations, if applicable.
 
-  **page_number**: `integer`
+**start_index**: `integer`
 
-  Page number of the cited document, if applicable.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **media_id**: `string`
+**end_index**: `integer`
 
-  Media ID in-case of image citations, if applicable.
+End of the attributed segment, exclusive.
 
-  **start_index**: `integer`
+**PlaceCitation**
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+A place citation annotation.
 
-  **end_index**: `integer`
+**type**: required `object`
 
-  End of the attributed segment, exclusive.
+Value: `place_citation`
 
-  {% /details %}
+**place_id**: `string`
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+The ID of the place, in `places/{place_id}` format.
 
-  {% /summary %}
+**name**: `string`
 
-  A place citation annotation.
+Title of the place.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**url**: `string`
 
-  Value: `place_citation`
+URI reference of the place.
 
-  **place_id**: `string`
+**review_snippets**: `ReviewSnippet array`
 
-  The ID of the place, in `places/{place_id}` format.
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  **name**: `string`
+**title**: `string`
 
-  Title of the place.
+Title of the review.
 
-  **url**: `string`
+**url**: `string`
 
-  URI reference of the place.
+A link that corresponds to the user review on Google Maps.
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+**review_id**: `string`
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+The ID of the review snippet.
 
-  {% /summary %}
+**start_index**: `integer`
 
-  **title**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Title of the review.
+**end_index**: `integer`
 
-  **url**: `string`
+End of the attributed segment, exclusive.
 
-  A link that corresponds to the user review on Google Maps.
+**SpeechAnnotation**
 
-  **review_id**: `string`
+Speech annotation for text content.
 
-  The ID of the review snippet.
+**type**: required `object`
 
-  {% /details %}
+Value: `speech_metadata`
 
-  **start_index**: `integer`
+**speaker**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The speaker to associate with this turn.
 
-  **end_index**: `integer`
+**style**: `string`
 
-  End of the attributed segment, exclusive.
+Style instruction for the speech synthesis.
 
-  {% /details %}
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  Speech annotation for text content.
+End of the attributed segment, exclusive.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**UrlCitation**
 
-  Value: `speech_metadata`
+A URL citation annotation.
 
-  **speaker**: `string`
+**type**: required `object`
 
-  The speaker to associate with this turn.
+Value: `url_citation`
 
-  **style**: `string`
+**url**: `string`
 
-  Style instruction for the speech synthesis.
+The URL.
 
-  **start_index**: `integer`
+**title**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The title of the URL.
 
-  **end_index**: `integer`
+**image_url**: `string`
 
-  End of the attributed segment, exclusive.
+The URL of the image from the source used for grounding.
 
-  {% /details %}
+**start_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  A URL citation annotation.
+End of the attributed segment, exclusive.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**WordInfo**
 
-  Value: `url_citation`
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  **url**: `string`
+**type**: required `object`
 
-  The URL.
+Value: `word_info`
 
-  **title**: `string`
+**text**: `string`
 
-  The title of the URL.
+The transcribed word.
 
-  **image_url**: `string`
+**start_offset**: `string`
 
-  The URL of the image from the source used for grounding.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **start_index**: `integer`
+**end_offset**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **end_index**: `integer`
+**speaker**: `string`
 
-  End of the attributed segment, exclusive.
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  {% /details %}
+**language_code**: `string`
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% /summary %}
+**start_index**: `integer`
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**end_index**: `integer`
 
-  Value: `word_info`
+End of the attributed segment, exclusive.
 
-  **text**: `string`
+**DecisionInstructionContent array**
 
-  The transcribed word.
+A text content block.
 
-  **start_offset**: `string`
+**text**: required `string`
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+The text content.
 
-  **end_offset**: `string`
+**type**: required `object`
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+Value: `text`
 
-  **speaker**: `string`
+**annotations**: `Annotation array`
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+Citation information for model-generated content.
 
-  **language_code**: `string`
+**Possible Types:** {.api-ref-label}
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+**FileCitation**
 
-  **start_index**: `integer`
+A file citation annotation.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**type**: required `object`
 
-  **end_index**: `integer`
+Value: `file_citation`
 
-  End of the attributed segment, exclusive.
+**document_uri**: `string`
 
-  {% /details %}
+The URI of the file.
 
-  {% /details %}
+**file_name**: `string`
 
-  {% /details %}
+The name of the file.
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent array**
+**source**: `string`
 
-  {% /summary %}
+Source attributed for a portion of the text.
 
-  A text content block.
+**custom_metadata**: `object`
 
-  **text**: {% mark %}required{% /mark %} `string`
+User provided metadata about the retrieved context.
 
-  The text content.
+**page_number**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Page number of the cited document, if applicable.
 
-  Value: `text`
+**media_id**: `string`
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+Media ID in-case of image citations, if applicable.
 
-  Citation information for model-generated content.
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**PlaceCitation**
 
-  A file citation annotation.
+A place citation annotation.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `file_citation`
+Value: `place_citation`
 
-  **document_uri**: `string`
+**place_id**: `string`
 
-  The URI of the file.
+The ID of the place, in `places/{place_id}` format.
 
-  **file_name**: `string`
+**name**: `string`
 
-  The name of the file.
+Title of the place.
 
-  **source**: `string`
+**url**: `string`
 
-  Source attributed for a portion of the text.
+URI reference of the place.
 
-  **custom_metadata**: `object`
+**review_snippets**: `ReviewSnippet array`
 
-  User provided metadata about the retrieved context.
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  **page_number**: `integer`
+**title**: `string`
 
-  Page number of the cited document, if applicable.
+Title of the review.
 
-  **media_id**: `string`
+**url**: `string`
 
-  Media ID in-case of image citations, if applicable.
+A link that corresponds to the user review on Google Maps.
 
-  **start_index**: `integer`
+**review_id**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The ID of the review snippet.
 
-  **end_index**: `integer`
+**start_index**: `integer`
 
-  End of the attributed segment, exclusive.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /details %}
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**SpeechAnnotation**
 
-  A place citation annotation.
+Speech annotation for text content.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `place_citation`
+Value: `speech_metadata`
 
-  **place_id**: `string`
+**speaker**: `string`
 
-  The ID of the place, in `places/{place_id}` format.
+The speaker to associate with this turn.
 
-  **name**: `string`
+**style**: `string`
 
-  Title of the place.
+Style instruction for the speech synthesis.
 
-  **url**: `string`
+**start_index**: `integer`
 
-  URI reference of the place.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+**end_index**: `integer`
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**UrlCitation**
 
-  **title**: `string`
+A URL citation annotation.
 
-  Title of the review.
+**type**: required `object`
 
-  **url**: `string`
+Value: `url_citation`
 
-  A link that corresponds to the user review on Google Maps.
+**url**: `string`
 
-  **review_id**: `string`
+The URL.
 
-  The ID of the review snippet.
+**title**: `string`
 
-  {% /details %}
+The title of the URL.
 
-  **start_index**: `integer`
+**image_url**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+The URL of the image from the source used for grounding.
 
-  **end_index**: `integer`
+**start_index**: `integer`
 
-  End of the attributed segment, exclusive.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /details %}
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+End of the attributed segment, exclusive.
 
-  {% /summary %}
+**WordInfo**
 
-  Speech annotation for text content.
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `speech_metadata`
+Value: `word_info`
 
-  **speaker**: `string`
+**text**: `string`
 
-  The speaker to associate with this turn.
+The transcribed word.
 
-  **style**: `string`
+**start_offset**: `string`
 
-  Style instruction for the speech synthesis.
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **start_index**: `integer`
+**end_offset**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  **end_index**: `integer`
+**speaker**: `string`
 
-  End of the attributed segment, exclusive.
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  {% /details %}
+**language_code**: `string`
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% /summary %}
+**start_index**: `integer`
 
-  A URL citation annotation.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**end_index**: `integer`
 
-  Value: `url_citation`
+End of the attributed segment, exclusive.
 
-  **url**: `string`
+**string**
 
-  The URL.
+A direct string value.
 
-  **title**: `string`
+**type**: required `object`
 
-  The title of the URL.
+Value: `noul`
 
-  **image_url**: `string`
+**criteria**: `Criteria`
 
-  The URL of the image from the source used for grounding.
+Optional. Optional criteria for the `true` and `false` outcomes.
 
-  **start_index**: `integer`
+**true_description**: `string`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Optional. Optional criteria or description for the `true` outcome.
 
-  **end_index**: `integer`
+**false_description**: `string`
 
-  End of the attributed segment, exclusive.
+Optional. Optional criteria or description for the `false` outcome.
 
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **WordInfo**
-
-  {% /summary %}
-
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `word_info`
-
-  **text**: `string`
-
-  The transcribed word.
-
-  **start_offset**: `string`
-
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **end_offset**: `string`
-
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **speaker**: `string`
-
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
-
-  **language_code**: `string`
-
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `noul`
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **criteria**: `Criteria`
-
-  Optional. Optional criteria for the `true` and `false` outcomes.
-
-  {% /summary %}
-
-  **true_description**: `string`
-
-  Optional. Optional criteria or description for the `true` outcome.
-
-  **false_description**: `string`
-
-  Optional. Optional criteria or description for the `false` outcome.
-
-  {% /details %}
-
-{% /section %}
-
-### ChoiceQuestion  {% id="Resource:ChoiceQuestion" %}
+### ChoiceQuestion {#Resource:ChoiceQuestion}
 
 A single-select categorical decision question over mutually exclusive
 options.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **criteria**: {% mark %}required{% /mark %} `object`
+**criteria**: required `object`
 
-  Mutually exclusive options to choose from (between 2 and 255 options), mapping option ID to optional description or rubric criteria. Option IDs must be non-empty with no control characters or leading/trailing whitespace.
+Mutually exclusive options to choose from (between 2 and 255 options), mapping option ID to optional description or rubric criteria. Option IDs must be non-empty with no control characters or leading/trailing whitespace.
 
-  {% hr /%}
+**instructions**: required `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
 
-  {% details %}
-  {% summary %}
-  **instructions**: {% mark %}required{% /mark %} `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
+Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
 
-  Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
+**Possible Types:** {.api-ref-label}
 
-  {% /summary %}
+**DecisionInstructionContent**
 
-  **Possible Types:** {% class="api-ref-label" %}
+A text content block.
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent**
+**text**: required `string`
 
-  {% /summary %}
+The text content.
 
-  A text content block.
+**type**: required `object`
 
-  **text**: {% mark %}required{% /mark %} `string`
+Value: `text`
 
-  The text content.
+**annotations**: `Annotation array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Citation information for model-generated content.
 
-  Value: `text`
+**Possible Types:** {.api-ref-label}
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+**FileCitation**
 
-  Citation information for model-generated content.
+A file citation annotation.
 
-  {% /summary %}
+**type**: required `object`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Value: `file_citation`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+**document_uri**: `string`
 
-  {% /summary %}
+The URI of the file.
 
-  A file citation annotation.
+**file_name**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+The name of the file.
 
-  Value: `file_citation`
+**source**: `string`
 
-  **document_uri**: `string`
+Source attributed for a portion of the text.
 
-  The URI of the file.
+**custom_metadata**: `object`
 
-  **file_name**: `string`
+User provided metadata about the retrieved context.
 
-  The name of the file.
+**page_number**: `integer`
 
-  **source**: `string`
+Page number of the cited document, if applicable.
 
-  Source attributed for a portion of the text.
+**media_id**: `string`
 
-  **custom_metadata**: `object`
+Media ID in-case of image citations, if applicable.
 
-  User provided metadata about the retrieved context.
+**start_index**: `integer`
 
-  **page_number**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Page number of the cited document, if applicable.
+**end_index**: `integer`
 
-  **media_id**: `string`
+End of the attributed segment, exclusive.
 
-  Media ID in-case of image citations, if applicable.
+**PlaceCitation**
 
-  **start_index**: `integer`
+A place citation annotation.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**type**: required `object`
 
-  **end_index**: `integer`
+Value: `place_citation`
 
-  End of the attributed segment, exclusive.
+**place_id**: `string`
 
-  {% /details %}
+The ID of the place, in `places/{place_id}` format.
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+**name**: `string`
 
-  {% /summary %}
+Title of the place.
 
-  A place citation annotation.
+**url**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+URI reference of the place.
 
-  Value: `place_citation`
+**review_snippets**: `ReviewSnippet array`
 
-  **place_id**: `string`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  The ID of the place, in `places/{place_id}` format.
+**title**: `string`
 
-  **name**: `string`
+Title of the review.
 
-  Title of the place.
+**url**: `string`
 
-  **url**: `string`
+A link that corresponds to the user review on Google Maps.
 
-  URI reference of the place.
+**review_id**: `string`
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+The ID of the review snippet.
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **title**: `string`
+**end_index**: `integer`
 
-  Title of the review.
+End of the attributed segment, exclusive.
 
-  **url**: `string`
+**SpeechAnnotation**
 
-  A link that corresponds to the user review on Google Maps.
+Speech annotation for text content.
 
-  **review_id**: `string`
+**type**: required `object`
 
-  The ID of the review snippet.
+Value: `speech_metadata`
 
-  {% /details %}
+**speaker**: `string`
 
-  **start_index**: `integer`
+The speaker to associate with this turn.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**style**: `string`
 
-  **end_index**: `integer`
+Style instruction for the speech synthesis.
 
-  End of the attributed segment, exclusive.
+**start_index**: `integer`
 
-  {% /details %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+**end_index**: `integer`
 
-  {% /summary %}
+End of the attributed segment, exclusive.
 
-  Speech annotation for text content.
+**UrlCitation**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A URL citation annotation.
 
-  Value: `speech_metadata`
+**type**: required `object`
 
-  **speaker**: `string`
+Value: `url_citation`
 
-  The speaker to associate with this turn.
+**url**: `string`
 
-  **style**: `string`
+The URL.
 
-  Style instruction for the speech synthesis.
+**title**: `string`
 
-  **start_index**: `integer`
+The title of the URL.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**image_url**: `string`
 
-  **end_index**: `integer`
+The URL of the image from the source used for grounding.
 
-  End of the attributed segment, exclusive.
+**start_index**: `integer`
 
-  {% /details %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+**end_index**: `integer`
 
-  {% /summary %}
+End of the attributed segment, exclusive.
 
-  A URL citation annotation.
+**WordInfo**
 
-  **type**: {% mark %}required{% /mark %} `object`
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  Value: `url_citation`
+**type**: required `object`
 
-  **url**: `string`
+Value: `word_info`
 
-  The URL.
+**text**: `string`
 
-  **title**: `string`
+The transcribed word.
 
-  The title of the URL.
+**start_offset**: `string`
 
-  **image_url**: `string`
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  The URL of the image from the source used for grounding.
+**end_offset**: `string`
 
-  **start_index**: `integer`
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**speaker**: `string`
 
-  **end_index**: `integer`
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  End of the attributed segment, exclusive.
+**language_code**: `string`
 
-  {% /details %}
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+**end_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+End of the attributed segment, exclusive.
 
-  Value: `word_info`
+**DecisionInstructionContent array**
 
-  **text**: `string`
+A text content block.
 
-  The transcribed word.
+**text**: required `string`
 
-  **start_offset**: `string`
+The text content.
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**type**: required `object`
 
-  **end_offset**: `string`
+Value: `text`
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**annotations**: `Annotation array`
 
-  **speaker**: `string`
+Citation information for model-generated content.
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+**Possible Types:** {.api-ref-label}
 
-  **language_code**: `string`
+**FileCitation**
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+A file citation annotation.
 
-  **start_index**: `integer`
+**type**: required `object`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Value: `file_citation`
 
-  **end_index**: `integer`
+**document_uri**: `string`
 
-  End of the attributed segment, exclusive.
+The URI of the file.
 
-  {% /details %}
+**file_name**: `string`
 
-  {% /details %}
+The name of the file.
 
-  {% /details %}
+**source**: `string`
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent array**
+Source attributed for a portion of the text.
 
-  {% /summary %}
+**custom_metadata**: `object`
 
-  A text content block.
+User provided metadata about the retrieved context.
 
-  **text**: {% mark %}required{% /mark %} `string`
+**page_number**: `integer`
 
-  The text content.
+Page number of the cited document, if applicable.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**media_id**: `string`
 
-  Value: `text`
+Media ID in-case of image citations, if applicable.
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+**start_index**: `integer`
 
-  Citation information for model-generated content.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  **Possible Types:** {% class="api-ref-label" %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+**PlaceCitation**
 
-  {% /summary %}
+A place citation annotation.
 
-  A file citation annotation.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `place_citation`
 
-  Value: `file_citation`
+**place_id**: `string`
 
-  **document_uri**: `string`
+The ID of the place, in `places/{place_id}` format.
 
-  The URI of the file.
+**name**: `string`
 
-  **file_name**: `string`
+Title of the place.
 
-  The name of the file.
+**url**: `string`
 
-  **source**: `string`
+URI reference of the place.
 
-  Source attributed for a portion of the text.
+**review_snippets**: `ReviewSnippet array`
 
-  **custom_metadata**: `object`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  User provided metadata about the retrieved context.
+**title**: `string`
 
-  **page_number**: `integer`
+Title of the review.
 
-  Page number of the cited document, if applicable.
+**url**: `string`
 
-  **media_id**: `string`
+A link that corresponds to the user review on Google Maps.
 
-  Media ID in-case of image citations, if applicable.
+**review_id**: `string`
 
-  **start_index**: `integer`
+The ID of the review snippet.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**start_index**: `integer`
 
-  **end_index**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  End of the attributed segment, exclusive.
+**end_index**: `integer`
 
-  {% /details %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+**SpeechAnnotation**
 
-  {% /summary %}
+Speech annotation for text content.
 
-  A place citation annotation.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `speech_metadata`
 
-  Value: `place_citation`
+**speaker**: `string`
 
-  **place_id**: `string`
+The speaker to associate with this turn.
 
-  The ID of the place, in `places/{place_id}` format.
+**style**: `string`
 
-  **name**: `string`
+Style instruction for the speech synthesis.
 
-  Title of the place.
+**start_index**: `integer`
 
-  **url**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  URI reference of the place.
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+End of the attributed segment, exclusive.
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+**UrlCitation**
 
-  {% /summary %}
+A URL citation annotation.
 
-  **title**: `string`
+**type**: required `object`
 
-  Title of the review.
+Value: `url_citation`
 
-  **url**: `string`
+**url**: `string`
 
-  A link that corresponds to the user review on Google Maps.
+The URL.
 
-  **review_id**: `string`
+**title**: `string`
 
-  The ID of the review snippet.
+The title of the URL.
 
-  {% /details %}
+**image_url**: `string`
 
-  **start_index**: `integer`
+The URL of the image from the source used for grounding.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**start_index**: `integer`
 
-  **end_index**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  End of the attributed segment, exclusive.
+**end_index**: `integer`
 
-  {% /details %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+**WordInfo**
 
-  {% /summary %}
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  Speech annotation for text content.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `word_info`
 
-  Value: `speech_metadata`
+**text**: `string`
 
-  **speaker**: `string`
+The transcribed word.
 
-  The speaker to associate with this turn.
+**start_offset**: `string`
 
-  **style**: `string`
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Style instruction for the speech synthesis.
+**end_offset**: `string`
 
-  **start_index**: `integer`
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**speaker**: `string`
 
-  **end_index**: `integer`
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  End of the attributed segment, exclusive.
+**language_code**: `string`
 
-  {% /details %}
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  A URL citation annotation.
+**end_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+End of the attributed segment, exclusive.
 
-  Value: `url_citation`
+**string**
 
-  **url**: `string`
+A direct string value.
 
-  The URL.
+**type**: required `object`
 
-  **title**: `string`
+Value: `choice`
 
-  The title of the URL.
-
-  **image_url**: `string`
-
-  The URL of the image from the source used for grounding.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **WordInfo**
-
-  {% /summary %}
-
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `word_info`
-
-  **text**: `string`
-
-  The transcribed word.
-
-  **start_offset**: `string`
-
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **end_offset**: `string`
-
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **speaker**: `string`
-
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
-
-  **language_code**: `string`
-
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `choice`
-
-{% /section %}
-
-### ScoreQuestion  {% id="Resource:ScoreQuestion" %}
+### ScoreQuestion {#Resource:ScoreQuestion}
 
 A quantitative rubric scoring question over discrete numeric levels.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **criteria**: {% mark %}required{% /mark %} `string array`
+**criteria**: required `string array`
 
-  Discrete score levels in the rubric (between 2 and 255 non-empty levels), where 0-based index `i` corresponds to numeric level value `i` and rubric description `criteria[i]`.
+Discrete score levels in the rubric (between 2 and 255 non-empty levels), where 0-based index `i` corresponds to numeric level value `i` and rubric description `criteria[i]`.
 
-  {% hr /%}
+**instructions**: required `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
 
-  {% details %}
-  {% summary %}
-  **instructions**: {% mark %}required{% /mark %} `DecisionInstructionContent` or `DecisionInstructionContent array` or `string`
+Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
 
-  Human-readable decision guidelines, rubrics, or criteria evaluated against the shared `input`. At least one content block is required.
+**Possible Types:** {.api-ref-label}
 
-  {% /summary %}
+**DecisionInstructionContent**
 
-  **Possible Types:** {% class="api-ref-label" %}
+A text content block.
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent**
+**text**: required `string`
 
-  {% /summary %}
+The text content.
 
-  A text content block.
+**type**: required `object`
 
-  **text**: {% mark %}required{% /mark %} `string`
+Value: `text`
 
-  The text content.
+**annotations**: `Annotation array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Citation information for model-generated content.
 
-  Value: `text`
+**Possible Types:** {.api-ref-label}
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+**FileCitation**
 
-  Citation information for model-generated content.
+A file citation annotation.
 
-  {% /summary %}
+**type**: required `object`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Value: `file_citation`
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+**document_uri**: `string`
 
-  {% /summary %}
+The URI of the file.
 
-  A file citation annotation.
+**file_name**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+The name of the file.
 
-  Value: `file_citation`
+**source**: `string`
 
-  **document_uri**: `string`
+Source attributed for a portion of the text.
 
-  The URI of the file.
+**custom_metadata**: `object`
 
-  **file_name**: `string`
+User provided metadata about the retrieved context.
 
-  The name of the file.
+**page_number**: `integer`
 
-  **source**: `string`
+Page number of the cited document, if applicable.
 
-  Source attributed for a portion of the text.
+**media_id**: `string`
 
-  **custom_metadata**: `object`
+Media ID in-case of image citations, if applicable.
 
-  User provided metadata about the retrieved context.
+**start_index**: `integer`
 
-  **page_number**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Page number of the cited document, if applicable.
+**end_index**: `integer`
 
-  **media_id**: `string`
+End of the attributed segment, exclusive.
 
-  Media ID in-case of image citations, if applicable.
+**PlaceCitation**
 
-  **start_index**: `integer`
+A place citation annotation.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**type**: required `object`
 
-  **end_index**: `integer`
+Value: `place_citation`
 
-  End of the attributed segment, exclusive.
+**place_id**: `string`
 
-  {% /details %}
+The ID of the place, in `places/{place_id}` format.
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+**name**: `string`
 
-  {% /summary %}
+Title of the place.
 
-  A place citation annotation.
+**url**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+URI reference of the place.
 
-  Value: `place_citation`
+**review_snippets**: `ReviewSnippet array`
 
-  **place_id**: `string`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  The ID of the place, in `places/{place_id}` format.
+**title**: `string`
 
-  **name**: `string`
+Title of the review.
 
-  Title of the place.
+**url**: `string`
 
-  **url**: `string`
+A link that corresponds to the user review on Google Maps.
 
-  URI reference of the place.
+**review_id**: `string`
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+The ID of the review snippet.
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  **title**: `string`
+**end_index**: `integer`
 
-  Title of the review.
+End of the attributed segment, exclusive.
 
-  **url**: `string`
+**SpeechAnnotation**
 
-  A link that corresponds to the user review on Google Maps.
+Speech annotation for text content.
 
-  **review_id**: `string`
+**type**: required `object`
 
-  The ID of the review snippet.
+Value: `speech_metadata`
 
-  {% /details %}
+**speaker**: `string`
 
-  **start_index**: `integer`
+The speaker to associate with this turn.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**style**: `string`
 
-  **end_index**: `integer`
+Style instruction for the speech synthesis.
 
-  End of the attributed segment, exclusive.
+**start_index**: `integer`
 
-  {% /details %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+**end_index**: `integer`
 
-  {% /summary %}
+End of the attributed segment, exclusive.
 
-  Speech annotation for text content.
+**UrlCitation**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A URL citation annotation.
 
-  Value: `speech_metadata`
+**type**: required `object`
 
-  **speaker**: `string`
+Value: `url_citation`
 
-  The speaker to associate with this turn.
+**url**: `string`
 
-  **style**: `string`
+The URL.
 
-  Style instruction for the speech synthesis.
+**title**: `string`
 
-  **start_index**: `integer`
+The title of the URL.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**image_url**: `string`
 
-  **end_index**: `integer`
+The URL of the image from the source used for grounding.
 
-  End of the attributed segment, exclusive.
+**start_index**: `integer`
 
-  {% /details %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+**end_index**: `integer`
 
-  {% /summary %}
+End of the attributed segment, exclusive.
 
-  A URL citation annotation.
+**WordInfo**
 
-  **type**: {% mark %}required{% /mark %} `object`
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  Value: `url_citation`
+**type**: required `object`
 
-  **url**: `string`
+Value: `word_info`
 
-  The URL.
+**text**: `string`
 
-  **title**: `string`
+The transcribed word.
 
-  The title of the URL.
+**start_offset**: `string`
 
-  **image_url**: `string`
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  The URL of the image from the source used for grounding.
+**end_offset**: `string`
 
-  **start_index**: `integer`
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**speaker**: `string`
 
-  **end_index**: `integer`
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  End of the attributed segment, exclusive.
+**language_code**: `string`
 
-  {% /details %}
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% details %}
-  {% summary %}
-  **WordInfo**
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
+**end_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+End of the attributed segment, exclusive.
 
-  Value: `word_info`
+**DecisionInstructionContent array**
 
-  **text**: `string`
+A text content block.
 
-  The transcribed word.
+**text**: required `string`
 
-  **start_offset**: `string`
+The text content.
 
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**type**: required `object`
 
-  **end_offset**: `string`
+Value: `text`
 
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
+**annotations**: `Annotation array`
 
-  **speaker**: `string`
+Citation information for model-generated content.
 
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
+**Possible Types:** {.api-ref-label}
 
-  **language_code**: `string`
+**FileCitation**
 
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
+A file citation annotation.
 
-  **start_index**: `integer`
+**type**: required `object`
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+Value: `file_citation`
 
-  **end_index**: `integer`
+**document_uri**: `string`
 
-  End of the attributed segment, exclusive.
+The URI of the file.
 
-  {% /details %}
+**file_name**: `string`
 
-  {% /details %}
+The name of the file.
 
-  {% /details %}
+**source**: `string`
 
-  {% details %}
-  {% summary %}
-  **DecisionInstructionContent array**
+Source attributed for a portion of the text.
 
-  {% /summary %}
+**custom_metadata**: `object`
 
-  A text content block.
+User provided metadata about the retrieved context.
 
-  **text**: {% mark %}required{% /mark %} `string`
+**page_number**: `integer`
 
-  The text content.
+Page number of the cited document, if applicable.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**media_id**: `string`
 
-  Value: `text`
+Media ID in-case of image citations, if applicable.
 
-  {% details %}
-  {% summary %}
-  **annotations**: `Annotation array`
+**start_index**: `integer`
 
-  Citation information for model-generated content.
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  {% /summary %}
+**end_index**: `integer`
 
-  **Possible Types:** {% class="api-ref-label" %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **FileCitation**
+**PlaceCitation**
 
-  {% /summary %}
+A place citation annotation.
 
-  A file citation annotation.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `place_citation`
 
-  Value: `file_citation`
+**place_id**: `string`
 
-  **document_uri**: `string`
+The ID of the place, in `places/{place_id}` format.
 
-  The URI of the file.
+**name**: `string`
 
-  **file_name**: `string`
+Title of the place.
 
-  The name of the file.
+**url**: `string`
 
-  **source**: `string`
+URI reference of the place.
 
-  Source attributed for a portion of the text.
+**review_snippets**: `ReviewSnippet array`
 
-  **custom_metadata**: `object`
+Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
 
-  User provided metadata about the retrieved context.
+**title**: `string`
 
-  **page_number**: `integer`
+Title of the review.
 
-  Page number of the cited document, if applicable.
+**url**: `string`
 
-  **media_id**: `string`
+A link that corresponds to the user review on Google Maps.
 
-  Media ID in-case of image citations, if applicable.
+**review_id**: `string`
 
-  **start_index**: `integer`
+The ID of the review snippet.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**start_index**: `integer`
 
-  **end_index**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  End of the attributed segment, exclusive.
+**end_index**: `integer`
 
-  {% /details %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **PlaceCitation**
+**SpeechAnnotation**
 
-  {% /summary %}
+Speech annotation for text content.
 
-  A place citation annotation.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `speech_metadata`
 
-  Value: `place_citation`
+**speaker**: `string`
 
-  **place_id**: `string`
+The speaker to associate with this turn.
 
-  The ID of the place, in `places/{place_id}` format.
+**style**: `string`
 
-  **name**: `string`
+Style instruction for the speech synthesis.
 
-  Title of the place.
+**start_index**: `integer`
 
-  **url**: `string`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  URI reference of the place.
+**end_index**: `integer`
 
-  {% details %}
-  {% summary %}
-  **review_snippets**: `ReviewSnippet array`
+End of the attributed segment, exclusive.
 
-  Snippets of reviews that are used to generate answers about the features of a given place in Google Maps.
+**UrlCitation**
 
-  {% /summary %}
+A URL citation annotation.
 
-  **title**: `string`
+**type**: required `object`
 
-  Title of the review.
+Value: `url_citation`
 
-  **url**: `string`
+**url**: `string`
 
-  A link that corresponds to the user review on Google Maps.
+The URL.
 
-  **review_id**: `string`
+**title**: `string`
 
-  The ID of the review snippet.
+The title of the URL.
 
-  {% /details %}
+**image_url**: `string`
 
-  **start_index**: `integer`
+The URL of the image from the source used for grounding.
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**start_index**: `integer`
 
-  **end_index**: `integer`
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  End of the attributed segment, exclusive.
+**end_index**: `integer`
 
-  {% /details %}
+End of the attributed segment, exclusive.
 
-  {% details %}
-  {% summary %}
-  **SpeechAnnotation**
+**WordInfo**
 
-  {% /summary %}
+Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
 
-  Speech annotation for text content.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `word_info`
 
-  Value: `speech_metadata`
+**text**: `string`
 
-  **speaker**: `string`
+The transcribed word.
 
-  The speaker to associate with this turn.
+**start_offset**: `string`
 
-  **style**: `string`
+Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Style instruction for the speech synthesis.
+**end_offset**: `string`
 
-  **start_index**: `integer`
+End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
 
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
+**speaker**: `string`
 
-  **end_index**: `integer`
+Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
 
-  End of the attributed segment, exclusive.
+**language_code**: `string`
 
-  {% /details %}
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
 
-  {% details %}
-  {% summary %}
-  **UrlCitation**
+**start_index**: `integer`
 
-  {% /summary %}
+Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
 
-  A URL citation annotation.
+**end_index**: `integer`
 
-  **type**: {% mark %}required{% /mark %} `object`
+End of the attributed segment, exclusive.
 
-  Value: `url_citation`
+**string**
 
-  **url**: `string`
+A direct string value.
 
-  The URL.
+**type**: required `object`
 
-  **title**: `string`
+Value: `score`
 
-  The title of the URL.
-
-  **image_url**: `string`
-
-  The URL of the image from the source used for grounding.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **WordInfo**
-
-  {% /summary %}
-
-  Word-level ASR annotation for transcription output. Carries the word text, optional timing, and optional speaker attribution.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `word_info`
-
-  **text**: `string`
-
-  The transcribed word.
-
-  **start_offset**: `string`
-
-  Start offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **end_offset**: `string`
-
-  End offset in time of the word relative to the start of the audio. Present when timestamp_granularities contains "word".
-
-  **speaker**: `string`
-
-  Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is set in TranscriptionConfig.
-
-  **language_code**: `string`
-
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this word or segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription mode.
-
-  **start_index**: `integer`
-
-  Start of segment of the response that is attributed to this source. Index indicates the start of the segment, measured in bytes.
-
-  **end_index**: `integer`
-
-  End of the attributed segment, exclusive.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `score`
-
-{% /section %}
-
-### Answer  {% id="Resource:Answer" %}
+### Answer {#Resource:Answer}
 
 Decision answer for a single question.
 
 **Polymorphic Types:**
 
-{% details %}
-  {% summary %}
-  **[ChoiceAnswer](/api-reference/decisions#Resource:ChoiceAnswer)**
+**[ChoiceAnswer](/api-reference/decisions#Resource:ChoiceAnswer)**
 
-  {% /summary %}
+Calibrated result for a [`ChoiceQuestion`](/api-reference/decisions#Resource:ChoiceQuestion).
 
-  Calibrated result for a [`ChoiceQuestion`](/api-reference/decisions#Resource:ChoiceQuestion).
+**choice**: required `string`
 
-  {% section class="api-ref-property-list" %}
-  **choice**: {% mark %}required{% /mark %} `string`
+Output only. The option ID with the highest probability.
 
-  Output only. The option ID with the highest probability.
+**probabilities**: required `object`
 
-  {% hr /%}
+Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
 
-  **probabilities**: {% mark %}required{% /mark %} `object`
+**confidence**: required `number`
 
-  Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
+Output only. Closed-world confidence score in `[0, 1]`:
 
-  {% hr /%}
+- [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
+- [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
+- [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): depending on the model, either how tightly predictions cluster around `score`, or `p_max` (the highest probability in `probabilities`).
 
-  **confidence**: {% mark %}required{% /mark %} `number`
+**type**: required `object`
 
-  Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome:
+Value: `choice`
 
-  - [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
-  - [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
-  - [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): `p_max` (the highest probability in `probabilities`).
+**[NoulAnswer](/api-reference/decisions#Resource:NoulAnswer)**
 
-  {% hr /%}
+Calibrated result for a [`NoulQuestion`](/api-reference/decisions#Resource:NoulQuestion).
 
-  **type**: {% mark %}required{% /mark %} `object`
+**noul**: required `number`
 
-  Value: `choice`
+Output only. Calibrated probability `P(true)` in `[0, 1]`.
 
-  {% /section %}
+**confidence**: required `number`
 
-{% /details %}
+Output only. Closed-world confidence score in `[0, 1]`:
 
-{% details %}
-  {% summary %}
-  **[NoulAnswer](/api-reference/decisions#Resource:NoulAnswer)**
+- [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
+- [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
+- [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): depending on the model, either how tightly predictions cluster around `score`, or `p_max` (the highest probability in `probabilities`).
 
-  {% /summary %}
+**type**: required `object`
 
-  Calibrated result for a [`NoulQuestion`](/api-reference/decisions#Resource:NoulQuestion).
+Value: `noul`
 
-  {% section class="api-ref-property-list" %}
-  **noul**: {% mark %}required{% /mark %} `number`
+**[ScoreAnswer](/api-reference/decisions#Resource:ScoreAnswer)**
 
-  Output only. Calibrated probability `P(true)` in `[0.01, 0.99]`.
+Calibrated result for a [`ScoreQuestion`](/api-reference/decisions#Resource:ScoreQuestion).
 
-  {% hr /%}
+**score**: required `number`
 
-  **confidence**: {% mark %}required{% /mark %} `number`
+Output only. Probability-weighted expected score (`sum_k k * probability_k`).
 
-  Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome:
+**probabilities**: required `object`
 
-  - [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
-  - [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
-  - [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): `p_max` (the highest probability in `probabilities`).
+Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level index.
 
-  {% hr /%}
+**legend**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Output only. Rubric description for each non-empty 0-based level index.
 
-  Value: `noul`
+**confidence**: required `number`
 
-  {% /section %}
+Output only. Closed-world confidence score in `[0, 1]`:
 
-{% /details %}
+- [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
+- [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
+- [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): depending on the model, either how tightly predictions cluster around `score`, or `p_max` (the highest probability in `probabilities`).
 
-{% details %}
-  {% summary %}
-  **[ScoreAnswer](/api-reference/decisions#Resource:ScoreAnswer)**
+**type**: required `object`
 
-  {% /summary %}
+Value: `score`
 
-  Calibrated result for a [`ScoreQuestion`](/api-reference/decisions#Resource:ScoreQuestion).
-
-  {% section class="api-ref-property-list" %}
-  **score**: {% mark %}required{% /mark %} `number`
-
-  Output only. Probability-weighted expected score (`sum_k k * probability_k`).
-
-  {% hr /%}
-
-  **probabilities**: {% mark %}required{% /mark %} `object`
-
-  Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level index.
-
-  {% hr /%}
-
-  **legend**: {% mark %}required{% /mark %} `object`
-
-  Output only. Rubric description for each non-empty 0-based level index.
-
-  {% hr /%}
-
-  **confidence**: {% mark %}required{% /mark %} `number`
-
-  Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome:
-
-  - [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
-  - [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
-  - [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): `p_max` (the highest probability in `probabilities`).
-
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `score`
-
-  {% /section %}
-
-{% /details %}
-
-### NoulAnswer  {% id="Resource:NoulAnswer" %}
+### NoulAnswer {#Resource:NoulAnswer}
 
 Calibrated result for a [`NoulQuestion`](/api-reference/decisions#Resource:NoulQuestion).
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **noul**: {% mark %}required{% /mark %} `number`
+**noul**: required `number`
 
-  Output only. Calibrated probability `P(true)` in `[0.01, 0.99]`.
+Output only. Calibrated probability `P(true)` in `[0, 1]`.
 
-  {% hr /%}
+**confidence**: required `number`
 
-  **confidence**: {% mark %}required{% /mark %} `number`
+Output only. Closed-world confidence score in `[0, 1]`:
 
-  Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome:
+- [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
+- [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
+- [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): depending on the model, either how tightly predictions cluster around `score`, or `p_max` (the highest probability in `probabilities`).
 
-  - [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
-  - [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
-  - [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): `p_max` (the highest probability in `probabilities`).
+**type**: required `object`
 
-  {% hr /%}
+Value: `noul`
 
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `noul`
-
-{% /section %}
-
-### ChoiceAnswer  {% id="Resource:ChoiceAnswer" %}
+### ChoiceAnswer {#Resource:ChoiceAnswer}
 
 Calibrated result for a [`ChoiceQuestion`](/api-reference/decisions#Resource:ChoiceQuestion).
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **choice**: {% mark %}required{% /mark %} `string`
+**choice**: required `string`
 
-  Output only. The option ID with the highest probability.
+Output only. The option ID with the highest probability.
 
-  {% hr /%}
+**probabilities**: required `object`
 
-  **probabilities**: {% mark %}required{% /mark %} `object`
+Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
 
-  Output only. Closed-world normalized probability in `[0, 1]` for each option ID.
+**confidence**: required `number`
 
-  {% hr /%}
+Output only. Closed-world confidence score in `[0, 1]`:
 
-  **confidence**: {% mark %}required{% /mark %} `number`
+- [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
+- [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
+- [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): depending on the model, either how tightly predictions cluster around `score`, or `p_max` (the highest probability in `probabilities`).
 
-  Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome:
+**type**: required `object`
 
-  - [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
-  - [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
-  - [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): `p_max` (the highest probability in `probabilities`).
+Value: `choice`
 
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `choice`
-
-{% /section %}
-
-### ScoreAnswer  {% id="Resource:ScoreAnswer" %}
+### ScoreAnswer {#Resource:ScoreAnswer}
 
 Calibrated result for a [`ScoreQuestion`](/api-reference/decisions#Resource:ScoreQuestion).
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **score**: {% mark %}required{% /mark %} `number`
+**score**: required `number`
 
-  Output only. Probability-weighted expected score (`sum_k k * probability_k`).
+Output only. Probability-weighted expected score (`sum_k k * probability_k`).
 
-  {% hr /%}
+**probabilities**: required `object`
 
-  **probabilities**: {% mark %}required{% /mark %} `object`
+Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level index.
 
-  Output only. Closed-world normalized probability in `[0, 1]` for each 0-based level index.
+**legend**: required `object`
 
-  {% hr /%}
+Output only. Rubric description for each non-empty 0-based level index.
 
-  **legend**: {% mark %}required{% /mark %} `object`
+**confidence**: required `number`
 
-  Output only. Rubric description for each non-empty 0-based level index.
+Output only. Closed-world confidence score in `[0, 1]`:
 
-  {% hr /%}
+- [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
+- [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
+- [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): depending on the model, either how tightly predictions cluster around `score`, or `p_max` (the highest probability in `probabilities`).
 
-  **confidence**: {% mark %}required{% /mark %} `number`
+**type**: required `object`
 
-  Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated probability of the winning outcome:
+Value: `score`
 
-  - [`NoulAnswer`](/api-reference/decisions#Resource:NoulAnswer): `max(noul, 1 - noul)`
-  - [`ChoiceAnswer`](/api-reference/decisions#Resource:ChoiceAnswer): `p_max` (the probability of `choice`)
-  - [`ScoreAnswer`](/api-reference/decisions#Resource:ScoreAnswer): `p_max` (the highest probability in `probabilities`).
-
-  {% hr /%}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `score`
-
-{% /section %}
-
-### PromptFeedback  {% id="Resource:PromptFeedback" %}
+### PromptFeedback {#Resource:PromptFeedback}
 
 Feedback from input content filters.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **block_reason**: `string enum`
+**block_reason**: `string enum`
 
-  Optional. If set, the input was blocked and no answers are returned.
+Optional. If set, the input was blocked and no answers are returned.
 
-  {% /summary %}
+Possible values:
 
-  Possible values:
+- `safety`: Prompt was blocked due to safety reasons.
+- `other`: Prompt was blocked due to unknown reasons.
+- `blocklist`: Prompt was blocked due to terms from the terminology blocklist.
+- `prohibited_content`: Prompt was blocked due to prohibited content.
+- `image_safety`: Prompt was blocked due to unsafe image content.
 
-  - `safety`: Prompt was blocked due to safety reasons.
-  - `other`: Prompt was blocked due to unknown reasons.
-  - `blocklist`: Prompt was blocked due to terms from the terminology blocklist.
-  - `prohibited_content`: Prompt was blocked due to prohibited content.
-  - `image_safety`: Prompt was blocked due to unsafe image content.
+**block_reason_message**: `string`
 
-  {% /details %}
-
-  {% hr /%}
-
-  **block_reason_message**: `string`
-
-  Optional. Optional message detailing the reason for blocking.
-
-{% /section %}
+Optional. Optional message detailing the reason for blocking.
 

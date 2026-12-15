@@ -6,47 +6,28 @@
 
 # Deleting a webhook
 
-{% callout type="note" %}
-  You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/delete-webhook?api-version=v1) is also available.
+> **Note:**
+> 
+> You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/delete-webhook?api-version=v1) is also available.
 
-{% /callout %}
-
-{% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/webhooks/{id}`
+`DELETE` `https://generativelanguage.googleapis.com/v1beta/webhooks/{id}`
 
 Deletes a Webhook.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  The ID of the webhook to delete.
+The ID of the webhook to delete.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/webhooks/$WEBHOOK_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/webhooks/$WEBHOOK_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-## Response  {% class="hide-from-toc" id="response" %}
-
-{% section class="api-ref-property-list" /%}
+## Response {#response .hide-from-toc}
 

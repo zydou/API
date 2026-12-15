@@ -11,94 +11,82 @@ These are the official, production-ready libraries that we develop and maintain
 for the most popular languages. They are in [General Availability](/docs/libraries#new-libraries) and used in all our official
 documentation and examples.
 
-{% callout type="note" %}
-  Note: If you're using one of our legacy libraries, we strongly recommend you
-  [migrate](/docs/migrate) to the Google GenAI SDK. Review the
-  [legacy libraries](/docs/libraries#previous-sdks) section for more
-  information. If you're using an AI coding assistant, install the
-  [Gemini API development skill](/docs/coding-agents) to give your
-  agent access to the latest documentation and best practices.
-
-{% /callout %}
+> Note: If you're using one of our legacy libraries, we strongly recommend you
+> [migrate](/docs/migrate) to the Google GenAI SDK. Review the
+> [legacy libraries](/docs/libraries#previous-sdks) section for more
+> information. If you're using an AI coding assistant, install the
+> [Gemini API development skill](/docs/coding-agents) to give your
+> agent access to the latest documentation and best practices.
 
 If you're new to the Gemini API, follow our [Get started guide](/docs/get-started) to get started.
 
-## Language support and installation  {% id="install" %}
+## Language support and installation {#install}
 
 The Google GenAI SDK is available for the Python, JavaScript/TypeScript, Go and
 Java languages. You can install each language's library using package managers,
 or visit their GitHub repos for further engagement:
 
-{% tabs %}
-  {% tab label="Python" %}
-  * Library: [`google-genai`](https://pypi.org/project/google-genai)
+Python
 
-  * GitHub Repository: [googleapis/python-genai](https://github.com/googleapis/python-genai)
+* Library: [`google-genai`](https://pypi.org/project/google-genai)
 
-  * Installation: `pip install google-genai`
+* GitHub Repository: [googleapis/python-genai](https://github.com/googleapis/python-genai)
 
-
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  * Library: [`@google/genai`](https://www.npmjs.com/package/@google/genai)
-
-  * GitHub Repository: [googleapis/js-genai](https://github.com/googleapis/js-genai)
-
-  * Installation: `npm install @google/genai`
+* Installation: `pip install google-genai`
 
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Go" %}
-  * Library: [`google.golang.org/genai`](https://pkg.go.dev/google.golang.org/genai)
+* Library: [`@google/genai`](https://www.npmjs.com/package/@google/genai)
 
-  * GitHub Repository: [googleapis/go-genai](https://github.com/googleapis/go-genai)
+* GitHub Repository: [googleapis/js-genai](https://github.com/googleapis/js-genai)
 
-  * Installation: `go get google.golang.org/genai`
-
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  * Library: `google-genai`
-
-  * GitHub Repository: [googleapis/java-genai](https://github.com/googleapis/java-genai)
-
-  * Installation: If you're using Maven, add the following to your dependencies:
-
-    ```xml
-    <dependencies>
-      <dependency>
-        <groupId>com.google.genai</groupId>
-        <artifactId>google-genai</artifactId>
-        <version>1.0.0</version>
-      </dependency>
-    </dependencies>
-    ```
+* Installation: `npm install @google/genai`
 
 
-  {% /tab %}
+Go
 
-  {% tab label=C# (.NET) %}
-  * Library: `Google.GenAI`
+* Library: [`google.golang.org/genai`](https://pkg.go.dev/google.golang.org/genai)
 
-  * GitHub Repository: [googleapis/dotnet-genai](https://googleapis.github.io/dotnet-genai/)
+* GitHub Repository: [googleapis/go-genai](https://github.com/googleapis/go-genai)
 
-  * Installation: `dotnet add package Google.GenAI`
+* Installation: `go get google.golang.org/genai`
 
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+* Library: `google-genai`
 
-{% callout type="note" %}
-  For shell scripts, CI pipelines, and local coding agents that do not need an SDK
-  dependency, use the [Gemini API CLI](/docs/cli) (`gemini-api`).
+* GitHub Repository: [googleapis/java-genai](https://github.com/googleapis/java-genai)
 
-{% /callout %}
+* Installation: If you're using Maven, add the following to your dependencies:
 
-## General availability  {% id="new-libraries" %}
+  ```xml
+  <dependencies>
+    <dependency>
+      <groupId>com.google.genai</groupId>
+      <artifactId>google-genai</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+  ```
+
+
+C# (.NET)
+
+* Library: `Google.GenAI`
+
+* GitHub Repository: [googleapis/dotnet-genai](https://googleapis.github.io/dotnet-genai/)
+
+* Installation: `dotnet add package Google.GenAI`
+
+
+> **Note:**
+> 
+> For shell scripts, CI pipelines, and local coding agents that do not need an SDK
+> dependency, use the [Gemini API CLI](/docs/cli) (`gemini-api`).
+
+## General availability {#new-libraries}
 
 As of May 2025, the Google GenAI SDK has reached General Availability (GA)
 across all supported platforms and are the recommended libraries to access the
@@ -110,7 +98,7 @@ If you're using one of our legacy libraries,
 we strongly recommend you migrate so that you can access the latest features and
 get the best performance working with Gemini. Review the [legacy libraries](/docs/libraries#previous-sdks) section for more information.
 
-## Legacy libraries and migration  {% id="previous-sdks" %}
+## Legacy libraries and migration {#previous-sdks}
 
 If you are using one of our legacy libraries, we recommend that you
 [migrate to the new libraries](/docs/migrate).

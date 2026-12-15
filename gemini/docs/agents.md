@@ -10,21 +10,17 @@ Managed agents on the Gemini API give you a configurable agent
 harness. A single API call provisions a Linux sandbox where the agent reasons,
 executes code, manages files, and browses the web autonomously.
 
-{% card-grid %}
-  {% card description="Make your first agent call, stream responses, and build a custom\nagent." href="/docs/managed-agents-quickstart" icon="rocket_launch" title="Quickstart" /%}
+[Quickstart](/docs/managed-agents-quickstart) — Make your first agent call, stream responses, and build a custom agent.
 
-  {% card description="Capabilities, tools, multimodal input, and pricing for the\ndefault agent." href="/docs/antigravity-agent" icon="smart_toy" title="Antigravity Agent" /%}
+[Antigravity Agent](/docs/antigravity-agent) — Capabilities, tools, multimodal input, and pricing for the default agent.
 
-  {% card description="Observe and manage deployed agents in the dashboard, or prototype in Playground." href="/docs/aistudio-agents" icon="experiment" title="Agents in AI Studio" /%}
+[Agents in AI Studio](/docs/aistudio-agents) — Observe and manage deployed agents in the dashboard, or prototype in Playground.
 
-{% /card-grid %}
+> **Tip:**
+> 
+> **Observe and manage deployed agents visually:** See the [Managed Agents Dashboard](/docs/agents#managed-agents-dashboard) section below or the [Agents in Google AI Studio guide](/docs/aistudio-agents#managed-agents-dashboard).
 
-{% callout type="tip" %}
-  **Observe and manage deployed agents visually:** See the [Managed Agents Dashboard](/docs/agents#managed-agents-dashboard) section below or the [Agents in Google AI Studio guide](/docs/aistudio-agents#managed-agents-dashboard).
-
-{% /callout %}
-
-## Available managed agents  {% id="managed-agents" %}
+## Available managed agents {#managed-agents}
 
 * **[Antigravity agent](/docs/antigravity-agent)**: General-purpose
   managed agent built with Gemini 4 Hydrogen. Runs code, manages files, and
@@ -41,7 +37,7 @@ To invoke and manage Gemini managed agents directly from the shell or CI
 pipelines without adding an SDK dependency, use the [Gemini API CLI](/docs/cli)
 (`gemini-api`).
 
-## Managed Agents Dashboard  {% id="managed-agents-dashboard" %}
+## Managed Agents Dashboard {#managed-agents-dashboard}
 
 Every managed agent you create through the API or CLI appears under **Observe >
 Agents** in Google AI Studio on the
@@ -64,19 +60,16 @@ dashboard to manage and observe deployed agents without writing custom tooling:
 For a full walkthrough of every tab, see
 [Agents in Google AI Studio](/docs/aistudio-agents#managed-agents-dashboard).
 
-## Security and best practices  {% id="security-best-practices" %}
+## Security and best practices {#security-best-practices}
 
-{% callout type="note" %}
-  Note: Managed agents are in **Public Preview**. Review the agent's actions and
-  outputs before relying on them in sensitive workflows.
-
-{% /callout %}
+> Note: Managed agents are in **Public Preview**. Review the agent's actions and
+> outputs before relying on them in sensitive workflows.
 
 Every agent runs in a sandboxed environment that is isolated at the OS level.
 The sandbox has unrestricted outbound network access by default. You can
 restrict or disable network access using an allowlist.
 
-### Network access  {% id="network-access" %}
+### Network access {#network-access}
 
 By default, environments have unrestricted outbound network access. Use a
 `network` allowlist to restrict outbound traffic to specific domains or
@@ -85,7 +78,7 @@ wildcard patterns. For configuration details, see
 Studio) or [Network rules](/docs/custom-agents#with-network-rules)
 (API).
 
-### External tools and APIs  {% id="external-tools-and-apis" %}
+### External tools and APIs {#external-tools-and-apis}
 
 You can connect external tools and APIs to extend the agent. Only use tools
 from trusted sources and scope permissions to the minimum required. Store
@@ -103,55 +96,106 @@ For the credential types and management operations, see
 allowlist rule, see [Network
 configuration](/docs/agent-environment#network-configuration).
 
-### Human oversight  {% id="human-oversight" %}
+### Human oversight {#human-oversight}
 
 Always verify outputs (generated code, data transformations, configuration
 changes) before deploying them, especially for tasks that modify data or
 interact with external systems.
 
-## Pricing  {% id="pricing" %}
+## Pricing {#pricing}
 
 Managed agents use a pay-as-you-go model based on Gemini model tokens and tool usage. A single interaction can trigger multiple reasoning loops, typically consuming 100k to 3M tokens. Environment compute is **not billed** during the preview. See [estimated costs](/docs/antigravity-agent#availability-and-pricing) for per-task breakdowns.
 
-{% table %}
-  * Feature
-  * Model
-  * Tools
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * [Gemini Deep Research agent](/docs/deep-research)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Tool usage fees apply per existing pricing structure, maintaining standard   
-    distinctions for Search Grounding (retrieved tokens excluded) versus    
-    Url_context / File Search (retrieved tokens included in all other tools).
+</th>
+<th>
 
-  ---
+Model
 
-  * [Managed agents in Gemini API](/docs/agents)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Environment compute (CPU, memory, sandbox execution) is not billed during
-    the preview period.
+</th>
+<th>
 
-  ---
+Tools
 
-  * [Antigravity Agent](/docs/antigravity-agent)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Environment compute (CPU, memory, sandbox execution) is not billed during
-    the    
-    preview period.
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-## Limits  {% id="limits" %}
+[Gemini Deep Research agent](/docs/deep-research)
+
+</th>
+<th>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</th>
+<th>
+
+Tool usage fees apply per existing pricing structure, maintaining standard   
+distinctions for Search Grounding (retrieved tokens excluded) versus    
+Url_context / File Search (retrieved tokens included in all other tools).
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Managed agents in Gemini API](/docs/agents)
+
+</td>
+<td>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</td>
+<td>
+
+Environment compute (CPU, memory, sandbox execution) is not billed during
+the preview period.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Antigravity Agent](/docs/antigravity-agent)
+
+</td>
+<td>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</td>
+<td>
+
+Environment compute (CPU, memory, sandbox execution) is not billed during
+the    
+preview period.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Limits {#limits}
 
 | Limit | Description |
 | :--- | :--- |
@@ -160,7 +204,7 @@ Managed agents use a pay-as-you-go model based on Gemini model tokens and tool u
 | **Pre-installed Software** | Ubuntu-based environment with Python 3.12 and Node.js 22. For more information on the environment's base image, see [Pre-installed software](/docs/agent-environment#pre-installed-software). |
 | **Max agents** | You can have up to 1,000 managed agents. |
 
-## Agent frameworks  {% id="agent-frameworks" %}
+## Agent frameworks {#agent-frameworks}
 
 You can also build agents with Gemini using these frameworks and SDKs:
 

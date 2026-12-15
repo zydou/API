@@ -8,433 +8,700 @@
 
 Gemini 3.8 Flash is our most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows—all with the speed and cost efficiency of Flash.
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash)
 
-{% callout type="info" %}
-  Use your coding agent to migrate to Gemini 3.8 Flash:
+> **Info:**
+> 
+> Use your coding agent to migrate to Gemini 3.8 Flash:
+> 
+> ```prompt
+> Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+> ```
 
-  ```prompt
-  Migrate this project to gemini-3.8-flash using https://aistudio.google.com/docs/models/gemini-3.8-flash.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
-  ```
-
-{% /callout %}
-
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the
 [What's new in Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 page for full coverage of features and capabilities.
 
-## gemini-3.8-flash  {% id="gemini-38-flash" %}
+## gemini-3.8-flash {#gemini-38-flash}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.8-flash`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.8-flash`
 
-  *     **Inputs** Text, Image, Video, Audio, and PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, Image, Video, Audio, and PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 1,048,576
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 65,536
+</td>
+<td>
 
+**Input token limit**
+1,048,576
 
-  ---
+**Output token limit**
+65,536
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Computer use**](/docs/computer-use)
 
-  {% section %}
-  [**Computer use**](/docs/computer-use)
+supported
 
-  {% badge type="supported" /%}
+[**Context caching**](/docs/caching)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+[**File search**](/docs/file-search)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Function calling**](/docs/function-calling)
 
-  {% section %}
-  [**File search**](/docs/file-search)
+supported
 
-  {% badge type="supported" /%}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+not-supported
 
-  {% badge type="supported" /%}
+[**Live API**](/docs/live-api)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+[**Structured outputs**](/docs/structured-output)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Thinking**](/docs/thinking)
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+Supported (low, medium, high)
 
-  {% badge type="not-supported" /%}
+Note: `minimal` is not supported and returns an error.
 
-  {% /section %}
+[**Tool retrieval**](/docs/tool-retrieval)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+Supported (Preview)
 
-  {% badge type="not-supported" /%}
+[**URL context**](/docs/url-context)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Batch API**](/docs/batch-api)
 
-  {% badge label=Supported (low, medium, high) type="supported" /%}
+supported
 
-  Note: `minimal` is not supported and returns an error.
+[**Flex inference**](/docs/flex-inference)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Tool retrieval**](/docs/tool-retrieval)
+[**Priority inference**](/docs/priority-inference)
 
-  {% badge label=Supported (Preview) type="supported" /%}
+supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+Versions
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    {% /section %}
+*   Stable: `gemini-3.8-flash`
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Latest update
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+<td>
 
-    {% /section %}
+September 2026
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Model card
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+[Model card](https://deepmind.google/models/model-cards/gemini-3-8-flash/)
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Pricing
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+See [Pricing](/docs/models/gemini-3.8-flash#pricing) below.
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-    {% /section %}
+## Pricing {#pricing}
 
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Feature
 
-    {% /section %}
+</th>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Free Tier
 
-    *   Stable: `gemini-3.8-flash`
+</th>
+<th>
 
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Input price
 
-    {% /section %}
+</th>
+<th>
 
-  * September 2026
+Free of charge
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+$0.75 through December 31, 2026.   
+$1.50 starting January 1, 2027.
 
-    {% /section %}
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-8-flash/)
+Output price (including thinking tokens)
 
-  ---
+</td>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Free of charge
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-3.8-flash#pricing) below.
-{% /table %}
+$3.75 through December 31, 2026.   
+$7.50 starting January 1, 2027.
 
-## Pricing  {% id="pricing" %}
+</td>
+</tr>
+<tr>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $0.75 through December 31, 2026.   
-  $1.50 starting January 1, 2027.
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $3.75 through December 31, 2026.   
-  $7.50 starting January 1, 2027.
+$0.075 through December 31, 2026.   
+$0.15 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Free of charge
-  * $0.075 through December 31, 2026.   
-  $0.15 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Grounding with Google Search
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Grounding with Google Maps
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.375 through December 31, 2026.   
-  $0.75 starting January 1, 2027.
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.875 through December 31, 2026.   
-  $3.75 starting January 1, 2027.
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.0375 through December 31, 2026.   
-  $0.075 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[No](/docs/terms)
 
-  {% /tab %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Not available
-  * $0.375 through December 31, 2026.   
-  $0.75 starting January 1, 2027.
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $1.875 through December 31, 2026.   
-  $3.75 starting January 1, 2027.
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.0375 through December 31, 2026.   
-  $0.075 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Input price
 
-  {% /tab %}
+</th>
+<th>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</th>
+<th>
 
-  * Input price
-  * Free of charge
-  * $1.35 through December 31, 2026.   
-  $2.70 starting January 1, 2027.
+$0.375 through December 31, 2026.   
+$0.75 starting January 1, 2027.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $6.75 through December 31, 2026.   
-  $13.50 starting January 1, 2027.
+Output price (including thinking tokens)
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Free of charge
-  * $0.135 through December 31, 2026.   
-  $0.27 starting January 1, 2027.   
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search{% sup %}*{% /sup %}
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+$1.875 through December 31, 2026.   
+$3.75 starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * Not available{% sup %}**{% /sup %}
-  * 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
-  search queries.
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Not available
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+$0.0375 through December 31, 2026.   
+$0.075 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
 
-{% sup %}*{% /sup %} A customer-submitted request to Gemini may result in one or
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.375 through December 31, 2026.   
+$0.75 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$1.875 through December 31, 2026.   
+$3.75 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.0375 through December 31, 2026.   
+$0.075 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$1.35 through December 31, 2026.   
+$2.70 starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$6.75 through December 31, 2026.   
+$13.50 starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.135 through December 31, 2026.   
+$0.27 starting January 1, 2027.   
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.   
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search*
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available**
+
+</td>
+<td>
+
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
 
-{% sup %}**{% /sup %} Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
 

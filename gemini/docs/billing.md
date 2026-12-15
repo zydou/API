@@ -10,7 +10,7 @@ This guide provides an overview of different Gemini API billing options,
 explains how to enable billing and monitor usage, and provides answers to
 frequently asked questions (FAQs) about billing.
 
-## About billing and tiers  {% id="about-billing" %}
+## About billing and tiers {#about-billing}
 
 Billing for the Gemini API is based on your payment history.
 
@@ -26,13 +26,13 @@ New accounts begin on the Free Tier, which allows access to
 up to the models' free tier [rate limits](https://aistudio.google.com/rate-limit).
 
 To publish your apps directly from Build mode, eligible accounts can use
-the **Google Cloud Starter Tier**. This tier lets you publish up to 2 full-stack
-apps without setting up a Google Cloud project or billing account.
+the **Google Cloud Starter Tier**. This tier lets you publish up to 10
+full-stack apps without setting up a Google Cloud project or billing account.
 See [Publish your app in Google AI Studio](/docs/aistudio-deploying#starter-tier-eligibility) for
 eligibility details and refer to the [Google Cloud Starter Tier documentation](https://docs.cloud.google.com/docs/starter-tier) for more information.
 
 To access higher rate limits, use advanced models, and ensure your prompts and
-responses are **not** used to improve Google products{% sup %}*{% /sup %},
+responses are **not** used to improve Google products*,
 you can
 [link a billing account](/docs/billing#setup-billing) and [Prepay](/docs/billing#prepay) to move to the
 Paid Tiers.
@@ -47,11 +47,11 @@ payment. To request an unlimited or custom tier with higher limits,
 Tiers, rate limits, and billing account caps are all determined at the [billing
 account](/docs/billing#cloud-billing) level.
 
-{% sup %}*{% /sup %} *Enterprise-grade data privacy: For more information on
+* *Enterprise-grade data privacy: For more information on
 data use
 for paid services, see the [Terms of Service](/docs/terms#data-use-paid).*
 
-## Set up billing to access the Paid Tier  {% id="setup-billing" %}
+## Set up billing to access the Paid Tier {#setup-billing}
 
 You can create a project and set up billing, or import an existing project, to
 upgrade to the Paid Tier in [Google AI Studio](https://aistudio.google.com/projects).
@@ -101,7 +101,7 @@ currencies) of credits to your account.
 6. After prepaying or selecting Postpay, your account setup is complete.
 
 
-### Upgrade to the next paid tier  {% id="request-an-upgrade" %}
+### Upgrade to the next paid tier {#request-an-upgrade}
 
 If you're already on a paid tier and meet the [criteria](/docs/billing#about-billing)
 for the next tier, your account upgrades automatically (subject to
@@ -111,7 +111,7 @@ credit purchases reach $100 or $1,000 and the payment clears, even before you
 spend the credits. To request an unlimited or custom tier with higher limits,
 [submit a request](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform).
 
-## Verify billing status  {% id="verify-billing" %}
+## Verify billing status {#verify-billing}
 
 After you have [linked a billing account](/docs/billing#setup-billing) to your project, you
 can monitor its status on the
@@ -137,13 +137,13 @@ billing status actions you may need to take for a project display in the
 
 Click any of the messages to proceed with the necessary actions.
 
-## Monitor usage  {% id="monitor-usage" %}
+## Monitor usage {#monitor-usage}
 
 You can monitor your usage of the Gemini API in
 [Google AI Studio](https://aistudio.google.com/usage) in **Dashboard** >
 **Usage**.
 
-## Billing plans  {% id="billing-plans" %}
+## Billing plans {#billing-plans}
 
 Billing plans for the Gemini API and AI Studio fall into two categories that
 determine when you pay for usage: Prepay and Postpay. You can check your
@@ -166,7 +166,7 @@ Important: Prepay and Postpay billing plans start taking effect
    promotional credits will be consumed first before your prepaid funds.
 
 
-### Prepay  {% id="prepay" %}
+### Prepay {#prepay}
 
 In the Prepay billing plan, you purchase credits towards your prepay balance in
 advance of your Gemini API usage, and your API usage costs are deducted from
@@ -183,13 +183,10 @@ Required](/docs/api-errors) error until you add credits.
 Prepay credits apply only to Gemini API usage costs; you can't use
 them to pay for other Google Cloud services.
 
-{% callout type="note" %}
-  Note: Prepay billing is subject to overages during the approximately 10 minute
-  billing pipeline latency. Long-running tasks like
-  [batch mode](/docs/batch-api) and agents may continue to consume
-  credits beyond your balance before the system can process and halt usage.
-
-{% /callout %}
+> Note: Prepay billing is subject to overages during the approximately 10 minute
+> billing pipeline latency. Long-running tasks like
+> [batch mode](/docs/batch-api) and agents may continue to consume
+> credits beyond your balance before the system can process and halt usage.
 
 New users default to the Prepay billing plan. Projects that pre-date the
 introduction of Prepay and Postpay billing plans may need to [update their
@@ -199,7 +196,7 @@ API.
 *Note that Prepay is not available for [Invoiced (or Offline)](https://docs.cloud.google.com/billing/docs/concepts#billing_account_types)
 accounts.*
 
-#### Add Prepay to an existing Postpay account  {% id="adding-prepay-to-postpay" %}
+#### Add Prepay to an existing Postpay account {#adding-prepay-to-postpay}
 
 If your existing Cloud Billing account uses a **Postpay** plan, you can add **Prepay**
 capabilities to purchase credits in advance. These prepay credits let you use
@@ -223,7 +220,7 @@ original payment method used for the prepayment. However, if you close your
 Cloud Billing account for any other reason, any remaining prepay
 credits are forfeited and aren't refunded.
 
-#### Buy credits  {% id="buy-credits" %}
+#### Buy credits {#buy-credits}
 
 You can manually purchase credits in advance of your Gemini API usage to load
 them into your Prepay account credit balance.
@@ -232,16 +229,13 @@ To purchase credits, go to the [AI Studio Billing](https://aistudio.google.com/b
 The minimum purchase is $5. The maximum amount of credits you can prepay for is
 $5,000.
 
-{% callout type="note" %}
-  Note: Prepay users must [purchase Prepaid credits](/docs/billing#buy-credits) before they can
-  use any Google Cloud credits that are eligible for the Gemini API. Once you have
-  an active Prepay credit balance, eligible Google Cloud credits are consumed
-  before your Prepay credit balance. When your Prepay credit balance on the
-  billing account hits $0, Google Cloud credits will no longer be consumed.
+> Note: Prepay users must [purchase Prepaid credits](/docs/billing#buy-credits) before they can
+> use any Google Cloud credits that are eligible for the Gemini API. Once you have
+> an active Prepay credit balance, eligible Google Cloud credits are consumed
+> before your Prepay credit balance. When your Prepay credit balance on the
+> billing account hits $0, Google Cloud credits will no longer be consumed.
 
-{% /callout %}
-
-#### Auto reload  {% id="auto-reload" %}
+#### Auto reload {#auto-reload}
 
 Auto-reload is an optional feature that automatically tops up your Prepay credit
 balance when it's running low. This is useful to prevent service interruptions.
@@ -252,7 +246,7 @@ page. Click **Setup auto-reload** or
 **Manage auto-reload** to set your payment method, reload amount, and the
 minimum balance that triggers a reload payment.
 
-#### Monthly auto-charge limit  {% id="monthly-auto-charge-limit" %}
+#### Monthly auto-charge limit {#monthly-auto-charge-limit}
 
 The monthly auto-charge limit is available to Prepay users
 and helps prevent unexpected costs from frequent automatic credit reloads.
@@ -269,7 +263,7 @@ To set the monthly auto-charge limit when auto-reload is enabled:
 3. Expand the **Monthly Limit** section and enter the maximum monthly limit for auto-reloads.
 4. Click **Save**.
 
-### Postpay  {% id="postpay" %}
+### Postpay {#postpay}
 
 In the Postpay billing plan, your Cloud Billing account accrues costs and you
 are automatically charged at the end of the month, or when your costs reach an
@@ -292,7 +286,7 @@ billing for projects](https://docs.cloud.google.com/billing/docs/how-to/modify-p
 
 You can learn more about the Postpay charging cycle in the [Cloud Billing guide](https://docs.cloud.google.com/billing/docs/how-to/billing-cycle).
 
-### Migrate to prepay  {% id="migrate-to-prepay" %}
+### Migrate to prepay {#migrate-to-prepay}
 
 Google AI Studio is transitioning developer accounts from Postpay to Prepay billing for Gemini API usage. This change applies only to the Gemini API; other Google Cloud services linked to your billing account remain on Postpay.
 
@@ -309,7 +303,7 @@ To switch an existing Postpay account to Prepay:
 
 To prevent service interruptions after switching, configure [auto-reload](/docs/billing#auto-reload) to top up your credit balance when it runs low.
 
-## Spend caps  {% id="spend-caps" %}
+## Spend caps {#spend-caps}
 
 The Gemini API supports monthly spend caps at both the billing account tier and
 project levels. These controls are designed to protect your account from
@@ -318,7 +312,7 @@ unexpected overages, and the ecosystem to ensure service availability.
 *Note that spend caps are not available for [Invoiced (or Offline)](https://docs.cloud.google.com/billing/docs/concepts#billing_account_types)
 accounts.*
 
-### Project spend caps  {% id="project-spend-caps" %}
+### Project spend caps {#project-spend-caps}
 
 Experimental: The feature is experimental and limited in scope. You are subject
 to overages for around a 10 minute latency period.
@@ -345,7 +339,7 @@ Billing data processing times can be delayed in AI Studio, up to around 10
 minutes. You may experience overages beyond your project cap if billing data
 hasn't processed before more charges are accrued.
 
-### Billing account tier spend caps  {% id="tier-spend-caps" %}
+### Billing account tier spend caps {#tier-spend-caps}
 
 Each [tier](/docs/billing#about-billing) has a maximum monthly spend limit:
 
@@ -364,7 +358,7 @@ total reaches the tier limit, service is paused for all projects linked to that
 billing account until the start of the next billing cycle (the 1st of each
 month).
 
-#### Evaluate your billing account spend  {% id="evaluate-spend" %}
+#### Evaluate your billing account spend {#evaluate-spend}
 
 To evaluate your historical monthly spending to determine if the new [Billing
 Account tier spend caps](/docs/billing#tier-spend-caps) will impact your ongoing projects,
@@ -386,7 +380,7 @@ follow these steps:
    evaluate your historical spend in a period.
 
 
-## Processing times  {% id="processing-times" %}
+## Processing times {#processing-times}
 
 Billing signals and updates don't always happen in real time.
 
@@ -414,7 +408,7 @@ Read the Cloud Billing guides on [charging cycle](https://docs.cloud.google.com/
 and [transaction](https://docs.cloud.google.com/billing/docs/how-to/view-history#missing-transactions)
 latencies to learn more about potential billing delays.
 
-## Refunds  {% id="refunds" %}
+## Refunds {#refunds}
 
 Refunds aren't allowed for **Prepay** billing accounts, except when switching
 account types.
@@ -433,25 +427,22 @@ and can't be retrieved.
 
 **Postpay** accounts follow the [Google Cloud refund policy](https://docs.cloud.google.com/billing/docs/how-to/resolve-issues#request_a_refund).
 
-## Cloud Billing accounts  {% id="cloud-billing" %}
+## Cloud Billing accounts {#cloud-billing}
 
 The Gemini API uses [Cloud Billing accounts](https://cloud.google.com/billing/docs/concepts) for billing services, which you
 can [set up directly in AI Studio](/docs/billing#setup-billing).
 You can use AI Studio to track spending, understand costs, and make payments.
 
-{% callout type="note" %}
-  Note: New users might be granted a [$300 Welcome credit](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#welcome-credits)
-  in their new Google Cloud Billing accounts. If you opened your account
-  **after March 2, 2026**, you can't use these credits to pay for Gemini API and
-  AI Studio usage, but you can use them on [other Google Cloud products](https://docs.cloud.google.com/free/docs/free-cloud-features) in the
-  [Google Cloud console](https://console.cloud.google.com/).
-
-{% /callout %}
+> Note: New users might be granted a [$300 Welcome credit](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#welcome-credits)
+> in their new Google Cloud Billing accounts. If you opened your account
+> **after March 2, 2026**, you can't use these credits to pay for Gemini API and
+> AI Studio usage, but you can use them on [other Google Cloud products](https://docs.cloud.google.com/free/docs/free-cloud-features) in the
+> [Google Cloud console](https://console.cloud.google.com/).
 
 Tiers, rate limits, and billing account caps are all determined at the billing
 account level.
 
-### Projects and API keys  {% id="projects-api-keys" %}
+### Projects and API keys {#projects-api-keys}
 
 All [projects](/docs/api-key#google-cloud-projects) linked to a Cloud
 Billing account inherit the billing account's usage tier and associated rate
@@ -476,11 +467,11 @@ billing status of the project. The cumulative usage from all keys within a
 project counts toward that project's spend cap and the billing account's total
 spend.
 
-## Frequently asked questions  {% id="faq" %}
+## Frequently asked questions {#faq}
 
 The following sections provide answers to frequently asked questions.
 
-### What am I billed for?  {% class="hide-from-toc" id="what-am-i-billed-for" %}
+### What am I billed for? {#what-am-i-billed-for .hide-from-toc}
 
 Gemini API pricing is based on the following:
 
@@ -491,12 +482,12 @@ Gemini API pricing is based on the following:
 
 For pricing information, see the [Pricing page](/docs/pricing).
 
-### Where can I view my quota?  {% class="hide-from-toc" id="where-can-i-view-my-quota" %}
+### Where can I view my quota? {#where-can-i-view-my-quota .hide-from-toc}
 
 You can view your quota and system limits in
 [AI Studio](https://aistudio.google.com/usage).
 
-### How do I move to a higher rate limit tier, or request more quota?  {% class="hide-from-toc" id="how-do-i-request-more-quota" %}
+### How do I move to a higher rate limit tier, or request more quota? {#how-do-i-request-more-quota .hide-from-toc}
 
 You will automatically be granted more quota when your account reaches the next
 [tier requirements](/docs/rate-limits#usage-tiers). Prepay accounts upgrade to
@@ -505,11 +496,11 @@ purchases reach $100 or $1,000 and the payment clears, before you spend the
 credits. For an unlimited tier or custom higher limits,
 [submit a request](https://docs.google.com/forms/d/e/1FAIpQLSdiP6BWJyNNN65lnwnlOr-5Kv0MOFp0jLQyqi_ixVCfddqWBw/viewform).
 
-### Can I use the Gemini API for free in EEA (including EU), the UK, and CH?  {% class="hide-from-toc" id="is-Gemini-free-in-EEA-UK-CH" %}
+### Can I use the Gemini API for free in EEA (including EU), the UK, and CH? {#is-Gemini-free-in-EEA-UK-CH .hide-from-toc}
 
 Yes, we make the free tier and paid tier available in [many regions](/docs/available-regions).
 
-### If I set up billing with the Gemini API, will I be charged for my Google AI Studio usage?  {% class="hide-from-toc" id="is-AI-Studio-free" %}
+### If I set up billing with the Gemini API, will I be charged for my Google AI Studio usage? {#is-AI-Studio-free .hide-from-toc}
 
 AI Studio usage remains free of charge unless users link a paid API key for
 access to paid features.
@@ -518,7 +509,7 @@ charged for AI Studio usage for that key. You can switch between Paid Tier
 projects and Free Tier projects as needed by using the respective API keys
 linked to each type.
 
-### If I'm on the Free Tier, how do I upgrade to higher tiers?  {% class="hide-from-toc" id="how-do-i-upgrade" %}
+### If I'm on the Free Tier, how do I upgrade to higher tiers? {#how-do-i-upgrade .hide-from-toc}
 
 To access higher tiers, you must set up billing on your project. Click [**Set up
 billing**](/docs/billing#setup-billing) in Google AI Studio. This will walk you through
@@ -527,7 +518,7 @@ prepaid billing model, the **Set up billing** process will guide you through the
 process to create your Prepay account that is linked to your Cloud Billing
 account.
 
-### Can I use 1M tokens in the free tier?  {% class="hide-from-toc" id="can-i-use-1m-tokens-for-free" %}
+### Can I use 1M tokens in the free tier? {#can-i-use-1m-tokens-for-free .hide-from-toc}
 
 The free tier for Gemini API differs based on the model selected. For now, you
 can try the 1M token context window in the following ways:
@@ -536,18 +527,18 @@ can try the 1M token context window in the following ways:
 - With free-of-charge plans for select models
 - With postpaid plans
 
-### Can I revert back to Free Tier after I've upgraded to higher (paid) tiers?  {% class="hide-from-toc" id="revert-to-free" %}
+### Can I revert back to Free Tier after I've upgraded to higher (paid) tiers? {#revert-to-free .hide-from-toc}
 
 To downgrade to the Free Tier, you can [disable billing](https://docs.cloud.google.com/billing/docs/how-to/modify-project#disable_billing_for_a_project)
 on each of your projects that you want to downgrade. Some projects may need
 [project verification](/docs/verification) before they can use the Free Tier.
 
-### How can I calculate the number of tokens I'm using?  {% class="hide-from-toc" id="count-tokens" %}
+### How can I calculate the number of tokens I'm using? {#count-tokens .hide-from-toc}
 
 Use the [`countTokens`](/api-reference/tokens/count-tokens)
 method to count the number of tokens. Refer to the [Tokens guide](/docs/tokens) to learn more about tokens.
 
-### If I sign up for my first Cloud Billing account through AI Studio, will I still get a Google Cloud Free Trial?  {% class="hide-from-toc" id="free-trial-through-ais" %}
+### If I sign up for my first Cloud Billing account through AI Studio, will I still get a Google Cloud Free Trial? {#free-trial-through-ais .hide-from-toc}
 
 When you sign up for your first ever Cloud Billing account, your [Google Cloud
 Free Trial](https://docs.cloud.google.com/free/docs/free-cloud-features#free-trial) starts
@@ -557,7 +548,7 @@ Welcome credit to pay for other eligible services within Google Cloud (note that
 once those credits are consumed or expire (within 90 days), any additional usage
 costs are automatically billed to your established form of payment).
 
-### Can I use my Google Cloud Welcome credit with the Gemini API?  {% class="hide-from-toc" id="cloud-credits" %}
+### Can I use my Google Cloud Welcome credit with the Gemini API? {#cloud-credits .hide-from-toc}
 
 No, the Google Cloud [Welcome credit](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#welcome-credits)
 or free trial credit can't be used towards the Gemini API or AI Studio.
@@ -566,13 +557,13 @@ If you were granted a Google Cloud welcome credit before they became
 ineligible, you are allowed to spend your remaining credits on the Gemini API
 and AI Studio up until the credits expire (after 90 days).
 
-### Does the Google Cloud Free Trial apply to Gemini API usage?  {% class="hide-from-toc" id="cloud-free-trial" %}
+### Does the Google Cloud Free Trial apply to Gemini API usage? {#cloud-free-trial .hide-from-toc}
 
 No, starting March 2026, Gemini API usage costs are specifically excluded from
 the [$300 Google Cloud Free Trial](https://docs.cloud.google.com/free/docs/free-cloud-features#free-trial)
 program.
 
-### How do Google Cloud credits work with Prepay?  {% class="hide-from-toc" id="cloud-credits-prepay" %}
+### How do Google Cloud credits work with Prepay? {#cloud-credits-prepay .hide-from-toc}
 
 Prepay users must first [purchase Prepaid credits](/docs/billing#buy-credits) before any
 eligible Google Cloud credits can be applied to Gemini API usage. Once you have
@@ -585,12 +576,12 @@ Not all Google Cloud credits, such as the
 [Google Cloud Welcome credit](/docs/billing#cloud-credits), can be used towards Gemini API
 and AI Studio.
 
-### How is billing handled?  {% class="hide-from-toc" id="how-is-billing-handled" %}
+### How is billing handled? {#how-is-billing-handled .hide-from-toc}
 
 Billing for the Gemini API is handled by the [Cloud billing](https://cloud.google.com/billing/docs/concepts) system. Learn about the
 in-product Cloud Billing setup in the [Cloud Billing documentation](https://docs.cloud.google.com/billing/docs/in-product-billing-setup).
 
-### Am I charged for failed, blocked, or canceled requests?  {% class="hide-from-toc" id="am-i-charged-for-failed-requests" %}
+### Am I charged for failed, blocked, or canceled requests? {#am-i-charged-for-failed-requests .hide-from-toc}
 
 Charges depend on how the request ends.
 
@@ -608,17 +599,14 @@ Any `finishReason` other than `STOP`, `MAX_TOKENS`, `CONTINUATION`, or `SAFETY` 
 
 On a stopped stream, you pay for `candidatesTokenCount` and `thoughtsTokenCount` from chunks delivered before the cutoff. You don't pay for tokens in the final stopped chunk. When you pay for input tokens, `cachedContentTokenCount` keeps the cached input rate.
 
-{% callout type="note" %}
-  Note: On HTTP 200 responses with unbilled input, the API can still populate `usageMetadata`, including `promptTokenCount`. The response does not include a field showing that input tokens had no charge.
+> Note: On HTTP 200 responses with unbilled input, the API can still populate `usageMetadata`, including `promptTokenCount`. The response does not include a field showing that input tokens had no charge.
 
-{% /callout %}
-
-### Is `GetTokens` billed?  {% class="hide-from-toc" id="is-gettokens-billed" %}
+### Is `GetTokens` billed? {#is-gettokens-billed .hide-from-toc}
 
 Requests to the `GetTokens` API are not billed, and they don't count against
 inference quota.
 
-### How is my Google AI Studio data handled if I have a paid API account?  {% class="hide-from-toc" id="paid-api-ai-studio" %}
+### How is my Google AI Studio data handled if I have a paid API account? {#paid-api-ai-studio .hide-from-toc}
 
 Refer to the [Terms of service](/docs/terms#paid-services) for details on
 how data is handled when Cloud billing is enabled (see "How Google Uses Your
@@ -628,7 +616,7 @@ has billing enabled, which you can validate on the
 [Gemini API key page](https://aistudio.google.com/api-keys) if you see any
 projects marked as "Paid" under "Plan".
 
-### What is Prepaid billing and who is required to use the prepaid billing model?  {% class="hide-from-toc" id="what-is-prepaid" %}
+### What is Prepaid billing and who is required to use the prepaid billing model? {#what-is-prepaid .hide-from-toc}
 
 Prepaid billing allows users of Gemini API in AI Studio to pre-purchase credits.
 Starting Mar 23, 2026, new users to AI Studio might be required to be on the
@@ -636,36 +624,36 @@ Prepaid billing plan. During the AI Studio [Set up Billing](/docs/billing#setup-
 process, the UI will guide you through the billing set up flow and will indicate
 if you are required to prepay.
 
-### How do I purchase Prepay credits, and is there a minimum amount or maximum?  {% class="hide-from-toc" id="purchase-prepay" %}
+### How do I purchase Prepay credits, and is there a minimum amount or maximum? {#purchase-prepay .hide-from-toc}
 
 You can [purchase credits](/docs/billing#buy-credits) on the AI Studio Billing page. During
 the purchase process, the UI will provide the minimum pre-purchase amount that
 is required for your region and tier level, as well as a maximum amount that can
 be in your account at one time.
 
-### Can I configure my Prepay account to automatically purchase more credits as needed?  {% class="hide-from-toc" id="configure-auto-purchase" %}
+### Can I configure my Prepay account to automatically purchase more credits as needed? {#configure-auto-purchase .hide-from-toc}
 
 Yes, we recommend that you configure [auto-reload](/docs/billing#auto-reload) in the AI
 Studio Billing settings. You specify a "trigger" credit balance (e.g., "when my
 balance falls below $30") and a "reload value" (e.g., "add $100").
 
-### Can I limit the amount of automatic reload charges?  {% class="hide-from-toc" id="limit-auto-reload-charges" %}
+### Can I limit the amount of automatic reload charges? {#limit-auto-reload-charges .hide-from-toc}
 
 Yes, Prepay users can set a [Monthly Auto-Charge Limit](/docs/billing#monthly-auto-charge-limit)
 within the **Auto-Reload** widget. When the total amount of automatic reloads in
 a billing cycle reaches this limit, the system disables auto-reload until the
 next month. Manual credit purchases do not count toward this limit.
 
-### Can I get a refund for my unused credits?  {% class="hide-from-toc" id="refund-unused-credits" %}
+### Can I get a refund for my unused credits? {#refund-unused-credits .hide-from-toc}
 
 All Prepaid API credits expire after 1 year and cannot be refunded. Read the
 [refund policy for Prepay accounts](/docs/billing#refunds).
 
-### Do my prepaid credits expire?  {% class="hide-from-toc" id="prepay-credits-expire" %}
+### Do my prepaid credits expire? {#prepay-credits-expire .hide-from-toc}
 
 Yes, credits expire 12 months after their purchase date.
 
-### What happens when my prepaid credit balance hits $0?  {% class="hide-from-toc" id="zero-balance" %}
+### What happens when my prepaid credit balance hits $0? {#zero-balance .hide-from-toc}
 
 All Gemini API services in all projects paid for by that Cloud Billing Prepay
 account will stop immediately to prevent incurring more charges. Your projects
@@ -678,14 +666,14 @@ able to use the Gemini API. Note that there might be a [delay](/docs/billing#pro
 Optionally, to downgrade to the Free Tier, you can [disable billing](https://docs.cloud.google.com/billing/docs/how-to/modify-project#disable_billing_for_a_project)
 on the projects you want to downgrade.
 
-### Why did my usage stop even though my Prepay credit balance is greater than $0?  {% class="hide-from-toc" id="usage-stop" %}
+### Why did my usage stop even though my Prepay credit balance is greater than $0? {#usage-stop .hide-from-toc}
 
 You may have hit the [usage limit](/docs/billing#tier-spend-caps) for your current tier.
 Usage limits will increase automatically as you progress to higher tiers. Your
 Gemini API AI Studio usage can also be impacted due to [the status of your
 Cloud Billing account](/docs/billing#missed-payment).
 
-### Why is my Prepay account credit balance negative?  {% class="hide-from-toc" id="negative-balance" %}
+### Why is my Prepay account credit balance negative? {#negative-balance .hide-from-toc}
 
 Due to the complexity of our billing and processing systems, there might be
 [delays](/docs/billing#processing-times) in our ability to cut off usage after you consume
@@ -697,34 +685,34 @@ To avoid a pause in your Gemini API service, we recommend setting up
 [auto-reload](/docs/billing#auto-reload) to automatically purchase more credits when your
 credit balance falls below a value you specify.
 
-### Can I use my Prepay credits for other Google Cloud services, like Gemini Enterprise Agent Platform?  {% class="hide-from-toc" id="other-prepay" %}
+### Can I use my Prepay credits for other Google Cloud services, like Gemini Enterprise Agent Platform? {#other-prepay .hide-from-toc}
 
 No, Prepay credits are strictly locked to Gemini API usage. Any other Google
 Cloud services you use (Compute, Storage, Gemini Enterprise Agent Platform) are
 billed using the standard
 [Cloud charging cycle](https://docs.cloud.google.com/billing/docs/how-to/billing-cycle).
 
-### Can I switch from Prepay to Postpay billing?  {% class="hide-from-toc" id="switch-to-postpaid" %}
+### Can I switch from Prepay to Postpay billing? {#switch-to-postpaid .hide-from-toc}
 
 No, switching from a Prepay billing plan to a Postpay billing plan is not supported.
 
-### Can I switch from Postpay to Prepay billing?  {% class="hide-from-toc" id="switch-to-prepay" %}
+### Can I switch from Postpay to Prepay billing? {#switch-to-prepay .hide-from-toc}
 
 Yes, you can transition an existing Postpay account on the [AI Studio Billing](https://aistudio.google.com/billing) page. See [Migrate to prepay](/docs/billing#migrate-to-prepay) for instructions.
 
-### What happens to my Prepaid credits if I switch to Postpay?  {% class="hide-from-toc" id="credits-in-postpaid" %}
+### What happens to my Prepaid credits if I switch to Postpay? {#credits-in-postpaid .hide-from-toc}
 
 When you upgrade to [Postpay](/docs/billing#postpay), Cloud Billing closes your Prepay
 payments account, turns off [auto-reload](/docs/billing#auto-reload), and automatically
 refunds any unused Prepay credits to you (subject to standard refund processing
 time).
 
-### Where can I see my current Prepay credit balance and transaction history?  {% class="hide-from-toc" id="balance-history" %}
+### Where can I see my current Prepay credit balance and transaction history? {#balance-history .hide-from-toc}
 
 All balance management and transaction history for the Gemini API must be
 done directly within the Google AI Studio Billing tab.
 
-### Why am I seeing "The billing account type is inactive or unsupported"?  {% class="hide-from-toc" id="eligible-accounts" %}
+### Why am I seeing "The billing account type is inactive or unsupported"? {#eligible-accounts .hide-from-toc}
 
 Payments interactions on the [AI Studio Billing page](https://aistudio.google.com/billing) may be blocked and replaced with the
 message "The billing account type is inactive or unsupported" if your
@@ -737,7 +725,7 @@ which case you can [activate billing](/docs/billing#setup-billing) in AI Studio 
 eligible. One inactive state could be *Closed*, in which case you can [reopen
 the account](https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account).
 
-### Will my Gemini API usage costs show up in the Google Cloud console?  {% class="hide-from-toc" id="cloud-console" %}
+### Will my Gemini API usage costs show up in the Google Cloud console? {#cloud-console .hide-from-toc}
 
 Yes, Gemini API costs, alongside costs associated with any other Google Cloud
 services that are paid for by your Cloud Billing account, are viewable on the
@@ -745,7 +733,7 @@ services that are paid for by your Cloud Billing account, are viewable on the
 in the [Cloud Billing console](https://console.cloud.google.com/billing). Note
 that you can only manage your Prepay credit balance in AI Studio.
 
-### Why isn't my Gemini API Usage showing up in the Cloud Billing Console, when I can see it in AI Studio Billing, along with the consumption of my credits?  {% class="hide-from-toc" id="delayed-billing" %}
+### Why isn't my Gemini API Usage showing up in the Cloud Billing Console, when I can see it in AI Studio Billing, along with the consumption of my credits? {#delayed-billing .hide-from-toc}
 
 Google Cloud and AI Studio report usage data to Cloud Billing at varying
 intervals. Due to the complexity of our billing and processing systems, you
@@ -754,7 +742,7 @@ available to view in Cloud Billing. Typically, your cost details are available
 within a day, but can sometimes take more than 24 hours.
 Learn more about delayed billing in the [Cloud Billing documentation](https://docs.cloud.google.com/billing/docs/how-to/billing-cycle#delayed-billing).
 
-### If I use other Google Cloud services with costs that are subject to a Postpay charging cycle, what happens if I miss a payment?  {% class="hide-from-toc" id="missed-payment" %}
+### If I use other Google Cloud services with costs that are subject to a Postpay charging cycle, what happens if I miss a payment? {#missed-payment .hide-from-toc}
 
 Missing a payment for other Google Cloud services can suspend your Gemini API
 access in AI Studio, **regardless of how many Prepaid credits you have
@@ -772,7 +760,7 @@ To restore service, you must [resolve the Postpay account issue](https://docs.cl
 in the Google Cloud Billing console. Once you resolve the issue, you will regain
 access to your Prepaid Gemini API credits and services.
 
-### Why are my projects disrupted after I canceled a Prepay setup?  {% class="hide-from-toc" id="prepay-issue" %}
+### Why are my projects disrupted after I canceled a Prepay setup? {#prepay-issue .hide-from-toc}
 
 **Issue:** You started the flow to add Prepay capabilities to an existing
 Postpay billing account, but closed the window or canceled the process before
@@ -798,7 +786,7 @@ service to your linked projects, do one of the following:
   [contact Cloud Billing Support](https://cloud.google.com/support/billing) to
   manually reset your account state.
 
-### Where can I get help with billing?  {% class="hide-from-toc" id="get-help" %}
+### Where can I get help with billing? {#get-help .hide-from-toc}
 
 To get help with billing, see
 [Get Cloud billing support](https://cloud.google.com/support/billing).

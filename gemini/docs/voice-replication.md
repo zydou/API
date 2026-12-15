@@ -22,11 +22,11 @@ or upload reference and consent clips directly in the browser, preview the
 voice, and copy the resulting `voice_...` ID directly into your application
 code.
 
-{% button href="https://aistudio.google.com/generate-speech" variant="primary" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/generate-speech)
 
 ![](https://www.gstatic.com/cloud-cms/219b34efe3e2d64e85e0645722cd0ef0.svg)
 
-## Stateful versus stateless storage modes  {% id="storage-modes" %}
+## Stateful versus stateless storage modes {#storage-modes}
 
 Voice replication supports two storage modes when calling `voices.create`
 (`POST /v1beta/voices`), with stateful storage enabled by default:
@@ -65,7 +65,7 @@ Voice replication supports two storage modes when calling `voices.create`
     synthetic speech or audio containing existing SynthID or C2PA watermarks is
     rejected during verification.
 
-## Audio and consent requirements  {% id="audio-and-consent-requirements" %}
+## Audio and consent requirements {#audio-and-consent-requirements}
 
 Every `CreateVoice` replication request requires two real human audio recordings
 from the **same adult speaker** (24kHz mono 16-bit WAV recommended):
@@ -80,297 +80,279 @@ from the **same adult speaker** (24kHz mono 16-bit WAV recommended):
     > create a synthetic voice model."*
 
 
-## Create a replicated voice (stateful default)  {% id="create-a-replicated-voice" %}
+## Create a replicated voice (stateful default) {#create-a-replicated-voice}
 
 Use the Google GenAI SDK (`google-genai` 2.25.0+ / `@google/genai` 2.24.0+) or REST API
 with `store=True` to create and save a replicated voice profile in your project:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  with open("reference_speaker.wav", "rb") as f:
-      source_b64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  with open("speaker_consent.wav", "rb") as f:
-      consent_b64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  # Create a persistent replicated voice (store=True)
-  replicated_voice = client.voices.create(
-      store=True,
-      voice={
-          "model": "gemini-3.8-flash-tts",
-          "type": "replicated",
-          "display_name": "Custom Replicated Speaker",
-          "replicated": {
-              "source_audio": {
-                  "mime_type": "audio/wav",
-                  "data": source_b64,
-              },
-              "consent_audio": {
-                  "mime_type": "audio/wav",
-                  "data": consent_b64,
-              },
-          },
+Python
+
+```python
+import base64
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+with open("reference_speaker.wav", "rb") as f:
+    source_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+with open("speaker_consent.wav", "rb") as f:
+    consent_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+# Create a persistent replicated voice (store=True)
+replicated_voice = client.voices.create(
+    store=True,
+    voice={
+        "model": "gemini-3.8-flash-tts",
+        "type": "replicated",
+        "display_name": "Custom Replicated Speaker",
+        "replicated": {
+            "source_audio": {
+                "mime_type": "audio/wav",
+                "data": source_b64,
+            },
+            "consent_audio": {
+                "mime_type": "audio/wav",
+                "data": consent_b64,
+            },
+        },
+    },
+)
+
+print(f"Created voice ID: {replicated_voice.id}")
+```
+
+JavaScript
+
+```javascript
+import * as fs from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const sourceB64 = fs.readFileSync("reference_speaker.wav").toString("base64");
+const consentB64 = fs.readFileSync("speaker_consent.wav").toString("base64");
+
+// Create a persistent replicated voice (store: true)
+const replicatedVoice = await ai.voices.create({
+  store: true,
+  voice: {
+    model: "gemini-3.8-flash-tts",
+    type: "replicated",
+    display_name: "Custom Replicated Speaker",
+    replicated: {
+      source_audio: {
+        mime_type: "audio/wav",
+        data: sourceB64,
       },
-  )
-  
-  print(f"Created voice ID: {replicated_voice.id}")
-  ```
-
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  import * as fs from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const sourceB64 = fs.readFileSync("reference_speaker.wav").toString("base64");
-  const consentB64 = fs.readFileSync("speaker_consent.wav").toString("base64");
-  
-  // Create a persistent replicated voice (store: true)
-  const replicatedVoice = await ai.voices.create({
-    store: true,
-    voice: {
-      model: "gemini-3.8-flash-tts",
-      type: "replicated",
-      display_name: "Custom Replicated Speaker",
-      replicated: {
-        source_audio: {
-          mime_type: "audio/wav",
-          data: sourceB64,
-        },
-        consent_audio: {
-          mime_type: "audio/wav",
-          data: consentB64,
-        },
+      consent_audio: {
+        mime_type: "audio/wav",
+        data: consentB64,
       },
     },
-  });
-  
-  console.log(`Created voice ID: ${replicatedVoice.id}`);
-  ```
+  },
+});
 
-  {% /tab %}
+console.log(`Created voice ID: ${replicatedVoice.id}`);
+```
 
-  {% tab label="REST" %}
-  ```bash
-  SOURCE_B64=$(base64 -w 0 reference_speaker.wav)
-  CONSENT_B64=$(base64 -w 0 speaker_consent.wav)
-  
-  curl "https://generativelanguage.googleapis.com/v1beta/voices" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X POST \
-    -d "{
-      \"store\": true,
-      \"voice\": {
-        \"model\": \"gemini-3.8-flash-tts\",
-        \"type\": \"replicated\",
-        \"display_name\": \"Custom Replicated Speaker\",
-        \"replicated\": {
-          \"source_audio\": {
-            \"mime_type\": \"audio/wav\",
-            \"data\": \"$SOURCE_B64\"
-          },
-          \"consent_audio\": {
-            \"mime_type\": \"audio/wav\",
-            \"data\": \"$CONSENT_B64\"
-          }
+REST
+
+```bash
+SOURCE_B64=$(base64 -w 0 reference_speaker.wav)
+CONSENT_B64=$(base64 -w 0 speaker_consent.wav)
+
+curl "https://generativelanguage.googleapis.com/v1beta/voices" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d "{
+    \"store\": true,
+    \"voice\": {
+      \"model\": \"gemini-3.8-flash-tts\",
+      \"type\": \"replicated\",
+      \"display_name\": \"Custom Replicated Speaker\",
+      \"replicated\": {
+        \"source_audio\": {
+          \"mime_type\": \"audio/wav\",
+          \"data\": \"$SOURCE_B64\"
+        },
+        \"consent_audio\": {
+          \"mime_type\": \"audio/wav\",
+          \"data\": \"$CONSENT_B64\"
         }
       }
-    }"
-  ```
+    }
+  }"
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Synthesize speech with your replicated voice  {% id="synthesize-speech-with-your-replicated-voice" %}
+## Synthesize speech with your replicated voice {#synthesize-speech-with-your-replicated-voice}
 
 Pass the returned `id` (`voice_...`) in your synthesis request:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [{
-              "type": "text",
-              "text": (
-                  "Hello! This audio was synthesized using a replicated"
-                  " speaker voice."
-              ),
-              "annotations": [{
-                  "type": "speech_metadata",
-                  "style": "warm and conversational",
-              }],
-          }],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": [
-              {"voice": replicated_voice.id},
-          ]
-      },
-  )
-  
-  with open("replicated_speech.wav", "wb") as f:
-      f.write(base64.b64decode(interaction.output_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import * as fs from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash-tts",
-    input: [{
-      type: "user_input",
-      content: [{
-        type: "text",
-        text: "Hello! This audio was synthesized using a replicated speaker voice.",
-        annotations: [{
-          type: "speech_metadata",
-          style: "warm and conversational",
-        }],
-      }],
-    }],
-    response_format: { type: "audio" },
-    generation_config: {
-      speech_config: [
-        { voice: replicatedVoice.id },
-      ],
-    },
-  });
-  
-  if (interaction.output_audio?.data) {
-    fs.writeFileSync("replicated_speech.wav", Buffer.from(interaction.output_audio.data, "base64"));
-  }
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```bash
-  curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X POST \
-    -d '{
-      "model": "gemini-3.8-flash-tts",
-      "input": [{
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
         "type": "user_input",
         "content": [{
-          "type": "text",
-          "text": "Hello! This audio was synthesized using a replicated speaker voice.",
-          "annotations": [{
-            "type": "speech_metadata",
-            "style": "warm and conversational"
-          }]
-        }]
-      }],
-      "response_format": {"type": "audio"},
-      "generation_config": {
+            "type": "text",
+            "text": (
+                "Hello! This audio was synthesized using a replicated"
+                " speaker voice."
+            ),
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": "warm and conversational",
+            }],
+        }],
+    }],
+    response_format={"type": "audio"},
+    generation_config={
         "speech_config": [
-          {"voice": "voice_YOUR_REPLICATED_VOICE_ID"}
+            {"voice": replicated_voice.id},
         ]
-      }
-    }' | jq -r '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' | base64 --decode > out.wav
-  ```
+    },
+)
 
-  {% /tab %}
+with open("replicated_speech.wav", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
+```
 
-{% /tabs %}
+JavaScript
 
-## Manage stored replicated voices  {% id="manage-stored-replicated-voices" %}
+```javascript
+import * as fs from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const interaction = await ai.interactions.create({
+  model: "gemini-3.8-flash-tts",
+  input: [{
+    type: "user_input",
+    content: [{
+      type: "text",
+      text: "Hello! This audio was synthesized using a replicated speaker voice.",
+      annotations: [{
+        type: "speech_metadata",
+        style: "warm and conversational",
+      }],
+    }],
+  }],
+  response_format: { type: "audio" },
+  generation_config: {
+    speech_config: [
+      { voice: replicatedVoice.id },
+    ],
+  },
+});
+
+if (interaction.output_audio?.data) {
+  fs.writeFileSync("replicated_speech.wav", Buffer.from(interaction.output_audio.data, "base64"));
+}
+```
+
+REST
+
+```bash
+curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d '{
+    "model": "gemini-3.8-flash-tts",
+    "input": [{
+      "type": "user_input",
+      "content": [{
+        "type": "text",
+        "text": "Hello! This audio was synthesized using a replicated speaker voice.",
+        "annotations": [{
+          "type": "speech_metadata",
+          "style": "warm and conversational"
+        }]
+      }]
+    }],
+    "response_format": {"type": "audio"},
+    "generation_config": {
+      "speech_config": [
+        {"voice": "voice_YOUR_REPLICATED_VOICE_ID"}
+      ]
+    }
+  }' | jq -r '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' | base64 --decode > out.wav
+```
+
+## Manage stored replicated voices {#manage-stored-replicated-voices}
 
 When created with `store=True`, your replicated voices can be listed, filtered,
 inspected, and deleted through the Voices API (see
 [Extended Voice Library and filtering](/docs/speech-generation#voice-library)
 for all filter parameters):
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  # List stored replicated voices in your project
-  response = client.voices.list(type_=["replicated"])
-  for voice in response.voices or []:
-      print(voice.id, voice.display_name, voice.type)
-  
-  # Retrieve a specific voice by ID
-  voice_details = client.voices.get(id=replicated_voice.id)
-  
-  # Delete a stored replicated voice
-  client.voices.delete(id=replicated_voice.id)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  // List stored replicated voices in your project
-  const response = await ai.voices.list({ type: ["replicated"] });
-  for (const voice of response.voices ?? []) {
-    console.log(voice.id, voice.display_name, voice.type);
-  }
-  
-  // Retrieve a specific voice by ID
-  const voiceDetails = await ai.voices.get(replicatedVoice.id);
-  
-  // Delete a stored replicated voice
-  await ai.voices.delete(replicatedVoice.id);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+# List stored replicated voices in your project
+response = client.voices.list(type_=["replicated"])
+for voice in response.voices or []:
+    print(voice.id, voice.display_name, voice.type)
 
-  {% tab label="REST" %}
-  ```bash
-  # List stored replicated voices in your project
-  curl -G "https://generativelanguage.googleapis.com/v1beta/voices" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    --data-urlencode "type=replicated"
-  
-  # Retrieve a specific voice by ID
-  curl "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_REPLICATED_VOICE_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  
-  # Delete a stored replicated voice
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_REPLICATED_VOICE_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+# Retrieve a specific voice by ID
+voice_details = client.voices.get(id=replicated_voice.id)
 
-  {% /tab %}
+# Delete a stored replicated voice
+client.voices.delete(id=replicated_voice.id)
+```
 
-{% /tabs %}
+JavaScript
 
-## Option: Stateless client-managed voice keys (`store=False`)  {% id="stateless-client-managed-keys" %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+// List stored replicated voices in your project
+const response = await ai.voices.list({ type: ["replicated"] });
+for (const voice of response.voices ?? []) {
+  console.log(voice.id, voice.display_name, voice.type);
+}
+
+// Retrieve a specific voice by ID
+const voiceDetails = await ai.voices.get(replicatedVoice.id);
+
+// Delete a stored replicated voice
+await ai.voices.delete(replicatedVoice.id);
+```
+
+REST
+
+```bash
+# List stored replicated voices in your project
+curl -G "https://generativelanguage.googleapis.com/v1beta/voices" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  --data-urlencode "type=replicated"
+
+# Retrieve a specific voice by ID
+curl "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_REPLICATED_VOICE_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+
+# Delete a stored replicated voice
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/voices/voice_YOUR_REPLICATED_VOICE_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
+
+## Option: Stateless client-managed voice keys (`store=False`) {#stateless-client-managed-keys}
 
 If your application requires zero server-side persistence of voice profiles, set
 `store=False` when creating the replicated voice. The API returns an encrypted
@@ -387,133 +369,127 @@ directly anywhere a `voice` ID is accepted.
     record new audio. The service re-verifies the recordings and returns a new
     `voicekey_...` with a fresh 7-day `expire_time`.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  with open("reference_speaker.wav", "rb") as f:
-      source_b64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  with open("speaker_consent.wav", "rb") as f:
-      consent_b64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  # Create a stateless client-managed voice key (store=False)
-  replicated_voice = client.voices.create(
-      store=False,
-      voice={
-          "model": "gemini-3.8-flash-tts",
-          "type": "replicated",
-          "replicated": {
-              "source_audio": {"mime_type": "audio/wav", "data": source_b64},
-              "consent_audio": {"mime_type": "audio/wav", "data": consent_b64},
-          },
-      },
-  )
-  
-  # Pass replicated_voice.key ("voicekey_...") directly as the speaker voice
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [{
-              "type": "text",
-              "text": "Hello! This audio uses a stateless client-managed voice key.",
-              "annotations": [{
-                  "type": "speech_metadata",
-                  "style": "warm and conversational",
-              }],
-          }],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": [
-              {"voice": replicated_voice.key},
-          ]
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import * as fs from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const sourceB64 = fs.readFileSync("reference_speaker.wav").toString("base64");
-  const consentB64 = fs.readFileSync("speaker_consent.wav").toString("base64");
-  
-  // Create a stateless client-managed voice key (store: false)
-  const replicatedVoice = await ai.voices.create({
-    store: false,
-    voice: {
-      model: "gemini-3.8-flash-tts",
-      type: "replicated",
-      replicated: {
-        source_audio: { mime_type: "audio/wav", data: sourceB64 },
-        consent_audio: { mime_type: "audio/wav", data: consentB64 },
-      },
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+with open("reference_speaker.wav", "rb") as f:
+    source_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+with open("speaker_consent.wav", "rb") as f:
+    consent_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+# Create a stateless client-managed voice key (store=False)
+replicated_voice = client.voices.create(
+    store=False,
+    voice={
+        "model": "gemini-3.8-flash-tts",
+        "type": "replicated",
+        "replicated": {
+            "source_audio": {"mime_type": "audio/wav", "data": source_b64},
+            "consent_audio": {"mime_type": "audio/wav", "data": consent_b64},
+        },
     },
-  });
-  
-  // Pass replicatedVoice.key ("voicekey_...") directly as the speaker voice
-  const interaction = await ai.interactions.create({
-    model: "gemini-3.8-flash-tts",
-    input: [{
-      type: "user_input",
-      content: [{
-        type: "text",
-        text: "Hello! This audio uses a stateless client-managed voice key.",
-        annotations: [{
-          type: "speech_metadata",
-          style: "warm and conversational",
+)
+
+# Pass replicated_voice.key ("voicekey_...") directly as the speaker voice
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
+        "type": "user_input",
+        "content": [{
+            "type": "text",
+            "text": "Hello! This audio uses a stateless client-managed voice key.",
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": "warm and conversational",
+            }],
         }],
+    }],
+    response_format={"type": "audio"},
+    generation_config={
+        "speech_config": [
+            {"voice": replicated_voice.key},
+        ]
+    },
+)
+```
+
+JavaScript
+
+```javascript
+import * as fs from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const sourceB64 = fs.readFileSync("reference_speaker.wav").toString("base64");
+const consentB64 = fs.readFileSync("speaker_consent.wav").toString("base64");
+
+// Create a stateless client-managed voice key (store: false)
+const replicatedVoice = await ai.voices.create({
+  store: false,
+  voice: {
+    model: "gemini-3.8-flash-tts",
+    type: "replicated",
+    replicated: {
+      source_audio: { mime_type: "audio/wav", data: sourceB64 },
+      consent_audio: { mime_type: "audio/wav", data: consentB64 },
+    },
+  },
+});
+
+// Pass replicatedVoice.key ("voicekey_...") directly as the speaker voice
+const interaction = await ai.interactions.create({
+  model: "gemini-3.8-flash-tts",
+  input: [{
+    type: "user_input",
+    content: [{
+      type: "text",
+      text: "Hello! This audio uses a stateless client-managed voice key.",
+      annotations: [{
+        type: "speech_metadata",
+        style: "warm and conversational",
       }],
     }],
-    response_format: { type: "audio" },
-    generation_config: {
-      speech_config: [
-        { voice: replicatedVoice.key },
-      ],
-    },
-  });
-  ```
+  }],
+  response_format: { type: "audio" },
+  generation_config: {
+    speech_config: [
+      { voice: replicatedVoice.key },
+    ],
+  },
+});
+```
 
-  {% /tab %}
+REST
 
-  {% tab label="REST" %}
-  ```bash
-  SOURCE_B64=$(base64 -w 0 reference_speaker.wav)
-  CONSENT_B64=$(base64 -w 0 speaker_consent.wav)
-  
-  curl "https://generativelanguage.googleapis.com/v1beta/voices" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -X POST \
-    -d "{
-      \"store\": false,
-      \"voice\": {
-        \"model\": \"gemini-3.8-flash-tts\",
-        \"type\": \"replicated\",
-        \"replicated\": {
-          \"source_audio\": {\"mime_type\": \"audio/wav\", \"data\": \"$SOURCE_B64\"},
-          \"consent_audio\": {\"mime_type\": \"audio/wav\", \"data\": \"$CONSENT_B64\"}
-        }
+```bash
+SOURCE_B64=$(base64 -w 0 reference_speaker.wav)
+CONSENT_B64=$(base64 -w 0 speaker_consent.wav)
+
+curl "https://generativelanguage.googleapis.com/v1beta/voices" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d "{
+    \"store\": false,
+    \"voice\": {
+      \"model\": \"gemini-3.8-flash-tts\",
+      \"type\": \"replicated\",
+      \"replicated\": {
+        \"source_audio\": {\"mime_type\": \"audio/wav\", \"data\": \"$SOURCE_B64\"},
+        \"consent_audio\": {\"mime_type\": \"audio/wav\", \"data\": \"$CONSENT_B64\"}
       }
-    }"
-  ```
+    }
+  }"
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Supported consent phrases by language  {% id="consent-phrases-by-language" %}
+## Supported consent phrases by language {#consent-phrases-by-language}
 
 The consent audio must clearly recite the exact statement in one of the 30 supported language locales:
 
@@ -550,7 +526,7 @@ The consent audio must clearly recite the exact statement in one of the 30 suppo
 | **Turkish** | `tr-TR` | Bu sesin sahibi benim ve Google'ın bu sesi kullanarak sentetik bir ses modeli oluşturmasına izin veriyorum. |
 | **Vietnamese** | `vi-VN` | Tôi là chủ sở hữu giọng nói này và tôi đồng ý cho Google sử dụng giọng nói này để tạo mô hình giọng nói tổng hợp. |
 
-## Best practices for recording reference audio  {% id="best-practices" %}
+## Best practices for recording reference audio {#best-practices}
 
 *   **Record in a quiet environment:** Minimize room echo, background noise,
     music, and overlapping voices.
@@ -560,7 +536,7 @@ The consent audio must clearly recite the exact statement in one of the 30 suppo
 *   **Convert to 24kHz mono WAV:** For best results, resample input audio to
     24kHz mono 16-bit PCM WAV before encoding.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Learn how to create custom personas from text descriptions in
     [Voice design](/docs/voice-design).

@@ -17,7 +17,7 @@ application will:
 2. Extract structured data from the research to generate charts.
 3. Combine the research and charts into a professional HTML report and save it as a PDF.
 
-## Prerequisites  {% id="prerequisites" %}
+## Prerequisites {#prerequisites}
 
 To complete this guide, you'll need:
 
@@ -25,163 +25,139 @@ To complete this guide, you'll need:
 - [Node.js](https://nodejs.org/en/download) version 18 or later.
 - A package manager, such as `npm`, `pnpm`, or `yarn`.
 
-{% callout type="note" %}
-  While this guide focuses on a Node.js environment, the AI SDK is
-  also fully compatible with browser-based frameworks like [Next.js](https://nextjs.org/).
+> **Note:**
+> 
+> While this guide focuses on a Node.js environment, the AI SDK is
+> also fully compatible with browser-based frameworks like [Next.js](https://nextjs.org/).
 
-{% /callout %}
-
-## Set up your application  {% id="setup" %}
+## Set up your application {#setup}
 
 First, create a new directory for your project and initialize it.
 
-{% tabs %}
-  {% tab label="npm" %}
-  ```posix-terminal
-  mkdir market-trend-app
-  
-  cd market-trend-app
-  
-  npm init -y
-  ```
+npm
 
-  {% /tab %}
+```posix-terminal
+mkdir market-trend-app
 
-  {% tab label="pnpm" %}
-  ```posix-terminal
-  mkdir market-trend-app
-  
-  cd market-trend-app
-  
-  pnpm init
-  ```
+cd market-trend-app
 
-  {% /tab %}
+npm init -y
+```
 
-  {% tab label="yarn" %}
-  ```posix-terminal
-  mkdir market-trend-app
-  
-  cd market-trend-app
-  
-  yarn init -y
-  ```
+pnpm
 
-  {% /tab %}
+```posix-terminal
+mkdir market-trend-app
 
-{% /tabs %}
+cd market-trend-app
 
-### Install dependencies  {% id="install-dependencies" %}
+pnpm init
+```
+
+yarn
+
+```posix-terminal
+mkdir market-trend-app
+
+cd market-trend-app
+
+yarn init -y
+```
+
+### Install dependencies {#install-dependencies}
 
 Next, install the AI SDK, the Google Generative AI provider, and other
 necessary dependencies.
 
-{% tabs %}
-  {% tab label="npm" %}
-  ```posix-terminal
-  npm install ai @ai-sdk/google zod
-  
-  npm install -D @types/node tsx typescript && npx tsc --init
-  ```
+npm
 
-  To prevent a TypeScript compiler error, comment out the following line in
-    the generated `tsconfig.json`:
+```posix-terminal
+npm install ai @ai-sdk/google zod
 
-  ```json
-  //"verbatimModuleSyntax": true,
-  ```
+npm install -D @types/node tsx typescript && npx tsc --init
+```
 
-  {% /tab %}
+To prevent a TypeScript compiler error, comment out the following line in
+the generated `tsconfig.json`:
 
-  {% tab label="pnpm" %}
-  ```posix-terminal
-  pnpm add ai @ai-sdk/google zod
-  
-  pnpm add -D @types/node tsx typescript
-  ```
+```json
+//"verbatimModuleSyntax": true,
+```
 
-  {% /tab %}
+pnpm
 
-  {% tab label="yarn" %}
-  ```posix-terminal
-  yarn add ai @ai-sdk/google zod
-  
-  yarn add -D @types/node tsx typescript && yarn tsc --init
-  ```
+```posix-terminal
+pnpm add ai @ai-sdk/google zod
 
-  To prevent a TypeScript compiler error, comment out the following line in
-    the generated `tsconfig.json`:
+pnpm add -D @types/node tsx typescript
+```
 
-  ```json
-  //"verbatimModuleSyntax": true,
-  ```
+yarn
 
-  {% /tab %}
+```posix-terminal
+yarn add ai @ai-sdk/google zod
 
-{% /tabs %}
+yarn add -D @types/node tsx typescript && yarn tsc --init
+```
+
+To prevent a TypeScript compiler error, comment out the following line in
+the generated `tsconfig.json`:
+
+```json
+//"verbatimModuleSyntax": true,
+```
 
 This application will also use the third-party packages [Puppeteer](https://pptr.dev/)
 and [Chart.js](https://www.chartjs.org) for rendering charts and
 creating a PDF:
 
-{% tabs %}
-  {% tab label="npm" %}
-  ```posix-terminal
-  npm install puppeteer chart.js
-  
-  npm install -D @types/chart.js
-  ```
+npm
 
-  {% /tab %}
+```posix-terminal
+npm install puppeteer chart.js
 
-  {% tab label="pnpm" %}
-  ```posix-terminal
-  pnpm add puppeteer chart.js
-  
-  pnpm add -D @types/chart.js
-  ```
+npm install -D @types/chart.js
+```
 
-  {% /tab %}
+pnpm
 
-  {% tab label="yarn" %}
-  ```posix-terminal
-  yarn add puppeteer chart.js
-  
-  yarn add -D @types/chart.js
-  ```
+```posix-terminal
+pnpm add puppeteer chart.js
 
-  {% /tab %}
+pnpm add -D @types/chart.js
+```
 
-{% /tabs %}
+yarn
+
+```posix-terminal
+yarn add puppeteer chart.js
+
+yarn add -D @types/chart.js
+```
 
 The `puppeteer` package requires running a script to download the Chromium
 browser. Your package manager may ask for approval, so ensure you approve the
 script when prompted.
 
-### Configure your API key  {% id="set-up-api-key" %}
+### Configure your API key {#set-up-api-key}
 
 Set the `GOOGLE_GENERATIVE_AI_API_KEY` environment variable with your Gemini API
 key. The Google Generative AI Provider automatically looks for your API key in
 this environment variable.
 
-{% tabs %}
-  {% tab label="MacOS/Linux" %}
-  ```posix-terminal
-  export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_API_KEY_HERE"
-  ```
+MacOS/Linux
 
-  {% /tab %}
+```posix-terminal
+export GOOGLE_GENERATIVE_AI_API_KEY="YOUR_API_KEY_HERE"
+```
 
-  {% tab label="Powershell" %}
-  ```posix-terminal
-  setx GOOGLE_GENERATIVE_AI_API_KEY "YOUR_API_KEY_HERE"
-  ```
+Powershell
 
-  {% /tab %}
+```posix-terminal
+setx GOOGLE_GENERATIVE_AI_API_KEY "YOUR_API_KEY_HERE"
+```
 
-{% /tabs %}
-
-## Create your application  {% id="create-application" %}
+## Create your application {#create-application}
 
 Now, let's create the main file for our application. Create a new file named
 `main.ts` in your project directory. You'll build up the logic in this file
@@ -210,34 +186,28 @@ main().catch(console.error);
 Before adding more complexity, run this script to verify that your environment
 is configured correctly. Run the following command in your terminal:
 
-{% tabs %}
-  {% tab label="npm" %}
-  ```posix-terminal
-  npx tsc && node main.js
-  ```
+npm
 
-  {% /tab %}
+```posix-terminal
+npx tsc && node main.js
+```
 
-  {% tab label="pnpm" %}
-  ```posix-terminal
-  pnpm tsx main.ts
-  ```
+pnpm
 
-  {% /tab %}
+```posix-terminal
+pnpm tsx main.ts
+```
 
-  {% tab label="yarn" %}
-  ```posix-terminal
-  yarn tsc && node main.js
-  ```
+yarn
 
-  {% /tab %}
-
-{% /tabs %}
+```posix-terminal
+yarn tsc && node main.js
+```
 
 If everything is set up correctly, you'll see Gemini's response printed to the
 console.
 
-## Perform market research with Google Search  {% id="market-research" %}
+## Perform market research with Google Search {#market-research}
 
 To get up-to-date information, you can enable the
 [Google Search](/docs/google-search) tool for Gemini. When this tool
@@ -271,7 +241,7 @@ async function main() {
 main().catch(console.error);
 ```
 
-## Extract chart data  {% id="extract-chart-data" %}
+## Extract chart data {#extract-chart-data}
 
 Next, let's process the research text to extract structured data suitable for
 charts. Use the AI SDK's `generateObject` function along with a `zod`
@@ -363,7 +333,7 @@ ${marketTrends}
 main().catch(console.error);
 ```
 
-## Generate the final report  {% id="generate-report" %}
+## Generate the final report {#generate-report}
 
 In the final step, instruct Gemini to act as an expert report writer.
 Provide it with the market research, the chart configurations, and a clear
@@ -433,34 +403,28 @@ async function main() {
 main().catch(console.error);
 ```
 
-## Run your application  {% id="run-application" %}
+## Run your application {#run-application}
 
 You are now ready to run the application. Execute the following command in
 your terminal:
 
-{% tabs %}
-  {% tab label="npm" %}
-  ```posix-terminal
-    npx tsc && node main.js
-  ```
+npm
 
-  {% /tab %}
+```posix-terminal
+  npx tsc && node main.js
+```
 
-  {% tab label="pnpm" %}
-  ```posix-terminal
-    pnpm tsx main.ts
-  ```
+pnpm
 
-  {% /tab %}
+```posix-terminal
+  pnpm tsx main.ts
+```
 
-  {% tab label="yarn" %}
-  ```posix-terminal
-    yarn tsc && node main.js
-  ```
+yarn
 
-  {% /tab %}
-
-{% /tabs %}
+```posix-terminal
+  yarn tsc && node main.js
+```
 
 You will see logging in your terminal as the script executes each step.
 Once complete, a `report.pdf` file containing your market analysis will be
@@ -470,7 +434,7 @@ Below, you'll see the first two pages of an example PDF report:
 
 ![](https://www.gstatic.com/cloud-cms/de0e149c306983299c3574163c2f9ed3.jpg)
 
-## Further resources  {% id="further-resources" %}
+## Further resources {#further-resources}
 
 For more information about building with Gemini and the AI SDK,
 explore these resources:

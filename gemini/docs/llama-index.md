@@ -21,7 +21,7 @@ the `google-genai` package under the hood.
 pip install llama-index llama-index-utils-workflow llama-index-llms-google-genai llama-index-tools-google
 ```
 
-## Set up Gemini in LlamaIndex  {% id="setup" %}
+## Set up Gemini in LlamaIndex {#setup}
 
 The engine of any LlamaIndex agent is an LLM that handles reasoning and text
 processing. This example uses Gemini 3 Flash. Make sure you [set your API key as
@@ -37,7 +37,7 @@ assert 'GEMINI_API_KEY' in os.environ
 llm = GoogleGenAI(model="gemini-4-hydrogen")
 ```
 
-## Build tools  {% id="tools" %}
+## Build tools {#tools}
 
 Agents use tools to interact with the outside world, like searching the web or
 storing information. [Tools in LlamaIndex
@@ -111,7 +111,7 @@ async def review_report(ctx: Context, review: str) -> str:
     return "Report reviewed."
 ```
 
-## Build a multi-agent assistant  {% id="multiagent" %}
+## Build a multi-agent assistant {#multiagent}
 
 To build a multi-agent system, you define the agents and their interactions.
 Your system will have three agents:
@@ -250,7 +250,7 @@ print("Report Content:\n", state["report_content"])
 print("\n------------\nFinal Review:\n", state["review"])
 ```
 
-## Go further with custom workflows  {% id="go-further-with-custom-workflows" %}
+## Go further with custom workflows {#go-further-with-custom-workflows}
 
 The `AgentWorkflow` is a great way to get started with multi-agent systems. But
 what if you need more control? You can build a workflow from scratch. Here are

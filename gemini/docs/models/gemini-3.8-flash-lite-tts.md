@@ -10,18 +10,17 @@ Gemini 3.8 Flash-Lite TTS (`gemini-3.8-flash-lite-tts`) is Google's fast,
 cost-efficient workhorse text-to-speech model built to replace
 `gemini-3.1-flash-tts-preview` for high-throughput production workloads.
 
-{% button href="https://aistudio.google.com?model=gemini-3.8-flash-lite-tts" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-3.8-flash-lite-tts)
 
-{% callout type="info" %}
-  Use your coding agent to migrate to Gemini 3.8 Flash-Lite TTS:
+> **Info:**
+> 
+> Use your coding agent to migrate to Gemini 3.8 Flash-Lite TTS:
+> 
+> ```prompt
+> Migrate this project's speech generation code to gemini-3.8-flash-lite-tts using https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+> ```
 
-  ```prompt
-  Migrate this project's speech generation code to gemini-3.8-flash-lite-tts using https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
-  ```
-
-{% /callout %}
-
-## Overview and capabilities  {% id="overview-and-capabilities" %}
+## Overview and capabilities {#overview-and-capabilities}
 
 Gemini 3.8 Flash-Lite TTS combines low latency with expressive, natural speech:
 
@@ -43,16 +42,15 @@ Gemini 3.8 Flash-Lite TTS combines low latency with expressive, natural speech:
 Visit the [Text-to-speech](/docs/speech-generation) guide for full coverage of
 features, prompting best practices, and code examples.
 
-{% callout type="note" %}
-  **`v1beta` required:** This model uses speech generation features that are
-  currently only available in the `v1beta` API. The latest Google Gen AI SDKs use
-  `v1` by default, so set the API version to `v1beta` when you create your client
-  or call the REST API. See
-  [Configure the API version](/docs/api-versions#configure-api-version).
+> **Note:**
+> 
+> **`v1beta` required:** This model uses speech generation features that are
+> currently only available in the `v1beta` API. The latest Google Gen AI SDKs use
+> `v1` by default, so set the API version to `v1beta` when you create your client
+> or call the REST API. See
+> [Configure the API version](/docs/api-versions#configure-api-version).
 
-{% /callout %}
-
-## When to use which TTS model  {% id="when-to-use-which-tts-model" %}
+## When to use which TTS model {#when-to-use-which-tts-model}
 
 Both Gemini 3.8 TTS models share the same API schema and prompting structure.
 Choose the model that fits your workload:
@@ -64,7 +62,7 @@ Choose the model that fits your workload:
 | **Supported languages** | 101 languages | 130 languages |
 | **Recommended replacement for** | `gemini-3.1-flash-tts-preview` | New flagship creative tier |
 
-## Migration guide  {% id="migration-guide" %}
+## Migration guide {#migration-guide}
 
 If you are upgrading from `gemini-3.1-flash-tts-preview` to
 `gemini-3.8-flash-lite-tts`, update your requests for the Gemini 3.8 TTS schema:
@@ -109,335 +107,518 @@ If you are upgrading from `gemini-3.1-flash-tts-preview` to
         [Audio output formats](/docs/speech-generation#audio-output-formats).
 
 
-## gemini-3.8-flash-lite-tts  {% id="gemini-38-flash-lite-tts" %}
+## gemini-3.8-flash-lite-tts {#gemini-38-flash-lite-tts}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.8-flash-lite-tts`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.8-flash-lite-tts`
 
-  *     **Inputs** Text
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Audio
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Audio
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 8,192
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 16,384 (Gemini API serving limit)
+</td>
+<td>
 
+**Input token limit**
+8,192
 
-  ---
+**Output token limit**
+16,384 (Gemini API serving limit)
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   `gemini-3.8-flash-lite-tts`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+September 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Pricing
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+See [Pricing](/docs/models/gemini-3.8-flash-lite-tts#pricing) below.
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% badge type="supported" /%}
+## Pricing {#pricing}
 
-  {% /section %}
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
+Feature
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Free Tier
 
-    {% /section %}
+</th>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Paid Tier, per 1M tokens in USD
 
-    *   `gemini-3.8-flash-lite-tts`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
+Input price
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Free of charge
 
-    {% /section %}
+</th>
+<th>
 
-  * September 2026
+$0.50 (text) through December 31, 2026.   
+$1.00 (text) starting January 1, 2027.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Output price
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-3.8-flash-lite-tts#pricing) below.
-{% /table %}
+Free of charge
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$6.00 (audio) through December 31, 2026.   
+$12.00 (audio) starting January 1, 2027.   
+Equivalent to $0.0015 per 10s audio through December 31, 2026.   
+Equivalent to $0.003 per 10s audio starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Free of charge
-  * $0.50 (text) through December 31, 2026.   
-  $1.00 (text) starting January 1, 2027.
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Output price
-  * Free of charge
-  * $6.00 (audio) through December 31, 2026.   
-  $12.00 (audio) starting January 1, 2027.   
-  Equivalent to $0.0015 per 10s audio{% sup /%} through December 31, 2026.   
-  Equivalent to $0.003 per 10s audio{% sup /%} starting January 1, 2027.
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[No](/docs/terms)
 
-  {% /tab %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Not available
-  * $0.25 (text) through December 31, 2026.   
-  $0.50 (text) starting January 1, 2027.
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price
-  * Not available
-  * $3.00 (audio) through December 31, 2026.   
-  $6.00 (audio) starting January 1, 2027.   
-  Equivalent to $0.00075 per 10s audio{% sup /%} through December 31, 2026.   
-  Equivalent to $0.0015 per 10s audio{% sup /%} starting January 1, 2027.
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Paid Tier, per 1M tokens in USD
 
-  {% /tab %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Input price
 
-  ---
+</th>
+<th>
 
-  * Input price
-  * Not available
-  * $0.25 (text) through December 31, 2026.   
-  $0.50 (text) starting January 1, 2027.
+Not available
 
-  ---
+</th>
+<th>
 
-  * Output price
-  * Not available
-  * $3.00 (audio) through December 31, 2026.   
-  $6.00 (audio) starting January 1, 2027.   
-  Equivalent to $0.00075 per 10s audio{% sup /%} through December 31, 2026.   
-  Equivalent to $0.0015 per 10s audio{% sup /%} starting January 1, 2027.
+$0.25 (text) through December 31, 2026.   
+$0.50 (text) starting January 1, 2027.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Output price
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $0.90 (text) through December 31, 2026.   
-  $1.80 (text) starting January 1, 2027.
+$3.00 (audio) through December 31, 2026.   
+$6.00 (audio) starting January 1, 2027.   
+Equivalent to $0.00075 per 10s audio through December 31, 2026.   
+Equivalent to $0.0015 per 10s audio starting January 1, 2027.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price
-  * Free of charge
-  * $10.80 (audio) through December 31, 2026.   
-  $21.60 (audio) starting January 1, 2027.   
-  Equivalent to $0.0027 per 10s audio{% sup /%} through December 31, 2026.   
-  Equivalent to $0.0054 per 10s audio{% sup /%} starting January 1, 2027.
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[Yes](/docs/terms)
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+[No](/docs/terms)
 
-{% sup %}*{% /sup %} Audio tokens correspond to 25 tokens per second of audio.
+</td>
+</tr>
+</tbody>
+</table>
 
-## Supported languages  {% id="supported-languages" %}
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.25 (text) through December 31, 2026.   
+$0.50 (text) starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$3.00 (audio) through December 31, 2026.   
+$6.00 (audio) starting January 1, 2027.   
+Equivalent to $0.00075 per 10s audio through December 31, 2026.   
+Equivalent to $0.0015 per 10s audio starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.90 (text) through December 31, 2026.   
+$1.80 (text) starting January 1, 2027.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$10.80 (audio) through December 31, 2026.   
+$21.60 (audio) starting January 1, 2027.   
+Equivalent to $0.0027 per 10s audio through December 31, 2026.   
+Equivalent to $0.0054 per 10s audio starting January 1, 2027.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Audio tokens correspond to 25 tokens per second of audio.
+
+## Supported languages {#supported-languages}
 
 `gemini-3.8-flash-lite-tts` detects the input language automatically and
 supports **over 100 languages**:

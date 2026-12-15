@@ -15,7 +15,7 @@ video. It uses [Gemini Decision 1](/docs/models/gemini-decision-1) and returns
 calibrated probabilities. It generates zero text tokens, so output token usage
 is always 0. Your code can branch, sort, and route on the response directly.
 
-## How it works  {% id="how-it-works" %}
+## How it works {#how-it-works}
 
 Each call sends [shared input](/docs/decisions-api#input) and a map of
 questions, and returns one typed answer per question. Shared input can combine
@@ -46,82 +46,76 @@ Keep three ideas in mind when building with Gemini Decision 1:
     Combine the answers with ordinary `if` statements and weights in code (see
     [Best practices](/docs/decisions-api#best-practices)).
 
-## Quickstart  {% id="quickstart" %}
+## Quickstart {#quickstart}
 
 Requires SDK 3.2 or later (`pip install -U google-genai` or
 `npm install @google/genai@latest`). Pass a model, shared input, and a map of
 questions. Each question requires a type ([`noul`](/docs/decisions-api#noul) for
 yes/no) and instructions:
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
-      questions={
-          "is_damaged": {
-              "type": "noul",
-              "instructions": "Did the item arrive damaged?",
-          },
-      },
-  )
-  
-  answer = result.answers["is_damaged"]
-  print(f"P(yes)={answer.noul:.2f} confidence={answer.confidence:.2f}")
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
-    questions: {
-      is_damaged: {
-        type: "noul",
-        instructions: "Did the item arrive damaged?",
-      },
-    },
-  });
-  
-  const answer = result.answers?.is_damaged;
-  if (answer?.type === "noul") {
-    console.log(`P(yes)=${answer.noul} confidence=${answer.confidence}`);
-  }
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": "The blue mug I ordered on Monday arrived cracked on Wednesday.",
-      "questions": {
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
+    questions={
         "is_damaged": {
-          "type": "noul",
-          "instructions": "Did the item arrive damaged?"
-        }
+            "type": "noul",
+            "instructions": "Did the item arrive damaged?",
+        },
+    },
+)
+
+answer = result.answers["is_damaged"]
+print(f"P(yes)={answer.noul:.2f} confidence={answer.confidence:.2f}")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
+  questions: {
+    is_damaged: {
+      type: "noul",
+      instructions: "Did the item arrive damaged?",
+    },
+  },
+});
+
+const answer = result.answers?.is_damaged;
+if (answer?.type === "noul") {
+  console.log(`P(yes)=${answer.noul} confidence=${answer.confidence}`);
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": "The blue mug I ordered on Monday arrived cracked on Wednesday.",
+    "questions": {
+      "is_damaged": {
+        "type": "noul",
+        "instructions": "Did the item arrive damaged?"
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 The API returns calibrated probabilities and token usage:
 
@@ -139,91 +133,85 @@ The API returns calibrated probabilities and token usage:
 }
 ```
 
-## Question types  {% id="question-types" %}
+## Question types {#question-types}
 
-### Yes or no (noul)  {% id="noul" %}
+### Yes or no (noul) {#noul}
 
 A yes/no question returns the calibrated probability that the answer is yes. Add
 criteria to define what yes and no mean when the question alone is ambiguous.
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input="Customer returned the sweater because they preferred green over blue.",
-      questions={
-          "is_defect": {
-              "type": "noul",
-              "instructions": "Is the customer reporting a product defect?",
-              "criteria": {
-                  "true_description": "The product itself is broken or faulty.",
-                  "false_description": "Preference, sizing, shipping, or pricing complaint.",
-              },
-          },
-      },
-  )
-  
-  print(result.answers["is_defect"].noul)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: "Customer returned the sweater because they preferred green over blue.",
-    questions: {
-      is_defect: {
-        type: "noul",
-        instructions: "Is the customer reporting a product defect?",
-        criteria: {
-          true_description: "The product itself is broken or faulty.",
-          false_description: "Preference, sizing, shipping, or pricing complaint.",
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input="Customer returned the sweater because they preferred green over blue.",
+    questions={
+        "is_defect": {
+            "type": "noul",
+            "instructions": "Is the customer reporting a product defect?",
+            "criteria": {
+                "true_description": "The product itself is broken or faulty.",
+                "false_description": "Preference, sizing, shipping, or pricing complaint.",
+            },
         },
+    },
+)
+
+print(result.answers["is_defect"].noul)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: "Customer returned the sweater because they preferred green over blue.",
+  questions: {
+    is_defect: {
+      type: "noul",
+      instructions: "Is the customer reporting a product defect?",
+      criteria: {
+        true_description: "The product itself is broken or faulty.",
+        false_description: "Preference, sizing, shipping, or pricing complaint.",
       },
     },
-  });
-  
-  const answer = result.answers?.is_defect;
-  if (answer?.type === "noul") console.log(answer.noul);
-  ```
+  },
+});
 
-  {% /tab %}
+const answer = result.answers?.is_defect;
+if (answer?.type === "noul") console.log(answer.noul);
+```
 
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": "Customer returned the sweater because they preferred green over blue.",
-      "questions": {
-        "is_defect": {
-          "type": "noul",
-          "instructions": "Is the customer reporting a product defect?",
-          "criteria": {
-            "true_description": "The product itself is broken or faulty.",
-            "false_description": "Preference, sizing, shipping, or pricing complaint."
-          }
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": "Customer returned the sweater because they preferred green over blue.",
+    "questions": {
+      "is_defect": {
+        "type": "noul",
+        "instructions": "Is the customer reporting a product defect?",
+        "criteria": {
+          "true_description": "The product itself is broken or faulty.",
+          "false_description": "Preference, sizing, shipping, or pricing complaint."
         }
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 Answer:
 
@@ -231,13 +219,12 @@ Answer:
 { "type": "noul", "noul": 0.03, "confidence": 0.97 }
 ```
 
-{% callout type="note" %}
-  Yes/no probabilities always fall between 0.01 and 0.99. Set thresholds inside
-  that range, since a check above 0.99 never matches.
+> **Note:**
+> 
+> Yes/no probabilities always fall between 0.01 and 0.99. Set thresholds inside
+> that range, since a check above 0.99 never matches.
 
-{% /callout %}
-
-### Pick one option (choice)  {% id="choice" %}
+### Pick one option (choice) {#choice}
 
 A choice question scores a fixed set of options and returns both the top option
 and the calibrated probability of every option (summing to 1). Criteria maps
@@ -248,93 +235,87 @@ Before evaluation, the API sorts option keys alphabetically in UTF-8 byte
 order. Changing key order in your JSON request doesn't change option positions,
 and exact probability ties break to the alphabetically first key.
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input="I was charged twice for my order.",
-      questions={
-          "department": {
-              "type": "choice",
-              "instructions": "Which department should handle this request?",
-              "criteria": {
-                  "billing": "Payments, invoices, and refunds.",
-                  "technical": "Problems using the product.",
-                  "shipping": "Delivery and tracking.",
-                  "other": "Anything outside these categories.",
-              },
-          },
-      },
-  )
-  
-  answer = result.answers["department"]
-  print(answer.choice, answer.confidence, answer.probabilities)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: "I was charged twice for my order.",
-    questions: {
-      department: {
-        type: "choice",
-        instructions: "Which department should handle this request?",
-        criteria: {
-          billing: "Payments, invoices, and refunds.",
-          technical: "Problems using the product.",
-          shipping: "Delivery and tracking.",
-          other: "Anything outside these categories.",
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input="I was charged twice for my order.",
+    questions={
+        "department": {
+            "type": "choice",
+            "instructions": "Which department should handle this request?",
+            "criteria": {
+                "billing": "Payments, invoices, and refunds.",
+                "technical": "Problems using the product.",
+                "shipping": "Delivery and tracking.",
+                "other": "Anything outside these categories.",
+            },
         },
+    },
+)
+
+answer = result.answers["department"]
+print(answer.choice, answer.confidence, answer.probabilities)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: "I was charged twice for my order.",
+  questions: {
+    department: {
+      type: "choice",
+      instructions: "Which department should handle this request?",
+      criteria: {
+        billing: "Payments, invoices, and refunds.",
+        technical: "Problems using the product.",
+        shipping: "Delivery and tracking.",
+        other: "Anything outside these categories.",
       },
     },
-  });
-  
-  const answer = result.answers?.department;
-  if (answer?.type === "choice") {
-    console.log(answer.choice, answer.confidence, answer.probabilities);
-  }
-  ```
+  },
+});
 
-  {% /tab %}
+const answer = result.answers?.department;
+if (answer?.type === "choice") {
+  console.log(answer.choice, answer.confidence, answer.probabilities);
+}
+```
 
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": "I was charged twice for my order.",
-      "questions": {
-        "department": {
-          "type": "choice",
-          "instructions": "Which department should handle this request?",
-          "criteria": {
-            "billing": "Payments, invoices, and refunds.",
-            "technical": "Problems using the product.",
-            "shipping": "Delivery and tracking.",
-            "other": "Anything outside these categories."
-          }
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": "I was charged twice for my order.",
+    "questions": {
+      "department": {
+        "type": "choice",
+        "instructions": "Which department should handle this request?",
+        "criteria": {
+          "billing": "Payments, invoices, and refunds.",
+          "technical": "Problems using the product.",
+          "shipping": "Delivery and tracking.",
+          "other": "Anything outside these categories."
         }
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 Answer:
 
@@ -347,17 +328,16 @@ Answer:
 }
 ```
 
-{% callout type="note" %}
-  Choice questions always distribute probability across your options, even when
-  none fits. Threshold confidence to catch low-certainty inputs, pair the
-  question with a separate yes/no scope check, or add a catch-all option such as
-  "other" with an explicit description. Avoid positional keys like
-  "none_of_the_above": alphabetical sorting places it ahead of keys like
-  "shipping" and "technical" instead of last.
+> **Note:**
+> 
+> Choice questions always distribute probability across your options, even when
+> none fits. Threshold confidence to catch low-certainty inputs, pair the
+> question with a separate yes/no scope check, or add a catch-all option such as
+> "other" with an explicit description. Avoid positional keys like
+> "none_of_the_above": alphabetical sorting places it ahead of keys like
+> "shipping" and "technical" instead of last.
 
-{% /callout %}
-
-### Rate on a scale (score)  {% id="score" %}
+### Rate on a scale (score) {#score}
 
 A score question rates the input across ordered levels. Criteria is an array of
 non-empty level descriptions ordered from lowest to highest (2 to 255 levels,
@@ -366,90 +346,84 @@ with 2 to 10 recommended for most rubrics), indexed starting at 0.
 The returned score is the probability-weighted average of the level indices, so
 it can fall between levels, and legend maps each index back to its description.
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input="Export fails in Safari but works in Chrome.",
-      questions={
-          "severity": {
-              "type": "score",
-              "instructions": "How severe is this issue for the user?",
-              "criteria": [
-                  "Cosmetic: appearance only, no lost functionality.",
-                  "Workaround available: a task fails, but another way works.",
-                  "Fully blocked: a task fails with no workaround.",
-              ],
-          },
-      },
-  )
-  
-  answer = result.answers["severity"]
-  print(answer.score, answer.confidence, answer.probabilities)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: "Export fails in Safari but works in Chrome.",
-    questions: {
-      severity: {
-        type: "score",
-        instructions: "How severe is this issue for the user?",
-        criteria: [
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input="Export fails in Safari but works in Chrome.",
+    questions={
+        "severity": {
+            "type": "score",
+            "instructions": "How severe is this issue for the user?",
+            "criteria": [
+                "Cosmetic: appearance only, no lost functionality.",
+                "Workaround available: a task fails, but another way works.",
+                "Fully blocked: a task fails with no workaround.",
+            ],
+        },
+    },
+)
+
+answer = result.answers["severity"]
+print(answer.score, answer.confidence, answer.probabilities)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: "Export fails in Safari but works in Chrome.",
+  questions: {
+    severity: {
+      type: "score",
+      instructions: "How severe is this issue for the user?",
+      criteria: [
+        "Cosmetic: appearance only, no lost functionality.",
+        "Workaround available: a task fails, but another way works.",
+        "Fully blocked: a task fails with no workaround.",
+      ],
+    },
+  },
+});
+
+const answer = result.answers?.severity;
+if (answer?.type === "score") {
+  console.log(answer.score, answer.confidence, answer.probabilities);
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": "Export fails in Safari but works in Chrome.",
+    "questions": {
+      "severity": {
+        "type": "score",
+        "instructions": "How severe is this issue for the user?",
+        "criteria": [
           "Cosmetic: appearance only, no lost functionality.",
           "Workaround available: a task fails, but another way works.",
-          "Fully blocked: a task fails with no workaround.",
-        ],
-      },
-    },
-  });
-  
-  const answer = result.answers?.severity;
-  if (answer?.type === "score") {
-    console.log(answer.score, answer.confidence, answer.probabilities);
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": "Export fails in Safari but works in Chrome.",
-      "questions": {
-        "severity": {
-          "type": "score",
-          "instructions": "How severe is this issue for the user?",
-          "criteria": [
-            "Cosmetic: appearance only, no lost functionality.",
-            "Workaround available: a task fails, but another way works.",
-            "Fully blocked: a task fails with no workaround."
-          ]
-        }
+          "Fully blocked: a task fails with no workaround."
+        ]
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 Answer:
 
@@ -484,158 +458,152 @@ print(answer.legend[level])  # "Workaround available: ..."
 To compare scales with different numbers of levels, divide the score by the
 highest level index to normalize it between 0 and 1.
 
-## Ask multiple questions  {% id="multiple-questions" %}
+## Ask multiple questions {#multiple-questions}
 
 Put independent questions about the same input in one request. Shared input
 counts once per request regardless of how many questions you ask (each question
 adds only its own instructions and criteria), and question types can be mixed.
 This example routes a support ticket using order data and the customer message.
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  import json
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  order = {"order": {"id": "8821", "item": "headphones", "price_usd": 240}, "tier": "Gold"}
-  message = {"message": "Audio cuts out on the left earcup. Fix it today or I cancel my membership."}
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input=[
-          {"type": "text", "text": json.dumps(order) + "\n"},
-          {"type": "text", "text": json.dumps(message)},
-      ],
-      questions={
-          "is_defect": {
-              "type": "noul",
-              "instructions": "Does `message` describe a hardware defect?",
-          },
-          "next_action": {
-              "type": "choice",
-              "instructions": "What is the right resolution given `tier` and `order`?",
-              "criteria": {
-                  "instant_refund": "Refund without return. Low value or clear fault.",
-                  "replacement_shipment": "Ship a replacement. Customer returns the original.",
-                  "troubleshooting_flow": "The issue may be fixable by the customer.",
-                  "human_escalation": "",
-              },
-          },
-          "churn_risk": {
-              "type": "score",
-              "instructions": "How likely is the customer to churn if the issue is not resolved now?",
-              "criteria": [
-                  "No churn signal",
-                  "Mild frustration",
-                  "Mentions alternatives",
-                  "Threatens to cancel",
-              ],
-          },
-      },
-  )
-  
-  a = result.answers
-  if a["is_defect"].noul > 0.9 and a["next_action"].confidence > 0.6:
-      action = a["next_action"].choice
-  else:
-      action = "human_escalation"
-  
-  print(action, a["churn_risk"].score)
-  ```
+Python
 
-  {% /tab %}
+```python
+import json
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const order = { order: { id: "8821", item: "headphones", price_usd: 240 }, tier: "Gold" };
-  const message = { message: "Audio cuts out on the left earcup. Fix it today or I cancel my membership." };
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: [
-      { type: "text", text: JSON.stringify(order) + "\n" },
-      { type: "text", text: JSON.stringify(message) },
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+order = {"order": {"id": "8821", "item": "headphones", "price_usd": 240}, "tier": "Gold"}
+message = {"message": "Audio cuts out on the left earcup. Fix it today or I cancel my membership."}
+
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input=[
+        {"type": "text", "text": json.dumps(order) + "\n"},
+        {"type": "text", "text": json.dumps(message)},
     ],
-    questions: {
-      is_defect: {
-        type: "noul",
-        instructions: "Does `message` describe a hardware defect?",
-      },
-      next_action: {
-        type: "choice",
-        instructions: "What is the right resolution given `tier` and `order`?",
-        criteria: {
-          instant_refund: "Refund without return. Low value or clear fault.",
-          replacement_shipment: "Ship a replacement. Customer returns the original.",
-          troubleshooting_flow: "The issue may be fixable by the customer.",
-          human_escalation: "",
-        },
-      },
-      churn_risk: {
-        type: "score",
-        instructions: "How likely is the customer to churn if the issue is not resolved now?",
-        criteria: ["No churn signal", "Mild frustration", "Mentions alternatives", "Threatens to cancel"],
-      },
-    },
-  });
-  
-  const { is_defect, next_action, churn_risk } = result.answers ?? {};
-  let action = "human_escalation";
-  if (
-    is_defect?.type === "noul" && next_action?.type === "choice" &&
-    (is_defect.noul ?? 0) > 0.9 && (next_action.confidence ?? 0) > 0.6
-  ) {
-    action = next_action.choice ?? action;
-  }
-  console.log(action, churn_risk?.type === "score" ? churn_risk.score : undefined);
-  ```
-
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": [
-        { "type": "text", "text": "{\"order\": {\"id\": \"8821\", \"item\": \"headphones\", \"price_usd\": 240}, \"tier\": \"Gold\"}\n" },
-        { "type": "text", "text": "{\"message\": \"Audio cuts out on the left earcup. Fix it today or I cancel my membership.\"}" }
-      ],
-      "questions": {
+    questions={
         "is_defect": {
-          "type": "noul",
-          "instructions": "Does `message` describe a hardware defect?"
+            "type": "noul",
+            "instructions": "Does `message` describe a hardware defect?",
         },
         "next_action": {
-          "type": "choice",
-          "instructions": "What is the right resolution given `tier` and `order`?",
-          "criteria": {
-            "instant_refund": "Refund without return. Low value or clear fault.",
-            "replacement_shipment": "Ship a replacement. Customer returns the original.",
-            "troubleshooting_flow": "The issue may be fixable by the customer.",
-            "human_escalation": ""
-          }
+            "type": "choice",
+            "instructions": "What is the right resolution given `tier` and `order`?",
+            "criteria": {
+                "instant_refund": "Refund without return. Low value or clear fault.",
+                "replacement_shipment": "Ship a replacement. Customer returns the original.",
+                "troubleshooting_flow": "The issue may be fixable by the customer.",
+                "human_escalation": "",
+            },
         },
         "churn_risk": {
-          "type": "score",
-          "instructions": "How likely is the customer to churn if the issue is not resolved now?",
-          "criteria": ["No churn signal", "Mild frustration", "Mentions alternatives", "Threatens to cancel"]
+            "type": "score",
+            "instructions": "How likely is the customer to churn if the issue is not resolved now?",
+            "criteria": [
+                "No churn signal",
+                "Mild frustration",
+                "Mentions alternatives",
+                "Threatens to cancel",
+            ],
+        },
+    },
+)
+
+a = result.answers
+if a["is_defect"].noul > 0.9 and a["next_action"].confidence > 0.6:
+    action = a["next_action"].choice
+else:
+    action = "human_escalation"
+
+print(action, a["churn_risk"].score)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const order = { order: { id: "8821", item: "headphones", price_usd: 240 }, tier: "Gold" };
+const message = { message: "Audio cuts out on the left earcup. Fix it today or I cancel my membership." };
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: [
+    { type: "text", text: JSON.stringify(order) + "\n" },
+    { type: "text", text: JSON.stringify(message) },
+  ],
+  questions: {
+    is_defect: {
+      type: "noul",
+      instructions: "Does `message` describe a hardware defect?",
+    },
+    next_action: {
+      type: "choice",
+      instructions: "What is the right resolution given `tier` and `order`?",
+      criteria: {
+        instant_refund: "Refund without return. Low value or clear fault.",
+        replacement_shipment: "Ship a replacement. Customer returns the original.",
+        troubleshooting_flow: "The issue may be fixable by the customer.",
+        human_escalation: "",
+      },
+    },
+    churn_risk: {
+      type: "score",
+      instructions: "How likely is the customer to churn if the issue is not resolved now?",
+      criteria: ["No churn signal", "Mild frustration", "Mentions alternatives", "Threatens to cancel"],
+    },
+  },
+});
+
+const { is_defect, next_action, churn_risk } = result.answers ?? {};
+let action = "human_escalation";
+if (
+  is_defect?.type === "noul" && next_action?.type === "choice" &&
+  (is_defect.noul ?? 0) > 0.9 && (next_action.confidence ?? 0) > 0.6
+) {
+  action = next_action.choice ?? action;
+}
+console.log(action, churn_risk?.type === "score" ? churn_risk.score : undefined);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": [
+      { "type": "text", "text": "{\"order\": {\"id\": \"8821\", \"item\": \"headphones\", \"price_usd\": 240}, \"tier\": \"Gold\"}\n" },
+      { "type": "text", "text": "{\"message\": \"Audio cuts out on the left earcup. Fix it today or I cancel my membership.\"}" }
+    ],
+    "questions": {
+      "is_defect": {
+        "type": "noul",
+        "instructions": "Does `message` describe a hardware defect?"
+      },
+      "next_action": {
+        "type": "choice",
+        "instructions": "What is the right resolution given `tier` and `order`?",
+        "criteria": {
+          "instant_refund": "Refund without return. Low value or clear fault.",
+          "replacement_shipment": "Ship a replacement. Customer returns the original.",
+          "troubleshooting_flow": "The issue may be fixable by the customer.",
+          "human_escalation": ""
         }
+      },
+      "churn_risk": {
+        "type": "score",
+        "instructions": "How likely is the customer to churn if the issue is not resolved now?",
+        "criteria": ["No churn signal", "Mild frustration", "Mentions alternatives", "Threatens to cancel"]
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 Response:
 
@@ -681,7 +649,7 @@ if the item is damaged. Either send a second request after you read the first
 answer, or ask both questions in one request and ignore the answer you don't
 need.
 
-## Answers, probabilities, and confidence  {% id="confidence" %}
+## Answers, probabilities, and confidence {#confidence}
 
 Each answer includes calibrated probabilities and a confidence score:
 
@@ -706,13 +674,12 @@ else:
     route_to("human_review")
 ```
 
-{% callout type="note" %}
-  Set thresholds using labeled examples from your own traffic. Weigh the cost
-  of a false positive against a false negative.
+> **Note:**
+> 
+> Set thresholds using labeled examples from your own traffic. Weigh the cost
+> of a false positive against a false negative.
 
-{% /callout %}
-
-## Input  {% id="input" %}
+## Input {#input}
 
 The input field accepts text, image, audio, video, and PDF document blocks
 using the same content block schema as the
@@ -744,7 +711,7 @@ Content = TextContent | ImageContent | AudioContent | VideoContent | DocumentCon
     blocks.
 *   Input can't be empty.
 
-### Structured data  {% id="structured-data" %}
+### Structured data {#structured-data}
 
 Serialize JSON objects and arrays to a string and pass them as text so keys
 inside your payload stay plain data rather than content blocks. In your
@@ -754,134 +721,128 @@ question instructions, refer to JSON fields by their key path:
 state = json.dumps({"customer": {"tier": "Gold"}, "order": {"id": "8821", "age_days": 14}})
 ```
 
-### Documents (PDF)  {% id="documents" %}
+### Documents (PDF) {#documents}
 
 Pass a PDF up to 50 MB as inline base64 bytes. For larger or reusable files,
 upload them with the [Files API](/docs/files). The model reads text, tables,
 charts, and page layouts together. This example checks an invoice PDF for a
 purchase order number and routes it to an expense category:
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  with open("invoice.pdf", "rb") as f:
-      pdf_b64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input=[
-          {
-              "type": "document",
-              "data": pdf_b64,
-              "mime_type": "application/pdf",
-          },
-      ],
-      questions={
-          "has_po_number": {
-              "type": "noul",
-              "instructions": "Does the invoice include a purchase order (PO) number?",
-          },
-          "expense_category": {
-              "type": "choice",
-              "instructions": "Which expense category fits this invoice?",
-              "criteria": {
-                  "cloud_infrastructure": "Servers, GPU compute, hosting, or storage.",
-                  "software_licenses": "SaaS subscriptions or seat licenses.",
-                  "travel": "Flights, hotels, meals, or ground transport.",
-                  "other": "Anything outside these categories.",
-              },
-          },
-      },
-  )
-  
-  po = result.answers["has_po_number"]
-  category = result.answers["expense_category"]
-  print(po.noul, category.choice, category.confidence)
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { readFileSync } from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  const pdfB64 = readFileSync("invoice.pdf").toString("base64");
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: [
-      {
-        type: "document",
-        data: pdfB64,
-        mime_type: "application/pdf",
-      },
-    ],
-    questions: {
-      has_po_number: {
-        type: "noul",
-        instructions: "Does the invoice include a purchase order (PO) number?",
-      },
-      expense_category: {
-        type: "choice",
-        instructions: "Which expense category fits this invoice?",
-        criteria: {
-          cloud_infrastructure: "Servers, GPU compute, hosting, or storage.",
-          software_licenses: "SaaS subscriptions or seat licenses.",
-          travel: "Flights, hotels, meals, or ground transport.",
-          other: "Anything outside these categories.",
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+with open("invoice.pdf", "rb") as f:
+    pdf_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input=[
+        {
+            "type": "document",
+            "data": pdf_b64,
+            "mime_type": "application/pdf",
         },
-      },
-    },
-  });
-  
-  const po = result.answers?.has_po_number;
-  const category = result.answers?.expense_category;
-  if (po?.type === "noul" && category?.type === "choice") {
-    console.log(po.noul, category.choice, category.confidence);
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": [
-        { "type": "document", "data": "<BASE64_PDF_DATA>", "mime_type": "application/pdf" }
-      ],
-      "questions": {
+    ],
+    questions={
         "has_po_number": {
-          "type": "noul",
-          "instructions": "Does the invoice include a purchase order (PO) number?"
+            "type": "noul",
+            "instructions": "Does the invoice include a purchase order (PO) number?",
         },
         "expense_category": {
-          "type": "choice",
-          "instructions": "Which expense category fits this invoice?",
-          "criteria": {
-            "cloud_infrastructure": "Servers, GPU compute, hosting, or storage.",
-            "software_licenses": "SaaS subscriptions or seat licenses.",
-            "travel": "Flights, hotels, meals, or ground transport.",
-            "other": "Anything outside these categories."
-          }
+            "type": "choice",
+            "instructions": "Which expense category fits this invoice?",
+            "criteria": {
+                "cloud_infrastructure": "Servers, GPU compute, hosting, or storage.",
+                "software_licenses": "SaaS subscriptions or seat licenses.",
+                "travel": "Flights, hotels, meals, or ground transport.",
+                "other": "Anything outside these categories.",
+            },
+        },
+    },
+)
+
+po = result.answers["has_po_number"]
+category = result.answers["expense_category"]
+print(po.noul, category.choice, category.confidence)
+```
+
+JavaScript
+
+```javascript
+import { readFileSync } from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+const pdfB64 = readFileSync("invoice.pdf").toString("base64");
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: [
+    {
+      type: "document",
+      data: pdfB64,
+      mime_type: "application/pdf",
+    },
+  ],
+  questions: {
+    has_po_number: {
+      type: "noul",
+      instructions: "Does the invoice include a purchase order (PO) number?",
+    },
+    expense_category: {
+      type: "choice",
+      instructions: "Which expense category fits this invoice?",
+      criteria: {
+        cloud_infrastructure: "Servers, GPU compute, hosting, or storage.",
+        software_licenses: "SaaS subscriptions or seat licenses.",
+        travel: "Flights, hotels, meals, or ground transport.",
+        other: "Anything outside these categories.",
+      },
+    },
+  },
+});
+
+const po = result.answers?.has_po_number;
+const category = result.answers?.expense_category;
+if (po?.type === "noul" && category?.type === "choice") {
+  console.log(po.noul, category.choice, category.confidence);
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": [
+      { "type": "document", "data": "<BASE64_PDF_DATA>", "mime_type": "application/pdf" }
+    ],
+    "questions": {
+      "has_po_number": {
+        "type": "noul",
+        "instructions": "Does the invoice include a purchase order (PO) number?"
+      },
+      "expense_category": {
+        "type": "choice",
+        "instructions": "Which expense category fits this invoice?",
+        "criteria": {
+          "cloud_infrastructure": "Servers, GPU compute, hosting, or storage.",
+          "software_licenses": "SaaS subscriptions or seat licenses.",
+          "travel": "Flights, hotels, meals, or ground transport.",
+          "other": "Anything outside these categories."
         }
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 By default, PDFs send both rendered page images and extracted embedded text,
 and both count toward the 262,144-token limit and billing. To reduce token
@@ -891,105 +852,99 @@ instead of ~520 at default `"medium"`). You can also use
 `["page_text"]`) and page ranges
 ([Document processing](/docs/document-processing#page-options)).
 
-### Images  {% id="media" %}
+### Images {#media}
 
 Pass local image bytes as base64 or pass a URI, and set resolution to trade
 visual detail against token cost. This example checks a product photo for
 damage:
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  with open("earcup.jpg", "rb") as f:
-      image_b64 = base64.b64encode(f.read()).decode("utf-8")
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input=[
-          {"type": "text", "text": "Customer photo for return request #8821."},
-          {
-              "type": "image",
-              "data": image_b64,
-              "mime_type": "image/jpeg",
-              "resolution": "low",  # Supported values: "low", "medium", "high", "ultra_high"
-          },
-      ],
-      questions={
-          "visible_damage": {
-              "type": "noul",
-              "instructions": "Does the photo show physical damage to the device? Ignore the packaging.",
-          },
-      },
-  )
-  
-  print(result.answers["visible_damage"].noul)
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { readFileSync } from "node:fs";
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  const imageB64 = readFileSync("earcup.jpg").toString("base64");
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: [
-      { type: "text", text: "Customer photo for return request #8821." },
-      {
-        type: "image",
-        data: imageB64,
-        mime_type: "image/jpeg",
-        resolution: "low", // Supported values: "low", "medium", "high", "ultra_high"
-      },
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+with open("earcup.jpg", "rb") as f:
+    image_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input=[
+        {"type": "text", "text": "Customer photo for return request #8821."},
+        {
+            "type": "image",
+            "data": image_b64,
+            "mime_type": "image/jpeg",
+            "resolution": "low",  # Supported values: "low", "medium", "high", "ultra_high"
+        },
     ],
-    questions: {
-      visible_damage: {
-        type: "noul",
-        instructions: "Does the photo show physical damage to the device? Ignore the packaging.",
-      },
-    },
-  });
-  
-  const answer = result.answers?.visible_damage;
-  if (answer?.type === "noul") console.log(answer.noul);
-  ```
-
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": [
-        { "type": "text", "text": "Customer photo for return request #8821." },
-        { "type": "image", "data": "<BASE64_IMAGE_DATA>", "mime_type": "image/jpeg", "resolution": "low" }
-      ],
-      "questions": {
+    questions={
         "visible_damage": {
-          "type": "noul",
-          "instructions": "Does the photo show physical damage to the device? Ignore the packaging."
-        }
+            "type": "noul",
+            "instructions": "Does the photo show physical damage to the device? Ignore the packaging.",
+        },
+    },
+)
+
+print(result.answers["visible_damage"].noul)
+```
+
+JavaScript
+
+```javascript
+import { readFileSync } from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+const imageB64 = readFileSync("earcup.jpg").toString("base64");
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: [
+    { type: "text", text: "Customer photo for return request #8821." },
+    {
+      type: "image",
+      data: imageB64,
+      mime_type: "image/jpeg",
+      resolution: "low", // Supported values: "low", "medium", "high", "ultra_high"
+    },
+  ],
+  questions: {
+    visible_damage: {
+      type: "noul",
+      instructions: "Does the photo show physical damage to the device? Ignore the packaging.",
+    },
+  },
+});
+
+const answer = result.answers?.visible_damage;
+if (answer?.type === "noul") console.log(answer.noul);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": [
+      { "type": "text", "text": "Customer photo for return request #8821." },
+      { "type": "image", "data": "<BASE64_IMAGE_DATA>", "mime_type": "image/jpeg", "resolution": "low" }
+    ],
+    "questions": {
+      "visible_damage": {
+        "type": "noul",
+        "instructions": "Does the photo show physical damage to the device? Ignore the packaging."
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-### Audio  {% id="audio" %}
+### Audio {#audio}
 
 Pass a public or signed HTTPS URL, upload local recordings with the
 [Files API](/docs/files), or send inline base64 bytes. The model evaluates
@@ -999,120 +954,114 @@ making it suitable for call triage, QA, and speech evaluation.
 This example checks a speech recording for its topic and scores the speaker's
 delivery:
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
-              "mime_type": "audio/wav",
-          },
-      ],
-      questions={
-          "mentions_launch": {
-              "type": "noul",
-              "instructions": "Is the speaker talking about a product campaign launch?",
-          },
-          "delivery": {
-              "type": "score",
-              "instructions": "How fluent and prepared does the speaker sound?",
-              "criteria": [
-                  "Hesitant, searching for notes, or self-correcting.",
-                  "Mostly steady with minor pauses.",
-                  "Polished, fluent, and confident throughout.",
-              ],
-          },
-      },
-  )
-  
-  print(result.answers["mentions_launch"].noul, result.answers["delivery"].score)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: [
-      {
-        type: "audio",
-        uri: "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
-        mime_type: "audio/wav",
-      },
-    ],
-    questions: {
-      mentions_launch: {
-        type: "noul",
-        instructions: "Is the speaker talking about a product campaign launch?",
-      },
-      delivery: {
-        type: "score",
-        instructions: "How fluent and prepared does the speaker sound?",
-        criteria: [
-          "Hesitant, searching for notes, or self-correcting.",
-          "Mostly steady with minor pauses.",
-          "Polished, fluent, and confident throughout.",
-        ],
-      },
-    },
-  });
-  
-  const launch = result.answers?.mentions_launch;
-  const delivery = result.answers?.delivery;
-  if (launch?.type === "noul" && delivery?.type === "score") {
-    console.log(launch.noul, delivery.score);
-  }
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": [
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input=[
         {
-          "type": "audio",
-          "uri": "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
-          "mime_type": "audio/wav"
-        }
-      ],
-      "questions": {
+            "type": "audio",
+            "uri": "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
+            "mime_type": "audio/wav",
+        },
+    ],
+    questions={
         "mentions_launch": {
-          "type": "noul",
-          "instructions": "Is the speaker talking about a product campaign launch?"
+            "type": "noul",
+            "instructions": "Is the speaker talking about a product campaign launch?",
         },
         "delivery": {
-          "type": "score",
-          "instructions": "How fluent and prepared does the speaker sound?",
-          "criteria": [
-            "Hesitant, searching for notes, or self-correcting.",
-            "Mostly steady with minor pauses.",
-            "Polished, fluent, and confident throughout."
-          ]
-        }
+            "type": "score",
+            "instructions": "How fluent and prepared does the speaker sound?",
+            "criteria": [
+                "Hesitant, searching for notes, or self-correcting.",
+                "Mostly steady with minor pauses.",
+                "Polished, fluent, and confident throughout.",
+            ],
+        },
+    },
+)
+
+print(result.answers["mentions_launch"].noul, result.answers["delivery"].score)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: [
+    {
+      type: "audio",
+      uri: "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
+      mime_type: "audio/wav",
+    },
+  ],
+  questions: {
+    mentions_launch: {
+      type: "noul",
+      instructions: "Is the speaker talking about a product campaign launch?",
+    },
+    delivery: {
+      type: "score",
+      instructions: "How fluent and prepared does the speaker sound?",
+      criteria: [
+        "Hesitant, searching for notes, or self-correcting.",
+        "Mostly steady with minor pauses.",
+        "Polished, fluent, and confident throughout.",
+      ],
+    },
+  },
+});
+
+const launch = result.answers?.mentions_launch;
+const delivery = result.answers?.delivery;
+if (launch?.type === "noul" && delivery?.type === "score") {
+  console.log(launch.noul, delivery.score);
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "https://storage.googleapis.com/generativeai-downloads/audio/rehearsing.wav",
+        "mime_type": "audio/wav"
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    ],
+    "questions": {
+      "mentions_launch": {
+        "type": "noul",
+        "instructions": "Is the speaker talking about a product campaign launch?"
+      },
+      "delivery": {
+        "type": "score",
+        "instructions": "How fluent and prepared does the speaker sound?",
+        "criteria": [
+          "Hesitant, searching for notes, or self-correcting.",
+          "Mostly steady with minor pauses.",
+          "Polished, fluent, and confident throughout."
+        ]
+      }
+    }
+  }'
+```
 
 For local files or recordings larger than 15 MB, upload once with the
 [Files API](/docs/files) and pass the returned URI (the same pattern works for
@@ -1123,7 +1072,7 @@ uploaded = client.files.upload(file="support_call.wav")
 audio_block = {"type": "audio", "uri": uploaded.uri, "mime_type": uploaded.mime_type}
 ```
 
-### Video  {% id="video" %}
+### Video {#video}
 
 Pass video through the [Files API](/docs/files), a public YouTube URL, a public
 or signed HTTPS URL, or inline base64 bytes. Set resolution to low when fine
@@ -1132,144 +1081,138 @@ visual detail isn't needed.
 This example compares a public MP4 clip and a public YouTube video at low
 resolution:
 
-{% tabs %}
-  {% tab filename="decisions.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  result = client.decisions.create(
-      model="gemini-decision-1",
-      input=[
-          {"type": "text", "text": "Clip A:"},
-          {
-              "type": "video",
-              "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
-              "mime_type": "video/mp4",
-              "resolution": "low",
-          },
-          {"type": "text", "text": "\nClip B:"},
-          {
-              "type": "video",
-              "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
-              "mime_type": "video/mp4",
-              "resolution": "low",
-          },
-      ],
-      questions={
-          "has_fire": {
-              "type": "choice",
-              "instructions": "Which clip shows fire or flames?",
-              "criteria": {
-                  "clip_a": "Clip A only",
-                  "clip_b": "Clip B only",
-                  "both": "Both clips",
-                  "neither": "Neither clip",
-              },
-          },
-      },
-  )
-  
-  print(result.answers["has_fire"].choice, result.answers["has_fire"].confidence)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="decisions.mjs" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiVersion: "v1beta" });
-  
-  const result = await ai.decisions.create({
-    model: "gemini-decision-1",
-    input: [
-      { type: "text", text: "Clip A:" },
-      {
-        type: "video",
-        uri: "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
-        mime_type: "video/mp4",
-        resolution: "low",
-      },
-      { type: "text", text: "\nClip B:" },
-      {
-        type: "video",
-        uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg",
-        mime_type: "video/mp4",
-        resolution: "low",
-      },
-    ],
-    questions: {
-      has_fire: {
-        type: "choice",
-        instructions: "Which clip shows fire or flames?",
-        criteria: {
-          clip_a: "Clip A only",
-          clip_b: "Clip B only",
-          both: "Both clips",
-          neither: "Neither clip",
-        },
-      },
-    },
-  });
-  
-  const answer = result.answers?.has_fire;
-  if (answer?.type === "choice") console.log(answer.choice, answer.confidence);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab filename="decisions.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-decision-1",
-      "input": [
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input=[
         {"type": "text", "text": "Clip A:"},
         {
-          "type": "video",
-          "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
-          "mime_type": "video/mp4",
-          "resolution": "low"
+            "type": "video",
+            "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
+            "mime_type": "video/mp4",
+            "resolution": "low",
         },
         {"type": "text", "text": "\nClip B:"},
         {
-          "type": "video",
-          "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
-          "mime_type": "video/mp4",
-          "resolution": "low"
-        }
-      ],
-      "questions": {
+            "type": "video",
+            "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+            "mime_type": "video/mp4",
+            "resolution": "low",
+        },
+    ],
+    questions={
         "has_fire": {
-          "type": "choice",
-          "instructions": "Which clip shows fire or flames?",
-          "criteria": {
-            "clip_a": "Clip A only",
-            "clip_b": "Clip B only",
-            "both": "Both clips",
-            "neither": "Neither clip"
-          }
+            "type": "choice",
+            "instructions": "Which clip shows fire or flames?",
+            "criteria": {
+                "clip_a": "Clip A only",
+                "clip_b": "Clip B only",
+                "both": "Both clips",
+                "neither": "Neither clip",
+            },
+        },
+    },
+)
+
+print(result.answers["has_fire"].choice, result.answers["has_fire"].confidence)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiVersion: "v1beta" });
+
+const result = await ai.decisions.create({
+  model: "gemini-decision-1",
+  input: [
+    { type: "text", text: "Clip A:" },
+    {
+      type: "video",
+      uri: "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
+      mime_type: "video/mp4",
+      resolution: "low",
+    },
+    { type: "text", text: "\nClip B:" },
+    {
+      type: "video",
+      uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+      mime_type: "video/mp4",
+      resolution: "low",
+    },
+  ],
+  questions: {
+    has_fire: {
+      type: "choice",
+      instructions: "Which clip shows fire or flames?",
+      criteria: {
+        clip_a: "Clip A only",
+        clip_b: "Clip B only",
+        both: "Both clips",
+        neither: "Neither clip",
+      },
+    },
+  },
+});
+
+const answer = result.answers?.has_fire;
+if (answer?.type === "choice") console.log(answer.choice, answer.confidence);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-decision-1",
+    "input": [
+      {"type": "text", "text": "Clip A:"},
+      {
+        "type": "video",
+        "uri": "https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4",
+        "mime_type": "video/mp4",
+        "resolution": "low"
+      },
+      {"type": "text", "text": "\nClip B:"},
+      {
+        "type": "video",
+        "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+        "mime_type": "video/mp4",
+        "resolution": "low"
+      }
+    ],
+    "questions": {
+      "has_fire": {
+        "type": "choice",
+        "instructions": "Which clip shows fire or flames?",
+        "criteria": {
+          "clip_a": "Clip A only",
+          "clip_b": "Clip B only",
+          "both": "Both clips",
+          "neither": "Neither clip"
         }
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-### Media resolution  {% id="media-resolution" %}
+### Media resolution {#media-resolution}
 
 Set [media resolution](/docs/media-resolution) on image, video, and document
 blocks (`low`, `medium`, `high`, or `ultra_high`) to control token cost and
 visual detail. Ultra-high resolution applies to images only; audio blocks don't
 use resolution settings.
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 *   Keep each question focused on a single decision or rubric. Complex rubrics
     work in one question when criteria are explicit, or you can split
@@ -1296,7 +1239,7 @@ use resolution settings.
     classification. Write explicit criteria, test with adversarial examples,
     and keep a human or a second check on high-stakes actions such as payouts.
 
-## Decisions API or structured output  {% id="when-to-use" %}
+## Decisions API or structured output {#when-to-use}
 
 Use the Decisions API when you need calibrated probabilities over closed-ended
 outcomes:
@@ -1314,7 +1257,7 @@ outcomes:
 | Many independent checks over the same input in one call | Tool calls with arguments |
 | Low latency and zero output token cost | Multi-step reasoning |
 
-## Request and response reference  {% id="request" %}
+## Request and response reference {#request}
 
 | Field | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
@@ -1356,7 +1299,7 @@ a `message` and a `code` (`safety`, `prohibited_content`, `blocklist`,
 }
 ```
 
-## Limits  {% id="limits" %}
+## Limits {#limits}
 
 | Limit | Value |
 | :--- | :--- |
@@ -1373,7 +1316,7 @@ a `message` and a `code` (`safety`, `prohibited_content`, `blocklist`,
 When a request exceeds a limit or fails key validation, the API returns HTTP 400
 with an error message that names the rule you exceeded.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 *   Available on the Gemini Developer API (v1beta) with
     [Gemini Decision 1](/docs/models/gemini-decision-1) only.
@@ -1388,7 +1331,7 @@ with an error message that names the rule you exceeded.
     [Batch API](/docs/batch-api), or Flex or Priority inference. Repeated input
     across requests counts in full.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Test yes/no, choice, and score questions interactively on custom text and
     media in the [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true),

@@ -6,69 +6,40 @@
 
 # Rotating a webhook signing secret
 
-{% callout type="note" %}
-  You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/rotate-signing-secret?api-version=v1) is also available.
+> **Note:**
+> 
+> You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/rotate-signing-secret?api-version=v1) is also available.
 
-{% /callout %}
-
-{% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/webhooks/{id}:rotateSigningSecret`
+`POST` `https://generativelanguage.googleapis.com/v1beta/webhooks/{id}:rotateSigningSecret`
 
 Generates a new signing secret for a Webhook.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  The ID of the webhook for which to generate a signing secret.
+The ID of the webhook for which to generate a signing secret.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/webhooks/$WEBHOOK_ID:rotateSigningSecret" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/webhooks/$WEBHOOK_ID:rotateSigningSecret" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+## Response {#response .hide-from-toc}
 
-  {% /tab %}
+**secret**: `string`
 
-  {% /tabs %}
+Output only. The newly generated signing secret.
 
-  {% /right-column %}
+**Example response** {.example-heading}
 
-{% /two-column-layout %}
-
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
-
-  {% section class="api-ref-property-list" %}
-  **secret**: `string`
-
-  Output only. The newly generated signing secret.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "secret": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "secret": "string"
+}
+```
 

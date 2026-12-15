@@ -6,75 +6,102 @@
 
 # Veo 3.1
 
-{% callout type="warning" %}
-   `veo-3.1-generate-preview` and
-  `veo-3.1-fast-generate-preview` were [shut down](/docs/deprecations) on
-  **October 22, 2026**; migrate to
-  [Gemini Omni Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`) or
-  the GA models available through the
-  [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate)
-  to avoid service interruptions. 
-
-{% /callout %}
+> **Warning:**
+> 
+>  `veo-3.1-generate-preview` and
+> `veo-3.1-fast-generate-preview` were [shut down](/docs/deprecations) on
+> **October 22, 2026**; migrate to
+> [Gemini Omni Flash](/docs/models/gemini-omni-flash) (`gemini-omni-1.2-flash`) or
+> the GA models available through the
+> [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate)
+> to avoid service interruptions.
 
 A state-of-the-art cinematic engine designed for high-end creative storytelling
 and experimental video production. Veo 3.1 is best for professional-grade 4K
 output, natively synchronized audio generation, and complex camera movements
 that require the highest level of temporal consistency and artistic control.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Video generation](/docs/video) page for full coverage of
 features and capabilities.
 
-## veo-3.1-generate-preview  {% id="veo-31-generate-preview" %}
+## veo-3.1-generate-preview {#veo-31-generate-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Gemini API**
-    `veo-3.1-generate-preview`
-    `veo-3.1-fast-generate-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Gemini API**
+`veo-3.1-generate-preview`
+`veo-3.1-fast-generate-preview`
 
-  *     **Input** Text, Image
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Video with audio
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Input**
+Text, Image
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Limits
+**Output**
+Video with audio
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Text input** 1,024 tokens
+Limits
 
-    **Output video** 1
+</td>
+<td>
 
+**Text input**
+1,024 tokens
 
-  ---
+**Output video**
+1
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  * January 2026
-{% /table %}
+</td>
+<td>
+
+January 2026
+
+</td>
+</tr>
+</tbody>
+</table>
 

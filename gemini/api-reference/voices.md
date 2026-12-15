@@ -6,456 +6,348 @@
 
 # Gemini Voices API
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
-
-{% /callout %}
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
 The Voices API allows you to create custom voices from natural language prompts (Voice Design) or from reference audio and speaker consent recordings (Voice Replication), as well as list, retrieve, and manage custom and prebuilt voices for Text-to-Speech (TTS) synthesis.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a voice](/api-reference/voices/create-voice)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/voices`
+</th>
+<th>
 
-    Creates a custom voice from a natural-language prompt (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings (`VOICE_TYPE_REPLICATED`).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a voice](/api-reference/voices/create-voice)
 
-  * [Listing voices](/api-reference/voices/list-voices)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/voices`
+</th>
+<th>
 
-    Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.
+`POST` `/v1beta/voices`
 
+Creates a custom voice from a natural-language prompt (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings (`VOICE_TYPE_REPLICATED`).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a voice](/api-reference/voices/get-voice)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/voices/{voicesId}`
+[Listing voices](/api-reference/voices/list-voices)
 
-    Gets a custom stored voice (`store = true`) by resource name.
+</td>
+<td>
 
+`GET` `/v1beta/voices`
 
-  ---
+Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.
 
-  * [Deleting a voice](/api-reference/voices/delete-voice)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/voices/{voicesId}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Deletes a custom stored voice (`store = true`) by resource name.
+[Getting a voice](/api-reference/voices/get-voice)
 
-{% /table %}
+</td>
+<td>
 
-## Resources  {% id="resources" %}
+`GET` `/v1beta/voices/{voicesId}`
 
-### Voice  {% id="Resource:Voice" %}
+Gets a custom stored voice (`store = true`) by resource name.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a voice](/api-reference/voices/delete-voice)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/voices/{voicesId}`
+
+Deletes a custom stored voice (`store = true`) by resource name.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### Voice {#Resource:Voice}
 
 A voice resource representing either a custom voice that you create or a
 prebuilt system voice (returned when listing voices).
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **type**: {% mark %}required{% /mark %} `VoiceType`
+**type**: required `VoiceType`
 
-  The type of the voice. When creating a voice, must be `"replicated"` or `"prompted"`. When listing voices, may also be `"prebuilt"`.
+The type of the voice. When creating a voice, must be `"replicated"` or `"prompted"`. When listing voices, may also be `"prebuilt"`.
 
-  {% /summary %}
+Possible values:
 
-  Possible values:
+- `replicated`: A custom voice replicated from a reference audio sample and speaker consent recording.
+- `prompted`: A custom voice generated from a natural-language text prompt (optionally editing or remixing a `base_voice`).
+- `prebuilt`: A built-in system voice from Google's voice catalog (e.g., `Puck`, `Charon`). Returned in responses; cannot be specified as the type when creating a voice.
 
-  - `replicated`: A custom voice replicated from a reference audio sample and speaker consent recording.
-  - `prompted`: A custom voice generated from a natural-language text prompt (optionally editing or remixing a `base_voice`).
-  - `prebuilt`: A built-in system voice from Google's voice catalog (e.g., `Puck`, `Charon`). Returned in responses; cannot be specified as the type when creating a voice.
+**id**: `string`
 
-  {% /details %}
+Output only. The unique identifier of the voice.
 
-  {% hr /%}
+- For Google-managed custom voices (`store = true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass `voices/{id}` as the `name` when getting or deleting the voice, and pass `{id}` directly to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
+- For prebuilt catalog voices (`"prebuilt"` returned when listing voices), this is the speaker name (for example, `Puck` or `Charon`).
+- Unset when the voice is created with `store = false`.
 
-  **id**: `string`
+**model**: `string`
 
-  Output only. The unique identifier of the voice.
+Optional. The model used to design or replicate the voice. If omitted when creating a voice, defaults to the latest supported voice design model. Returned when creating, getting, or listing custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis model.
 
-  - For Google-managed custom voices (`store = true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass `voices/{id}` as the `name` when getting or deleting the voice, and pass `{id}` directly to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
-  - For prebuilt catalog voices (`"prebuilt"` returned when listing voices), this is the speaker name (for example, `Puck` or `Charon`).
-  - Unset when the voice is created with `store = false`.
+**key**: `string`
 
-  {% hr /%}
+Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only when creating a voice with `type` `"replicated"` and `store` `false`. Pass this key to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
 
-  **model**: `string`
+**replicated**: `ReplicatedVoice`
 
-  Optional. The model used to design or replicate the voice. If omitted when creating a voice, defaults to the latest supported voice design model. Returned when creating, getting, or listing custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis model.
+Input only. Parameters for replicated voice generation. Required on input when `type` is `"replicated"`. Not returned in responses.
 
-  {% hr /%}
+**source_audio**: required `AudioData`
 
-  **key**: `string`
+The reference audio sample of the speaker's voice to replicate. Must be an unmodified recording of an adult human voice.
 
-  Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only when creating a voice with `type` `"replicated"` and `store` `false`. Pass this key to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
+**mime_type**: required `string`
 
-  {% hr /%}
+The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`).
 
-  {% details %}
-  {% summary %}
-  **replicated**: `ReplicatedVoice`
+**data**: required `string`
 
-  Input only. Parameters for replicated voice generation. Required on input when `type` is `"replicated"`. Not returned in responses.
+The raw audio bytes.
 
-  {% /summary %}
+**consent_audio**: required `AudioData`
 
-  {% details %}
-  {% summary %}
-  **source_audio**: {% mark %}required{% /mark %} `AudioData`
+Audio recording of the same speaker reading the required consent phrase, confirming authorization to replicate the voice.
 
-  The reference audio sample of the speaker's voice to replicate. Must be an unmodified recording of an adult human voice.
+**mime_type**: required `string`
 
-  {% /summary %}
+The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`).
 
-  **mime_type**: {% mark %}required{% /mark %} `string`
+**data**: required `string`
 
-  The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`).
+The raw audio bytes.
 
-  **data**: {% mark %}required{% /mark %} `string`
+**expire_time**: `string`
 
-  The raw audio bytes.
+Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time is extended when the voice is used for speech synthesis or as a `base_voice` when creating another voice. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
 
-  {% /details %}
+**display_name**: `string`
 
-  {% details %}
-  {% summary %}
-  **consent_audio**: {% mark %}required{% /mark %} `AudioData`
+Optional. User-provided display name for a stored voice (`store = true`), or the catalog name for a prebuilt voice.
 
-  Audio recording of the same speaker reading the required consent phrase, confirming authorization to replicate the voice.
+**prompted**: `PromptedVoice`
 
-  {% /summary %}
+Parameters for prompted voice generation. Required when creating a voice with `type` `"prompted"`. Returned when creating, getting, or listing prompted voices.
 
-  **mime_type**: {% mark %}required{% /mark %} `string`
+**input**: required `string`
 
-  The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`).
+The natural-language prompt describing the desired voice, e.g. "A deep, booming male voice of a massive evil ogre in his middle years."
 
-  **data**: {% mark %}required{% /mark %} `string`
+**base_voice**: `string`
 
-  The raw audio bytes.
+Optional. The name or ID of an existing base voice to edit or remix. Use the voice name for prebuilt voices (e.g., `Puck`) or the voice ID for previously created voices (e.g., `voice_abc123`). This can be any prompted or replicated voice that the user has access to. When present, `input` describes relative alterations to make to the base voice.
 
-  {% /details %}
+**language_code**: `string`
 
-  {% /details %}
+Optional. Primary BCP-47 language tag (e.g. "en-US", "fr-FR").
 
-  {% hr /%}
+**region_code**: `string`
 
-  **expire_time**: `string`
+Optional. ISO 3166-1 alpha-2 or UN M.49 geographic region code (e.g. "US", "GB", "001").
 
-  Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time is extended when the voice is used for speech synthesis or as a `base_voice` when creating another voice. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
+**accent**: `string`
 
-  {% hr /%}
+Optional. Regional accent descriptor (e.g. "American", "British").
 
-  **display_name**: `string`
+**persona**: `string`
 
-  Optional. User-provided display name for a stored voice (`store = true`), or the catalog name for a prebuilt voice.
+Optional. Intended persona or character archetype (e.g. "Warm, Friendly", "Narrator").
 
-  {% hr /%}
+**context**: `string`
 
-  {% details %}
-  {% summary %}
-  **prompted**: `PromptedVoice`
+Optional. Optimal usage context or domain (e.g. "Conversational", "Audiobook", "News").
 
-  Parameters for prompted voice generation. Required when creating a voice with `type` `"prompted"`. Returned when creating, getting, or listing prompted voices.
+**gender**: `string`
 
-  {% /summary %}
+Optional. Perceived voice gender presentation (e.g. "female", "male", "neutral").
 
-  **input**: {% mark %}required{% /mark %} `string`
+**pitch**: `Pitch`
 
-  The natural-language prompt describing the desired voice, e.g. "A deep, booming male voice of a massive evil ogre in his middle years."
+Optional. Voice pitch classification.
 
-  **base_voice**: `string`
+Possible values:
 
-  Optional. The name or ID of an existing base voice to edit or remix. Use the voice name for prebuilt voices (e.g., `Puck`) or the voice ID for previously created voices (e.g., `voice_abc123`). This can be any prompted or replicated voice that the user has access to. When present, `input` describes relative alterations to make to the base voice.
+- `low`: Lower pitch voice.
+- `medium`: Medium pitch voice.
+- `high`: Higher pitch voice.
 
-  {% /details %}
+**description**: `string`
 
-  {% hr /%}
+Optional. Descriptive summary of vocal timbre, personality, and tone.
 
-  **language_code**: `string`
+**usage**: `Usage`
 
-  Optional. Primary BCP-47 language tag (e.g. "en-US", "fr-FR").
+Output only. Token usage statistics for the voice creation request. Populated only in the response when creating a voice with `type` `"prompted"`; unset for `"replicated"` and when getting or listing voices.
 
-  {% hr /%}
+**total_input_tokens**: `integer`
 
-  **region_code**: `string`
+Number of tokens in the prompt (context).
 
-  Optional. ISO 3166-1 alpha-2 or UN M.49 geographic region code (e.g. "US", "GB", "001").
+**initial_input_tokens**: `integer`
 
-  {% hr /%}
+Number of input tokens used in the first turn of this interaction.
 
-  **accent**: `string`
+**input_tokens_by_modality**: `ModalityTokens array`
 
-  Optional. Regional accent descriptor (e.g. "American", "British").
+A breakdown of input token usage by modality.
 
-  {% hr /%}
+**modality**: `ResponseModality`
 
-  **persona**: `string`
+The modality associated with the token count.
 
-  Optional. Intended persona or character archetype (e.g. "Warm, Friendly", "Narrator").
+Possible values:
 
-  {% hr /%}
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  **context**: `string`
+**tokens**: `integer`
 
-  Optional. Optimal usage context or domain (e.g. "Conversational", "Audiobook", "News").
+Number of tokens for the modality.
 
-  {% hr /%}
+**total_cached_tokens**: `integer`
 
-  **gender**: `string`
+Number of tokens in the cached part of the prompt (the cached content).
 
-  Optional. Perceived voice gender presentation (e.g. "female", "male", "neutral").
+**cached_tokens_by_modality**: `ModalityTokens array`
 
-  {% hr /%}
+A breakdown of cached token usage by modality.
 
-  {% details %}
-  {% summary %}
-  **pitch**: `Pitch`
+**modality**: `ResponseModality`
 
-  Optional. Voice pitch classification.
+The modality associated with the token count.
 
-  {% /summary %}
+Possible values:
 
-  Possible values:
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  - `low`: Lower pitch voice.
-  - `medium`: Medium pitch voice.
-  - `high`: Higher pitch voice.
+**tokens**: `integer`
 
-  {% /details %}
+Number of tokens for the modality.
 
-  {% hr /%}
+**total_output_tokens**: `integer`
 
-  **description**: `string`
+Total number of tokens across all the generated responses.
 
-  Optional. Descriptive summary of vocal timbre, personality, and tone.
+**output_tokens_by_modality**: `ModalityTokens array`
 
-  {% hr /%}
+A breakdown of output token usage by modality.
 
-  {% details %}
-  {% summary %}
-  **usage**: `Usage`
+**modality**: `ResponseModality`
 
-  Output only. Token usage statistics for the voice creation request. Populated only in the response when creating a voice with `type` `"prompted"`; unset for `"replicated"` and when getting or listing voices.
+The modality associated with the token count.
 
-  {% /summary %}
+Possible values:
 
-  **total_input_tokens**: `integer`
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  Number of tokens in the prompt (context).
+**tokens**: `integer`
 
-  **initial_input_tokens**: `integer`
+Number of tokens for the modality.
 
-  Number of input tokens used in the first turn of this interaction.
+**total_tool_use_tokens**: `integer`
 
-  {% details %}
-  {% summary %}
-  **input_tokens_by_modality**: `ModalityTokens array`
+Number of tokens present in tool-use prompt(s).
 
-  A breakdown of input token usage by modality.
+**tool_use_tokens_by_modality**: `ModalityTokens array`
 
-  {% /summary %}
+A breakdown of tool-use token usage by modality.
 
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
+**modality**: `ResponseModality`
 
-  The modality associated with the token count.
+The modality associated with the token count.
 
-  {% /summary %}
+Possible values:
 
-  Possible values:
+- `text`: Indicates the model should return text.
+- `image`: Indicates the model should return images.
+- `audio`: Indicates the model should return audio.
+- `video`: Indicates the model should return video.
+- `document`: Indicates the model should return documents.
 
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
+**tokens**: `integer`
 
-  {% /details %}
+Number of tokens for the modality.
 
-  **tokens**: `integer`
+**total_thought_tokens**: `integer`
 
-  Number of tokens for the modality.
+Number of tokens of thoughts for thinking models.
 
-  {% /details %}
+**total_tokens**: `integer`
 
-  **total_cached_tokens**: `integer`
+Total token count for the interaction request (prompt + responses + other internal tokens).
 
-  Number of tokens in the cached part of the prompt (the cached content).
+**grounding_tool_count**: `GroundingToolCount array`
 
-  {% details %}
-  {% summary %}
-  **cached_tokens_by_modality**: `ModalityTokens array`
+Grounding tool count.
 
-  A breakdown of cached token usage by modality.
+**type**: `string enum`
 
-  {% /summary %}
+The grounding tool type associated with the count.
 
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
+Possible values:
 
-  The modality associated with the token count.
+- `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
+- `google_maps`: Grounding with Google Maps.
 
-  {% /summary %}
+**count**: `integer`
 
-  Possible values:
+The number of grounding tool counts.
 
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
+**sample_audio**: `AudioData`
 
-  {% /details %}
+Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated only when creating or getting a voice with `type` `"prompted"`; unset when listing voices and for `"replicated"` or `"prebuilt"` voices.
 
-  **tokens**: `integer`
+**mime_type**: required `string`
 
-  Number of tokens for the modality.
+The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`).
 
-  {% /details %}
+**data**: required `string`
 
-  **total_output_tokens**: `integer`
-
-  Total number of tokens across all the generated responses.
-
-  {% details %}
-  {% summary %}
-  **output_tokens_by_modality**: `ModalityTokens array`
-
-  A breakdown of output token usage by modality.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
-
-  The modality associated with the token count.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
-
-  {% /details %}
-
-  **tokens**: `integer`
-
-  Number of tokens for the modality.
-
-  {% /details %}
-
-  **total_tool_use_tokens**: `integer`
-
-  Number of tokens present in tool-use prompt(s).
-
-  {% details %}
-  {% summary %}
-  **tool_use_tokens_by_modality**: `ModalityTokens array`
-
-  A breakdown of tool-use token usage by modality.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **modality**: `ResponseModality`
-
-  The modality associated with the token count.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `text`: Indicates the model should return text.
-  - `image`: Indicates the model should return images.
-  - `audio`: Indicates the model should return audio.
-  - `video`: Indicates the model should return video.
-  - `document`: Indicates the model should return documents.
-
-  {% /details %}
-
-  **tokens**: `integer`
-
-  Number of tokens for the modality.
-
-  {% /details %}
-
-  **total_thought_tokens**: `integer`
-
-  Number of tokens of thoughts for thinking models.
-
-  **total_tokens**: `integer`
-
-  Total token count for the interaction request (prompt + responses + other internal tokens).
-
-  {% details %}
-  {% summary %}
-  **grounding_tool_count**: `GroundingToolCount array`
-
-  Grounding tool count.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
-
-  The grounding tool type associated with the count.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `google_search`: Grounding with Google Web Search and Image Search, & Web Grounding for Enterprise.
-  - `google_maps`: Grounding with Google Maps.
-
-  {% /details %}
-
-  **count**: `integer`
-
-  The number of grounding tool counts.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **sample_audio**: `AudioData`
-
-  Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated only when creating or getting a voice with `type` `"prompted"`; unset when listing voices and for `"replicated"` or `"prebuilt"` voices.
-
-  {% /summary %}
-
-  **mime_type**: {% mark %}required{% /mark %} `string`
-
-  The IANA MIME type of the audio data (for example, `audio/wav` or `audio/mpeg`).
-
-  **data**: {% mark %}required{% /mark %} `string`
-
-  The raw audio bytes.
-
-  {% /details %}
-
-{% /section %}
+The raw audio bytes.
 

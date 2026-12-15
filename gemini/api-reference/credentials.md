@@ -6,119 +6,139 @@
 
 # Gemini Credentials API
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
-
-{% /callout %}
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
 The Credentials API allows you to create, retrieve, update, list, and delete server-managed credentials (such as API keys, OAuth2 tokens, HTTP Bearer tokens, and environment variables) to authenticate tool calls and MCP servers.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a credential](/api-reference/credentials/create-credential)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/credentials`
+</th>
+<th>
 
-    Creates a new credential.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a credential](/api-reference/credentials/create-credential)
 
-  * [Listing credentials](/api-reference/credentials/list-credentials)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/credentials`
+</th>
+<th>
 
-    Lists credentials.
+`POST` `/v1beta/credentials`
 
+Creates a new credential.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a credential](/api-reference/credentials/get-credential)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/credentials/{id}`
+[Listing credentials](/api-reference/credentials/list-credentials)
 
-    Gets a credential by ID.
+</td>
+<td>
 
+`GET` `/v1beta/credentials`
 
-  ---
+Lists credentials.
 
-  * [Updating a credential](/api-reference/credentials/update-credential)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/credentials/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Updates a credential.
+[Getting a credential](/api-reference/credentials/get-credential)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/credentials/{id}`
 
-  * [Deleting a credential](/api-reference/credentials/delete-credential)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/credentials/{id}`
+Gets a credential by ID.
 
-    Deletes a credential.
+</td>
+</tr>
+<tr>
+<td>
 
-{% /table %}
+[Updating a credential](/api-reference/credentials/update-credential)
 
-## Resources  {% id="resources" %}
+</td>
+<td>
 
-### Credential  {% id="Resource:Credential" %}
+`PATCH` `/v1beta/credentials/{id}`
+
+Updates a credential.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a credential](/api-reference/credentials/delete-credential)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/credentials/{id}`
+
+Deletes a credential.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### Credential {#Resource:Credential}
 
 Server-managed credential resource stored in Secret Manager.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Output only. Identifier. Unique identifier for the credential.
+Output only. Identifier. Unique identifier for the credential.
 
-  {% hr /%}
+**type**: required `string enum`
 
-  {% details %}
-  {% summary %}
-  **type**: {% mark %}required{% /mark %} `string enum`
+Output only. The type of credential.
 
-  Output only. The type of credential.
+Possible values:
 
-  {% /summary %}
+- `bearer_token`: Static token injected as header. No refresh logic.
+- `oauth2`: Auto-refresh expired access tokens using stored refresh token.
+- `environment_variable`: Environment variable injected into sandbox container.
 
-  Possible values:
+**status**: `string enum`
 
-  - `bearer_token`: Static token injected as header. No refresh logic.
-  - `oauth2`: Auto-refresh expired access tokens using stored refresh token.
-  - `environment_variable`: Environment variable injected into sandbox container.
+Output only. Current status of the credential.
 
-  {% /details %}
+Possible values:
 
-  {% hr /%}
+- `active`: The credential is active and valid for use.
+- `revoked`: The credential has been revoked and is no longer valid.
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+**create_time**: `string`
 
-  Output only. Current status of the credential.
+Output only. The timestamp when the credential was created.
 
-  {% /summary %}
+**update_time**: `string`
 
-  Possible values:
-
-  - `active`: The credential is active and valid for use.
-  - `revoked`: The credential has been revoked and is no longer valid.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **create_time**: `string`
-
-  Output only. The timestamp when the credential was created.
-
-  {% hr /%}
-
-  **update_time**: `string`
-
-  Output only. The timestamp when the credential was last updated.
-
-{% /section %}
+Output only. The timestamp when the credential was last updated.
 

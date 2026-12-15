@@ -6,14 +6,13 @@
 
 # Generate images using Imagen
 
-{% callout type="warning" %}
-  Imagen models are shut down. Use Nano Banana for image generation.
-
-{% /callout %}
+> **Warning:**
+> 
+> Imagen models are shut down. Use Nano Banana for image generation.
 
 Imagen is Google's legacy image generation model. It is now shut down and no longer available in the Gemini API.
 
-## Migrate to Nano Banana  {% id="migrate-to-nano-banana" %}
+## Migrate to Nano Banana {#migrate-to-nano-banana}
 
 Migrate to Nano Banana for image generation:
 

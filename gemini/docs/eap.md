@@ -12,21 +12,20 @@ program is to provide early access to upcoming [**Gemini API**](/docs) and
 [**Google AI Studio**](https://ai.studio) models and features before
 they are made available to the general public.
 
-{% callout type="warning" %}
-  **Important:** This program is separate from **Gemini platform (fka. Vertex AI)**.
-  For inquiries regarding Gemini platform (fka. Vertex AI) early access programs,
-  reach out to your Google Cloud points of contact.
+> **Warning:**
+> 
+> **Important:** This program is separate from **Gemini platform (fka. Vertex AI)**.
+> For inquiries regarding Gemini platform (fka. Vertex AI) early access programs,
+> reach out to your Google Cloud points of contact.
 
-{% /callout %}
-
-## Program goals  {% id="program-goals" %}
+## Program goals {#program-goals}
 
 The primary objective of the EAP is to gather high-quality, actionable feedback
 from real-world use cases. This feedback is essential for refining model
 performance, improving developer tools, and ensuring that our AI offerings meet
 the rigorous standards of reliability and safety expected by our community.
 
-## Selectiveness and participation  {% id="selectiveness-and-participation" %}
+## Selectiveness and participation {#selectiveness-and-participation}
 
 Participation in the Early Access Program is by invitation only. We select
 participants based on a variety of factors, including their technical expertise,
@@ -37,7 +36,7 @@ Due to the infrastructure requirements and the experimental nature of the
 features provided, we limit the number of participants. We appreciate your
 patience and interest in building with the leading edge of Gemini technology.
 
-## Program rules and Trusted Tester Agreement (TL;DR)  {% id="program-rules" %}
+## Program rules and Trusted Tester Agreement (TL;DR) {#program-rules}
 
 Participation in the program is governed by the Trusted Tester Agreement (TTA).
 In practice, this means three core rules:
@@ -55,7 +54,7 @@ In practice, this means three core rules:
     that feature end. At that point, you can—and are encouraged to—talk about
     what you built, publish blog posts, or share demos.
 
-## Feedback and evaluations  {% id="feedback-driven-development" %}
+## Feedback and evaluations {#feedback-driven-development}
 
 Features in the EAP are experimental and subject to change. We encourage
 participants to engage actively with the engineering teams, report bugs, and

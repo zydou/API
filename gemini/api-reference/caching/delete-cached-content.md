@@ -6,143 +6,122 @@
 
 # Deleting cached content
 
-{% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/cachedContents/{id}`
+`DELETE` `https://generativelanguage.googleapis.com/v1beta/cachedContents/{id}`
 
 Deletes CachedContent resource.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  The cached content ID. Forms the resource name `cachedContents/{id}`.
+The cached content ID. Forms the resource name `cachedContents/{id}`.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/$CACHE_NAME?key=$GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/$CACHE_NAME?key=$GEMINI_API_KEY"
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  document = client.files.upload(file=media / "a11.txt")
-  model_name = "gemini-3.8-flash"
-  
-  cache = client.caches.create(
-      model=model_name,
-      config={
-          "contents": [document],
-          "system_instruction": "You are an expert analyzing transcripts.",
-      },
-  )
-  client.caches.delete(name=cache.name)
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
+document = client.files.upload(file=media / "a11.txt")
+model_name = "gemini-3.8-flash"
 
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Make sure to include the following import:
-  // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
-    apiVersion: 'v1beta',
-  });
-  const filePath = path.join(media, 'a11.txt');
-  const document = await ai.files.upload({
-    file: filePath,
-    config: {mimeType: 'text/plain'},
-  });
-  console.log('Uploaded file name:', document.name);
-  const modelName = 'gemini-3.8-flash';
-  
-  const contents = [
-    createUserContent(createPartFromUri(document.uri, document.mimeType)),
-  ];
-  
-  const cache = await ai.caches.create({
-    model: modelName,
-    config: {
-      contents: contents,
-      systemInstruction: 'You are an expert analyzing transcripts.',
+cache = client.caches.create(
+    model=model_name,
+    config={
+        "contents": [document],
+        "system_instruction": "You are an expert analyzing transcripts.",
     },
-  });
-  await ai.caches.delete({name: cache.name});
-  console.log('Cache deleted:', cache.name);
-  ```
+)
+client.caches.delete(name=cache.name)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Go" %}
-  ```go
-  ctx := context.Background()
-  client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:      os.Getenv("GEMINI_API_KEY"),
-      Backend:     genai.BackendGeminiAPI,
-      HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  
-  modelName := "gemini-3.8-flash"
-  document, err := client.Files.UploadFromPath(
-      ctx,
-      filepath.Join(getMedia(), "a11.txt"),
-      &genai.UploadFileConfig{
-          MIMEType: "text/plain",
-      },
-  )
-  if err != nil {
-      log.Fatal(err)
-  }
-  parts := []*genai.Part{
-      genai.NewPartFromURI(document.URI, document.MIMEType),
-  }
-  contents := []*genai.Content{
-      genai.NewContentFromParts(parts, genai.RoleUser),
-  }
-  
-  cache, err := client.Caches.Create(ctx, modelName, &genai.CreateCachedContentConfig{
-      Contents: contents,
-      SystemInstruction: genai.NewContentFromText(
-          "You are an expert analyzing transcripts.", genai.RoleUser,
-      ),
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  
-  _, err = client.Caches.Delete(ctx, cache.Name, &genai.DeleteCachedContentConfig{})
-  if err != nil {
-      log.Fatal(err)
-  }
-  fmt.Println("Cache deleted:", cache.Name)
-  ```
+```javascript
+// Make sure to include the following import:
+// import {GoogleGenAI} from '@google/genai';
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  apiVersion: 'v1beta',
+});
+const filePath = path.join(media, 'a11.txt');
+const document = await ai.files.upload({
+  file: filePath,
+  config: {mimeType: 'text/plain'},
+});
+console.log('Uploaded file name:', document.name);
+const modelName = 'gemini-3.8-flash';
 
-  {% /tab %}
+const contents = [
+  createUserContent(createPartFromUri(document.uri, document.mimeType)),
+];
 
-  {% /tabs %}
+const cache = await ai.caches.create({
+  model: modelName,
+  config: {
+    contents: contents,
+    systemInstruction: 'You are an expert analyzing transcripts.',
+  },
+});
+await ai.caches.delete({name: cache.name});
+console.log('Cache deleted:', cache.name);
+```
 
-  {% /right-column %}
+Go
 
-{% /two-column-layout %}
+```go
+ctx := context.Background()
+client, err := genai.NewClient(ctx, &genai.ClientConfig{
+    APIKey:      os.Getenv("GEMINI_API_KEY"),
+    Backend:     genai.BackendGeminiAPI,
+    HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+})
+if err != nil {
+    log.Fatal(err)
+}
 
-## Response  {% class="hide-from-toc" id="response" %}
+modelName := "gemini-3.8-flash"
+document, err := client.Files.UploadFromPath(
+    ctx,
+    filepath.Join(getMedia(), "a11.txt"),
+    &genai.UploadFileConfig{
+        MIMEType: "text/plain",
+    },
+)
+if err != nil {
+    log.Fatal(err)
+}
+parts := []*genai.Part{
+    genai.NewPartFromURI(document.URI, document.MIMEType),
+}
+contents := []*genai.Content{
+    genai.NewContentFromParts(parts, genai.RoleUser),
+}
 
-{% section class="api-ref-property-list" /%}
+cache, err := client.Caches.Create(ctx, modelName, &genai.CreateCachedContentConfig{
+    Contents: contents,
+    SystemInstruction: genai.NewContentFromText(
+        "You are an expert analyzing transcripts.", genai.RoleUser,
+    ),
+})
+if err != nil {
+    log.Fatal(err)
+}
+
+_, err = client.Caches.Delete(ctx, cache.Name, &genai.DeleteCachedContentConfig{})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println("Cache deleted:", cache.Name)
+```
+
+## Response {#response .hide-from-toc}
 

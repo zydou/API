@@ -18,17 +18,14 @@ Android apps also support
 Gemini models with Firebase AI Logic and App Check, storing data in Cloud
 Firestore, and signing in users with Firebase Authentication.
 
-{% callout type="note" %}
-   Note: Android apps in AI Studio are client-side only.
-  Features that require a server-side runtime, such as
-  [Google Workspace APIs](/docs/aistudio-fullstack#workspace),
-  [secrets management](/docs/aistudio-fullstack#secrets), and
-  [multiplayer](/docs/aistudio-fullstack#multiplayer), are available for web apps
-  only. 
+> Note: Android apps in AI Studio are client-side only.
+> Features that require a server-side runtime, such as
+> [Google Workspace APIs](/docs/aistudio-fullstack#workspace),
+> [secrets management](/docs/aistudio-fullstack#secrets), and
+> [multiplayer](/docs/aistudio-fullstack#multiplayer), are available for web apps
+> only.
 
-{% /callout %}
-
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 To start building an Android app:
 
@@ -44,7 +41,7 @@ You can then iterate on your app using the chat panel, just like the web
 experience. The agent manages all files in your Android project and propagates
 changes across the codebase.
 
-## Firebase integration  {% id="firebase-integration" %}
+## Firebase integration {#firebase-integration}
 
 Google AI Studio integrates with
 [Firebase](https://firebase.google.com/docs/ai-assistance/ai-studio-integration)
@@ -80,7 +77,7 @@ request these features, or at any time under **Settings > Integrations**. For
 details on project setup, shared quotas, and the App Check lifecycle, see
 [Add Firebase to your Google AI Studio app](https://firebase.google.com/docs/ai-assistance/ai-studio-integration).
 
-## Browser-based Android emulator  {% id="emulator" %}
+## Browser-based Android emulator {#emulator}
 
 The Android emulator runs entirely in the cloud and streams to your browser.
 You don't need to install the Android SDK, Android Studio, or a local emulator.
@@ -96,7 +93,7 @@ The emulator provides:
   the emulator refreshes automatically.
 
 
-### Emulator limitations  {% id="emulator-limitations" %}
+### Emulator limitations {#emulator-limitations}
 
 The browser-based emulator doesn't support all hardware features. The following
 are not available in the emulator:
@@ -107,7 +104,7 @@ are not available in the emulator:
 - Google Play services (Google Sign-In, Maps, and other Play services features
   work on a real device but not in the emulator)
 
-## Install on a device with ADB  {% id="adb" %}
+## Install on a device with ADB {#adb}
 
 You can install the built APK directly on a physical Android device connected
 to your computer using USB. This uses
@@ -115,7 +112,7 @@ to your computer using USB. This uses
 communicate with your device through the browser. No local ADB installation
 is required.
 
-### Prerequisites  {% id="prerequisites" %}
+### Prerequisites {#prerequisites}
 
 - A Chrome or Edge browser that supports WebUSB.
 
@@ -126,26 +123,23 @@ is required.
 - A USB cable connecting your device to your computer.
 
 
-### Install the app on your device  {% id="install-the-app-on-your-device" %}
+### Install the app on your device {#install-the-app-on-your-device}
 
 1. Click **Install on Device** in the preview panel.
 2. Select your Android device from the browser's USB device picker.
 3. The APK is transferred and installed on your device.
 4. The app launches automatically.
 
-{% callout type="note" %}
-  Note: Your device may show an **"Allow USB debugging"** prompt the first time
-  you connect. You must accept this to proceed.
+> Note: Your device may show an **"Allow USB debugging"** prompt the first time
+> you connect. You must accept this to proceed.
 
-{% /callout %}
-
-## Publish to the Play Store  {% id="publish" %}
+## Publish to the Play Store {#publish}
 
 You can publish your Android app to the
 [Google Play Console](https://play.google.com/console) internal
 testing track, which lets you distribute the app to up to 100 testers.
 
-### Prerequisites  {% id="prerequisites" %}
+### Prerequisites {#prerequisites}
 
 - A [Google Play Developer account](https://play.google.com/console/signup)
   (requires a one-time $25 registration fee).
@@ -153,7 +147,7 @@ testing track, which lets you distribute the app to up to 100 testers.
 - A completed developer profile in the Play Console.
 
 
-### Publish your app  {% id="publish-your-app" %}
+### Publish your app {#publish-your-app}
 
 1. Open **Settings > Publish** in Google AI Studio.
 
@@ -171,13 +165,10 @@ AI Studio manages APK signing automatically using a managed keystore. You can
 customize the app listing (icon, screenshots, description) later in the Play
 Console.
 
-{% callout type="note" %}
-  Note: Publishing is limited to the **internal testing track** only. Production
-  releases must be managed directly in the Google Play Console.
+> Note: Publishing is limited to the **internal testing track** only. Production
+> releases must be managed directly in the Google Play Console.
 
-{% /callout %}
-
-## What's generated  {% id="whats-generated" %}
+## What's generated {#whats-generated}
 
 When you build an Android app, the agent generates a standard Gradle-based
 project with the following structure:
@@ -205,11 +196,11 @@ You can view and edit the generated code using the **Code** tab in the preview
 panel. To continue development in Android Studio, download the project as a
 **ZIP file**.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 Android app building in AI Studio has the following limitations:
 
-### Platform limitations  {% id="platform-limitations" %}
+### Platform limitations {#platform-limitations}
 
 - **Client-side only**: Android apps don't include a server-side component.
   Features requiring a server runtime (secrets management, multiplayer, Google
@@ -227,12 +218,12 @@ Android app building in AI Studio has the following limitations:
   supported.
 
 
-### Export limitations  {% id="export-limitations" %}
+### Export limitations {#export-limitations}
 
 - **ZIP download only**: you can download the project as a ZIP file. GitHub
   export is not yet available for Android projects.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - [Build apps in Google AI Studio](/docs/aistudio-build-mode)
 - [Developing Full-Stack Apps](/docs/aistudio-fullstack) (web)

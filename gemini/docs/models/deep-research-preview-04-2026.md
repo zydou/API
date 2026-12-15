@@ -12,118 +12,201 @@ model supports collaborative planning, visualization, MCP servers, and File
 Search. It comes in two versions: Deep Research for speed and efficiency, and
 Deep Research Max for maximum comprehensiveness.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Deep Research](/docs/deep-research) page for full coverage
 of features and capabilities.
 
-## deep-research-preview-04-2026  {% id="deep-research-preview-04-2026" %}
+## deep-research-preview-04-2026 {#deep-research-preview-04-2026}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Agent code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Interactions API**
-    `deep-research-preview-04-2026`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Agent code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Interactions API**
+`deep-research-preview-04-2026`
 
-  * **Input**
-    Text, Image, PDF, Audio, Video
-    **Output**
-    Text (Cited Reports), Images
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+</td>
+<td>
 
-    {% /section %}
+**Input**
+Text, Image, PDF, Audio, Video
+**Output**
+Text (Cited Reports), Images
 
-  * **Input context window**
-    1,048,576
-    **Output token limit**
-    65,536
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Token limits[[*]](/docs/tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+<td>
 
-    {% /section %}
+**Input context window**
+1,048,576
+**Output token limit**
+65,536
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Preview: `deep-research-preview-04-2026`
-    Max: `deep-research-max-preview-04-2026`
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Versions
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Preview: `deep-research-preview-04-2026`
+Max: `deep-research-max-preview-04-2026`
 
-  * April 2026
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Latest update
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+</td>
+<td>
 
-    {% /section %}
+April 2026
 
-  * See [Pricing](/docs/models/deep-research-preview-04-2026#pricing) below.
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
 
-## Pricing  {% id="pricing" %}
+Pricing
 
-{% table %}
-  * Feature
-  * Model
-  * Tools
+</td>
+<td>
 
-  ---
+See [Pricing](/docs/models/deep-research-preview-04-2026#pricing) below.
 
-  * [Gemini Deep Research agent](/docs/deep-research)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Tool usage fees apply per existing pricing structure, maintaining standard   
-    distinctions for Search Grounding (retrieved tokens excluded) versus    
-    Url_context / File Search (retrieved tokens included in all other tools).
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  * [Managed agents in Gemini API](/docs/agents)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Environment compute (CPU, memory, sandbox execution) is not billed during
-    the preview period.
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * [Antigravity Agent](/docs/antigravity-agent)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Environment compute (CPU, memory, sandbox execution) is not billed during
-    the    
-    preview period.
-{% /table %}
+</th>
+<th>
+
+Model
+
+</th>
+<th>
+
+Tools
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+[Gemini Deep Research agent](/docs/deep-research)
+
+</th>
+<th>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</th>
+<th>
+
+Tool usage fees apply per existing pricing structure, maintaining standard   
+distinctions for Search Grounding (retrieved tokens excluded) versus    
+Url_context / File Search (retrieved tokens included in all other tools).
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Managed agents in Gemini API](/docs/agents)
+
+</td>
+<td>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</td>
+<td>
+
+Environment compute (CPU, memory, sandbox execution) is not billed during
+the preview period.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Antigravity Agent](/docs/antigravity-agent)
+
+</td>
+<td>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</td>
+<td>
+
+Environment compute (CPU, memory, sandbox execution) is not billed during
+the    
+preview period.
+
+</td>
+</tr>
+</tbody>
+</table>
 

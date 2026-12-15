@@ -6,77 +6,103 @@
 
 # Imagen 4
 
-{% callout type="warning" %}
-   The Imagen 4 standard, ultra, and fast endpoints
-  were [shut down](/docs/deprecations) on August 17, 2026. Migrate to
-  [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3) for image generation.
-  
-
-{% /callout %}
+> **Warning:**
+> 
+>  The Imagen 4 standard, ultra, and fast endpoints
+> were [shut down](/docs/deprecations) on August 17, 2026. Migrate to
+> [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3) for image generation.
 
 A high-performance engine for advanced visual synthesis, offering sophisticated
 creative control and photorealistic output. Use Imagen 4 for professional
 branding, intricate scene composition, and high-fidelity design tasks that
 require precise text rendering and complex lighting.
 
-{% button href="https://aistudio.google.com?model=imagen-4.0-generate-001" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=imagen-4.0-generate-001)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Imagen](/docs/image-generation) page for full coverage of features
 and capabilities.
 
-## imagen-4.0-generate-001  {% id="imagen-40-generate-001" %}
+## imagen-4.0-generate-001 {#imagen-40-generate-001}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  *     **Gemini API** `imagen-4.0-generate-001`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-    `imagen-4.0-ultra-generate-001`
+Model code
 
-    `imagen-4.0-fast-generate-001`
+</th>
+<th>
 
+**Gemini API**
+`imagen-4.0-generate-001`
 
-  ---
+`imagen-4.0-ultra-generate-001`
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+`imagen-4.0-fast-generate-001`
 
-    {% /section %}
+</th>
+</tr>
+<tr>
+<td>
 
-  *     **Input** Text
+Supported data types
 
-    **Output** Images
+</td>
+<td>
 
+**Input**
+Text
 
-  ---
+**Output**
+Images
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Token limits[[*]](/docs/tokens)
 
-  *     **Input token limit** 480 tokens (text)
+</td>
+<td>
 
-    **Output images** 1 to 4 (Ultra/Standard/Fast)
+**Input token limit**
+480 tokens (text)
 
+**Output images**
+1 to 4 (Ultra/Standard/Fast)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  * June 2025
-{% /table %}
+June 2025
+
+</td>
+</tr>
+</tbody>
+</table>
 

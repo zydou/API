@@ -14,7 +14,7 @@ While it is now considered legacy, the original
 [`generateContent`](/docs/text-generation?generate-content=true) API remains fully
 supported.
 
-## Why use the Interactions API?  {% id="why-interactions" %}
+## Why use the Interactions API? {#why-interactions}
 
 *   **New capabilities out of the box**: Optional server-side conversation state
     using `previous_interaction_id`, observable execution steps for debugging
@@ -44,7 +44,7 @@ can opt into stateless behavior by setting `store=false`. See the [data
 retention](/docs/interactions-overview#data-storage-retention) section for
 details.
 
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 *   **Set up your coding agent**: Connect to the **Gemini Docs MCP** and install
     the `gemini-api-dev` skill to give your assistant direct access to the
@@ -63,7 +63,7 @@ details.
     [Gemini API CLI](/docs/cli) (`gemini-api`).
 
 
-### Feature Guides  {% id="feature-guides" %}
+### Feature Guides {#feature-guides}
 
 Explore the specific capabilities of the Interactions API through these guides.
 You can use the toggle on these pages to switch between generateContent and
@@ -81,7 +81,7 @@ Interactions API:
 *   [Flex inference](/docs/flex-inference)
 *   [Priority inference](/docs/priority-inference)
 
-## How the Interactions API works  {% id="how-it-works" %}
+## How the Interactions API works {#how-it-works}
 
 The Interactions API centers around a core resource: the
 [**`Interaction`**](/api-reference/interactions-api#Resource:Interaction).
@@ -98,298 +98,280 @@ When you make a call to
 [`interactions.create`](/api-reference/interactions-api/create-interaction),
 you are creating a new `Interaction` resource:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Tell me a short story about a time-traveling lighthouse."
-  )
-  
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI();
-  
-  const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Tell me a short story about a time-traveling lighthouse.",
-  });
-  
-  console.log(interaction.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Tell me a short story about a time-traveling lighthouse."
+)
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.of("Tell me a short story about a time-traveling lighthouse."))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse."),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% /tab %}
+const client = new GoogleGenAI();
 
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Tell me a short story about a time-traveling lighthouse."
-    }'
-  ```
+const interaction = await client.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Tell me a short story about a time-traveling lighthouse.",
+});
 
-  {% /tab %}
+console.log(interaction.output_text);
+```
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api generate "Tell me a short story about a time-traveling lighthouse."
-  ```
+Java
 
-  {% /tab %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 
-{% /tabs %}
+Client client = new Client();
 
-### Server-side state management  {% id="server-side-state" %}
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.of("Tell me a short story about a time-traveling lighthouse."))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Tell me a short story about a time-traveling lighthouse."),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Tell me a short story about a time-traveling lighthouse."
+  }'
+```
+
+CLI
+
+```bash
+gemini-api generate "Tell me a short story about a time-traveling lighthouse."
+```
+
+### Server-side state management {#server-side-state}
 
 You can use the `id` of a completed interaction in a subsequent call using the
 `previous_interaction_id` parameter to continue the conversation. The server
 uses this ID to retrieve the conversation history, saving you from having to
 resend the entire chat history:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  # 1. First turn
-  turn1 = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Hi, my name is Phil."
-  )
-  
-  # 2. Second turn (chained using previous_interaction_id)
-  turn2 = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="What is my name?",
-      previous_interaction_id=turn1.id
-  )
-  
-  print(turn2.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI();
-  
-  // 1. First turn
-  const turn1 = await client.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Hi, my name is Phil.",
-  });
-  
-  // 2. Second turn (chained using previous_interaction_id)
-  const turn2 = await client.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "What is my name?",
-    previous_interaction_id: turn1.id,
-  });
-  
-  console.log(turn2.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+# 1. First turn
+turn1 = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Hi, my name is Phil."
+)
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = new Client();
-  
-  // 1. First turn
-  Interaction turn1 =
-      client
-          .interactions
-          .create(
-              CreateInteractionRequestBody.of(
-                  CreateModelInteraction.builder()
-                      .model(Model.of("gemini-4-hydrogen"))
-                      .input(InteractionsInput.of("Hi, my name is Phil."))
-                      .build()))
-          .interaction()
-          .get();
-  
-  // 2. Second turn (chained using previousInteractionId)
-  Interaction turn2 =
-      client
-          .interactions
-          .create(
-              CreateInteractionRequestBody.of(
-                  CreateModelInteraction.builder()
-                      .model(Model.of("gemini-4-hydrogen"))
-                      .input(InteractionsInput.of("What is my name?"))
-                      .previousInteractionId(turn1.id().get())
-                      .build()))
-          .interaction()
-          .get();
-  
-  System.out.println(turn2.outputText().orElse(""));
-  ```
+# 2. Second turn (chained using previous_interaction_id)
+turn2 = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="What is my name?",
+    previous_interaction_id=turn1.id
+)
 
-  {% /tab %}
+print(turn2.output_text)
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // 1. First turn
-      turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Hi, my name is Phil."),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // 2. Second turn (chained using PreviousInteractionID)
-      turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-4-hydrogen"),
-              Input:                 interactions.NewInteractionsInput("What is my name?"),
-              PreviousInteractionID: turn1.Interaction.ID,
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if turn2.Interaction.OutputText != nil {
-          fmt.Println(*turn2.Interaction.OutputText)
-      }
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="REST" %}
-  ```bash
-  # Replace PREVIOUS_INTERACTION_ID with the id returned from the first turn
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What is my name?",
-      "previous_interaction_id": "PREVIOUS_INTERACTION_ID"
-    }'
-  ```
+const client = new GoogleGenAI();
 
-  {% /tab %}
+// 1. First turn
+const turn1 = await client.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Hi, my name is Phil.",
+});
 
-  {% tab label="CLI" %}
-  ```bash
-  TURN1_ID=$(gemini-api generate "Hi, my name is Phil." --stream=false --jq '.id')
-  gemini-api generate "What is my name?" --previous-interaction-id "$TURN1_ID"
-  ```
+// 2. Second turn (chained using previous_interaction_id)
+const turn2 = await client.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "What is my name?",
+  previous_interaction_id: turn1.id,
+});
 
-  {% /tab %}
+console.log(turn2.output_text);
+```
 
-{% /tabs %}
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+
+Client client = new Client();
+
+// 1. First turn
+Interaction turn1 =
+    client
+        .interactions
+        .create(
+            CreateInteractionRequestBody.of(
+                CreateModelInteraction.builder()
+                    .model(Model.of("gemini-4-hydrogen"))
+                    .input(InteractionsInput.of("Hi, my name is Phil."))
+                    .build()))
+        .interaction()
+        .get();
+
+// 2. Second turn (chained using previousInteractionId)
+Interaction turn2 =
+    client
+        .interactions
+        .create(
+            CreateInteractionRequestBody.of(
+                CreateModelInteraction.builder()
+                    .model(Model.of("gemini-4-hydrogen"))
+                    .input(InteractionsInput.of("What is my name?"))
+                    .previousInteractionId(turn1.id().get())
+                    .build()))
+        .interaction()
+        .get();
+
+System.out.println(turn2.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // 1. First turn
+    turn1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Hi, my name is Phil."),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // 2. Second turn (chained using PreviousInteractionID)
+    turn2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:                 interactions.Model("gemini-4-hydrogen"),
+            Input:                 interactions.NewInteractionsInput("What is my name?"),
+            PreviousInteractionID: turn1.Interaction.ID,
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if turn2.Interaction.OutputText != nil {
+        fmt.Println(*turn2.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```bash
+# Replace PREVIOUS_INTERACTION_ID with the id returned from the first turn
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What is my name?",
+    "previous_interaction_id": "PREVIOUS_INTERACTION_ID"
+  }'
+```
+
+CLI
+
+```bash
+TURN1_ID=$(gemini-api generate "Hi, my name is Phil." --stream=false --jq '.id')
+gemini-api generate "What is my name?" --previous-interaction-id "$TURN1_ID"
+```
 
 The `previous_interaction_id` parameter preserves only the conversation history
 (inputs and outputs) using `previous_interaction_id`. The other parameters are
@@ -405,7 +387,7 @@ want them to apply. This server-side state management is optional; you can also
 operate in stateless mode by sending the full conversation history in each
 request.
 
-### Data storage and retention  {% id="data-storage-retention" %}
+### Data storage and retention {#data-storage-retention}
 
 By default, the API stores all Interaction objects (`store=true`) in order to
 simplify use of server-side state management features (with
@@ -435,14 +417,14 @@ After the retention period expires, your data will be deleted automatically.
 
 Interactions objects are processed according to the [terms](/docs/terms).
 
-### View interactions in AI Studio  {% id="viewing-interactions-in-ai-studio" %}
+### View interactions in AI Studio {#viewing-interactions-in-ai-studio}
 
 The API stores Interactions API requests executed with `store=true` for projects
 on the Paid Tier. You can view them directly from the [Logs page in Google AI
 Studio](https://aistudio.google.com/logs). See the [Logs
 guide](/docs/logs-datasets) for more.
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 *   **Cache hit rate**: Implicit caching is supported in both stateful and
     stateless modes (see
@@ -457,7 +439,7 @@ guide](/docs/logs-datasets) for more.
     summarizing or reformatting, linking these steps with the
     `previous_interaction_id`.
 
-## Supported models & agents  {% id="supported-models-agents" %}
+## Supported models & agents {#supported-models-agents}
 
 | Model Name | Type | Model ID |
 | :--- | :--- | :--- |
@@ -472,12 +454,14 @@ guide](/docs/logs-datasets) for more.
 | Gemini 3 Flash Preview | Model | `gemini-3-flash-preview` |
 | Gemini 2.5 Flash-lite | Model | `gemini-2.5-flash-lite` |
 | Gemini Nano Banana 3 | Model | `gemini-nano-banana-3` |
+| Gemini Nano Banana 2.1 | Model | `gemini-nano-banana-2.1` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
 | Gemini Transcribe 1 | Model | `gemini-transcribe-1` |
 | Gemma 4 31B IT | Model | `gemma-4-31b-it` |
 | Gemma 4 26B MoE IT | Model | `gemma-4-26b-a4b-it` |
+| Lyria 4 | Model | `lyria-4` |
 | Lyria 3.5 | Model | `lyria-3.5` |
 | Lyria 3 Clip Preview | Model | `lyria-3-clip-preview` |
 | Lyria 3 Pro Preview | Model | `lyria-3-pro-preview` |
@@ -485,7 +469,7 @@ guide](/docs/logs-datasets) for more.
 | Deep Research Preview | Agent | `deep-research-max-preview-04-2026` |
 | Antigravity Preview | Agent | `antigravity-preview-09-2026` |
 
-## SDKs  {% id="sdk" %}
+## SDKs {#sdk}
 
 You can use latest version of the Google GenAI SDKs in order to access
 Interactions API.
@@ -498,7 +482,7 @@ Interactions API.
 You can learn more about how to install the SDKs on [Libraries](/docs/libraries)
 page.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 *   **Remote MCP**: Gemini 3 does not support remote MCP, this is coming soon.
 *   **Multi-turn model compatibility**: When mixing different models in a
@@ -520,13 +504,13 @@ yet available** in the Interactions API:
         `previous_interaction_id`.
 
 
-## Feedback  {% id="feedback" %}
+## Feedback {#feedback}
 
 Your feedback is critical to the development of the Interactions API. Share your
 thoughts, report bugs, or request features on our [Google AI Developer Community
 Forum](https://discuss.ai.google.dev/c/gemini-api/4).
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Try the [Interactions API quickstart
     notebook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_interactions_api.ipynb).

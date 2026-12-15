@@ -6,47 +6,28 @@
 
 # Deleting a credential
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/credentials/{id}`
+`DELETE` `https://generativelanguage.googleapis.com/v1beta/credentials/{id}`
 
 Deletes a credential.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
+Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/credentials/$CREDENTIAL_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/credentials/$CREDENTIAL_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-## Response  {% class="hide-from-toc" id="response" %}
-
-{% section class="api-ref-property-list" /%}
+## Response {#response .hide-from-toc}
 

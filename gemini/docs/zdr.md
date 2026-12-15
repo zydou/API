@@ -9,7 +9,7 @@
 This page outlines details of what is commonly referred to as "zero data
 retention" in the Gemini Developer API.
 
-## Training restriction  {% id="training-restriction" %}
+## Training restriction {#training-restriction}
 
 As outlined in the [Gemini API Terms of Service](/docs/terms), when you
 use Paid Services, Google does not use your prompts (including associated system
@@ -17,7 +17,7 @@ instructions, cached content, and files such as images, videos, or documents) or
 responses to improve our products. Paid Services are defined
 [here](/docs/terms#paid-services).
 
-## Customer data retention and achieving zero data retention  {% id="customer-data-retention-and-achieving-zero-data-retention" %}
+## Customer data retention and achieving zero data retention {#customer-data-retention-and-achieving-zero-data-retention}
 
 Customer data is typically retained for limited periods of time in the following
 scenarios and conditions. To achieve zero data retention, customers must take
@@ -86,7 +86,7 @@ specific actions or avoid specific features within each of these areas:
       caching.
 
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - Learn about [Gen AI Prohibited Use
   Policy](https://policies.google.com/terms/generative-ai/use-policy).

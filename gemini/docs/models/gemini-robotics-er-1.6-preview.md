@@ -6,191 +6,189 @@
 
 # Gemini Robotics ER 1.6
 
-{% callout type="note" %}
-  This version is deprecated. Migrate to
-  [Gemini Robotics ER 2](/docs/models/gemini-robotics-er-2-preview)
-  (`gemini-robotics-er-2-preview`). See the [deprecations](/docs/deprecations)
-  page for details.
-
-{% /callout %}
+> **Warning:**
+> 
+> `gemini-robotics-er-1.6-preview` is deprecated and was shut down on August 31,
+> 2026. Migrate to
+> [Gemini Robotics ER 2](/docs/models/gemini-robotics-er-2-preview)
+> (`gemini-robotics-er-2-preview`). See the
+> [deprecations](/docs/deprecations#robotics-deprecated-models) page for details.
 
 Gemini Robotics ER 1.6 is a vision-language model (VLM) that brings Gemini's
 agentic capabilities to robotics. It's designed for advanced reasoning in the
 physical world, allowing robots to interpret complex visual data, perform
 spatial reasoning, and plan actions from natural language commands.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Robotics](/docs/robotics-overview) page for full coverage
 of features and capabilities.
 
-## gemini-robotics-er-1.6-preview  {% id="gemini-robotics-er-16-preview" %}
+## gemini-robotics-er-1.6-preview {#gemini-robotics-er-16-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-robotics-er-1.6-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-robotics-er-1.6-preview`
 
-  * **Inputs**
-    Text, images, video, audio
-    **Output**
-    Text
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+</td>
+<td>
 
-    {% /section %}
+**Inputs**
+Text, images, video, audio
+**Output**
+Text
 
-  * **Input token limit**
-    131,072
-    **Output token limit**
-    65,536
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Token limits[[*]](/docs/tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+<td>
 
-    {% /section %}
+**Input token limit**
+131,072
+**Output token limit**
+65,536
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation) Not supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Capabilities
 
-  {% section %}
-  [**Code execution**](/docs/code-execution) Supported
+</td>
+<td>
 
-  {% /section %}
+[**Audio generation**](/docs/speech-generation)
+Not supported
 
-  {% section %}
-  [**Computer use**](/docs/computer-use) Supported
+[**Code execution**](/docs/code-execution)
+Supported
 
-  {% /section %}
+[**Computer use**](/docs/computer-use)
+Supported
 
-  {% section %}
-  [**Context caching**](/docs/caching) Supported
+[**Context caching**](/docs/caching)
+Supported
 
-  {% /section %}
+[**File search**](/docs/file-search)
+Supported
 
-  {% section %}
-  [**File search**](/docs/file-search) Supported
+[**Function calling**](/docs/function-calling)
+Supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
+Supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling) Supported
+[**Grounding with Google Search**](/docs/google-search)
+Supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
+Not supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding) Supported
+[**Live API**](/docs/live-api)
+Not supported
 
-  {% /section %}
+[**Structured outputs**](/docs/structured-output)
+Supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search) Supported
+[**Thinking**](/docs/thinking)
+Supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
+Supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation) Not supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Live API**](/docs/live-api) Not supported
+</td>
+<td>
 
-  {% /section %}
+[**Batch API**](/docs/batch-api)
+Supported
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output) Supported
+[**Flex inference**](/docs/flex-inference)
+Supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
+Supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking) Supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-  {% section %}
-  [**URL context**](/docs/url-context) Supported
+</td>
+<td>
 
-  {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Shut down: `gemini-robotics-er-1.6-preview`
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
+Latest update
 
-  ---
+</td>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+December 2025
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api) Supported
+Knowledge cutoff
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference) Supported
+January 2025
 
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference) Supported
-
-  {% /section %}
-
-    {% /section %}
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
-
-    {% /section %}
-
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Shut down: `gemini-robotics-er-1.6-preview`
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
-
-    {% /section %}
-
-  * December 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
-
-    {% /section %}
-
-  * January 2025
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

@@ -15,7 +15,7 @@ Use this guide if you are building tools for other developers, such as
 open-source frameworks, enterprise gateways, or SaaS aggregators, and need to
 optimize for dependency hygiene, bundle size, or feature parity.
 
-## What is partner integration?  {% id="overview" %}
+## What is partner integration? {#overview}
 
 Caution: If you are building an end-user application (e.g., a customer support
 bot, a travel planner), skip this guide and use the [Gemini API
@@ -26,7 +26,7 @@ A partner is anyone building an integration between the Gemini API and end-user
 developers. We categorize partners into four archetypes. Identifying which one
 you match most closely will help you choose the right integration path.
 
-#### Ecosystem framework  {% id="ecosystem-framework" %}
+#### Ecosystem framework {#ecosystem-framework}
 
 * **Who you are:** Maintainer of an open-source framework (e.g., LangChain,
   LlamaIndex, Spring AI) or language-specific clients.
@@ -35,7 +35,7 @@ you match most closely will help you choose the right integration path.
   environment your user chooses without forcing conflicts.
 
 
-#### Runtime and edge platform  {% id="runtime-and-edge-platform" %}
+#### Runtime and edge platform {#runtime-and-edge-platform}
 
 * **Who you are:** SaaS platforms, AI Gateways, or cloud infrastructure
   providers (e.g., Vercel, Cloudflare, Zapier) where code execution happens in
@@ -45,7 +45,7 @@ you match most closely will help you choose the right integration path.
   rapid cold starts.
 
 
-#### Aggregator  {% id="aggregator" %}
+#### Aggregator {#aggregator}
 
 * **Who you are:** Platforms, proxies, or internal "Model Gardens" that
   normalize access across many different LLM providers (e.g. OpenAI,
@@ -54,7 +54,7 @@ you match most closely will help you choose the right integration path.
 * **Your goal:** Portability and uniformity.
 
 
-#### Enterprise gateway  {% id="enterprise-gateway" %}
+#### Enterprise gateway {#enterprise-gateway}
 
 * **Who you are:** Internal Platform Engineering teams at large companies
   building "Golden Paths" for hundreds of internal developers.
@@ -62,52 +62,133 @@ you match most closely will help you choose the right integration path.
 * **Your goal:** Standardization, governance, and unified authentication.
 
 
-## Comparison at a glance  {% id="comparison" %}
+## Comparison at a glance {#comparison}
 
 **Global best practice:** All partners must send the [`x-goog-api-client`
 header](/docs/partner-integration#client-id) regardless of the path chosen.
 
-{% table %}
-  * If you are...
-  * Recommended path
-  * Key benefit
-  * Key trade-off
-  * Best practice
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+If you are...
 
-  * **Enterprise gateway, ecosystem framework**
-  * **[Google GenAI SDK](/docs/partner-integration#genai-sdk)**
-  * **Gemini Enterprise Agent Platform parity & speed.** Built-in handling for types, auth, and complex features (e.g., file uploads). Seamless migration to Google Cloud.
-  * **Dependency weight.** Transitive dependencies can be complex and outside of your control. Limited to supported languages (Python/Node/Go/Java).
-  * **Lock versions.** Pin SDK versions in your internal base images to ensure stability across teams.
+</th>
+<th>
 
-  ---
+Recommended path
 
-  * **Ecosystem framework, edge platforms, and aggregators**
-  *     **[Direct API](/docs/partner-integration#rest)**
+</th>
+<th>
 
-    *(REST / gRPC)*
+Key benefit
 
-  * **Zero dependencies.** You control the HTTP client and exact bundle size. Full access to all API and model features.
-  * **High developer overhead.** JSON structures can be deeply nested and require strict manual validation and type-checking.
-  * **Use OpenAPI specs.** Automate type generation using our official specs rather than writing them by hand.
+</th>
+<th>
 
-  ---
+Key trade-off
 
-  *     **Aggregator using OpenAI SDKs that only require text-based workflows**
+</th>
+<th>
 
-    *(Optimizing for legacy portability)*
+Best practice
 
-  * **[OpenAI compatibility](/docs/partner-integration#openai)**
-  * **Instant portability.** Reuse existing OpenAI-compatible code or libraries.
-  * **Feature ceiling.** Model-specific features (Native video, Caching) may not
-    be available.
-  * **Migration plan.** Use this for rapid validation, but plan to upgrade to
-    Direct API for complete API feature.
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-## Google GenAI SDK integration  {% id="genai-sdk" %}
+**Enterprise gateway, ecosystem framework**
+
+</th>
+<th>
+
+**[Google GenAI SDK](/docs/partner-integration#genai-sdk)**
+
+</th>
+<th>
+
+**Gemini Enterprise Agent Platform parity & speed.** Built-in handling for types, auth, and complex features (e.g., file uploads). Seamless migration to Google Cloud.
+
+</th>
+<th>
+
+**Dependency weight.** Transitive dependencies can be complex and outside of your control. Limited to supported languages (Python/Node/Go/Java).
+
+</th>
+<th>
+
+**Lock versions.** Pin SDK versions in your internal base images to ensure stability across teams.
+
+</th>
+</tr>
+<tr>
+<td>
+
+**Ecosystem framework, edge platforms, and aggregators**
+
+</td>
+<td>
+
+**[Direct API](/docs/partner-integration#rest)**
+
+*(REST / gRPC)*
+
+</td>
+<td>
+
+**Zero dependencies.** You control the HTTP client and exact bundle size. Full access to all API and model features.
+
+</td>
+<td>
+
+**High developer overhead.** JSON structures can be deeply nested and require strict manual validation and type-checking.
+
+</td>
+<td>
+
+**Use OpenAPI specs.** Automate type generation using our official specs rather than writing them by hand.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Aggregator using OpenAI SDKs that only require text-based workflows**
+
+*(Optimizing for legacy portability)*
+
+</td>
+<td>
+
+**[OpenAI compatibility](/docs/partner-integration#openai)**
+
+</td>
+<td>
+
+**Instant portability.** Reuse existing OpenAI-compatible code or libraries.
+
+</td>
+<td>
+
+**Feature ceiling.** Model-specific features (Native video, Caching) may not
+be available.
+
+</td>
+<td>
+
+**Migration plan.** Use this for rapid validation, but plan to upgrade to
+Direct API for complete API feature.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Google GenAI SDK integration {#genai-sdk}
 
 For frameworks, implementing the [Google GenAI SDK](/docs/libraries)
 is often the simplest path, given the fewest lines of code in supported
@@ -164,7 +245,7 @@ policies.
 * **Lock versions:** Pin the SDK version in your internal base images to
   ensure stability across teams.
 
-## Direct API integration  {% id="rest" %}
+## Direct API integration {#rest}
 
 If you are distributing a library to thousands of developers, running in a
 constrained environment, or building an aggregator that requires Gemini's
@@ -212,7 +293,7 @@ spec during your build process, generate the types, and ship the compiled code.
 
 * **Endpoint:** `https://generativelanguage.googleapis.com/$discovery/OPENAPI3_0`
 
-## OpenAI SDK integration  {% id="openai" %}
+## OpenAI SDK integration {#openai}
 
 If you are a platform that prioritizes a unified schema (OpenAI Chat
 Completions) over model-specific features, this is your fastest route.
@@ -249,7 +330,7 @@ Where possible, integrate directly with the Gemini API. However for maximum
 compatibility consider using a library that is aware of different providers and
 can handle tool and message mapping for you.
 
-## Best practice for all partners: client identification  {% id="client-id" %}
+## Best practice for all partners: client identification {#client-id}
 
 When making calls to the Gemini API as a platform or library, you must
 identify your client using the `x-goog-api-client` header.
@@ -260,57 +341,51 @@ debug.
 
 Use the format `company-product/version` (e.g., `acme-framework/1.2.0`).
 
-### Implementation examples  {% id="client-examples" %}
+### Implementation examples {#client-examples}
 
-{% tabs %}
-  {% tab label="GenAI SDK" %}
-  By providing the API client, the SDK automatically appends your custom
-    header to its internal headers.
+GenAI SDK
 
-  ```py
-  from google import genai
-  
-  client = genai.Client(
-    api_key="...",
-    http_options={
-        "headers": {
-            "x-goog-api-client": "acme-framework/1.2.0",
-        }
-    }
-  )
-  ```
+By providing the API client, the SDK automatically appends your custom
+header to its internal headers.
 
-  {% /tab %}
+```py
+from google import genai
 
-  {% tab label=Direct API (REST) %}
-  ```posix-terminal
-    curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-        -H 'Content-Type: application/json' \
-        -H "x-goog-api-key: $GEMINI_API_KEY" \
-        -H 'x-goog-api-client: acme-framework/1.2.0' \
-        -d '{...}'
-  ```
-
-  {% /tab %}
-
-  {% tab label="OpenAI SDK" %}
-  ```py
-  from openai import OpenAI
-  
-  client = OpenAI(
-      api_key="...",
-      base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-      default_headers={
-          "x-goog-api-client": "acme-framework-oai/1.2.0",
+client = genai.Client(
+  api_key="...",
+  http_options={
+      "headers": {
+          "x-goog-api-client": "acme-framework/1.2.0",
       }
-  )
-  ```
+  }
+)
+```
 
-  {% /tab %}
+Direct API (REST)
 
-{% /tabs %}
+```posix-terminal
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+      -H 'Content-Type: application/json' \
+      -H "x-goog-api-key: $GEMINI_API_KEY" \
+      -H 'x-goog-api-client: acme-framework/1.2.0' \
+      -d '{...}'
+```
 
-## Next steps  {% id="next" %}
+OpenAI SDK
+
+```py
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="...",
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    default_headers={
+        "x-goog-api-client": "acme-framework-oai/1.2.0",
+    }
+)
+```
+
+## Next steps {#next}
 
 * Visit the [library overview](/docs/libraries) to learn about
   the GenAI SDKs

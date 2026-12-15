@@ -11,7 +11,7 @@ models and experiment with different prompts. When you're ready to build, you
 can select "Get code" and your preferred programming language to
 use the [Gemini API](/docs/get-started).
 
-## Prompts and settings  {% id="prompts-and" %}
+## Prompts and settings {#prompts-and}
 
 Google AI Studio provides several interfaces for prompts that are designed for
 different use cases. This guide covers **Chat prompts**, used to build
@@ -26,7 +26,7 @@ adjustments to [model parameters](/docs/prompting-strategies#model-parameters),
 [safety settings](/docs/safety-settings), and toggle-on tools like
 [structured output](/docs/structured-output), [function calling](/docs/function-calling), [code execution](/docs/code-execution), and [grounding](/docs/google-search).
 
-## Chat prompt example: Build a custom chat application  {% id="chat_example" %}
+## Chat prompt example: Build a custom chat application {#chat_example}
 
 If you've used a general-purpose chatbot like
 [Gemini](https://gemini.google.com/), you've experienced first-hand how powerful
@@ -41,7 +41,7 @@ lots of jokes, rhymes like a poet, or uses lots of emoji in its answers.
 This example shows you how to use Google AI Studio to build a friendly chatbot
 that communicates as if it is an alien living on one of Jupiter's moons, Europa.
 
-### Step 1 - Create a chat prompt  {% id="step-1-chat" %}
+### Step 1 - Create a chat prompt {#step-1-chat}
 
 To build a chatbot, you need to provide examples of interactions between a user
 and the chatbot to guide the model to provide the responses you're looking for.
@@ -51,7 +51,7 @@ To create a chat prompt:
 1. Open [Google AI Studio](https://aistudio.google.com/). The **Playground** will be
    open by default with a new chat prompt.
 
-2. Click **Run settings** {% icon name="tune" /%} in the
+2. Click **Run settings**  in the
    top-right corner to expand the panel, and locate the
    [**System Instructions**](/docs/text-generation#system-instructions)
    input field. Paste the following into the text input field:
@@ -84,7 +84,7 @@ chatting with the model:
    ```
 
 
-### Step 2 - Teach your bot to chat better  {% id="step-2-chat" %}
+### Step 2 - Teach your bot to chat better {#step-2-chat}
 
 By providing a single instruction, you were able to build a basic Europa alien
 chatbot. However, a single instruction may not be enough to ensure
@@ -126,21 +126,18 @@ questions, edit the answers, and improve the quality of your chatbot. Continue
 to add or modify the instructions and test how they change your chatbot's
 behavior.
 
-{% callout type="note" %}
-  Note: Every message between the model and user is included in the prompt, so
-  conversational prompts can grow quite long as a conversation goes on.
-  Eventually, you may hit the model's [token limit](/docs/tokens)
-  (the maximum length of the text the model can accept).
+> Note: Every message between the model and user is included in the prompt, so
+> conversational prompts can grow quite long as a conversation goes on.
+> Eventually, you may hit the model's [token limit](/docs/tokens)
+> (the maximum length of the text the model can accept).
 
-{% /callout %}
-
-### Step 3 - Next steps  {% id="step-3-chat" %}
+### Step 3 - Next steps {#step-3-chat}
 
 Similar to the other prompt types, once you have your prompt prototyped to your
 satisfaction, you can use the **Get code** button to start coding or save your
 prompt to work on later and share with others.
 
-## Further reading  {% id="further-reading" %}
+## Further reading {#further-reading}
 
 * If you're ready to move on to code, see the [API
   Get started guides](/docs/get-started).

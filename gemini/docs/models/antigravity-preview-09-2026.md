@@ -14,105 +14,200 @@ The September 2026 release (`antigravity-preview-09-2026`) upgrades the runtime
 harness with improved prompt caching, native code search tools, and efficient
 line-range file editing.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Antigravity Agent](/docs/antigravity-agent) page for full
 coverage of features, capabilities, and code samples.
 
-## antigravity-preview-09-2026  {% id="antigravity-preview-09-2026" %}
+## antigravity-preview-09-2026 {#antigravity-preview-09-2026}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% icon name="id_card" /%}
+</th>
+<th>
+
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
 Agent code
-  * **Interactions API**
-    `antigravity-preview-09-2026`
 
-  ---
+</th>
+<th>
 
-  *     {% icon name="save" /%}
+**Interactions API**
+`antigravity-preview-09-2026`
+
+</th>
+</tr>
+<tr>
+<td>
 
 Supported data types
-  * **Input**
-    Text, Image
-    **Output**
-    Text
 
-  ---
+</td>
+<td>
 
-  *     {% icon name="token_auto" /%}
+**Input**
+Text, Image
+**Output**
+Text
+
+</td>
+</tr>
+<tr>
+<td>
 
 Token limits[[*]](/docs/tokens)
-  * **Input context window**
-    1,048,576 (compacted at ~135k)
-    **Output token limit**
-    65,536
 
-  ---
+</td>
+<td>
 
-  *     {% icon name="123" /%}
+**Input context window**
+1,048,576 (compacted at ~135k)
+**Output token limit**
+65,536
+
+</td>
+</tr>
+<tr>
+<td>
 
 Versions
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Preview: `antigravity-preview-09-2026`
 
-  ---
+</td>
+<td>
 
-  *     {% icon name="calendar_month" /%}
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Preview: `antigravity-preview-09-2026`
+
+</td>
+</tr>
+<tr>
+<td>
 
 Latest update
-  * September 2026
 
-  ---
+</td>
+<td>
 
-  *     {% icon name="paid" /%}
+September 2026
+
+</td>
+</tr>
+<tr>
+<td>
 
 Pricing
-  * See [Pricing](/docs/models/antigravity-preview-09-2026#pricing) below.
-{% /table %}
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% table %}
-  * Feature
-  * Model
-  * Tools
+See [Pricing](/docs/models/antigravity-preview-09-2026#pricing) below.
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * [Gemini Deep Research agent](/docs/deep-research)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Tool usage fees apply per existing pricing structure, maintaining standard   
-    distinctions for Search Grounding (retrieved tokens excluded) versus    
-    Url_context / File Search (retrieved tokens included in all other tools).
+## Pricing {#pricing}
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * [Managed agents in Gemini API](/docs/agents)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Environment compute (CPU, memory, sandbox execution) is not billed during
-    the preview period.
+Feature
 
-  ---
+</th>
+<th>
 
-  * [Antigravity Agent](/docs/antigravity-agent)
-  * All model inference is charged at standard Gemini list rates, including
-    input,    
-    output, and intermediate input / reasoning tokens generated during agentic    
-    loops.
-  * Environment compute (CPU, memory, sandbox execution) is not billed during
-    the    
-    preview period.
-{% /table %}
+Model
+
+</th>
+<th>
+
+Tools
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+[Gemini Deep Research agent](/docs/deep-research)
+
+</th>
+<th>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</th>
+<th>
+
+Tool usage fees apply per existing pricing structure, maintaining standard   
+distinctions for Search Grounding (retrieved tokens excluded) versus    
+Url_context / File Search (retrieved tokens included in all other tools).
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Managed agents in Gemini API](/docs/agents)
+
+</td>
+<td>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</td>
+<td>
+
+Environment compute (CPU, memory, sandbox execution) is not billed during
+the preview period.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Antigravity Agent](/docs/antigravity-agent)
+
+</td>
+<td>
+
+All model inference is charged at standard Gemini list rates, including
+input,    
+output, and intermediate input / reasoning tokens generated during agentic    
+loops.
+
+</td>
+<td>
+
+Environment compute (CPU, memory, sandbox execution) is not billed during
+the    
+preview period.
+
+</td>
+</tr>
+</tbody>
+</table>
 

@@ -13,9 +13,9 @@ model. By configuring the Live API with translation settings, you can stream
 audio in one language and receive translated audio output in another language,
 enabling seamless real-time voice-to-voice translation.
 
-{% button href="https://aistudio.google.com/live?model=gemini-4-live-translate" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/gemini-live-api-examples" icon="code" variant="primary" %}Clone examples from GitHub{% /button %} {% button href="/docs/coding-agents#gemini-live-api-dev" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-4-live-translate) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples) [Use coding agent skills](/docs/coding-agents#gemini-live-api-dev)
 
-## Live Agent vs. Live Translation  {% id="live-agent-vs-live-translation" %}
+## Live Agent vs. Live Translation {#live-agent-vs-live-translation}
 
 While both use the Live API, the mental model for Live Translation is different
 from conversational real-time agent interactions.
@@ -28,312 +28,305 @@ from conversational real-time agent interactions.
 | **Fully multimodal.** Supports text, audio, video, and image inputs. | **Audio restricted.** Input is limited to audio to ensure strict real-time latency thresholds. |
 | **Granular configuration.** Uses generation, speech, tools, and system instructions. | **Simplified configuration.** Set `target_language_code`, `echo_target_language`, optional `speech_config` for preset voices, and optional `system_instruction`. |
 
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 The following examples demonstrate how to initialize a client, connect to the
 Live API with a translation configuration, stream 16kHz 16-bit mono PCM audio
 from a file (`sample_16k.pcm`), receive translated audio and transcripts, and
 close the session cleanly.
 
-{% callout type="note" %}
-  Live API sessions close automatically after **120 seconds of client inactivity**
-  (WebSocket `1008`, HTTP `409 ABORTED`). Always begin streaming audio promptly
-  after setup completes and close the session when you are finished. See
-  [Session lifecycle and inactivity timeout](/docs/live-api/live-translate#session-lifecycle).
+> **Note:**
+> 
+> Live API sessions close automatically after **120 seconds of client inactivity**
+> (WebSocket `1008`, HTTP `409 ABORTED`). Always begin streaming audio promptly
+> after setup completes and close the session when you are finished. See
+> [Session lifecycle and inactivity timeout](/docs/live-api/live-translate#session-lifecycle).
 
-{% /callout %}
+Python
 
-{% tabs %}
-  {% tab filename="live_translate.py" label="Python" %}
-  ```python
-  import asyncio
-  import contextlib
-  from pathlib import Path
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  model = "gemini-4-live-translate"
-  config = types.LiveConnectConfig(
-      response_modalities=["AUDIO"],
-      input_audio_transcription=types.AudioTranscriptionConfig(),
-      output_audio_transcription=types.AudioTranscriptionConfig(),
-      translation_config=types.TranslationConfig(
-          target_language_code="pl",
-          echo_target_language=True,
-      ),
-  )
-  
-  # 16kHz, 16-bit (2 bytes/sample), mono PCM: 100ms = 3,200 bytes
-  CHUNK_SIZE = 3200
-  CHUNK_DURATION_SECONDS = 0.1
-  
-  
-  async def receive_loop(session):
-      # Wrap session.receive() in a loop so the task continues receiving across
-      # multiple turns or pauses until cancelled or the session closes.
-      while True:
-          async for response in session.receive():
-              if response.go_away:
-                  print(f"Server GoAway received; time left: {response.go_away.time_left}")
-              if response.server_content:
-                  if (
-                      response.server_content.input_transcription
-                      and response.server_content.input_transcription.text
-                  ):
-                      print(f"Input transcript: {response.server_content.input_transcription.text}")
-                  if (
-                      response.server_content.output_transcription
-                      and response.server_content.output_transcription.text
-                  ):
-                      print(f"Output transcript: {response.server_content.output_transcription.text}")
-                  if response.server_content.model_turn:
-                      for part in response.server_content.model_turn.parts:
-                          if part.inline_data:
-                              audio_data = part.inline_data.data
-                              # Play or process the 24kHz PCM translated audio chunk
-                              print(f"Received audio chunk ({len(audio_data)} bytes)")
-  
-  
-  async def main():
-      pcm_data = Path("sample_16k.pcm").read_bytes()
-  
-      async with client.aio.live.connect(model=model, config=config) as session:
-          print("Session started with translation")
-          receiver = asyncio.create_task(receive_loop(session))
-          try:
-              for i in range(0, len(pcm_data), CHUNK_SIZE):
-                  if receiver.done():
-                      break
-                  chunk = pcm_data[i : i + CHUNK_SIZE]
-                  await session.send_realtime_input(
-                      audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000")
-                  )
-                  await asyncio.sleep(CHUNK_DURATION_SECONDS)
-  
-              if not receiver.done():
-                  # Signal end of the current audio stream and allow final output to arrive
-                  await session.send_realtime_input(audio_stream_end=True)
-                  await asyncio.sleep(5)
-          finally:
-              receiver.cancel()
-              with contextlib.suppress(asyncio.CancelledError):
-                  await receiver
-          # Exiting the async context manager closes the WebSocket cleanly (1000)
-  
-  
-  if __name__ == "__main__":
-      asyncio.run(main())
-  ```
+```python
+import asyncio
+import contextlib
+from pathlib import Path
+from google import genai
+from google.genai import types
 
-  {% /tab %}
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% tab filename="live_translate.js" label="JavaScript" %}
-  ```javascript
-  import fs from 'node:fs';
-  import { GoogleGenAI, Modality } from '@google/genai';
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
-  const model = 'gemini-4-live-translate';
-  const config = {
-    responseModalities: [Modality.AUDIO],
-    inputAudioTranscription: {},
-    outputAudioTranscription: {},
-    translationConfig: {
-      targetLanguageCode: 'pl',
-      echoTargetLanguage: true,
-    },
-  };
-  
-  // 16kHz, 16-bit (2 bytes/sample), mono PCM: 100ms = 3,200 bytes
-  const CHUNK_SIZE = 3200;
-  const CHUNK_DURATION_MS = 100;
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  
-  async function main() {
-    const pcmData = fs.readFileSync('sample_16k.pcm');
-    let closed = false;
-  
-    const session = await ai.live.connect({
-      model,
-      config,
-      callbacks: {
-        onopen: () => console.debug('Opened'),
-        onmessage: (message) => {
-          if (message.goAway) {
-            console.warn('Server GoAway received; time left:', message.goAway.timeLeft);
-          }
-          const content = message.serverContent;
-          if (content?.inputTranscription?.text) {
-            console.log('Input transcript:', content.inputTranscription.text);
-          }
-          if (content?.outputTranscription?.text) {
-            console.log('Output transcript:', content.outputTranscription.text);
-          }
-          if (content?.modelTurn?.parts) {
-            for (const part of content.modelTurn.parts) {
-              if (part.inlineData) {
-                const audioBytes = Buffer.from(part.inlineData.data, 'base64');
-                // Play or process the 24kHz PCM translated audio chunk
-                console.debug(`Received audio chunk (${audioBytes.length} bytes)`);
-              }
+model = "gemini-4-live-translate"
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    input_audio_transcription=types.AudioTranscriptionConfig(),
+    output_audio_transcription=types.AudioTranscriptionConfig(),
+    translation_config=types.TranslationConfig(
+        target_language_code="pl",
+        echo_target_language=True,
+    ),
+)
+
+# 16kHz, 16-bit (2 bytes/sample), mono PCM: 100ms = 3,200 bytes
+CHUNK_SIZE = 3200
+CHUNK_DURATION_SECONDS = 0.1
+
+
+async def receive_loop(session):
+    # Wrap session.receive() in a loop so the task continues receiving across
+    # multiple turns or pauses until cancelled or the session closes.
+    while True:
+        async for response in session.receive():
+            if response.go_away:
+                print(f"Server GoAway received; time left: {response.go_away.time_left}")
+            if response.server_content:
+                if (
+                    response.server_content.input_transcription
+                    and response.server_content.input_transcription.text
+                ):
+                    print(f"Input transcript: {response.server_content.input_transcription.text}")
+                if (
+                    response.server_content.output_transcription
+                    and response.server_content.output_transcription.text
+                ):
+                    print(f"Output transcript: {response.server_content.output_transcription.text}")
+                if response.server_content.model_turn:
+                    for part in response.server_content.model_turn.parts:
+                        if part.inline_data:
+                            audio_data = part.inline_data.data
+                            # Play or process the 24kHz PCM translated audio chunk
+                            print(f"Received audio chunk ({len(audio_data)} bytes)")
+
+
+async def main():
+    pcm_data = Path("sample_16k.pcm").read_bytes()
+
+    async with client.aio.live.connect(model=model, config=config) as session:
+        print("Session started with translation")
+        receiver = asyncio.create_task(receive_loop(session))
+        try:
+            for i in range(0, len(pcm_data), CHUNK_SIZE):
+                if receiver.done():
+                    break
+                chunk = pcm_data[i : i + CHUNK_SIZE]
+                await session.send_realtime_input(
+                    audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000")
+                )
+                await asyncio.sleep(CHUNK_DURATION_SECONDS)
+
+            if not receiver.done():
+                # Signal end of the current audio stream and allow final output to arrive
+                await session.send_realtime_input(audio_stream_end=True)
+                await asyncio.sleep(5)
+        finally:
+            receiver.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await receiver
+        # Exiting the async context manager closes the WebSocket cleanly (1000)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+JavaScript
+
+```javascript
+import fs from 'node:fs';
+import { GoogleGenAI, Modality } from '@google/genai';
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
+const model = 'gemini-4-live-translate';
+const config = {
+  responseModalities: [Modality.AUDIO],
+  inputAudioTranscription: {},
+  outputAudioTranscription: {},
+  translationConfig: {
+    targetLanguageCode: 'pl',
+    echoTargetLanguage: true,
+  },
+};
+
+// 16kHz, 16-bit (2 bytes/sample), mono PCM: 100ms = 3,200 bytes
+const CHUNK_SIZE = 3200;
+const CHUNK_DURATION_MS = 100;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function main() {
+  const pcmData = fs.readFileSync('sample_16k.pcm');
+  let closed = false;
+
+  const session = await ai.live.connect({
+    model,
+    config,
+    callbacks: {
+      onopen: () => console.debug('Opened'),
+      onmessage: (message) => {
+        if (message.goAway) {
+          console.warn('Server GoAway received; time left:', message.goAway.timeLeft);
+        }
+        const content = message.serverContent;
+        if (content?.inputTranscription?.text) {
+          console.log('Input transcript:', content.inputTranscription.text);
+        }
+        if (content?.outputTranscription?.text) {
+          console.log('Output transcript:', content.outputTranscription.text);
+        }
+        if (content?.modelTurn?.parts) {
+          for (const part of content.modelTurn.parts) {
+            if (part.inlineData) {
+              const audioBytes = Buffer.from(part.inlineData.data, 'base64');
+              // Play or process the 24kHz PCM translated audio chunk
+              console.debug(`Received audio chunk (${audioBytes.length} bytes)`);
             }
           }
-        },
-        onerror: (e) => console.error('Error:', e.message),
-        onclose: (e) => {
-          closed = true;
-          console.debug(`Closed (code=${e.code}, reason=${e.reason})`);
-        },
-      },
-    });
-  
-    console.debug('Session started with translation');
-    try {
-      for (let offset = 0; offset < pcmData.length; offset += CHUNK_SIZE) {
-        if (closed) {
-          break;
         }
-        const chunk = pcmData.subarray(offset, offset + CHUNK_SIZE);
-        session.sendRealtimeInput({
-          audio: {
-            data: chunk.toString('base64'),
-            mimeType: 'audio/pcm;rate=16000',
-          },
-        });
-        await sleep(CHUNK_DURATION_MS);
-      }
-  
-      if (!closed) {
-        // Signal end of the current audio stream and allow final output to arrive
-        session.sendRealtimeInput({ audioStreamEnd: true });
-        await sleep(5000);
-      }
-    } finally {
-      if (!closed) {
-        session.close();
-      }
-    }
-  }
-  
-  await main();
-  ```
+      },
+      onerror: (e) => console.error('Error:', e.message),
+      onclose: (e) => {
+        closed = true;
+        console.debug(`Closed (code=${e.code}, reason=${e.reason})`);
+      },
+    },
+  });
 
-  {% /tab %}
-
-  {% tab filename="live_translate.js" label="WebSockets" %}
-  ```javascript
-  import fs from 'node:fs';
-  
-  const API_KEY = process.env.GEMINI_API_KEY;
-  const MODEL_NAME = 'gemini-4-live-translate';
-  const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
-  
-  // 16kHz, 16-bit (2 bytes/sample), mono PCM: 100ms = 3,200 bytes
-  const CHUNK_SIZE = 3200;
-  const CHUNK_DURATION_MS = 100;
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  
-  const pcmData = fs.readFileSync('sample_16k.pcm');
-  const websocket = new WebSocket(WS_URL);
-  
-  async function streamAudioAndClose() {
+  console.debug('Session started with translation');
+  try {
     for (let offset = 0; offset < pcmData.length; offset += CHUNK_SIZE) {
-      if (websocket.readyState !== WebSocket.OPEN) {
-        return;
+      if (closed) {
+        break;
       }
       const chunk = pcmData.subarray(offset, offset + CHUNK_SIZE);
-      websocket.send(JSON.stringify({
-        realtimeInput: {
-          audio: {
-            data: chunk.toString('base64'),
-            mimeType: 'audio/pcm;rate=16000',
-          },
+      session.sendRealtimeInput({
+        audio: {
+          data: chunk.toString('base64'),
+          mimeType: 'audio/pcm;rate=16000',
         },
-      }));
+      });
       await sleep(CHUNK_DURATION_MS);
     }
-  
-    if (websocket.readyState === WebSocket.OPEN) {
-      websocket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+
+    if (!closed) {
+      // Signal end of the current audio stream and allow final output to arrive
+      session.sendRealtimeInput({ audioStreamEnd: true });
       await sleep(5000);
-      websocket.close(1000, 'Done');
+    }
+  } finally {
+    if (!closed) {
+      session.close();
     }
   }
-  
-  websocket.onopen = () => {
-    console.log('WebSocket Connected');
-  
-    const setupMessage = {
-      setup: {
-        model: `models/${MODEL_NAME}`,
-        inputAudioTranscription: {},
-        outputAudioTranscription: {},
-        generationConfig: {
-          responseModalities: ['AUDIO'],
-          translationConfig: {
-            targetLanguageCode: 'pl',
-            echoTargetLanguage: true,
-          },
-        },
-      },
-    };
-    websocket.send(JSON.stringify(setupMessage));
-  };
-  
-  websocket.onmessage = async (event) => {
-    const raw = typeof event.data === 'string' ? event.data : await event.data.text();
-    const response = JSON.parse(raw);
-  
-    if (response.setupComplete) {
-      streamAudioAndClose().catch((err) => {
-        console.error('Streaming error:', err);
-        if (websocket.readyState === WebSocket.OPEN) {
-          websocket.close(1000, 'Streaming error');
-        }
-      });
+}
+
+await main();
+```
+
+WebSockets
+
+```javascript
+import fs from 'node:fs';
+
+const API_KEY = process.env.GEMINI_API_KEY;
+const MODEL_NAME = 'gemini-4-live-translate';
+const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
+
+// 16kHz, 16-bit (2 bytes/sample), mono PCM: 100ms = 3,200 bytes
+const CHUNK_SIZE = 3200;
+const CHUNK_DURATION_MS = 100;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const pcmData = fs.readFileSync('sample_16k.pcm');
+const websocket = new WebSocket(WS_URL);
+
+async function streamAudioAndClose() {
+  for (let offset = 0; offset < pcmData.length; offset += CHUNK_SIZE) {
+    if (websocket.readyState !== WebSocket.OPEN) {
       return;
     }
-  
-    if (response.goAway) {
-      console.warn('Server GoAway received; time left:', response.goAway.timeLeft);
+    const chunk = pcmData.subarray(offset, offset + CHUNK_SIZE);
+    websocket.send(JSON.stringify({
+      realtimeInput: {
+        audio: {
+          data: chunk.toString('base64'),
+          mimeType: 'audio/pcm;rate=16000',
+        },
+      },
+    }));
+    await sleep(CHUNK_DURATION_MS);
+  }
+
+  if (websocket.readyState === WebSocket.OPEN) {
+    websocket.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+    await sleep(5000);
+    websocket.close(1000, 'Done');
+  }
+}
+
+websocket.onopen = () => {
+  console.log('WebSocket Connected');
+
+  const setupMessage = {
+    setup: {
+      model: `models/${MODEL_NAME}`,
+      inputAudioTranscription: {},
+      outputAudioTranscription: {},
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        translationConfig: {
+          targetLanguageCode: 'pl',
+          echoTargetLanguage: true,
+        },
+      },
+    },
+  };
+  websocket.send(JSON.stringify(setupMessage));
+};
+
+websocket.onmessage = async (event) => {
+  const raw = typeof event.data === 'string' ? event.data : await event.data.text();
+  const response = JSON.parse(raw);
+
+  if (response.setupComplete) {
+    streamAudioAndClose().catch((err) => {
+      console.error('Streaming error:', err);
+      if (websocket.readyState === WebSocket.OPEN) {
+        websocket.close(1000, 'Streaming error');
+      }
+    });
+    return;
+  }
+
+  if (response.goAway) {
+    console.warn('Server GoAway received; time left:', response.goAway.timeLeft);
+  }
+
+  if (response.serverContent) {
+    const content = response.serverContent;
+    if (content.inputTranscription?.text) {
+      console.log('Input transcript:', content.inputTranscription.text, `(${content.inputTranscription.languageCode ?? 'unknown'})`);
     }
-  
-    if (response.serverContent) {
-      const content = response.serverContent;
-      if (content.inputTranscription?.text) {
-        console.log('Input transcript:', content.inputTranscription.text, `(${content.inputTranscription.languageCode ?? 'unknown'})`);
-      }
-      if (content.outputTranscription?.text) {
-        console.log('Output transcript:', content.outputTranscription.text, `(${content.outputTranscription.languageCode ?? 'unknown'})`);
-      }
-      if (content.modelTurn?.parts) {
-        for (const part of content.modelTurn.parts) {
-          if (part.inlineData) {
-            const audioBytes = Buffer.from(part.inlineData.data, 'base64');
-            // Play or process the 24kHz PCM translated audio chunk
-            console.debug(`Received audio chunk (${audioBytes.length} bytes)`);
-          }
+    if (content.outputTranscription?.text) {
+      console.log('Output transcript:', content.outputTranscription.text, `(${content.outputTranscription.languageCode ?? 'unknown'})`);
+    }
+    if (content.modelTurn?.parts) {
+      for (const part of content.modelTurn.parts) {
+        if (part.inlineData) {
+          const audioBytes = Buffer.from(part.inlineData.data, 'base64');
+          // Play or process the 24kHz PCM translated audio chunk
+          console.debug(`Received audio chunk (${audioBytes.length} bytes)`);
         }
       }
     }
-  };
-  
-  websocket.onerror = (event) => {
-    console.error('WebSocket error:', event.message ?? event);
-  };
-  
-  websocket.onclose = (event) => {
-    console.log(`WebSocket closed (code=${event.code}, reason=${event.reason})`);
-  };
-  ```
+  }
+};
 
-  {% /tab %}
+websocket.onerror = (event) => {
+  console.error('WebSocket error:', event.message ?? event);
+};
 
-{% /tabs %}
+websocket.onclose = (event) => {
+  console.log(`WebSocket closed (code=${event.code}, reason=${event.reason})`);
+};
+```
 
-## Sending audio  {% id="sending-audio" %}
+## Sending audio {#sending-audio}
 
 To stream voice inputs for translation, you send raw, little-endian, 16-bit PCM
 audio.
@@ -342,69 +335,62 @@ audio.
 * **Output audio format**: Raw 16-bit PCM at 24kHz (mono, little-endian).
 * **Chunk Size and Latency**: Send audio in chunks of 100ms.
 
-{% callout type="note" %}
-  Only audio input is supported for translation. Text input is not
-  supported.
-
-{% /callout %}
+> **Note:**
+> 
+> Only audio input is supported for translation. Text input is not
+> supported.
 
 The following examples show how to send audio chunks to the session.
 
-{% tabs %}
-  {% tab filename="live_translate.py" label="Python" %}
-  ```python
-  # Assuming 'chunk' is your raw PCM audio bytes
-  await session.send_realtime_input(
-      audio=types.Blob(
-          data=chunk,
-          mime_type="audio/pcm;rate=16000"
-      )
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+# Assuming 'chunk' is your raw PCM audio bytes
+await session.send_realtime_input(
+    audio=types.Blob(
+        data=chunk,
+        mime_type="audio/pcm;rate=16000"
+    )
+)
+```
 
-  {% tab filename="live_translate.js" label="JavaScript" %}
-  ```javascript
-  // Assuming 'chunk' is a Buffer of raw PCM audio
-  session.sendRealtimeInput({
-    audio: {
-      data: chunk.toString('base64'),
-      mimeType: 'audio/pcm;rate=16000'
-    }
-  });
-  ```
+JavaScript
 
-  {% /tab %}
-
-  {% tab filename="live_translate.js" label="WebSockets" %}
-  ```javascript
-  // Assuming 'chunk' is a Buffer of raw PCM audio
-  function sendAudioChunk(chunk) {
-    if (websocket.readyState === WebSocket.OPEN) {
-      const audioMessage = {
-        realtimeInput: {
-          audio: {
-            data: chunk.toString('base64'),
-            mimeType: 'audio/pcm;rate=16000'
-          }
-        }
-      };
-      websocket.send(JSON.stringify(audioMessage));
-    }
+```javascript
+// Assuming 'chunk' is a Buffer of raw PCM audio
+session.sendRealtimeInput({
+  audio: {
+    data: chunk.toString('base64'),
+    mimeType: 'audio/pcm;rate=16000'
   }
-  ```
+});
+```
 
-  {% /tab %}
+WebSockets
 
-{% /tabs %}
+```javascript
+// Assuming 'chunk' is a Buffer of raw PCM audio
+function sendAudioChunk(chunk) {
+  if (websocket.readyState === WebSocket.OPEN) {
+    const audioMessage = {
+      realtimeInput: {
+        audio: {
+          data: chunk.toString('base64'),
+          mimeType: 'audio/pcm;rate=16000'
+        }
+      }
+    };
+    websocket.send(JSON.stringify(audioMessage));
+  }
+}
+```
 
-## Configuration  {% id="configuration" %}
+## Configuration {#configuration}
 
 To enable translation, you must specify the `translationConfig` within the
 `generationConfig` during the session setup.
 
-### Setup message configuration  {% id="setup-message-configuration" %}
+### Setup message configuration {#setup-message-configuration}
 
 The `setup` message supports [`systemInstruction`](/docs/live-api/live-translate#system-instructions) to provide custom translation context (such as glossaries, terminology, and register) at the start of the session.
 
@@ -464,7 +450,7 @@ Here is an example of the setup message structure:
 }
 ```
 
-### Choosing a voice for translated audio  {% id="choosing-a-voice" %}
+### Choosing a voice for translated audio {#choosing-a-voice}
 
 By default, Gemini 4 Live Translate uses instant voice replication to mirror
 each speaker's tone, pacing, and pitch. For a consistent voice across long
@@ -485,196 +471,190 @@ You cannot change the voice mid-stream. Keep the default instant voice
 replication when you need to distinguish multiple speakers by voice.
 Transcripts, `echo_target_language`, and pricing stay the same.
 
-{% tabs %}
-  {% tab filename="live_translate_voice.py" label="Python" %}
-  ```python
-  import asyncio
-  import contextlib
-  from pathlib import Path
-  from google import genai
-  from google.genai import types
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  model = "gemini-4-live-translate"
-  config = types.LiveConnectConfig(
-      response_modalities=["AUDIO"],
-      input_audio_transcription=types.AudioTranscriptionConfig(),
-      output_audio_transcription=types.AudioTranscriptionConfig(),
-      translation_config=types.TranslationConfig(
-          target_language_code="es",
-          echo_target_language=False,
-      ),
-      speech_config=types.SpeechConfig(
-          voice_config=types.VoiceConfig(
-              prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Kore")
-          )
-      ),
-  )
-  
-  CHUNK_SIZE = 3200  # 100ms of 16kHz, 16-bit mono PCM
-  CHUNK_DURATION_SECONDS = 0.1
-  
-  
-  async def receive_loop(session):
-      while True:
-          async for response in session.receive():
-              if response.go_away:
-                  print(f"Server GoAway received; time left: {response.go_away.time_left}")
-              if response.server_content and response.server_content.model_turn:
-                  for part in response.server_content.model_turn.parts:
-                      if part.inline_data:
-                          audio_data = part.inline_data.data  # 24 kHz PCM in the selected voice
-                          print(f"Received audio chunk ({len(audio_data)} bytes)")
-  
-  
-  async def main():
-      pcm_data = Path("sample_16k.pcm").read_bytes()
-  
-      async with client.aio.live.connect(model=model, config=config) as session:
-          receiver = asyncio.create_task(receive_loop(session))
-          try:
-              for i in range(0, len(pcm_data), CHUNK_SIZE):
-                  if receiver.done():
-                      break
-                  chunk = pcm_data[i : i + CHUNK_SIZE]
-                  await session.send_realtime_input(
-                      audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000")
-                  )
-                  await asyncio.sleep(CHUNK_DURATION_SECONDS)
-  
-              if not receiver.done():
-                  await session.send_realtime_input(audio_stream_end=True)
-                  await asyncio.sleep(5)
-          finally:
-              receiver.cancel()
-              with contextlib.suppress(asyncio.CancelledError):
-                  await receiver
-  
-  
-  if __name__ == "__main__":
-      asyncio.run(main())
-  ```
+Python
 
-  {% /tab %}
+```python
+import asyncio
+import contextlib
+from pathlib import Path
+from google import genai
+from google.genai import types
 
-  {% tab filename="live_translate_voice.js" label="JavaScript" %}
-  ```javascript
-  import fs from 'node:fs';
-  import { GoogleGenAI, Modality } from '@google/genai';
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
-  const model = 'gemini-4-live-translate';
-  const config = {
-    responseModalities: [Modality.AUDIO],
-    inputAudioTranscription: {},
-    outputAudioTranscription: {},
-    translationConfig: {
-      targetLanguageCode: 'es',
-      echoTargetLanguage: false,
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+model = "gemini-4-live-translate"
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    input_audio_transcription=types.AudioTranscriptionConfig(),
+    output_audio_transcription=types.AudioTranscriptionConfig(),
+    translation_config=types.TranslationConfig(
+        target_language_code="es",
+        echo_target_language=False,
+    ),
+    speech_config=types.SpeechConfig(
+        voice_config=types.VoiceConfig(
+            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Kore")
+        )
+    ),
+)
+
+CHUNK_SIZE = 3200  # 100ms of 16kHz, 16-bit mono PCM
+CHUNK_DURATION_SECONDS = 0.1
+
+
+async def receive_loop(session):
+    while True:
+        async for response in session.receive():
+            if response.go_away:
+                print(f"Server GoAway received; time left: {response.go_away.time_left}")
+            if response.server_content and response.server_content.model_turn:
+                for part in response.server_content.model_turn.parts:
+                    if part.inline_data:
+                        audio_data = part.inline_data.data  # 24 kHz PCM in the selected voice
+                        print(f"Received audio chunk ({len(audio_data)} bytes)")
+
+
+async def main():
+    pcm_data = Path("sample_16k.pcm").read_bytes()
+
+    async with client.aio.live.connect(model=model, config=config) as session:
+        receiver = asyncio.create_task(receive_loop(session))
+        try:
+            for i in range(0, len(pcm_data), CHUNK_SIZE):
+                if receiver.done():
+                    break
+                chunk = pcm_data[i : i + CHUNK_SIZE]
+                await session.send_realtime_input(
+                    audio=types.Blob(data=chunk, mime_type="audio/pcm;rate=16000")
+                )
+                await asyncio.sleep(CHUNK_DURATION_SECONDS)
+
+            if not receiver.done():
+                await session.send_realtime_input(audio_stream_end=True)
+                await asyncio.sleep(5)
+        finally:
+            receiver.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await receiver
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+JavaScript
+
+```javascript
+import fs from 'node:fs';
+import { GoogleGenAI, Modality } from '@google/genai';
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
+const model = 'gemini-4-live-translate';
+const config = {
+  responseModalities: [Modality.AUDIO],
+  inputAudioTranscription: {},
+  outputAudioTranscription: {},
+  translationConfig: {
+    targetLanguageCode: 'es',
+    echoTargetLanguage: false,
+  },
+  speechConfig: {
+    voiceConfig: {
+      prebuiltVoiceConfig: { voiceName: 'Kore' },
     },
-    speechConfig: {
-      voiceConfig: {
-        prebuiltVoiceConfig: { voiceName: 'Kore' },
-      },
-    },
-  };
-  
-  const CHUNK_SIZE = 3200; // 100ms of 16kHz, 16-bit mono PCM
-  const CHUNK_DURATION_MS = 100;
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  
-  async function main() {
-    const pcmData = fs.readFileSync('sample_16k.pcm');
-    let closed = false;
-  
-    const session = await ai.live.connect({
-      model,
-      config,
-      callbacks: {
-        onopen: () => console.debug('Opened'),
-        onmessage: (message) => {
-          if (message.goAway) {
-            console.warn('Server GoAway received; time left:', message.goAway.timeLeft);
-          }
-          const parts = message.serverContent?.modelTurn?.parts ?? [];
-          for (const part of parts) {
-            if (part.inlineData) {
-              const audioBytes = Buffer.from(part.inlineData.data, 'base64');
-              // 24 kHz PCM translated audio in the selected voice
-              console.debug(`Received audio chunk (${audioBytes.length} bytes)`);
-            }
-          }
-        },
-        onerror: (e) => console.error('Error:', e.message),
-        onclose: (e) => {
-          closed = true;
-          console.debug(`Closed (code=${e.code}, reason=${e.reason})`);
-        },
-      },
-    });
-  
-    try {
-      for (let offset = 0; offset < pcmData.length; offset += CHUNK_SIZE) {
-        if (closed) {
-          break;
+  },
+};
+
+const CHUNK_SIZE = 3200; // 100ms of 16kHz, 16-bit mono PCM
+const CHUNK_DURATION_MS = 100;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function main() {
+  const pcmData = fs.readFileSync('sample_16k.pcm');
+  let closed = false;
+
+  const session = await ai.live.connect({
+    model,
+    config,
+    callbacks: {
+      onopen: () => console.debug('Opened'),
+      onmessage: (message) => {
+        if (message.goAway) {
+          console.warn('Server GoAway received; time left:', message.goAway.timeLeft);
         }
-        const chunk = pcmData.subarray(offset, offset + CHUNK_SIZE);
-        session.sendRealtimeInput({
-          audio: {
-            data: chunk.toString('base64'),
-            mimeType: 'audio/pcm;rate=16000',
-          },
-        });
-        await sleep(CHUNK_DURATION_MS);
+        const parts = message.serverContent?.modelTurn?.parts ?? [];
+        for (const part of parts) {
+          if (part.inlineData) {
+            const audioBytes = Buffer.from(part.inlineData.data, 'base64');
+            // 24 kHz PCM translated audio in the selected voice
+            console.debug(`Received audio chunk (${audioBytes.length} bytes)`);
+          }
+        }
+      },
+      onerror: (e) => console.error('Error:', e.message),
+      onclose: (e) => {
+        closed = true;
+        console.debug(`Closed (code=${e.code}, reason=${e.reason})`);
+      },
+    },
+  });
+
+  try {
+    for (let offset = 0; offset < pcmData.length; offset += CHUNK_SIZE) {
+      if (closed) {
+        break;
       }
-  
-      if (!closed) {
-        session.sendRealtimeInput({ audioStreamEnd: true });
-        await sleep(5000);
-      }
-    } finally {
-      if (!closed) {
-        session.close();
+      const chunk = pcmData.subarray(offset, offset + CHUNK_SIZE);
+      session.sendRealtimeInput({
+        audio: {
+          data: chunk.toString('base64'),
+          mimeType: 'audio/pcm;rate=16000',
+        },
+      });
+      await sleep(CHUNK_DURATION_MS);
+    }
+
+    if (!closed) {
+      session.sendRealtimeInput({ audioStreamEnd: true });
+      await sleep(5000);
+    }
+  } finally {
+    if (!closed) {
+      session.close();
+    }
+  }
+}
+
+await main();
+```
+
+WebSockets
+
+```json
+{
+  "setup": {
+    "model": "models/gemini-4-live-translate",
+    "inputAudioTranscription": {},
+    "outputAudioTranscription": {},
+    "generationConfig": {
+      "responseModalities": ["AUDIO"],
+      "speechConfig": {
+        "voiceConfig": {
+          "prebuiltVoiceConfig": {
+            "voiceName": "Kore"
+          }
+        }
+      },
+      "translationConfig": {
+        "targetLanguageCode": "es",
+        "echoTargetLanguage": false
       }
     }
   }
-  
-  await main();
-  ```
+}
+```
 
-  {% /tab %}
-
-  {% tab filename="live_translate_voice.json" label="WebSockets" %}
-  ```json
-  {
-    "setup": {
-      "model": "models/gemini-4-live-translate",
-      "inputAudioTranscription": {},
-      "outputAudioTranscription": {},
-      "generationConfig": {
-        "responseModalities": ["AUDIO"],
-        "speechConfig": {
-          "voiceConfig": {
-            "prebuiltVoiceConfig": {
-              "voiceName": "Kore"
-            }
-          }
-        },
-        "translationConfig": {
-          "targetLanguageCode": "es",
-          "echoTargetLanguage": false
-        }
-      }
-    }
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### System instructions  {% id="system-instructions" %}
+### System instructions {#system-instructions}
 
 You can pass `system_instruction` (`systemInstruction` in WebSockets) during
 session setup to guide how the model translates speech. Use system instructions
@@ -690,95 +670,88 @@ to specify:
 * **Speaker and addressee context**: Provide context about the setting and
   participants so the model preserves direct address accurately.
 
-{% callout type="note" %}
-  System instructions can only be set in the initial `setup` message. Updating
-  system instructions mid-session (including via `clientContent` or
-  `realtimeInput` text messages) is not supported; to change system instructions,
-  start a new session. Additionally, only instructions that guide translation
-  behavior and match `target_language_code` are supported—instructions that
-  conflict with `target_language_code`, alter output formatting, or ask the model
-  to perform non-translation tasks are unsupported and may be ignored or degrade
-  translation output.
+> **Note:**
+> 
+> System instructions can only be set in the initial `setup` message. Updating
+> system instructions mid-session (including via `clientContent` or
+> `realtimeInput` text messages) is not supported; to change system instructions,
+> start a new session. Additionally, only instructions that guide translation
+> behavior and match `target_language_code` are supported—instructions that
+> conflict with `target_language_code`, alter output formatting, or ask the model
+> to perform non-translation tasks are unsupported and may be ignored or degrade
+> translation output.
 
-{% /callout %}
+Python
 
-{% tabs %}
-  {% tab filename="live_translate_si.py" label="Python" %}
-  ```python
-  config = types.LiveConnectConfig(
-      response_modalities=["AUDIO"],
-      system_instruction=(
-          "You are translating a live conference presentation into Spanish. "
-          "Use formal address (usted/ustedes), always translate "
-          "'deployment pipeline' as 'canalización de despliegue', and keep "
-          "product names like 'Cloud Run' untranslated."
-      ),
-      input_audio_transcription=types.AudioTranscriptionConfig(),
-      output_audio_transcription=types.AudioTranscriptionConfig(),
-      translation_config=types.TranslationConfig(
-          target_language_code="es",
-          echo_target_language=False,
-      ),
-  )
-  ```
+```python
+config = types.LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    system_instruction=(
+        "You are translating a live conference presentation into Spanish. "
+        "Use formal address (usted/ustedes), always translate "
+        "'deployment pipeline' as 'canalización de despliegue', and keep "
+        "product names like 'Cloud Run' untranslated."
+    ),
+    input_audio_transcription=types.AudioTranscriptionConfig(),
+    output_audio_transcription=types.AudioTranscriptionConfig(),
+    translation_config=types.TranslationConfig(
+        target_language_code="es",
+        echo_target_language=False,
+    ),
+)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab filename="live_translate_si.js" label="JavaScript" %}
-  ```javascript
-  const config = {
-    responseModalities: [Modality.AUDIO],
-    systemInstruction:
-      "You are translating a live conference presentation into Spanish. " +
-      "Use formal address (usted/ustedes), always translate " +
-      "'deployment pipeline' as 'canalización de despliegue', and keep " +
-      "product names like 'Cloud Run' untranslated.",
+```javascript
+const config = {
+  responseModalities: [Modality.AUDIO],
+  systemInstruction:
+    "You are translating a live conference presentation into Spanish. " +
+    "Use formal address (usted/ustedes), always translate " +
+    "'deployment pipeline' as 'canalización de despliegue', and keep " +
+    "product names like 'Cloud Run' untranslated.",
+  inputAudioTranscription: {},
+  outputAudioTranscription: {},
+  translationConfig: {
+    targetLanguageCode: 'es',
+    echoTargetLanguage: false,
+  },
+};
+```
+
+WebSockets
+
+```javascript
+const setupMessage = {
+  setup: {
+    model: `models/${MODEL_NAME}`,
+    systemInstruction: {
+      parts: [
+        {
+          text:
+            "You are translating a live conference presentation into Spanish. " +
+            "Use formal address (usted/ustedes), always translate " +
+            "'deployment pipeline' as 'canalización de despliegue', and keep " +
+            "product names like 'Cloud Run' untranslated.",
+        },
+      ],
+    },
     inputAudioTranscription: {},
     outputAudioTranscription: {},
-    translationConfig: {
-      targetLanguageCode: 'es',
-      echoTargetLanguage: false,
-    },
-  };
-  ```
-
-  {% /tab %}
-
-  {% tab filename="live_translate_si_ws.js" label="WebSockets" %}
-  ```javascript
-  const setupMessage = {
-    setup: {
-      model: `models/${MODEL_NAME}`,
-      systemInstruction: {
-        parts: [
-          {
-            text:
-              "You are translating a live conference presentation into Spanish. " +
-              "Use formal address (usted/ustedes), always translate " +
-              "'deployment pipeline' as 'canalización de despliegue', and keep " +
-              "product names like 'Cloud Run' untranslated.",
-          },
-        ],
-      },
-      inputAudioTranscription: {},
-      outputAudioTranscription: {},
-      generationConfig: {
-        responseModalities: ['AUDIO'],
-        translationConfig: {
-          targetLanguageCode: 'es',
-          echoTargetLanguage: false,
-        },
+    generationConfig: {
+      responseModalities: ['AUDIO'],
+      translationConfig: {
+        targetLanguageCode: 'es',
+        echoTargetLanguage: false,
       },
     },
-  };
-  websocket.send(JSON.stringify(setupMessage));
-  ```
+  },
+};
+websocket.send(JSON.stringify(setupMessage));
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Use ephemeral tokens in client-side applications  {% id="ephemeral-tokens-for-client-side-applications" %}
+## Use ephemeral tokens in client-side applications {#ephemeral-tokens-for-client-side-applications}
 
 For client-to-server applications, you can use [ephemeral tokens](/docs/live-api/ephemeral-tokens) (currently in `v1beta`) to avoid exposing your API key.
 
@@ -798,105 +771,99 @@ When using ephemeral tokens with Live Translation:
    locks only the fields specified on the server and unlocks the remaining
    fields to be set on the client-side.
 
-### Create a constrained ephemeral token  {% id="creating-a-constrained-ephemeral-token" %}
+### Create a constrained ephemeral token {#creating-a-constrained-ephemeral-token}
 
 The following examples demonstrate how to create an ephemeral token with
 translation constraints.
 
-{% tabs %}
-  {% tab filename="live_translate.py" label="Python" %}
-  ```python
-  import datetime
-  from google import genai
-  
-  now = datetime.datetime.now(tz=datetime.timezone.utc)
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  token = client.auth_tokens.create(
-      config={
-          'uses': 1,
-          'expire_time': now + datetime.timedelta(minutes=30),
-          'live_connect_constraints': {
-              'model': 'gemini-4-live-translate',
-              'config': {
-                  'response_modalities': ['AUDIO'],
-                  'input_audio_transcription': {},
-                  'output_audio_transcription': {},
-                  'translation_config': {
-                      'target_language_code': 'pl',
-                      'echo_target_language': True,
-                  },
-              },
-          },
-      }
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+import datetime
+from google import genai
 
-  {% tab filename="live_translate.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
-  
-  const token = await client.authTokens.create({
-      config: {
-          uses: 1,
-          expireTime: expireTime,
-          liveConnectConstraints: {
-              model: 'gemini-4-live-translate',
-              config: {
-                  responseModalities: ['AUDIO'],
-                  inputAudioTranscription: {},
-                  outputAudioTranscription: {},
-                  translationConfig: {
-                      targetLanguageCode: 'pl',
-                      echoTargetLanguage: true
-                  }
-              }
-          },
-      },
-  });
-  ```
+now = datetime.datetime.now(tz=datetime.timezone.utc)
 
-  {% /tab %}
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% tab filename="live_translate.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
-    -H "x-goog-api-key: ${GEMINI_API_KEY}" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "uses": 1,
-      "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-      "bidiGenerateContentSetup": {
-        "model": "models/gemini-4-live-translate",
-        "inputAudioTranscription": {},
-        "outputAudioTranscription": {},
-        "generationConfig": {
-          "responseModalities": ["AUDIO"],
-          "translationConfig": {
-            "targetLanguageCode": "pl",
-            "echoTargetLanguage": true
-          }
+token = client.auth_tokens.create(
+    config={
+        'uses': 1,
+        'expire_time': now + datetime.timedelta(minutes=30),
+        'live_connect_constraints': {
+            'model': 'gemini-4-live-translate',
+            'config': {
+                'response_modalities': ['AUDIO'],
+                'input_audio_transcription': {},
+                'output_audio_transcription': {},
+                'translation_config': {
+                    'target_language_code': 'pl',
+                    'echo_target_language': True,
+                },
+            },
+        },
+    }
+)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+const token = await client.authTokens.create({
+    config: {
+        uses: 1,
+        expireTime: expireTime,
+        liveConnectConstraints: {
+            model: 'gemini-4-live-translate',
+            config: {
+                responseModalities: ['AUDIO'],
+                inputAudioTranscription: {},
+                outputAudioTranscription: {},
+                translationConfig: {
+                    targetLanguageCode: 'pl',
+                    echoTargetLanguage: true
+                }
+            }
+        },
+    },
+});
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
+  -H "x-goog-api-key: ${GEMINI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uses": 1,
+    "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
+    "bidiGenerateContentSetup": {
+      "model": "models/gemini-4-live-translate",
+      "inputAudioTranscription": {},
+      "outputAudioTranscription": {},
+      "generationConfig": {
+        "responseModalities": ["AUDIO"],
+        "translationConfig": {
+          "targetLanguageCode": "pl",
+          "echoTargetLanguage": true
         }
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Session lifecycle and inactivity timeout  {% id="session-lifecycle" %}
+## Session lifecycle and inactivity timeout {#session-lifecycle}
 
 Live Translation sessions have specific idle timeout and lifetime behaviors you
 should handle in production applications.
 
-### Client inactivity timeout (120 seconds)  {% id="inactivity-timeout" %}
+### Client inactivity timeout (120 seconds) {#inactivity-timeout}
 
 If the server receives no post-setup client messages (or active model output
 after client input) for **120 seconds**, it terminates the session with
@@ -924,7 +891,7 @@ logs).
     the downstream client disconnects (for example,
     `clientWs.on('close', () => session.close())`).
 
-### Session lifetime (60 minutes) and GoAway handling  {% id="session-lifetime" %}
+### Session lifetime (60 minutes) and GoAway handling {#session-lifetime}
 
 *   **60-minute session limit:** `gemini-4-live-translate` sessions support up
     to **60 minutes** of continuous streaming. The server transparently manages
@@ -941,7 +908,7 @@ See [Session management](/docs/live-api/session-management#inactivity-timeout)
 and [Live API best practices](/docs/live-api/best-practices#session-management)
 for additional guidance.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 * **Live API (WebSocket) only**: `gemini-4-live-translate` only supports the
   Live API (`BidiGenerateContent` / `BidiGenerateContentConstrained` over
@@ -968,12 +935,11 @@ for additional guidance.
   [`speechConfig`](/docs/live-api/live-translate#choosing-a-voice) if you need
   a consistent voice across a session.
 
-{% callout type="note" %}
-  As a reminder, developers are responsible for obtaining consent from all
-  parties, where required. Developers cannot use the API in a manner that
-  violates applicable law, regulation, or third party rights.
-
-{% /callout %}
+> **Note:**
+> 
+> As a reminder, developers are responsible for obtaining consent from all
+> parties, where required. Developers cannot use the API in a manner that
+> violates applicable law, regulation, or third party rights.
 
 * **Language Detection**: Language detection struggles with heavy accents,
   similar languages (e.g., Spanish vs. Portuguese), or rapid language switches.
@@ -985,7 +951,7 @@ for additional guidance.
   or music may introduce artifacts in the translated audio when input audio is
   already in the target language.
 
-## Supported languages  {% id="supported-languages" %}
+## Supported languages {#supported-languages}
 
 The following languages are supported for Live Translation.
 
@@ -1031,7 +997,7 @@ The following languages are supported for Live Translation.
 | Javanese | jv | Vietnamese | vi |
 | Kannada | kn | Zulu | zu |
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Read the [Session management](/docs/live-api/session-management) guide for
   handling the 120-second inactivity timeout, `GoAway` messages, and reconnection.

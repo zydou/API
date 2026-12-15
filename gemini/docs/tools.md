@@ -19,145 +19,347 @@ Calling](/docs/function-calling).
 To build multi-step, goal-oriented systems, see the [Agents
 Overview](/docs/agents).
 
-## Available built-in tools  {% id="build-in-tools" %}
+## Available built-in tools {#build-in-tools}
 
-{% table %}
-  * Tool
-  * Description
-  * Use Cases
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Tool
 
-  * [Google Search](/docs/google-search)
-  * Ground responses in current events and facts from the web to reduce hallucinations.
-  * Answering questions about recent events, verifying facts with diverse sources.
+</th>
+<th>
 
-  ---
+Description
 
-  * [Google Maps](/docs/maps-grounding)
-  * Build location-aware assistants that can find places, get directions, and provide rich local context.
-  * Planning travel itineraries with multiple stops, finding local businesses based on user criteria.
+</th>
+<th>
 
-  ---
+Use Cases
 
-  * [Code Execution](/docs/code-execution)
-  * Allow the model to write and run Python code to solve math problems or process data accurately.
-  * Solving complex mathematical equations, processing and analyzing text data precisely.
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Google Search](/docs/google-search)
 
-  * [URL Context](/docs/url-context)
-  * Direct the model to read and analyze content from specific web pages or documents.
-  * Answering questions based on specific URLs or documents, retrieving information across different web pages.
+</th>
+<th>
 
-  ---
+Ground responses in current events and facts from the web to reduce hallucinations.
 
-  * [Computer Use](/docs/computer-use)
-  * Enable Gemini to view a screen and generate actions to interact with web browser UIs (Client-side execution).
-  * Automating repetitive web-based workflows, testing web application user interfaces.
+</th>
+<th>
 
-  ---
+Answering questions about recent events, verifying facts with diverse sources.
 
-  * [File Search](/docs/file-search)
-  * Index and search your own documents to enable Retrieval Augmented Generation (RAG).
-  * Searching technical manuals, question answering over proprietary data.
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+[Google Maps](/docs/maps-grounding)
 
-  * [Tool Retrieval (Preview)](/docs/tool-retrieval)
-  * Let the model search your tool library and load only the schemas it needs.
-  * Agents with dozens of functions, or several connected MCP servers.
-{% /table %}
+</td>
+<td>
+
+Build location-aware assistants that can find places, get directions, and provide rich local context.
+
+</td>
+<td>
+
+Planning travel itineraries with multiple stops, finding local businesses based on user criteria.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Code Execution](/docs/code-execution)
+
+</td>
+<td>
+
+Allow the model to write and run Python code to solve math problems or process data accurately.
+
+</td>
+<td>
+
+Solving complex mathematical equations, processing and analyzing text data precisely.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[URL Context](/docs/url-context)
+
+</td>
+<td>
+
+Direct the model to read and analyze content from specific web pages or documents.
+
+</td>
+<td>
+
+Answering questions based on specific URLs or documents, retrieving information across different web pages.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Computer Use](/docs/computer-use)
+
+</td>
+<td>
+
+Enable Gemini to view a screen and generate actions to interact with web browser UIs (Client-side execution).
+
+</td>
+<td>
+
+Automating repetitive web-based workflows, testing web application user interfaces.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[File Search](/docs/file-search)
+
+</td>
+<td>
+
+Index and search your own documents to enable Retrieval Augmented Generation (RAG).
+
+</td>
+<td>
+
+Searching technical manuals, question answering over proprietary data.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Tool Retrieval (Preview)](/docs/tool-retrieval)
+
+</td>
+<td>
+
+Let the model search your tool library and load only the schemas it needs.
+
+</td>
+<td>
+
+Agents with dozens of functions, or several connected MCP servers.
+
+</td>
+</tr>
+</tbody>
+</table>
 
 See [Pricing](/docs/tools#pricing) below for details on costs associated with
 specific tools.
 
-## Pricing  {% id="pricing" %}
+## Pricing {#pricing}
 
-{% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * [Google Search](/docs/google-search#pricing)
-  * 500 RPD free (limit shared for Flash and Flash-Lite).    
-    Not available for Pro.
-  * Gemini 2.5 models:    
-    1,500 RPD free (limit shared for Flash and Flash-Lite).    
-    Then $35 / 1,000 grounded prompts    
-    Gemini 3 and newer models:    
-    5,000 free search requests per month (shared across all Gemini 3 and newer
-    models), then $14 per 1,000 requests. (Subject to a default daily cap of
-    1,500 requests per day (RPD) per project on the Gemini Developer API.)
+</th>
+<th>
 
-  ---
+Free Tier
 
-  * [Google Maps](/docs/maps-grounding#pricing-and-rate-limits)
-  * 500 RPD    
-    Not available for Pro.
-  * Gemini 2.5 models:    
-    1,500 RPD free (limit shared for Flash and Flash-Lite)    
-    10,000 RPD free for Pro.    
-    Then $25 / 1,000 grounded prompts    
-    Gemini 3 and newer models:    
-    5,000 requests per month (free, shared across all Gemini 3 and newer models), then
-    $14 / 1,000 search queries.
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * [Code execution](/docs/code-execution#billing)
-  * Free of charge
-  * Code execution is billed at the standard token rates for the selected model.
-      
-    Costs are determined solely by tool usage; no charges accrue for session    
-    runtime. Generated code and execution results are billed as **Output    
-    tokens** when created, and as **Input tokens** when used by the model in    
-    its iterative reasoning process.
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Google Search](/docs/google-search#pricing)
 
-  * [URL context](/docs/url-context#limitations)
-  * Free of charge
-  * Charged as input tokens per model pricing.
+</th>
+<th>
 
-  ---
+500 RPD free (limit shared for Flash and Flash-Lite).    
+Not available for Pro.
 
-  * [Computer use](/docs/computer-use)
-  * Not available
-  * Charged as regular tokens per model pricing (e.g., standard [Gemini 3.8 Flash](/docs/pricing#gemini-3.8-flash) pricing).
+</th>
+<th>
 
-  ---
+Gemini 2.5 models:    
+1,500 RPD free (limit shared for Flash and Flash-Lite).    
+Then $35 / 1,000 grounded prompts    
+Gemini 3 and newer models:    
+5,000 free search requests per month (shared across all Gemini 3 and newer
+models), then $14 per 1,000 requests. (Subject to a default daily cap of
+1,500 requests per day (RPD) per project on the Gemini Developer API.)
 
-  * [File search](/docs/file-search#pricing)
-  * Free of charge
-  * Charged for embeddings at [Gemini Embedding](/docs/pricing#gemini-embedding)
-    ($0.15 / 1M tokens) or
-    [Gemini Embedding 2](/docs/pricing#gemini-embedding-2) rates.   
-    Retrieved document tokens charged as regular tokens per model pricing.
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+[Google Maps](/docs/maps-grounding#pricing-and-rate-limits)
 
-  * [Tool retrieval](/docs/tool-retrieval#pricing)
-  * Free of charge
-  * No separate charge. The deferred tool list, the tool search instructions, and loaded tool schemas are charged as input tokens per model pricing. Each server-side tool search runs an extra model call whose prompt is reported as tool-use tokens and charged at the input token rate.
+</td>
+<td>
 
-  ---
+500 RPD    
+Not available for Pro.
 
-  * [Custom Tools endpoint (Gemini 3.1 Pro Preview)](/docs/models/gemini-3.1-pro-preview)
-  * Not available
-  * Same as [Gemini 3.1 Pro Preview](/docs/pricing#gemini-3.1-pro-preview)
-    pricing
-{% /table %}
+</td>
+<td>
 
-## How tools execution works  {% id="how-tools-execution-works" %}
+Gemini 2.5 models:    
+1,500 RPD free (limit shared for Flash and Flash-Lite)    
+10,000 RPD free for Pro.    
+Then $25 / 1,000 grounded prompts    
+Gemini 3 and newer models:    
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then
+$14 / 1,000 search queries.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Code execution](/docs/code-execution#billing)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+Code execution is billed at the standard token rates for the selected model.
+  
+Costs are determined solely by tool usage; no charges accrue for session    
+runtime. Generated code and execution results are billed as **Output    
+tokens** when created, and as **Input tokens** when used by the model in    
+its iterative reasoning process.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[URL context](/docs/url-context#limitations)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+Charged as input tokens per model pricing.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Computer use](/docs/computer-use)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Charged as regular tokens per model pricing (e.g., standard [Gemini 3.8
+Flash](/docs/pricing#gemini-3.8-flash) pricing).
+
+</td>
+</tr>
+<tr>
+<td>
+
+[File search](/docs/file-search#pricing)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+Charged for embeddings at [Gemini Embedding](/docs/pricing#gemini-embedding)
+($0.15 / 1M tokens) or
+[Gemini Embedding 2](/docs/pricing#gemini-embedding-2) rates.   
+Retrieved document tokens charged as regular tokens per model pricing.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Tool retrieval](/docs/tool-retrieval#pricing)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+No separate charge. The deferred tool list, the tool search instructions, and loaded tool schemas are charged as input tokens per model pricing. Each server-side tool search runs an extra model call whose prompt is reported as tool-use tokens and charged at the input token rate.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Custom Tools endpoint (Gemini 3.1 Pro Preview)](/docs/models/gemini-3.1-pro-preview)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Same as [Gemini 3.1 Pro Preview](/docs/pricing#gemini-3.1-pro-preview)
+pricing
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## How tools execution works {#how-tools-execution-works}
 
 Tools allow the model to request actions during a conversation. The flow differs
 depending on whether the tool is built-in (managed by Google) or custom (managed
 by you).
 
-### Built-in tool flow  {% id="built-in-tool-flow" %}
+### Built-in tool flow {#built-in-tool-flow}
 
 For built-in tools (Google Search, Google Maps, URL Context, File Search,
 Code Execution), the entire process happens within one API call:
@@ -172,7 +374,7 @@ Code Execution), the entire process happens within one API call:
 3. **Gemini** sends back the final answer grounded in the tool results.
 
 
-### Custom tool flow (Function calling)  {% id="custom-tool-flow-function-calling" %}
+### Custom tool flow (Function calling) {#custom-tool-flow-function-calling}
 
 For custom tools and Computer Use, your application handles the execution:
 
@@ -191,22 +393,20 @@ For custom tools and Computer Use, your application handles the execution:
    call.
 
 
-{% callout type="note" %}
-  Preview: For those building with a mix of bash and custom tools, Gemini 3.1 Pro
-  Preview comes with a separate endpoint available via the API called
-  [`gemini-3.1-pro-preview-customtools`](/docs/models/gemini-3.1-pro-preview#gemini-31-pro-preview-customtools).
-
-{% /callout %}
+> **Note:**
+> 
+> Preview: For those building with a mix of bash and custom tools, Gemini 3.1 Pro
+> Preview comes with a separate endpoint available via the API called
+> [`gemini-3.1-pro-preview-customtools`](/docs/models/gemini-3.1-pro-preview#gemini-31-pro-preview-customtools).
 
 Learn more in the [Function calling guide](/docs/function-calling).
 
-### Combining built-in and custom tools flow  {% id="combining-built-in-and-custom-tools-flow" %}
+### Combining built-in and custom tools flow {#combining-built-in-and-custom-tools-flow}
 
-{% callout type="note" %}
-  Preview: Gemini 4 and Gemini 3 series models support the option to combine built-in tools
-  with custom tools in a single turn.
-
-{% /callout %}
+> **Note:**
+> 
+> Preview: Gemini 4 and Gemini 3 series models support the option to combine built-in tools
+> with custom tools in a single turn.
 
 For requests that combine built-in tools and custom tools (function calls), the
 model uses [tool context circulation](/docs/tool-combination) to
@@ -241,7 +441,7 @@ Read the [Tool combination guide](/docs/tool-combination) to learn
 how to turn on support for built-in and custom tools combination and examples of
 context circulation.
 
-## Structured outputs vs. function calling  {% id="structured-outputs-vs-function-calling" %}
+## Structured outputs vs. function calling {#structured-outputs-vs-function-calling}
 
 Gemini offers two methods for generating structured outputs. Use [Function
 calling](/docs/function-calling) when the model needs to perform an
@@ -250,12 +450,11 @@ intermediate step by connecting to your own tools or data systems. Use
 the model's final response to adhere to a specific schema, such as for rendering
 a custom UI.
 
-## Structured outputs with tools  {% id="structured-outputs" %}
+## Structured outputs with tools {#structured-outputs}
 
-{% callout type="note" %}
-  Preview: This feature is available only to Gemini 4 and Gemini 3 series models.
-
-{% /callout %}
+> **Note:**
+> 
+> Preview: This feature is available only to Gemini 4 and Gemini 3 series models.
 
 You can combine [Structured Outputs](/docs/structured-output) with
 built-in tools to ensure that model responses grounded in external data or

@@ -9,9 +9,9 @@
 To use the Gemini API, you must authenticate your requests. You can
 authenticate using a standard or authorization API key.
 
-{% button href="https://aistudio.google.com/apikey" variant="ais" %}Create or view a Gemini API Key{% /button %}
+[Create or view a Gemini API Key](https://aistudio.google.com/apikey)
 
-## API key types: Standard versus Authorization  {% id="api-keys" %}
+## API key types: Standard versus Authorization {#api-keys}
 
 API keys provide access to the Gemini API, but their security characteristics
 differ. The Gemini API is transitioning from standard API keys to authorization
@@ -41,17 +41,16 @@ To ensure secure usage, Gemini API will move from standard keys to auth keys:
   services.
 
 
-{% callout type="note" %}
-  Requests authenticated by authorization keys are not recorded in
-  Google Cloud service account usage metrics.
+> **Note:**
+> 
+> Requests authenticated by authorization keys are not recorded in
+> Google Cloud service account usage metrics.
 
-{% /callout %}
-
-## Managing API keys in Google AI Studio  {% id="getting-started" %}
+## Managing API keys in Google AI Studio {#getting-started}
 
 You can manage your projects and keys directly in [Google AI Studio](https://aistudio.google.com/apikey).
 
-### Google Cloud projects  {% id="google-cloud-projects" %}
+### Google Cloud projects {#google-cloud-projects}
 
 Every Gemini API key is associated with a [Google Cloud project](https://cloud.google.com/resource-manager/docs/creating-managing-projects).
 Google Cloud projects manage billing, collaborators, and permissions. Google AI
@@ -67,7 +66,7 @@ Studio provides a lightweight interface to access these projects.
   existing projects.
 
 
-### Importing projects  {% id="import-projects" %}
+### Importing projects {#import-projects}
 
 By default, Google AI Studio does not display all of your Google Cloud
 projects. You must import the projects you want to use:
@@ -89,7 +88,7 @@ Imported projects may need [project verification](/docs/verification) before
 they can use the Gemini API free tier. You can also
 [set up billing](/docs/billing#setup-billing) to use the paid tier instead.
 
-### Troubleshooting project creation permissions  {% id="project-permission" %}
+### Troubleshooting project creation permissions {#project-permission}
 
 If you cannot create a project in Google AI Studio, your Google Account lacks
 permission or your organization blocks Google Cloud project creation.
@@ -116,7 +115,7 @@ organization policy checks and administrator steps, see
 [Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting) and
 [Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio#iam-permissions).
 
-### Troubleshooting key creation permissions  {% id="key-permission" %}
+### Troubleshooting key creation permissions {#key-permission}
 
 If the **Create API key** button is unavailable and displays the message:
 *"You do not have permission to create a key in this project"*, you lack the
@@ -141,14 +140,14 @@ containing the following permissions (such as Project Editor):
 If you cannot get administrative access, you can create a new Google Cloud
 project that is not associated with an organization to generate your keys.
 
-### Unknown keys on the Usage page  {% id="unknown-keys" %}
+### Unknown keys on the Usage page {#unknown-keys}
 
 The [Usage page](https://aistudio.google.com/usage) in Google AI Studio groups
 requests it can't match to a named API key in the project under
 **(unknown keys)**. This includes keys deleted more than 30 days ago, keys
 without a display name, and requests made with other credentials, such as OAuth.
 
-## Creating keys in the Google Cloud console  {% id="cloud-console" %}
+## Creating keys in the Google Cloud console {#cloud-console}
 
 Google AI Studio only displays keys that are unrestricted or restricted to the
 Gemini API. If you can't use AI Studio, or you want to manage all of your API
@@ -158,221 +157,206 @@ Creating a Gemini API key requires binding it to a
 Projects created outside Google AI Studio may need
 [project verification](/docs/verification) before they can use the free tier.
 
-## Setting up your environment  {% id="setup-environment" %}
+## Setting up your environment {#setup-environment}
 
 Once you have a key, configure your environment to use it securely in your
 applications.
 
-### Option 1: Use environment variables (Recommended)  {% id="set-api-env-var" %}
+### Option 1: Use environment variables (Recommended) {#set-api-env-var}
 
 Set the environment variable `GEMINI_API_KEY` or `GOOGLE_API_KEY`. The Gemini
 API client libraries automatically detect and use these variables. If both are
 set, `GOOGLE_API_KEY` takes precedence.
 
-{% callout type="note" %}
-  For API key environment variables, the [Gemini API
-  CLI](/docs/cli#authentication) (`gemini-api`) reads `GEMINI_API_KEY` and ignores
-  `GOOGLE_API_KEY`.
-
-{% /callout %}
+> **Note:**
+> 
+> For API key environment variables, the [Gemini API
+> CLI](/docs/cli#authentication) (`gemini-api`) reads `GEMINI_API_KEY` and ignores
+> `GOOGLE_API_KEY`.
 
 Select your operating system to set the variable:
 
-{% tabs %}
-  {% tab label="Linux/macOS - Bash" %}
-  Verify if you have a bash configuration file:
+Linux/macOS - Bash
 
-  ```posix-terminal
-  ~/.bashrc
-  ```
+Verify if you have a bash configuration file:
 
-  If not, create one and open it:
+```posix-terminal
+~/.bashrc
+```
 
-  ```posix-terminal
-  touch ~/.bashrc && open ~/.bashrc
-  ```
+If not, create one and open it:
 
-  Add the export command at the end of the file:
+```posix-terminal
+touch ~/.bashrc && open ~/.bashrc
+```
 
-  ```posix-terminal
-  export GEMINI_API_KEY=[YOUR_API_KEY_HERE]
-  ```
+Add the export command at the end of the file:
 
-  Save the file, then apply the changes:
+```posix-terminal
+export GEMINI_API_KEY=[YOUR_API_KEY_HERE]
+```
 
-  ```posix-terminal
-  source ~/.bashrc
-  ```
+Save the file, then apply the changes:
 
-  {% /tab %}
+```posix-terminal
+source ~/.bashrc
+```
 
-  {% tab label="macOS - Zsh" %}
-  Verify if you have a zsh configuration file:
+macOS - Zsh
 
-  ```posix-terminal
-  ~/.zshrc
-  ```
+Verify if you have a zsh configuration file:
 
-  If not, create one and open it:
+```posix-terminal
+~/.zshrc
+```
 
-  ```posix-terminal
-  touch ~/.zshrc && open ~/.zshrc
-  ```
+If not, create one and open it:
 
-  Add the export command:
+```posix-terminal
+touch ~/.zshrc && open ~/.zshrc
+```
 
-  ```posix-terminal
-  export GEMINI_API_KEY=[YOUR_API_KEY_HERE]
-  ```
+Add the export command:
 
-  Save the file, then apply the changes:
+```posix-terminal
+export GEMINI_API_KEY=[YOUR_API_KEY_HERE]
+```
 
-  ```posix-terminal
-  source ~/.zshrc
-  ```
+Save the file, then apply the changes:
 
-  {% /tab %}
+```posix-terminal
+source ~/.zshrc
+```
 
-  {% tab label="Windows" %}
-  1. Search for "Environment Variables" in the Windows search bar.
-  2. Click **Environment Variables** in the System Properties dialog.
-  3. Under **User variables** or **System variables**, click **New...**.
-  4. Set the variable name to `GEMINI_API_KEY` and the value to your API key.
-  5. Click **OK** to save. Open a new terminal session to load the variable.
+Windows
 
-  {% /tab %}
+1. Search for "Environment Variables" in the Windows search bar.
+2. Click **Environment Variables** in the System Properties dialog.
+3. Under **User variables** or **System variables**, click **New...**.
+4. Set the variable name to `GEMINI_API_KEY` and the value to your API key.
+5. Click **OK** to save. Open a new terminal session to load the variable.
 
-{% /tabs %}
-
-### Option 2: Provide the API key explicitly in code  {% id="provide-api-key-explicitly" %}
+### Option 2: Provide the API key explicitly in code {#provide-api-key-explicitly}
 
 You can pass the API key explicitly when initializing the client. Only do this
 if you cannot use environment variables.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(api_key="YOUR_API_KEY")
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Explain how AI works in a few words"
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY" });
-  
-  async function main() {
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Explain how AI works in a few words",
-    });
-    console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+client = genai.Client(api_key="YOUR_API_KEY")
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Explain how AI works in a few words"
+)
+print(interaction.output_text)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = Client.builder().apiKey("YOUR_API_KEY").build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.of("Explain how AI works in a few sentences."))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{
-          APIKey: "{{ '<var>YOUR_API_KEY</var>' }}",
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Explain how AI works in a few sentences."),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY" });
 
-  {% /tab %}
+async function main() {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Explain how AI works in a few words",
+  });
+  console.log(interaction.output_text);
+}
 
-  {% tab label="REST" %}
-  ```bash
-  curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H 'Content-Type: application/json' \
-    -H "x-goog-api-key: YOUR_API_KEY" \
-    -H "Api-Revision: 2026-05-20" \
-    -X POST \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Explain how AI works in a few words"
-    }'
-  ```
+await main();
+```
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 
-## Security and secret management  {% id="security" %}
+Client client = Client.builder().apiKey("YOUR_API_KEY").build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.of("Explain how AI works in a few sentences."))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{
+        APIKey: "{{ '<var>YOUR_API_KEY</var>' }}",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Explain how AI works in a few sentences."),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```bash
+curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H 'Content-Type: application/json' \
+  -H "x-goog-api-key: YOUR_API_KEY" \
+  -H "Api-Revision: 2026-05-20" \
+  -X POST \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Explain how AI works in a few words"
+  }'
+```
+
+## Security and secret management {#security}
 
 Treat your Gemini API key like a password. If compromised, others can consume
 your project's quota, incur unexpected billing charges, and access private
 resources.
 
-### Critical security rules  {% id="critical-security-rules" %}
+### Critical security rules {#critical-security-rules}
 
 * **Keep keys confidential**: Never check API keys into source control systems
   like Git.
@@ -383,7 +367,7 @@ resources.
   server to make the actual API calls.
 
 
-### Secret management best practices  {% id="secret-management" %}
+### Secret management best practices {#secret-management}
 
 * **Environment variables**: Read keys from environment variables rather than
   configuration files.
@@ -395,7 +379,7 @@ resources.
   notify you if usage or costs spike.
 
 
-### Leak response checklist  {% id="leak-response" %}
+### Leak response checklist {#leak-response}
 
 If you suspect your API key has been leaked:
 
@@ -413,22 +397,21 @@ If you suspect your API key has been leaked:
    activity.
 
 
-{% callout type="note" %}
-  The Gemini Developer API (`generativelanguage.googleapis.com`) provides
-  aggregate project and key usage metrics, not per-request Cloud Audit Data Access
-  (`DATA_READ`) logs, caller IP addresses (`callerIp`), or user-agent telemetry in
-  Cloud Logging. If your workload requires per-request Cloud Audit logs or IAM and
-  VPC Service Controls governance, migrate to the
-  [Gemini platform API](/docs/migrate-to-cloud) (`aiplatform.googleapis.com`).
+> **Note:**
+> 
+> The Gemini Developer API (`generativelanguage.googleapis.com`) provides
+> aggregate project and key usage metrics, not per-request Cloud Audit Data Access
+> (`DATA_READ`) logs, caller IP addresses (`callerIp`), or user-agent telemetry in
+> Cloud Logging. If your workload requires per-request Cloud Audit logs or IAM and
+> VPC Service Controls governance, migrate to the
+> [Gemini platform API](/docs/migrate-to-cloud) (`aiplatform.googleapis.com`).
 
-{% /callout %}
-
-## Restricting and securing your keys  {% id="restricting-keys" %}
+## Restricting and securing your keys {#restricting-keys}
 
 Adding restrictions to your API keys minimizes the potential damage if a key is
 compromised.
 
-### Apply request origin restrictions  {% id="request-origin-restrictions" %}
+### Apply request origin restrictions {#request-origin-restrictions}
 
 Origin restrictions limit which IP addresses, websites, or applications can use
 your key.
@@ -443,11 +426,11 @@ your key.
 4. Specify the allowed IP addresses or ranges, then click **Save**.
 
 
-### Securing unrestricted standard API keys  {% id="secure-unrestricted-keys" %}
+### Securing unrestricted standard API keys {#secure-unrestricted-keys}
 
 To continue using the Gemini API, you must secure any unrestricted keys.
 
-#### Method A: Restrict the key to the Gemini API only (AI Studio)  {% id="method-a-restrict-the-key-to-the-gemini-api-only-ai-studio" %}
+#### Method A: Restrict the key to the Gemini API only (AI Studio) {#method-a-restrict-the-key-to-the-gemini-api-only-ai-studio}
 
 If you only use the key for the Gemini API, secure it directly in AI Studio:
 
@@ -461,14 +444,13 @@ If you only use the key for the Gemini API, secure it directly in AI Studio:
 4. Click **Restrict key** to confirm.
 
 
-{% callout type="note" %}
-  To restrict an API key, you must have the `apikeys.keys.update` permission
-  on the associated Google Cloud project. This permission is included in roles
-  like **API Keys Admin** or **Editor**.
+> **Note:**
+> 
+> To restrict an API key, you must have the `apikeys.keys.update` permission
+> on the associated Google Cloud project. This permission is included in roles
+> like **API Keys Admin** or **Editor**.
 
-{% /callout %}
-
-#### Method B: Restrict the key for other services (Google Cloud console)  {% id="method-b-restrict-the-key-for-other-services-google-cloud-console" %}
+#### Method B: Restrict the key for other services (Google Cloud console) {#method-b-restrict-the-key-for-other-services-google-cloud-console}
 
 If the key is shared with other Google APIs (not recommended), restrict it in
 the Cloud console. **Note: Gemini API requests using this key will fail after
@@ -487,14 +469,14 @@ these restrictions are applied.**
    using the Gemini API.
 
 
-### Blocked dormant keys  {% id="blocked-keys" %}
+### Blocked dormant keys {#blocked-keys}
 
 Starting May 7, 2026, the Gemini API blocks unrestricted API keys that have
 been dormant for an extended period. These keys show a **Blocked** tag in AI
 Studio. You must generate a new key or use an existing restricted key to
 continue.
 
-## Migrate to an auth key  {% id="migrate-to-auth-key" %}
+## Migrate to an auth key {#migrate-to-auth-key}
 
 Follow these steps to create a new auth API key and update your applications:
 
@@ -515,14 +497,13 @@ Follow these steps to create a new auth API key and update your applications:
 7. Once verified, delete or revoke your old traffic key to prevent misuse.
 
 
-{% callout type="note" %}
-  If you don't see your keys, you may need to import your Cloud projects
-  into AI Studio. Refer to the [import projects](/docs/api-key#import-projects) section
-  for instructions.
+> **Note:**
+> 
+> If you don't see your keys, you may need to import your Cloud projects
+> into AI Studio. Refer to the [import projects](/docs/api-key#import-projects) section
+> for instructions.
 
-{% /callout %}
-
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 Google AI Studio imposes the following project and key management limitations:
 

@@ -10,20 +10,20 @@ Google AI Studio lets you publish full-stack web apps directly from Build mode.
 When you publish an app, AI Studio hosts it on a managed, scalable Cloud Run
 service with a shareable URL.
 
-## Publish options  {% id="deployment-options" %}
+## Publish options {#deployment-options}
 
 When you publish an app from AI Studio Build mode, requirements depend on the
 project tier you use:
 
 * [**Google Cloud Starter Tier**](https://docs.cloud.google.com/docs/starter-tier):
-  Lets eligible accounts publish up to 2 full-stack apps without setting up a
+  Lets eligible accounts publish up to 10 full-stack apps without setting up a
   Google Cloud project or billing account.
 
 * **Paid Google Cloud project**: Requires a Google Cloud project linked to your
   AI Studio account with Cloud Billing enabled.
 
 
-## Starter Tier overview  {% id="about-the-starter-tier" %}
+## Starter Tier overview {#about-the-starter-tier}
 
 [Starter Tier](https://docs.cloud.google.com/docs/starter-tier) provides a path
 to publish apps without setting up a Google Cloud project or billing account.
@@ -35,11 +35,11 @@ upgrade your Starter Tier project.
 Each published app runs as a service in Cloud Run. Starter Tier apps have these
 limits across your project:
 
-* Publish up to two apps total.
+* Publish up to 10 apps total.
 * Host apps in a
   [single Cloud Run region](https://docs.cloud.google.com/run/docs/locations).
 
-### Starter Tier eligibility  {% id="starter-tier-eligibility" %}
+### Starter Tier eligibility {#starter-tier-eligibility}
 
 Not all accounts are eligible for the Google Cloud Starter Tier. Your account
 may be ineligible if any of the following apply:
@@ -54,7 +54,7 @@ The Google AI Studio support team can't override Starter Tier eligibility. If
 your account isn't eligible, attach a billing account and
 [publish with a paid Google Cloud project](/docs/aistudio-deploying#standard-deployment).
 
-## Publish with the Starter Tier  {% id="starter-tier-deployment-steps" %}
+## Publish with the Starter Tier {#starter-tier-deployment-steps}
 
 After building your app in Build mode, publish it with the Starter Tier:
 
@@ -66,13 +66,12 @@ After building your app in Build mode, publish it with the Starter Tier:
 After publishing finishes, AI Studio provides a public URL where anyone can open
 your live app.
 
-{% callout type="note" %}
-  If you already have 2 published apps on the Starter Tier, unpublish one of them
-  or upgrade to a paid Google Cloud project before publishing another app.
+> **Note:**
+> 
+> If you already have 10 published apps on the Starter Tier, unpublish one of them
+> or upgrade to a paid Google Cloud project before publishing another app.
 
-{% /callout %}
-
-## Custom URLs for AI Studio  {% id="custom-urls" %}
+## Custom URLs for AI Studio {#custom-urls}
 
 Google AI Studio offers two custom URL options when you publish a web app:
 
@@ -85,7 +84,7 @@ Google AI Studio offers two custom URL options when you publish a web app:
 The following sections describe how to configure each option and report
 trademark issues.
 
-### Subdomains under ai.studio  {% id="set-custom-url" %}
+### Subdomains under ai.studio {#set-custom-url}
 
 Each `ai.studio` subdomain is unique across AI Studio and available on a
 first-come, first-served basis. If a name is unavailable, choose a different one
@@ -104,7 +103,7 @@ To set an `ai.studio` subdomain when publishing:
 To move an `ai.studio` subdomain to another app, unpublish or delete the current
 app first. Then publish the new app using that subdomain.
 
-### Custom domains  {% id="custom-domains" %}
+### Custom domains {#custom-domains}
 
 On a paid Google Cloud project, buy and connect a domain (such as `example.com`)
 from the **Publish** panel. You can also reuse a domain you bought in AI Studio.
@@ -115,14 +114,14 @@ and creates a managed SSL certificate. Your app also keeps its `ai.studio`
 subdomain URL. See [Custom domains in Google AI Studio](/docs/aistudio-custom-domains)
 for pricing, setup steps, subscription management, and quota requests.
 
-### Report trademark or copyright issues  {% id="report-issues" %}
+### Report trademark or copyright issues {#report-issues}
 
 Custom subdomains must comply with the
 [Google Terms of Service](https://policies.google.com/terms). Report a custom
 URL that uses a trademarked or copyrighted name without permission through the
 [Google Legal Troubleshooter](https://support.google.com/legal/troubleshooter/1114905).
 
-## Publish with a paid Google Cloud project  {% id="standard-deployment" %}
+## Publish with a paid Google Cloud project {#standard-deployment}
 
 As your apps grow, you might need capabilities beyond the Starter Tier. These
 include [custom domains](/docs/aistudio-custom-domains), higher quotas, more
@@ -139,7 +138,7 @@ For more information, see
 
 To learn more about billing tiers, see [Billing](/docs/billing).
 
-## Delete your app  {% id="delete-application" %}
+## Delete your app {#delete-application}
 
 To delete an app in Google AI Studio:
 
@@ -150,7 +149,7 @@ To delete an app in Google AI Studio:
    [custom domain](/docs/aistudio-custom-domains#manage-domain) is connected,
    choose whether to cancel or keep your domain subscription first.
 
-## Keep your published app secure  {% id="keep-app-secure" %}
+## Keep your published app secure {#keep-app-secure}
 
 Security for apps published from AI Studio is a shared responsibility. Google
 manages and secures the Cloud Run infrastructure that hosts your app. You're
@@ -170,7 +169,7 @@ For more information about how responsibilities are divided between you and
 Google, see
 [Shared responsibilities and shared fate on Google Cloud](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate).
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Buy and connect your own domain in
   [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).

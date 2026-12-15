@@ -6,214 +6,196 @@
 
 # Gemini 3 Pro preview
 
-{% callout type="warning" %}
-  Gemini 3 Pro Preview is [deprecated](/docs/deprecations) and was shut down on
-  March 9, 2026. Migrate to [Gemini 4 Carbon](/docs/models/gemini-4-carbon) to avoid
-  service disruption.
+> **Warning:**
+> 
+> Gemini 3 Pro Preview is [deprecated](/docs/deprecations) and was shut down on
+> March 9, 2026. Migrate to [Gemini 4 Carbon](/docs/models/gemini-4-carbon) to avoid
+> service disruption.
 
-{% /callout %}
+## gemini-3-pro-preview {#gemini-3-pro-preview}
 
-## gemini-3-pro-preview  {% id="gemini-3-pro-preview" %}
+<table>
+<thead>
+<tr>
+<th>
 
-{% table variant="model" %}
-  * Property
-  * Description
+Property
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+Description
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * `gemini-3-pro-preview`
+Model code
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+`gemini-3-pro-preview`
 
-    {% /section %}
+</th>
+</tr>
+<tr>
+<td>
 
-  *     **Inputs** Text, Image, Video, Audio, and PDF
+Supported data types
 
-    **Output** Text
+</td>
+<td>
 
+**Inputs**
+Text, Image, Video, Audio, and PDF
 
-  ---
+**Output**
+Text
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Token limits[[*]](/docs/tokens)
 
-  *     **Input token limit** 1,048,576
+</td>
+<td>
 
-    **Output token limit** 65,536
+**Input token limit**
+1,048,576
 
+**Output token limit**
+65,536
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+Capabilities
 
-    {% /section %}
+</td>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+[**Audio generation**](/docs/speech-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Code execution**](/docs/code-execution)
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+supported
 
-  {% badge type="supported" /%}
+[**Computer use**](/docs/computer-use)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Computer use**](/docs/computer-use)
+[**Context caching**](/docs/caching)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**File search**](/docs/file-search)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+supported
 
-  {% badge type="supported" /%}
+[**Function calling**](/docs/function-calling)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+supported
 
-  {% badge type="supported" /%}
+[**Image generation**](/docs/image-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Live API**](/docs/live-api)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Structured outputs**](/docs/structured-output)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+supported
 
-  {% badge type="supported" /%}
+[**Thinking**](/docs/thinking)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**URL context**](/docs/url-context)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+Consumption options
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[**Batch API**](/docs/batch-api)
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+supported
 
-  {% badge type="supported" /%}
+[**Flex inference**](/docs/flex-inference)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Priority inference**](/docs/priority-inference)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+Versions
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    {% /section %}
+*   *Shut down*: `gemini-3-pro-preview`
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Latest update
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+<td>
 
-    {% /section %}
+November 2025
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Model card
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+[Model card](https://deepmind.google/models/model-cards/gemini-3-pro/)
 
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-    {% /section %}
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
-
-    {% /section %}
-
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
-
-    *   *Shut down*: `gemini-3-pro-preview`
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
-
-    {% /section %}
-
-  * November 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
-
-    {% /section %}
-
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-pro/)
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

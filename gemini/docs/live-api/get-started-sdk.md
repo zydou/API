@@ -11,9 +11,9 @@ models, supporting audio, video, and text inputs and native audio outputs. This
 guide explains how to integrate with the API using the Google GenAI SDK on your
 server.
 
-{% button href="https://aistudio.google.com/live?model=gemini-4-live" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-genai-python-sdk" icon="code" variant="primary" %}Clone examples from GitHub{% /button %} {% button href="/docs/coding-agents" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-4-live) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-genai-python-sdk) [Use coding agent skills](/docs/coding-agents)
 
-## Overview  {% id="overview" %}
+## Overview {#overview}
 
 The Gemini Live API uses WebSockets for real-time communication. The
 `google-genai` SDK provides a high-level asynchronous interface for managing
@@ -25,294 +25,271 @@ Key concepts:
 * **Config**: Setting up modalities (audio/text), voice, and system instructions.
 * **Real-time Input**: Sending audio and video frames as blobs.
 
-## Connecting to the Live API  {% id="connecting-to-the-live-api" %}
+## Connecting to the Live API {#connecting-to-the-live-api}
+
+> **Important:**
+> 
+> `google-genai >= 3.0.0` (Python) and `@google/genai >= 3.0.0` (JavaScript/TypeScript)
+> default to API version `v1`. The Live API requires `v1beta`. Always pin `v1beta`
+> at the **client** level (`genai.Client(http_options={"api_version": "v1beta"})`
+> or `new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } })`). Omitting
+> `v1beta` returns a `404` on connection. Setting `http_options` / `httpOptions`
+> on the client instead of inside `LiveConnectConfig` also avoids errors on
+> `google-genai <= 2.33.0` (Python 3.10, `ValueError`) and all current versions of
+> `@google/genai`, which do not yet support request-level
+> `LiveConnectConfig.httpOptions`.
 
 Start a Live API session with an API key:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import asyncio
-  from google import genai
-  
-  client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
-  
-  model = "gemini-4-live"
-  config = {"response_modalities": ["AUDIO"]}
-  
-  async def main():
-      async with client.aio.live.connect(model=model, config=config) as session:
-          print("Session started")
-          # Send content...
-  
-  if __name__ == "__main__":
-      asyncio.run(main())
-  ```
+Python
 
-  {% /tab %}
+```python
+import asyncio
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI, Modality } from '@google/genai';
-  
-  const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
-  const model = 'gemini-4-live';
-  const config = { responseModalities: [Modality.AUDIO] };
-  
-  async function main() {
-  
-    const session = await ai.live.connect({
-      model: model,
-      callbacks: {
-        onopen: function () {
-          console.debug('Opened');
-        },
-        onmessage: function (message) {
-          console.debug(message);
-        },
-        onerror: function (e) {
-          console.debug('Error:', e.message);
-        },
-        onclose: function (e) {
-          console.debug('Close:', e.reason);
-        },
+client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
+
+model = "gemini-4-live"
+config = {"response_modalities": ["AUDIO"]}
+
+async def main():
+    async with client.aio.live.connect(model=model, config=config) as session:
+        print("Session started")
+        # Send content...
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI, Modality } from '@google/genai';
+
+const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
+const model = 'gemini-4-live';
+const config = { responseModalities: [Modality.AUDIO] };
+
+async function main() {
+
+  const session = await ai.live.connect({
+    model: model,
+    callbacks: {
+      onopen: function () {
+        console.debug('Opened');
       },
-      config: config,
-    });
-  
-    console.debug("Session started");
-    // Send content...
-  
-    session.close();
-  }
-  
-  await main();
-  ```
+      onmessage: function (message) {
+        console.debug(message);
+      },
+      onerror: function (e) {
+        console.debug('Error:', e.message);
+      },
+      onclose: function (e) {
+        console.debug('Close:', e.reason);
+      },
+    },
+    config: config,
+  });
 
-  {% /tab %}
+  console.debug("Session started");
+  // Send content...
 
-{% /tabs %}
+  session.close();
+}
 
-## Sending text  {% id="sending-text" %}
+await main();
+```
+
+## Sending text {#sending-text}
 
 Text can be sent using `send_realtime_input` (Python) or `sendRealtimeInput`
 (JavaScript).
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  await session.send_realtime_input(text="Hello, how are you?")
-  ```
+Python
 
-  {% /tab %}
+```python
+await session.send_realtime_input(text="Hello, how are you?")
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  session.sendRealtimeInput({
-    text: 'Hello, how are you?'
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+session.sendRealtimeInput({
+  text: 'Hello, how are you?'
+});
+```
 
-{% /tabs %}
-
-## Sending audio  {% id="sending-audio" %}
+## Sending audio {#sending-audio}
 
 Audio needs to be sent as raw PCM data (raw 16-bit PCM audio, 16kHz,
 little-endian).
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # Assuming 'chunk' is your raw PCM audio bytes
-  await session.send_realtime_input(
-      audio=types.Blob(
-          data=chunk,
-          mime_type="audio/pcm;rate=16000"
-      )
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+# Assuming 'chunk' is your raw PCM audio bytes
+await session.send_realtime_input(
+    audio=types.Blob(
+        data=chunk,
+        mime_type="audio/pcm;rate=16000"
+    )
+)
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Assuming 'chunk' is a Buffer of raw PCM audio
-  session.sendRealtimeInput({
-    audio: {
-      data: chunk.toString('base64'),
-      mimeType: 'audio/pcm;rate=16000'
-    }
-  });
-  ```
+JavaScript
 
-  {% /tab %}
-
-{% /tabs %}
+```javascript
+// Assuming 'chunk' is a Buffer of raw PCM audio
+session.sendRealtimeInput({
+  audio: {
+    data: chunk.toString('base64'),
+    mimeType: 'audio/pcm;rate=16000'
+  }
+});
+```
 
 For an example of how to get the audio from the client device (e.g. the browser)
 see the end-to-end example on [GitHub](https://github.com/google-gemini/gemini-live-api-examples/blob/main/gemini-live-genai-python-sdk/frontend/media-handler.js#L31-L70).
 
-## Sending video  {% id="sending-video" %}
+## Sending video {#sending-video}
 
 Video frames are sent as individual images (e.g., JPEG or PNG) at a specific
 frame rate (max 1 frame per second).
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # Assuming 'frame' is your JPEG-encoded image bytes
-  await session.send_realtime_input(
-      video=types.Blob(
-          data=frame,
-          mime_type="image/jpeg"
-      )
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+# Assuming 'frame' is your JPEG-encoded image bytes
+await session.send_realtime_input(
+    video=types.Blob(
+        data=frame,
+        mime_type="image/jpeg"
+    )
+)
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Assuming 'frame' is a Buffer of JPEG-encoded image data
-  session.sendRealtimeInput({
-    video: {
-      data: frame.toString('base64'),
-      mimeType: 'image/jpeg'
-    }
-  });
-  ```
+JavaScript
 
-  {% /tab %}
-
-{% /tabs %}
+```javascript
+// Assuming 'frame' is a Buffer of JPEG-encoded image data
+session.sendRealtimeInput({
+  video: {
+    data: frame.toString('base64'),
+    mimeType: 'image/jpeg'
+  }
+});
+```
 
 For an example of how to get the video from the client device (e.g. the browser)
 see the end-to-end example on [GitHub](https://github.com/google-gemini/gemini-live-api-examples/blob/main/gemini-live-genai-python-sdk/frontend/media-handler.js#L84-L120).
 
-## Receiving audio  {% id="receiving-audio" %}
+## Receiving audio {#receiving-audio}
 
 The model's audio responses are received as chunks of data.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  async for response in session.receive():
-      if response.server_content and response.server_content.model_turn:
-          for part in response.server_content.model_turn.parts:
-              if part.inline_data:
-                  audio_data = part.inline_data.data
-                  # Process or play the audio data
-  ```
+Python
 
-  {% /tab %}
+```python
+async for response in session.receive():
+    if response.server_content and response.server_content.model_turn:
+        for part in response.server_content.model_turn.parts:
+            if part.inline_data:
+                audio_data = part.inline_data.data
+                # Process or play the audio data
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Inside the onmessage callback
-  const content = response.serverContent;
-  if (content?.modelTurn?.parts) {
-    for (const part of content.modelTurn.parts) {
-      if (part.inlineData) {
-        const audioData = part.inlineData.data;
-        // Process or play audioData (base64 encoded string)
-      }
+JavaScript
+
+```javascript
+// Inside the onmessage callback
+const content = response.serverContent;
+if (content?.modelTurn?.parts) {
+  for (const part of content.modelTurn.parts) {
+    if (part.inlineData) {
+      const audioData = part.inlineData.data;
+      // Process or play audioData (base64 encoded string)
     }
   }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+}
+```
 
 See the example app on GitHub to learn how to [receive the audio on your server](https://github.com/google-gemini/gemini-live-api-examples/blob/main/gemini-live-genai-python-sdk/gemini_live.py#L86-L98) and [play it in the browser](https://github.com/google-gemini/gemini-live-api-examples/blob/main/gemini-live-genai-python-sdk/frontend/media-handler.js#L145-L174).
 
-## Receiving text  {% id="receiving-text" %}
+## Receiving text {#receiving-text}
 
 Transcriptions for both user input and model output are available in the server
 content.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  async for response in session.receive():
-      content = response.server_content
-      if content:
-          if content.input_transcription:
-              print(f"User: {content.input_transcription.text}")
-          if content.output_transcription:
-              print(f"Gemini: {content.output_transcription.text}")
-  ```
+Python
 
-  {% /tab %}
+```python
+async for response in session.receive():
+    content = response.server_content
+    if content:
+        if content.input_transcription:
+            print(f"User: {content.input_transcription.text}")
+        if content.output_transcription:
+            print(f"Gemini: {content.output_transcription.text}")
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Inside the onmessage callback
-  const content = response.serverContent;
-  if (content?.inputTranscription) {
-    console.log('User:', content.inputTranscription.text);
-  }
-  if (content?.outputTranscription) {
-    console.log('Gemini:', content.outputTranscription.text);
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+// Inside the onmessage callback
+const content = response.serverContent;
+if (content?.inputTranscription) {
+  console.log('User:', content.inputTranscription.text);
+}
+if (content?.outputTranscription) {
+  console.log('Gemini:', content.outputTranscription.text);
+}
+```
 
-{% /tabs %}
-
-## Handling tool calls  {% id="handling-tool-calls" %}
+## Handling tool calls {#handling-tool-calls}
 
 The API supports tool calling (function calling). When the model requests a tool
 call, you must execute the function and send the response back.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  async for response in session.receive():
-      if response.tool_call:
-          function_responses = []
-          for fc in response.tool_call.function_calls:
-              # 1. Execute the function locally
-              result = my_tool_function(**fc.args)
-  
-              # 2. Prepare the response
-              function_responses.append(types.FunctionResponse(
-                  name=fc.name,
-                  id=fc.id,
-                  response={"result": result}
-              ))
-  
-          # 3. Send the tool response back to the session
-          await session.send_tool_response(function_responses=function_responses)
-  ```
+Python
 
-  {% /tab %}
+```python
+async for response in session.receive():
+    if response.tool_call:
+        function_responses = []
+        for fc in response.tool_call.function_calls:
+            # 1. Execute the function locally
+            result = my_tool_function(**fc.args)
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Inside the onmessage callback
-  if (response.toolCall) {
-    const functionResponses = [];
-    for (const fc of response.toolCall.functionCalls) {
-      const result = myToolFunction(fc.args);
-      functionResponses.push({
-        name: fc.name,
-        id: fc.id,
-        response: { result }
-      });
-    }
-    session.sendToolResponse({ functionResponses });
+            # 2. Prepare the response
+            function_responses.append(types.FunctionResponse(
+                name=fc.name,
+                id=fc.id,
+                response={"result": result}
+            ))
+
+        # 3. Send the tool response back to the session
+        await session.send_tool_response(function_responses=function_responses)
+```
+
+JavaScript
+
+```javascript
+// Inside the onmessage callback
+if (response.toolCall) {
+  const functionResponses = [];
+  for (const fc of response.toolCall.functionCalls) {
+    const result = myToolFunction(fc.args);
+    functionResponses.push({
+      name: fc.name,
+      id: fc.id,
+      response: { result }
+    });
   }
-  ```
+  session.sendToolResponse({ functionResponses });
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Read the full Live API [Capabilities](/docs/live-api/capabilities) guide for key capabilities and configurations; including Voice Activity Detection and native audio features.
 * Read the [Tool use](/docs/live-api/tools) guide to learn how to integrate Live API with tools and function calling.

@@ -14,13 +14,12 @@ filter categories to restrict or allow certain types of content.
 This guide covers how to set safety settings on an interaction, what happens
 when content is blocked, and which categories and thresholds you can use.
 
-{% callout type="note" %}
-  Applications that use less restrictive safety settings may be subject to
-  review. See the [Terms of Service](/docs/terms#use-restrictions) for more information.
+> **Note:**
+> 
+> Applications that use less restrictive safety settings may be subject to
+> review. See the [Terms of Service](/docs/terms#use-restrictions) for more information.
 
-{% /callout %}
-
-## Set safety settings  {% id="set-safety-settings" %}
+## Set safety settings {#set-safety-settings}
 
 Pass a list of `safety_settings` when you create an interaction. Each setting
 pairs a harm category (`type`) with a block threshold (`threshold`).
@@ -29,158 +28,150 @@ The following example sets the hate speech (`hate_speech`) category to
 `block_low_and_above`, which blocks any content that has a low or higher
 probability of being hate speech:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Some potentially unsafe prompt.",
-      safety_settings=[
-          {
-              "type": "hate_speech",
-              "threshold": "block_low_and_above",
-          }
-      ],
-  )
-  
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Some potentially unsafe prompt.",
-      safety_settings: [
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Some potentially unsafe prompt.",
+    safety_settings=[
         {
-          type: "hate_speech",
-          threshold: "block_low_and_above",
-        },
-      ],
-    });
-    console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+            "type": "hate_speech",
+            "threshold": "block_low_and_above",
+        }
+    ],
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.HarmCategory;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.SafetySetting;
-  import com.google.genai.gaos.models.interactions.Threshold;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  SafetySetting hateSpeechSafety =
-      SafetySetting.builder()
-          .type(HarmCategory.HATE_SPEECH)
-          .threshold(Threshold.BLOCK_LOW_AND_ABOVE)
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.of("Some potentially unsafe prompt."))
-          .safetySettings(List.of(hateSpeechSafety))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Some potentially unsafe prompt."),
-              SafetySettings: []interactions.SafetySetting{
-                  {
-                      Type:      interactions.HarmCategoryHateSpeech,
-                      Threshold: interactions.ThresholdBlockLowAndAbove,
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+const ai = new GoogleGenAI({});
 
-  {% /tab %}
+async function main() {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Some potentially unsafe prompt.",
+    safety_settings: [
+      {
+        type: "hate_speech",
+        threshold: "block_low_and_above",
+      },
+    ],
+  });
+  console.log(interaction.output_text);
+}
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Some potentially unsafe prompt.",
-      "safety_settings": [
-        {"type": "hate_speech", "threshold": "block_low_and_above"}
-      ]
-    }'
-  ```
+await main();
+```
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.HarmCategory;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.SafetySetting;
+import com.google.genai.gaos.models.interactions.Threshold;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.List;
+
+Client client = new Client();
+
+SafetySetting hateSpeechSafety =
+    SafetySetting.builder()
+        .type(HarmCategory.HATE_SPEECH)
+        .threshold(Threshold.BLOCK_LOW_AND_ABOVE)
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.of("Some potentially unsafe prompt."))
+        .safetySettings(List.of(hateSpeechSafety))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Some potentially unsafe prompt."),
+            SafetySettings: []interactions.SafetySetting{
+                {
+                    Type:      interactions.HarmCategoryHateSpeech,
+                    Threshold: interactions.ThresholdBlockLowAndAbove,
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Some potentially unsafe prompt.",
+    "safety_settings": [
+      {"type": "hate_speech", "threshold": "block_low_and_above"}
+    ]
+  }'
+```
 
 You can include one setting per category. Categories you don't set use the
 default threshold, which is **Off** for Gemini 2.5 and later models.
 
-## When content is blocked  {% id="when-content-is-blocked" %}
+## When content is blocked {#when-content-is-blocked}
 
 If a safety filter blocks the input or the model's response, the interaction
 fails with an HTTP `400` error. The blocked content isn't returned.
@@ -206,46 +197,119 @@ For background interactions (`background=true`), the interaction's `status` is
 set to `failed`, and the same `code` and `message` appear in its `errors` list.
 When streaming, the error arrives as an `error` event.
 
-## Safety filters  {% id="safety-filters" %}
+## Safety filters {#safety-filters}
 
 The Gemini API's adjustable safety filters cover the following categories:
 
-{% table %}
-  * Category
-  * Value (API)
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Category
 
-  * Harassment
-  * `harassment`
-  * Abusive, threatening, or content intended to bully, torment, or ridicule.
+</th>
+<th>
 
-  ---
+Value (API)
 
-  * Hate speech
-  * `hate_speech`
-  * Content that promotes violence or incites hatred against individuals or
-    groups based on certain attributes.
+</th>
+<th>
 
-  ---
+Description
 
-  * Sexually explicit
-  * `sexually_explicit`
-  * Content that contains sexually explicit material.
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Harassment
 
-  * Dangerous
-  * `dangerous_content`
-  * Content that promotes, facilitates, or enables dangerous activities.
+</th>
+<th>
 
-  ---
+`harassment`
 
-  * Jailbreak
-  * `jailbreak`
-  * Prompts designed to bypass safety filters.
-{% /table %}
+</th>
+<th>
+
+Abusive, threatening, or content intended to bully, torment, or ridicule.
+
+</th>
+</tr>
+<tr>
+<td>
+
+Hate speech
+
+</td>
+<td>
+
+`hate_speech`
+
+</td>
+<td>
+
+Content that promotes violence or incites hatred against individuals or
+groups based on certain attributes.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Sexually explicit
+
+</td>
+<td>
+
+`sexually_explicit`
+
+</td>
+<td>
+
+Content that contains sexually explicit material.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Dangerous
+
+</td>
+<td>
+
+`dangerous_content`
+
+</td>
+<td>
+
+Content that promotes, facilitates, or enables dangerous activities.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Jailbreak
+
+</td>
+<td>
+
+`jailbreak`
+
+</td>
+<td>
+
+Prompts designed to bypass safety filters.
+
+</td>
+</tr>
+</tbody>
+</table>
 
 You can use these filters to adjust what's appropriate for your use case. For
 example, if you're building video game dialogue, you may deem it acceptable to
@@ -255,7 +319,7 @@ In addition to the adjustable safety filters, the Gemini API has built-in
 protections against core harms, such as content that endangers child safety.
 These types of harm are always blocked and cannot be adjusted.
 
-## Block thresholds  {% id="safety-filtering-per-request" %}
+## Block thresholds {#safety-filtering-per-request}
 
 Due to the model's inherent safety, additional filters are **Off** by default.
 The default model behavior covers most use cases, so you should only adjust
@@ -266,37 +330,99 @@ example, if you set **Hate speech** to **Block few** (`block_only_high`),
 content with a high probability of being hate speech is blocked, and anything
 with a lower probability is allowed.
 
-{% table %}
-  * Threshold (Google AI Studio)
-  * Threshold (API)
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Threshold (Google AI Studio)
 
-  * Off
-  * `off`
-  * Turn off the safety filter
+</th>
+<th>
 
-  ---
+Threshold (API)
 
-  * Block few
-  * `block_only_high`
-  * Block when high probability of unsafe content
+</th>
+<th>
 
-  ---
+Description
 
-  * Block some
-  * `block_medium_and_above`
-  * Block when medium or high probability of unsafe content
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Off
 
-  * Block most
-  * `block_low_and_above`
-  * Block when low, medium or high probability of unsafe content
-{% /table %}
+</th>
+<th>
 
-### Probability versus severity  {% id="safety-filtering-level" %}
+`off`
+
+</th>
+<th>
+
+Turn off the safety filter
+
+</th>
+</tr>
+<tr>
+<td>
+
+Block few
+
+</td>
+<td>
+
+`block_only_high`
+
+</td>
+<td>
+
+Block when high probability of unsafe content
+
+</td>
+</tr>
+<tr>
+<td>
+
+Block some
+
+</td>
+<td>
+
+`block_medium_and_above`
+
+</td>
+<td>
+
+Block when medium or high probability of unsafe content
+
+</td>
+</tr>
+<tr>
+<td>
+
+Block most
+
+</td>
+<td>
+
+`block_low_and_above`
+
+</td>
+<td>
+
+Block when low, medium or high probability of unsafe content
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Probability versus severity {#safety-filtering-level}
 
 The Gemini API rates the probability of content being unsafe as high, medium,
 low, or negligible. It blocks content based on that probability, not on the
@@ -310,26 +436,27 @@ The first sentence might have a higher probability of being unsafe, but you
 might consider the second more severe. Test carefully to find the level of
 blocking that supports your use case while minimizing harm to end users.
 
-## Adjust safety settings in Google AI Studio  {% id="safety-settings-ai-studio" %}
+## Adjust safety settings in Google AI Studio {#safety-settings-ai-studio}
 
 Click **Safety settings** under **Advanced settings** in the **Run settings**
 panel to open the **Run safety settings** modal. In the modal, you can use the
 sliders to adjust the content filtering level per safety category:
 
-![A rendering of the safety settings options in AI Studio](https://www.gstatic.com/cloud-cms/9d6bee794b9e1240c93ef64ab3c8b97e.png){% callout type="note" %}
-  You are responsible for ensuring that safety settings for your intended
-  use case comply with the [Terms of Service](/docs/terms#use-restrictions).
+![A rendering of the safety settings options in AI Studio](https://www.gstatic.com/cloud-cms/9d6bee794b9e1240c93ef64ab3c8b97e.png)
 
-{% /callout %}
+> **Note:**
+> 
+> You are responsible for ensuring that safety settings for your intended
+> use case comply with the [Terms of Service](/docs/terms#use-restrictions).
 
 When you send a request (for example, by asking the model a question), a
 
-{% icon name="warning" /%} **Content blocked** message appears if the request's
+ **Content blocked** message appears if the request's
 content is blocked. To see more details, hold the pointer over the
 **Content blocked** text to see the category and the probability of the harm
 classification.
 
-## Next steps  {% id="next-steps" %}
+## Next steps {#next-steps}
 
 * See the [Interactions API reference](/api-reference/interactions-api)
   to learn more about the full API.

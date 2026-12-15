@@ -6,139 +6,88 @@
 
 # Running a trigger
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/triggers/{triggerId}/executions`
+`POST` `https://generativelanguage.googleapis.com/v1beta/triggers/{triggerId}/executions`
 
 Runs a trigger immediately.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **triggerId**: {% mark %}required{% /mark %} `string`
+**triggerId**: required `string`
 
-  Resource name of the trigger.
+Resource name of the trigger.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/triggers/$TRIGGER_ID/executions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/triggers/$TRIGGER_ID/executions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+## Response {#response .hide-from-toc}
 
-  {% /tab %}
+**id**: required `string`
 
-  {% /tabs %}
+Output only. Identifier. The ID of the trigger execution.
 
-  {% /right-column %}
+**trigger_id**: required `string`
 
-{% /two-column-layout %}
+Output only. Identifier. The ID of the trigger that created this execution.
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+**scheduled_time**: `string`
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+Output only. The time when the execution was scheduled to run.
 
-  Output only. Identifier. The ID of the trigger execution.
+**start_time**: `string`
 
-  {% hr /%}
+Output only. The time when the execution started.
 
-  **trigger_id**: {% mark %}required{% /mark %} `string`
+**end_time**: `string`
 
-  Output only. Identifier. The ID of the trigger that created this execution.
+Output only. The time when the execution finished.
 
-  {% hr /%}
+**status**: `string enum`
 
-  **scheduled_time**: `string`
+Output only. The status of the execution.
 
-  Output only. The time when the execution was scheduled to run.
+Possible values:
 
-  {% hr /%}
+- `in_progress`: The execution is currently in progress.
+- `completed`: The execution completed successfully.
+- `failed`: The execution failed.
+- `skipped`: The execution was skipped (e.g., previous execution still running).
+- `timed_out`: The execution timed out.
 
-  **start_time**: `string`
+**interaction_id**: `string`
 
-  Output only. The time when the execution started.
+Output only. The ID of the interaction created by this execution, if any.
 
-  {% hr /%}
+**environment_id**: `string`
 
-  **end_time**: `string`
+Output only. The environment ID used for the execution.
 
-  Output only. The time when the execution finished.
+**error**: `string`
 
-  {% hr /%}
+Output only. The error message if the execution failed.
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+**Example response** {.example-heading}
 
-  Output only. The status of the execution.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `in_progress`: The execution is currently in progress.
-  - `completed`: The execution completed successfully.
-  - `failed`: The execution failed.
-  - `skipped`: The execution was skipped (e.g., previous execution still running).
-  - `timed_out`: The execution timed out.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **interaction_id**: `string`
-
-  Output only. The ID of the interaction created by this execution, if any.
-
-  {% hr /%}
-
-  **environment_id**: `string`
-
-  Output only. The environment ID used for the execution.
-
-  {% hr /%}
-
-  **error**: `string`
-
-  Output only. The error message if the execution failed.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "id": "string",
-    "trigger_id": "string",
-    "scheduled_time": "string",
-    "start_time": "string",
-    "end_time": "string",
-    "status": "in_progress",
-    "interaction_id": "string",
-    "environment_id": "string",
-    "error": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "id": "string",
+  "trigger_id": "string",
+  "scheduled_time": "string",
+  "start_time": "string",
+  "end_time": "string",
+  "status": "in_progress",
+  "interaction_id": "string",
+  "environment_id": "string",
+  "error": "string"
+}
+```
 

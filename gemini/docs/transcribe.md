@@ -10,135 +10,127 @@ The Gemini API converts speech in audio files into text using [Gemini Transcribe
 
 To transcribe an audio file, upload the audio and pass it to `gemini-transcribe-1`:
 
-{% tabs %}
-  {% tab filename="transcribe_quickstart.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/sample.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-  )
-  
-  print(response.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_quickstart.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/sample.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
-    ],
-  });
-  
-  console.log(response.output_text);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+audio_file = client.files.upload(file="path/to/sample.mp3")
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="transcribe_quickstart.sh" label="REST" %}
-  ```bash
-  # First upload the file via the Files API, then pass its URI:
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
         {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
         }
-      ]
-    }'
-  ```
+    ],
+)
 
-  {% /tab %}
+print(response.output_text)
+```
 
-{% /tabs %}
+JavaScript
 
-{% callout type="note" %}
-  For real-time streaming transcription, see [Live transcription](/docs/live-api/live-transcribe) with `gemini-transcribe-live-1`.
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-{% /callout %}
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
-## Overview  {% id="overview" %}
+const audioFile = await ai.files.upload({
+  file: "path/to/sample.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+});
+
+console.log(response.output_text);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+# First upload the file via the Files API, then pass its URI:
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
+      }
+    ]
+  }'
+```
+
+> **Note:**
+> 
+> For real-time streaming transcription, see [Live transcription](/docs/live-api/live-transcribe) with `gemini-transcribe-live-1`.
+
+## Overview {#overview}
 
 Gemini Transcribe 1 handles pre-recorded audio with diverse accents, background noise, and multilingual speech:
 
@@ -154,760 +146,717 @@ Gemini Transcribe 1 handles pre-recorded audio with diverse accents, background 
 
 For general audio reasoning or question answering over audio content, use [Audio understanding](/docs/audio). For text-to-speech audio synthesis, use [Text-to-speech](/docs/speech-generation).
 
-## Language detection and hints  {% id="language-detection" %}
+## Language detection and hints {#language-detection}
 
 By default, the model detects the spoken language automatically. It switches between languages dynamically when speakers code-switch.
 
 To use automatic detection, omit `language_codes` or provide an empty list:
 
-{% tabs %}
-  {% tab filename="transcribe_language_auto.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/sample.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "language_codes": [],
-          }
-      },
-  )
-  
-  print(response.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_language_auto.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/sample.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
-    ],
-    generation_config: {
-      transcription_config: {
-        language_codes: [],
-      },
-    },
-  });
-  
-  console.log(response.output_text);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+audio_file = client.files.upload(file="path/to/sample.mp3")
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-              GenerationConfig: &interactions.GenerationConfig{
-                  TranscriptionConfig: &interactions.TranscriptionConfig{
-                      LanguageCodes: []string{},
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="transcribe_language_auto.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
         {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
         }
-      ],
-      "generation_config": {
+    ],
+    generation_config={
         "transcription_config": {
-          "language_codes": []
+            "language_codes": [],
         }
+    },
+)
+
+print(response.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const audioFile = await ai.files.upload({
+  file: "path/to/sample.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      language_codes: [],
+    },
+  },
+});
+
+console.log(response.output_text);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+            GenerationConfig: &interactions.GenerationConfig{
+                TranscriptionConfig: &interactions.TranscriptionConfig{
+                    LanguageCodes: []string{},
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    ],
+    "generation_config": {
+      "transcription_config": {
+        "language_codes": []
+      }
+    }
+  }'
+```
 
 If you know the language in advance, specify BCP-47 language codes in `language_codes` to improve transcription accuracy (see [Supported languages](/docs/transcribe#supported-languages)):
 
-{% tabs %}
-  {% tab filename="transcribe_language_hint.py" label="Python" %}
-  ```python
-  generation_config = {
-      "transcription_config": {
-          "language_codes": ["es-ES"],
-      }
-  }
-  ```
+Python
 
-  {% /tab %}
+```python
+generation_config = {
+    "transcription_config": {
+        "language_codes": ["es-ES"],
+    }
+}
+```
 
-  {% tab filename="transcribe_language_hint.js" label="JavaScript" %}
-  ```javascript
-  const generationConfig = {
-    transcription_config: {
-      language_codes: ["es-ES"],
-    },
-  };
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const generationConfig = {
+  transcription_config: {
+    language_codes: ["es-ES"],
+  },
+};
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func main() {
-      generationConfig := &interactions.GenerationConfig{
-          TranscriptionConfig: &interactions.TranscriptionConfig{
-              LanguageCodes: []string{"es-ES"},
-          },
-      }
-      _ = generationConfig
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab filename="transcribe_language_hint.json" label="REST" %}
-  ```json
-  {
-    "generation_config": {
-      "transcription_config": {
-        "language_codes": ["es-ES"]
-      }
+import (
+    "google.golang.org/genai/interactions/models/interactions"
+)
+
+func main() {
+    generationConfig := &interactions.GenerationConfig{
+        TranscriptionConfig: &interactions.TranscriptionConfig{
+            LanguageCodes: []string{"es-ES"},
+        },
+    }
+    _ = generationConfig
+}
+```
+
+REST
+
+```json
+{
+  "generation_config": {
+    "transcription_config": {
+      "language_codes": ["es-ES"]
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Custom vocabulary  {% id="custom-vocabulary" %}
+## Custom vocabulary {#custom-vocabulary}
 
 Pass up to 1,000 uncommon terms, acronyms, brand names, or proper nouns in `custom_vocabulary` to improve recognition accuracy:
 
-{% tabs %}
-  {% tab filename="transcribe_custom_vocab.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/sample.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "custom_vocabulary": ["Gemini", "Kubernetes", "BigQuery"],
-          }
-      },
-  )
-  
-  print(response.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_custom_vocab.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/sample.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
-    ],
-    generation_config: {
-      transcription_config: {
-        custom_vocabulary: ["Gemini", "Kubernetes", "BigQuery"],
-      },
-    },
-  });
-  
-  console.log(response.output_text);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+audio_file = client.files.upload(file="path/to/sample.mp3")
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-              GenerationConfig: &interactions.GenerationConfig{
-                  TranscriptionConfig: &interactions.TranscriptionConfig{
-                      CustomVocabulary: []string{"Gemini", "Kubernetes", "BigQuery"},
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="transcribe_custom_vocab.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
         {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
         }
-      ],
-      "generation_config": {
+    ],
+    generation_config={
         "transcription_config": {
-          "custom_vocabulary": ["Gemini", "Kubernetes", "BigQuery"]
+            "custom_vocabulary": ["Gemini", "Kubernetes", "BigQuery"],
         }
+    },
+)
+
+print(response.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const audioFile = await ai.files.upload({
+  file: "path/to/sample.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      custom_vocabulary: ["Gemini", "Kubernetes", "BigQuery"],
+    },
+  },
+});
+
+console.log(response.output_text);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+            GenerationConfig: &interactions.GenerationConfig{
+                TranscriptionConfig: &interactions.TranscriptionConfig{
+                    CustomVocabulary: []string{"Gemini", "Kubernetes", "BigQuery"},
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
       }
-    }'
-  ```
+    ],
+    "generation_config": {
+      "transcription_config": {
+        "custom_vocabulary": ["Gemini", "Kubernetes", "BigQuery"]
+      }
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Speaker diarization  {% id="speaker-diarization" %}
+## Speaker diarization {#speaker-diarization}
 
 Speaker diarization identifies different voices and tags each segment with a speaker label such as `spk:0` or `spk:1`. Gemini Transcribe 1 supports up to 8 speakers on recordings up to 15 minutes.
 
-{% callout type="note" %}
-  Speaker diarization supports recordings up to 15 minutes. For longer audio, disable diarization or split recordings into segments of 15 minutes or less.
-
-{% /callout %}
+> **Note:**
+> 
+> Speaker diarization supports recordings up to 15 minutes. For longer audio, disable diarization or split recordings into segments of 15 minutes or less.
 
 Enable diarization by setting `diarization_mode` to `"speaker"` within `mode`:
 
-{% tabs %}
-  {% tab filename="transcribe_diarization.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/sample.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "mode": {
-                  "type": "verbatim",
-                  "diarization_mode": "speaker",
-              }
-          }
-      },
-  )
-  
-  print(response.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_diarization.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/sample.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+audio_file = client.files.upload(file="path/to/sample.mp3")
+
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
+        {
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
+        }
     ],
-    generation_config: {
-      transcription_config: {
-        mode: {
-          type: "verbatim",
-          diarization_mode: "speaker",
-        },
+    generation_config={
+        "transcription_config": {
+            "mode": {
+                "type": "verbatim",
+                "diarization_mode": "speaker",
+            }
+        }
+    },
+)
+
+print(response.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const audioFile = await ai.files.upload({
+  file: "path/to/sample.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      mode: {
+        type: "verbatim",
+        diarization_mode: "speaker",
       },
     },
-  });
-  
-  console.log(response.output_text);
-  ```
+  },
+});
 
-  {% /tab %}
+console.log(response.output_text);
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-              GenerationConfig: &interactions.GenerationConfig{
-                  TranscriptionConfig: &interactions.TranscriptionConfig{
-                      Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.VerbatimTranscriptionMode{
-                          DiarizationMode: genai.Ptr("speaker"),
-                      }))),
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab filename="transcribe_diarization.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
-        {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
-        }
-      ],
-      "generation_config": {
-        "transcription_config": {
-          "mode": {
-            "type": "verbatim",
-            "diarization_mode": "speaker"
-          }
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+            GenerationConfig: &interactions.GenerationConfig{
+                TranscriptionConfig: &interactions.TranscriptionConfig{
+                    Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.VerbatimTranscriptionMode{
+                        DiarizationMode: genai.Ptr("speaker"),
+                    }))),
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
+      }
+    ],
+    "generation_config": {
+      "transcription_config": {
+        "mode": {
+          "type": "verbatim",
+          "diarization_mode": "speaker"
         }
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Word-level timestamps  {% id="word-timestamps" %}
+## Word-level timestamps {#word-timestamps}
 
 Word-level timestamps provide start and end offsets for every recognized word in recordings up to 8 hours long, enabling synced captions, searchable transcripts, and audio playback navigation.
 
 Enable timestamps by setting `timestamp_granularities` to `["word"]` within `mode`:
 
-{% tabs %}
-  {% tab filename="transcribe_timestamps.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/sample.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "mode": {
-                  "type": "verbatim",
-                  "timestamp_granularities": ["word"],
-              }
-          }
-      },
-  )
-  
-  print(response.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_timestamps.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/sample.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
-    ],
-    generation_config: {
-      transcription_config: {
-        mode: {
-          type: "verbatim",
-          timestamp_granularities: ["word"],
-        },
-      },
-    },
-  });
-  
-  console.log(response.output_text);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+audio_file = client.files.upload(file="path/to/sample.mp3")
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-              GenerationConfig: &interactions.GenerationConfig{
-                  TranscriptionConfig: &interactions.TranscriptionConfig{
-                      Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.VerbatimTranscriptionMode{
-                          TimestampGranularities: []string{"word"},
-                      }))),
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="transcribe_timestamps.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
         {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
         }
-      ],
-      "generation_config": {
+    ],
+    generation_config={
         "transcription_config": {
-          "mode": {
-            "type": "verbatim",
-            "timestamp_granularities": ["word"]
-          }
+            "mode": {
+                "type": "verbatim",
+                "timestamp_granularities": ["word"],
+            }
         }
-      }
-    }'
-  ```
+    },
+)
 
-  {% /tab %}
+print(response.output_text)
+```
 
-{% /tabs %}
+JavaScript
 
-For recordings up to 15 minutes, you can combine `diarization_mode` and `timestamp_granularities` in a single request to receive both speaker labels and word timestamps:
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-{% tabs %}
-  {% tab filename="transcribe_diarization_timestamps.py" label="Python" %}
-  ```python
-  generation_config = {
-      "transcription_config": {
-          "mode": {
-              "type": "verbatim",
-              "diarization_mode": "speaker",
-              "timestamp_granularities": ["word"],
-          },
-      }
-  }
-  ```
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
-  {% /tab %}
+const audioFile = await ai.files.upload({
+  file: "path/to/sample.mp3",
+  config: { mimeType: "audio/mp3" },
+});
 
-  {% tab filename="transcribe_diarization_timestamps.js" label="JavaScript" %}
-  ```javascript
-  const generationConfig = {
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+  generation_config: {
     transcription_config: {
       mode: {
         type: "verbatim",
-        diarization_mode: "speaker",
         timestamp_granularities: ["word"],
       },
     },
-  };
-  ```
+  },
+});
 
-  {% /tab %}
+console.log(response.output_text);
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func main() {
-      generationConfig := &interactions.GenerationConfig{
-          TranscriptionConfig: &interactions.TranscriptionConfig{
-              Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.VerbatimTranscriptionMode{
-                  DiarizationMode:        genai.Ptr("speaker"),
-                  TimestampGranularities: []string{"word"},
-              }))),
-          },
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+            GenerationConfig: &interactions.GenerationConfig{
+                TranscriptionConfig: &interactions.TranscriptionConfig{
+                    Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.VerbatimTranscriptionMode{
+                        TimestampGranularities: []string{"word"},
+                    }))),
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
       }
-      _ = generationConfig
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="transcribe_diarization_timestamps.json" label="REST" %}
-  ```json
-  {
+    ],
     "generation_config": {
       "transcription_config": {
         "mode": {
           "type": "verbatim",
-          "diarization_mode": "speaker",
           "timestamp_granularities": ["word"]
         }
       }
     }
+  }'
+```
+
+For recordings up to 15 minutes, you can combine `diarization_mode` and `timestamp_granularities` in a single request to receive both speaker labels and word timestamps:
+
+Python
+
+```python
+generation_config = {
+    "transcription_config": {
+        "mode": {
+            "type": "verbatim",
+            "diarization_mode": "speaker",
+            "timestamp_granularities": ["word"],
+        },
+    }
+}
+```
+
+JavaScript
+
+```javascript
+const generationConfig = {
+  transcription_config: {
+    mode: {
+      type: "verbatim",
+      diarization_mode: "speaker",
+      timestamp_granularities: ["word"],
+    },
+  },
+};
+```
+
+Go
+
+```go
+package main
+
+import (
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+)
+
+func main() {
+    generationConfig := &interactions.GenerationConfig{
+        TranscriptionConfig: &interactions.TranscriptionConfig{
+            Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.VerbatimTranscriptionMode{
+                DiarizationMode:        genai.Ptr("speaker"),
+                TimestampGranularities: []string{"word"},
+            }))),
+        },
+    }
+    _ = generationConfig
+}
+```
+
+REST
+
+```json
+{
+  "generation_config": {
+    "transcription_config": {
+      "mode": {
+        "type": "verbatim",
+        "diarization_mode": "speaker",
+        "timestamp_granularities": ["word"]
+      }
+    }
   }
-  ```
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Transcription modes  {% id="transcription-modes" %}
+## Transcription modes {#transcription-modes}
 
 Gemini Transcribe 1 supports two transcription modes via the `mode` parameter:
 
@@ -920,674 +869,782 @@ Gemini Transcribe 1 supports two transcription modes via the `mode` parameter:
     *   **Voice editing (enabled by default)**: Applies spoken editing, rewriting, and formatting commands to dictated speech or existing reference text (`source_text`).
 
 
-{% table %}
-  * Spoken audio
-  * `verbatim` output
-  * `smart` (Smart transcription) output
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Spoken audio
 
-  * "Um, so for the meeting, I think we should, uh, invite Alice and, wait no, Bob and Carol."
-  * "Um so for the meeting I think we should uh invite Alice and wait no Bob and Carol."
-  * "For the meeting, I think we should invite Bob and Carol."
+</th>
+<th>
 
-  ---
+`verbatim` output
 
-  * "First item review budget second item finalize timeline third item send recap"
-  * "first item review budget second item finalize timeline third item send recap"
-  *     1. Review budget
-    2. Finalize timeline
-    3. Send recap
+</th>
+<th>
 
-{% /table %}
+`smart` (Smart transcription) output
 
-{% tabs %}
-  {% tab filename="transcribe_smart_mode.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/sample.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "mode": "smart",
-          }
-      },
-  )
-  print(response.output_text)
-  ```
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% /tab %}
+"Um, so for the meeting, I think we should, uh, invite Alice and, wait no, Bob and Carol."
 
-  {% tab filename="transcribe_smart_mode.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/sample.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
-    ],
-    generation_config: {
-      transcription_config: {
-        mode: "smart",
-      },
-    },
-  });
-  console.log(response.output_text);
-  ```
+</th>
+<th>
 
-  {% /tab %}
+"Um so for the meeting I think we should uh invite Alice and wait no Bob and Carol."
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-              GenerationConfig: &interactions.GenerationConfig{
-                  TranscriptionConfig: &interactions.TranscriptionConfig{
-                      Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.TranscriptionConfigModeEnumSmart)),
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
+</th>
+<th>
 
-  {% /tab %}
+"For the meeting, I think we should invite Bob and Carol."
 
-  {% tab filename="transcribe_smart_mode.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
+</th>
+</tr>
+<tr>
+<td>
+
+"First item review budget second item finalize timeline third item send recap"
+
+</td>
+<td>
+
+"first item review budget second item finalize timeline third item send recap"
+
+</td>
+<td>
+
+1. Review budget
+2. Finalize timeline
+3. Send recap
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Python
+
+```python
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+audio_file = client.files.upload(file="path/to/sample.mp3")
+
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
         {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
         }
-      ],
-      "generation_config": {
+    ],
+    generation_config={
         "transcription_config": {
-          "mode": "smart"
+            "mode": "smart",
         }
+    },
+)
+print(response.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const audioFile = await ai.files.upload({
+  file: "path/to/sample.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      mode: "smart",
+    },
+  },
+});
+console.log(response.output_text);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+            GenerationConfig: &interactions.GenerationConfig{
+                TranscriptionConfig: &interactions.TranscriptionConfig{
+                    Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.TranscriptionConfigModeEnumSmart)),
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
       }
-    }'
-  ```
+    ],
+    "generation_config": {
+      "transcription_config": {
+        "mode": "smart"
+      }
+    }
+  }'
+```
 
-  {% /tab %}
+> **Note:**
+> 
+> Smart transcription (`"smart"`) is incompatible with `timestamp_granularities` and `diarization_mode`. If you need word timestamps or speaker diarization, use verbatim mode (default).
 
-{% /tabs %}
-
-{% callout type="note" %}
-  Smart transcription (`"smart"`) is incompatible with `timestamp_granularities` and `diarization_mode`. If you need word timestamps or speaker diarization, use verbatim mode (default).
-
-{% /callout %}
-
-### Voice editing  {% id="voice-editing" %}
+### Voice editing {#voice-editing}
 
 Voice editing is enabled by default whenever Smart transcription mode (`mode: "smart"`) is active. Speakers can dictate text and give spoken editing instructions within the same recording, or pass existing text in the optional `source_text` field to edit, rewrite, or format that text using voice commands. Instead of only transcribing spoken words verbatim, the model applies the spoken instructions and returns the complete updated text in `response.output_text` (or `steps[0].content[0].text` in raw REST responses).
 
-#### Enable voice editing  {% id="enable-voice-editing" %}
+#### Enable voice editing {#enable-voice-editing}
 
 Setting `"mode": "smart"` enables voice editing by default for new dictation. To edit or rewrite pre-existing text, set `mode` in `transcription_config` to an object with `"type": "smart"` and provide the text to modify in `"source_text"` (up to 64 KiB):
 
-{% tabs %}
-  {% tab filename="transcribe_voice_edit.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  audio_file = client.files.upload(file="path/to/edit_command.mp3")
-  
-  response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": audio_file.uri,
-              "mime_type": audio_file.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "mode": {
-                  "type": "smart",
-                  "source_text": "The meeting is at 2:00 PM tomorrow in building 42.",
-              }
-          }
-      },
-  )
-  
-  print(response.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_voice_edit.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const audioFile = await ai.files.upload({
-    file: "path/to/edit_command.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  
-  const response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: audioFile.uri,
-        mime_type: audioFile.mimeType,
-      },
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+audio_file = client.files.upload(file="path/to/edit_command.mp3")
+
+response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
+        {
+            "type": "audio",
+            "uri": audio_file.uri,
+            "mime_type": audio_file.mime_type,
+        }
     ],
-    generation_config: {
-      transcription_config: {
-        mode: {
-          type: "smart",
-          source_text: "The meeting is at 2:00 PM tomorrow in building 42.",
-        },
+    generation_config={
+        "transcription_config": {
+            "mode": {
+                "type": "smart",
+                "source_text": "The meeting is at 2:00 PM tomorrow in building 42.",
+            }
+        }
+    },
+)
+
+print(response.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const audioFile = await ai.files.upload({
+  file: "path/to/edit_command.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+
+const response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: audioFile.uri,
+      mime_type: audioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      mode: {
+        type: "smart",
+        source_text: "The meeting is at 2:00 PM tomorrow in building 42.",
       },
     },
-  });
-  
-  console.log(response.output_text);
-  ```
+  },
+});
 
-  {% /tab %}
+console.log(response.output_text);
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      audioFile, err := client.Files.UploadFromPath(ctx, "path/to/edit_command.mp3", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-transcribe-1"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.AudioContent{
-                      URI:      genai.Ptr(audioFile.URI),
-                      MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
-                  }),
-              }),
-              GenerationConfig: &interactions.GenerationConfig{
-                  TranscriptionConfig: &interactions.TranscriptionConfig{
-                      Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.SmartTranscriptionMode{
-                          SourceText: genai.Ptr("The meeting is at 2:00 PM tomorrow in building 42."),
-                      }))),
-                  },
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if text := res.Interaction.GetOutputText(); text != nil {
-          fmt.Println(*text)
-      }
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab filename="transcribe_voice_edit.sh" label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-transcribe-1",
-      "input": [
-        {
-          "type": "audio",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "audio/mp3"
-        }
-      ],
-      "generation_config": {
-        "transcription_config": {
-          "mode": {
-            "type": "smart",
-            "source_text": "The meeting is at 2:00 PM tomorrow in building 42."
-          }
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    audioFile, err := client.Files.UploadFromPath(ctx, "path/to/edit_command.mp3", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-transcribe-1"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.AudioContent{
+                    URI:      genai.Ptr(audioFile.URI),
+                    MimeType: interactions.AudioContentMimeType(audioFile.MIMEType).ToPointer(),
+                }),
+            }),
+            GenerationConfig: &interactions.GenerationConfig{
+                TranscriptionConfig: &interactions.TranscriptionConfig{
+                    Mode: genai.Ptr(interactions.NewTranscriptionConfigMode(interactions.NewTranscriptionMode(interactions.SmartTranscriptionMode{
+                        SourceText: genai.Ptr("The meeting is at 2:00 PM tomorrow in building 42."),
+                    }))),
+                },
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if text := res.Interaction.GetOutputText(); text != nil {
+        fmt.Println(*text)
+    }
+}
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-transcribe-1",
+    "input": [
+      {
+        "type": "audio",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "audio/mp3"
+      }
+    ],
+    "generation_config": {
+      "transcription_config": {
+        "mode": {
+          "type": "smart",
+          "source_text": "The meeting is at 2:00 PM tomorrow in building 42."
         }
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-#### Voice edit prompt examples  {% id="voice-edit-prompt-examples" %}
+#### Voice edit prompt examples {#voice-edit-prompt-examples}
 
 Voice editing supports targeted word replacements, tone adjustments, structural formatting, appending new dictated text, and deletions:
 
-{% table %}
-  * Edit type
-  * `source_text`
-  * Spoken audio prompt
-  * Output (`output_text`)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Edit type
 
-  * **Targeted replacement**
-  * "The meeting is at 2:00 PM tomorrow in building 42."
-  * "Change the time to 3:30 PM and mention video conferencing is available."
-  * "The meeting is at 3:30 PM tomorrow in building 42, with video conferencing available."
+</th>
+<th>
 
-  ---
+`source_text`
 
-  * **Tone and style transfer**
-  * "The new park downtown is finally open, and I've heard it has some really cool features."
-  * "Make it sound more formal."
-  * "The new downtown park has officially opened and reportedly features several impressive amenities."
+</th>
+<th>
 
-  ---
+Spoken audio prompt
 
-  * **Structural formatting**
-  * "We need to review the Q3 budget, finalize the launch timeline, and send the recap email."
-  * "Format the action items as a numbered list."
-  * We need to:    1. Review the Q3 budget
-    2. Finalize the launch timeline
-    3. Send the recap email
+</th>
+<th>
 
+Output (`output_text`)
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * **Appending dictation**
-  * "Hi Alex, thanks for sending over the design doc."
-  * "Add a sentence asking if we can review the latency numbers tomorrow morning."
-  * "Hi Alex, thanks for sending over the design doc. Can we review the latency numbers tomorrow morning?"
+**Targeted replacement**
 
-  ---
+</th>
+<th>
 
-  * **Deletion**
-  * "Let's schedule the sync for Monday afternoon. We also need to invite the security team."
-  * "Delete the second sentence."
-  * "Let's schedule the sync for Monday afternoon."
-{% /table %}
+"The meeting is at 2:00 PM tomorrow in building 42."
 
-#### Multi-turn voice editing  {% id="multi-turn-voice-editing" %}
+</th>
+<th>
+
+"Change the time to 3:30 PM and mention video conferencing is available."
+
+</th>
+<th>
+
+"The meeting is at 3:30 PM tomorrow in building 42, with video conferencing available."
+
+</th>
+</tr>
+<tr>
+<td>
+
+**Tone and style transfer**
+
+</td>
+<td>
+
+"The new park downtown is finally open, and I've heard it has some really cool features."
+
+</td>
+<td>
+
+"Make it sound more formal."
+
+</td>
+<td>
+
+"The new downtown park has officially opened and reportedly features several impressive amenities."
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Structural formatting**
+
+</td>
+<td>
+
+"We need to review the Q3 budget, finalize the launch timeline, and send the recap email."
+
+</td>
+<td>
+
+"Format the action items as a numbered list."
+
+</td>
+<td>
+
+We need to:
+
+1. Review the Q3 budget
+2. Finalize the launch timeline
+3. Send the recap email
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Appending dictation**
+
+</td>
+<td>
+
+"Hi Alex, thanks for sending over the design doc."
+
+</td>
+<td>
+
+"Add a sentence asking if we can review the latency numbers tomorrow morning."
+
+</td>
+<td>
+
+"Hi Alex, thanks for sending over the design doc. Can we review the latency numbers tomorrow morning?"
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Deletion**
+
+</td>
+<td>
+
+"Let's schedule the sync for Monday afternoon. We also need to invite the security team."
+
+</td>
+<td>
+
+"Delete the second sentence."
+
+</td>
+<td>
+
+"Let's schedule the sync for Monday afternoon."
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Multi-turn voice editing {#multi-turn-voice-editing}
 
 Because each unary `interactions.create` request is independent, `source_text` is not persisted automatically between separate unary API calls. To apply sequential voice edits across multiple turns, pass the `output_text` returned from each turn as the `source_text` in the next request:
 
-{% tabs %}
-  {% tab filename="transcribe_voice_edit_multiturn.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  current_text = "The new park downtown is finally open, and I've heard it has some really cool features."
-  
-  # Turn 1: Spoken instruction "Make it more professional."
-  turn1_audio = client.files.upload(file="path/to/turn1_edit.mp3")
-  turn1_response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": turn1_audio.uri,
-              "mime_type": turn1_audio.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "mode": {
-                  "type": "smart",
-                  "source_text": current_text,
-              }
-          }
-      },
-  )
-  current_text = turn1_response.output_text
-  print("After Turn 1:", current_text)
-  
-  # Turn 2: Pass Turn 1's output_text as source_text for the next spoken edit
-  # Spoken instruction "Add a sentence inviting the team to visit on Friday."
-  turn2_audio = client.files.upload(file="path/to/turn2_edit.mp3")
-  turn2_response = client.interactions.create(
-      model="gemini-transcribe-1",
-      input=[
-          {
-              "type": "audio",
-              "uri": turn2_audio.uri,
-              "mime_type": turn2_audio.mime_type,
-          }
-      ],
-      generation_config={
-          "transcription_config": {
-              "mode": {
-                  "type": "smart",
-                  "source_text": current_text,
-              }
-          }
-      },
-  )
-  current_text = turn2_response.output_text
-  print("After Turn 2:", current_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="transcribe_voice_edit_multiturn.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  let currentText =
-    "The new park downtown is finally open, and I've heard it has some really cool features.";
-  
-  // Turn 1: Spoken instruction "Make it more professional."
-  const turn1AudioFile = await ai.files.upload({
-    file: "path/to/turn1_edit.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  const turn1Response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: turn1AudioFile.uri,
-        mime_type: turn1AudioFile.mimeType,
-      },
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+current_text = "The new park downtown is finally open, and I've heard it has some really cool features."
+
+# Turn 1: Spoken instruction "Make it more professional."
+turn1_audio = client.files.upload(file="path/to/turn1_edit.mp3")
+turn1_response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
+        {
+            "type": "audio",
+            "uri": turn1_audio.uri,
+            "mime_type": turn1_audio.mime_type,
+        }
     ],
-    generation_config: {
-      transcription_config: {
-        mode: {
-          type: "smart",
-          source_text: currentText,
-        },
+    generation_config={
+        "transcription_config": {
+            "mode": {
+                "type": "smart",
+                "source_text": current_text,
+            }
+        }
+    },
+)
+current_text = turn1_response.output_text
+print("After Turn 1:", current_text)
+
+# Turn 2: Pass Turn 1's output_text as source_text for the next spoken edit
+# Spoken instruction "Add a sentence inviting the team to visit on Friday."
+turn2_audio = client.files.upload(file="path/to/turn2_edit.mp3")
+turn2_response = client.interactions.create(
+    model="gemini-transcribe-1",
+    input=[
+        {
+            "type": "audio",
+            "uri": turn2_audio.uri,
+            "mime_type": turn2_audio.mime_type,
+        }
+    ],
+    generation_config={
+        "transcription_config": {
+            "mode": {
+                "type": "smart",
+                "source_text": current_text,
+            }
+        }
+    },
+)
+current_text = turn2_response.output_text
+print("After Turn 2:", current_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+let currentText =
+  "The new park downtown is finally open, and I've heard it has some really cool features.";
+
+// Turn 1: Spoken instruction "Make it more professional."
+const turn1AudioFile = await ai.files.upload({
+  file: "path/to/turn1_edit.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+const turn1Response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: turn1AudioFile.uri,
+      mime_type: turn1AudioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      mode: {
+        type: "smart",
+        source_text: currentText,
       },
     },
-  });
-  currentText = turn1Response.output_text;
-  console.log("After Turn 1:", currentText);
-  
-  // Turn 2: Pass Turn 1's output_text as source_text for the next spoken edit
-  const turn2AudioFile = await ai.files.upload({
-    file: "path/to/turn2_edit.mp3",
-    config: { mimeType: "audio/mp3" },
-  });
-  const turn2Response = await ai.interactions.create({
-    model: "gemini-transcribe-1",
-    input: [
-      {
-        type: "audio",
-        uri: turn2AudioFile.uri,
-        mime_type: turn2AudioFile.mimeType,
-      },
-    ],
-    generation_config: {
-      transcription_config: {
-        mode: {
-          type: "smart",
-          source_text: currentText,
-        },
+  },
+});
+currentText = turn1Response.output_text;
+console.log("After Turn 1:", currentText);
+
+// Turn 2: Pass Turn 1's output_text as source_text for the next spoken edit
+const turn2AudioFile = await ai.files.upload({
+  file: "path/to/turn2_edit.mp3",
+  config: { mimeType: "audio/mp3" },
+});
+const turn2Response = await ai.interactions.create({
+  model: "gemini-transcribe-1",
+  input: [
+    {
+      type: "audio",
+      uri: turn2AudioFile.uri,
+      mime_type: turn2AudioFile.mimeType,
+    },
+  ],
+  generation_config: {
+    transcription_config: {
+      mode: {
+        type: "smart",
+        source_text: currentText,
       },
     },
-  });
-  currentText = turn2Response.output_text;
-  console.log("After Turn 2:", currentText);
-  ```
+  },
+});
+currentText = turn2Response.output_text;
+console.log("After Turn 2:", currentText);
+```
 
-  {% /tab %}
+> **Note:**
+> 
+> In bidirectional streaming sessions using the [Live API](/docs/live-api/live-transcribe#voice-editing), multi-turn voice editing is enabled by default in Smart mode (`mode: "SMART"`). You can start dictating from an empty text box or provide initial `source_text` once during session setup, and the server automatically updates the active source text to the latest finalized transcript after each turn.
 
-{% /tabs %}
-
-{% callout type="note" %}
-  In bidirectional streaming sessions using the [Live API](/docs/live-api/live-transcribe#voice-editing), multi-turn voice editing is enabled by default in Smart mode (`mode: "SMART"`). You can start dictating from an empty text box or provide initial `source_text` once during session setup, and the server automatically updates the active source text to the latest finalized transcript after each turn.
-
-{% /callout %}
-
-## Parsing transcription output  {% id="parsing-output" %}
+## Parsing transcription output {#parsing-output}
 
 The complete transcript text is returned in `response.output_text`.
 
 In `verbatim` mode, the API also returns `word_info` annotations attached to the interaction content. When `timestamp_granularities` is set to `["word"]`, each `word_info` entry corresponds to a single word with `start_offset` and `end_offset`. When `timestamp_granularities` is omitted (plain verbatim or diarization-only), each `word_info` entry spans a full segment (`text` holds the segment text, with `speaker` and/or `language_code` and no timestamp offsets).
 
-{% callout type="note" %}
-  `start_index` and `end_index` on `word_info` are **UTF-8 byte offsets** into `content.text`, not character or UTF-16 code-unit indices. Encode `content.text` to UTF-8 bytes before slicing by these offsets when handling non-ASCII text.
-
-{% /callout %}
+> **Note:**
+> 
+> `start_index` and `end_index` on `word_info` are **UTF-8 byte offsets** into `content.text`, not character or UTF-16 code-unit indices. Encode `content.text` to UTF-8 bytes before slicing by these offsets when handling non-ASCII text.
 
 Here is how to extract and iterate over word timestamps and speaker turns:
 
-{% tabs %}
-  {% tab filename="transcribe_parse_output.py" label="Python" %}
-  ```python
-  def extract_word_annotations(response):
-      words = []
-      for step in getattr(response, "steps", []) or []:
-          for content in getattr(step, "content", []) or []:
-              for annotation in getattr(content, "annotations", []) or []:
-                  if getattr(annotation, "type", None) == "word_info":
-                      words.append(annotation)
-      return words
-  
-  words = extract_word_annotations(response)
-  
-  for w in words:
-      speaker = f"[{w.speaker}] " if getattr(w, "speaker", None) else ""
-      start = getattr(w, "start_offset", "")
-      end = getattr(w, "end_offset", "")
-      timing = f"({start} -> {end}) " if start and end else ""
-      print(f"{speaker}{timing}{w.text}")
-  ```
+Python
 
-  {% /tab %}
+```python
+def extract_word_annotations(response):
+    words = []
+    for step in getattr(response, "steps", []) or []:
+        for content in getattr(step, "content", []) or []:
+            for annotation in getattr(content, "annotations", []) or []:
+                if getattr(annotation, "type", None) == "word_info":
+                    words.append(annotation)
+    return words
 
-  {% tab filename="transcribe_parse_output.js" label="JavaScript" %}
-  ```javascript
-  function extractWordAnnotations(response) {
-    const words = [];
-    for (const step of response.steps ?? []) {
-      for (const content of step.content ?? []) {
-        for (const annotation of content.annotations ?? []) {
-          if (annotation.type === "word_info") {
-            words.push(annotation);
-          }
+words = extract_word_annotations(response)
+
+for w in words:
+    speaker = f"[{w.speaker}] " if getattr(w, "speaker", None) else ""
+    start = getattr(w, "start_offset", "")
+    end = getattr(w, "end_offset", "")
+    timing = f"({start} -> {end}) " if start and end else ""
+    print(f"{speaker}{timing}{w.text}")
+```
+
+JavaScript
+
+```javascript
+function extractWordAnnotations(response) {
+  const words = [];
+  for (const step of response.steps ?? []) {
+    for (const content of step.content ?? []) {
+      for (const annotation of content.annotations ?? []) {
+        if (annotation.type === "word_info") {
+          words.push(annotation);
         }
       }
     }
-    return words;
   }
-  
-  const words = extractWordAnnotations(response);
-  
-  for (const w of words) {
-    const speaker = w.speaker ? `[${w.speaker}] ` : "";
-    const timing = (w.start_offset && w.end_offset) ? `(${w.start_offset} -> ${w.end_offset}) ` : "";
-    console.log(`${speaker}${timing}${w.text}`);
-  }
-  ```
+  return words;
+}
 
-  {% /tab %}
+const words = extractWordAnnotations(response);
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "fmt"
-  
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func extractWordAnnotations(interaction *interactions.Interaction) []*interactions.WordInfo {
-      var words []*interactions.WordInfo
-      if interaction == nil {
-          return words
-      }
-      for _, step := range interaction.Steps {
-          if step.ModelOutputStep != nil {
-              for _, content := range step.ModelOutputStep.Content {
-                  if content.TextContent != nil {
-                      for _, annotation := range content.TextContent.Annotations {
-                          if annotation.WordInfo != nil {
-                              words = append(words, annotation.WordInfo)
-                          }
-                      }
-                  }
-              }
-          }
-      }
-      return words
-  }
-  
-  func main() {
-      var interaction *interactions.Interaction
-      words := extractWordAnnotations(interaction)
-  
-      for _, w := range words {
-          speaker := ""
-          if w.Speaker != nil && *w.Speaker != "" {
-              speaker = fmt.Sprintf("[%s] ", *w.Speaker)
-          }
-          timing := ""
-          if w.StartOffset != nil && w.EndOffset != nil {
-              timing = fmt.Sprintf("(%s -> %s) ", *w.StartOffset, *w.EndOffset)
-          }
-          fmt.Printf("%s%s%s\n", speaker, timing, w.GetText())
-      }
-  }
-  ```
+for (const w of words) {
+  const speaker = w.speaker ? `[${w.speaker}] ` : "";
+  const timing = (w.start_offset && w.end_offset) ? `(${w.start_offset} -> ${w.end_offset}) ` : "";
+  console.log(`${speaker}${timing}${w.text}`);
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab filename="transcribe_parse_output.json" label="REST" %}
-  ```json
-  {
-    "id": "interactions/abc123xyz",
-    "status": "completed",
-    "steps": [
-      {
-        "id": "step_001",
-        "type": "model_output",
-        "content": [
-          {
-            "type": "text",
-            "text": "Hello world",
-            "annotations": [
-              {
-                "type": "word_info",
-                "text": "Hello",
-                "speaker": "spk:0",
-                "language_code": "en",
-                "start_offset": "0.100s",
-                "end_offset": "0.400s"
-              },
-              {
-                "type": "word_info",
-                "text": "world",
-                "speaker": "spk:0",
-                "language_code": "en",
-                "start_offset": "0.500s",
-                "end_offset": "0.800s"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "fmt"
 
-{% /tabs %}
+    "google.golang.org/genai/interactions/models/interactions"
+)
 
-## Supported languages  {% id="supported-languages" %}
+func extractWordAnnotations(interaction *interactions.Interaction) []*interactions.WordInfo {
+    var words []*interactions.WordInfo
+    if interaction == nil {
+        return words
+    }
+    for _, step := range interaction.Steps {
+        if step.ModelOutputStep != nil {
+            for _, content := range step.ModelOutputStep.Content {
+                if content.TextContent != nil {
+                    for _, annotation := range content.TextContent.Annotations {
+                        if annotation.WordInfo != nil {
+                            words = append(words, annotation.WordInfo)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return words
+}
+
+func main() {
+    var interaction *interactions.Interaction
+    words := extractWordAnnotations(interaction)
+
+    for _, w := range words {
+        speaker := ""
+        if w.Speaker != nil && *w.Speaker != "" {
+            speaker = fmt.Sprintf("[%s] ", *w.Speaker)
+        }
+        timing := ""
+        if w.StartOffset != nil && w.EndOffset != nil {
+            timing = fmt.Sprintf("(%s -> %s) ", *w.StartOffset, *w.EndOffset)
+        }
+        fmt.Printf("%s%s%s\n", speaker, timing, w.GetText())
+    }
+}
+```
+
+REST
+
+```json
+{
+  "id": "interactions/abc123xyz",
+  "status": "completed",
+  "steps": [
+    {
+      "id": "step_001",
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello world",
+          "annotations": [
+            {
+              "type": "word_info",
+              "text": "Hello",
+              "speaker": "spk:0",
+              "language_code": "en",
+              "start_offset": "0.100s",
+              "end_offset": "0.400s"
+            },
+            {
+              "type": "word_info",
+              "text": "world",
+              "speaker": "spk:0",
+              "language_code": "en",
+              "start_offset": "0.500s",
+              "end_offset": "0.800s"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Supported languages {#supported-languages}
 
 Gemini Transcribe 1 supports automatic language detection and code-switching across up to 93 languages, including the following BCP-47 locales:
 
@@ -1636,7 +1693,7 @@ Gemini Transcribe 1 supports automatic language detection and code-switching acr
 | Italian | `it-IT` | Uzbek | `uz-UZ` |
 | Vietnamese | `vi-VN` |  |  |
 
-## Supported audio formats  {% id="supported-formats" %}
+## Supported audio formats {#supported-formats}
 
 Gemini Transcribe 1 supports the following audio format MIME types:
 
@@ -1654,7 +1711,7 @@ Gemini Transcribe 1 supports the following audio format MIME types:
 
 Container-wrapped G.711 (A-law / μ-law inside WAV or AU) is supported via its container MIME type (such as `audio/wav`); raw headerless `audio/alaw` and `audio/mulaw` are not supported. For the complete list of supported MIME types and parameter schemas, see the [Interactions API reference](/api-reference/interactions-api#Resource:Content).
 
-## Parameter reference  {% id="parameter-reference" %}
+## Parameter reference {#parameter-reference}
 
 Configure transcription by setting fields within the `transcription_config` object in `generation_config`:
 
@@ -1668,7 +1725,7 @@ Configure transcription by setting fields within the `transcription_config` obje
 | `mode.timestamp_granularities` | Array of strings | *(Verbatim mode only)* Granularity of timestamps to return. Pass `["word"]` to enable word start and end offsets for audio up to 8 hours. |
 | `mode.diarization_mode` | String | *(Verbatim mode only)* Diarization mode. Pass `"speaker"` to identify and label up to 8 distinct speakers on audio up to 15 minutes. |
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 *   **Provide clean audio:** Use recordings with clear voice separation and avoid severe clipping.
 *   **Provide language hints when known:** If you know the audio language in advance, specify `language_codes` to maximize accuracy.
@@ -1676,7 +1733,7 @@ Configure transcription by setting fields within the `transcription_config` obje
 *   **Choose the right file input method:** Upload local recordings with `client.files.upload`, or skip the upload step by passing [external HTTP or signed URLs](/docs/file-input-methods#external-urls) (up to 15 MB), [registered Google Cloud Storage URIs](/docs/file-input-methods#registration) (up to 2 GB), or [inline base64 audio](/docs/file-input-methods#inline-data). See [File input methods](/docs/file-input-methods) for details.
 *   **Use background mode for multi-hour recordings:** For long recordings (for example, 1–8 hours), set `background=True` in `client.interactions.create(...)` and poll `client.interactions.get(interaction.id)` until `status == "completed"` to avoid synchronous HTTP request timeouts.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 *   **Audio duration:** Transcription and word-level timestamps support recordings up to 8 hours per request.
 *   **Speaker diarization:** Supports up to 8 speakers on recordings up to 15 minutes. For longer recordings, disable diarization or split the audio into segments of 15 minutes or less.
@@ -1684,7 +1741,7 @@ Configure transcription by setting fields within the `transcription_config` obje
 *   **Mode compatibility:** Smart transcription (`"smart"`) cannot be combined with `timestamp_granularities` or `diarization_mode`.
 *   **Voice editing (`source_text`):** Voice editing is enabled by default in `"smart"` mode. Passing pre-existing `source_text` requires setting `mode` to a smart mode object (`{"type": "smart", "source_text": "..."}`), with a maximum `source_text` size of 64 KiB (65,536 bytes).
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Review the [Gemini Transcribe 1 model page](/docs/models/gemini-transcribe-1) for token limits and migration guidance from `gemini-3.5-transcribe`.
 *   Stream real-time audio with the [Live transcription guide](/docs/live-api/live-transcribe) using `gemini-transcribe-live-1`.

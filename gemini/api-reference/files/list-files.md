@@ -6,263 +6,184 @@
 
 # Listing files
 
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/files`
+`GET` `https://generativelanguage.googleapis.com/v1beta/files`
 
 Lists the metadata for [`File`](/api-reference/files/list-files#Resource:File)s owned by the requesting project.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **pageSize**: `integer`
+**pageSize**: `integer`
 
-  Optional. Maximum number of [`File`](/api-reference/files/list-files#Resource:File)s to return per page. If unspecified, defaults to 10. Maximum `page_size` is 100.
+Optional. Maximum number of [`File`](/api-reference/files/list-files#Resource:File)s to return per page. If unspecified, defaults to 10. Maximum `page_size` is 100.
 
-  {% hr /%}
+**pageToken**: `string`
 
-  **pageToken**: `string`
+Optional. A page token from a previous `ListFiles` call.
 
-  Optional. A page token from a previous `ListFiles` call.
+**Example request** {.example-heading}
 
-  {% /section %}
+REST
 
-  {% /left-column %}
+```sh
+echo "My files: "
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+curl "https://generativelanguage.googleapis.com/v1beta/files?key=$GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  echo "My files: "
-  
-  curl "https://generativelanguage.googleapis.com/v1beta/files?key=$GEMINI_API_KEY"
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  print("My files:")
-  for f in client.files.list():
-    print("  ", f.name)
-  ```
+client = genai.Client()
+print("My files:")
+for f in client.files.list():
+  print("  ", f.name)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Make sure to include the following import:
-  // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
-  console.log('My files:');
-  // Using the pager style to list files
-  const pager = await ai.files.list({config: {pageSize: 10}});
-  let page = pager.page;
-  const names = [];
-  while (true) {
-    for (const f of page) {
-      console.log('  ', f.name);
-      names.push(f.name);
-    }
-    if (!pager.hasNextPage()) break;
-    page = await pager.nextPage();
+```javascript
+// Make sure to include the following import:
+// import {GoogleGenAI} from '@google/genai';
+const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
+console.log('My files:');
+// Using the pager style to list files
+const pager = await ai.files.list({config: {pageSize: 10}});
+let page = pager.page;
+const names = [];
+while (true) {
+  for (const f of page) {
+    console.log('  ', f.name);
+    names.push(f.name);
   }
-  ```
+  if (!pager.hasNextPage()) break;
+  page = await pager.nextPage();
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  ctx := context.Background()
-  client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:  os.Getenv("GEMINI_API_KEY"),
-      Backend: genai.BackendGeminiAPI,
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  fmt.Println("My files:")
-  page, err := client.Files.List(ctx, nil)
-  if err != nil {
-      log.Fatal(err)
-  }
-  for _, f := range page.Items {
-      fmt.Println("  ", f.Name)
-  }
-  ```
+```go
+ctx := context.Background()
+client, err := genai.NewClient(ctx, &genai.ClientConfig{
+    APIKey:  os.Getenv("GEMINI_API_KEY"),
+    Backend: genai.BackendGeminiAPI,
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println("My files:")
+page, err := client.Files.List(ctx, nil)
+if err != nil {
+    log.Fatal(err)
+}
+for _, f := range page.Items {
+    fmt.Println("  ", f.Name)
+}
+```
 
-  {% /tab %}
+## Response {#response .hide-from-toc}
 
-  {% /tabs %}
+**files**: [`File`](/api-reference/files/list-files#Resource:File) `array`
 
-  {% /right-column %}
+The list of [`File`](/api-reference/files/list-files#Resource:File)s.
 
-{% /two-column-layout %}
+**nextPageToken**: `string`
 
-## Response  {% class="hide-from-toc" id="response" %}
+A token that can be sent as a `page_token` into a subsequent `ListFiles` call.
 
-{% section class="api-ref-property-list" %}
-  **files**: [`File`](/api-reference/files/list-files#Resource:File) `array`
+## Resources {#resources .hide-from-toc}
 
-  The list of [`File`](/api-reference/files/list-files#Resource:File)s.
-
-  {% hr /%}
-
-  **nextPageToken**: `string`
-
-  A token that can be sent as a `page_token` into a subsequent `ListFiles` call.
-
-{% /section %}
-
-## Resources  {% class="hide-from-toc" id="resources" %}
-
-### File  {% class="hide-from-toc" id="Resource:File" %}
+### File {#Resource:File .hide-from-toc}
 
 A file uploaded to the API.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **metadata**: `Union type`
+**metadata**: `Union type`
 
-  Metadata for the File.
+Metadata for the File.
 
-  {% /summary %}
+Union field `metadata` can be only one of the following:
 
-  Union field `metadata` can be only one of the following:
+**videoMetadata**: `VideoFileMetadata`
 
-  {% details %}
-  {% summary %}
-  **videoMetadata**: `VideoFileMetadata`
+Output only. Metadata for a video.
 
-  Output only. Metadata for a video.
+**videoDuration**: `string`
 
-  {% /summary %}
+Duration of the video.
 
-  **videoDuration**: `string`
+**name**: `string`
 
-  Duration of the video.
+Immutable. Identifier. The [`File`](/api-reference/files/list-files#Resource:File) resource name. The ID (name excluding the "files/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`
 
-  {% /details %}
+**displayName**: `string`
 
-  {% /details %}
+Optional. The human-readable display name for the [`File`](/api-reference/files/list-files#Resource:File). The display name must be no more than 512 characters in length, including spaces. Example: "Welcome Image"
 
-  {% hr /%}
+**mimeType**: `string`
 
-  **name**: `string`
+Output only. MIME type of the file.
 
-  Immutable. Identifier. The [`File`](/api-reference/files/list-files#Resource:File) resource name. The ID (name excluding the "files/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`
+**sizeBytes**: `string`
 
-  {% hr /%}
+Output only. Size of the file in bytes.
 
-  **displayName**: `string`
+**createTime**: `string`
 
-  Optional. The human-readable display name for the [`File`](/api-reference/files/list-files#Resource:File). The display name must be no more than 512 characters in length, including spaces. Example: "Welcome Image"
+Output only. The timestamp of when the [`File`](/api-reference/files/list-files#Resource:File) was created.
 
-  {% hr /%}
+**updateTime**: `string`
 
-  **mimeType**: `string`
+Output only. The timestamp of when the [`File`](/api-reference/files/list-files#Resource:File) was last updated.
 
-  Output only. MIME type of the file.
+**expirationTime**: `string`
 
-  {% hr /%}
+Output only. The timestamp of when the [`File`](/api-reference/files/list-files#Resource:File) will be deleted. Only set if the [`File`](/api-reference/files/list-files#Resource:File) is scheduled to expire.
 
-  **sizeBytes**: `string`
+**sha256Hash**: `string`
 
-  Output only. Size of the file in bytes.
+Output only. SHA-256 hash of the uploaded bytes.
 
-  {% hr /%}
+**uri**: `string`
 
-  **createTime**: `string`
+Output only. The uri of the [`File`](/api-reference/files/list-files#Resource:File).
 
-  Output only. The timestamp of when the [`File`](/api-reference/files/list-files#Resource:File) was created.
+**downloadUri**: `string`
 
-  {% hr /%}
+Output only. The download uri of the [`File`](/api-reference/files/list-files#Resource:File).
 
-  **updateTime**: `string`
+**state**: `string enum`
 
-  Output only. The timestamp of when the [`File`](/api-reference/files/list-files#Resource:File) was last updated.
+Output only. Processing state of the File.
 
-  {% hr /%}
+Possible values:
 
-  **expirationTime**: `string`
+- `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
+- `PROCESSING`: File is being processed and cannot be used for inference yet.
+- `ACTIVE`: File is processed and available for inference.
+- `FAILED`: File failed processing.
 
-  Output only. The timestamp of when the [`File`](/api-reference/files/list-files#Resource:File) will be deleted. Only set if the [`File`](/api-reference/files/list-files#Resource:File) is scheduled to expire.
+**source**: `string enum`
 
-  {% hr /%}
+Source of the File.
 
-  **sha256Hash**: `string`
+Possible values:
 
-  Output only. SHA-256 hash of the uploaded bytes.
+- `SOURCE_UNSPECIFIED`: Used if source is not specified.
+- `UPLOADED`: Indicates the file is uploaded by the user.
+- `GENERATED`: Indicates the file is generated by Google.
+- `REGISTERED`: Indicates the file is a registered, i.e. a Google Cloud Storage file.
 
-  {% hr /%}
+**error**: [`Status`](/api-reference/files/list-files#Resource:Status)
 
-  **uri**: `string`
+Output only. Error status if File processing failed.
 
-  Output only. The uri of the [`File`](/api-reference/files/list-files#Resource:File).
+## Data Models {#data-models .hide-from-toc}
 
-  {% hr /%}
-
-  **downloadUri**: `string`
-
-  Output only. The download uri of the [`File`](/api-reference/files/list-files#Resource:File).
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
-
-  Output only. Processing state of the File.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
-  - `PROCESSING`: File is being processed and cannot be used for inference yet.
-  - `ACTIVE`: File is processed and available for inference.
-  - `FAILED`: File failed processing.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **source**: `string enum`
-
-  Source of the File.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `SOURCE_UNSPECIFIED`: Used if source is not specified.
-  - `UPLOADED`: Indicates the file is uploaded by the user.
-  - `GENERATED`: Indicates the file is generated by Google.
-  - `REGISTERED`: Indicates the file is a registered, i.e. a Google Cloud Storage file.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **error**: [`Status`](/api-reference/files/list-files#Resource:Status)
-
-  Output only. Error status if File processing failed.
-
-{% /section %}
-
-## Data Models  {% class="hide-from-toc" id="data-models" %}
-
-### Status  {% class="hide-from-toc" id="Resource:Status" %}
+### Status {#Resource:Status .hide-from-toc}
 
 The [`Status`](/api-reference/files/list-files#Resource:Status) type defines a logical error model that is suitable for
 different programming environments, including REST APIs and RPC APIs. It is
@@ -274,22 +195,15 @@ You can find out more about this error model and how to work with it in the
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **code**: `integer`
+**code**: `integer`
 
-  The status code, which should be an enum value of google.rpc.Code.
+The status code, which should be an enum value of google.rpc.Code.
 
-  {% hr /%}
+**message**: `string`
 
-  **message**: `string`
+A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
 
-  A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
+**details**: `object array`
 
-  {% hr /%}
-
-  **details**: `object array`
-
-  A list of messages that carry the error details. There is a common set of message types for APIs to use.
-
-{% /section %}
+A list of messages that carry the error details. There is a common set of message types for APIs to use.
 

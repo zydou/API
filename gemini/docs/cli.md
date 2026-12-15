@@ -8,14 +8,13 @@
 
 The Gemini API CLI (`gemini-api`) is a stateless, zero-dependency command-line client built for AI agents with shell access, scripts, and CI pipelines. Your coding agent can use it to generate text and media, analyze files, and delegate tasks to [Gemini managed agents](/docs/agents). It works with Antigravity, Claude Code, Cursor, and any standard shell environment.
 
-{% callout type="info" %}
-  **Using an AI coding agent?** Install the [`gemini-api-cli`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli) skill alongside the binary so your agent knows when to call `gemini-api` and how to use its flags, schemas, and output formats:
-
-  ```bash
-  npx skills add google-gemini/gemini-skills --skill gemini-api-cli
-  ```
-
-{% /callout %}
+> **Info:**
+> 
+> **Using an AI coding agent?** Install the [`gemini-api-cli`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli) skill alongside the binary so your agent knows when to call `gemini-api` and how to use its flags, schemas, and output formats:
+> 
+> ```bash
+> npx skills add google-gemini/gemini-skills --skill gemini-api-cli
+> ```
 
 Every feature runs as a standard shell command on the [Interactions API](/docs/interactions-overview). Run the same commands from an agent subprocess, your terminal, or a CI pipeline:
 
@@ -36,12 +35,11 @@ gemini-api agent run "Compare WebRTC SFU architectures and cite sources" \
   --background
 ```
 
-{% callout type="note" %}
-  `gemini-api` is an open-source beta release that evolves alongside the [Interactions API](/docs/interactions-overview). Breaking changes can occur between minor versions. Pin a specific [release version](https://github.com/google-gemini/gemini-api-cli/releases) in automated agent environments and CI pipelines.
+> **Note:**
+> 
+> `gemini-api` is an open-source beta release that evolves alongside the [Interactions API](/docs/interactions-overview). Breaking changes can occur between minor versions. Pin a specific [release version](https://github.com/google-gemini/gemini-api-cli/releases) in automated agent environments and CI pipelines.
 
-{% /callout %}
-
-## Choose the right Gemini tool  {% id="choose-tool" %}
+## Choose the right Gemini tool {#choose-tool}
 
 Use `gemini-api` when an agent or script needs to **call** Gemini directly from the shell without adding SDK code to your project. Use the SDKs and [coding agent setup](/docs/coding-agents) when you are **building** Gemini into an application:
 
@@ -51,12 +49,11 @@ Use `gemini-api` when an agent or script needs to **call** Gemini directly from 
 | **[Google GenAI SDKs](/docs/libraries)** | Imports Gemini client libraries into Python, TypeScript, JavaScript, Go, Java, or C# code. | You are building Gemini features into your application, backend service, or real-time [Live API](/docs/live-api) session. |
 | **[Gemini Docs MCP & skills](/docs/coding-agents)** | Gives coding agents live documentation search and current SDK rules. | Your coding agent is writing application code that imports a Google GenAI SDK. |
 
-{% callout type="note" %}
-  `gemini-api` is a stateless API client, not an interactive coding agent like `@google/gemini-cli`. Run `gemini-api` from local coding agents with shell access, terminal scripts, and CI pipelines.
+> **Note:**
+> 
+> `gemini-api` is a stateless API client, not an interactive coding agent like `@google/gemini-cli`. Run `gemini-api` from local coding agents with shell access, terminal scripts, and CI pipelines.
 
-{% /callout %}
-
-## How it works  {% id="how-it-works" %}
+## How it works {#how-it-works}
 
 Raw REST calls and interactive CLIs often cause issues for coding agents. Base64 media fills the context window, interactive prompts block subprocesses, and stale training data causes hallucinated flags.
 
@@ -80,58 +77,51 @@ With `-o json`, media commands still write the file to disk and print metadata t
 }
 ```
 
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 Install the CLI, put `gemini-api` on your `PATH`, set `GEMINI_API_KEY`, and install the `gemini-api-cli` skill for your coding agent.
 
-### 1. Install the binary  {% id="install" %}
+### 1. Install the binary {#install}
 
-{% tabs %}
-  {% tab label="macOS and Linux" %}
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
-  ```
+macOS and Linux
 
-  To install a specific release, set `GEMINI_VERSION` to a release tag:
+```bash
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
+```
 
-  ```bash
-  curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | GEMINI_VERSION=<release-tag> bash
-  ```
+To install a specific release, set `GEMINI_VERSION` to a release tag:
 
-  {% /tab %}
+```bash
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | GEMINI_VERSION=<release-tag> bash
+```
 
-  {% tab label=Windows (PowerShell) %}
-  ```powershell
-  iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
-  ```
+Windows (PowerShell)
 
-  To install a specific release, set `$env:GEMINI_VERSION` to a release tag:
+```powershell
+iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
+```
 
-  ```powershell
-  $env:GEMINI_VERSION="<release-tag>"; iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
-  ```
+To install a specific release, set `$env:GEMINI_VERSION` to a release tag:
 
-  {% /tab %}
+```powershell
+$env:GEMINI_VERSION="<release-tag>"; iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
+```
 
-  {% tab label="Go" %}
-  Requires **Go 1.26.10** or later:
+Go
 
-  ```bash
-  go install github.com/google-gemini/gemini-api-cli/cmd/gemini-api@latest
-  ```
+Requires **Go 1.26.10** or later:
 
-  To pin a specific release tag instead of `@latest`, use `@<release-tag>` (for example, `@v0.5.0`).
+```bash
+go install github.com/google-gemini/gemini-api-cli/cmd/gemini-api@latest
+```
 
-  {% /tab %}
+To pin a specific release tag instead of `@latest`, use `@<release-tag>` (for example, `@v0.5.0`).
 
-  {% tab label="Prebuilt binaries" %}
-  Download versioned archives for macOS, Linux, and Windows from [GitHub Releases](https://github.com/google-gemini/gemini-api-cli/releases) and place `gemini-api` on your `PATH`. Use prebuilt archives to pin exact versions in Docker images and CI.
+Prebuilt binaries
 
-  {% /tab %}
+Download versioned archives for macOS, Linux, and Windows from [GitHub Releases](https://github.com/google-gemini/gemini-api-cli/releases) and place `gemini-api` on your `PATH`. Use prebuilt archives to pin exact versions in Docker images and CI.
 
-{% /tabs %}
-
-### 2. Configure authentication and verify  {% id="authentication" %}
+### 2. Configure authentication and verify {#authentication}
 
 Create an API key in [Google AI Studio](https://aistudio.google.com/apikey) (see [API keys](/docs/api-key)). Set `GEMINI_API_KEY` in your shell and your agent's subprocess environment:
 
@@ -159,12 +149,11 @@ gemini-api models get gemini-4-hydrogen
 
 Run `gemini-api auth logout` to clear stored credentials.
 
-{% callout type="warning" %}
-  Treat `GEMINI_API_KEY` as a secret. In CI, inject the key from your secret store instead of committing it to a repository or build file.
+> **Warning:**
+> 
+> Treat `GEMINI_API_KEY` as a secret. In CI, inject the key from your secret store instead of committing it to a repository or build file.
 
-{% /callout %}
-
-### 3. Install the agent skill  {% id="agent-instructions" %}
+### 3. Install the agent skill {#agent-instructions}
 
 Install the [`gemini-api-cli`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli) skill so your coding agent knows when to reach for `gemini-api`, how to inspect `--usage` and `--schema`, and how to chain file paths and interaction IDs:
 
@@ -175,26 +164,20 @@ npx skills add google-gemini/gemini-skills --skill gemini-api-cli
 
 In Antigravity, you can also install the [Gemini API plugin](/docs/coding-agents#gemini-api-plugin) (`agy plugin install https://github.com/google-gemini/gemini-skills`), which bundles `gemini-api-cli` with all official Gemini skills and the Docs MCP server.
 
-{% details %}
-  {% summary %}
-  Manual fallback (`AGENTS.md` / `CLAUDE.md`)
+Manual fallback (`AGENTS.md` / `CLAUDE.md`)
 
-  {% /summary %}
+If your environment doesn't support agent skills, add this snippet to your project's `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or system prompt:
 
-  If your environment doesn't support agent skills, add this snippet to your project's `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or system prompt:
+```markdown
+## Gemini API CLI (`gemini-api`)
 
-  ```markdown
-  ## Gemini API CLI (`gemini-api`)
-  
-  You have access to `gemini-api` through the shell. Use it to generate text or media (images, speech, music, video), analyze documents and recordings, or run and manage Gemini managed agents.
-  
-  1. Run `gemini-api --help` or `gemini-api <command> --help` to choose a command and check flags. Avoid printing `--usage` (~49 KB) or `--schema` (~92-102 KB for interaction commands) directly into context; redirect them to a file (`> schema.json`) or filter with `jq` (for example, `gemini-api generate --schema | jq '."$defs".ModelInteraction.properties | keys'`).
-  2. Preview unfamiliar or complex calls offline with `--dry-run -o json` and confirm every nested `--body` field is preserved in the preview.
-  3. For a single JSON result or `--jq` filtering on `generate` or `agent run`, pass `--stream=false -o json` (or `--stream=false --jq '<expr>'` so results stay single-object even when `GEMINI_OUTPUT_FORMAT` is set).
-  4. To chain multi-step workflows, capture the output paths that media and transcription commands print to stdout (if `-o json` or `--agent-mode` is active, use `--jq '.path'` for `image`/`tts`/`music`/`video`, `--jq '.results[].path'` for `transcribe`, and `--jq '.name'` for `files upload`), and the `id` values returned by `generate` or `agent run`.
-  ```
+You have access to `gemini-api` through the shell. Use it to generate text or media (images, speech, music, video), analyze documents and recordings, or run and manage Gemini managed agents.
 
-{% /details %}
+1. Run `gemini-api --help` or `gemini-api <command> --help` to choose a command and check flags. Avoid printing `--usage` (~49 KB) or `--schema` (~92-102 KB for interaction commands) directly into context; redirect them to a file (`> schema.json`) or filter with `jq` (for example, `gemini-api generate --schema | jq '."$defs".ModelInteraction.properties | keys'`).
+2. Preview unfamiliar or complex calls offline with `--dry-run -o json` and confirm every nested `--body` field is preserved in the preview.
+3. For a single JSON result or `--jq` filtering on `generate` or `agent run`, pass `--stream=false -o json` (or `--stream=false --jq '<expr>'` so results stay single-object even when `GEMINI_OUTPUT_FORMAT` is set).
+4. To chain multi-step workflows, capture the output paths that media and transcription commands print to stdout (if `-o json` or `--agent-mode` is active, use `--jq '.path'` for `image`/`tts`/`music`/`video`, `--jq '.results[].path'` for `transcribe`, and `--jq '.name'` for `files upload`), and the `id` values returned by `generate` or `agent run`.
+```
 
 Then prompt your coding agent as usual:
 
@@ -205,7 +188,7 @@ Research agent to compare competing CLI onboarding flows. Wire the assets and
 findings into the page.
 ```
 
-## Commands  {% id="commands" %}
+## Commands {#commands}
 
 Run `gemini-api --help` to list all commands, `gemini-api explore` to browse them interactively, `gemini-api version` (or `-v`) to check your installed version, or `gemini-api completion` to generate shell completions (`bash`, `fish`, `powershell`, `zsh`).
 
@@ -228,11 +211,11 @@ Run `gemini-api --help` to list all commands, `gemini-api explore` to browse the
 | Advanced | `webhooks` | — | Manages webhook endpoints and signing secrets (`create`, `list`, `get`, `update`, `ping`, `rotate-signing-secret`, `delete`). |
 | Advanced | `triggers` | — | Inspects, runs, updates, and deletes existing cron triggers (`list`, `get`, `update`, `run`, `list-executions`, `delete`). Creating new triggers via the CLI is not yet supported. |
 
-## Workflows  {% id="workflows" %}
+## Workflows {#workflows}
 
 Each command defaults to a model suited for its task. Pass `--model` (`-m`) to pick a different model. Run `gemini-api models` for the offline catalog or `gemini-api models list` for live models available to your key.
 
-### Image generation and editing  {% id="image" %}
+### Image generation and editing {#image}
 
 Agents building web or mobile UIs can generate placeholders, icons, and hero images with [Nano Banana](/docs/image-generation) (default: `gemini-nano-banana-2.1`). Pass `--output-mime-type image/jpeg` when saving to `.jpg`, and pass a generated path back in with `-i` (or pass `--previous-interaction-id`) to edit the image:
 
@@ -253,7 +236,7 @@ gemini-api image "Add a winter scarf and soft snowfall outside the window" \
 
 Pass `-i` multiple times to combine reference images, such as a character and a style guide.
 
-### Speech synthesis and custom voices  {% id="tts" %}
+### Speech synthesis and custom voices {#tts}
 
 `gemini-api tts` synthesizes 24 kHz mono WAV audio (`gemini-3.8-flash-tts`) for UI cues, accessibility previews, and narrated walkthroughs. The default voice is `Kore`; choose a prebuilt or custom `voice_<id>` voice with `--voice` (`-v`), steer global delivery with `--style`, or design a new custom voice inline with `--voice-prompt`. For two-speaker dialogue, label each turn in the prompt (optionally with an inline `[style]` direction) and map speakers to voices:
 
@@ -288,7 +271,7 @@ gemini-api voices create \
 gemini-api voices list --language-code '["en-US"]'
 ```
 
-### Music and video  {% id="music-video" %}
+### Music and video {#music-video}
 
 Compose original tracks with [Lyria](/docs/music-generation) (default: `lyria-3.5`), and generate MP4 clips with [Gemini Omni](/docs/video) (default: `gemini-omni-1.2-flash`):
 
@@ -304,7 +287,7 @@ gemini-api video "A drone shot of a mountain landscape at sunrise." \
 
 By default, the `video` command waits for generation to finish and writes the MP4 file to disk. Pass `--async` to return an interaction ID immediately, then run `gemini-api video --resume <id> --out <path>` later. Pass `-i` to animate an existing image, or `--previous-interaction-id` to extend or edit a previous clip.
 
-### Text generation  {% id="generate" %}
+### Text generation {#generate}
 
 `gemini-api generate` streams text to `stdout` using `gemini-4-hydrogen` by default:
 
@@ -314,7 +297,7 @@ gemini-api generate "Write a one-paragraph welcome message for new users of a no
 
 Add `--stdin` to pipe plain text into the prompt (without `--stdin`, piped stdin is parsed as a JSON `--body`). Pass `-i` to attach files, `--system` for a system instruction, or `--previous-interaction-id` to continue an earlier interaction.
 
-### Document analysis and transcription  {% id="analyze" %}
+### Document analysis and transcription {#analyze}
 
 `analyze` (`gemini-4-hydrogen`) answers questions about PDFs, images, audio, video, CSV and text files, Office and OpenDocument files, and public YouTube URLs. `transcribe` (`gemini-3.5-transcribe` for audio; automatically falls back to `gemini-4-hydrogen` for video) writes a formatted transcript (`md`, `text`, `json`, or `srt`) to disk:
 
@@ -337,7 +320,7 @@ gemini-api analyze -i "$FILE_URI" "List action items with owners and timestamps.
 gemini-api transcribe -i "$FILE_URI" --format json --out ./recordings/all-hands.json
 ```
 
-### Run and manage agents  {% id="managed-agents" %}
+### Run and manage agents {#managed-agents}
 
 Your coding agent can delegate multi-step research or sandboxed tasks to [Gemini managed agents](/docs/agents), such as the [Deep Research agent](/docs/deep-research). On `agent run`, pass `--background` to get an interaction ID immediately instead of holding a stream open:
 
@@ -354,7 +337,7 @@ gemini-api agent status "$RESEARCH_ID" -o json
 
 Run `gemini-api agent cancel <id>` to stop a running job. You can also launch the [Antigravity agent](/docs/antigravity-agent) in a remote sandbox with `agent run` (passing `--body '{"environment":"remote"}'`), inspect or transfer sandbox workspace files with `gemini-api environments files` (`list`, `upload`, `download`), or manage [custom agents](/docs/custom-agents) with `agent create`, `list`, `get`, and `delete`. To connect your own sandbox runtime, create an environment with `gemini-api environments create --mode self_hosted` and run `gemini-api environments connect` (see [Self-hosted environments](/docs/agent-environment#self-hosted-environments)).
 
-## Custom request bodies  {% id="custom-bodies" %}
+## Custom request bodies {#custom-bodies}
 
 For options without dedicated flags on `generate`, `image`, `music`, `video`, `agent run`, and resource create or update commands, pass a raw [Interactions API](/docs/interactions-overview) JSON payload with `--body` (inline, as `@file.json`, or `@-` from stdin). Use `--body` to set `response_format` schemas, function-calling tools, `generation_config`, or `"store": false`. Task commands (`tts`, `analyze`, `transcribe`) do not accept `--body` or `--schema`, so use `gemini-api generate` or `gemini-api agent run` when you need full request control (file upload commands `files upload` and `environments files upload` also use dedicated flags instead of `--body`). Run `gemini-api <command> --schema` and redirect to a file or pipe to `jq` to inspect valid fields:
 
@@ -381,12 +364,11 @@ cat logs.txt | gemini-api generate "Extract every error message from these logs.
 
 `--body` merges with command flags. If both set the same key, the command fails with exit code `2` so conflicting inputs fail fast.
 
-{% callout type="warning" %}
-  `--body` validates duplicate and unknown **top-level** keys, but it silently drops unknown **nested** keys (for example, a misspelled field inside `generation_config`) without returning an error. Always verify custom payloads with `--dry-run -o json` and confirm every nested field appears in the request preview.
+> **Warning:**
+> 
+> `--body` validates duplicate and unknown **top-level** keys, but it silently drops unknown **nested** keys (for example, a misspelled field inside `generation_config`) without returning an error. Always verify custom payloads with `--dry-run -o json` and confirm every nested field appears in the request preview.
 
-{% /callout %}
-
-## Exit codes  {% id="exit-codes" %}
+## Exit codes {#exit-codes}
 
 Every command returns a typed exit code so scripts and agents can handle failures without parsing error text. For example, `3` signals an authentication problem and `2` signals invalid command syntax:
 
@@ -399,7 +381,7 @@ Every command returns a typed exit code so scripts and agents can handle failure
 
 Run `gemini-api --help-global` to list global flags shared by every command (authentication, output, network, and diagnostics).
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 - **API version default:** Unlike the latest Google GenAI SDKs (which default to `v1`), `gemini-api` defaults to **`v1beta`** so preview endpoints (such as TTS, transcription, and managed agents) work out of the box. Override it with `--api-version` or `GEMINI_API_VERSION` (see [API versions](/api-reference/api-versions)).
 - **Streaming and `--jq`:** Pass `--stream=false` with `-o json` on `generate` and `agent run` to return a single JSON response object instead of NDJSON SSE events. When combining `--jq` with `-o` or `GEMINI_OUTPUT_FORMAT`, include `--stream=false` as well so the filter runs against the complete response.
@@ -407,7 +389,7 @@ Run `gemini-api --help-global` to list global flags shared by every command (aut
 - **Flag syntax notes:** `-o` is always `--output-format` (`--out` has no short flag). Array-typed flags (such as `files register --uris`, `webhooks create --subscribed-events`, and `voices list` filters) take a single JSON array string (`'["a","b"]'`), not repeated flags.
 - **No bidirectional streaming:** `gemini-api` supports standard HTTP requests, SSE streaming, and async polling, not bidirectional WebSockets or WebRTC. For real-time voice, video, or interactive worlds, use the [Live API](/docs/live-api) or [Genie 4](/docs/genie) with the [Google GenAI SDKs](/docs/libraries).
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - [Coding agent setup](/docs/coding-agents)
 - [Interactions API](/docs/interactions-overview)

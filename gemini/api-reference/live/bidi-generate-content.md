@@ -6,12 +6,11 @@
 
 # Starting a Live session
 
-{% callout type="note" %}
-  **Preview:** The Live API is in preview.
+> **Note:**
+> 
+> **Preview:** The Live API is in preview.
 
-{% /callout %}
-
-{% mark class="http-wss" %}{% icon name="sync_alt" /%}`WSS`{% /mark %} `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent`
+`WSS` `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent`
 
 A WebSocket connection establishes a session between the client and the Gemini
 server. After a client initiates a new connection the session can exchange
@@ -20,12 +19,11 @@ messages with the server to:
 * Send text, audio, or video to the Gemini server.
 * Receive audio, text, or function call requests from the Gemini server.
 
-{% callout type="note" %}
-  The URL is for version `v1beta`.
+> **Note:**
+> 
+> The URL is for version `v1beta`.
 
-{% /callout %}
-
-## Session configuration  {% id="session-configuration" %}
+## Session configuration {#session-configuration}
 
 The initial message sent after establishing the WebSocket connection sets the
 session configuration, which includes the model, generation parameters, system
@@ -61,7 +59,7 @@ vary. You can look up the [Python SDK configuration options here](https://github
 
 For more information on the API field, see [generationConfig](/api-reference/generate-content).
 
-## Send messages  {% id="send-messages" %}
+## Send messages {#send-messages}
 
 To exchange messages over the WebSocket connection, the client must send a JSON
 object over an open WebSocket connection. The JSON object must have
@@ -76,7 +74,7 @@ object over an open WebSocket connection. The JSON object must have
 }
 ```
 
-### Supported client messages  {% id="client-messages" %}
+### Supported client messages {#client-messages}
 
 See the supported client messages in the following table:
 
@@ -87,7 +85,7 @@ See the supported client messages in the following table:
 | [`BidiGenerateContentRealtimeInput`](/api-reference/live#BidiGenerateContentRealtimeInput) | Real time audio, video, or text input |
 | [`BidiGenerateContentToolResponse`](/api-reference/live#BidiGenerateContentToolResponse) | Response to a `ToolCallMessage` received from the server |
 
-## Receive messages  {% id="receive-messages" %}
+## Receive messages {#receive-messages}
 
 To receive messages from Gemini, listen for the WebSocket 'message' event,
 and then parse the result according to the definition of the
@@ -96,7 +94,7 @@ supported server messages.
 See the following:
 
 ```python
-async with client.aio.live.connect(model='...', config=config) as session:
+async with client.aio.live.connect(model='gemini-3.8-live', config=config) as session:
     await session.send_realtime_input(text='Hello world!')
     async for message in session.receive():
         print(message)
@@ -112,7 +110,7 @@ otherwise include **exactly one** of the other fields from the
 message. (The `messageType` union is not expressed in JSON so the field will
 appear at the top-level of the message.)
 
-## Session lifecycle and close codes  {% id="session-lifecycle" %}
+## Session lifecycle and close codes {#session-lifecycle}
 
 * **120-second client inactivity timeout:** Sessions with no post-setup client
   messages (or active model output after client input) for 120 seconds close

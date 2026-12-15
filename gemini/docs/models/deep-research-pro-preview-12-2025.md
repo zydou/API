@@ -6,10 +6,14 @@
 
 # Deep Research Pro preview
 
-{% callout type="warning" %}
-  `deep-research-pro-preview-12-2025` is [deprecated](/docs/deprecations#managed-agents) and will be shut down on October 23, 2026. Migrate to [`deep-research-preview-04-2026`](/docs/models/deep-research-preview-04-2026) or [`deep-research-max-preview-04-2026`](/docs/models/deep-research-max-preview-04-2026).
-
-{% /callout %}
+> **Warning:**
+> 
+> `deep-research-pro-preview-12-2025` is
+> [deprecated](/docs/deprecations#managed-agents) and was shut down on
+> October 23, 2026. Migrate to
+> [`deep-research-preview-04-2026`](/docs/models/deep-research-preview-04-2026)
+> or
+> [`deep-research-max-preview-04-2026`](/docs/models/deep-research-max-preview-04-2026).
 
 A powerful agentic researcher designed for autonomous, multi-step investigations
 that synthesize complex information into comprehensive, cited reports. Powered
@@ -17,68 +21,97 @@ by Gemini 3.1 Pro, this model is optimized for long-running tasks and
 accuracy-critical analysis across hundreds of public web sources and private
 workspace data like Gmail and Drive.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Deep Research](/docs/deep-research) page for full coverage
 of features and capabilities.
 
-## deep-research-pro-preview-12-2025  {% id="deep-research-pro-preview-12-2025" %}
+## deep-research-pro-preview-12-2025 {#deep-research-pro-preview-12-2025}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Agent code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Interactions API**
-    `deep-research-pro-preview-12-2025`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Agent code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Interactions API**
+`deep-research-pro-preview-12-2025`
 
-  * **Input**
-    Text, Image, PDF, Audio, Video
-    **Output**
-    Text (Cited Reports)
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+</td>
+<td>
 
-    {% /section %}
+**Input**
+Text, Image, PDF, Audio, Video
+**Output**
+Text (Cited Reports)
 
-  * **Input context window**
-    1,048,576
-    **Output token limit**
-    65,536
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Token limits[[*]](/docs/tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+<td>
 
-    {% /section %}
+**Input context window**
+1,048,576
+**Output token limit**
+65,536
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Preview: `deep-research-pro-preview-12-2025`
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Versions
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Shut down: `deep-research-pro-preview-12-2025`
 
-  * December 2025
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
+
+Latest update
+
+</td>
+<td>
+
+December 2025
+
+</td>
+</tr>
+</tbody>
+</table>
 

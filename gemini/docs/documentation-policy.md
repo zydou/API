@@ -4,12 +4,12 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Documentation policy  {% id="documentation-policy" %}
+# Documentation policy {#documentation-policy}
 
 The following licenses and disclaimers apply across all AI Studio developer
 documentation.
 
-## Licenses  {% id="licenses" %}
+## Licenses {#licenses}
 
 Except as otherwise noted, the content of this documentation is licensed under
 the
@@ -19,7 +19,7 @@ and code samples are licensed under the
 see the
 [Google Developers Site Policies](https://developers.google.com/site-policies).
 
-## Trademarks  {% id="trademarks" %}
+## Trademarks {#trademarks}
 
 Java is a registered trademark of Oracle and/or its affiliates.
 

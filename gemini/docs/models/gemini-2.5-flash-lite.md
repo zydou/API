@@ -6,428 +6,745 @@
 
 # Gemini 2.5 Flash-Lite
 
-{% callout type="note" %}
-  To ensure reliable performance for everyone, we are limiting access to the 2.5
-  models to users who have actively used them in the past. `gemini-2.5-flash-lite`
-  is not deprecated and will continue to be served until further notice through
-  the API. For any new projects, use our latest models: Gemini 4 Hydrogen or 3.5
-  Flash-Lite. This helps us maintain sufficient capacity for both ongoing legacy
-  workflows and new applications.
-
-{% /callout %}
+> **Note:**
+> 
+> To ensure reliable performance for everyone, we are limiting access to the 2.5
+> models to users who have actively used them in the past. `gemini-2.5-flash-lite`
+> is not deprecated and will continue to be served until further notice through
+> the API. For any new projects, use our latest models: Gemini 4 Hydrogen or 3.5
+> Flash-Lite. This helps us maintain sufficient capacity for both ongoing legacy
+> workflows and new applications.
 
 Our most cost-efficient multimodal model, offering the fastest performance for
 high-frequency, lightweight tasks. Gemini 2.5 Flash-Lite is best for high-volume
 classification, simple data extraction, and extremely low-latency applications
 where budget and speed are the primary constraints.
 
-{% button href="https://aistudio.google.com?model=gemini-2.5-flash-lite" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-2.5-flash-lite)
 
-## gemini-2.5-flash-lite  {% id="gemini-25-flash-lite" %}
+## gemini-2.5-flash-lite {#gemini-25-flash-lite}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-2.5-flash-lite`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-2.5-flash-lite`
 
-  *     **Inputs** Text, image, video, audio, PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, image, video, audio, PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 1,048,576
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 65,536
+</td>
+<td>
 
+**Input token limit**
+1,048,576
 
-  ---
+**Output token limit**
+65,536
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+supported
 
-  {% badge type="supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+supported
 
-  {% badge type="supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+supported
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   Stable: `gemini-2.5-flash-lite`
+*   Shut down: [gemini-2.5-flash-lite-preview-09-2025](/docs/models/gemini-2.5-flash-lite-preview-09-2025)
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+July 2025
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Knowledge cutoff
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+January 2025
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+See [Pricing](/docs/models/gemini-2.5-flash-lite#pricing) below.
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Feature
 
-    *   Stable: `gemini-2.5-flash-lite`
-    *   Shut down: [gemini-2.5-flash-lite-preview-09-2025](/docs/models/gemini-2.5-flash-lite-preview-09-2025)
+</th>
+<th>
 
+Free Tier
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Paid Tier, per 1M tokens in USD
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * July 2025
+Input price (text, image, video)
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
+Free of charge
 
-    {% /section %}
+</th>
+<th>
 
-  * January 2025
+$0.10 (text / image / video)    
+$0.30 (audio)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Output price (including thinking tokens)
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-2.5-flash-lite#pricing) below.
-{% /table %}
+Free of charge
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$0.40
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price (text, image, video)
-  * Free of charge
-  * $0.10 (text / image / video)    
-  $0.30 (audio)
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $0.40
+Not available
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.01 (text / image / video)    
-  $0.03 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+$0.01 (text / image / video)    
+$0.03 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash RPD)
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+Grounding with Google Search
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
+Free of charge, up to 500 RPD (limit shared with Flash RPD)
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Grounding with Google Maps
 
-  ---
+</td>
+<td>
 
-  * Input price (text, image, video)
-  * Not available
-  * $0.05 (text / image / video)    
-  $0.15 (audio)
+500 RPD
 
-  ---
+</td>
+<td>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $0.20
+1,500 RPD (free), then $25 / 1,000 grounded prompts
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.01 (text / image / video)    
-  $0.03 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Maps
-  * Not available
-  * Not available
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Batch
 
-  {% /tab %}
+<table>
+<thead>
+<tr>
+<th>
 
-  {% tab title="Flex" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Feature
 
-  ---
+</th>
+<th>
 
-  * Input price (text, image, video)
-  * Not available
-  * $0.05 (text / image / video)    
-  $0.15 (audio)
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $0.20
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Context caching price
-  * Not available
-  * $0.01 (text / image / video)    
-  $0.03 (audio)    
-  $1.00 / 1,000,000 tokens per hour (storage price)
+Input price (text, image, video)
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Search
-  * Not available
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+Not available
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Maps
-  * Not available
-  * Not available
+$0.05 (text / image / video)    
+$0.15 (audio)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Output price (including thinking tokens)
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Priority" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Not available
 
-  ---
+</td>
+<td>
 
-  * Input price (text, image, video)
-  * Free of charge
-  * $0.18 (text / image / video)    
-  $0.54 (audio)
+$0.20
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $0.72
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * $0.018 (text / image / video)    
-  $0.054 (audio)    
-  $1.80 / 1,000,000 tokens per hour (storage price)
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search
-  * Free of charge, up to 500 RPD (limit shared with Flash RPD)
-  * 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
-  prompts
+$0.01 (text / image / video)    
+$0.03 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Grounding with Google Maps
-  * 500 RPD
-  * 1,500 RPD (free), then $25 / 1,000 grounded prompts
+Grounding with Google Search
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Not available
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Not available
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Flex
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price (text, image, video)
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.05 (text / image / video)    
+$0.15 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.20
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.01 (text / image / video)    
+$0.03 (audio)    
+$1.00 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+Not available
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Priority
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price (text, image, video)
+
+</th>
+<th>
+
+Free of charge
+
+</th>
+<th>
+
+$0.18 (text / image / video)    
+$0.54 (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$0.72
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.018 (text / image / video)    
+$0.054 (audio)    
+$1.80 / 1,000,000 tokens per hour (storage price)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Free of charge, up to 500 RPD (limit shared with Flash RPD)
+
+</td>
+<td>
+
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Maps
+
+</td>
+<td>
+
+500 RPD
+
+</td>
+<td>
+
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
 

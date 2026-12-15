@@ -6,185 +6,117 @@
 
 # Getting a document
 
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
+`GET` `https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
 
 Gets information about a specific [`Document`](/api-reference/file-search/documents#Resource:Document).
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **document**: {% mark %}required{% /mark %} `string`
+**document**: required `string`
 
-  The document ID. Forms the resource name `fileSearchStores/{fileSearchStore}/documents/{document}`.
+The document ID. Forms the resource name `fileSearchStores/{fileSearchStore}/documents/{document}`.
 
-  {% hr /%}
+**fileSearchStore**: required `string`
 
-  **fileSearchStore**: {% mark %}required{% /mark %} `string`
+The file search store ID. Forms the resource name `fileSearchStores/{fileSearchStore}`.
 
-  The file search store ID. Forms the resource name `fileSearchStores/{fileSearchStore}`.
+**Example request** {.example-heading}
 
-  {% /section %}
+REST
 
-  {% /left-column %}
+```sh
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/fileSearchStores/$FILE_SEARCH_STORE_ID/documents/$DOCUMENT_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+## Response {#response .hide-from-toc}
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/fileSearchStores/$FILE_SEARCH_STORE_ID/documents/$DOCUMENT_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+**name**: `string`
 
-  {% /tab %}
+Immutable. Identifier. The [`Document`](/api-reference/file-search/documents#Resource:Document) resource name. The ID (name excluding the "fileSearchStores/*/documents/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be derived from `display_name` along with a 12 character random suffix. Example: `fileSearchStores/{file_search_store_id}/documents/my-awesome-doc-123a456b789c`
 
-  {% /tabs %}
+**displayName**: `string`
 
-  {% /right-column %}
+Optional. The human-readable display name for the [`Document`](/api-reference/file-search/documents#Resource:Document). The display name must be no more than 512 characters in length, including spaces. Example: "Semantic Retriever Documentation"
 
-{% /two-column-layout %}
+**customMetadata**: `CustomMetadata array`
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+Optional. User provided custom metadata stored as key-value pairs used for querying. A [`Document`](/api-reference/file-search/documents#Resource:Document) can have a maximum of 20 `CustomMetadata`.
 
-  {% section class="api-ref-property-list" %}
-  **name**: `string`
+**key**: required `string`
 
-  Immutable. Identifier. The [`Document`](/api-reference/file-search/documents#Resource:Document) resource name. The ID (name excluding the "fileSearchStores/*/documents/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be derived from `display_name` along with a 12 character random suffix. Example: `fileSearchStores/{file_search_store_id}/documents/my-awesome-doc-123a456b789c`
+The key of the metadata to store.
 
-  {% hr /%}
+**value**: `Union type`
 
-  **displayName**: `string`
+Union field `value` can be only one of the following:
 
-  Optional. The human-readable display name for the [`Document`](/api-reference/file-search/documents#Resource:Document). The display name must be no more than 512 characters in length, including spaces. Example: "Semantic Retriever Documentation"
+**stringValue**: `string`
 
-  {% hr /%}
+The string value of the metadata to store.
 
-  {% details %}
-  {% summary %}
-  **customMetadata**: `CustomMetadata array`
+**stringListValue**: `StringList`
 
-  Optional. User provided custom metadata stored as key-value pairs used for querying. A [`Document`](/api-reference/file-search/documents#Resource:Document) can have a maximum of 20 `CustomMetadata`.
+The StringList value of the metadata to store.
 
-  {% /summary %}
+**values**: `string array`
 
-  **key**: {% mark %}required{% /mark %} `string`
+The string values of the metadata to store.
 
-  The key of the metadata to store.
+**numericValue**: `number`
 
-  {% details %}
-  {% summary %}
-  **value**: `Union type`
+The numeric value of the metadata to store.
 
-  {% /summary %}
+**updateTime**: `string`
 
-  Union field `value` can be only one of the following:
+Output only. The Timestamp of when the [`Document`](/api-reference/file-search/documents#Resource:Document) was last updated.
 
-  **stringValue**: `string`
+**createTime**: `string`
 
-  The string value of the metadata to store.
+Output only. The Timestamp of when the [`Document`](/api-reference/file-search/documents#Resource:Document) was created.
 
-  {% details %}
-  {% summary %}
-  **stringListValue**: `StringList`
+**state**: `string enum`
 
-  The StringList value of the metadata to store.
+Output only. Current state of the [`Document`](/api-reference/file-search/documents#Resource:Document).
 
-  {% /summary %}
+Possible values:
 
-  **values**: `string array`
+- `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
+- `STATE_PENDING`: Some `Chunks` of the [`Document`](/api-reference/file-search/documents#Resource:Document) are being processed (embedding and vector storage).
+- `STATE_ACTIVE`: All `Chunks` of the [`Document`](/api-reference/file-search/documents#Resource:Document) is processed and available for querying.
+- `STATE_FAILED`: Some `Chunks` of the [`Document`](/api-reference/file-search/documents#Resource:Document) failed processing.
 
-  The string values of the metadata to store.
+**sizeBytes**: `string`
 
-  {% /details %}
+Output only. The size of raw bytes ingested into the Document.
 
-  **numericValue**: `number`
+**mimeType**: `string`
 
-  The numeric value of the metadata to store.
+Output only. The mime type of the Document.
 
-  {% /details %}
+**Example response** {.example-heading}
 
-  {% /details %}
-
-  {% hr /%}
-
-  **updateTime**: `string`
-
-  Output only. The Timestamp of when the [`Document`](/api-reference/file-search/documents#Resource:Document) was last updated.
-
-  {% hr /%}
-
-  **createTime**: `string`
-
-  Output only. The Timestamp of when the [`Document`](/api-reference/file-search/documents#Resource:Document) was created.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
-
-  Output only. Current state of the [`Document`](/api-reference/file-search/documents#Resource:Document).
-
-  {% /summary %}
-
-  Possible values:
-
-  - `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
-  - `STATE_PENDING`: Some `Chunks` of the [`Document`](/api-reference/file-search/documents#Resource:Document) are being processed (embedding and vector storage).
-  - `STATE_ACTIVE`: All `Chunks` of the [`Document`](/api-reference/file-search/documents#Resource:Document) is processed and available for querying.
-  - `STATE_FAILED`: Some `Chunks` of the [`Document`](/api-reference/file-search/documents#Resource:Document) failed processing.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **sizeBytes**: `string`
-
-  Output only. The size of raw bytes ingested into the Document.
-
-  {% hr /%}
-
-  **mimeType**: `string`
-
-  Output only. The mime type of the Document.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "name": "string",
-    "displayName": "string",
-    "customMetadata": [
-      {
-        "key": "string",
-        "stringValue": "string",
-        "stringListValue": {
-          "values": [
-            "string"
-          ]
-        },
-        "numericValue": 0.0
-      }
-    ],
-    "updateTime": "string",
-    "createTime": "string",
-    "state": "STATE_UNSPECIFIED",
-    "sizeBytes": "string",
-    "mimeType": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "name": "string",
+  "displayName": "string",
+  "customMetadata": [
+    {
+      "key": "string",
+      "stringValue": "string",
+      "stringListValue": {
+        "values": [
+          "string"
+        ]
+      },
+      "numericValue": 0.0
+    }
+  ],
+  "updateTime": "string",
+  "createTime": "string",
+  "state": "STATE_UNSPECIFIED",
+  "sizeBytes": "string",
+  "mimeType": "string"
+}
+```
 

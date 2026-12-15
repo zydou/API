@@ -12,7 +12,7 @@ billing for the Gemini API. If you're a Workspace user and you want to get
 started with AI Studio, check out the
 [AI Studio quickstart](/docs/ai-studio-quickstart).
 
-## Troubleshooting  {% id="troubleshooting" %}
+## Troubleshooting {#troubleshooting}
 
 If access to AI Studio is disabled for your Google Workspace account, you might
 see an error like the following:
@@ -25,12 +25,11 @@ administrator. If you can open AI Studio but project creation or API key
 creation fails, see
 [Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting).
 
-## Enable AI Studio for Workspace users  {% id="enable-ai-studio" %}
+## Enable AI Studio for Workspace users {#enable-ai-studio}
 
-{% callout type="success" %}
-  **Important:** This section is intended for Google Workspace administrators.
-
-{% /callout %}
+> **Success:**
+> 
+> **Important:** This section is intended for Google Workspace administrators.
 
 As a Google Workspace administrator, you can control who uses AI Studio:
 
@@ -46,15 +45,14 @@ As a Google Workspace administrator, you can control who uses AI Studio:
   age](https://support.google.com/a/answer/10651918).
 
 
-{% callout type="note" %}
-  If you turn off AI Studio, users can't manage billing for the Gemini API.
-
-{% /callout %}
+> **Note:**
+> 
+> If you turn off AI Studio, users can't manage billing for the Gemini API.
 
 To enable or disable AI Studio for users in your organization, see
 [Turn Google AI Studio on or off for users](https://support.google.com/a/answer/15004095).
 
-## Turn on AI Studio only for users who manage Gemini API billing  {% id="billing-group" %}
+## Turn on AI Studio only for users who manage Gemini API billing {#billing-group}
 
 If you don't want to turn on AI Studio for everyone, you can turn it on for
 just the group of users who manage billing for the Gemini API.
@@ -73,7 +71,7 @@ just the group of users who manage billing for the Gemini API.
 
 ![](https://www.gstatic.com/cloud-cms/0b387a2e93b19fe4e6bd41475b82d8de.png)
 
-## Admin and Workspace troubleshooting  {% id="admin-troubleshooting" %}
+## Admin and Workspace troubleshooting {#admin-troubleshooting}
 
 Users with Google Workspace or Google Workspace for Education accounts can hit
 blocks even after an administrator turns on Google AI Studio. Most blocks come
@@ -82,7 +80,7 @@ from Google Cloud service settings, IAM roles, or organization policies.
 Use this checklist to verify that your organization allows users to open AI
 Studio, create Google Cloud projects, and generate Gemini API keys.
 
-### Administrator enablement checklist  {% id="admin-checklist" %}
+### Administrator enablement checklist {#admin-checklist}
 
 1.  **Turn on Google AI Studio:** In the Admin console, go to **Apps >
     Additional Google services > AI Studio** and set **Service status** to
@@ -126,57 +124,152 @@ Studio, create Google Cloud projects, and generate Gemini API keys.
         generating new API keys in AI Studio.
 
 
-### Common project creation errors  {% id="project-creation-errors" %}
+### Common project creation errors {#project-creation-errors}
 
-{% table %}
-  * Symptom or error
-  * Likely cause
-  * Resolution
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Symptom or error
 
-  * Access denied when opening AI Studio, or redirected to age verification
-  * **AI Studio** is turned off in the Admin console, or a Google Workspace for Education account is not designated as 18 or older.
-  * Turn on **AI Studio** under **Additional Google services**, and confirm the 18+ age label for Workspace for Education users.
+</th>
+<th>
 
-  ---
+Likely cause
 
-  * Project creation disabled (`FAILED_PRECONDITION`)
-  * **Google Cloud Platform** is turned off in the Admin console, **Allow users to create projects** is disabled under **Cloud Resource Manager API settings**, or the Google Cloud Terms of Service have not been accepted.
-  * Turn on **Google Cloud Platform** under **Additional Google services**, enable **Allow users to create projects** under **Cloud Resource Manager API settings > Project Creation Settings**, or sign in to the [Google Cloud console](https://console.cloud.google.com/) to accept the Terms of Service.
+</th>
+<th>
 
-  ---
+Resolution
 
-  * Permission denied when creating a project (`PERMISSION_DENIED`)
-  * The user lacks `resourcemanager.projects.create` on the organization, or an organization policy blocks project creation.
-  * Grant `roles/resourcemanager.projectCreator` on the organization, or create a project in the Google Cloud console and [import it into AI Studio](/docs/api-key#import-projects).
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Access denied when opening AI Studio, or redirected to age verification
 
-  * Google Cloud project quota reached (`RESOURCE_EXHAUSTED`)
-  * The user or organization reached its Google Cloud project quota.
-  * Delete unused projects in the Google Cloud console, [import an existing project](/docs/api-key#import-projects), or [request a project quota increase](https://cloud.google.com/resource-manager/docs/creating-managing-projects#managing_project_quotas).
+</th>
+<th>
 
-  ---
+**AI Studio** is turned off in the Admin console, or a Google Workspace for Education account is not designated as 18 or older.
 
-  * AI Studio project limit reached (`PERMISSION_DENIED`, or project creation disabled in the UI)
-  * The user reached the AI Studio limit of 10 created projects or 50 imported projects.
-  * Remove unused projects from AI Studio, or (if under 50 imported projects) [import an existing project](/docs/api-key#import-projects).
+</th>
+<th>
 
-  ---
+Turn on **AI Studio** under **Additional Google services**, and confirm the 18+ age label for Workspace for Education users.
 
-  * Project created, but Generative Language API is disabled
-  * The user lacks `serviceusage.services.enable`, or `constraints/gcp.restrictServiceUsage` blocks `generativelanguage.googleapis.com`.
-  * Allow `generativelanguage.googleapis.com` in organization policy and enable the [Generative Language API](https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com) in the Google Cloud console.
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Project creation disabled (`FAILED_PRECONDITION`)
 
-  * Cannot create an API key in an imported project
-  * The user lacks project-level key creation IAM permissions, or `constraints/iam.disableServiceAccountCreation` blocks creating the bound service account.
-  * Grant the IAM permissions listed in [Troubleshooting key creation permissions](/docs/api-key#key-permission) and allow service account creation on the project.
-{% /table %}
+</td>
+<td>
 
-## What's next  {% id="whats-next" %}
+**Google Cloud Platform** is turned off in the Admin console, **Allow users to create projects** is disabled under **Cloud Resource Manager API settings**, or the Google Cloud Terms of Service have not been accepted.
+
+</td>
+<td>
+
+Turn on **Google Cloud Platform** under **Additional Google services**, enable **Allow users to create projects** under **Cloud Resource Manager API settings > Project Creation Settings**, or sign in to the [Google Cloud console](https://console.cloud.google.com/) to accept the Terms of Service.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Permission denied when creating a project (`PERMISSION_DENIED`)
+
+</td>
+<td>
+
+The user lacks `resourcemanager.projects.create` on the organization, or an organization policy blocks project creation.
+
+</td>
+<td>
+
+Grant `roles/resourcemanager.projectCreator` on the organization, or create a project in the Google Cloud console and [import it into AI Studio](/docs/api-key#import-projects).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Google Cloud project quota reached (`RESOURCE_EXHAUSTED`)
+
+</td>
+<td>
+
+The user or organization reached its Google Cloud project quota.
+
+</td>
+<td>
+
+Delete unused projects in the Google Cloud console, [import an existing project](/docs/api-key#import-projects), or [request a project quota increase](https://cloud.google.com/resource-manager/docs/creating-managing-projects#managing_project_quotas).
+
+</td>
+</tr>
+<tr>
+<td>
+
+AI Studio project limit reached (`PERMISSION_DENIED`, or project creation disabled in the UI)
+
+</td>
+<td>
+
+The user reached the AI Studio limit of 10 created projects or 50 imported projects.
+
+</td>
+<td>
+
+Remove unused projects from AI Studio, or (if under 50 imported projects) [import an existing project](/docs/api-key#import-projects).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Project created, but Generative Language API is disabled
+
+</td>
+<td>
+
+The user lacks `serviceusage.services.enable`, or `constraints/gcp.restrictServiceUsage` blocks `generativelanguage.googleapis.com`.
+
+</td>
+<td>
+
+Allow `generativelanguage.googleapis.com` in organization policy and enable the [Generative Language API](https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com) in the Google Cloud console.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Cannot create an API key in an imported project
+
+</td>
+<td>
+
+The user lacks project-level key creation IAM permissions, or `constraints/iam.disableServiceAccountCreation` blocks creating the bound service account.
+
+</td>
+<td>
+
+Grant the IAM permissions listed in [Troubleshooting key creation permissions](/docs/api-key#key-permission) and allow service account creation on the project.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## What's next {#whats-next}
 
 * [Google Cloud IAM permissions for AI Studio](/docs/troubleshoot-ai-studio#iam-permissions): Review required IAM permissions for every AI Studio feature.
 * [Using Gemini API keys](/docs/api-key#project-permission): Troubleshoot project creation and API key permissions.

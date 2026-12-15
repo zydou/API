@@ -6,236 +6,160 @@
 
 # Updating a webhook
 
-{% callout type="note" %}
-  You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/update-webhook?api-version=v1) is also available.
+> **Note:**
+> 
+> You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/update-webhook?api-version=v1) is also available.
 
-{% /callout %}
-
-{% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/webhooks/{id}`
+`PATCH` `https://generativelanguage.googleapis.com/v1beta/webhooks/{id}`
 
 Updates an existing Webhook.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  The ID of the webhook to update.
+The ID of the webhook to update.
 
-  {% /section %}
+## Request Body {#request-body .hide-from-toc}
 
-## Request Body  {% class="hide-from-toc" id="request-body" %}
+**webhook**: required `WebhookUpdate`
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **webhook**: {% mark %}required{% /mark %} `WebhookUpdate`
+The webhook to update.
 
-  The webhook to update.
+**name**: `string`
 
-  {% /summary %}
+Optional. The user-provided name of the webhook.
 
-  **name**: `string`
+**uri**: `string`
 
-  Optional. The user-provided name of the webhook.
+Optional. The URI to which webhook events will be sent.
 
-  **uri**: `string`
+**subscribed_events**: `string array`
 
-  Optional. The URI to which webhook events will be sent.
+Optional. The events that the webhook is subscribed to. Available events:
 
-  **subscribed_events**: `string array`
+- batch.succeeded
+- batch.expired
+- batch.failed
+- interaction.requires_action
+- interaction.completed
+- interaction.failed
+- video.generated
 
-  Optional. The events that the webhook is subscribed to. Available events:
+**state**: `string enum`
 
-  - batch.succeeded
-  - batch.expired
-  - batch.failed
-  - interaction.requires_action
-  - interaction.completed
-  - interaction.failed
-  - video.generated
+Optional. The state of the webhook.
 
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
+Possible values:
 
-  Optional. The state of the webhook.
+- `enabled`: The webhook is enabled.
+- `disabled`: The webhook is disabled by the user.
+- `disabled_due_to_failed_deliveries`: The webhook is disabled due to failed deliveries.
 
-  {% /summary %}
+**id**: required `string`
 
-  Possible values:
+The ID of the webhook to update.
 
-  - `enabled`: The webhook is enabled.
-  - `disabled`: The webhook is disabled by the user.
-  - `disabled_due_to_failed_deliveries`: The webhook is disabled due to failed deliveries.
+**update_mask**: `string`
 
-  {% /details %}
+Optional. The list of fields to update.
 
-  {% /details %}
+**Example request** {.example-heading}
 
-  {% hr /%}
+REST
 
-  **id**: {% mark %}required{% /mark %} `string`
+```sh
+curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/webhooks/$WEBHOOK_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "webhook": {
+    "name": "string"
+  },
+  "id": "string"
+}'
+```
 
-  The ID of the webhook to update.
+## Response {#response .hide-from-toc}
 
-  {% hr /%}
+**uri**: required `string`
 
-  **update_mask**: `string`
+The URI to which webhook events will be sent.
 
-  Optional. The list of fields to update.
+**subscribed_events**: required `string array`
 
-  {% /section %}
+The events that the webhook is subscribed to. Available events:
 
-  {% /left-column %}
+- batch.succeeded
+- batch.expired
+- batch.failed
+- interaction.requires_action
+- interaction.completed
+- interaction.failed
+- video.generated
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+**name**: `string`
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/webhooks/$WEBHOOK_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-    "webhook": {
-      "name": "string"
-    },
-    "id": "string"
-  }'
-  ```
+Optional. The user-provided name of the webhook.
 
-  {% /tab %}
+**create_time**: `string`
 
-  {% /tabs %}
+Output only. The timestamp when the webhook was created.
 
-  {% /right-column %}
+**update_time**: `string`
 
-{% /two-column-layout %}
+Output only. The timestamp when the webhook was last updated.
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+**signing_secrets**: `SigningSecret array`
 
-  {% section class="api-ref-property-list" %}
-  **uri**: {% mark %}required{% /mark %} `string`
+Output only. The signing secrets associated with this webhook.
 
-  The URI to which webhook events will be sent.
+**truncated_secret**: `string`
 
-  {% hr /%}
+Output only. The truncated version of the signing secret.
 
-  **subscribed_events**: {% mark %}required{% /mark %} `string array`
+**expire_time**: `string`
 
-  The events that the webhook is subscribed to. Available events:
+Output only. The expiration date of the signing secret.
 
-  - batch.succeeded
-  - batch.expired
-  - batch.failed
-  - interaction.requires_action
-  - interaction.completed
-  - interaction.failed
-  - video.generated
+**state**: `string enum`
 
-  {% hr /%}
+Output only. The state of the webhook.
 
-  **name**: `string`
+Possible values:
 
-  Optional. The user-provided name of the webhook.
+- `enabled`: The webhook is enabled.
+- `disabled`: The webhook is disabled by the user.
+- `disabled_due_to_failed_deliveries`: The webhook is disabled due to failed deliveries.
 
-  {% hr /%}
+**new_signing_secret**: `string`
 
-  **create_time**: `string`
+Output only. The new signing secret for the webhook. Only populated on create.
 
-  Output only. The timestamp when the webhook was created.
+**id**: `string`
 
-  {% hr /%}
+Output only. The ID of the webhook.
 
-  **update_time**: `string`
+**Example response** {.example-heading}
 
-  Output only. The timestamp when the webhook was last updated.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **signing_secrets**: `SigningSecret array`
-
-  Output only. The signing secrets associated with this webhook.
-
-  {% /summary %}
-
-  **truncated_secret**: `string`
-
-  Output only. The truncated version of the signing secret.
-
-  **expire_time**: `string`
-
-  Output only. The expiration date of the signing secret.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
-
-  Output only. The state of the webhook.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `enabled`: The webhook is enabled.
-  - `disabled`: The webhook is disabled by the user.
-  - `disabled_due_to_failed_deliveries`: The webhook is disabled due to failed deliveries.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **new_signing_secret**: `string`
-
-  Output only. The new signing secret for the webhook. Only populated on create.
-
-  {% hr /%}
-
-  **id**: `string`
-
-  Output only. The ID of the webhook.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "uri": "string",
-    "subscribed_events": [
-      "string"
-    ],
-    "name": "string",
-    "create_time": "string",
-    "update_time": "string",
-    "signing_secrets": [
-      {
-        "truncated_secret": "string",
-        "expire_time": "string"
-      }
-    ],
-    "state": "enabled",
-    "new_signing_secret": "string",
-    "id": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "uri": "string",
+  "subscribed_events": [
+    "string"
+  ],
+  "name": "string",
+  "create_time": "string",
+  "update_time": "string",
+  "signing_secrets": [
+    {
+      "truncated_secret": "string",
+      "expire_time": "string"
+    }
+  ],
+  "state": "enabled",
+  "new_signing_secret": "string",
+  "id": "string"
+}
+```
 

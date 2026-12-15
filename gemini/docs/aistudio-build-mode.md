@@ -13,7 +13,7 @@ API](/docs/live-api). Google AI Studio supports building **web apps**
 with full-stack runtimes and **native Android apps** with Kotlin and Jetpack
 Compose — all through natural language prompting.
 
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 Start vibe coding in Google AI Studio's [Build mode](https://aistudio.google.com/apps). You can
 start building in a few ways:
@@ -38,7 +38,7 @@ start building in a few ways:
 Once you run the prompt, you'll see the necessary code and files get generated,
 with a live preview of your app appearing on the right-hand side.
 
-## What is created?  {% id="what-is-created" %}
+## What is created? {#what-is-created}
 
 When you run your prompt, AI Studio creates a complete application. You can
 choose to build a **web app** or a **native Android app** using the platform
@@ -61,7 +61,7 @@ right-hand preview pane. The **Antigravity Agent** intelligently manages
 multiple files across your stack, ensuring that changes are propagated
 correctly.
 
-### The Antigravity Agent  {% id="antigravity-agent" %}
+### The Antigravity Agent {#antigravity-agent}
 
 The **Antigravity Agent** is the main AI functionality within [Google
 Antigravity](https://antigravity.google) and now the core components of the
@@ -76,7 +76,7 @@ Key capabilities include:
 - **Multi-file management**: Handles dependencies across multiple files.
 - **Verified execution**: Verifies code updates to reduce hallucinations.
 
-## Full-stack capabilities  {% id="full-stack" %}
+## Full-stack capabilities {#full-stack}
 
 Google AI Studio unlocks the power of the modern web ecosystem, allowing you to
 build more than just client-side prototypes.
@@ -108,7 +108,7 @@ build more than just client-side prototypes.
 
 [Learn more about developing full-stack apps](/docs/aistudio-fullstack)
 
-### Android apps  {% id="android" %}
+### Android apps {#android}
 
 You can also build native Android apps using Kotlin and Jetpack Compose.
 Preview your app in a browser-based Android emulator, install it on a physical
@@ -123,12 +123,12 @@ keys), as well as **Cloud Firestore** and **Firebase Authentication**.
 
 [Learn more about building Android apps](/docs/aistudio-android)
 
-## Continue building  {% id="continue-building" %}
+## Continue building {#continue-building}
 
 Once Google AI Studio generates the initial code for your application, you
 can continue refining it:
 
-### Build in Google AI Studio  {% id="build-google" %}
+### Build in Google AI Studio {#build-google}
 
 - **Iterate with Gemini**: Use the chat panel in **Build mode** to ask Gemini
   to make modifications, add new features, or change the styling.
@@ -137,7 +137,7 @@ can continue refining it:
   make live edits.
 
 
-### Develop externally  {% id="develop-externally" %}
+### Develop externally {#develop-externally}
 
 For more advanced workflows, you can sync or export the code to work in your
 preferred environment:
@@ -152,7 +152,7 @@ preferred environment:
   file** and import it into your code editor.
 
 
-## Key features  {% id="key-features" %}
+## Key features {#key-features}
 
 Google AI Studio includes several features to make the building process
 intuitive and visual:
@@ -172,7 +172,7 @@ intuitive and visual:
   and remix them to make them your own.
 
 
-## Publish or archive your app  {% id="deploy-or" %}
+## Publish or archive your app {#deploy-or}
 
 Once your app is ready, you can publish or export it:
 
@@ -189,11 +189,11 @@ Once your app is ready, you can publish or export it:
   manage source code or collaborate with teammates.
 
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 This section lists current limitations of build mode in Google AI Studio.
 
-### API Key management  {% id="api-key-management" %}
+### API Key management {#api-key-management}
 
 When you create a new web app that uses the Gemini API, AI Studio automatically
 configures your Gemini API key as a secret in the app's server-side environment.
@@ -210,13 +210,13 @@ You can view and manage this key in the **Secrets** panel.
   server-side approach the next time you modify the app's Gemini features.
 
 
-#### Android apps  {% id="android-api-key-management" %}
+#### Android apps {#android-api-key-management}
 
 When building Android apps, AI Studio uses
 [Firebase AI Logic and Firebase App Check](/docs/aistudio-android#firebase-integration)
 instead of a raw API key, so credentials are never embedded in your APK.
 
-### Deployment outside Google AI Studio  {% id="deployment-outside-google-ai-studio" %}
+### Deployment outside Google AI Studio {#deployment-outside-google-ai-studio}
 
 - **Cloud Run**: When you deploy to Cloud Run from AI Studio, your API key is
   included securely in the server-side environment. The deployed app will use
@@ -228,7 +228,7 @@ instead of a raw API key, so credentials are never embedded in your APK.
   server-side code, the key is not exposed to end users.
 
 
-### Error when sharing apps  {% id="error-when-sharing-apps" %}
+### Error when sharing apps {#error-when-sharing-apps}
 
 If you share your app and your end user runs into a **403 Access Restricted**
 error when using the shared URL, it may be due to one of the following:
@@ -238,9 +238,9 @@ error when using the shared URL, it may be due to one of the following:
   agent to "fix any build issues with the current code" and then reshare the
   URL.
 
-## FAQ  {% id="faq" %}
+## FAQ {#faq}
 
-### What is Build in AI Studio?  {% id="what-is-build" %}
+### What is Build in AI Studio? {#what-is-build}
 
 AI Studio Build is a platform designed to take you from a simple prompt to a
 production-ready, AI-powered application using Gemini. Describe what you
@@ -248,7 +248,7 @@ want to build with a prompt, and Gemini will generate an app for you. You
 can also explore our gallery to see what's possible with the Gemini API,
 and remix apps to make them your own.
 
-### How does Build handle my Gemini API key?  {% id="how-api-key" %}
+### How does Build handle my Gemini API key? {#how-api-key}
 
 When you create a web app that uses the Gemini API, AI Studio automatically sets
 up your Gemini API key as a server-side secret. Your app's Gemini API calls are
@@ -258,7 +258,7 @@ Android apps, AI Studio uses
 [Firebase AI Logic and Firebase App Check](/docs/aistudio-android#firebase-integration)
 to make secure client-side calls without embedding an API key in the app binary.
 
-### Is my API key exposed when sharing apps?  {% id="api-key-exposed" %}
+### Is my API key exposed when sharing apps? {#api-key-exposed}
 
 No. Your API key is stored as a server-side secret and is never included in
 client-side code. When you share your app, other users can use it, but they
@@ -268,14 +268,14 @@ When sharing your apps with others, API calls count toward your usage limits.
 If you use paid models, costs may apply. AI Studio will give you a heads-up
 during setup and before you share if your app could incur costs.
 
-### Who can see my apps?  {% id="who-can-see" %}
+### Who can see my apps? {#who-can-see}
 
 By default your app is private. You can share your app with other users to
 let them use it. Users you share your app with can see its code and fork it
 for their own purposes. If you share your app with edit permission, the
 other users can edit the code of your app.
 
-### Can I run apps outside of AI Studio?  {% id="run-outside" %}
+### Can I run apps outside of AI Studio? {#run-outside}
 
 Yes. You can deploy your app to
 [Cloud Run](https://cloud.google.com/run) from AI Studio, which
@@ -287,14 +287,14 @@ server-side code, your key stays secure.
 
 To learn more about publishing options, see [Publish your app in Google AI Studio](/docs/aistudio-deploying).
 
-### Can I develop apps locally with my own tools and then share them here?  {% id="locally-develop" %}
+### Can I develop apps locally with my own tools and then share them here? {#locally-develop}
 
 Yes. You can connect your AI Studio app to a GitHub repository to develop
 locally using your preferred code editor or CLI tools, push your changes to
 GitHub, and then pull those updates directly back into AI Studio using the
 **GitHub** tab in Settings.
 
-### How can I use a database or other storage with my apps?  {% id="database-storage" %}
+### How can I use a database or other storage with my apps? {#database-storage}
 
 AI Studio apps are standard apps running in a Cloud Run container. You can
 use any storage solution that you can connect to over a network, so long
@@ -303,7 +303,7 @@ as there is not a firewall preventing access from a dynamic IP range.
 We are working on adding direct support for storage in the future, which
 you will be able to configure directly within AI Studio.
 
-### How can I access the microphone, webcam, and other Navigator APIs?  {% id="navigator-apis" %}
+### How can I access the microphone, webcam, and other Navigator APIs? {#navigator-apis}
 
 To ensure that viewers are aware of an app’s usage of their webcam or other
 devices, we require an extra acknowledgement before the app can access
@@ -330,7 +330,7 @@ App creators can add these permission requests to their app’s
 Supported values for `requestFramePermissions` are a subset of the
 standard [policy-controlled features](https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md).
 
-### How can I use GitHub with my apps?  {% id="github-integration" %}
+### How can I use GitHub with my apps? {#github-integration}
 
 AI Studio supports two-way sync with GitHub:
 
@@ -352,14 +352,14 @@ AI Studio supports two-way sync with GitHub:
   whether to keep the AI Studio or GitHub version for each conflicted file.
 
 
-### Can I give other users edit access to my app?  {% id="edit-access" %}
+### Can I give other users edit access to my app? {#edit-access}
 
 AI Studio doesn't support direct real-time collaborative editing.
 However, you can collaborate with teammates by linking your app to a shared
 GitHub repository. Teammates can push changes or open pull requests on GitHub,
 and you can pull those updates into AI Studio.
 
-### Why was my app flagged for policy violation?  {% id="policy-violation" %}
+### Why was my app flagged for policy violation? {#policy-violation}
 
 We have systems that automatically review apps to ensure they comply with
 our policies. If we find that an app violates our policies, the app will
@@ -379,7 +379,7 @@ If your app has been flagged for a policy violation, and you believe it in
 error, you can submit an appeal. Repeated violations of our policies may
 result in the termination of your access to AI Studio.
 
-### What are my responsibilities as an app developer?  {% id="developer-responsibilities" %}
+### What are my responsibilities as an app developer? {#developer-responsibilities}
 
 As a reminder, as the owner of your application, you are responsible for
 its behavior and all data it handles. This includes:
@@ -402,13 +402,13 @@ its behavior and all data it handles. This includes:
 Be aware of the [use restrictions](/docs/terms#use-restrictions)
 in the Terms of Service.
 
-### What terms apply to apps in the app gallery in AI Studio?  {% id="gallery-terms" %}
+### What terms apply to apps in the app gallery in AI Studio? {#gallery-terms}
 
 The [Gemini API Additional Terms of Service](/docs/terms)
 apply to use of apps featured in the app gallery in AI Studio, unless
 otherwise noted.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - [Developing Full-Stack Apps](/docs/aistudio-fullstack) (web)
 - [Build Android Apps](/docs/aistudio-android)

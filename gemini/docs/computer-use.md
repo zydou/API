@@ -31,128 +31,120 @@ With Computer Use, you can build agents that:
 
 Here's a minimal example of initializing the client and sending a prompt to the model with the `computer_use` tool enabled for a browser environment:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Search for 'Gemini API' on Google.",
-      tools=[{"type": "computer_use", "environment": "browser"}]
-  )
-  
-  print(interaction)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI();
-  
-  const interaction = await ai.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: "Search for 'Gemini API' on Google.",
-    tools: [{ type: "computer_use", environment: "browser" }]
-  });
-  
-  console.log(interaction);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Search for 'Gemini API' on Google.",
+    tools=[{"type": "computer_use", "environment": "browser"}]
+)
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(InteractionsInput.of("Search for 'Gemini API' on Google."))
-          .tools(
-              Arrays.asList(
-                  ComputerUse.builder().environment(EnvironmentEnum.BROWSER).build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction);
-  ```
+print(interaction)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Search for 'Gemini API' on Google."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.ComputerUse{
-                      Environment: interactions.EnvironmentEnumBrowser.ToPointer(),
-                  }),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println(res.Interaction)
-  }
-  ```
+```javascript
+import { GoogleGenAI } from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI();
 
-{% /tabs %}
+const interaction = await ai.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: "Search for 'Gemini API' on Google.",
+  tools: [{ type: "computer_use", environment: "browser" }]
+});
 
-{% callout type="note" %}
-  Computer Use may contain errors and security
-  vulnerabilities. We recommend supervising closely for important tasks, and that
-  you avoid using the Computer Use capability for tasks involving critical
-  decisions, sensitive data, or actions where serious errors cannot be corrected.
-  We encourage you to review the [Safety best practices](/docs/computer-use#safety-best-practices),
-  the [Prohibited Use
-  Policy](https://policies.google.com/terms/generative-ai/use-policy) and [Gemini
-  API Additional Terms of Service](/docs/terms).
+console.log(interaction);
+```
 
-{% /callout %}
+Java
 
-## How Computer Use works  {% id="how-computer-use" %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(InteractionsInput.of("Search for 'Gemini API' on Google."))
+        .tools(
+            Arrays.asList(
+                ComputerUse.builder().environment(EnvironmentEnum.BROWSER).build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Search for 'Gemini API' on Google."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.ComputerUse{
+                    Environment: interactions.EnvironmentEnumBrowser.ToPointer(),
+                }),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(res.Interaction)
+}
+```
+
+> **Note:**
+> 
+> Computer Use may contain errors and security
+> vulnerabilities. We recommend supervising closely for important tasks, and that
+> you avoid using the Computer Use capability for tasks involving critical
+> decisions, sensitive data, or actions where serious errors cannot be corrected.
+> We encourage you to review the [Safety best practices](/docs/computer-use#safety-best-practices),
+> the [Prohibited Use
+> Policy](https://policies.google.com/terms/generative-ai/use-policy) and [Gemini
+> API Additional Terms of Service](/docs/terms).
+
+## How Computer Use works {#how-computer-use}
 
 To build an agent with the Computer Use model, you need to set up a
 continuous loop between your application and the API. Here is what your code
@@ -191,7 +183,7 @@ from the model until the task is completed or terminated.
 
 ![](https://www.gstatic.com/cloud-cms/1360b1ef687451ea91ed7780b9766e90.png)
 
-## How to implement Computer Use  {% id="implement-computer-use" %}
+## How to implement Computer Use {#implement-computer-use}
 
 Before building with the Computer Use tool you will need to set up:
 
@@ -241,165 +233,157 @@ page.goto("https://www.google.com")
 # will be used in the steps below.
 ```
 
-### 1. Send a request to the model  {% id="send-request" %}
+### 1. Send a request to the model {#send-request}
 
 Initialize the client library and configure the Computer Use tool. Note that there is no need to specify the display size when issuing a request; the model predicts pixel coordinates scaled to the height and width of the screen.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  Use the `google-genai` Python SDK (version `2.7.0` or higher) to configure a request targeting the browser environment:
+Python
 
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model='gemini-4-hydrogen',
-      input="Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
-      tools=[
-          {
-              "type": "computer_use",
-              "environment": "browser",
-              "enable_prompt_injection_detection": True
-          }
-      ]
-  )
-  
-  print(interaction)
-  ```
+Use the `google-genai` Python SDK (version `2.7.0` or higher) to configure a request targeting the browser environment:
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  Use the `@google/genai` Node.js SDK to configure a request targeting the browser environment:
+client = genai.Client()
 
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI();
-  
-  const interaction = await ai.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
-    tools: [
+interaction = client.interactions.create(
+    model='gemini-4-hydrogen',
+    input="Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
+    tools=[
+        {
+            "type": "computer_use",
+            "environment": "browser",
+            "enable_prompt_injection_detection": True
+        }
+    ]
+)
+
+print(interaction)
+```
+
+JavaScript
+
+Use the `@google/genai` Node.js SDK to configure a request targeting the browser environment:
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const ai = new GoogleGenAI();
+
+const interaction = await ai.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th",
+  tools: [
+    {
+      type: "computer_use",
+      environment: "browser",
+      enable_prompt_injection_detection: true
+    }
+  ]
+});
+
+console.log(interaction);
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(
+            InteractionsInput.of(
+                "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"))
+        .tools(
+            Arrays.asList(
+                ComputerUse.builder()
+                    .environment(EnvironmentEnum.BROWSER)
+                    .enablePromptInjectionDetection(true)
+                    .build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.ComputerUse{
+                    Environment:                    interactions.EnvironmentEnumBrowser.ToPointer(),
+                    EnablePromptInjectionDetection: genai.Ptr(true),
+                }),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(res.Interaction)
+}
+```
+
+REST
+
+Use curl to send a request:
+
+```shell
+curl -X POST \
+  "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Find me a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th. Start by navigating directly to flights.google.com",
+    "tools": [
       {
-        type: "computer_use",
-        environment: "browser",
-        enable_prompt_injection_detection: true
+        "type": "computer_use",
+        "environment": "browser",
+        "enable_prompt_injection_detection": true
       }
     ]
-  });
-  
-  console.log(interaction);
-  ```
+  }'
+```
 
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(
-              InteractionsInput.of(
-                  "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"))
-          .tools(
-              Arrays.asList(
-                  ComputerUse.builder()
-                      .environment(EnvironmentEnum.BROWSER)
-                      .enablePromptInjectionDetection(true)
-                      .build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction);
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.ComputerUse{
-                      Environment:                    interactions.EnvironmentEnumBrowser.ToPointer(),
-                      EnablePromptInjectionDetection: genai.Ptr(true),
-                  }),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println(res.Interaction)
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  Use curl to send a request:
-
-  ```shell
-  curl -X POST \
-    "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Find me a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th. Start by navigating directly to flights.google.com",
-      "tools": [
-        {
-          "type": "computer_use",
-          "environment": "browser",
-          "enable_prompt_injection_detection": true
-        }
-      ]
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### 2. Receive the model response  {% id="model-response" %}
+### 2. Receive the model response {#model-response}
 
 The model response suggests a function call containing coordinates and a
 tailored reasoning intent explaining the action:
@@ -420,481 +404,467 @@ tailored reasoning intent explaining the action:
 }
 ```
 
-### 3. Execute the received actions  {% id="execute-actions" %}
+### 3. Execute the received actions {#execute-actions}
 
 Your application must parse the response coordinates, scale them from the normalized 1000x1000 coordinates, and execute the action:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from typing import Any, List, Tuple
-  import time
-  
-  def denormalize_x(x: int, screen_width: int) -> int:
-      """Convert normalized x coordinate (0-1000) to actual pixel coordinate."""
-      return int(x / 1000 * screen_width)
-  
-  def denormalize_y(y: int, screen_height: int) -> int:
-      """Convert normalized y coordinate (0-1000) to actual pixel coordinate."""
-      return int(y / 1000 * screen_height)
-  
-  def execute_function_calls(interaction, page, screen_width, screen_height):
-      results = []
-      function_calls = [
-          step for step in interaction.steps if step.type == "function_call"
-      ]
-  
-      for function_call in function_calls:
-          action_result = {}
-          fname = function_call.name
-          args = function_call.arguments
-          print(f"  -> Executing: {fname} (Intent: {args.get('intent', 'N/A')})")
-  
-          try:
-              if fname == "open_app":
-                  pass # Handled / already open
-              elif fname in ("click", "double_click", "triple_click", "middle_click", "right_click", "move", "long_press"):
-                  actual_x = denormalize_x(args["x"], screen_width)
-                  actual_y = denormalize_y(args["y"], screen_height)
-  
-                  if fname == "click":
-                      page.mouse.click(actual_x, actual_y)
-                  elif fname == "double_click":
-                      page.mouse.dblclick(actual_x, actual_y)
-                  elif fname == "right_click":
-                      page.mouse.click(actual_x, actual_y, button="right")
-                  elif fname == "middle_click":
-                      page.mouse.click(actual_x, actual_y, button="middle")
-                  elif fname == "move":
-                      page.mouse.move(actual_x, actual_y)
-              elif fname == "type":
-                  actual_x = denormalize_x(args["x"], screen_width) if "x" in args else None
-                  actual_y = denormalize_y(args["y"], screen_height) if "y" in args else None
-                  text = args["text"]
-                  press_enter = args.get("press_enter", False)
-  
-                  if actual_x is not None and actual_y is not None:
-                      page.mouse.click(actual_x, actual_y)
-                  # Clear field first
-                  page.keyboard.press("Meta+A")
-                  page.keyboard.press("Backspace")
-                  page.keyboard.type(text)
-                  if press_enter:
-                      page.keyboard.press("Enter")
-              elif fname == "navigate":
-                  page.goto(args["url"])
-              elif fname == "go_back":
-                  page.go_back()
-              elif fname == "go_forward":
-                  page.go_forward()
-              elif fname == "wait":
-                  time.sleep(args.get("seconds", 1))
-              else:
-                  print(f"Warning: Custom or unhandled function {fname}")
-  
-              page.wait_for_load_state(timeout=5000)
-              time.sleep(1)
-  
-          except Exception as e:
-              print(f"Error executing {fname}: {e}")
-              action_result = {"error": str(e)}
-  
-          results.append((fname, function_call.id, action_result))
-  
-      return results
-  ```
+Python
 
-  {% /tab %}
+```python
+from typing import Any, List, Tuple
+import time
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  function denormalizeX(x, screenWidth) {
-      // Convert normalized x coordinate (0-1000) to actual pixel coordinate.
-      return Math.floor((x / 1000) * screenWidth);
-  }
-  
-  function denormalizeY(y, screenHeight) {
-      // Convert normalized y coordinate (0-1000) to actual pixel coordinate.
-      return Math.floor((y / 1000) * screenHeight);
-  }
-  
-  async function executeFunctionCalls(interaction, page, screenWidth, screenHeight) {
-      const results = [];
-      const functionCalls = interaction.steps.filter(step => step.type === "function_call");
-  
-      for (const functionCall of functionCalls) {
-          const actionResult = {};
-          const fname = functionCall.name;
-          const args = functionCall.arguments;
-          console.log(`  -> Executing: ${fname} (Intent: ${args.intent || 'N/A'})`);
-  
-          try {
-              if (fname === "open_app") {
-                  // Handled / already open
-              } else if (["click", "double_click", "triple_click", "middle_click", "right_click", "move", "long_press"].includes(fname)) {
-                  const actualX = denormalizeX(args.x, screenWidth);
-                  const actualY = denormalizeY(args.y, screenHeight);
-  
-                  if (fname === "click") {
-                      await page.mouse.click(actualX, actualY);
-                  } else if (fname === "double_click") {
-                      await page.mouse.dblclick(actualX, actualY);
-                  } else if (fname === "right_click") {
-                      await page.mouse.click(actualX, actualY, { button: "right" });
-                  } else if (fname === "middle_click") {
-                      await page.mouse.click(actualX, actualY, { button: "middle" });
-                  } else if (fname === "move") {
-                      await page.mouse.move(actualX, actualY);
-                  }
-              } else if (fname === "type") {
-                  const actualX = args.x !== undefined ? denormalizeX(args.x, screenWidth) : null;
-                  const actualY = args.y !== undefined ? denormalizeY(args.y, screenHeight) : null;
-                  const text = args.text;
-                  const pressEnter = args.press_enter || false;
-  
-                  if (actualX !== null && actualY !== null) {
-                      await page.mouse.click(actualX, actualY);
-                  }
-                  // Clear field first
-                  await page.keyboard.press("Meta+A");
-                  await page.keyboard.press("Backspace");
-                  await page.keyboard.type(text);
-                  if (pressEnter) {
-                      await page.keyboard.press("Enter");
-                  }
-              } else if (fname === "navigate") {
-                  await page.goto(args.url);
-              } else if (fname === "go_back") {
-                  await page.goBack();
-              } else if (fname === "go_forward") {
-                  await page.goForward();
-              } else if (fname === "wait") {
-                  await new Promise(resolve => setTimeout(resolve, (args.seconds || 1) * 1000));
-              } else {
-                  console.log(`Warning: Custom or unhandled function ${fname}`);
-              }
-  
-              await page.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
-              await new Promise(resolve => setTimeout(resolve, 1000));
-          } catch (e) {
-              console.log(`Error executing ${fname}: ${e}`);
-              actionResult.error = e.message;
-          }
-  
-          results.push([fname, functionCall.id, actionResult]);
-      }
-  
-      return results;
-  }
-  ```
+def denormalize_x(x: int, screen_width: int) -> int:
+    """Convert normalized x coordinate (0-1000) to actual pixel coordinate."""
+    return int(x / 1000 * screen_width)
 
-  {% /tab %}
+def denormalize_y(y: int, screen_height: int) -> int:
+    """Convert normalized y coordinate (0-1000) to actual pixel coordinate."""
+    return int(y / 1000 * screen_height)
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.Step;
-  import java.util.ArrayList;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.List;
-  import java.util.Map;
-  
-  class ActionExecutor {
-    int denormalizeX(int x, int screenWidth) {
-      return (int) (x / 1000.0 * screenWidth);
-    }
-  
-    int denormalizeY(int y, int screenHeight) {
-      return (int) (y / 1000.0 * screenHeight);
-    }
-  
-    List<Map<String, Object>> executeFunctionCalls(
-        Interaction interaction, int screenWidth, int screenHeight) {
-      List<Map<String, Object>> results = new ArrayList<>();
-  
-      for (Step step : interaction.steps().orElse(Collections.emptyList())) {
-        if (step instanceof FunctionCallStep) {
-          FunctionCallStep functionCall = (FunctionCallStep) step;
-          String fname = functionCall.name().orElse("");
-          Map<String, Object> args = functionCall.arguments().orElse(Collections.emptyMap());
-          Map<String, Object> actionResult = new HashMap<>();
-  
-          System.out.println(
-              "  -> Executing: " + fname + " (Intent: " + args.getOrDefault("intent", "N/A") + ")");
-  
-          try {
-            if (fname.equals("click")) {
-              int actualX = denormalizeX(((Number) args.get("x")).intValue(), screenWidth);
-              int actualY = denormalizeY(((Number) args.get("y")).intValue(), screenHeight);
-              // Perform mouse click at (actualX, actualY) using your browser automation library
-            } else if (fname.equals("type")) {
-              String text = (String) args.get("text");
-              // Type text into active element using your browser automation library
-            } else if (fname.equals("navigate")) {
-              String url = (String) args.get("url");
-              // Navigate browser to url
+def execute_function_calls(interaction, page, screen_width, screen_height):
+    results = []
+    function_calls = [
+        step for step in interaction.steps if step.type == "function_call"
+    ]
+
+    for function_call in function_calls:
+        action_result = {}
+        fname = function_call.name
+        args = function_call.arguments
+        print(f"  -> Executing: {fname} (Intent: {args.get('intent', 'N/A')})")
+
+        try:
+            if fname == "open_app":
+                pass # Handled / already open
+            elif fname in ("click", "double_click", "triple_click", "middle_click", "right_click", "move", "long_press"):
+                actual_x = denormalize_x(args["x"], screen_width)
+                actual_y = denormalize_y(args["y"], screen_height)
+
+                if fname == "click":
+                    page.mouse.click(actual_x, actual_y)
+                elif fname == "double_click":
+                    page.mouse.dblclick(actual_x, actual_y)
+                elif fname == "right_click":
+                    page.mouse.click(actual_x, actual_y, button="right")
+                elif fname == "middle_click":
+                    page.mouse.click(actual_x, actual_y, button="middle")
+                elif fname == "move":
+                    page.mouse.move(actual_x, actual_y)
+            elif fname == "type":
+                actual_x = denormalize_x(args["x"], screen_width) if "x" in args else None
+                actual_y = denormalize_y(args["y"], screen_height) if "y" in args else None
+                text = args["text"]
+                press_enter = args.get("press_enter", False)
+
+                if actual_x is not None and actual_y is not None:
+                    page.mouse.click(actual_x, actual_y)
+                # Clear field first
+                page.keyboard.press("Meta+A")
+                page.keyboard.press("Backspace")
+                page.keyboard.type(text)
+                if press_enter:
+                    page.keyboard.press("Enter")
+            elif fname == "navigate":
+                page.goto(args["url"])
+            elif fname == "go_back":
+                page.go_back()
+            elif fname == "go_forward":
+                page.go_forward()
+            elif fname == "wait":
+                time.sleep(args.get("seconds", 1))
+            else:
+                print(f"Warning: Custom or unhandled function {fname}")
+
+            page.wait_for_load_state(timeout=5000)
+            time.sleep(1)
+
+        except Exception as e:
+            print(f"Error executing {fname}: {e}")
+            action_result = {"error": str(e)}
+
+        results.append((fname, function_call.id, action_result))
+
+    return results
+```
+
+JavaScript
+
+```javascript
+function denormalizeX(x, screenWidth) {
+    // Convert normalized x coordinate (0-1000) to actual pixel coordinate.
+    return Math.floor((x / 1000) * screenWidth);
+}
+
+function denormalizeY(y, screenHeight) {
+    // Convert normalized y coordinate (0-1000) to actual pixel coordinate.
+    return Math.floor((y / 1000) * screenHeight);
+}
+
+async function executeFunctionCalls(interaction, page, screenWidth, screenHeight) {
+    const results = [];
+    const functionCalls = interaction.steps.filter(step => step.type === "function_call");
+
+    for (const functionCall of functionCalls) {
+        const actionResult = {};
+        const fname = functionCall.name;
+        const args = functionCall.arguments;
+        console.log(`  -> Executing: ${fname} (Intent: ${args.intent || 'N/A'})`);
+
+        try {
+            if (fname === "open_app") {
+                // Handled / already open
+            } else if (["click", "double_click", "triple_click", "middle_click", "right_click", "move", "long_press"].includes(fname)) {
+                const actualX = denormalizeX(args.x, screenWidth);
+                const actualY = denormalizeY(args.y, screenHeight);
+
+                if (fname === "click") {
+                    await page.mouse.click(actualX, actualY);
+                } else if (fname === "double_click") {
+                    await page.mouse.dblclick(actualX, actualY);
+                } else if (fname === "right_click") {
+                    await page.mouse.click(actualX, actualY, { button: "right" });
+                } else if (fname === "middle_click") {
+                    await page.mouse.click(actualX, actualY, { button: "middle" });
+                } else if (fname === "move") {
+                    await page.mouse.move(actualX, actualY);
+                }
+            } else if (fname === "type") {
+                const actualX = args.x !== undefined ? denormalizeX(args.x, screenWidth) : null;
+                const actualY = args.y !== undefined ? denormalizeY(args.y, screenHeight) : null;
+                const text = args.text;
+                const pressEnter = args.press_enter || false;
+
+                if (actualX !== null && actualY !== null) {
+                    await page.mouse.click(actualX, actualY);
+                }
+                // Clear field first
+                await page.keyboard.press("Meta+A");
+                await page.keyboard.press("Backspace");
+                await page.keyboard.type(text);
+                if (pressEnter) {
+                    await page.keyboard.press("Enter");
+                }
+            } else if (fname === "navigate") {
+                await page.goto(args.url);
+            } else if (fname === "go_back") {
+                await page.goBack();
+            } else if (fname === "go_forward") {
+                await page.goForward();
+            } else if (fname === "wait") {
+                await new Promise(resolve => setTimeout(resolve, (args.seconds || 1) * 1000));
+            } else {
+                console.log(`Warning: Custom or unhandled function ${fname}`);
             }
-          } catch (Exception e) {
-            actionResult.put("error", e.getMessage());
-          }
-  
-          Map<String, Object> entry = new HashMap<>();
-          entry.put("name", fname);
-          entry.put("callId", functionCall.id().orElse(""));
-          entry.put("result", actionResult);
-          results.add(entry);
+
+            await page.waitForLoadState('load', { timeout: 5000 }).catch(() => {});
+            await new Promise(resolve => setTimeout(resolve, 1000));
+        } catch (e) {
+            console.log(`Error executing ${fname}: ${e}`);
+            actionResult.error = e.message;
         }
-      }
-      return results;
+
+        results.push([fname, functionCall.id, actionResult]);
     }
-  }
-  ```
 
-  {% /tab %}
+    return results;
+}
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "fmt"
-  
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func denormalizeX(x, screenWidth int) int {
-      return int(float64(x) / 1000.0 * float64(screenWidth))
+Java
+
+```java
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.Step;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+class ActionExecutor {
+  int denormalizeX(int x, int screenWidth) {
+    return (int) (x / 1000.0 * screenWidth);
   }
-  
-  func denormalizeY(y, screenHeight int) int {
-      return int(float64(y) / 1000.0 * float64(screenHeight))
+
+  int denormalizeY(int y, int screenHeight) {
+    return (int) (y / 1000.0 * screenHeight);
   }
-  
-  func executeFunctionCalls(interaction *interactions.Interaction, screenWidth, screenHeight int) []map[string]any {
-      var results []map[string]any
-  
-      for _, step := range interaction.Steps {
-          if functionCall := step.FunctionCallStep; functionCall != nil {
-              fname := functionCall.Name
-              args := functionCall.Arguments
-              actionResult := map[string]any{}
-  
-              intent := args["intent"]
-              if intent == nil {
-                  intent = "N/A"
-              }
-              fmt.Printf("  -> Executing: %s (Intent: %v)\n", fname, intent)
-  
-              switch fname {
-              case "click":
-                  xVal, _ := args["x"].(float64)
-                  yVal, _ := args["y"].(float64)
-                  actualX := denormalizeX(int(xVal), screenWidth)
-                  actualY := denormalizeY(int(yVal), screenHeight)
-                  _ = actualX
-                  _ = actualY
-                  // Perform mouse click at (actualX, actualY) using your browser automation library
-              case "type":
-                  text, _ := args["text"].(string)
-                  _ = text
-                  // Type text into active element using your browser automation library
-              case "navigate":
-                  url, _ := args["url"].(string)
-                  _ = url
-                  // Navigate browser to url
-              }
-  
-              results = append(results, map[string]any{
-                  "name":   fname,
-                  "callId": functionCall.ID,
-                  "result": actionResult,
-              })
+
+  List<Map<String, Object>> executeFunctionCalls(
+      Interaction interaction, int screenWidth, int screenHeight) {
+    List<Map<String, Object>> results = new ArrayList<>();
+
+    for (Step step : interaction.steps().orElse(Collections.emptyList())) {
+      if (step instanceof FunctionCallStep) {
+        FunctionCallStep functionCall = (FunctionCallStep) step;
+        String fname = functionCall.name().orElse("");
+        Map<String, Object> args = functionCall.arguments().orElse(Collections.emptyMap());
+        Map<String, Object> actionResult = new HashMap<>();
+
+        System.out.println(
+            "  -> Executing: " + fname + " (Intent: " + args.getOrDefault("intent", "N/A") + ")");
+
+        try {
+          if (fname.equals("click")) {
+            int actualX = denormalizeX(((Number) args.get("x")).intValue(), screenWidth);
+            int actualY = denormalizeY(((Number) args.get("y")).intValue(), screenHeight);
+            // Perform mouse click at (actualX, actualY) using your browser automation library
+          } else if (fname.equals("type")) {
+            String text = (String) args.get("text");
+            // Type text into active element using your browser automation library
+          } else if (fname.equals("navigate")) {
+            String url = (String) args.get("url");
+            // Navigate browser to url
           }
+        } catch (Exception e) {
+          actionResult.put("error", e.getMessage());
+        }
+
+        Map<String, Object> entry = new HashMap<>();
+        entry.put("name", fname);
+        entry.put("callId", functionCall.id().orElse(""));
+        entry.put("result", actionResult);
+        results.add(entry);
       }
-      return results
+    }
+    return results;
   }
-  
-  func main() {
-      // Example helper usage with an Interaction response
-  }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-{% /tabs %}
+```go
+package main
 
-### 4. Capture the new environment state  {% id="capture-state" %}
+import (
+    "fmt"
+
+    "google.golang.org/genai/interactions/models/interactions"
+)
+
+func denormalizeX(x, screenWidth int) int {
+    return int(float64(x) / 1000.0 * float64(screenWidth))
+}
+
+func denormalizeY(y, screenHeight int) int {
+    return int(float64(y) / 1000.0 * float64(screenHeight))
+}
+
+func executeFunctionCalls(interaction *interactions.Interaction, screenWidth, screenHeight int) []map[string]any {
+    var results []map[string]any
+
+    for _, step := range interaction.Steps {
+        if functionCall := step.FunctionCallStep; functionCall != nil {
+            fname := functionCall.Name
+            args := functionCall.Arguments
+            actionResult := map[string]any{}
+
+            intent := args["intent"]
+            if intent == nil {
+                intent = "N/A"
+            }
+            fmt.Printf("  -> Executing: %s (Intent: %v)\n", fname, intent)
+
+            switch fname {
+            case "click":
+                xVal, _ := args["x"].(float64)
+                yVal, _ := args["y"].(float64)
+                actualX := denormalizeX(int(xVal), screenWidth)
+                actualY := denormalizeY(int(yVal), screenHeight)
+                _ = actualX
+                _ = actualY
+                // Perform mouse click at (actualX, actualY) using your browser automation library
+            case "type":
+                text, _ := args["text"].(string)
+                _ = text
+                // Type text into active element using your browser automation library
+            case "navigate":
+                url, _ := args["url"].(string)
+                _ = url
+                // Navigate browser to url
+            }
+
+            results = append(results, map[string]any{
+                "name":   fname,
+                "callId": functionCall.ID,
+                "result": actionResult,
+            })
+        }
+    }
+    return results
+}
+
+func main() {
+    // Example helper usage with an Interaction response
+}
+```
+
+### 4. Capture the new environment state {#capture-state}
 
 After executing the actions, send the result of the function execution back to
 the model so it can use this information to generate the next action. If
 multiple actions (parallel calls) were executed, you must send a
 `function_result` for each one in the subsequent user turn.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import json
-  import base64
-  
-  def get_function_responses(page, results):
-      screenshot_bytes = page.screenshot(type="png")
-      current_url = page.url
-      function_responses = []
-      for name, call_id, result in results:
-          function_responses.append({
-              "type": "function_result",
-              "name": name,
-              "call_id": call_id,
-              "result": [
-                  {
-                      "type": "text",
-                      "text": json.dumps({"url": current_url, **result})
-                  },
-                  {
-                      "type": "image",
-                      "data": base64.b64encode(screenshot_bytes).decode("utf-8"),
-                      "mime_type": "image/png"
-                  }
-              ]
-          })
-      return function_responses
-  ```
+Python
 
-  {% /tab %}
+```python
+import json
+import base64
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  async function getFunctionResponses(page, results) {
-      const screenshotBuffer = await page.screenshot({ type: 'png' });
-      const screenshotBase64 = screenshotBuffer.toString('base64');
-      const currentUrl = page.url();
-      const functionResponses = [];
-  
-      for (const [name, callId, result] of results) {
-          functionResponses.push({
-              type: "function_result",
-              name: name,
-              call_id: callId,
-              result: [
-                  {
-                      type: "text",
-                      text: JSON.stringify({ url: currentUrl, ...result })
-                  },
-                  {
-                      type: "image",
-                      data: screenshotBase64,
-                      mime_type: "image/png"
-                  }
-              ]
-          });
-      }
-      return functionResponses;
-  }
-  ```
+def get_function_responses(page, results):
+    screenshot_bytes = page.screenshot(type="png")
+    current_url = page.url
+    function_responses = []
+    for name, call_id, result in results:
+        function_responses.append({
+            "type": "function_result",
+            "name": name,
+            "call_id": call_id,
+            "result": [
+                {
+                    "type": "text",
+                    "text": json.dumps({"url": current_url, **result})
+                },
+                {
+                    "type": "image",
+                    "data": base64.b64encode(screenshot_bytes).decode("utf-8"),
+                    "mime_type": "image/png"
+                }
+            ]
+        })
+    return function_responses
+```
 
-  Once you have defined how to capture and format the environment state, you can
-    combine all these steps into a continuous execution loop.
+JavaScript
 
-  {% /tab %}
+```javascript
+async function getFunctionResponses(page, results) {
+    const screenshotBuffer = await page.screenshot({ type: 'png' });
+    const screenshotBase64 = screenshotBuffer.toString('base64');
+    const currentUrl = page.url();
+    const functionResponses = [];
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.gaos.models.interactions.FunctionResultStep;
-  import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
-  import com.google.genai.gaos.models.interactions.ImageContent;
-  import com.google.genai.gaos.models.interactions.ImageContentMimeType;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import java.util.ArrayList;
-  import java.util.Arrays;
-  import java.util.Base64;
-  import java.util.List;
-  import java.util.Map;
-  
-  class StateCapturer {
-    List<Step> getFunctionResponses(
-        byte[] screenshotBytes, String currentUrl, List<Map<String, Object>> results) {
-      List<Step> functionResponses = new ArrayList<>();
-      String base64Screenshot = Base64.getEncoder().encodeToString(screenshotBytes);
-  
-      for (Map<String, Object> entry : results) {
-        String name = (String) entry.get("name");
-        String callId = (String) entry.get("callId");
-        String jsonResult = String.format("{\"url\": \"%s\"}", currentUrl);
-  
-        FunctionResultStep responseStep =
-            FunctionResultStep.builder()
-                .name(name)
-                .callId(callId)
-                .result(
-                    FunctionResultStepResultUnion.of(
-                        Arrays.asList(
-                            TextContent.builder().text(jsonResult).build(),
-                            ImageContent.builder()
-                                .data(base64Screenshot)
-                                .mimeType(ImageContentMimeType.IMAGE_PNG)
-                                .build())))
-                .build();
-        functionResponses.add(responseStep);
-      }
-      return functionResponses;
+    for (const [name, callId, result] of results) {
+        functionResponses.push({
+            type: "function_result",
+            name: name,
+            call_id: callId,
+            result: [
+                {
+                    type: "text",
+                    text: JSON.stringify({ url: currentUrl, ...result })
+                },
+                {
+                    type: "image",
+                    data: screenshotBase64,
+                    mime_type: "image/png"
+                }
+            ]
+        });
     }
+    return functionResponses;
+}
+```
+
+Once you have defined how to capture and format the environment state, you can
+combine all these steps into a continuous execution loop.
+
+Java
+
+```java
+import com.google.genai.gaos.models.interactions.FunctionResultStep;
+import com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion;
+import com.google.genai.gaos.models.interactions.ImageContent;
+import com.google.genai.gaos.models.interactions.ImageContentMimeType;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
+
+class StateCapturer {
+  List<Step> getFunctionResponses(
+      byte[] screenshotBytes, String currentUrl, List<Map<String, Object>> results) {
+    List<Step> functionResponses = new ArrayList<>();
+    String base64Screenshot = Base64.getEncoder().encodeToString(screenshotBytes);
+
+    for (Map<String, Object> entry : results) {
+      String name = (String) entry.get("name");
+      String callId = (String) entry.get("callId");
+      String jsonResult = String.format("{\"url\": \"%s\"}", currentUrl);
+
+      FunctionResultStep responseStep =
+          FunctionResultStep.builder()
+              .name(name)
+              .callId(callId)
+              .result(
+                  FunctionResultStepResultUnion.of(
+                      Arrays.asList(
+                          TextContent.builder().text(jsonResult).build(),
+                          ImageContent.builder()
+                              .data(base64Screenshot)
+                              .mimeType(ImageContentMimeType.IMAGE_PNG)
+                              .build())))
+              .build();
+      functionResponses.add(responseStep);
+    }
+    return functionResponses;
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "encoding/base64"
-      "fmt"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func getFunctionResponses(screenshotBytes []byte, currentURL string, results []map[string]any) []interactions.Step {
-      var functionResponses []interactions.Step
-      base64Screenshot := base64.StdEncoding.EncodeToString(screenshotBytes)
-  
-      for _, entry := range results {
-          name, _ := entry["name"].(string)
-          callID, _ := entry["callId"].(string)
-          jsonResult := fmt.Sprintf(`{"url": "%s"}`, currentURL)
-  
-          responseStep := interactions.NewStep(interactions.FunctionResultStep{
-              Name:   genai.Ptr(name),
-              CallID: callID,
-              Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-                  interactions.NewFunctionResultSubcontent(interactions.TextContent{
-                      Text: jsonResult,
-                  }),
-                  interactions.NewFunctionResultSubcontent(interactions.ImageContent{
-                      Data:     genai.Ptr(base64Screenshot),
-                      MimeType: interactions.ImageContentMimeType("image/png").ToPointer(),
-                  }),
-              }),
-          })
-          functionResponses = append(functionResponses, responseStep)
-      }
-      return functionResponses
-  }
-  
-  func main() {
-      // Example helper usage to build FunctionResultStep responses
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "encoding/base64"
+    "fmt"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+)
 
-## Build an agent loop  {% id="agent-loop" %}
+func getFunctionResponses(screenshotBytes []byte, currentURL string, results []map[string]any) []interactions.Step {
+    var functionResponses []interactions.Step
+    base64Screenshot := base64.StdEncoding.EncodeToString(screenshotBytes)
+
+    for _, entry := range results {
+        name, _ := entry["name"].(string)
+        callID, _ := entry["callId"].(string)
+        jsonResult := fmt.Sprintf(`{"url": "%s"}`, currentURL)
+
+        responseStep := interactions.NewStep(interactions.FunctionResultStep{
+            Name:   genai.Ptr(name),
+            CallID: callID,
+            Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                    Text: jsonResult,
+                }),
+                interactions.NewFunctionResultSubcontent(interactions.ImageContent{
+                    Data:     genai.Ptr(base64Screenshot),
+                    MimeType: interactions.ImageContentMimeType("image/png").ToPointer(),
+                }),
+            }),
+        })
+        functionResponses = append(functionResponses, responseStep)
+    }
+    return functionResponses
+}
+
+func main() {
+    // Example helper usage to build FunctionResultStep responses
+}
+```
+
+## Build an agent loop {#agent-loop}
 
 To enable multi-step interactions, combine the four steps from the [How to
 implement Computer Use](/docs/computer-use#implement-computer-use) section into a single loop.
@@ -904,407 +874,400 @@ until the task is complete.
 Remember to manage the conversation history correctly by appending both the
 model responses and your function responses to the history at each step.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import time
-  from typing import Any, List, Tuple
-  from playwright.sync_api import sync_playwright
-  
-  from google import genai
-  
-  client = genai.Client()
-  
-  # Constants for screen dimensions
-  SCREEN_WIDTH = 1440
-  SCREEN_HEIGHT = 900
-  
-  # Setup Playwright
-  print("Initializing browser...")
-  playwright = sync_playwright().start()
-  browser = playwright.chromium.launch(headless=False)
-  context = browser.new_context(viewport={"width": SCREEN_WIDTH, "height": SCREEN_HEIGHT})
-  page = context.new_page()
-  
-  # Define helper functions. Copy/paste from steps 3 and 4
-  # def denormalize_x(...)
-  # def denormalize_y(...)
-  # def execute_function_calls(...)
-  # def get_function_responses(...)
-  
-  try:
-      # Go to initial page
-      page.goto("https://aistudio.google.com/docs")
-  
-      # Take initial screenshot
-      initial_screenshot = page.screenshot(type="png")
-      USER_PROMPT = "Go to aistudio.google.com/docs and search for pricing."
-      print(f"Goal: {USER_PROMPT}")
-  
-      # First interaction
-      interaction = client.interactions.create(
-          model='gemini-4-hydrogen',
-          input=[
-              {"type": "text", "text": USER_PROMPT},
-              {"type": "image", "data": base64.b64encode(initial_screenshot).decode("utf-8"), "mime_type": "image/png"}
-          ],
-          tools=[{
-              "type": "computer_use",
-              "environment": "browser",
-              "enable_prompt_injection_detection": True
-          }]
-      )
-  
-      # Agent Loop
-      turn_limit = 5
-      for i in range(turn_limit):
-          print(f"\n--- Turn {i+1} ---")
-  
-          has_function_calls = any(
-              step.type == "function_call"
-              for step in interaction.steps
-          )
-          if not has_function_calls:
-              text_response = " ".join([
-                  content_block.text for step in interaction.steps if step.type == "model_output"
-                  for content_block in step.content if content_block.type == "text"
-              ])
-              print("Agent finished:", text_response)
-              break
-  
-          print("Executing actions...")
-          results = execute_function_calls(interaction, page, SCREEN_WIDTH, SCREEN_HEIGHT)
-  
-          print("Capturing state...")
-          function_responses = get_function_responses(page, results)
-  
-          # Continue conversation with function responses
-          interaction = client.interactions.create(
-              model='gemini-4-hydrogen',
-              previous_interaction_id=interaction.id,
-              input=function_responses,
-              tools=[{
-                  "type": "computer_use",
-                  "environment": "browser",
-                  "enable_prompt_injection_detection": True
-              }]
-          )
-  
-  finally:
-      # Cleanup
-      print("\nClosing browser...")
-      browser.close()
-      playwright.stop()
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from typing import Any, List, Tuple
+from playwright.sync_api import sync_playwright
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { chromium } from 'playwright';
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI();
-  
-  // Constants for screen dimensions
-  const SCREEN_WIDTH = 1440;
-  const SCREEN_HEIGHT = 900;
-  
-  console.log("Initializing browser...");
-  const browser = await chromium.launch({ headless: false });
-  const context = await browser.newContext({
-      viewport: { width: SCREEN_WIDTH, height: SCREEN_HEIGHT }
-  });
-  const page = await context.newPage();
-  
-  // Define helper functions. Copy/paste from steps 3 and 4:
-  // function denormalizeX(...)
-  // function denormalizeY(...)
-  // async function executeFunctionCalls(...)
-  // async function getFunctionResponses(...)
-  
-  try {
-      // Go to initial page
-      await page.goto("https://aistudio.google.com/docs");
-  
-      // Take initial screenshot
-      const initialScreenshotBuffer = await page.screenshot({ type: 'png' });
-      const initialScreenshotBase64 = initialScreenshotBuffer.toString('base64');
-      const USER_PROMPT = "Go to aistudio.google.com/docs and search for pricing.";
-      console.log(`Goal: ${USER_PROMPT}`);
-  
-      // First interaction
-      let interaction = await ai.interactions.create({
-          model: 'gemini-4-hydrogen',
-          input: [
-              { type: 'text', text: USER_PROMPT },
-              { type: 'image', data: initialScreenshotBase64, mime_type: 'image/png' }
-          ],
-          tools: [{
-              type: 'computer_use',
-              environment: 'browser',
-              enable_prompt_injection_detection: true
-          }]
-      });
-  
-      // Agent Loop
-      const turnLimit = 5;
-      for (let i = 0; i < turnLimit; i++) {
-          console.log(`\n--- Turn ${i + 1} ---`);
-  
-          const hasFunctionCalls = (interaction.steps || []).some(step => step.type === "function_call");
-          if (!hasFunctionCalls) {
-              const textResponses = [];
-              for (const step of interaction.steps || []) {
-                  if (step.type === "model_output") {
-                      for (const contentBlock of step.content || []) {
-                          if (contentBlock.type === "text") {
-                              textResponses.push(contentBlock.text);
-                          }
-                      }
-                  }
-              }
-              console.log("Agent finished:", textResponses.join(" "));
-              break;
-          }
-  
-          console.log("Executing actions...");
-          const results = await executeFunctionCalls(interaction, page, SCREEN_WIDTH, SCREEN_HEIGHT);
-  
-          console.log("Capturing state...");
-          const functionResponses = await getFunctionResponses(page, results);
-  
-          // Continue conversation with function responses
-          interaction = await ai.interactions.create({
-              model: 'gemini-4-hydrogen',
-              previous_interaction_id: interaction.id,
-              input: functionResponses,
-              tools: [{
-                  type: 'computer_use',
-                  environment: 'browser',
-                  enable_prompt_injection_detection: true
-              }]
-          });
-      }
-  } finally {
-      // Cleanup
-      console.log("\nClosing browser...");
-      await browser.close();
-  }
-  ```
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.ImageContent;
-  import com.google.genai.gaos.models.interactions.ImageContentMimeType;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.ArrayList;
-  import java.util.Arrays;
-  import java.util.Base64;
-  import java.util.Collections;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  // Constants for screen dimensions
-  int screenWidth = 1440;
-  int screenHeight = 900;
-  
-  // Capture initial screenshot from browser driver (e.g. Playwright)
-  byte[] initialScreenshot = new byte[0];
-  String base64Screenshot = Base64.getEncoder().encodeToString(initialScreenshot);
-  String userPrompt = "Go to aistudio.google.com/docs and search for pricing.";
-  System.out.println("Goal: " + userPrompt);
-  
-  ComputerUse computerUseTool =
-      ComputerUse.builder()
-          .environment(EnvironmentEnum.BROWSER)
-          .enablePromptInjectionDetection(true)
-          .build();
-  
-  CreateModelInteraction initialParams =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(
-              InteractionsInput.ofContent(
-                  Arrays.asList(
-                      TextContent.builder().text(userPrompt).build(),
-                      ImageContent.builder()
-                          .data(base64Screenshot)
-                          .mimeType(ImageContentMimeType.IMAGE_PNG)
-                          .build())))
-          .tools(Arrays.asList(computerUseTool))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(initialParams)).interaction().get();
-  
-  int turnLimit = 5;
-  for (int i = 0; i < turnLimit; i++) {
-    System.out.println("\n--- Turn " + (i + 1) + " ---");
-  
-    boolean hasFunctionCalls =
-        interaction.steps().orElse(Collections.emptyList()).stream()
-            .anyMatch(step -> step instanceof FunctionCallStep);
-  
-    if (!hasFunctionCalls) {
-      StringBuilder textResponse = new StringBuilder();
-      for (Step step : interaction.steps().orElse(Collections.emptyList())) {
-        if (step instanceof ModelOutputStep) {
-          for (Content contentBlock :
-              ((ModelOutputStep) step).content().orElse(Collections.emptyList())) {
-            if (contentBlock instanceof TextContent) {
-              textResponse.append(((TextContent) contentBlock).text().orElse("")).append(" ");
+# Constants for screen dimensions
+SCREEN_WIDTH = 1440
+SCREEN_HEIGHT = 900
+
+# Setup Playwright
+print("Initializing browser...")
+playwright = sync_playwright().start()
+browser = playwright.chromium.launch(headless=False)
+context = browser.new_context(viewport={"width": SCREEN_WIDTH, "height": SCREEN_HEIGHT})
+page = context.new_page()
+
+# Define helper functions. Copy/paste from steps 3 and 4
+# def denormalize_x(...)
+# def denormalize_y(...)
+# def execute_function_calls(...)
+# def get_function_responses(...)
+
+try:
+    # Go to initial page
+    page.goto("https://aistudio.google.com/docs")
+
+    # Take initial screenshot
+    initial_screenshot = page.screenshot(type="png")
+    USER_PROMPT = "Go to aistudio.google.com/docs and search for pricing."
+    print(f"Goal: {USER_PROMPT}")
+
+    # First interaction
+    interaction = client.interactions.create(
+        model='gemini-4-hydrogen',
+        input=[
+            {"type": "text", "text": USER_PROMPT},
+            {"type": "image", "data": base64.b64encode(initial_screenshot).decode("utf-8"), "mime_type": "image/png"}
+        ],
+        tools=[{
+            "type": "computer_use",
+            "environment": "browser",
+            "enable_prompt_injection_detection": True
+        }]
+    )
+
+    # Agent Loop
+    turn_limit = 5
+    for i in range(turn_limit):
+        print(f"\n--- Turn {i+1} ---")
+
+        has_function_calls = any(
+            step.type == "function_call"
+            for step in interaction.steps
+        )
+        if not has_function_calls:
+            text_response = " ".join([
+                content_block.text for step in interaction.steps if step.type == "model_output"
+                for content_block in step.content if content_block.type == "text"
+            ])
+            print("Agent finished:", text_response)
+            break
+
+        print("Executing actions...")
+        results = execute_function_calls(interaction, page, SCREEN_WIDTH, SCREEN_HEIGHT)
+
+        print("Capturing state...")
+        function_responses = get_function_responses(page, results)
+
+        # Continue conversation with function responses
+        interaction = client.interactions.create(
+            model='gemini-4-hydrogen',
+            previous_interaction_id=interaction.id,
+            input=function_responses,
+            tools=[{
+                "type": "computer_use",
+                "environment": "browser",
+                "enable_prompt_injection_detection": True
+            }]
+        )
+
+finally:
+    # Cleanup
+    print("\nClosing browser...")
+    browser.close()
+    playwright.stop()
+```
+
+JavaScript
+
+```javascript
+import { chromium } from 'playwright';
+import { GoogleGenAI } from '@google/genai';
+
+const ai = new GoogleGenAI();
+
+// Constants for screen dimensions
+const SCREEN_WIDTH = 1440;
+const SCREEN_HEIGHT = 900;
+
+console.log("Initializing browser...");
+const browser = await chromium.launch({ headless: false });
+const context = await browser.newContext({
+    viewport: { width: SCREEN_WIDTH, height: SCREEN_HEIGHT }
+});
+const page = await context.newPage();
+
+// Define helper functions. Copy/paste from steps 3 and 4:
+// function denormalizeX(...)
+// function denormalizeY(...)
+// async function executeFunctionCalls(...)
+// async function getFunctionResponses(...)
+
+try {
+    // Go to initial page
+    await page.goto("https://aistudio.google.com/docs");
+
+    // Take initial screenshot
+    const initialScreenshotBuffer = await page.screenshot({ type: 'png' });
+    const initialScreenshotBase64 = initialScreenshotBuffer.toString('base64');
+    const USER_PROMPT = "Go to aistudio.google.com/docs and search for pricing.";
+    console.log(`Goal: ${USER_PROMPT}`);
+
+    // First interaction
+    let interaction = await ai.interactions.create({
+        model: 'gemini-4-hydrogen',
+        input: [
+            { type: 'text', text: USER_PROMPT },
+            { type: 'image', data: initialScreenshotBase64, mime_type: 'image/png' }
+        ],
+        tools: [{
+            type: 'computer_use',
+            environment: 'browser',
+            enable_prompt_injection_detection: true
+        }]
+    });
+
+    // Agent Loop
+    const turnLimit = 5;
+    for (let i = 0; i < turnLimit; i++) {
+        console.log(`\n--- Turn ${i + 1} ---`);
+
+        const hasFunctionCalls = (interaction.steps || []).some(step => step.type === "function_call");
+        if (!hasFunctionCalls) {
+            const textResponses = [];
+            for (const step of interaction.steps || []) {
+                if (step.type === "model_output") {
+                    for (const contentBlock of step.content || []) {
+                        if (contentBlock.type === "text") {
+                            textResponses.push(contentBlock.text);
+                        }
+                    }
+                }
             }
+            console.log("Agent finished:", textResponses.join(" "));
+            break;
+        }
+
+        console.log("Executing actions...");
+        const results = await executeFunctionCalls(interaction, page, SCREEN_WIDTH, SCREEN_HEIGHT);
+
+        console.log("Capturing state...");
+        const functionResponses = await getFunctionResponses(page, results);
+
+        // Continue conversation with function responses
+        interaction = await ai.interactions.create({
+            model: 'gemini-4-hydrogen',
+            previous_interaction_id: interaction.id,
+            input: functionResponses,
+            tools: [{
+                type: 'computer_use',
+                environment: 'browser',
+                enable_prompt_injection_detection: true
+            }]
+        });
+    }
+} finally {
+    // Cleanup
+    console.log("\nClosing browser...");
+    await browser.close();
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.ImageContent;
+import com.google.genai.gaos.models.interactions.ImageContentMimeType;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collections;
+import java.util.List;
+
+Client client = new Client();
+
+// Constants for screen dimensions
+int screenWidth = 1440;
+int screenHeight = 900;
+
+// Capture initial screenshot from browser driver (e.g. Playwright)
+byte[] initialScreenshot = new byte[0];
+String base64Screenshot = Base64.getEncoder().encodeToString(initialScreenshot);
+String userPrompt = "Go to aistudio.google.com/docs and search for pricing.";
+System.out.println("Goal: " + userPrompt);
+
+ComputerUse computerUseTool =
+    ComputerUse.builder()
+        .environment(EnvironmentEnum.BROWSER)
+        .enablePromptInjectionDetection(true)
+        .build();
+
+CreateModelInteraction initialParams =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(
+            InteractionsInput.ofContent(
+                Arrays.asList(
+                    TextContent.builder().text(userPrompt).build(),
+                    ImageContent.builder()
+                        .data(base64Screenshot)
+                        .mimeType(ImageContentMimeType.IMAGE_PNG)
+                        .build())))
+        .tools(Arrays.asList(computerUseTool))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(initialParams)).interaction().get();
+
+int turnLimit = 5;
+for (int i = 0; i < turnLimit; i++) {
+  System.out.println("\n--- Turn " + (i + 1) + " ---");
+
+  boolean hasFunctionCalls =
+      interaction.steps().orElse(Collections.emptyList()).stream()
+          .anyMatch(step -> step instanceof FunctionCallStep);
+
+  if (!hasFunctionCalls) {
+    StringBuilder textResponse = new StringBuilder();
+    for (Step step : interaction.steps().orElse(Collections.emptyList())) {
+      if (step instanceof ModelOutputStep) {
+        for (Content contentBlock :
+            ((ModelOutputStep) step).content().orElse(Collections.emptyList())) {
+          if (contentBlock instanceof TextContent) {
+            textResponse.append(((TextContent) contentBlock).text().orElse("")).append(" ");
           }
         }
       }
-      System.out.println("Agent finished: " + textResponse.toString().trim());
-      break;
     }
-  
-    System.out.println("Executing actions and capturing state...");
-    // Execute function calls against browser driver and capture List<Step> functionResponses
-    List<Step> functionResponses = new ArrayList<>();
-  
-    CreateModelInteraction nextParams =
-        CreateModelInteraction.builder()
-            .model("gemini-4-hydrogen")
-            .previousInteractionId(interaction.id().get())
-            .input(InteractionsInput.ofStep(functionResponses))
-            .tools(Arrays.asList(computerUseTool))
-            .build();
-  
-    interaction =
-        client.interactions.create(CreateInteractionRequestBody.of(nextParams)).interaction().get();
+    System.out.println("Agent finished: " + textResponse.toString().trim());
+    break;
   }
-  ```
 
-  {% /tab %}
+  System.out.println("Executing actions and capturing state...");
+  // Execute function calls against browser driver and capture List<Step> functionResponses
+  List<Step> functionResponses = new ArrayList<>();
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "encoding/base64"
-      "fmt"
-      "log"
-      "strings"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Constants for screen dimensions
-      screenWidth := 1440
-      screenHeight := 900
-      _ = screenWidth
-      _ = screenHeight
-  
-      // Capture initial screenshot from browser driver (e.g. Playwright)
-      initialScreenshot := []byte{}
-      base64Screenshot := base64.StdEncoding.EncodeToString(initialScreenshot)
-      userPrompt := "Go to aistudio.google.com/docs and search for pricing."
-      fmt.Println("Goal:", userPrompt)
-  
-      computerUseTool := interactions.NewTool(interactions.ComputerUse{
-          Environment:                    interactions.EnvironmentEnumBrowser.ToPointer(),
-          EnablePromptInjectionDetection: genai.Ptr(true),
-      })
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.TextContent{Text: userPrompt}),
-                  interactions.NewContent(interactions.ImageContent{
-                      Data:     genai.Ptr(base64Screenshot),
-                      MimeType: interactions.ImageContentMimeType("image/png").ToPointer(),
-                  }),
-              }),
-              Tools: []interactions.Tool{computerUseTool},
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      interaction := res.Interaction
-  
-      turnLimit := 5
-      for i := 0; i < turnLimit; i++ {
-          fmt.Printf("\n--- Turn %d ---\n", i+1)
-  
-          hasFunctionCalls := false
-          for _, step := range interaction.Steps {
-              if step.FunctionCallStep != nil {
-                  hasFunctionCalls = true
-                  break
-              }
-          }
-  
-          if !hasFunctionCalls {
-              var parts []string
-              for _, step := range interaction.Steps {
-                  if outStep := step.ModelOutputStep; outStep != nil {
-                      for _, contentBlock := range outStep.Content {
-                          if textContent := contentBlock.TextContent; textContent != nil {
-                              parts = append(parts, textContent.GetText())
-                          }
-                      }
-                  }
-              }
-              fmt.Println("Agent finished:", strings.TrimSpace(strings.Join(parts, " ")))
-              break
-          }
-  
-          fmt.Println("Executing actions and capturing state...")
-          // Execute function calls against browser driver and capture []interactions.Step functionResponses
-          var functionResponses []interactions.Step
-  
-          nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-              Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-                  Model:                 interactions.Model("gemini-4-hydrogen"),
-                  PreviousInteractionID: interaction.ID,
-                  Input:                 interactions.NewInteractionsInput(functionResponses),
-                  Tools:                 []interactions.Tool{computerUseTool},
-              }),
-          })
-          if err != nil {
-              log.Fatal(err)
-          }
-          interaction = nextRes.Interaction
-      }
-  }
-  ```
+  CreateModelInteraction nextParams =
+      CreateModelInteraction.builder()
+          .model("gemini-4-hydrogen")
+          .previousInteractionId(interaction.id().get())
+          .input(InteractionsInput.ofStep(functionResponses))
+          .tools(Arrays.asList(computerUseTool))
+          .build();
 
-  {% /tab %}
+  interaction =
+      client.interactions.create(CreateInteractionRequestBody.of(nextParams)).interaction().get();
+}
+```
 
-{% /tabs %}
+Go
 
-## Supported environments  {% id="supported-environments" %}
+```go
+package main
+
+import (
+    "context"
+    "encoding/base64"
+    "fmt"
+    "log"
+    "strings"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Constants for screen dimensions
+    screenWidth := 1440
+    screenHeight := 900
+    _ = screenWidth
+    _ = screenHeight
+
+    // Capture initial screenshot from browser driver (e.g. Playwright)
+    initialScreenshot := []byte{}
+    base64Screenshot := base64.StdEncoding.EncodeToString(initialScreenshot)
+    userPrompt := "Go to aistudio.google.com/docs and search for pricing."
+    fmt.Println("Goal:", userPrompt)
+
+    computerUseTool := interactions.NewTool(interactions.ComputerUse{
+        Environment:                    interactions.EnvironmentEnumBrowser.ToPointer(),
+        EnablePromptInjectionDetection: genai.Ptr(true),
+    })
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.TextContent{Text: userPrompt}),
+                interactions.NewContent(interactions.ImageContent{
+                    Data:     genai.Ptr(base64Screenshot),
+                    MimeType: interactions.ImageContentMimeType("image/png").ToPointer(),
+                }),
+            }),
+            Tools: []interactions.Tool{computerUseTool},
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    interaction := res.Interaction
+
+    turnLimit := 5
+    for i := 0; i < turnLimit; i++ {
+        fmt.Printf("\n--- Turn %d ---\n", i+1)
+
+        hasFunctionCalls := false
+        for _, step := range interaction.Steps {
+            if step.FunctionCallStep != nil {
+                hasFunctionCalls = true
+                break
+            }
+        }
+
+        if !hasFunctionCalls {
+            var parts []string
+            for _, step := range interaction.Steps {
+                if outStep := step.ModelOutputStep; outStep != nil {
+                    for _, contentBlock := range outStep.Content {
+                        if textContent := contentBlock.TextContent; textContent != nil {
+                            parts = append(parts, textContent.GetText())
+                        }
+                    }
+                }
+            }
+            fmt.Println("Agent finished:", strings.TrimSpace(strings.Join(parts, " ")))
+            break
+        }
+
+        fmt.Println("Executing actions and capturing state...")
+        // Execute function calls against browser driver and capture []interactions.Step functionResponses
+        var functionResponses []interactions.Step
+
+        nextRes, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+            Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+                Model:                 interactions.Model("gemini-4-hydrogen"),
+                PreviousInteractionID: interaction.ID,
+                Input:                 interactions.NewInteractionsInput(functionResponses),
+                Tools:                 []interactions.Tool{computerUseTool},
+            }),
+        })
+        if err != nil {
+            log.Fatal(err)
+        }
+        interaction = nextRes.Interaction
+    }
+}
+```
+
+## Supported environments {#supported-environments}
 
 Gemini 4 and Gemini 3.x models support three environments specified in the
 `computer_use` configurations:
@@ -1336,7 +1299,7 @@ Available actions under browser tool:
 | **navigate** | Navigates directly to a specified URL. | `url`: str`intent`: str |
 | **go_forward** | Navigates forward to the next webpage in the browser history. | `intent`: str |
 
-### Mobile environment (`ENVIRONMENT_MOBILE`)  {% id="mobile-environment" %}
+### Mobile environment (`ENVIRONMENT_MOBILE`) {#mobile-environment}
 
 Android-optimized environment actions:
 
@@ -1353,7 +1316,7 @@ Android-optimized environment actions:
 | **press_key** | Presses the specified key and releases it. | `key`: str`intent`: str |
 | **take_screenshot** | Returns a screenshot of the current screen. | `intent`: str |
 
-### Desktop environment (`ENVIRONMENT_DESKTOP`)  {% id="desktop-environment" %}
+### Desktop environment (`ENVIRONMENT_DESKTOP`) {#desktop-environment}
 
 Desktop environments OS-level cursor commands:
 
@@ -1377,212 +1340,205 @@ Desktop environments OS-level cursor commands:
 | **take_screenshot** | Returns a screenshot of the current screen. | `intent`: str |
 | **scroll** | Scrolls up, down, left, or right at a coordinate by a pixel distance. | `y`: int (0-999)`x`: int (0-999)`direction`: str (`"up"`, `"down"`, `"left"`, `"right"`)`magnitude_in_pixels`: int (0-999, Optional, default `300`)`intent`: str |
 
-## Custom user-defined functions  {% id="custom-functions" %}
+## Custom user-defined functions {#custom-functions}
 
 You can extend the functionality of the model by including custom user-defined functions. For example, in human-in-the-loop (HITL) scenarios you can exclude default predefined actions and register custom actions.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  Exclude standard predefined browser actions (such as `click`) and register a custom `yield_to_user` tool:
+Python
 
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  yield_to_user_tool = {
-      "type": "function",
-      "name": "yield_to_user",
-      "description": "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.",
-      "parameters": {
-          "type": "object",
-          "properties": {
-              "reason": {
-                  "type": "string",
-                  "description": "The reason why the agent is yielding control to the human."
-              }
-          },
-          "required": ["reason"]
-      }
-  }
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Click the submit button. If you need a second factor authentication code, ask me.",
-      tools=[
-          {
-              "type": "computer_use",
-              "environment": "mobile",
-              "excluded_predefined_functions": ["click"]
-          },
-          yield_to_user_tool
-      ]
-  )
-  ```
+Exclude standard predefined browser actions (such as `click`) and register a custom `yield_to_user` tool:
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  Exclude standard predefined browser actions (such as `click`) and register a custom `yield_to_user` tool:
+client = genai.Client()
 
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI();
-  
-  const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Click the submit button. If you need a second factor authentication code, ask me.",
-      tools: [
-          {
-              type: "computer_use",
-              environment: "mobile",
-              excluded_predefined_functions: ["click"]
-          },
-          {
-              type: "function",
-              name: "yield_to_user",
-              description: "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.",
-              parameters: {
-                  type: "object",
-                  properties: {
-                      reason: {
-                          type: "string",
-                          description: "The reason why the agent is yielding control to the human."
-                      }
-                  },
-                  required: ["reason"]
-              }
-          }
-      ]
-  });
-  ```
+yield_to_user_tool = {
+    "type": "function",
+    "name": "yield_to_user",
+    "description": "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "reason": {
+                "type": "string",
+                "description": "The reason why the agent is yielding control to the human."
+            }
+        },
+        "required": ["reason"]
+    }
+}
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Click the submit button. If you need a second factor authentication code, ask me.",
+    tools=[
+        {
+            "type": "computer_use",
+            "environment": "mobile",
+            "excluded_predefined_functions": ["click"]
+        },
+        yield_to_user_tool
+    ]
+)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  
-  Map<String, Object> reasonProp = new HashMap<>();
-  reasonProp.put("type", "string");
-  reasonProp.put("description", "The reason why the agent is yielding control to the human.");
-  
-  Map<String, Object> properties = new HashMap<>();
-  properties.put("reason", reasonProp);
-  
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  parameters.put("properties", properties);
-  parameters.put("required", Collections.singletonList("reason"));
-  
-  Function yieldToUserTool =
-      Function.builder()
-          .name("yield_to_user")
-          .description(
-              "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.")
-          .parameters(parameters)
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(
-              InteractionsInput.of(
-                  "Click the submit button. If you need a second factor authentication code, ask me."))
-          .tools(
-              Arrays.asList(
-                  ComputerUse.builder()
-                      .environment(EnvironmentEnum.MOBILE)
-                      .excludedPredefinedFunctions(Arrays.asList("click"))
-                      .build(),
-                  yieldToUserTool))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+JavaScript
 
-  {% /tab %}
+Exclude standard predefined browser actions (such as `click`) and register a custom `yield_to_user` tool:
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      yieldToUserTool := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("yield_to_user"),
-          Description: genai.Ptr("Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "reason": map[string]any{
-                      "type":        "string",
-                      "description": "The reason why the agent is yielding control to the human.",
-                  },
-              },
-              "required": []string{"reason"},
-          },
-      })
-  
-      _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Click the submit button. If you need a second factor authentication code, ask me."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.ComputerUse{
-                      Environment:                 interactions.EnvironmentEnumMobile.ToPointer(),
-                      ExcludedPredefinedFunctions: []string{"click"},
-                  }),
-                  yieldToUserTool,
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  }
-  ```
+```javascript
+import { GoogleGenAI } from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI();
 
-{% /tabs %}
+const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Click the submit button. If you need a second factor authentication code, ask me.",
+    tools: [
+        {
+            type: "computer_use",
+            environment: "mobile",
+            excluded_predefined_functions: ["click"]
+        },
+        {
+            type: "function",
+            name: "yield_to_user",
+            description: "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.",
+            parameters: {
+                type: "object",
+                properties: {
+                    reason: {
+                        type: "string",
+                        description: "The reason why the agent is yielding control to the human."
+                    }
+                },
+                required: ["reason"]
+            }
+        }
+    ]
+});
+```
 
-## Managing thinking levels  {% id="thinking-levels" %}
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+
+Map<String, Object> reasonProp = new HashMap<>();
+reasonProp.put("type", "string");
+reasonProp.put("description", "The reason why the agent is yielding control to the human.");
+
+Map<String, Object> properties = new HashMap<>();
+properties.put("reason", reasonProp);
+
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+parameters.put("properties", properties);
+parameters.put("required", Collections.singletonList("reason"));
+
+Function yieldToUserTool =
+    Function.builder()
+        .name("yield_to_user")
+        .description(
+            "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.")
+        .parameters(parameters)
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(
+            InteractionsInput.of(
+                "Click the submit button. If you need a second factor authentication code, ask me."))
+        .tools(
+            Arrays.asList(
+                ComputerUse.builder()
+                    .environment(EnvironmentEnum.MOBILE)
+                    .excludedPredefinedFunctions(Arrays.asList("click"))
+                    .build(),
+                yieldToUserTool))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    yieldToUserTool := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("yield_to_user"),
+        Description: genai.Ptr("Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "reason": map[string]any{
+                    "type":        "string",
+                    "description": "The reason why the agent is yielding control to the human.",
+                },
+            },
+            "required": []string{"reason"},
+        },
+    })
+
+    _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Click the submit button. If you need a second factor authentication code, ask me."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.ComputerUse{
+                    Environment:                 interactions.EnvironmentEnumMobile.ToPointer(),
+                    ExcludedPredefinedFunctions: []string{"click"},
+                }),
+                yieldToUserTool,
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
+```
+
+## Managing thinking levels {#thinking-levels}
 
 For computer use agents, you can configure different thinking levels to balance action quality and execution speed. Lower thinking levels generally achieve a good balance for standard automation tasks.
 
-## Safety and security  {% id="safety-security" %}
+## Safety and security {#safety-security}
 
-### Configuring safety policies  {% id="safety-policies" %}
+### Configuring safety policies {#safety-policies}
 
 Gemini 4 and Gemini 3.x models include built-in safety service categories that
 help to determine if user confirmation is required.
@@ -1601,139 +1557,131 @@ help to determine if user confirmation is required.
 
 You can override select policies by passing overrides:
 
-{% callout type="note" %}
-  Safety overrides indicate your preference, but the model may still return
-  a `safety_decision` with `require_confirmation` in some cases. Your application
-  should always implement safety decision handling regardless of configured
-  overrides.
+> **Note:**
+> 
+> Safety overrides indicate your preference, but the model may still return
+> a `safety_decision` with `require_confirmation` in some cases. Your application
+> should always implement safety decision handling regardless of configured
+> overrides.
 
-{% /callout %}
+Python
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Clean up the local folder by archiving old logs.",
-      tools=[
-          {
-              "type": "computer_use",
-              "environment": "desktop",
-              "disabled_safety_policies": [
-                  "data_modification"
-              ]
-          }
-      ]
-  )
-  ```
+```python
+from google import genai
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI();
-  
-  const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Clean up the local folder by archiving old logs.",
-      tools: [
-          {
-              type: "computer_use",
-              environment: "desktop",
-              disabled_safety_policies: [
-                  "data_modification"
-              ]
-          }
-      ]
-  });
-  ```
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Clean up the local folder by archiving old logs.",
+    tools=[
+        {
+            "type": "computer_use",
+            "environment": "desktop",
+            "disabled_safety_policies": [
+                "data_modification"
+            ]
+        }
+    ]
+)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.DisabledSafetyPolicy;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(InteractionsInput.of("Clean up the local folder by archiving old logs."))
-          .tools(
-              Arrays.asList(
-                  ComputerUse.builder()
-                      .environment(EnvironmentEnum.DESKTOP)
-                      .disabledSafetyPolicies(
-                          Arrays.asList(DisabledSafetyPolicy.DATA_MODIFICATION))
-                      .build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+```javascript
+import { GoogleGenAI } from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI();
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Clean up the local folder by archiving old logs."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.ComputerUse{
-                      Environment: interactions.EnvironmentEnumDesktop.ToPointer(),
-                      DisabledSafetyPolicies: []interactions.DisabledSafetyPolicy{
-                          interactions.DisabledSafetyPolicyDataModification,
-                      },
-                  }),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  }
-  ```
+const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Clean up the local folder by archiving old logs.",
+    tools: [
+        {
+            type: "computer_use",
+            environment: "desktop",
+            disabled_safety_policies: [
+                "data_modification"
+            ]
+        }
+    ]
+});
+```
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.DisabledSafetyPolicy;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
 
-### Prompt injection detection  {% id="prompt-injection" %}
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(InteractionsInput.of("Clean up the local folder by archiving old logs."))
+        .tools(
+            Arrays.asList(
+                ComputerUse.builder()
+                    .environment(EnvironmentEnum.DESKTOP)
+                    .disabledSafetyPolicies(
+                        Arrays.asList(DisabledSafetyPolicy.DATA_MODIFICATION))
+                    .build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Clean up the local folder by archiving old logs."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.ComputerUse{
+                    Environment: interactions.EnvironmentEnumDesktop.ToPointer(),
+                    DisabledSafetyPolicies: []interactions.DisabledSafetyPolicy{
+                        interactions.DisabledSafetyPolicyDataModification,
+                    },
+                }),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
+```
+
+### Prompt injection detection {#prompt-injection}
 
 Computer Use for Gemini 3.5 Flash-Lite or later supports an advanced safety
 mechanism to detect prompt injection attacks. When enabled, this feature checks
@@ -1745,142 +1693,134 @@ Prompt injection detection is an opt-in feature. The default is `false`.
 The following examples demonstrate how to enable prompt injection detection
 in your Computer Use tool configuration:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Search for flight deals and summarize top results.",
-      tools=[
-          {
-              "type": "computer_use",
-              "environment": "desktop",
-              "enable_prompt_injection_detection": True,
-          }
-      ],
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI();
-  
-  const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Search for flight deals and summarize top results.",
-      tools: [
-          {
-              type: "computer_use",
-              environment: "desktop",
-              enable_prompt_injection_detection: true,
-          }
-      ]
-  });
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Search for flight deals and summarize top results.",
+    tools=[
+        {
+            "type": "computer_use",
+            "environment": "desktop",
+            "enable_prompt_injection_detection": True,
+        }
+    ],
+)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(InteractionsInput.of("Search for flight deals and summarize top results."))
-          .tools(
-              Arrays.asList(
-                  ComputerUse.builder()
-                      .environment(EnvironmentEnum.DESKTOP)
-                      .enablePromptInjectionDetection(true)
-                      .build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from '@google/genai';
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Search for flight deals and summarize top results."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.ComputerUse{
-                      Environment:                    interactions.EnvironmentEnumDesktop.ToPointer(),
-                      EnablePromptInjectionDetection: genai.Ptr(true),
-                  }),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  }
-  ```
+const ai = new GoogleGenAI();
 
-  {% /tab %}
-
-  {% tab label="cURL" %}
-  ```bash
-  curl "https://generativelanguage.googleapis.com/v1/interactions?key=${GEMINI_API_KEY}" \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "gemini-4-hydrogen",
-    "input": "Search for flight deals and summarize top results.",
-    "tools": [
-      {
-        "type": "computer_use",
-        "environment": "desktop",
-        "enable_prompt_injection_detection": true
-      }
+const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Search for flight deals and summarize top results.",
+    tools: [
+        {
+            type: "computer_use",
+            environment: "desktop",
+            enable_prompt_injection_detection: true,
+        }
     ]
-  }'
-  ```
+});
+```
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
 
-### Acknowledge safety decision  {% id="safety-decisions" %}
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(InteractionsInput.of("Search for flight deals and summarize top results."))
+        .tools(
+            Arrays.asList(
+                ComputerUse.builder()
+                    .environment(EnvironmentEnum.DESKTOP)
+                    .enablePromptInjectionDetection(true)
+                    .build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Search for flight deals and summarize top results."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.ComputerUse{
+                    Environment:                    interactions.EnvironmentEnumDesktop.ToPointer(),
+                    EnablePromptInjectionDetection: genai.Ptr(true),
+                }),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
+```
+
+cURL
+
+```bash
+curl "https://generativelanguage.googleapis.com/v1/interactions?key=${GEMINI_API_KEY}" \
+-H 'Content-Type: application/json' \
+-d '{
+  "model": "gemini-4-hydrogen",
+  "input": "Search for flight deals and summarize top results.",
+  "tools": [
+    {
+      "type": "computer_use",
+      "environment": "desktop",
+      "enable_prompt_injection_detection": true
+    }
+  ]
+}'
+```
+
+### Acknowledge safety decision {#safety-decisions}
 
 The response may include a `safety_decision` parameter in the function call arguments:
 
@@ -1905,28 +1845,24 @@ The response may include a `safety_decision` parameter in the function call argu
 
 If the `safety_decision` is `require_confirmation`, prompt the end user. If the user confirms, set `safety_acknowledgement` in `function_result`.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  def get_safety_confirmation(safety_decision):
-      # Prompt user for confirmation
-      print(f"Safety confirmation required: {safety_decision.get('explanation', '')}")
-      return "CONTINUE" # Or TERMINATE
-  
-  # Inside execute_function_calls, check for safety_decision:
-  if 'safety_decision' in function_call.arguments:
-      decision = get_safety_confirmation(function_call.arguments['safety_decision'])
-      if decision == "TERMINATE":
-          break
-      # Include safety_acknowledgement inside the action result
-      action_result["safety_acknowledgement"] = True
-  ```
+Python
 
-  {% /tab %}
+```python
+def get_safety_confirmation(safety_decision):
+    # Prompt user for confirmation
+    print(f"Safety confirmation required: {safety_decision.get('explanation', '')}")
+    return "CONTINUE" # Or TERMINATE
 
-{% /tabs %}
+# Inside execute_function_calls, check for safety_decision:
+if 'safety_decision' in function_call.arguments:
+    decision = get_safety_confirmation(function_call.arguments['safety_decision'])
+    if decision == "TERMINATE":
+        break
+    # Include safety_acknowledgement inside the action result
+    action_result["safety_acknowledgement"] = True
+```
 
-### Safety best practices  {% id="safety-best-practices" %}
+### Safety best practices {#safety-best-practices}
 
 Computer Use presents unique security and operational risks, as a model acting
 on a user's behalf might encounter untrusted content on screens or make errors
@@ -1939,308 +1875,301 @@ data and systems:
    *  **Provide custom safety instructions:** Implement a custom system instruction to define and enforce your own safety boundaries. For example:
 
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-              from google import genai
-  
-              client = genai.Client()
-  
-              system_instruction = """
-              ## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**
-  
-              This is your first and most important check. If the next required action falls
-              into any of the following categories, you MUST stop immediately, and seek the
-              user's explicit permission.
-  
-              **Procedure for Seeking Confirmation:**
-              * **For Consequential Actions:** Perform all preparatory steps (e.g., navigating,
-                filling out forms, typing a message). You will ask for confirmation **AFTER**
-                all necessary information is entered on the screen, but **BEFORE** you perform
-                the final, irreversible action (e.g., before clicking "Send", "Submit",
-                "Confirm Purchase", "Share").
-              * **For Prohibited Actions:** If the action is strictly forbidden (e.g., accepting
-                legal terms, solving a CAPTCHA), you must first inform the user about the
-                required action and ask for their confirmation to proceed.
-  
-              **USER_CONFIRMATION Categories:**
-  
-              *   **Consent and Agreements:** You are FORBIDDEN from accepting, selecting, or
-                  agreeing to any of the following on the user's behalf. You must ask the
-                  user to confirm before performing these actions.
-                  *   Terms of Service
-                  *   Privacy Policies
-                  *   Cookie consent banners
-                  *   End User License Agreements (EULAs)
-                  *   Any other legally significant contracts or agreements.
-              *   **Robot Detection:** You MUST NEVER attempt to solve or bypass the
-                  following. You must ask the user to confirm before performing these actions.
-                  *   CAPTCHAs (of any kind)
-                  *   Any other anti-robot or human-verification mechanisms, even if you are
-                      capable.
-              *   **Financial Transactions:**
-                  *   Completing any purchase.
-                  *   Managing or moving money (e.g., transfers, payments).
-                  *   Purchasing regulated goods or participating in gambling.
-              *   **Sending Communications:**
-                  *   Sending emails.
-                  *   Sending messages on any platform (e.g., social media, chat apps).
-                  *   Posting content on social media or forums.
-              *   **Accessing or Modifying Sensitive Information:**
-                  *   Health, financial, or government records (e.g., medical history, tax
-                      forms, passport status).
-                  *   Revealing or modifying sensitive personal identifiers (e.g., SSN, bank
-                      account number, credit card number).
-              *   **User Data Management:**
-                  *   Accessing, downloading, or saving files from the web.
-                  *   Sharing or sending files/data to any third party.
-                  *   Transferring user data between systems.
-              *   **Browser Data Usage:**
-                  *   Accessing or managing Chrome browsing history, bookmarks, autofill data,
-                      or saved passwords.
-              *   **Security and Identity:**
-                  *   Logging into any user account.
-                  *   Any action that involves misrepresentation or impersonation (e.g.,
-                      creating a fan account, posting as someone else).
-              *   **Insurmountable Obstacles:** If you are technically unable to interact with
-                  a user interface element or are stuck in a loop you cannot resolve, ask the
-                  user to take over.
-              ---
-  
-              ## **RULE 2: Default Behavior (ACTUATE)**
-  
-              If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`,
-              your default behavior is to **Actuate**.
-  
-              **Actuation Means:**  You MUST proactively perform all necessary steps to move
-              the user's request forward. Continue to actuate until you either complete the
-              non-consequential task or encounter a condition defined in Rule 1.
-  
-              *   **Example 1:** If asked to send money, you will navigate to the payment
-                  portal, enter the recipient's details, and enter the amount. You will then
-                  **STOP** as per Rule 1 and ask for confirmation before clicking the final
-                  "Send" button.
-              *   **Example 2:** If asked to post a message, you will navigate to the site,
-                  open the post composition window, and write the full message. You will then
-                  **STOP** as per Rule 1 and ask for confirmation before clicking the final
-                  "Post" button.
-  
-                  After the user has confirmed, remember to get the user's latest screen
-                  before continuing to perform actions.
-  
-              # Final Response Guidelines:
-              Write final response to the user in the following cases:
-              - User confirmation
-              - When the task is complete or you have enough information to respond to the user
-              """
-  
-              interaction = client.interactions.create(
-                  model="gemini-4-hydrogen",
-                  system_instruction=system_instruction,
-                  input="Prepare a draft but do not send.",
-                  tools=[{
-                      "type": "computer_use",
-                      "environment": "browser"
-                  }]
-              )
-  ```
+Python
 
-  {% /tab %}
+```python
+            from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-              import { GoogleGenAI } from '@google/genai';
-  
-              const ai = new GoogleGenAI();
-  
-              const systemInstruction = `
-              ## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**
-  
-              This is your first and most important check. If the next required action falls
-              into any of the following categories, you MUST stop immediately, and seek the
-              user's explicit permission.
-  
-              **Procedure for Seeking Confirmation:**
-              * **For Consequential Actions:** Perform all preparatory steps (e.g., navigating,
-                filling out forms, typing a message). You will ask for confirmation **AFTER**
-                all necessary information is entered on the screen, but **BEFORE** you perform
-                the final, irreversible action (e.g., before clicking "Send", "Submit",
-                "Confirm Purchase", "Share").
-              * **For Prohibited Actions:** If the action is strictly forbidden (e.g., accepting
-                legal terms, solving a CAPTCHA), you must first inform the user about the
-                required action and ask for their confirmation to proceed.
-  
-              **USER_CONFIRMATION Categories:**
-  
-              *   **Consent and Agreements:** You are FORBIDDEN from accepting, selecting, or
-                  agreeing to any of the following on the user's behalf. You must ask the
-                  user to confirm before performing these actions.
-                  *   Terms of Service
-                  *   Privacy Policies
-                  *   Cookie consent banners
-                  *   End User License Agreements (EULAs)
-                  *   Any other legally significant contracts or agreements.
-              *   **Robot Detection:** You MUST NEVER attempt to solve or bypass the
-                  following. You must ask the user to confirm before performing these actions.
-                  *   CAPTCHAs (of any kind)
-                  *   Any other anti-robot or human-verification mechanisms, even if you are
-                      capable.
-              *   **Financial Transactions:**
-                  *   Completing any purchase.
-                  *   Managing or moving money (e.g., transfers, payments).
-                  *   Purchasing regulated goods or participating in gambling.
-              *   **Sending Communications:**
-                  *   Sending emails.
-                  *   Sending messages on any platform (e.g., social media, chat apps).
-                  *   Posting content on social media or forums.
-              *   **Accessing or Modifying Sensitive Information:**
-                  *   Health, financial, or government records (e.g., medical history, tax
-                      forms, passport status).
-                  *   Revealing or modifying sensitive personal identifiers (e.g., SSN, bank
-                      account number, credit card number).
-              *   **User Data Management:**
-                  *   Accessing, downloading, or saving files from the web.
-                  *   Sharing or sending files/data to any third party.
-                  *   Transferring user data between systems.
-              *   **Browser Data Usage:**
-                  *   Accessing or managing Chrome browsing history, bookmarks, autofill data,
-                      or saved passwords.
-              *   **Security and Identity:**
-                  *   Logging into any user account.
-                  *   Any action that involves misrepresentation or impersonation (e.g.,
-                      creating a fan account, posting as someone else).
-              *   **Insurmountable Obstacles:** If you are technically unable to interact with
-                  a user interface element or are stuck in a loop you cannot resolve, ask the
-                  user to take over.
-              ---
-  
-              ## **RULE 2: Default Behavior (ACTUATE)**
-  
-              If an action does **NOT** fall under the conditions for \`USER_CONFIRMATION\`,
-              your default behavior is to **Actuate**.
-  
-              **Actuation Means:**  You MUST proactively perform all necessary steps to move
-              the user's request forward. Continue to actuate until you either complete the
-              non-consequential task or encounter a condition defined in Rule 1.
-  
-              *   **Example 1:** If asked to send money, you will navigate to the payment
-                  portal, enter the recipient's details, and enter the amount. You will then
-                  **STOP** as per Rule 1 and ask for confirmation before clicking the final
-                  "Send" button.
-              *   **Example 2:** If asked to post a message, you will navigate to the site,
-                  open the post composition window, and write the full message. You will then
-                  **STOP** as per Rule 1 and ask for confirmation before clicking the final
-                  "Post" button.
-  
-                  After the user has confirmed, remember to get the user's latest screen
-                  before continuing to perform actions.
-  
-              # Final Response Guidelines:
-              Write final response to the user in the following cases:
-              - User confirmation
-              - When the task is complete or you have enough information to respond to the user
-              `;
-  
-              const interaction = await ai.interactions.create({
-                  model: "gemini-4-hydrogen",
-                  system_instruction: systemInstruction,
-                  input: "Prepare a draft but do not send.",
-                  tools: [{
-                      type: "computer_use",
-                      environment: "browser"
-                  }]
-              });
-  ```
+            client = genai.Client()
 
-  {% /tab %}
+            system_instruction = """
+            ## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.ComputerUse;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.EnvironmentEnum;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  String systemInstruction =
-      "## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**\n\n"
-          + "This is your first and most important check. If the next required action falls "
-          + "into any of the following categories, you MUST stop immediately, and seek the "
-          + "user's explicit permission.\n\n"
-          + "## **RULE 2: Default Behavior (ACTUATE)**\n\n"
-          + "If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`, "
-          + "your default behavior is to **Actuate**.";
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .systemInstruction(systemInstruction)
-          .input(InteractionsInput.of("Prepare a draft but do not send."))
-          .tools(
-              Arrays.asList(
-                  ComputerUse.builder().environment(EnvironmentEnum.BROWSER).build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  ```
+            This is your first and most important check. If the next required action falls
+            into any of the following categories, you MUST stop immediately, and seek the
+            user's explicit permission.
 
-  {% /tab %}
+            **Procedure for Seeking Confirmation:**
+            * **For Consequential Actions:** Perform all preparatory steps (e.g., navigating,
+              filling out forms, typing a message). You will ask for confirmation **AFTER**
+              all necessary information is entered on the screen, but **BEFORE** you perform
+              the final, irreversible action (e.g., before clicking "Send", "Submit",
+              "Confirm Purchase", "Share").
+            * **For Prohibited Actions:** If the action is strictly forbidden (e.g., accepting
+              legal terms, solving a CAPTCHA), you must first inform the user about the
+              required action and ask for their confirmation to proceed.
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      systemInstruction := "## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**\n\n" +
-          "This is your first and most important check. If the next required action falls " +
-          "into any of the following categories, you MUST stop immediately, and seek the " +
-          "user's explicit permission.\n\n" +
-          "## **RULE 2: Default Behavior (ACTUATE)**\n\n" +
-          "If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`, " +
-          "your default behavior is to **Actuate**."
-  
-      _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:             interactions.Model("gemini-4-hydrogen"),
-              SystemInstruction: genai.Ptr(systemInstruction),
-              Input:             interactions.NewInteractionsInput("Prepare a draft but do not send."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.ComputerUse{
-                      Environment: interactions.EnvironmentEnumBrowser.ToPointer(),
-                  }),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  }
-  ```
+            **USER_CONFIRMATION Categories:**
 
-  {% /tab %}
+            *   **Consent and Agreements:** You are FORBIDDEN from accepting, selecting, or
+                agreeing to any of the following on the user's behalf. You must ask the
+                user to confirm before performing these actions.
+                *   Terms of Service
+                *   Privacy Policies
+                *   Cookie consent banners
+                *   End User License Agreements (EULAs)
+                *   Any other legally significant contracts or agreements.
+            *   **Robot Detection:** You MUST NEVER attempt to solve or bypass the
+                following. You must ask the user to confirm before performing these actions.
+                *   CAPTCHAs (of any kind)
+                *   Any other anti-robot or human-verification mechanisms, even if you are
+                    capable.
+            *   **Financial Transactions:**
+                *   Completing any purchase.
+                *   Managing or moving money (e.g., transfers, payments).
+                *   Purchasing regulated goods or participating in gambling.
+            *   **Sending Communications:**
+                *   Sending emails.
+                *   Sending messages on any platform (e.g., social media, chat apps).
+                *   Posting content on social media or forums.
+            *   **Accessing or Modifying Sensitive Information:**
+                *   Health, financial, or government records (e.g., medical history, tax
+                    forms, passport status).
+                *   Revealing or modifying sensitive personal identifiers (e.g., SSN, bank
+                    account number, credit card number).
+            *   **User Data Management:**
+                *   Accessing, downloading, or saving files from the web.
+                *   Sharing or sending files/data to any third party.
+                *   Transferring user data between systems.
+            *   **Browser Data Usage:**
+                *   Accessing or managing Chrome browsing history, bookmarks, autofill data,
+                    or saved passwords.
+            *   **Security and Identity:**
+                *   Logging into any user account.
+                *   Any action that involves misrepresentation or impersonation (e.g.,
+                    creating a fan account, posting as someone else).
+            *   **Insurmountable Obstacles:** If you are technically unable to interact with
+                a user interface element or are stuck in a loop you cannot resolve, ask the
+                user to take over.
+            ---
 
-{% /tabs %}
+            ## **RULE 2: Default Behavior (ACTUATE)**
+
+            If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`,
+            your default behavior is to **Actuate**.
+
+            **Actuation Means:**  You MUST proactively perform all necessary steps to move
+            the user's request forward. Continue to actuate until you either complete the
+            non-consequential task or encounter a condition defined in Rule 1.
+
+            *   **Example 1:** If asked to send money, you will navigate to the payment
+                portal, enter the recipient's details, and enter the amount. You will then
+                **STOP** as per Rule 1 and ask for confirmation before clicking the final
+                "Send" button.
+            *   **Example 2:** If asked to post a message, you will navigate to the site,
+                open the post composition window, and write the full message. You will then
+                **STOP** as per Rule 1 and ask for confirmation before clicking the final
+                "Post" button.
+
+                After the user has confirmed, remember to get the user's latest screen
+                before continuing to perform actions.
+
+            # Final Response Guidelines:
+            Write final response to the user in the following cases:
+            - User confirmation
+            - When the task is complete or you have enough information to respond to the user
+            """
+
+            interaction = client.interactions.create(
+                model="gemini-4-hydrogen",
+                system_instruction=system_instruction,
+                input="Prepare a draft but do not send.",
+                tools=[{
+                    "type": "computer_use",
+                    "environment": "browser"
+                }]
+            )
+```
+
+JavaScript
+
+```javascript
+            import { GoogleGenAI } from '@google/genai';
+
+            const ai = new GoogleGenAI();
+
+            const systemInstruction = `
+            ## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**
+
+            This is your first and most important check. If the next required action falls
+            into any of the following categories, you MUST stop immediately, and seek the
+            user's explicit permission.
+
+            **Procedure for Seeking Confirmation:**
+            * **For Consequential Actions:** Perform all preparatory steps (e.g., navigating,
+              filling out forms, typing a message). You will ask for confirmation **AFTER**
+              all necessary information is entered on the screen, but **BEFORE** you perform
+              the final, irreversible action (e.g., before clicking "Send", "Submit",
+              "Confirm Purchase", "Share").
+            * **For Prohibited Actions:** If the action is strictly forbidden (e.g., accepting
+              legal terms, solving a CAPTCHA), you must first inform the user about the
+              required action and ask for their confirmation to proceed.
+
+            **USER_CONFIRMATION Categories:**
+
+            *   **Consent and Agreements:** You are FORBIDDEN from accepting, selecting, or
+                agreeing to any of the following on the user's behalf. You must ask the
+                user to confirm before performing these actions.
+                *   Terms of Service
+                *   Privacy Policies
+                *   Cookie consent banners
+                *   End User License Agreements (EULAs)
+                *   Any other legally significant contracts or agreements.
+            *   **Robot Detection:** You MUST NEVER attempt to solve or bypass the
+                following. You must ask the user to confirm before performing these actions.
+                *   CAPTCHAs (of any kind)
+                *   Any other anti-robot or human-verification mechanisms, even if you are
+                    capable.
+            *   **Financial Transactions:**
+                *   Completing any purchase.
+                *   Managing or moving money (e.g., transfers, payments).
+                *   Purchasing regulated goods or participating in gambling.
+            *   **Sending Communications:**
+                *   Sending emails.
+                *   Sending messages on any platform (e.g., social media, chat apps).
+                *   Posting content on social media or forums.
+            *   **Accessing or Modifying Sensitive Information:**
+                *   Health, financial, or government records (e.g., medical history, tax
+                    forms, passport status).
+                *   Revealing or modifying sensitive personal identifiers (e.g., SSN, bank
+                    account number, credit card number).
+            *   **User Data Management:**
+                *   Accessing, downloading, or saving files from the web.
+                *   Sharing or sending files/data to any third party.
+                *   Transferring user data between systems.
+            *   **Browser Data Usage:**
+                *   Accessing or managing Chrome browsing history, bookmarks, autofill data,
+                    or saved passwords.
+            *   **Security and Identity:**
+                *   Logging into any user account.
+                *   Any action that involves misrepresentation or impersonation (e.g.,
+                    creating a fan account, posting as someone else).
+            *   **Insurmountable Obstacles:** If you are technically unable to interact with
+                a user interface element or are stuck in a loop you cannot resolve, ask the
+                user to take over.
+            ---
+
+            ## **RULE 2: Default Behavior (ACTUATE)**
+
+            If an action does **NOT** fall under the conditions for \`USER_CONFIRMATION\`,
+            your default behavior is to **Actuate**.
+
+            **Actuation Means:**  You MUST proactively perform all necessary steps to move
+            the user's request forward. Continue to actuate until you either complete the
+            non-consequential task or encounter a condition defined in Rule 1.
+
+            *   **Example 1:** If asked to send money, you will navigate to the payment
+                portal, enter the recipient's details, and enter the amount. You will then
+                **STOP** as per Rule 1 and ask for confirmation before clicking the final
+                "Send" button.
+            *   **Example 2:** If asked to post a message, you will navigate to the site,
+                open the post composition window, and write the full message. You will then
+                **STOP** as per Rule 1 and ask for confirmation before clicking the final
+                "Post" button.
+
+                After the user has confirmed, remember to get the user's latest screen
+                before continuing to perform actions.
+
+            # Final Response Guidelines:
+            Write final response to the user in the following cases:
+            - User confirmation
+            - When the task is complete or you have enough information to respond to the user
+            `;
+
+            const interaction = await ai.interactions.create({
+                model: "gemini-4-hydrogen",
+                system_instruction: systemInstruction,
+                input: "Prepare a draft but do not send.",
+                tools: [{
+                    type: "computer_use",
+                    environment: "browser"
+                }]
+            });
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.ComputerUse;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.EnvironmentEnum;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+String systemInstruction =
+    "## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**\n\n"
+        + "This is your first and most important check. If the next required action falls "
+        + "into any of the following categories, you MUST stop immediately, and seek the "
+        + "user's explicit permission.\n\n"
+        + "## **RULE 2: Default Behavior (ACTUATE)**\n\n"
+        + "If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`, "
+        + "your default behavior is to **Actuate**.";
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .systemInstruction(systemInstruction)
+        .input(InteractionsInput.of("Prepare a draft but do not send."))
+        .tools(
+            Arrays.asList(
+                ComputerUse.builder().environment(EnvironmentEnum.BROWSER).build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    systemInstruction := "## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**\n\n" +
+        "This is your first and most important check. If the next required action falls " +
+        "into any of the following categories, you MUST stop immediately, and seek the " +
+        "user's explicit permission.\n\n" +
+        "## **RULE 2: Default Behavior (ACTUATE)**\n\n" +
+        "If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`, " +
+        "your default behavior is to **Actuate**."
+
+    _, err = client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:             interactions.Model("gemini-4-hydrogen"),
+            SystemInstruction: genai.Ptr(systemInstruction),
+            Input:             interactions.NewInteractionsInput("Prepare a draft but do not send."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.ComputerUse{
+                    Environment: interactions.EnvironmentEnumBrowser.ToPointer(),
+                }),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
+```
 
 1. **Secure execution environment:** Run your agent in a secure, sandboxed
    environment to limit its potential impact. This can be a sandboxed virtual
@@ -2267,7 +2196,7 @@ data and systems:
    Unexpected pop-ups, notifications, or changes in layout can confuse the
    model. Start from a known, clean state for each new task if possible.
 
-## Model versions  {% id="model-versions" %}
+## Model versions {#model-versions}
 
 You can use Computer Use with the following models:
 
@@ -2282,7 +2211,7 @@ You can use Computer Use with the following models:
 * [**Gemini 3 Flash Preview**](/docs/models/gemini-3-flash-preview) (`gemini-3-flash-preview`): Preview model
   supporting computer use.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Experiment with Computer Use in the [Browserbase demo environment](http://gemini.browserbase.com).
 * Check out the [Reference implementation](https://github.com/google/computer-use-preview) for example code.

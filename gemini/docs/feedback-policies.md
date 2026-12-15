@@ -4,7 +4,7 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Feedback  {% id="feedback" %}
+# Feedback {#feedback}
 
 Google AI Studio provides multiple ways for you to submit feedback on model
 outputs, generated artifacts, and API request logs. This policy applies to all
@@ -12,7 +12,7 @@ feedback submitted across Google AI Studio - including response ratings (such as
 thumbs up and thumbs down), written comments, and preference voting (such as
 Inline Preference Voting and Build Arena mode).
 
-## Why are we doing this?  {% id="why-inline-preference-voting" %}
+## Why are we doing this? {#why-inline-preference-voting}
 
 We're constantly working to improve our AI models and services. Your feedback
 helps us provide, improve, and develop Google products and services and machine
@@ -21,7 +21,7 @@ services, consistent with the
 [Gemini API Additional Terms of Service](/docs/terms) and
 [Privacy Policy](https://policies.google.com/privacy).
 
-## What data is included in Feedback?  {% id="included-data" %}
+## What data is included in Feedback? {#included-data}
 
 To make informed decisions about our models and features, we collect certain
 data when you submit feedback in Google AI Studio:
@@ -41,7 +41,7 @@ data when you submit feedback in Google AI Studio:
     the response, model parameters, and system metadata.
 
 
-### Feedback by surface  {% id="feedback-by-surface" %}
+### Feedback by surface {#feedback-by-surface}
 
 Feedback can be submitted across different surfaces in Google AI Studio, with
 slight differences in the context captured:
@@ -66,14 +66,14 @@ slight differences in the context captured:
     [Data Logging and Sharing](/docs/logs-policy) policy.
 
 
-## Inline Preference Voting  {% id="inline-preference-voting" %}
+## Inline Preference Voting {#inline-preference-voting}
 
 In Google AI Studio, you might occasionally see a side-by-side comparison of two
 different responses to your prompt. This is part of our preference voting
 system. You'll be asked to choose which response you prefer, which helps us
 understand which model outputs users find most helpful.
 
-## Your Privacy  {% id="privacy" %}
+## Your Privacy {#privacy}
 
 **Do not submit feedback on conversations, prompts, responses, or logs that
 include sensitive, confidential, or personal information.** Providing feedback

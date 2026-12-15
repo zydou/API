@@ -6,126 +6,80 @@
 
 # Creating a file search store
 
-{% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/fileSearchStores`
+`POST` `https://generativelanguage.googleapis.com/v1beta/fileSearchStores`
 
 Creates an empty [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-{% two-column-layout %}
-  {% left-column %}
-## Request Body  {% class="hide-from-toc" id="request-body" %}
+## Request Body {#request-body .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **displayName**: `string`
+**displayName**: `string`
 
-  Optional. The human-readable display name for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The display name must be no more than 512 characters in length, including spaces. Example: "Docs on Semantic Retriever"
+Optional. The human-readable display name for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The display name must be no more than 512 characters in length, including spaces. Example: "Docs on Semantic Retriever"
 
-  {% hr /%}
+**embeddingModel**: `string`
 
-  **embeddingModel**: `string`
+Optional. The embedding model to use for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`. If not specified, the default embedding model will be used.
 
-  Optional. The embedding model to use for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`. If not specified, the default embedding model will be used.
+**Example request** {.example-heading}
 
-  {% /section %}
+REST
 
-  {% /left-column %}
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/fileSearchStores" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+## Response {#response .hide-from-toc}
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/fileSearchStores" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+**name**: `string`
 
-  {% /tab %}
+Output only. Immutable. Identifier. The [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) resource name. It is an ID (name excluding the "fileSearchStores/" prefix) that can contain up to 40 characters that are lowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from `display_name` along with a 12 character random suffix. Example: `fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not provided, the name will be randomly generated.
 
-  {% /tabs %}
+**displayName**: `string`
 
-  {% /right-column %}
+Optional. The human-readable display name for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The display name must be no more than 512 characters in length, including spaces. Example: "Docs on Semantic Retriever"
 
-{% /two-column-layout %}
+**createTime**: `string`
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was created.
 
-  {% section class="api-ref-property-list" %}
-  **name**: `string`
+**updateTime**: `string`
 
-  Output only. Immutable. Identifier. The [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) resource name. It is an ID (name excluding the "fileSearchStores/" prefix) that can contain up to 40 characters that are lowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from `display_name` along with a 12 character random suffix. Example: `fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not provided, the name will be randomly generated.
+Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was last updated.
 
-  {% hr /%}
+**activeDocumentsCount**: `string`
 
-  **displayName**: `string`
+Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are active and ready for retrieval.
 
-  Optional. The human-readable display name for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The display name must be no more than 512 characters in length, including spaces. Example: "Docs on Semantic Retriever"
+**pendingDocumentsCount**: `string`
 
-  {% hr /%}
+Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are being processed.
 
-  **createTime**: `string`
+**failedDocumentsCount**: `string`
 
-  Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was created.
+Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that have failed processing.
 
-  {% hr /%}
+**sizeBytes**: `string`
 
-  **updateTime**: `string`
+Output only. The size of raw bytes ingested into the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). This is the total size of all the documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-  Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was last updated.
+**embeddingModel**: `string`
 
-  {% hr /%}
+Optional. The embedding model to use for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`. If not specified, the default embedding model will be used.
 
-  **activeDocumentsCount**: `string`
+**Example response** {.example-heading}
 
-  Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are active and ready for retrieval.
-
-  {% hr /%}
-
-  **pendingDocumentsCount**: `string`
-
-  Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are being processed.
-
-  {% hr /%}
-
-  **failedDocumentsCount**: `string`
-
-  Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that have failed processing.
-
-  {% hr /%}
-
-  **sizeBytes**: `string`
-
-  Output only. The size of raw bytes ingested into the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). This is the total size of all the documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
-
-  {% hr /%}
-
-  **embeddingModel**: `string`
-
-  Optional. The embedding model to use for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`. If not specified, the default embedding model will be used.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "name": "string",
-    "displayName": "string",
-    "createTime": "string",
-    "updateTime": "string",
-    "activeDocumentsCount": "string",
-    "pendingDocumentsCount": "string",
-    "failedDocumentsCount": "string",
-    "sizeBytes": "string",
-    "embeddingModel": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "name": "string",
+  "displayName": "string",
+  "createTime": "string",
+  "updateTime": "string",
+  "activeDocumentsCount": "string",
+  "pendingDocumentsCount": "string",
+  "failedDocumentsCount": "string",
+  "sizeBytes": "string",
+  "embeddingModel": "string"
+}
+```
 

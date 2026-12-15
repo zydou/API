@@ -6,274 +6,304 @@
 
 # Gemini 3.5 Live translate
 
-{% callout type="note" %}
-  [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
-  (`gemini-4-live-translate`) is now available with roughly half the initial wait
-  time, over 2,000 selectable preset voices, and improved echo handling. See the
-  [migration guide](/docs/models/gemini-4-live-translate#migrating).
-
-{% /callout %}
+> **Note:**
+> 
+> [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate)
+> (`gemini-4-live-translate`) is now available with roughly half the initial wait
+> time, over 2,000 selectable preset voices, and improved echo handling. See the
+> [migration guide](/docs/models/gemini-4-live-translate#migrating).
 
 Gemini 3.5 Live Translate is our low-latency, audio-to-audio model optimized for
 real-time translation of spoken conversations. It enables seamless,
 bidirectional translation with high accuracy and natural voice output.
 
-{% button href="https://aistudio.google.com/live?model=gemini-3.5-live-translate-preview" variant="ais" %}
-  Try in Google AI Studio
+[Try in Google AI Studio](https://aistudio.google.com/live?model=gemini-3.5-live-translate-preview)
 
-{% /button %}
-
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Live Translation](/docs/live-api/live-translate) guide for full
 coverage of features and capabilities.
 
-## gemini-3.5-live-translate-preview  {% id="gemini-35-live-translate-preview" %}
+## gemini-3.5-live-translate-preview {#gemini-35-live-translate-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.5-live-translate-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.5-live-translate-preview`
 
-  *     **Inputs** Audio (speech)
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Audio (translated speech) and Text (transcript)
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Audio (speech)
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Audio (translated speech) and Text (transcript)
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 131,072
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 65,536
+</td>
+<td>
 
+**Input token limit**
+131,072
 
-  ---
+**Output token limit**
+65,536
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+supported
 
-  {% badge type="not-supported" /%}
+[**Live translation**](/docs/live-api/live-translate)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Structured outputs**](/docs/structured-output)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Thinking**](/docs/thinking)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="supported" /%}
+[**URL context**](/docs/url-context)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Live translation**](/docs/live-api/live-translate)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+[**Batch API**](/docs/batch-api)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Priority inference**](/docs/priority-inference)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Versions
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more
+details.
 
+*   Preview: `gemini-3.5-live-translate-preview`
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+June 2026
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Model card
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[Model card](https://deepmind.google/models/model-cards/gemini-3-5-audio/)
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+Pricing
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+See [Pricing](/docs/models/gemini-3.5-live-translate-preview#pricing) below.
 
-    {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
+## Pricing {#pricing}
 
-  ---
+Standard
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+<table>
+<thead>
+<tr>
+<th>
 
-    {% /section %}
+Feature
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+</th>
+<th>
 
-    *   Preview: `gemini-3.5-live-translate-preview`
+Free Tier
 
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-    {% /section %}
+Input price
 
-  * June 2026
+</th>
+<th>
 
-  ---
+Free of charge
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+</th>
+<th>
 
-    {% /section %}
+$3.50 or $0.0053/min* (audio)
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-5-audio/)
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Output price (including thinking tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+</td>
+<td>
 
-    {% /section %}
+Free of charge
 
-  * See [Pricing](/docs/models/gemini-3.5-live-translate-preview#pricing) below.
-{% /table %}
+</td>
+<td>
 
-## Pricing  {% id="pricing" %}
+$21.00 or $0.0315/min* (audio)
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Used to improve our products
 
-  * Input price
-  * Free of charge
-  * $3.50 or $0.0053/min{% sup %}*{% /sup %} (audio)
+</td>
+<td>
 
-  ---
+[Yes](/docs/terms)
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $21.00 or $0.0315/min{% sup %}*{% /sup %} (audio)
+</td>
+<td>
 
-  ---
+[No](/docs/terms)
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% /tab %}
-
-{% /tabs %}
-
-{% sup %}*{% /sup %} Billing is based on total input and output audio token
+* Billing is based on total input and output audio token
 consumption, calculated at a rate of 25 tokens per second of audio, equating to
 an effective price of approximately $0.0368 per minute.
 

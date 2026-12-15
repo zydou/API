@@ -24,283 +24,369 @@ use cases and real-time consumer applications.
 *   Supported `image_size` values: `1024px` (1K). *(Note: 2K and 4K are unsupported).*
 *   **SynthID watermarking (Always On) + C2PA**.
 
-{% button href="https://aistudio.google.com?model=gemini-3.1-flash-lite-image" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-3.1-flash-lite-image)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Image generation](/docs/image-generation) page for full
 coverage of features and capabilities.
 
-## gemini-3.1-flash-lite-image  {% id="gemini-31-flash-lite-image" %}
+## gemini-3.1-flash-lite-image {#gemini-31-flash-lite-image}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.1-flash-lite-image`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.1-flash-lite-image`
 
-  *     **Inputs** Text, Image, Video, and PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Image and Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, Image, Video, and PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Image and Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 65,536
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 4,096
+</td>
+<td>
 
+**Input token limit**
+65,536
 
-  ---
+**Output token limit**
+4,096
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="supported" /%}
+Supported (minimal and high)
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" %}Supported (minimal and high){% /badge %}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   Stable: `gemini-3.1-flash-lite-image`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+June 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Model card
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[Model card](https://deepmind.google/models/model-cards/gemini-3-1-flash-lite-image/)
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+See [Pricing](/docs/models/gemini-3.1-flash-lite-image#pricing) below.
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Feature
 
-    *   Stable: `gemini-3.1-flash-lite-image`
+</th>
+<th>
 
+Free Tier
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Paid Tier, per 1M tokens in USD
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * June 2026
+Input price
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+Not available
 
-    {% /section %}
+</th>
+<th>
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-1-flash-lite-image/)
+$0.25 (text/image/video)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Output price
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-3.1-flash-lite-image#pricing) below.
-{% /table %}
+Not available
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$1.50 (text and thinking)    
+$30.00 (images)    
+Equivalent to $0.0336 per 1K resolution image*
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Not available
-  * $0.25 (text/image/video)
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Output price
-  * Not available
-  * $1.50 (text and thinking)    
-  $30.00 (images)    
-  Equivalent to $0.0336 per 1K resolution image{% sup %}*{% /sup %}
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[No](/docs/terms)
 
-  {% /tab %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Not available
-  * $0.125 (text/image/video)
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price
-  * Not available
-  * $0.75 (text and thinking)    
-  $15.00 (images)    
-  Equivalent to $0.0168 per 1K resolution image{% sup %}*{% /sup %}
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Paid Tier, per 1M tokens in USD
 
-  {% /tab %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-{% /tabs %}
+Input price
 
-{% sup %}*{% /sup %} Image output is priced at $30 per 1,000,000 tokens. Output
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.125 (text/image/video)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.75 (text and thinking)    
+$15.00 (images)    
+Equivalent to $0.0168 per 1K resolution image*
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Image output is priced at $30 per 1,000,000 tokens. Output
 images at 1K (1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per
 image.
 

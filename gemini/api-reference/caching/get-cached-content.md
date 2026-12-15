@@ -6,207 +6,161 @@
 
 # Getting cached content
 
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/cachedContents/{id}`
+`GET` `https://generativelanguage.googleapis.com/v1beta/cachedContents/{id}`
 
 Reads CachedContent resource.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  The cached content ID. Forms the resource name `cachedContents/{id}`.
+The cached content ID. Forms the resource name `cachedContents/{id}`.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl "https://generativelanguage.googleapis.com/v1beta/$CACHE_NAME?key=$GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl "https://generativelanguage.googleapis.com/v1beta/$CACHE_NAME?key=$GEMINI_API_KEY"
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  document = client.files.upload(file=media / "a11.txt")
-  model_name = "gemini-3.8-flash"
-  
-  cache = client.caches.create(
-      model=model_name,
-      config={
-          "contents": [document],
-          "system_instruction": "You are an expert analyzing transcripts.",
-      },
-  )
-  print(client.caches.get(name=cache.name))
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
+document = client.files.upload(file=media / "a11.txt")
+model_name = "gemini-3.8-flash"
 
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Make sure to include the following import:
-  // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
-    apiVersion: 'v1beta',
-  });
-  const filePath = path.join(media, 'a11.txt');
-  const document = await ai.files.upload({
-    file: filePath,
-    config: {mimeType: 'text/plain'},
-  });
-  console.log('Uploaded file name:', document.name);
-  const modelName = 'gemini-3.8-flash';
-  
-  const contents = [
-    createUserContent(createPartFromUri(document.uri, document.mimeType)),
-  ];
-  
-  const cache = await ai.caches.create({
-    model: modelName,
-    config: {
-      contents: contents,
-      systemInstruction: 'You are an expert analyzing transcripts.',
+cache = client.caches.create(
+    model=model_name,
+    config={
+        "contents": [document],
+        "system_instruction": "You are an expert analyzing transcripts.",
     },
-  });
-  const retrievedCache = await ai.caches.get({name: cache.name});
-  console.log('Retrieved Cache:', retrievedCache);
-  ```
+)
+print(client.caches.get(name=cache.name))
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Go" %}
-  ```go
-  ctx := context.Background()
-  client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:      os.Getenv("GEMINI_API_KEY"),
-      Backend:     genai.BackendGeminiAPI,
-      HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  
-  modelName := "gemini-3.8-flash"
-  document, err := client.Files.UploadFromPath(
-      ctx,
-      filepath.Join(getMedia(), "a11.txt"),
-      &genai.UploadFileConfig{
-          MIMEType: "text/plain",
-      },
-  )
-  if err != nil {
-      log.Fatal(err)
-  }
-  parts := []*genai.Part{
-      genai.NewPartFromURI(document.URI, document.MIMEType),
-  }
-  contents := []*genai.Content{
-      genai.NewContentFromParts(parts, genai.RoleUser),
-  }
-  
-  cache, err := client.Caches.Create(ctx, modelName, &genai.CreateCachedContentConfig{
-      Contents: contents,
-      SystemInstruction: genai.NewContentFromText(
-          "You are an expert analyzing transcripts.", genai.RoleUser,
-      ),
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  
-  cache, err = client.Caches.Get(ctx, cache.Name, &genai.GetCachedContentConfig{})
-  if err != nil {
-      log.Fatal(err)
-  }
-  fmt.Println("Retrieved cache:")
-  fmt.Println(cache)
-  ```
+```javascript
+// Make sure to include the following import:
+// import {GoogleGenAI} from '@google/genai';
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  apiVersion: 'v1beta',
+});
+const filePath = path.join(media, 'a11.txt');
+const document = await ai.files.upload({
+  file: filePath,
+  config: {mimeType: 'text/plain'},
+});
+console.log('Uploaded file name:', document.name);
+const modelName = 'gemini-3.8-flash';
 
-  {% /tab %}
+const contents = [
+  createUserContent(createPartFromUri(document.uri, document.mimeType)),
+];
 
-  {% /tabs %}
+const cache = await ai.caches.create({
+  model: modelName,
+  config: {
+    contents: contents,
+    systemInstruction: 'You are an expert analyzing transcripts.',
+  },
+});
+const retrievedCache = await ai.caches.get({name: cache.name});
+console.log('Retrieved Cache:', retrievedCache);
+```
 
-  {% /right-column %}
+Go
 
-{% /two-column-layout %}
+```go
+ctx := context.Background()
+client, err := genai.NewClient(ctx, &genai.ClientConfig{
+    APIKey:      os.Getenv("GEMINI_API_KEY"),
+    Backend:     genai.BackendGeminiAPI,
+    HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+})
+if err != nil {
+    log.Fatal(err)
+}
 
-## Response  {% class="hide-from-toc" id="response" %}
+modelName := "gemini-3.8-flash"
+document, err := client.Files.UploadFromPath(
+    ctx,
+    filepath.Join(getMedia(), "a11.txt"),
+    &genai.UploadFileConfig{
+        MIMEType: "text/plain",
+    },
+)
+if err != nil {
+    log.Fatal(err)
+}
+parts := []*genai.Part{
+    genai.NewPartFromURI(document.URI, document.MIMEType),
+}
+contents := []*genai.Content{
+    genai.NewContentFromParts(parts, genai.RoleUser),
+}
 
-{% section class="api-ref-property-list" %}
-  **model**: {% mark %}required{% /mark %} `string`
+cache, err := client.Caches.Create(ctx, modelName, &genai.CreateCachedContentConfig{
+    Contents: contents,
+    SystemInstruction: genai.NewContentFromText(
+        "You are an expert analyzing transcripts.", genai.RoleUser,
+    ),
+})
+if err != nil {
+    log.Fatal(err)
+}
 
-  Immutable. The name of the `Model` to use for cached content Format: `models/{model}`
+cache, err = client.Caches.Get(ctx, cache.Name, &genai.GetCachedContentConfig{})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println("Retrieved cache:")
+fmt.Println(cache)
+```
 
-  {% hr /%}
+## Response {#response .hide-from-toc}
 
-  {% details %}
-  {% summary %}
-  **expiration**: `Union type`
+**model**: required `string`
 
-  Specifies when this resource will expire.
+Immutable. The name of the `Model` to use for cached content Format: `models/{model}`
 
-  {% /summary %}
+**expiration**: `Union type`
 
-  Union field `expiration` can be only one of the following:
+Specifies when this resource will expire.
 
-  **expireTime**: `string`
+Union field `expiration` can be only one of the following:
 
-  Timestamp in UTC of when this resource is considered expired. This is *always* provided on output, regardless of what was sent on input.
+**expireTime**: `string`
 
-  {% /details %}
+Timestamp in UTC of when this resource is considered expired. This is *always* provided on output, regardless of what was sent on input.
 
-  {% hr /%}
+**name**: `string`
 
-  **name**: `string`
+Output only. Identifier. The resource name referring to the cached content. Format: `cachedContents/{id}`
 
-  Output only. Identifier. The resource name referring to the cached content. Format: `cachedContents/{id}`
+**displayName**: `string`
 
-  {% hr /%}
+Optional. Immutable. The user-generated meaningful display name of the cached content. Maximum 128 Unicode characters.
 
-  **displayName**: `string`
+**createTime**: `string`
 
-  Optional. Immutable. The user-generated meaningful display name of the cached content. Maximum 128 Unicode characters.
+Output only. Creation time of the cache entry.
 
-  {% hr /%}
+**updateTime**: `string`
 
-  **createTime**: `string`
+Output only. When the cache entry was last updated in UTC time.
 
-  Output only. Creation time of the cache entry.
+**usageMetadata**: `CachedContentUsageMetadata`
 
-  {% hr /%}
+Output only. Metadata on the usage of the cached content.
 
-  **updateTime**: `string`
+**totalTokenCount**: `integer`
 
-  Output only. When the cache entry was last updated in UTC time.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **usageMetadata**: `CachedContentUsageMetadata`
-
-  Output only. Metadata on the usage of the cached content.
-
-  {% /summary %}
-
-  **totalTokenCount**: `integer`
-
-  Total number of tokens that the cached content consumes.
-
-  {% /details %}
-
-{% /section %}
+Total number of tokens that the cached content consumes.
 

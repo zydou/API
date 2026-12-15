@@ -19,7 +19,7 @@ the network drops, or an API times out, Temporal automatically retries and
 resumes from the last completed step. No conversation history is lost, and no
 tool calls are incorrectly repeated.
 
-## Architecture  {% id="architecture" %}
+## Architecture {#architecture}
 
 The architecture consists of three parts:
 
@@ -36,7 +36,7 @@ In this example, you will place all three of these pieces in a single file
 them to allow for various deployment and scalability advantages. You will supply
 prompts to the agent with the Temporal CLI, so there is no client code to write.
 
-## Prerequisites  {% id="prerequisites" %}
+## Prerequisites {#prerequisites}
 
 To complete this guide, you'll need:
 
@@ -48,7 +48,7 @@ To complete this guide, you'll need:
 *   The [Temporal CLI](https://docs.temporal.io/cli) for running a local
     development server and starting Workflows.
 
-## Setup  {% id="setup" %}
+## Setup {#setup}
 
 Before you begin, ensure you have a
 [Temporal development server](https://docs.temporal.io/cli#start-dev-server)
@@ -79,26 +79,20 @@ can get an API key from
 echo "GOOGLE_API_KEY=your-api-key-here" > .env
 ```
 
-{% callout type="note" %}
-  Note: Only the worker process needs the API key. Whatever starts the
-  Workflow does not require it, and neither does the Workflow itself—the real
-  `genai.Client` is constructed on the worker and never crosses into Workflow
-  code, so no auth material can appear in Temporal's event history.
+> Note: Only the worker process needs the API key. Whatever starts the
+> Workflow does not require it, and neither does the Workflow itself—the real
+> `genai.Client` is constructed on the worker and never crosses into Workflow
+> code, so no auth material can appear in Temporal's event history.
 
-{% /callout %}
-
-## Implementation  {% id="implementation" %}
+## Implementation {#implementation}
 
 The rest of this tutorial walks through `durable_agent_worker.py` from top to
 bottom, building up the agent piece by piece. Create the file and follow along.
 
-{% callout type="note" %}
-  Note: The `temporalio.contrib.google_genai` integration is experimental. Its API
-  may change in future versions of the Temporal Python SDK.
+> Note: The `temporalio.contrib.google_genai` integration is experimental. Its API
+> may change in future versions of the Temporal Python SDK.
 
-{% /callout %}
-
-### Imports and sandbox setup  {% id="imports" %}
+### Imports and sandbox setup {#imports}
 
 Start with the imports that must be defined up-front. The
 `workflow.unsafe.imports_passed_through()` block tells Temporal's Workflow
@@ -122,7 +116,7 @@ You don't need to list `google.genai` here. The Temporal plugin you configure
 later adds it—along with `pydantic_core` and `annotated_types`—to the sandbox
 passthrough set for you.
 
-### System instructions  {% id="system-instructions" %}
+### System instructions {#system-instructions}
 
 Next, define the agent's personality. The system instructions tell the model how
 to behave. This agent is instructed to respond in haikus when no tools are
@@ -137,7 +131,7 @@ If no tools are needed, respond in haikus.
 """
 ```
 
-### Tool definitions  {% id="tool-definitions" %}
+### Tool definitions {#tool-definitions}
 
 Now define the tools the agent can use. Each tool is an ordinary Temporal
 Activity: an async function decorated with `@activity.defn`, with type-annotated
@@ -199,7 +193,7 @@ construction, and no dispatch table—the next section wraps these Activities wi
 `activity_as_tool()`, which passes each parameter through to the Activity
 positionally. Tools with zero, one, or several parameters all work.
 
-### The agent Workflow  {% id="agent-workflow" %}
+### The agent Workflow {#agent-workflow}
 
 Now you have all the pieces to finish building the agent. The `AgentWorkflow`
 class makes one `generate_content` call. `TemporalAsyncClient` is a drop-in
@@ -264,7 +258,7 @@ The agent is fully durable. If the worker crashes after several turns, Temporal
 picks up exactly where it left off without re-invoking already executed LLM
 calls or tool calls.
 
-### Retries  {% id="retries" %}
+### Retries {#retries}
 
 Temporal owns retries, so don't enable the Gemini SDK's own retry loop. Set
 retry behavior with a `retry_policy` on the Activity config instead:
@@ -304,7 +298,7 @@ client = TemporalAsyncClient(
 )
 ```
 
-### Worker startup  {% id="worker-startup" %}
+### Worker startup {#worker-startup}
 
 Finally, wire everything together. The Temporal worker connects to the Temporal
 service and acts as a scheduler for the Workflow and Activity tasks.
@@ -359,7 +353,7 @@ The plugin removes three pieces of boilerplate you would otherwise need here:
 *   No Gemini Activities in the `activities` list—the plugin registers them.
     You only register your own tools.
 
-## Run the agent  {% id="run-agent" %}
+## Run the agent {#run-agent}
 
 That's the entire agent. You don't need to write a client—the Temporal CLI can
 start the Workflow for you.
@@ -423,12 +417,12 @@ temporal workflow execute --type AgentWorkflow --task-queue gemini-agent \
 The last prompt doesn't require any tools, so the agent responds in a haiku
 based on the `SYSTEM_INSTRUCTIONS`.
 
-## Test durability  {% id="test-durability" %}
+## Test durability {#test-durability}
 
 Building on Temporal ensures your agent survives failures seamlessly. You can
 test this using two distinct experiments.
 
-### Simulating a network outage  {% id="network-outage" %}
+### Simulating a network outage {#network-outage}
 
 In this test, you'll temporarily disable your computer's internet connection,
 submit a Workflow, watch Temporal automatically retry, and then restore the
@@ -454,7 +448,7 @@ network to see it recover.
     terminal will print the final result.
 
 
-### Surviving a worker crash  {% id="worker-crash" %}
+### Surviving a worker crash {#worker-crash}
 
 In this test, you kill the worker mid-execution and restart it. Temporal replays
 the Workflow history (event sourcing) and resumes from the last completed
@@ -499,7 +493,7 @@ already completed are **not** re-executed—their results are instantly replayed
 from history (the event log), the timer resumes, and the Workflow finishes
 successfully.
 
-## Going further  {% id="going-further" %}
+## Going further {#going-further}
 
 The integration supports more than this tutorial covers. See the
 [plugin documentation](https://github.com/temporalio/sdk-python/tree/main/temporalio/contrib/google_genai)
@@ -517,7 +511,7 @@ for details:
     and the Workflow-side `TemporalAsyncClient`, setting `project` and
     `location` explicitly on the Workflow side so replay stays deterministic.
 
-## Further resources  {% id="further-resources" %}
+## Further resources {#further-resources}
 
 *   [Temporal documentation](https://docs.temporal.io/)
 *   [Temporal Python SDK](https://docs.temporal.io/develop/python)

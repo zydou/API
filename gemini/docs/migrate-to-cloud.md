@@ -23,297 +23,269 @@ Developer API and the Gemini platform API are now accessible
 through the unified [Google GenAI SDK](/docs/libraries) and the
 [Interactions API](/docs/interactions-overview).
 
-{% callout type="note" %}
-   Note: If you're using an AI coding assistant, install
-  the [Gemini API development skill](/docs/coding-agents) to give your agent
-  access to the latest documentation and best practices. 
+> Note: If you're using an AI coding assistant, install
+> the [Gemini API development skill](/docs/coding-agents) to give your agent
+> access to the latest documentation and best practices.
 
-{% /callout %}
-
-## Code comparison: Interactions API (recommended)  {% id="interactions-api" %}
+## Code comparison: Interactions API (recommended) {#interactions-api}
 
 The [Interactions API](/docs/interactions-overview) is the recommended way to
 build with Gemini models and agents. The following examples compare text
 generation between the Gemini Developer API and Gemini platform.
 
-### Python  {% id="interactions-python" %}
+### Python {#interactions-python}
 
 You can access both the Gemini Developer API and Gemini platform
 services through the `google-genai` library (`>= 2.3.0`). See the
 [libraries](/docs/libraries) page for instructions on how to install
 `google-genai`.
 
-{% tabs %}
-  {% tab label="Gemini Developer API" %}
-  ```py
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Explain how AI works in a few words",
-  )
-  print(interaction.output_text)
-  ```
+Gemini Developer API
 
-  {% /tab %}
+```py
+from google import genai
 
-  {% tab label="Gemini platform API" %}
-  ```py
-  from google import genai
-  
-  client = genai.Client(
-      enterprise=True, project="your-project-id", location="global"
-  )
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Explain how AI works in a few words",
-  )
-  print(interaction.output_text)
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Explain how AI works in a few words",
+)
+print(interaction.output_text)
+```
 
-{% /tabs %}
+Gemini platform API
 
-### JavaScript and TypeScript  {% id="interactions-javascript-and-typescript" %}
+```py
+from google import genai
+
+client = genai.Client(
+    enterprise=True, project="your-project-id", location="global"
+)
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Explain how AI works in a few words",
+)
+print(interaction.output_text)
+```
+
+### JavaScript and TypeScript {#interactions-javascript-and-typescript}
 
 You can access both Gemini Developer API and Gemini platform
 services through the `@google/genai` library (`>= 2.3.0`). See the
 [libraries](/docs/libraries) page for instructions on how to install
 `@google/genai`.
 
-{% tabs %}
-  {% tab label="Gemini Developer API" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Explain how AI works in a few words",
-  });
-  console.log(interaction.output_text);
-  ```
+Gemini Developer API
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="Gemini platform API" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({
-    enterprise: true,
-    project: "your_project",
-    location: "global",
-  });
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: "Explain how AI works in a few words",
-  });
-  console.log(interaction.output_text);
-  ```
+const ai = new GoogleGenAI({});
 
-  {% /tab %}
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Explain how AI works in a few words",
+});
+console.log(interaction.output_text);
+```
 
-{% /tabs %}
+Gemini platform API
 
-## Code comparison: generateContent API  {% id="generate-content-api" %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({
+  enterprise: true,
+  project: "your_project",
+  location: "global",
+});
+
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: "Explain how AI works in a few words",
+});
+console.log(interaction.output_text);
+```
+
+## Code comparison: generateContent API {#generate-content-api}
 
 While the Interactions API is recommended for new projects, the
 `generateContent` API remains supported.
 
-### Python  {% id="python" %}
+### Python {#python}
 
 You can access both the Gemini Developer API and Gemini platform
 services through the `google-genai` library. See the
 [libraries](/docs/libraries) page for instructions on how to install
 `google-genai`.
 
-{% tabs %}
-  
 
-  {% tab label="Gemini Developer API" %}
-  ```py
-  from google import genai
-  
-  client = genai.Client()
-  
-  response = client.models.generate_content(
-      model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
-  )
-  print(response.text)
-  ```
 
-  {% /tab %}
+Gemini Developer API
 
-  
+```py
+from google import genai
 
-  {% tab label="Gemini platform API" %}
-  ```py
-  from google import genai
-  
-  client = genai.Client(
-      vertexai=True, project='your-project-id', location='us-central1'
-  )
-  
-  response = client.models.generate_content(
-      model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
-  )
-  print(response.text)
-  ```
+client = genai.Client()
 
-  {% /tab %}
+response = client.models.generate_content(
+    model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
+)
+print(response.text)
+```
 
-  
 
-{% /tabs %}
 
-### JavaScript and TypeScript  {% id="javascript-and-typescript" %}
+Gemini platform API
+
+```py
+from google import genai
+
+client = genai.Client(
+    vertexai=True, project='your-project-id', location='us-central1'
+)
+
+response = client.models.generate_content(
+    model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
+)
+print(response.text)
+```
+
+
+
+### JavaScript and TypeScript {#javascript-and-typescript}
 
 You can access both Gemini Developer API and Gemini platform
 services through `@google/genai` library. See [libraries](/docs/libraries) page
 for instructions on how to install `@google/genai`.
 
-{% tabs %}
-  
 
-  {% tab label="Gemini Developer API" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const response = await ai.models.generateContent({
-      model: "gemini-4-hydrogen",
-      contents: "Explain how AI works in a few words",
-    });
-    console.log(response.text);
-  }
-  
-  await main();
-  ```
 
-  {% /tab %}
+Gemini Developer API
 
-  
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% tab label="Gemini platform API" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  const ai = new GoogleGenAI({
-     vertexai: true,
-     project: 'your_project',
-     location: 'your_location',
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const response = await ai.models.generateContent({
+    model: "gemini-4-hydrogen",
+    contents: "Explain how AI works in a few words",
+  });
+  console.log(response.text);
+}
+
+await main();
+```
+
+
+
+Gemini platform API
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+const ai = new GoogleGenAI({
+   vertexai: true,
+   project: 'your_project',
+   location: 'your_location',
+ });
+
+ async function main() {
+   const response = await ai.models.generateContent({
+     model: "gemini-4-hydrogen",
+     contents: "Explain how AI works in a few words",
    });
-  
-   async function main() {
-     const response = await ai.models.generateContent({
-       model: "gemini-4-hydrogen",
-       contents: "Explain how AI works in a few words",
-     });
-     console.log(response.text);
-   }
-  
-   await main();
-  ```
+   console.log(response.text);
+ }
 
-  {% /tab %}
+ await main();
+```
 
-  
 
-{% /tabs %}
 
-### Go  {% id="go" %}
+### Go {#go}
 
 You can access both Gemini Developer API and Gemini platform
 services through `google.golang.org/genai` library. See
 [libraries](/docs/libraries) page for instructions on how to install
 `google.golang.org/genai`.
 
-{% tabs %}
-  
 
-  {% tab label="Gemini Developer API" %}
-  ```go
-  import (
-    "context"
-    "encoding/json"
-    "fmt"
-    "log"
-    "google.golang.org/genai"
-  )
-  
-  // Your Google API key
-  const apiKey = "your-api-key"
-  
-  func main() {
-    ctx := context.Background()
-    client, err := genai.NewClient(ctx, nil)
-    if err != nil {
-        log.Fatal(err)
-    }
-  
-    // Call the GenerateContent method.
-    result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
-  
+
+Gemini Developer API
+
+```go
+import (
+  "context"
+  "encoding/json"
+  "fmt"
+  "log"
+  "google.golang.org/genai"
+)
+
+// Your Google API key
+const apiKey = "your-api-key"
+
+func main() {
+  ctx := context.Background()
+  client, err := genai.NewClient(ctx, nil)
+  if err != nil {
+      log.Fatal(err)
   }
-  ```
 
-  {% /tab %}
+  // Call the GenerateContent method.
+  result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
 
-  
+}
+```
 
-  {% tab label="Gemini platform API" %}
-  ```go
-  import (
-    "context"
-    "encoding/json"
-    "fmt"
-    "log"
-    "google.golang.org/genai"
-  )
-  
-  // Your Google Cloud project
-  const project = "your-project"
-  
-  // A Google Cloud location like "us-central1"
-  const location = "some-gcp-location"
-  
-  func main() {
-    ctx := context.Background()
-    client, err := genai.NewClient(ctx, &genai.ClientConfig
-    {
-             Project: project,
-        Location: location,
-        Backend: genai.BackendVertexAI,
-    })
-  
-    // Call the GenerateContent method.
-    result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
-  
-  }
-  ```
 
-  {% /tab %}
 
-  
+Gemini platform API
 
-{% /tabs %}
+```go
+import (
+  "context"
+  "encoding/json"
+  "fmt"
+  "log"
+  "google.golang.org/genai"
+)
 
-### Other use cases and platforms  {% id="other-use-cases-and-platforms" %}
+// Your Google Cloud project
+const project = "your-project"
+
+// A Google Cloud location like "us-central1"
+const location = "some-gcp-location"
+
+func main() {
+  ctx := context.Background()
+  client, err := genai.NewClient(ctx, &genai.ClientConfig
+  {
+           Project: project,
+      Location: location,
+      Backend: genai.BackendVertexAI,
+  })
+
+  // Call the GenerateContent method.
+  result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
+
+}
+```
+
+
+
+### Other use cases and platforms {#other-use-cases-and-platforms}
 
 Refer to use case specific guides on [Gemini Developer API Documentation](/docs)
 and
 [Gemini platform documentation](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/docs/overview)
 for other platforms and use cases.
 
-## Migration considerations  {% id="migration-considerations" %}
+## Migration considerations {#migration-considerations}
 
 When you migrate:
 
@@ -357,7 +329,7 @@ Important: If you have deleted a key that is still used in production and need
 to recover it, see
 [gcloud beta services api-keys undelete](https://cloud.google.com/sdk/gcloud/reference/beta/services/api-keys/undelete).
 
-## Next steps  {% id="next-steps" %}
+## Next steps {#next-steps}
 
 *   Explore the
     [Interactions API on Gemini platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/)

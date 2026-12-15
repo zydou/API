@@ -9,7 +9,7 @@
 This page provides a reference for all Interactions API error codes, describes the
 error response format, and explains how the API delivers errors for different request types.
 
-## Standard API error codes  {% id="api-error-codes" %}
+## Standard API error codes {#api-error-codes}
 
 These general request-level error codes correspond to standard HTTP status codes.
 Use the `code` field in your application logic to handle errors programmatically.
@@ -36,12 +36,11 @@ Use the `code` field in your application logic to handle errors programmatically
 | `service_unavailable` | 503 Service Unavailable | The service is temporarily overloaded or down. | Wait and retry with exponential backoff. |
 | `deadline_exceeded` | 504 Gateway Timeout | The request didn't finish within the deadline. | Remove or increase client deadline setting to use the server default. |
 
-{% callout type="note" %}
-  Any error code not listed above falls back to the `snake_case` version of the HTTP status.
+> **Note:**
+> 
+> Any error code not listed above falls back to the `snake_case` version of the HTTP status.
 
-{% /callout %}
-
-## Generation blocked codes  {% id="generation-blocked-codes" %}
+## Generation blocked codes {#generation-blocked-codes}
 
 These error codes indicate that policy, safety, or content restrictions blocked the model's output. When you receive one of these codes, modify your input and retry.
 
@@ -59,7 +58,7 @@ These error codes indicate that policy, safety, or content restrictions blocked 
 | `image_other` | Unspecified reasons blocked image generation. |
 | `content_blocked` | An unspecified policy reason blocked the request. |
 
-## Generation error codes  {% id="generation-error-codes" %}
+## Generation error codes {#generation-error-codes}
 
 These error codes indicate a structural issue with the model's generated output (such as a malformed function call or an undeclared tool call).
 
@@ -72,7 +71,7 @@ These error codes indicate a structural issue with the model's generated output 
 | `too_many_tool_calls` | The model generated more tool calls than allowed. |
 | `missing_thought_signature` | The response is missing a required thought signature. |
 
-## Error response format  {% id="error-schema" %}
+## Error response format {#error-schema}
 
 All errors from the Interactions API return an `error` object containing a `code` and `message`. For example, passing an unsupported tool type returns:
 
@@ -90,11 +89,11 @@ All errors from the Interactions API return an `error` object containing a `code
 | `code` | string | A machine-readable error code in `snake_case`. |
 | `message` | string | A human-readable description of what went wrong. |
 
-## How errors are delivered  {% id="error-delivery" %}
+## How errors are delivered {#error-delivery}
 
 The API delivers errors differently depending on whether you make a standard HTTP request or a streaming (SSE) request.
 
-### Standard HTTP requests  {% id="http-errors" %}
+### Standard HTTP requests {#http-errors}
 
 For standard (non-streaming) requests, the API sets the HTTP response status code (such as `400 Bad Request`, `401 Unauthorized`, or `429 Too Many Requests`) and returns an `error` object in the JSON response body:
 
@@ -107,7 +106,7 @@ For standard (non-streaming) requests, the API sets the HTTP response status cod
 }
 ```
 
-### Streaming (SSE) requests  {% id="sse-errors" %}
+### Streaming (SSE) requests {#sse-errors}
 
 For streaming requests (`stream: true`), the API sends error events over the Server-Sent Events (SSE) stream with `event_type` set to `"error"`. The `error` field contains the same `code` and `message` structure:
 
@@ -123,7 +122,7 @@ For streaming requests (`stream: true`), the API sends error events over the Ser
 
 For the full SSE event schema, see the [Interactions API Reference](/api-reference/interactions-api).
 
-## Live API WebSocket close codes  {% id="live-api-websocket-close-codes" %}
+## Live API WebSocket close codes {#live-api-websocket-close-codes}
 
 The [Live API](/docs/live-api) (`BidiGenerateContent` / `BidiGenerateContentConstrained`) communicates over persistent WebSockets and maps backend HTTP/gRPC statuses to standard RFC 6455 WebSocket close codes. Always handle `onclose` and `onerror` callbacks (or `APIError` exceptions in Python) and inspect both the close `code` and `reason`.
 
@@ -135,7 +134,7 @@ The [Live API](/docs/live-api) (`BidiGenerateContent` / `BidiGenerateContentCons
 | `1008` | Policy Violation | `401 UNAUTHENTICATED`, `403 PERMISSION_DENIED`, `404 NOT_FOUND`, `409 ABORTED`, `409 ALREADY_EXISTS`, `412 Precondition Failed`, `501 UNIMPLEMENTED` | **120-second client inactivity timeout** (`"Session closed due to client inactivity."`, `409 ABORTED`), unheeded `GoAway` past drain deadline on models such as `gemini-4-live-translate` and `gemini-3.1-flash-live-preview` (`409 ABORTED`), invalid/expired API key or ephemeral token, unsupported model/region, or duplicate concurrent session on the same resumption handle (`409 ALREADY_EXISTS`). | Inspect the close `reason`. For inactivity timeouts, close sessions during pauses and reconnect on demand ([inactivity timeout guide](/docs/live-api/session-management#inactivity-timeout)). For auth/config errors, verify credentials and model access. |
 | `1011` | Internal Error | `429 RESOURCE_EXHAUSTED`, `500 INTERNAL`, `503 UNAVAILABLE`, `504 DEADLINE_EXCEEDED` | Session exceeded maximum duration or unheeded `GoAway` past drain deadline on models such as `gemini-4-live` (`504 DEADLINE_EXCEEDED`), rate/quota limit exceeded, or transient server error. | Wait and reconnect with exponential backoff; verify [rate limits](/docs/rate-limits) and handle [`GoAway`](/docs/live-api/session-management#goaway-message) notices before max session duration. |
 
-### Live API `409` (`ABORTED` and `ALREADY_EXISTS`) conditions  {% id="live-api-409-aborted" %}
+### Live API `409` (`ABORTED` and `ALREADY_EXISTS`) conditions {#live-api-409-aborted}
 
 In API logs and telemetry for Live API sessions, HTTP `409` (delivered over WebSockets as close code `1008`) occurs in these main scenarios:
 
@@ -143,7 +142,7 @@ In API logs and telemetry for Live API sessions, HTTP `409` (delivered over WebS
 * **Session deadline after `GoAway` (`409 ABORTED` / `504 DEADLINE_EXCEEDED`):** Remaining connected past the `timeLeft` drain window signaled in a [`GoAway`](/docs/live-api/session-management#goaway-message) message closes with `409 ABORTED` (WebSocket `1008`) on models such as `gemini-4-live-translate` and `gemini-3.1-flash-live-preview`, or `504 DEADLINE_EXCEEDED` (WebSocket `1011`) on models such as `gemini-4-live`.
 * **Concurrent session conflict (`409 ALREADY_EXISTS`):** A second connection attempted to attach to an already active session resumption handle on conversational Live models.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * [API troubleshooting](/docs/troubleshooting): Resolve common issues and error scenarios.
 * [Rate limits](/docs/rate-limits): Learn about request limits and quota handling.

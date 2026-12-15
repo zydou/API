@@ -6,672 +6,475 @@
 
 # Creating an environment
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/environments`
+`POST` `https://generativelanguage.googleapis.com/v1beta/environments`
 
 Creates an environment.
 
-{% two-column-layout %}
-  {% left-column %}
-## Request Body  {% class="hide-from-toc" id="request-body" %}
+## Request Body {#request-body .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  Network configuration for the environment.
+Network configuration for the environment.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  **Possible Types:** {% class="api-ref-label" %}
+**EnvironmentNetworkEgressAllowlist**
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+Network egress configuration for the environment.
 
-  {% /summary %}
+**allowlist**: `EgressRule array` or `string enum`
 
-  Network egress configuration for the environment.
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+**Possible Types:** {.api-ref-label}
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+**EgressRule array**
 
-  {% /summary %}
+A single domain allowlist rule with optional header injection.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**domain**: required `string`
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% /summary %}
+**transform**: `object`
 
-  A single domain allowlist rule with optional header injection.
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**credential**: `string`
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+Optional. Reference to a server-managed Credential resource by ID.
 
-  **transform**: `object`
+**string enum**
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+Possible values:
 
-  **credential**: `string`
+- `disabled`: All network egress is blocked.
 
-  Optional. Reference to a server-managed Credential resource by ID.
+**string enum**
 
-  {% /details %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **string enum**
+- `disabled`: All network egress is blocked.
 
-  {% /summary %}
+**sources**: `Source array`
 
-  Possible values:
+Sources to be mounted into the environment.
 
-  - `disabled`: All network egress is blocked.
+**type**: `string enum`
 
-  {% /details %}
+Possible values:
 
-  {% /details %}
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  {% /details %}
+**source**: `string`
 
-  {% details %}
-  {% summary %}
-  **string enum**
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  {% /summary %}
+**target**: `string`
 
-  Possible values:
+Where the source should appear in the environment.
 
-  - `disabled`: All network egress is blocked.
+**content**: `string`
 
-  {% /details %}
+The inline content if `type` is `INLINE`.
 
-  {% /details %}
+**encoding**: `string`
 
-  {% hr /%}
+Optional encoding for inline content (e.g. `base64`).
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+**env**: `object` or `string`
 
-  Sources to be mounted into the environment.
+Environment variables to set in the sandbox environment.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+**string**
 
-  {% /summary %}
+A direct string value.
 
-  Possible values:
+**mode**: `string enum`
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+The compute lifecycle mode for this environment.
 
-  {% /details %}
+Possible values:
 
-  **source**: `string`
+- `on_demand`: The compute lifecycle mode for this environment.
+- `self_hosted`: The compute lifecycle mode for this environment.
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+**custom_config**: `object`
 
-  **target**: `string`
+Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
-  Where the source should appear in the environment.
+**from_environment**: `string`
 
-  **content**: `string`
+Optional. The source environment to copy/fork from. Format: `environments/{environment_id}` or `{environment_id}`. When specified, `sources` and `env` must be empty.
 
-  The inline content if `type` is `INLINE`.
+**system_instruction**: `string`
 
-  **encoding**: `string`
+Optional. System instruction applied to interactions running in this environment. Only supported for `SELF_HOSTED` environments, where it is recommended.
 
-  Optional encoding for inline content (e.g. `base64`).
+**Example request** {.example-heading}
 
-  {% /details %}
+Create
 
-  {% hr /%}
+REST
 
-  {% details %}
-  {% summary %}
-  **env**: `object` or `string`
+```sh
+curl -X POST https://generativelanguage.googleapis.com/v1beta/environments \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sources": [{
+      "type": "inline",
+      "target": "main.py",
+      "content": "print(\"Hello, World!\")"
+    }]
+  }'
+```
 
-  Environment variables to set in the sandbox environment.
+Python
 
-  {% /summary %}
+```python
+from google import genai
 
-  **Possible Types:** {% class="api-ref-label" %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
-
-  The compute lifecycle mode for this environment.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `on_demand`: The compute lifecycle mode for this environment.
-  - `self_hosted`: The compute lifecycle mode for this environment.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **custom_config**: `object`
-
-  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
-
-  {% hr /%}
-
-  **from_environment**: `string`
-
-  Optional. The source environment to copy/fork from. Format: `environments/{environment_id}` or `{environment_id}`. When specified, `sources` and `env` must be empty.
-
-  {% hr /%}
-
-  **system_instruction**: `string`
-
-  Optional. System instruction applied to interactions running in this environment. Only supported for `SELF_HOSTED` environments, where it is recommended.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
-
-  {% tabs %}
-  {% tab label="Create" %}
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST https://generativelanguage.googleapis.com/v1beta/environments \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "sources": [{
+client = genai.Client(http_options={"api_version": "v1beta"})
+environment = client.environments.create(
+    sources=[{
         "type": "inline",
         "target": "main.py",
-        "content": "print(\"Hello, World!\")"
-      }]
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  environment = client.environments.create(
-      sources=[{
-          "type": "inline",
-          "target": "main.py",
-          "content": "print('Hello, World!')",
-      }]
-  )
-  print(environment.id)
-  ```
-
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
-  const environment = await ai.environments.create({
-    sources: [
-      {
-        type: 'inline',
-        target: 'main.py',
-        content: "print('Hello, World!')",
-      },
-    ],
-  });
-  if (!environment.id) {
-    throw new Error('Environment creation failed: ID is undefined');
-  }
-  console.log(environment.id);
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.environments.CreateEnvironmentRequest;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.gaos.models.interactions.Source;
-  import com.google.genai.gaos.models.interactions.SourceType;
-  import com.google.genai.types.HttpOptions;
-  import java.util.List;
-  
-  Client client =
-      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  CreateEnvironmentRequest request =
-      CreateEnvironmentRequest.builder()
-          .sources(
-              List.of(
-                  Source.builder()
-                      .type(SourceType.INLINE)
-                      .target("main.py")
-                      .content("print('Hello, World!')")
-                      .build()))
-          .build();
-  com.google.genai.gaos.models.environments.Environment environment =
-      client.environments.createEnvironment(request).environment().orElseThrow();
-  System.out.println(environment.id().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "google.golang.org/genai"
-      gaos_environments "google.golang.org/genai/interactions/models/environments"
-      gaos_interactions "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{
-          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      req := operations.CreateEnvironmentRequest{
-          Body: gaos_environments.CreateEnvironmentRequest{
-              Sources: []gaos_interactions.Source{
-                  {
-                      Type:    genai.Ptr(gaos_interactions.SourceTypeInline),
-                      Target:  genai.Ptr("main.py"),
-                      Content: genai.Ptr("print('Hello, World!')"),
-                  },
-              },
-          },
-      }
-  
-      res, err := client.Environments.CreateEnvironment(ctx, req)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.Environment != nil && res.Environment.ID != "" {
-          fmt.Println(res.Environment.ID)
-  
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /tab %}
-
-  {% tab label="Copy" %}
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST https://generativelanguage.googleapis.com/v1beta/environments \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "from_environment": "environments/env_abc123"
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  
-  environment = client.environments.create(
-      from_environment=source_env.id,
-  )
-  print(environment.id)
-  ```
-
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
-  
-  
-  const environment = await ai.environments.create({
-    from_environment: sourceEnv.id,
-  });
-  if (!environment.id) {
-    throw new Error('Environment creation failed: ID is undefined');
-  }
-  console.log(environment.id);
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.environments.CreateEnvironmentRequest;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.types.HttpOptions;
-  
-  Client client =
-      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  
-  CreateEnvironmentRequest request =
-      CreateEnvironmentRequest.builder().fromEnvironment(sourceEnvId).build();
-  com.google.genai.gaos.models.environments.Environment environment =
-      client.environments.createEnvironment(request).environment().orElseThrow();
-  System.out.println(environment.id().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "google.golang.org/genai"
-      gaos_environments "google.golang.org/genai/interactions/models/environments"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{
-          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-  
-      res, err := client.Environments.CreateEnvironment(ctx, operations.CreateEnvironmentRequest{
-          Body: gaos_environments.CreateEnvironmentRequest{
-              FromEnvironment: genai.Ptr(sourceEnvID),
-          },
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.Environment != nil && res.Environment.ID != "" {
-          fmt.Println(res.Environment.ID)
-  
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /right-column %}
+        "content": "print('Hello, World!')",
+    }]
+)
+print(environment.id)
+```
+
+JavaScript
+
+```javascript
+import {GoogleGenAI} from '@google/genai';
+
+const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+const environment = await ai.environments.create({
+  sources: [
+    {
+      type: 'inline',
+      target: 'main.py',
+      content: "print('Hello, World!')",
+    },
+  ],
+});
+if (!environment.id) {
+  throw new Error('Environment creation failed: ID is undefined');
+}
+console.log(environment.id);
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.environments.CreateEnvironmentRequest;
+import com.google.genai.gaos.models.environments.Environment;
+import com.google.genai.gaos.models.interactions.Source;
+import com.google.genai.gaos.models.interactions.SourceType;
+import com.google.genai.types.HttpOptions;
+import java.util.List;
+
+Client client =
+    Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+CreateEnvironmentRequest request =
+    CreateEnvironmentRequest.builder()
+        .sources(
+            List.of(
+                Source.builder()
+                    .type(SourceType.INLINE)
+                    .target("main.py")
+                    .content("print('Hello, World!')")
+                    .build()))
+        .build();
+com.google.genai.gaos.models.environments.Environment environment =
+    client.environments.createEnvironment(request).environment().orElseThrow();
+System.out.println(environment.id().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "google.golang.org/genai"
+    gaos_environments "google.golang.org/genai/interactions/models/environments"
+    gaos_interactions "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{
+        HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    req := operations.CreateEnvironmentRequest{
+        Body: gaos_environments.CreateEnvironmentRequest{
+            Sources: []gaos_interactions.Source{
+                {
+                    Type:    genai.Ptr(gaos_interactions.SourceTypeInline),
+                    Target:  genai.Ptr("main.py"),
+                    Content: genai.Ptr("print('Hello, World!')"),
+                },
+            },
+        },
+    }
+
+    res, err := client.Environments.CreateEnvironment(ctx, req)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if res.Environment != nil && res.Environment.ID != "" {
+        fmt.Println(res.Environment.ID)
+
+    }
+}
+```
 
-{% /two-column-layout %}
-
-## Response  {% class="hide-from-toc" id="response" %}
+Copy
 
-{% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+REST
 
-  Output only. The ID of the environment.
+```sh
+curl -X POST https://generativelanguage.googleapis.com/v1beta/environments \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from_environment": "environments/env_abc123"
+  }'
+```
 
-  {% hr /%}
+Python
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+```python
+from google import genai
 
-  Sources to be mounted into the environment.
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /summary %}
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+environment = client.environments.create(
+    from_environment=source_env.id,
+)
+print(environment.id)
+```
 
-  {% /summary %}
+JavaScript
 
-  Possible values:
+```javascript
+import {GoogleGenAI} from '@google/genai';
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 
-  {% /details %}
 
-  **source**: `string`
+const environment = await ai.environments.create({
+  from_environment: sourceEnv.id,
+});
+if (!environment.id) {
+  throw new Error('Environment creation failed: ID is undefined');
+}
+console.log(environment.id);
+```
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+Java
 
-  **target**: `string`
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.environments.CreateEnvironmentRequest;
+import com.google.genai.gaos.models.environments.Environment;
+import com.google.genai.types.HttpOptions;
 
-  Where the source should appear in the environment.
+Client client =
+    Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
 
-  **content**: `string`
 
-  The inline content if `type` is `INLINE`.
+CreateEnvironmentRequest request =
+    CreateEnvironmentRequest.builder().fromEnvironment(sourceEnvId).build();
+com.google.genai.gaos.models.environments.Environment environment =
+    client.environments.createEnvironment(request).environment().orElseThrow();
+System.out.println(environment.id().orElse(""));
+```
 
-  **encoding**: `string`
+Go
 
-  Optional encoding for inline content (e.g. `base64`).
+```go
+package main
 
-  {% /details %}
+import (
+    "context"
+    "fmt"
+    "log"
+    "google.golang.org/genai"
+    gaos_environments "google.golang.org/genai/interactions/models/environments"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% hr /%}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{
+        HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  **created**: `string`
 
-  Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+    res, err := client.Environments.CreateEnvironment(ctx, operations.CreateEnvironmentRequest{
+        Body: gaos_environments.CreateEnvironmentRequest{
+            FromEnvironment: genai.Ptr(sourceEnvID),
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% hr /%}
+    if res.Environment != nil && res.Environment.ID != "" {
+        fmt.Println(res.Environment.ID)
 
-  **updated**: `string`
+    }
+}
+```
 
-  Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+## Response {#response .hide-from-toc}
 
-  {% hr /%}
+**id**: required `string`
 
-  **last_accessed**: `string`
+Output only. The ID of the environment.
 
-  Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+**sources**: `Source array`
 
-  {% hr /%}
+Sources to be mounted into the environment.
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+**type**: `string enum`
 
-  Output only. The status of the environment container.
+Possible values:
 
-  {% /summary %}
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  Possible values:
+**source**: `string`
 
-  - `active`: Output only. The status of the environment container.
-  - `expired`: Output only. The status of the environment container.
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  {% /details %}
+**target**: `string`
 
-  {% hr /%}
+Where the source should appear in the environment.
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**content**: `string`
 
-  Network configuration for the environment.
+The inline content if `type` is `INLINE`.
 
-  {% /summary %}
+**encoding**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Optional encoding for inline content (e.g. `base64`).
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+**created**: `string`
 
-  {% /summary %}
+Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  Network egress configuration for the environment.
+**updated**: `string`
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+**last_accessed**: `string`
 
-  {% /summary %}
+Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  **Possible Types:** {% class="api-ref-label" %}
+**status**: `string enum`
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+Output only. The status of the environment container.
 
-  {% /summary %}
+Possible values:
 
-  A single domain allowlist rule with optional header injection.
+- `active`: Output only. The status of the environment container.
+- `expired`: Output only. The status of the environment container.
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+Network configuration for the environment.
 
-  **transform**: `object`
+**Possible Types:** {.api-ref-label}
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+**EnvironmentNetworkEgressAllowlist**
 
-  **credential**: `string`
+Network egress configuration for the environment.
 
-  Optional. Reference to a server-managed Credential resource by ID.
+**allowlist**: `EgressRule array` or `string enum`
 
-  {% /details %}
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  {% details %}
-  {% summary %}
-  **string enum**
+**Possible Types:** {.api-ref-label}
 
-  {% /summary %}
+**EgressRule array**
 
-  Possible values:
+A single domain allowlist rule with optional header injection.
 
-  - `disabled`: All network egress is blocked.
+**domain**: required `string`
 
-  {% /details %}
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% /details %}
+**transform**: `object`
 
-  {% /details %}
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  {% details %}
-  {% summary %}
-  **string enum**
+**credential**: `string`
 
-  {% /summary %}
+Optional. Reference to a server-managed Credential resource by ID.
 
-  Possible values:
+**string enum**
 
-  - `disabled`: All network egress is blocked.
+Possible values:
 
-  {% /details %}
+- `disabled`: All network egress is blocked.
 
-  {% /details %}
+**string enum**
 
-  {% hr /%}
+Possible values:
 
-  **file_count**: `string`
+- `disabled`: All network egress is blocked.
 
-  Output only. The number of files in the environment, output only.
+**file_count**: `string`
 
-  {% hr /%}
+Output only. The number of files in the environment, output only.
 
-  **size_bytes**: `string`
+**size_bytes**: `string`
 
-  Output only. The total size of the environment files in bytes, output only.
+Output only. The total size of the environment files in bytes, output only.
 
-  {% hr /%}
+**mode**: `string enum`
 
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
+Output only. The compute lifecycle mode for this environment.
 
-  Output only. The compute lifecycle mode for this environment.
+Possible values:
 
-  {% /summary %}
+- `on_demand`: Output only. The compute lifecycle mode for this environment.
+- `self_hosted`: Output only. The compute lifecycle mode for this environment.
 
-  Possible values:
+**custom_config**: `object`
 
-  - `on_demand`: Output only. The compute lifecycle mode for this environment.
-  - `self_hosted`: Output only. The compute lifecycle mode for this environment.
+Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
 
-  {% /details %}
+**environment_key**: `string`
 
-  {% hr /%}
-
-  **custom_config**: `object`
-
-  Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
-
-  {% hr /%}
-
-  **environment_key**: `string`
-
-  Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.
-
-{% /section %}
+Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.
 

@@ -6,248 +6,176 @@
 
 # Getting a file
 
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/files/{file}`
+`GET` `https://generativelanguage.googleapis.com/v1beta/files/{file}`
 
 Gets the metadata for the given [`File`](/api-reference/files#Resource:File).
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
-
-  {% section class="api-ref-property-list" %}
-  **file**: {% mark %}required{% /mark %} `string`
-
-  The file ID. Forms the resource name `files/{file}`.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
-
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  name=$(jq ".file.name" file_info.json)
-  # Get the file of interest to check state
-  curl https://generativelanguage.googleapis.com/v1beta/files/$name > file_info.json
-  # Print some information about the file you got
-  name=$(jq ".file.name" file_info.json)
-  echo name=$name
-  file_uri=$(jq ".file.uri" file_info.json)
-  echo file_uri=$file_uri
-  ```
-
-  {% /tab %}
-
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  myfile = client.files.upload(file=media / "poem.txt")
-  file_name = myfile.name
-  print(file_name)  # "files/*"
-  
-  myfile = client.files.get(name=file_name)
-  print(myfile)
-  ```
+## Parameters {#parameters .hide-from-toc}
+
+**file**: required `string`
 
-  {% /tab %}
+The file ID. Forms the resource name `files/{file}`.
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // Make sure to include the following import:
-  // import {GoogleGenAI} from '@google/genai';
-  const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
-  const myfile = await ai.files.upload({
-    file: path.join(media, 'poem.txt'),
-  });
-  const fileName = myfile.name;
-  console.log(fileName);
-  
-  const fetchedFile = await ai.files.get({name: fileName});
-  console.log(fetchedFile);
-  ```
+**Example request** {.example-heading}
 
-  {% /tab %}
+REST
 
-  {% tab label="Go" %}
-  ```go
-  ctx := context.Background()
-  client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:  os.Getenv("GEMINI_API_KEY"),
-      Backend: genai.BackendGeminiAPI,
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  myfile, err := client.Files.UploadFromPath(
-      ctx,
-      filepath.Join(getMedia(), "poem.txt"),
-      &genai.UploadFileConfig{
-          MIMEType: "text/plain",
-      },
-  )
-  if err != nil {
-      log.Fatal(err)
-  }
-  fileName := myfile.Name
-  fmt.Println(fileName)
-  file, err := client.Files.Get(ctx, fileName, nil)
-  if err != nil {
-      log.Fatal(err)
-  }
-  fmt.Println(file)
-  ```
+```sh
+name=$(jq ".file.name" file_info.json)
+# Get the file of interest to check state
+curl https://generativelanguage.googleapis.com/v1beta/files/$name > file_info.json
+# Print some information about the file you got
+name=$(jq ".file.name" file_info.json)
+echo name=$name
+file_uri=$(jq ".file.uri" file_info.json)
+echo file_uri=$file_uri
+```
 
-  {% /tab %}
+Python
 
-  {% /tabs %}
+```python
+from google import genai
 
-  {% /right-column %}
+client = genai.Client()
+myfile = client.files.upload(file=media / "poem.txt")
+file_name = myfile.name
+print(file_name)  # "files/*"
 
-{% /two-column-layout %}
+myfile = client.files.get(name=file_name)
+print(myfile)
+```
 
-## Response  {% class="hide-from-toc" id="response" %}
+JavaScript
 
-{% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **metadata**: `Union type`
+```javascript
+// Make sure to include the following import:
+// import {GoogleGenAI} from '@google/genai';
+const ai = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY});
+const myfile = await ai.files.upload({
+  file: path.join(media, 'poem.txt'),
+});
+const fileName = myfile.name;
+console.log(fileName);
 
-  Metadata for the File.
+const fetchedFile = await ai.files.get({name: fileName});
+console.log(fetchedFile);
+```
 
-  {% /summary %}
+Go
 
-  Union field `metadata` can be only one of the following:
+```go
+ctx := context.Background()
+client, err := genai.NewClient(ctx, &genai.ClientConfig{
+    APIKey:  os.Getenv("GEMINI_API_KEY"),
+    Backend: genai.BackendGeminiAPI,
+})
+if err != nil {
+    log.Fatal(err)
+}
+myfile, err := client.Files.UploadFromPath(
+    ctx,
+    filepath.Join(getMedia(), "poem.txt"),
+    &genai.UploadFileConfig{
+        MIMEType: "text/plain",
+    },
+)
+if err != nil {
+    log.Fatal(err)
+}
+fileName := myfile.Name
+fmt.Println(fileName)
+file, err := client.Files.Get(ctx, fileName, nil)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(file)
+```
 
-  {% details %}
-  {% summary %}
-  **videoMetadata**: `VideoFileMetadata`
+## Response {#response .hide-from-toc}
 
-  Output only. Metadata for a video.
+**metadata**: `Union type`
 
-  {% /summary %}
+Metadata for the File.
 
-  **videoDuration**: `string`
+Union field `metadata` can be only one of the following:
 
-  Duration of the video.
+**videoMetadata**: `VideoFileMetadata`
 
-  {% /details %}
+Output only. Metadata for a video.
 
-  {% /details %}
+**videoDuration**: `string`
 
-  {% hr /%}
+Duration of the video.
 
-  **name**: `string`
+**name**: `string`
 
-  Immutable. Identifier. The [`File`](/api-reference/files#Resource:File) resource name. The ID (name excluding the "files/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`
+Immutable. Identifier. The [`File`](/api-reference/files#Resource:File) resource name. The ID (name excluding the "files/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`
 
-  {% hr /%}
+**displayName**: `string`
 
-  **displayName**: `string`
+Optional. The human-readable display name for the [`File`](/api-reference/files#Resource:File). The display name must be no more than 512 characters in length, including spaces. Example: "Welcome Image"
 
-  Optional. The human-readable display name for the [`File`](/api-reference/files#Resource:File). The display name must be no more than 512 characters in length, including spaces. Example: "Welcome Image"
+**mimeType**: `string`
 
-  {% hr /%}
+Output only. MIME type of the file.
 
-  **mimeType**: `string`
+**sizeBytes**: `string`
 
-  Output only. MIME type of the file.
+Output only. Size of the file in bytes.
 
-  {% hr /%}
+**createTime**: `string`
 
-  **sizeBytes**: `string`
+Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was created.
 
-  Output only. Size of the file in bytes.
+**updateTime**: `string`
 
-  {% hr /%}
+Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was last updated.
 
-  **createTime**: `string`
+**expirationTime**: `string`
 
-  Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was created.
+Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) will be deleted. Only set if the [`File`](/api-reference/files#Resource:File) is scheduled to expire.
 
-  {% hr /%}
+**sha256Hash**: `string`
 
-  **updateTime**: `string`
+Output only. SHA-256 hash of the uploaded bytes.
 
-  Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was last updated.
+**uri**: `string`
 
-  {% hr /%}
+Output only. The uri of the [`File`](/api-reference/files#Resource:File).
 
-  **expirationTime**: `string`
+**downloadUri**: `string`
 
-  Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) will be deleted. Only set if the [`File`](/api-reference/files#Resource:File) is scheduled to expire.
+Output only. The download uri of the [`File`](/api-reference/files#Resource:File).
 
-  {% hr /%}
+**state**: `string enum`
 
-  **sha256Hash**: `string`
+Output only. Processing state of the File.
 
-  Output only. SHA-256 hash of the uploaded bytes.
+Possible values:
 
-  {% hr /%}
+- `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
+- `PROCESSING`: File is being processed and cannot be used for inference yet.
+- `ACTIVE`: File is processed and available for inference.
+- `FAILED`: File failed processing.
 
-  **uri**: `string`
+**source**: `string enum`
 
-  Output only. The uri of the [`File`](/api-reference/files#Resource:File).
+Source of the File.
 
-  {% hr /%}
+Possible values:
 
-  **downloadUri**: `string`
+- `SOURCE_UNSPECIFIED`: Used if source is not specified.
+- `UPLOADED`: Indicates the file is uploaded by the user.
+- `GENERATED`: Indicates the file is generated by Google.
+- `REGISTERED`: Indicates the file is a registered, i.e. a Google Cloud Storage file.
 
-  Output only. The download uri of the [`File`](/api-reference/files#Resource:File).
+**error**: [`Status`](/api-reference/files/get-file#Resource:Status)
 
-  {% hr /%}
+Output only. Error status if File processing failed.
 
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
+## Data Models {#data-models .hide-from-toc}
 
-  Output only. Processing state of the File.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
-  - `PROCESSING`: File is being processed and cannot be used for inference yet.
-  - `ACTIVE`: File is processed and available for inference.
-  - `FAILED`: File failed processing.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **source**: `string enum`
-
-  Source of the File.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `SOURCE_UNSPECIFIED`: Used if source is not specified.
-  - `UPLOADED`: Indicates the file is uploaded by the user.
-  - `GENERATED`: Indicates the file is generated by Google.
-  - `REGISTERED`: Indicates the file is a registered, i.e. a Google Cloud Storage file.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **error**: [`Status`](/api-reference/files/get-file#Resource:Status)
-
-  Output only. Error status if File processing failed.
-
-{% /section %}
-
-## Data Models  {% class="hide-from-toc" id="data-models" %}
-
-### Status  {% class="hide-from-toc" id="Resource:Status" %}
+### Status {#Resource:Status .hide-from-toc}
 
 The [`Status`](/api-reference/files/get-file#Resource:Status) type defines a logical error model that is suitable for
 different programming environments, including REST APIs and RPC APIs. It is
@@ -259,22 +187,15 @@ You can find out more about this error model and how to work with it in the
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **code**: `integer`
+**code**: `integer`
 
-  The status code, which should be an enum value of google.rpc.Code.
+The status code, which should be an enum value of google.rpc.Code.
 
-  {% hr /%}
+**message**: `string`
 
-  **message**: `string`
+A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
 
-  A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
+**details**: `object array`
 
-  {% hr /%}
-
-  **details**: `object array`
-
-  A list of messages that carry the error details. There is a common set of message types for APIs to use.
-
-{% /section %}
+A list of messages that carry the error details. There is a common set of message types for APIs to use.
 

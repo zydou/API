@@ -20,247 +20,239 @@ are relevant to the user's specified location or general area.
   on user-provided locations.
 
 
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 This example demonstrates how to integrate Grounding with Google Maps into your
 application to provide accurate, location-aware responses to user queries. The
 prompt asks for local recommendations with an optional user location, enabling
 the Gemini model to use Google Maps data.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # This will only work for SDK newer than 2.0.0
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="What are the best Italian restaurants within a 15-minute walk from here?",
-      tools=[{
-          "type": "google_maps",
-          "latitude": 34.050481,
-          "longitude": -118.248526
-      }]
-  )
-  
-  # Print the model's text response and annotations
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-                  if content_block.annotations:
-                      print("\nSources:")
-                      for annotation in content_block.annotations:
-                          if annotation.type == "place_citation":
-                              print(f" - {annotation.name}: {annotation.url}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# This will only work for SDK newer than 2.0.0
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // This will only work for SDK newer than 2.0.0
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "What are the best Italian restaurants within a 15-minute walk from here?",
-      tools: [{
-        type: "google_maps",
-        latitude: 34.050481,
-        longitude: -118.248526
-      }]
-    });
-  
-    // Print the model's text response and annotations
-    for (const step of interaction.steps) {
-      if (step.type === 'model_output') {
-        for (const contentBlock of step.content || []) {
-          if (contentBlock.type === 'text') {
-            console.log(contentBlock.text);
-            if (contentBlock.annotations) {
-              console.log("\nSources:");
-              for (const annotation of contentBlock.annotations) {
-                if (annotation.type === 'place_citation') {
-                  console.log(` - {annotation.name}: {annotation.url}`);
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Annotation;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.GoogleMaps;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.PlaceCitation;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(
-              InteractionsInput.of(
-                  "What are the best Italian restaurants within a 15-minute walk from here?"))
-          .tools(
-              Arrays.asList(
-                  GoogleMaps.builder().latitude(34.050481).longitude(-118.248526).build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  // Print the model's text response and annotations
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof ModelOutputStep) {
-        ModelOutputStep outputStep = (ModelOutputStep) step;
-        if (outputStep.content().isPresent()) {
-          for (Content contentBlock : outputStep.content().get()) {
-            if (contentBlock instanceof TextContent) {
-              TextContent textContent = (TextContent) contentBlock;
-              System.out.println(textContent.text().orElse(""));
-              if (textContent.annotations().isPresent()
-                  && !textContent.annotations().get().isEmpty()) {
-                System.out.println("\nSources:");
-                for (Annotation annotation : textContent.annotations().get()) {
-                  if (annotation instanceof PlaceCitation) {
-                    PlaceCitation citation = (PlaceCitation) annotation;
-                    System.out.printf(
-                        "  - %s: %s%n", citation.name().orElse(""), citation.url().orElse(""));
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("What are the best Italian restaurants within a 15-minute walk from here?"),
-                  Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.GoogleMaps{
-                          Latitude:  genai.Ptr(34.050481),
-                          Longitude: genai.Ptr(-118.248526),
-                      }),
-                  },
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Print the model's text response and annotations
-      for _, step := range resp.Interaction.Steps {
-          if step.ModelOutputStep != nil {
-              for _, content := range step.ModelOutputStep.Content {
-                  if content.TextContent != nil {
-                      fmt.Println(content.TextContent.Text)
-                      if len(content.TextContent.Annotations) > 0 {
-                          fmt.Println("\nSources:")
-                          for _, annotation := range content.TextContent.Annotations {
-                              if annotation.PlaceCitation != nil {
-                                  c := annotation.PlaceCitation
-                                  name := ""
-                                  if c.Name != nil {
-                                      name = *c.Name
-                                  }
-                                  url := ""
-                                  if c.URL != nil {
-                                      url = *c.URL
-                                  }
-                                  fmt.Printf("  - %s: %s\n", name, url)
-                              }
-                          }
-                      }
-                  }
-              }
-          }
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  # Specifies the API revision to avoid breaking changes when they become default
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What are the best Italian restaurants within a 15-minute walk from here?",
-      "tools": [{
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="What are the best Italian restaurants within a 15-minute walk from here?",
+    tools=[{
         "type": "google_maps",
         "latitude": 34.050481,
         "longitude": -118.248526
-      }]
-    }'
-  ```
+    }]
+)
 
-  {% /tab %}
+# Print the model's text response and annotations
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+                if content_block.annotations:
+                    print("\nSources:")
+                    for annotation in content_block.annotations:
+                        if annotation.type == "place_citation":
+                            print(f" - {annotation.name}: {annotation.url}")
+```
 
-{% /tabs %}
+JavaScript
 
-## How Grounding with Google Maps works  {% id="how-it-works" %}
+```javascript
+// This will only work for SDK newer than 2.0.0
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "What are the best Italian restaurants within a 15-minute walk from here?",
+    tools: [{
+      type: "google_maps",
+      latitude: 34.050481,
+      longitude: -118.248526
+    }]
+  });
+
+  // Print the model's text response and annotations
+  for (const step of interaction.steps) {
+    if (step.type === 'model_output') {
+      for (const contentBlock of step.content || []) {
+        if (contentBlock.type === 'text') {
+          console.log(contentBlock.text);
+          if (contentBlock.annotations) {
+            console.log("\nSources:");
+            for (const annotation of contentBlock.annotations) {
+              if (annotation.type === 'place_citation') {
+                console.log(` - {annotation.name}: {annotation.url}`);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+await main();
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Annotation;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.GoogleMaps;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.PlaceCitation;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(
+            InteractionsInput.of(
+                "What are the best Italian restaurants within a 15-minute walk from here?"))
+        .tools(
+            Arrays.asList(
+                GoogleMaps.builder().latitude(34.050481).longitude(-118.248526).build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+// Print the model's text response and annotations
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof ModelOutputStep) {
+      ModelOutputStep outputStep = (ModelOutputStep) step;
+      if (outputStep.content().isPresent()) {
+        for (Content contentBlock : outputStep.content().get()) {
+          if (contentBlock instanceof TextContent) {
+            TextContent textContent = (TextContent) contentBlock;
+            System.out.println(textContent.text().orElse(""));
+            if (textContent.annotations().isPresent()
+                && !textContent.annotations().get().isEmpty()) {
+              System.out.println("\nSources:");
+              for (Annotation annotation : textContent.annotations().get()) {
+                if (annotation instanceof PlaceCitation) {
+                  PlaceCitation citation = (PlaceCitation) annotation;
+                  System.out.printf(
+                      "  - %s: %s%n", citation.name().orElse(""), citation.url().orElse(""));
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("What are the best Italian restaurants within a 15-minute walk from here?"),
+                Tools: []interactions.Tool{
+                    interactions.NewTool(interactions.GoogleMaps{
+                        Latitude:  genai.Ptr(34.050481),
+                        Longitude: genai.Ptr(-118.248526),
+                    }),
+                },
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Print the model's text response and annotations
+    for _, step := range resp.Interaction.Steps {
+        if step.ModelOutputStep != nil {
+            for _, content := range step.ModelOutputStep.Content {
+                if content.TextContent != nil {
+                    fmt.Println(content.TextContent.Text)
+                    if len(content.TextContent.Annotations) > 0 {
+                        fmt.Println("\nSources:")
+                        for _, annotation := range content.TextContent.Annotations {
+                            if annotation.PlaceCitation != nil {
+                                c := annotation.PlaceCitation
+                                name := ""
+                                if c.Name != nil {
+                                    name = *c.Name
+                                }
+                                url := ""
+                                if c.URL != nil {
+                                    url = *c.URL
+                                }
+                                fmt.Printf("  - %s: %s\n", name, url)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+REST
+
+```shell
+# Specifies the API revision to avoid breaking changes when they become default
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What are the best Italian restaurants within a 15-minute walk from here?",
+    "tools": [{
+      "type": "google_maps",
+      "latitude": 34.050481,
+      "longitude": -118.248526
+    }]
+  }'
+```
+
+## How Grounding with Google Maps works {#how-it-works}
 
 Grounding with Google Maps integrates the Gemini API with the Google Geo
 ecosystem by using the Maps API as a grounding source. When a user's query
@@ -293,7 +285,7 @@ The process typically involves:
    display citations.
 
 
-## Why and when to use Grounding with Google Maps  {% id="why-use" %}
+## Why and when to use Grounding with Google Maps {#why-use}
 
 Grounding with Google Maps is ideal for applications that require accurate,
 up-to-date, and location-specific information. It enhances the user experience
@@ -317,75 +309,137 @@ Grounding with Google Maps excels in use cases where proximity and current
 factual data are critical, such as finding the "best coffee shop near me" or
 getting directions.
 
-## Use cases  {% id="use-cases" %}
+## Use cases {#use-cases}
 
 Grounding with Google Maps supports a variety of location-aware use cases.
 
-### Handling place-specific questions  {% id="place-specific" %}
+### Handling place-specific questions {#place-specific}
 
 Ask detailed questions about a specific place to get answers based on Google
 user reviews and other Maps data.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # This will only work for SDK newer than 2.0.0
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Is there a cafe near the corner of 1st and Main that has outdoor seating?",
-      tools=[{
-          "type": "google_maps",
-          "latitude": 34.050481,
-          "longitude": -118.248526
-      }]
-  )
-  
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-                  if content_block.annotations:
-                      print("\nSources:")
-                      for annotation in content_block.annotations:
-                          if annotation.type == "place_citation":
-                              print(f" - {annotation.name}: {annotation.url}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# This will only work for SDK newer than 2.0.0
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // This will only work for SDK newer than 2.0.0
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Is there a cafe near the corner of 1st and Main that has outdoor seating?",
-      tools: [{
-        type: "google_maps",
-        latitude: 34.050481,
-        longitude: -118.248526
-      }]
-    });
-  
-    for (const step of interaction.steps) {
-      if (step.type === 'model_output') {
-        for (const contentBlock of step.content || []) {
-          if (contentBlock.type === 'text') {
-            console.log(contentBlock.text);
-            if (contentBlock.annotations) {
-              console.log("\nSources:");
-              for (const annotation of contentBlock.annotations) {
-                if (annotation.type === 'place_citation') {
-                  console.log(` - ${annotation.name}: ${annotation.url}`);
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Is there a cafe near the corner of 1st and Main that has outdoor seating?",
+    tools=[{
+        "type": "google_maps",
+        "latitude": 34.050481,
+        "longitude": -118.248526
+    }]
+)
+
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+                if content_block.annotations:
+                    print("\nSources:")
+                    for annotation in content_block.annotations:
+                        if annotation.type == "place_citation":
+                            print(f" - {annotation.name}: {annotation.url}")
+```
+
+JavaScript
+
+```javascript
+// This will only work for SDK newer than 2.0.0
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Is there a cafe near the corner of 1st and Main that has outdoor seating?",
+    tools: [{
+      type: "google_maps",
+      latitude: 34.050481,
+      longitude: -118.248526
+    }]
+  });
+
+  for (const step of interaction.steps) {
+    if (step.type === 'model_output') {
+      for (const contentBlock of step.content || []) {
+        if (contentBlock.type === 'text') {
+          console.log(contentBlock.text);
+          if (contentBlock.annotations) {
+            console.log("\nSources:");
+            for (const annotation of contentBlock.annotations) {
+              if (annotation.type === 'place_citation') {
+                console.log(` - ${annotation.name}: ${annotation.url}`);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+await main();
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Annotation;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.GoogleMaps;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.PlaceCitation;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(
+            InteractionsInput.of(
+                "Is there a cafe near the corner of 1st and Main that has outdoor seating?"))
+        .tools(
+            Arrays.asList(
+                GoogleMaps.builder().latitude(34.050481).longitude(-118.248526).build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof ModelOutputStep) {
+      ModelOutputStep outputStep = (ModelOutputStep) step;
+      if (outputStep.content().isPresent()) {
+        for (Content contentBlock : outputStep.content().get()) {
+          if (contentBlock instanceof TextContent) {
+            TextContent textContent = (TextContent) contentBlock;
+            System.out.println(textContent.text().orElse(""));
+            if (textContent.annotations().isPresent()
+                && !textContent.annotations().get().isEmpty()) {
+              System.out.println("\nSources:");
+              for (Annotation annotation : textContent.annotations().get()) {
+                if (annotation instanceof PlaceCitation) {
+                  PlaceCitation citation = (PlaceCitation) annotation;
+                  System.out.printf(
+                      "  - %s: %s%n", citation.name().orElse(""), citation.url().orElse(""));
                 }
               }
             }
@@ -394,212 +448,204 @@ user reviews and other Maps data.
       }
     }
   }
-  
-  await main();
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Annotation;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.GoogleMaps;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.PlaceCitation;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(
-              InteractionsInput.of(
-                  "Is there a cafe near the corner of 1st and Main that has outdoor seating?"))
-          .tools(
-              Arrays.asList(
-                  GoogleMaps.builder().latitude(34.050481).longitude(-118.248526).build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof ModelOutputStep) {
-        ModelOutputStep outputStep = (ModelOutputStep) step;
-        if (outputStep.content().isPresent()) {
-          for (Content contentBlock : outputStep.content().get()) {
-            if (contentBlock instanceof TextContent) {
-              TextContent textContent = (TextContent) contentBlock;
-              System.out.println(textContent.text().orElse(""));
-              if (textContent.annotations().isPresent()
-                  && !textContent.annotations().get().isEmpty()) {
-                System.out.println("\nSources:");
-                for (Annotation annotation : textContent.annotations().get()) {
-                  if (annotation instanceof PlaceCitation) {
-                    PlaceCitation citation = (PlaceCitation) annotation;
-                    System.out.printf(
-                        "  - %s: %s%n", citation.name().orElse(""), citation.url().orElse(""));
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
     }
-  }
-  ```
 
-  {% /tab %}
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
+                Tools: []interactions.Tool{
+                    interactions.NewTool(interactions.GoogleMaps{
+                        Latitude:  genai.Ptr(34.050481),
+                        Longitude: genai.Ptr(-118.248526),
+                    }),
+                },
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
-                  Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.GoogleMaps{
-                          Latitude:  genai.Ptr(34.050481),
-                          Longitude: genai.Ptr(-118.248526),
-                      }),
-                  },
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.ModelOutputStep != nil {
-              for _, content := range step.ModelOutputStep.Content {
-                  if content.TextContent != nil {
-                      fmt.Println(content.TextContent.Text)
-                      if len(content.TextContent.Annotations) > 0 {
-                          fmt.Println("\nSources:")
-                          for _, annotation := range content.TextContent.Annotations {
-                              if annotation.PlaceCitation != nil {
-                                  c := annotation.PlaceCitation
-                                  name := ""
-                                  if c.Name != nil {
-                                      name = *c.Name
-                                  }
-                                  url := ""
-                                  if c.URL != nil {
-                                      url = *c.URL
-                                  }
-                                  fmt.Printf("  - %s: %s\n", name, url)
-                              }
-                          }
-                      }
-                  }
-              }
-          }
-      }
-  }
-  ```
+    for _, step := range resp.Interaction.Steps {
+        if step.ModelOutputStep != nil {
+            for _, content := range step.ModelOutputStep.Content {
+                if content.TextContent != nil {
+                    fmt.Println(content.TextContent.Text)
+                    if len(content.TextContent.Annotations) > 0 {
+                        fmt.Println("\nSources:")
+                        for _, annotation := range content.TextContent.Annotations {
+                            if annotation.PlaceCitation != nil {
+                                c := annotation.PlaceCitation
+                                name := ""
+                                if c.Name != nil {
+                                    name = *c.Name
+                                }
+                                url := ""
+                                if c.URL != nil {
+                                    url = *c.URL
+                                }
+                                fmt.Printf("  - %s: %s\n", name, url)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-### Providing location-based personalization  {% id="location-personalization" %}
+### Providing location-based personalization {#location-personalization}
 
 Get recommendations tailored to a user's preferences and a specific geographical
 area.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # This will only work for SDK newer than 2.0.0
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Which family-friendly restaurants near here have the best playground reviews?",
-      tools=[{
-          "type": "google_maps",
-          "latitude": 30.2672,
-          "longitude": -97.7431
-      }]
-  )
-  
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-                  if content_block.annotations:
-                      print("\nSources:")
-                      for annotation in content_block.annotations:
-                          if annotation.type == "place_citation":
-                              print(f" - {annotation.name}: {annotation.url}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# This will only work for SDK newer than 2.0.0
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // This will only work for SDK newer than 2.0.0
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Which family-friendly restaurants near here have the best playground reviews?",
-      tools: [{
-        type: "google_maps",
-        latitude: 30.2672,
-        longitude: -97.7431
-      }]
-    });
-  
-    for (const step of interaction.steps) {
-      if (step.type === 'model_output') {
-        for (const contentBlock of step.content || []) {
-          if (contentBlock.type === 'text') {
-            console.log(contentBlock.text);
-            if (contentBlock.annotations) {
-              console.log("\nSources:");
-              for (const annotation of contentBlock.annotations) {
-                if (annotation.type === 'place_citation') {
-                  console.log(` - ${annotation.name}: ${annotation.url}`);
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Which family-friendly restaurants near here have the best playground reviews?",
+    tools=[{
+        "type": "google_maps",
+        "latitude": 30.2672,
+        "longitude": -97.7431
+    }]
+)
+
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+                if content_block.annotations:
+                    print("\nSources:")
+                    for annotation in content_block.annotations:
+                        if annotation.type == "place_citation":
+                            print(f" - {annotation.name}: {annotation.url}")
+```
+
+JavaScript
+
+```javascript
+// This will only work for SDK newer than 2.0.0
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Which family-friendly restaurants near here have the best playground reviews?",
+    tools: [{
+      type: "google_maps",
+      latitude: 30.2672,
+      longitude: -97.7431
+    }]
+  });
+
+  for (const step of interaction.steps) {
+    if (step.type === 'model_output') {
+      for (const contentBlock of step.content || []) {
+        if (contentBlock.type === 'text') {
+          console.log(contentBlock.text);
+          if (contentBlock.annotations) {
+            console.log("\nSources:");
+            for (const annotation of contentBlock.annotations) {
+              if (annotation.type === 'place_citation') {
+                console.log(` - ${annotation.name}: ${annotation.url}`);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+await main();
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Annotation;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.GoogleMaps;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.PlaceCitation;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(
+            InteractionsInput.of(
+                "Which family-friendly restaurants near here have the best playground reviews?"))
+        .tools(
+            Arrays.asList(GoogleMaps.builder().latitude(30.2672).longitude(-97.7431).build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof ModelOutputStep) {
+      ModelOutputStep outputStep = (ModelOutputStep) step;
+      if (outputStep.content().isPresent()) {
+        for (Content contentBlock : outputStep.content().get()) {
+          if (contentBlock instanceof TextContent) {
+            TextContent textContent = (TextContent) contentBlock;
+            System.out.println(textContent.text().orElse(""));
+            if (textContent.annotations().isPresent()
+                && !textContent.annotations().get().isEmpty()) {
+              System.out.println("\nSources:");
+              for (Annotation annotation : textContent.annotations().get()) {
+                if (annotation instanceof PlaceCitation) {
+                  PlaceCitation citation = (PlaceCitation) annotation;
+                  System.out.printf(
+                      "  - %s: %s%n", citation.name().orElse(""), citation.url().orElse(""));
                 }
               }
             }
@@ -608,308 +654,232 @@ area.
       }
     }
   }
-  
-  await main();
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Annotation;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.GoogleMaps;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.PlaceCitation;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(
-              InteractionsInput.of(
-                  "Which family-friendly restaurants near here have the best playground reviews?"))
-          .tools(
-              Arrays.asList(GoogleMaps.builder().latitude(30.2672).longitude(-97.7431).build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof ModelOutputStep) {
-        ModelOutputStep outputStep = (ModelOutputStep) step;
-        if (outputStep.content().isPresent()) {
-          for (Content contentBlock : outputStep.content().get()) {
-            if (contentBlock instanceof TextContent) {
-              TextContent textContent = (TextContent) contentBlock;
-              System.out.println(textContent.text().orElse(""));
-              if (textContent.annotations().isPresent()
-                  && !textContent.annotations().get().isEmpty()) {
-                System.out.println("\nSources:");
-                for (Annotation annotation : textContent.annotations().get()) {
-                  if (annotation instanceof PlaceCitation) {
-                    PlaceCitation citation = (PlaceCitation) annotation;
-                    System.out.printf(
-                        "  - %s: %s%n", citation.name().orElse(""), citation.url().orElse(""));
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
     }
-  }
-  ```
 
-  {% /tab %}
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Which family-friendly restaurants near here have the best playground reviews?"),
+                Tools: []interactions.Tool{
+                    interactions.NewTool(interactions.GoogleMaps{
+                        Latitude:  genai.Ptr(30.2672),
+                        Longitude: genai.Ptr(-97.7431),
+                    }),
+                },
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Which family-friendly restaurants near here have the best playground reviews?"),
-                  Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.GoogleMaps{
-                          Latitude:  genai.Ptr(30.2672),
-                          Longitude: genai.Ptr(-97.7431),
-                      }),
-                  },
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.ModelOutputStep != nil {
-              for _, content := range step.ModelOutputStep.Content {
-                  if content.TextContent != nil {
-                      fmt.Println(content.TextContent.Text)
-                      if len(content.TextContent.Annotations) > 0 {
-                          fmt.Println("\nSources:")
-                          for _, annotation := range content.TextContent.Annotations {
-                              if annotation.PlaceCitation != nil {
-                                  c := annotation.PlaceCitation
-                                  name := ""
-                                  if c.Name != nil {
-                                      name = *c.Name
-                                  }
-                                  url := ""
-                                  if c.URL != nil {
-                                      url = *c.URL
-                                  }
-                                  fmt.Printf("  - %s: %s\n", name, url)
-                              }
-                          }
-                      }
-                  }
-              }
-          }
-      }
-  }
-  ```
+    for _, step := range resp.Interaction.Steps {
+        if step.ModelOutputStep != nil {
+            for _, content := range step.ModelOutputStep.Content {
+                if content.TextContent != nil {
+                    fmt.Println(content.TextContent.Text)
+                    if len(content.TextContent.Annotations) > 0 {
+                        fmt.Println("\nSources:")
+                        for _, annotation := range content.TextContent.Annotations {
+                            if annotation.PlaceCitation != nil {
+                                c := annotation.PlaceCitation
+                                name := ""
+                                if c.Name != nil {
+                                    name = *c.Name
+                                }
+                                url := ""
+                                if c.URL != nil {
+                                    url = *c.URL
+                                }
+                                fmt.Printf("  - %s: %s\n", name, url)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-### Assisting with itinerary planning  {% id="itinerary-planning" %}
+### Assisting with itinerary planning {#itinerary-planning}
 
 Generate multi-day plans with directions and information about various
 locations, perfect for travel applications.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # This will only work for SDK newer than 2.0.0
-  from google import genai
-  
-  client = genai.Client()
-  
-  prompt = "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner."
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=prompt,
-      tools=[{
-          "type": "google_maps",
-          "latitude": 37.78193,
-          "longitude": -122.40476
-      }]
-  )
-  # ... code to process response
-  ```
+Python
 
-  {% /tab %}
+```python
+# This will only work for SDK newer than 2.0.0
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  // This will only work for SDK newer than 2.0.0
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
-      tools: [{
-        type: "google_maps",
-        latitude: 37.78193,
-        longitude: -122.40476
-      }]
-    });
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
+prompt = "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner."
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.GoogleMaps;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  
-  Client client = new Client();
-  
-  String prompt =
-      "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.";
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.of(prompt))
-          .tools(
-              Arrays.asList(GoogleMaps.builder().latitude(37.78193).longitude(-122.40476).build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  // ... code to process response
-  System.out.println(interaction.outputText().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      prompt := "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner."
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput(prompt),
-                  Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.GoogleMaps{
-                          Latitude:  genai.Ptr(37.78193),
-                          Longitude: genai.Ptr(-122.40476),
-                      }),
-                  },
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // ... code to process response
-      fmt.Println(resp.Interaction.GetOutputText())
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  # Specifies the API revision to avoid breaking changes when they become default
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
-      "tools": [{
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=prompt,
+    tools=[{
         "type": "google_maps",
         "latitude": 37.78193,
         "longitude": -122.40476
-      }]
-    }'
-  ```
+    }]
+)
+# ... code to process response
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+// This will only work for SDK newer than 2.0.0
+import { GoogleGenAI } from "@google/genai";
 
-## Service usage requirements  {% id="service-usage-requirements" %}
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
+    tools: [{
+      type: "google_maps",
+      latitude: 37.78193,
+      longitude: -122.40476
+    }]
+  });
+}
+
+await main();
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.GoogleMaps;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+
+Client client = new Client();
+
+String prompt =
+    "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.";
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.of(prompt))
+        .tools(
+            Arrays.asList(GoogleMaps.builder().latitude(37.78193).longitude(-122.40476).build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+// ... code to process response
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    prompt := "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner."
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput(prompt),
+                Tools: []interactions.Tool{
+                    interactions.NewTool(interactions.GoogleMaps{
+                        Latitude:  genai.Ptr(37.78193),
+                        Longitude: genai.Ptr(-122.40476),
+                    }),
+                },
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // ... code to process response
+    fmt.Println(resp.Interaction.GetOutputText())
+}
+```
+
+REST
+
+```shell
+# Specifies the API revision to avoid breaking changes when they become default
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.",
+    "tools": [{
+      "type": "google_maps",
+      "latitude": 37.78193,
+      "longitude": -122.40476
+    }]
+  }'
+```
+
+## Service usage requirements {#service-usage-requirements}
 
 This section describes the service usage requirements for Grounding with Google
 Maps.
 
-### Inform the user about the use of Google Maps sources  {% id="inform-sources" %}
+### Inform the user about the use of Google Maps sources {#inform-sources}
 
 With each Google Maps Grounded result, you'll receive source annotations on
 the `model_output` step's content blocks that support each response. The
@@ -928,7 +898,7 @@ associated Google Maps sources, and inform your users of the following:
 * The Google Maps sources must be viewable within one user interaction.
 
 
-### Display Google Maps sources with Google Maps links  {% id="display-sources" %}
+### Display Google Maps sources with Google Maps links {#display-sources}
 
 For each source annotation, a link preview must
 be generated following these requirements:
@@ -941,7 +911,7 @@ be generated following these requirements:
 * Link to the source using the `url` from the annotation.
 
 
-### Google Maps text attribution guidelines  {% id="maps-attribution-guidelines" %}
+### Google Maps text attribution guidelines {#maps-attribution-guidelines}
 
 When you attribute sources to Google Maps in text, follow these guidelines:
 
@@ -956,7 +926,7 @@ When you attribute sources to Google Maps in text, follow these guidelines:
 For more information about some of our Google Maps data providers and their
 license terms, see the [Google Maps and Google Earth legal notices](https://www.google.com/help/legalnotices_maps/).
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 * **Provide user location:** For the most relevant and personalized responses,
   always include the `latitude` and `longitude` in your `google_maps` tool
@@ -971,7 +941,7 @@ license terms, see the [Google Maps and Google Earth legal notices](https://www.
   has a clear geographical context, to optimize performance and cost.
 
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 * Grounding with Google Maps currently only supports English language prompts
   and responses.
@@ -986,7 +956,7 @@ license terms, see the [Google Maps and Google Earth legal notices](https://www.
   You must explicitly enable it in your API requests.
 
 
-## Pricing and rate limits  {% id="pricing-and-rate-limits" %}
+## Pricing and rate limits {#pricing-and-rate-limits}
 
 Grounding with Google Maps pricing differs depending on the model generation:
 
@@ -1006,7 +976,7 @@ The quota for Grounding with Google Maps typically aligns with the underlying
 Gemini model rate limits. For detailed pricing information, see the [Gemini API
 pricing page](/docs/pricing).
 
-## Supported models  {% id="supported-models" %}
+## Supported models {#supported-models}
 
 The following models support Grounding with Google Maps:
 
@@ -1024,7 +994,7 @@ The following models support Grounding with Google Maps:
 | [Gemini 3 Flash Preview](/docs/models/gemini-3-flash-preview) | ✔️ |
 | [Gemini 2.5 Flash-Lite](/docs/models/gemini-2.5-flash-lite) | ✔️ |
 
-## Supported tool combinations  {% id="tool-combination" %}
+## Supported tool combinations {#tool-combination}
 
 You can use Grounding with Google Maps with other built-in tools like
 [Grounding with Google Search](/docs/google-search) (supported on Gemini 3.5
@@ -1032,7 +1002,7 @@ Flash and later models) to power more complex use cases. Gemini 4 and Gemini 3 m
 support combining these built-in tools with custom tools (function calling).
 Learn more on the [tool combinations](/docs/tool-combination) page.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Learn about other [available tools](/docs/tools).
 * To learn more about responsible AI best practices and Gemini API's safety

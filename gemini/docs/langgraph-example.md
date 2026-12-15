@@ -57,12 +57,9 @@ taking the current list, plus the new messages, and returns a combined list. It
 handles updates by message ID and defaults to an "append-only" behavior for new,
 unseen messages.
 
-{% callout type="note" %}
-  Note: Since having a list of messages in the state is common, there exists a
-  prebuilt state called `MessagesState` that you can use as a base class. For this
-  example the messages will be listed explicitly.
-
-{% /callout %}
+> Note: Since having a list of messages in the state is common, there exists a
+> prebuilt state called `MessagesState` that you can use as a base class. For this
+> example the messages will be listed explicitly.
 
 ```python
 from typing import Annotated,Sequence, TypedDict

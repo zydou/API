@@ -4,7 +4,7 @@
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
 > - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
-# Credentials in managed agents  {% id="credentials" %}
+# Credentials in managed agents {#credentials}
 
 Credentials are server-managed secrets that let your agents reach third-party
 services without the secret ever entering the agent's environment. You store a
@@ -18,236 +18,220 @@ The primary place you use a credential is the network allowlist on
 [`environment.network`](/docs/agent-environment). Store the secret
 first:
 
-{% tabs %}
-  {% tab filename="credentials_in_managed_agents.py" label="Python" %}
-  ```py
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  credential = client.credentials.create(
-      id="github-production",
-      type="bearer_token",
-      token="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  )
-  
-  print(f"Credential ID: {credential.id}, Status: {credential.status}")
-  ```
+Python
 
-  {% /tab %}
+```py
+from google import genai
 
-  {% tab filename="credentials_in_managed_agents.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  const credential = await client.credentials.create({
-      id: "github-production",
-      type: "bearer_token",
-      token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  });
-  
-  console.log(`Credential ID: ${credential.id}, Status: ${credential.status}`);
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+credential = client.credentials.create(
+    id="github-production",
+    type="bearer_token",
+    token="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
-          Body: credentials.NewCredentialCreateParams(credentials.HTTPBearerConfig{
-              ID:    "github-production",
-              Token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Credential ID: %s, Status: %v\n", res.Credential.ID, res.Credential.GetStatus())
-  }
-  ```
+print(f"Credential ID: {credential.id}, Status: {credential.status}")
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "id": "github-production",
-      "type": "bearer_token",
-      "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  }'
-  ```
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% /tab %}
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials create --body '{
+const credential = await client.credentials.create({
+    id: "github-production",
+    type: "bearer_token",
+    token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+});
+
+console.log(`Credential ID: ${credential.id}, Status: ${credential.status}`);
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
+        Body: credentials.NewCredentialCreateParams(credentials.HTTPBearerConfig{
+            ID:    "github-production",
+            Token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("Credential ID: %s, Status: %v\n", res.Credential.ID, res.Credential.GetStatus())
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
     "id": "github-production",
     "type": "bearer_token",
     "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  }'
-  ```
+}'
+```
 
-  {% /tab %}
+CLI
 
-{% /tabs %}
+```bash
+gemini-api credentials create --body '{
+  "id": "github-production",
+  "type": "bearer_token",
+  "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}'
+```
 
 Then attach it to the domain it authenticates:
 
-{% tabs %}
-  {% tab filename="credentials_in_managed_agents.py" label="Python" %}
-  ```py
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Triage the open issues in my-org/my-repo.",
-      environment={
-          "type": "remote",
-          "network": {
-              "allowlist": [
-                  {"domain": "api.github.com", "credential": "github-production"},
-                  {"domain": "*"},
-              ]
-          },
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="credentials_in_managed_agents.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Triage the open issues in my-org/my-repo.",
-      environment: {
-          type: "remote",
-          network: {
-              allowlist: [
-                  { domain: "api.github.com", credential: "github-production" },
-                  { domain: "*" },
-              ],
-          },
-      },
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent: interactions.AgentOption("antigravity-preview-09-2026"),
-              Input: interactions.NewInteractionsInput("Triage the open issues in my-org/my-repo."),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
-                  Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
-                      Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
-                          {Domain: "api.github.com", Credential: genai.Ptr("github-production")},
-                          {Domain: "*"},
-                      })),
-                  })),
-              })),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println(res.Interaction.GetOutputText())
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "agent": "antigravity-preview-09-2026",
-      "input": "Triage the open issues in my-org/my-repo.",
-      "environment": {
-          "type": "remote",
-          "network": {
-              "allowlist": [
-                  { "domain": "api.github.com", "credential": "github-production" },
-                  { "domain": "*" }
-              ]
-          }
-      }
-  }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api agent run "Triage the open issues in my-org/my-repo." \
-    --agent antigravity-preview-09-2026 \
-    --body '{
-      "environment": {
+```py
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Triage the open issues in my-org/my-repo.",
+    environment={
         "type": "remote",
-        "network": {"allowlist": [
-          {"domain": "api.github.com", "credential": "github-production"},
-          {"domain": "*"}
-        ]}
-      }
-    }'
-  ```
+        "network": {
+            "allowlist": [
+                {"domain": "api.github.com", "credential": "github-production"},
+                {"domain": "*"},
+            ]
+        },
+    },
+)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+const interaction = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Triage the open issues in my-org/my-repo.",
+    environment: {
+        type: "remote",
+        network: {
+            allowlist: [
+                { domain: "api.github.com", credential: "github-production" },
+                { domain: "*" },
+            ],
+        },
+    },
+});
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent: interactions.AgentOption("antigravity-preview-09-2026"),
+            Input: interactions.NewInteractionsInput("Triage the open issues in my-org/my-repo."),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
+                Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
+                    Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
+                        {Domain: "api.github.com", Credential: genai.Ptr("github-production")},
+                        {Domain: "*"},
+                    })),
+                })),
+            })),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(res.Interaction.GetOutputText())
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "agent": "antigravity-preview-09-2026",
+    "input": "Triage the open issues in my-org/my-repo.",
+    "environment": {
+        "type": "remote",
+        "network": {
+            "allowlist": [
+                { "domain": "api.github.com", "credential": "github-production" },
+                { "domain": "*" }
+            ]
+        }
+    }
+}'
+```
+
+CLI
+
+```bash
+gemini-api agent run "Triage the open issues in my-org/my-repo." \
+  --agent antigravity-preview-09-2026 \
+  --body '{
+    "environment": {
+      "type": "remote",
+      "network": {"allowlist": [
+        {"domain": "api.github.com", "credential": "github-production"},
+        {"domain": "*"}
+      ]}
+    }
+  }'
+```
 
 The agent now makes authenticated requests to `api.github.com`, and the token
 never exists inside the sandbox.
 
-## Credential types  {% id="credential-types" %}
+## Credential types {#credential-types}
 
 Every credential has a `type` that determines which fields it accepts and how
 the proxy applies it.
@@ -258,7 +242,7 @@ the proxy applies it.
 | `oauth2` | OAuth apps and user-delegated flows | The proxy exchanges the refresh token for access tokens and refreshes them as they expire. |
 | `environment_variable` | Client SDKs that read secrets from the process environment | The agent's environment receives a placeholder. The proxy substitutes the real secret on outbound requests. |
 
-## Use credentials in the network allowlist  {% id="network-allowlist" %}
+## Use credentials in the network allowlist {#network-allowlist}
 
 Add `credential` to an allowlist rule and the proxy authenticates every
 outbound request to that domain. This is the recommended way to give an agent
@@ -266,151 +250,144 @@ access to a private API, a private repository, or a private bucket.
 
 You can mix authenticated and unauthenticated rules in the same allowlist:
 
-{% tabs %}
-  {% tab filename="use_credentials_in_the_network_allowlist.py" label="Python" %}
-  ```py
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Sync the open Jira issues into the tracking sheet in my repo.",
-      environment={
-          "type": "remote",
-          "sources": [
-              {
-                  "type": "repository",
-                  "source": "https://github.com/your-org/backend",
-                  "target": "/backend-app",
-              }
-          ],
-          "network": {
-              "allowlist": [
-                  {"domain": "github.com", "credential": "github-production"},
-                  {"domain": "api.atlassian.com", "credential": "jira-oauth"},
-                  {"domain": "*.googleapis.com"},
-              ]
-          },
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Sync the open Jira issues into the tracking sheet in my repo.",
+    environment={
+        "type": "remote",
+        "sources": [
+            {
+                "type": "repository",
+                "source": "https://github.com/your-org/backend",
+                "target": "/backend-app",
+            }
+        ],
+        "network": {
+            "allowlist": [
+                {"domain": "github.com", "credential": "github-production"},
+                {"domain": "api.atlassian.com", "credential": "jira-oauth"},
+                {"domain": "*.googleapis.com"},
+            ]
+        },
+    },
+)
+```
 
-  {% tab filename="use_credentials_in_the_network_allowlist.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Sync the open Jira issues into the tracking sheet in my repo.",
-      environment: {
-          type: "remote",
-          sources: [
-              {
-                  type: "repository",
-                  source: "https://github.com/your-org/backend",
-                  target: "/backend-app",
-              },
-          ],
-          network: {
-              allowlist: [
-                  { domain: "github.com", credential: "github-production" },
-                  { domain: "api.atlassian.com", credential: "jira-oauth" },
-                  { domain: "*.googleapis.com" },
-              ],
-          },
-      },
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const interaction = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Sync the open Jira issues into the tracking sheet in my repo.",
+    environment: {
+        type: "remote",
+        sources: [
+            {
+                type: "repository",
+                source: "https://github.com/your-org/backend",
+                target: "/backend-app",
+            },
+        ],
+        network: {
+            allowlist: [
+                { domain: "github.com", credential: "github-production" },
+                { domain: "api.atlassian.com", credential: "jira-oauth" },
+                { domain: "*.googleapis.com" },
+            ],
+        },
+    },
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent: interactions.AgentOption("antigravity-preview-09-2026"),
-              Input: interactions.NewInteractionsInput("Sync the open Jira issues into the tracking sheet in my repo."),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
-                  Sources: []interactions.Source{
-                      {
-                          Type:   interactions.SourceTypeRepository.ToPointer(),
-                          Source: genai.Ptr("https://github.com/your-org/backend"),
-                          Target: genai.Ptr("/backend-app"),
-                      },
-                  },
-                  Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
-                      Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
-                          {Domain: "github.com", Credential: genai.Ptr("github-production")},
-                          {Domain: "api.atlassian.com", Credential: genai.Ptr("jira-oauth")},
-                          {Domain: "*.googleapis.com"},
-                      })),
-                  })),
-              })),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println(res.Interaction.GetOutputText())
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "agent": "antigravity-preview-09-2026",
-      "input": "Sync the open Jira issues into the tracking sheet in my repo.",
-      "environment": {
-          "type": "remote",
-          "sources": [
-              {
-                  "type": "repository",
-                  "source": "https://github.com/your-org/backend",
-                  "target": "/backend-app"
-              }
-          ],
-          "network": {
-              "allowlist": [
-                  { "domain": "github.com", "credential": "github-production" },
-                  { "domain": "api.atlassian.com", "credential": "jira-oauth" },
-                  { "domain": "*.googleapis.com" }
-              ]
-          }
-      }
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-{% /tabs %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent: interactions.AgentOption("antigravity-preview-09-2026"),
+            Input: interactions.NewInteractionsInput("Sync the open Jira issues into the tracking sheet in my repo."),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
+                Sources: []interactions.Source{
+                    {
+                        Type:   interactions.SourceTypeRepository.ToPointer(),
+                        Source: genai.Ptr("https://github.com/your-org/backend"),
+                        Target: genai.Ptr("/backend-app"),
+                    },
+                },
+                Network: genai.Ptr(interactions.NewNetwork(interactions.EnvironmentNetworkEgressAllowlist{
+                    Allowlist: genai.Ptr(interactions.NewAllowlist([]interactions.AllowlistEntry{
+                        {Domain: "github.com", Credential: genai.Ptr("github-production")},
+                        {Domain: "api.atlassian.com", Credential: genai.Ptr("jira-oauth")},
+                        {Domain: "*.googleapis.com"},
+                    })),
+                })),
+            })),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(res.Interaction.GetOutputText())
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "agent": "antigravity-preview-09-2026",
+    "input": "Sync the open Jira issues into the tracking sheet in my repo.",
+    "environment": {
+        "type": "remote",
+        "sources": [
+            {
+                "type": "repository",
+                "source": "https://github.com/your-org/backend",
+                "target": "/backend-app"
+            }
+        ],
+        "network": {
+            "allowlist": [
+                { "domain": "github.com", "credential": "github-production" },
+                { "domain": "api.atlassian.com", "credential": "jira-oauth" },
+                { "domain": "*.googleapis.com" }
+            ]
+        }
+    }
+}'
+```
 
 Because the proxy resolves the credential per request, an `oauth2` credential
 refreshes its access token transparently. A long-running interaction does not
 break when the access token expires.
 
-### Combining `credential` and `transform` {% id="credential-and-transform" %}
+### Combining `credential` and `transform` {#credential-and-transform}
 
 Allowlist rules also accept an inline
 [`transform`](/docs/agent-environment#private-sources) object that sets headers
@@ -449,114 +426,107 @@ To move a secret out of an inline `transform` and into a credential, store it
 with `POST /credentials`, replace the auth header in `transform` with
 `"credential": "<id>"`, and leave the rest of the `transform` object alone.
 
-## Use credentials with MCP servers  {% id="mcp-servers" %}
+## Use credentials with MCP servers {#mcp-servers}
 
 Remote MCP servers take the same `credential` field. Set it on an `mcp_server`
 tool and the proxy injects the auth header into every request to that server:
 
-{% tabs %}
-  {% tab filename="use_credentials_with_mcp_servers.py" label="Python" %}
-  ```py
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Create a new issue in my-org/my-repo",
-      environment="remote",
-      tools=[{
-          "type": "mcp_server",
-          "name": "github",
-          "url": "https://api.githubcopilot.com/mcp",
-          "credential": "github-production",
-      }],
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Create a new issue in my-org/my-repo",
+    environment="remote",
+    tools=[{
+        "type": "mcp_server",
+        "name": "github",
+        "url": "https://api.githubcopilot.com/mcp",
+        "credential": "github-production",
+    }],
+)
+```
 
-  {% tab filename="use_credentials_with_mcp_servers.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Create a new issue in my-org/my-repo",
-      environment: "remote",
-      tools: [{
-          type: "mcp_server",
-          name: "github",
-          url: "https://api.githubcopilot.com/mcp",
-          credential: "github-production",
-      }],
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const interaction = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Create a new issue in my-org/my-repo",
+    environment: "remote",
+    tools: [{
+        type: "mcp_server",
+        name: "github",
+        url: "https://api.githubcopilot.com/mcp",
+        credential: "github-production",
+    }],
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent: interactions.AgentOption("antigravity-preview-09-2026"),
-              Input: interactions.NewInteractionsInput("Create a new issue in my-org/my-repo"),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.MCPServer{
-                      Name:       genai.Ptr("github"),
-                      URL:        genai.Ptr("https://api.githubcopilot.com/mcp"),
-                      Credential: genai.Ptr("github-production"),
-                  }),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println(res.Interaction.GetOutputText())
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "agent": "antigravity-preview-09-2026",
-      "input": "Create a new issue in my-org/my-repo",
-      "environment": "remote",
-      "tools": [
-          {
-              "type": "mcp_server",
-              "name": "github",
-              "url": "https://api.githubcopilot.com/mcp",
-              "credential": "github-production"
-          }
-      ]
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-{% /tabs %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent: interactions.AgentOption("antigravity-preview-09-2026"),
+            Input: interactions.NewInteractionsInput("Create a new issue in my-org/my-repo"),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.MCPServer{
+                    Name:       genai.Ptr("github"),
+                    URL:        genai.Ptr("https://api.githubcopilot.com/mcp"),
+                    Credential: genai.Ptr("github-production"),
+                }),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(res.Interaction.GetOutputText())
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "agent": "antigravity-preview-09-2026",
+    "input": "Create a new issue in my-org/my-repo",
+    "environment": "remote",
+    "tools": [
+        {
+            "type": "mcp_server",
+            "name": "github",
+            "url": "https://api.githubcopilot.com/mcp",
+            "credential": "github-production"
+        }
+    ]
+}'
+```
 
 `credential` and `headers` follow the same precedence rule as the allowlist.
 The credential is applied first and `headers` merges on top, so an explicit
@@ -578,7 +548,7 @@ To move a secret out of inline `headers` and into a credential, store it with
 `POST /credentials` and replace the auth entry in `headers` with `credential`.
 Keep the other headers where they are.
 
-## Use credentials as environment variables  {% id="environment-variables" %}
+## Use credentials as environment variables {#environment-variables}
 
 Some client libraries read secrets from the process environment rather than
 accepting them as request headers. Socket-mode and long-polling clients are the
@@ -587,119 +557,111 @@ common case.
 Bind an `environment_variable` credential to a variable name under
 `environment.env`:
 
-{% tabs %}
-  {% tab filename="use_credentials_as_environment_variables.py" label="Python" %}
-  ```py
-  interaction = client.interactions.create(
-      agent="antigravity-preview-09-2026",
-      input="Run the sync script and check notifications.",
-      environment={
-          "type": "remote",
-          "env": {
-              "NODE_ENV": "production",
-              "SLACK_BOT_TOKEN": {"credential": "slack-bot-token"},
-          },
-      },
-  )
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="use_credentials_as_environment_variables.js" label="JavaScript" %}
-  ```javascript
-  const interaction = await client.interactions.create({
-      agent: "antigravity-preview-09-2026",
-      input: "Run the sync script and check notifications.",
-      environment: {
-          type: "remote",
-          env: {
-              NODE_ENV: "production",
-              SLACK_BOT_TOKEN: { credential: "slack-bot-token" },
-          },
-      },
-  });
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-              Agent: interactions.AgentOption("antigravity-preview-09-2026"),
-              Input: interactions.NewInteractionsInput("Run the sync script and check notifications."),
-              Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
-                  Env: genai.Ptr(interactions.NewEnv(map[string]interactions.EnvVar{
-                      "NODE_ENV":        {Value: genai.Ptr("production")},
-                      "SLACK_BOT_TOKEN": {Credential: genai.Ptr("slack-bot-token")},
-                  })),
-              })),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println(res.Interaction.GetOutputText())
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "agent": "antigravity-preview-09-2026",
-      "input": "Run the sync script and check notifications.",
-      "environment": {
-          "type": "remote",
-          "env": {
-              "NODE_ENV": "production",
-              "SLACK_BOT_TOKEN": { "credential": "slack-bot-token" }
-          }
-      }
-  }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api agent run "Run the sync script and check notifications." \
-    --agent antigravity-preview-09-2026 \
-    --body '{
-      "environment": {
+```py
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input="Run the sync script and check notifications.",
+    environment={
         "type": "remote",
-        "env": {"NODE_ENV": "production", "SLACK_BOT_TOKEN": {"credential": "slack-bot-token"}}
-      }
-    }'
-  ```
+        "env": {
+            "NODE_ENV": "production",
+            "SLACK_BOT_TOKEN": {"credential": "slack-bot-token"},
+        },
+    },
+)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+const interaction = await client.interactions.create({
+    agent: "antigravity-preview-09-2026",
+    input: "Run the sync script and check notifications.",
+    environment: {
+        type: "remote",
+        env: {
+            NODE_ENV: "production",
+            SLACK_BOT_TOKEN: { credential: "slack-bot-token" },
+        },
+    },
+});
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
+            Agent: interactions.AgentOption("antigravity-preview-09-2026"),
+            Input: interactions.NewInteractionsInput("Run the sync script and check notifications."),
+            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment(interactions.Environment{
+                Env: genai.Ptr(interactions.NewEnv(map[string]interactions.EnvVar{
+                    "NODE_ENV":        {Value: genai.Ptr("production")},
+                    "SLACK_BOT_TOKEN": {Credential: genai.Ptr("slack-bot-token")},
+                })),
+            })),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println(res.Interaction.GetOutputText())
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "agent": "antigravity-preview-09-2026",
+    "input": "Run the sync script and check notifications.",
+    "environment": {
+        "type": "remote",
+        "env": {
+            "NODE_ENV": "production",
+            "SLACK_BOT_TOKEN": { "credential": "slack-bot-token" }
+        }
+    }
+}'
+```
+
+CLI
+
+```bash
+gemini-api agent run "Run the sync script and check notifications." \
+  --agent antigravity-preview-09-2026 \
+  --body '{
+    "environment": {
+      "type": "remote",
+      "env": {"NODE_ENV": "production", "SLACK_BOT_TOKEN": {"credential": "slack-bot-token"}}
+    }
+  }'
+```
 
 `env` accepts literal strings and credential references side by side. A literal
 string is injected into the container as a normal plaintext variable.
@@ -715,103 +677,95 @@ Caution: Literal values are injected as plain text and are readable by anything 
 Set `trusted_domains` on every `environment_variable` credential. It is the
 control that scopes where the secret can be used.
 
-## Create a credential  {% id="create-a-credential" %}
+## Create a credential {#create-a-credential}
 
 Every create request needs a `type`, plus whichever fields that type requires.
 
 When calling REST directly, all field names use snake_case. Sending a camelCase
 field returns a `400`.
 
-### Bearer token  {% id="bearer-token" %}
+### Bearer token {#bearer-token}
 
 A bearer token credential needs only `token`:
 
-{% tabs %}
-  {% tab filename="bearer_token.py" label="Python" %}
-  ```py
-  credential = client.credentials.create(
-      id="github-production",
-      type="bearer_token",
-      token="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.create(
+    id="github-production",
+    type="bearer_token",
+    token="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+)
+```
 
-  {% tab filename="bearer_token.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.create({
-      id: "github-production",
-      type: "bearer_token",
-      token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.create({
+    id: "github-production",
+    type: "bearer_token",
+    token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
-          Body: credentials.NewCredentialCreateParams(credentials.HTTPBearerConfig{
-              ID:    "github-production",
-              Token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Created credential: %s\n", res.Credential.ID)
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "id": "github-production",
-      "type": "bearer_token",
-      "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials create --body '{
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
+        Body: credentials.NewCredentialCreateParams(credentials.HTTPBearerConfig{
+            ID:    "github-production",
+            Token: "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("Created credential: %s\n", res.Credential.ID)
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
     "id": "github-production",
     "type": "bearer_token",
     "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  }'
-  ```
+}'
+```
 
-  {% /tab %}
+CLI
 
-{% /tabs %}
+```bash
+gemini-api credentials create --body '{
+  "id": "github-production",
+  "type": "bearer_token",
+  "token": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}'
+```
 
 The response returns metadata only, never the token:
 
@@ -828,102 +782,94 @@ The response returns metadata only, never the token:
 By default the proxy sends `Authorization: Bearer <token>`. Override
 `header_name` and `prefix` to target a service that expects something else:
 
-{% tabs %}
-  {% tab filename="bearer_token.py" label="Python" %}
-  ```py
-  credential = client.credentials.create(
-      id="my-api-key",
-      type="bearer_token",
-      token="key_xxxxxxxxxxxx",
-      header_name="x-goog-api-key",
-      prefix="",
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.create(
+    id="my-api-key",
+    type="bearer_token",
+    token="key_xxxxxxxxxxxx",
+    header_name="x-goog-api-key",
+    prefix="",
+)
+```
 
-  {% tab filename="bearer_token.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.create({
-      id: "my-api-key",
-      type: "bearer_token",
-      token: "key_xxxxxxxxxxxx",
-      header_name: "x-goog-api-key",
-      prefix: "",
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.create({
+    id: "my-api-key",
+    type: "bearer_token",
+    token: "key_xxxxxxxxxxxx",
+    header_name: "x-goog-api-key",
+    prefix: "",
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
-          Body: credentials.NewCredentialCreateParams(credentials.HTTPBearerConfig{
-              ID:         "my-api-key",
-              Token:      "key_xxxxxxxxxxxx",
-              HeaderName: genai.Ptr("x-goog-api-key"),
-              Prefix:     genai.Ptr(""),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Created credential: %s\n", res.Credential.ID)
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "id": "my-api-key",
-      "type": "bearer_token",
-      "token": "key_xxxxxxxxxxxx",
-      "header_name": "x-goog-api-key",
-      "prefix": ""
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials create --body '{
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
+        Body: credentials.NewCredentialCreateParams(credentials.HTTPBearerConfig{
+            ID:         "my-api-key",
+            Token:      "key_xxxxxxxxxxxx",
+            HeaderName: genai.Ptr("x-goog-api-key"),
+            Prefix:     genai.Ptr(""),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("Created credential: %s\n", res.Credential.ID)
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
     "id": "my-api-key",
     "type": "bearer_token",
     "token": "key_xxxxxxxxxxxx",
     "header_name": "x-goog-api-key",
     "prefix": ""
-  }'
-  ```
+}'
+```
 
-  {% /tab %}
+CLI
 
-{% /tabs %}
+```bash
+gemini-api credentials create --body '{
+  "id": "my-api-key",
+  "type": "bearer_token",
+  "token": "key_xxxxxxxxxxxx",
+  "header_name": "x-goog-api-key",
+  "prefix": ""
+}'
+```
 
 This configuration produces the header `x-goog-api-key: key_xxxxxxxxxxxx`.
 
@@ -936,104 +882,86 @@ The following table shows how `header_name` and `prefix` combine:
 | `{"token": "key_xxx", "header_name": "x-goog-api-key", "prefix": ""}` | `x-goog-api-key: key_xxx` |
 | `{"token": "mytoken", "header_name": "X-API-Token", "prefix": ""}` | `X-API-Token: mytoken` |
 
-### OAuth2  {% id="oauth2" %}
+### OAuth2 {#oauth2}
 
 An OAuth2 credential requires `client_id`, `client_secret`, `refresh_token`,
 and `token_url`. The `scopes` field is optional:
 
-{% tabs %}
-  {% tab filename="oauth2.py" label="Python" %}
-  ```py
-  credential = client.credentials.create(
-      id="jira-oauth",
-      type="oauth2",
-      client_id="my-client-id",
-      client_secret="my-client-secret",
-      token_url="https://auth.atlassian.com/oauth/token",
-      refresh_token="rt_xxxxxxxxxxxxxxxxxxxx",
-      scopes=["read:jira-work", "write:jira-work"],
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.create(
+    id="jira-oauth",
+    type="oauth2",
+    client_id="my-client-id",
+    client_secret="my-client-secret",
+    token_url="https://auth.atlassian.com/oauth/token",
+    refresh_token="rt_xxxxxxxxxxxxxxxxxxxx",
+    scopes=["read:jira-work", "write:jira-work"],
+)
+```
 
-  {% tab filename="oauth2.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.create({
-      id: "jira-oauth",
-      type: "oauth2",
-      client_id: "my-client-id",
-      client_secret: "my-client-secret",
-      token_url: "https://auth.atlassian.com/oauth/token",
-      refresh_token: "rt_xxxxxxxxxxxxxxxxxxxx",
-      scopes: ["read:jira-work", "write:jira-work"],
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.create({
+    id: "jira-oauth",
+    type: "oauth2",
+    client_id: "my-client-id",
+    client_secret: "my-client-secret",
+    token_url: "https://auth.atlassian.com/oauth/token",
+    refresh_token: "rt_xxxxxxxxxxxxxxxxxxxx",
+    scopes: ["read:jira-work", "write:jira-work"],
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
-          Body: credentials.NewCredentialCreateParams(credentials.OAuth2Config{
-              ID:           "jira-oauth",
-              ClientID:     "my-client-id",
-              ClientSecret: "my-client-secret",
-              TokenURL:     "https://auth.atlassian.com/oauth/token",
-              RefreshToken: "rt_xxxxxxxxxxxxxxxxxxxx",
-              Scopes:       []string{"read:jira-work", "write:jira-work"},
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Created OAuth2 credential: %s\n", res.Credential.ID)
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "id": "jira-oauth",
-      "type": "oauth2",
-      "client_id": "my-client-id",
-      "client_secret": "my-client-secret",
-      "token_url": "https://auth.atlassian.com/oauth/token",
-      "refresh_token": "rt_xxxxxxxxxxxxxxxxxxxx",
-      "scopes": ["read:jira-work", "write:jira-work"]
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials create --body '{
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
+        Body: credentials.NewCredentialCreateParams(credentials.OAuth2Config{
+            ID:           "jira-oauth",
+            ClientID:     "my-client-id",
+            ClientSecret: "my-client-secret",
+            TokenURL:     "https://auth.atlassian.com/oauth/token",
+            RefreshToken: "rt_xxxxxxxxxxxxxxxxxxxx",
+            Scopes:       []string{"read:jira-work", "write:jira-work"},
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("Created OAuth2 credential: %s\n", res.Credential.ID)
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
     "id": "jira-oauth",
     "type": "oauth2",
     "client_id": "my-client-id",
@@ -1041,12 +969,22 @@ and `token_url`. The `scopes` field is optional:
     "token_url": "https://auth.atlassian.com/oauth/token",
     "refresh_token": "rt_xxxxxxxxxxxxxxxxxxxx",
     "scopes": ["read:jira-work", "write:jira-work"]
-  }'
-  ```
+}'
+```
 
-  {% /tab %}
+CLI
 
-{% /tabs %}
+```bash
+gemini-api credentials create --body '{
+  "id": "jira-oauth",
+  "type": "oauth2",
+  "client_id": "my-client-id",
+  "client_secret": "my-client-secret",
+  "token_url": "https://auth.atlassian.com/oauth/token",
+  "refresh_token": "rt_xxxxxxxxxxxxxxxxxxxx",
+  "scopes": ["read:jira-work", "write:jira-work"]
+}'
+```
 
 Creating an OAuth2 credential performs a live token exchange against
 `token_url` to confirm the configuration works. The credential is stored only
@@ -1069,106 +1007,98 @@ Once stored, the proxy refreshes access tokens as they expire. If the provider
 rotates refresh tokens and returns a new one during a refresh, the new token
 replaces the stored one automatically.
 
-### Environment variable  {% id="environment-variable" %}
+### Environment variable {#environment-variable}
 
 An `environment_variable` credential requires `value` and `injection_location`:
 
-{% tabs %}
-  {% tab filename="environment_variable.py" label="Python" %}
-  ```py
-  credential = client.credentials.create(
-      id="slack-bot-token",
-      type="environment_variable",
-      value="xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
-      trusted_domains=["*.slack.com", "slack.com"],
-      injection_location="header",
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.create(
+    id="slack-bot-token",
+    type="environment_variable",
+    value="xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
+    trusted_domains=["*.slack.com", "slack.com"],
+    injection_location="header",
+)
+```
 
-  {% tab filename="environment_variable.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.create({
-      id: "slack-bot-token",
-      type: "environment_variable",
-      value: "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
-      trusted_domains: ["*.slack.com", "slack.com"],
-      injection_location: "header",
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.create({
+    id: "slack-bot-token",
+    type: "environment_variable",
+    value: "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
+    trusted_domains: ["*.slack.com", "slack.com"],
+    injection_location: "header",
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
-          Body: credentials.NewCredentialCreateParams(credentials.EnvironmentVariableConfig{
-              ID:                "slack-bot-token",
-              Value:             "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
-              TrustedDomains:    []string{"*.slack.com", "slack.com"},
-              InjectionLocation: credentials.NewEnvironmentVariableConfigInjectionLocation(credentials.InjectionLocationEnumHeader),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Created environment variable credential: %s\n", res.Credential.ID)
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "id": "slack-bot-token",
-      "type": "environment_variable",
-      "value": "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
-      "trusted_domains": ["*.slack.com", "slack.com"],
-      "injection_location": "header"
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials create --body '{
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Credentials.Create(ctx, operations.CreateCredentialRequest{
+        Body: credentials.NewCredentialCreateParams(credentials.EnvironmentVariableConfig{
+            ID:                "slack-bot-token",
+            Value:             "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
+            TrustedDomains:    []string{"*.slack.com", "slack.com"},
+            InjectionLocation: credentials.NewEnvironmentVariableConfigInjectionLocation(credentials.InjectionLocationEnumHeader),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("Created environment variable credential: %s\n", res.Credential.ID)
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/credentials" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
     "id": "slack-bot-token",
     "type": "environment_variable",
     "value": "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
     "trusted_domains": ["*.slack.com", "slack.com"],
     "injection_location": "header"
-  }'
-  ```
+}'
+```
 
-  {% /tab %}
+CLI
 
-{% /tabs %}
+```bash
+gemini-api credentials create --body '{
+  "id": "slack-bot-token",
+  "type": "environment_variable",
+  "value": "xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx",
+  "trusted_domains": ["*.slack.com", "slack.com"],
+  "injection_location": "header"
+}'
+```
 
 The `injection_location` field tells the proxy where in the outbound request to
 substitute the secret. It accepts `header`, `query`, or `body`, either as a
@@ -1184,7 +1114,7 @@ placeholder anywhere else is rejected rather than sent on.
 To bind the credential to a variable name, see
 [Use credentials as environment variables](/docs/agent-credentials#environment-variables).
 
-### Generated IDs  {% id="generated-ids" %}
+### Generated IDs {#generated-ids}
 
 The `id` field is optional. Omit it and the service generates a UUID:
 
@@ -1202,82 +1132,74 @@ Supply your own ID when you want a stable, readable reference to use across
 interactions. Since the ID appears in the resource path, prefer lowercase
 alphanumerics with hyphens or underscores.
 
-## List credentials  {% id="list-credentials" %}
+## List credentials {#list-credentials}
 
 List the credentials belonging to your project. Use pagination parameters to
 control the response batch size.
 
-{% tabs %}
-  {% tab filename="list_credentials.py" label="Python" %}
-  ```py
-  response = client.credentials.list(page_size=10)
-  for credential in response.credentials:
-      print(f"Credential ID: {credential.id}, Type: {credential.type}")
-  ```
+Python
 
-  {% /tab %}
+```py
+response = client.credentials.list(page_size=10)
+for credential in response.credentials:
+    print(f"Credential ID: {credential.id}, Type: {credential.type}")
+```
 
-  {% tab filename="list_credentials.js" label="JavaScript" %}
-  ```javascript
-  const response = await client.credentials.list({ page_size: 10 });
-  for (const credential of response.credentials) {
-      console.log(`Credential ID: ${credential.id}, Type: ${credential.type}`);
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const response = await client.credentials.list({ page_size: 10 });
+for (const credential of response.credentials) {
+    console.log(`Credential ID: ${credential.id}, Type: ${credential.type}`);
+}
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.List(ctx, operations.ListCredentialsRequest{
-          PageSize: genai.Ptr(10),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, cred := range res.CredentialListResponse.Credentials {
-          fmt.Printf("Credential ID: %s, Type: %v\n", cred.ID, cred.GetType())
-      }
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials?page_size=10" \
-  -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials list --page-size 10
-  ```
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
+    res, err := client.Credentials.List(ctx, operations.ListCredentialsRequest{
+        PageSize: genai.Ptr(10),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    for _, cred := range res.CredentialListResponse.Credentials {
+        fmt.Printf("Credential ID: %s, Type: %v\n", cred.ID, cred.GetType())
+    }
+}
+```
+
+REST
+
+```shell
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials?page_size=10" \
+-H "x-goog-api-key: $GEMINI_API_KEY"
+```
+
+CLI
+
+```bash
+gemini-api credentials list --page-size 10
+```
 
 The response contains metadata only:
 
@@ -1311,76 +1233,68 @@ is omitted when there are no further results.
 | `page_size` | integer | Maximum number of credentials per page. |
 | `page_token` | string | Token from the `next_page_token` of a previous response. |
 
-## Get a credential  {% id="get-a-credential" %}
+## Get a credential {#get-a-credential}
 
 Retrieve metadata for a specific credential by its ID.
 
-{% tabs %}
-  {% tab filename="get_a_credential.py" label="Python" %}
-  ```py
-  credential = client.credentials.get(id="github-production")
-  print(f"Credential ID: {credential.id}, Status: {credential.status}")
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.get(id="github-production")
+print(f"Credential ID: {credential.id}, Status: {credential.status}")
+```
 
-  {% tab filename="get_a_credential.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.get("github-production");
-  console.log(`Credential ID: ${credential.id}, Status: ${credential.status}`);
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.get("github-production");
+console.log(`Credential ID: ${credential.id}, Status: ${credential.status}`);
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Get(ctx, operations.GetCredentialRequest{
-          ID: "github-production",
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Credential ID: %s, Status: %v\n", res.Credential.ID, res.Credential.GetStatus())
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
-  -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials get github-production
-  ```
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
+    res, err := client.Credentials.Get(ctx, operations.GetCredentialRequest{
+        ID: "github-production",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    fmt.Printf("Credential ID: %s, Status: %v\n", res.Credential.ID, res.Credential.GetStatus())
+}
+```
+
+REST
+
+```shell
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
+-H "x-goog-api-key: $GEMINI_API_KEY"
+```
+
+CLI
+
+```bash
+gemini-api credentials get github-production
+```
 
 The response looks similar to the following:
 
@@ -1405,7 +1319,7 @@ Requesting a credential that does not exist returns `404`:
 }
 ```
 
-## Rotate a credential  {% id="rotate-a-credential" %}
+## Rotate a credential {#rotate-a-credential}
 
 Replace a secret without touching any allowlist rule, tool definition, or
 environment variable that references it. Rotation takes effect on the next
@@ -1416,169 +1330,153 @@ omit keep their current values.
 
 Rotate a bearer token:
 
-{% tabs %}
-  {% tab filename="rotate_a_credential.py" label="Python" %}
-  ```py
-  credential = client.credentials.update(
-      id="github-production",
-      type="bearer_token",
-      token="ghp_new_xxxxxxxxxxxxxxxxxxxx",
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.update(
+    id="github-production",
+    type="bearer_token",
+    token="ghp_new_xxxxxxxxxxxxxxxxxxxx",
+)
+```
 
-  {% tab filename="rotate_a_credential.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.update("github-production", {
-      type: "bearer_token",
-      token: "ghp_new_xxxxxxxxxxxxxxxxxxxx",
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.update("github-production", {
+    type: "bearer_token",
+    token: "ghp_new_xxxxxxxxxxxxxxxxxxxx",
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Update(ctx, operations.UpdateCredentialRequest{
-          ID: "github-production",
-          Body: credentials.NewCredentialUpdate(credentials.HTTPBearerUpdateConfig{
-              Token: genai.Ptr("ghp_new_xxxxxxxxxxxxxxxxxxxx"),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Updated credential %s at %v\n", res.Credential.ID, res.Credential.GetUpdateTime())
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "type": "bearer_token",
-      "token": "ghp_new_xxxxxxxxxxxxxxxxxxxx"
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials update github-production --body '{"type": "bearer_token", "token": "ghp_new_xxxxxxxxxxxxxxxxxxxx"}'
-  ```
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
+    res, err := client.Credentials.Update(ctx, operations.UpdateCredentialRequest{
+        ID: "github-production",
+        Body: credentials.NewCredentialUpdate(credentials.HTTPBearerUpdateConfig{
+            Token: genai.Ptr("ghp_new_xxxxxxxxxxxxxxxxxxxx"),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    fmt.Printf("Updated credential %s at %v\n", res.Credential.ID, res.Credential.GetUpdateTime())
+}
+```
+
+REST
+
+```shell
+curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "type": "bearer_token",
+    "token": "ghp_new_xxxxxxxxxxxxxxxxxxxx"
+}'
+```
+
+CLI
+
+```bash
+gemini-api credentials update github-production --body '{"type": "bearer_token", "token": "ghp_new_xxxxxxxxxxxxxxxxxxxx"}'
+```
 
 Rotate an OAuth2 refresh token:
 
-{% tabs %}
-  {% tab filename="rotate_a_credential.py" label="Python" %}
-  ```py
-  credential = client.credentials.update(
-      id="jira-oauth",
-      type="oauth2",
-      refresh_token="rt_new_xxxxxxxxxxxxxxxxxxxx",
-  )
-  ```
+Python
 
-  {% /tab %}
+```py
+credential = client.credentials.update(
+    id="jira-oauth",
+    type="oauth2",
+    refresh_token="rt_new_xxxxxxxxxxxxxxxxxxxx",
+)
+```
 
-  {% tab filename="rotate_a_credential.js" label="JavaScript" %}
-  ```javascript
-  const credential = await client.credentials.update("jira-oauth", {
-      type: "oauth2",
-      refresh_token: "rt_new_xxxxxxxxxxxxxxxxxxxx",
-  });
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const credential = await client.credentials.update("jira-oauth", {
+    type: "oauth2",
+    refresh_token: "rt_new_xxxxxxxxxxxxxxxxxxxx",
+});
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/credentials"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Credentials.Update(ctx, operations.UpdateCredentialRequest{
-          ID: "jira-oauth",
-          Body: credentials.NewCredentialUpdate(credentials.OAuth2UpdateConfig{
-              RefreshToken: genai.Ptr("rt_new_xxxxxxxxxxxxxxxxxxxx"),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Printf("Updated credential %s at %v\n", res.Credential.ID, res.Credential.GetUpdateTime())
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/credentials/jira-oauth" \
-  -H "Content-Type: application/json" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "type": "oauth2",
-      "refresh_token": "rt_new_xxxxxxxxxxxxxxxxxxxx"
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/credentials"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials update jira-oauth --body '{"type": "oauth2", "refresh_token": "rt_new_xxxxxxxxxxxxxxxxxxxx"}'
-  ```
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
+    res, err := client.Credentials.Update(ctx, operations.UpdateCredentialRequest{
+        ID: "jira-oauth",
+        Body: credentials.NewCredentialUpdate(credentials.OAuth2UpdateConfig{
+            RefreshToken: genai.Ptr("rt_new_xxxxxxxxxxxxxxxxxxxx"),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    fmt.Printf("Updated credential %s at %v\n", res.Credential.ID, res.Credential.GetUpdateTime())
+}
+```
+
+REST
+
+```shell
+curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/credentials/jira-oauth" \
+-H "Content-Type: application/json" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "type": "oauth2",
+    "refresh_token": "rt_new_xxxxxxxxxxxxxxxxxxxx"
+}'
+```
+
+CLI
+
+```bash
+gemini-api credentials update jira-oauth --body '{"type": "oauth2", "refresh_token": "rt_new_xxxxxxxxxxxxxxxxxxxx"}'
+```
 
 The response reflects the new `update_time`:
 
@@ -1595,71 +1493,63 @@ The response reflects the new `update_time`:
 A credential's `type` is fixed at creation. To change it, delete the credential
 and create a new one.
 
-## Delete a credential  {% id="delete-a-credential" %}
+## Delete a credential {#delete-a-credential}
 
 Delete a credential and its stored secret when it is no longer needed.
 
-{% tabs %}
-  {% tab filename="delete_a_credential.py" label="Python" %}
-  ```py
-  client.credentials.delete(id="github-production")
-  ```
+Python
 
-  {% /tab %}
+```py
+client.credentials.delete(id="github-production")
+```
 
-  {% tab filename="delete_a_credential.js" label="JavaScript" %}
-  ```javascript
-  await client.credentials.delete("github-production");
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+await client.credentials.delete("github-production");
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      _, err = client.Credentials.Delete(ctx, operations.DeleteCredentialRequest{
-          ID: "github-production",
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
-  -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+import (
+    "context"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api credentials delete github-production
-  ```
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"}})
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
+    _, err = client.Credentials.Delete(ctx, operations.DeleteCredentialRequest{
+        ID: "github-production",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+}
+```
 
-{% /tabs %}
+REST
+
+```shell
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/credentials/github-production" \
+-H "x-goog-api-key: $GEMINI_API_KEY"
+```
+
+CLI
+
+```bash
+gemini-api credentials delete github-production
+```
 
 A successful delete returns an empty object:
 
@@ -1670,7 +1560,7 @@ A successful delete returns an empty object:
 Any allowlist rule, tool, or environment variable still referencing the ID will
 fail to resolve, so update those first.
 
-## Field reference  {% id="field-reference" %}
+## Field reference {#field-reference}
 
 Fields common to every credential:
 
@@ -1708,7 +1598,7 @@ Fields for `environment_variable`:
 | `injection_location` | string or array | Yes | Where to substitute the secret. One or more of `header`, `query`, `body`. |
 | `trusted_domains` | array | No | Domain patterns authorized for substitution. |
 
-## Errors  {% id="errors" %}
+## Errors {#errors}
 
 Errors return a JSON object with a `message` and a `code`:
 
@@ -1738,7 +1628,7 @@ Unknown fields are rejected rather than ignored, and the error names the field:
 }
 ```
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   [Quickstart](/docs/managed-agents-quickstart): Make your first agent call, stream responses, and download files.
 *   [Environments](/docs/agent-environment): Learn how agents run code and persist files.

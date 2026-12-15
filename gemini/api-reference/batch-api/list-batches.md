@@ -6,157 +6,107 @@
 
 # Listing batches
 
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/batches`
+`GET` `https://generativelanguage.googleapis.com/v1beta/batches`
 
 Lists operations that match the specified filter in the request. If the
 server doesn't support this method, it returns `UNIMPLEMENTED`.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **filter**: `string`
+**filter**: `string`
 
-  The standard list filter.
+The standard list filter.
 
-  {% hr /%}
+**pageSize**: `integer`
 
-  **pageSize**: `integer`
+The standard list page size.
 
-  The standard list page size.
+**pageToken**: `string`
 
-  {% hr /%}
+The standard list page token.
 
-  **pageToken**: `string`
+**returnPartialSuccess**: `boolean`
 
-  The standard list page token.
+When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation.
 
-  {% hr /%}
+**Example request** {.example-heading}
 
-  **returnPartialSuccess**: `boolean`
+REST
 
-  When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation.
+```sh
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/batches" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% /section %}
+## Response {#response .hide-from-toc}
 
-  {% /left-column %}
+**operations**: `Operation array`
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+A list of operations that matches the specified filter in the request.
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/batches" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+**error**: `Status`
 
-  {% /tab %}
+The error result of the operation in case of failure or cancellation.
 
-  {% /tabs %}
+**code**: `integer`
 
-  {% /right-column %}
+The status code, which should be an enum value of google.rpc.Code.
 
-{% /two-column-layout %}
+**message**: `string`
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **operations**: `Operation array`
+**details**: `object array`
 
-  A list of operations that matches the specified filter in the request.
+A list of messages that carry the error details. There is a common set of message types for APIs to use.
 
-  {% /summary %}
+**response**: `object`
 
-  {% details %}
-  {% summary %}
-  **error**: `Status`
+The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`.
 
-  The error result of the operation in case of failure or cancellation.
+**name**: `string`
 
-  {% /summary %}
+The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`.
 
-  **code**: `integer`
+**metadata**: `object`
 
-  The status code, which should be an enum value of google.rpc.Code.
+Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any.
 
-  **message**: `string`
+**done**: `boolean`
 
-  A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
+If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available.
 
-  **details**: `object array`
+**nextPageToken**: `string`
 
-  A list of messages that carry the error details. There is a common set of message types for APIs to use.
+The standard List next-page token.
 
-  {% /details %}
+**unreachable**: `string array`
 
-  **response**: `object`
+Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations.
 
-  The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`.
+**Example response** {.example-heading}
 
-  **name**: `string`
-
-  The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`.
-
-  **metadata**: `object`
-
-  Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any.
-
-  **done**: `boolean`
-
-  If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **nextPageToken**: `string`
-
-  The standard List next-page token.
-
-  {% hr /%}
-
-  **unreachable**: `string array`
-
-  Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "operations": [
-      {
-        "error": {
-          "code": 0,
-          "message": "string",
-          "details": [
-            {}
-          ]
-        },
-        "response": {},
-        "name": "string",
-        "metadata": {},
-        "done": true
-      }
-    ],
-    "nextPageToken": "string",
-    "unreachable": [
-      "string"
-    ]
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "operations": [
+    {
+      "error": {
+        "code": 0,
+        "message": "string",
+        "details": [
+          {}
+        ]
+      },
+      "response": {},
+      "name": "string",
+      "metadata": {},
+      "done": true
+    }
+  ],
+  "nextPageToken": "string",
+  "unreachable": [
+    "string"
+  ]
+}
+```
 

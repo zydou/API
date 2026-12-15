@@ -28,68 +28,66 @@ The URL context tool is useful for tasks like the following:
   questions.
 
 
-## Compare two pages  {% class="hide-from-toc" id="get-started" %}
+## Compare two pages {#get-started .hide-from-toc}
 
 The following example shows how to compare two recipes from different websites.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # This will only work for SDK newer than 2.0.0
-  from google import genai
-  
-  client = genai.Client()
-  
-  url1 = "https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592"
-  url2 = "https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/"
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=f"Compare the ingredients and cooking times from the recipes at {url1} and {url2}",
-      tools=[{"type": "url_context"}]
-  )
-  
-  # Print the model's text response and its source annotations
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-                  if content_block.annotations:
-                      print("\nSources:")
-                      for annotation in content_block.annotations:
-                          if annotation.type == "url_citation":
-                              print(f" - {annotation.title}: {annotation.url}")
-  ```
+Python
 
-  {% /tab %}
+```python
+# This will only work for SDK newer than 2.0.0
+from google import genai
 
-  {% tab label="Javascript" %}
-  ```javascript
-  // This will only work for SDK newer than 2.0.0
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
-      tools: [{ type: "url_context" }]
-    });
-  
-    // Print the model's text response and its source annotations
-    for (const step of interaction.steps) {
-      if (step.type === 'model_output') {
-        for (const contentBlock of step.content || []) {
-          if (contentBlock.type === 'text') {
-            console.log(contentBlock.text);
-            if (contentBlock.annotations) {
-              console.log("\nSources:");
-              for (const annotation of contentBlock.annotations) {
-                if (annotation.type === 'url_citation') {
-                  console.log(` - ${annotation.title}: ${annotation.url}`);
-                }
+client = genai.Client()
+
+url1 = "https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592"
+url2 = "https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/"
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=f"Compare the ingredients and cooking times from the recipes at {url1} and {url2}",
+    tools=[{"type": "url_context"}]
+)
+
+# Print the model's text response and its source annotations
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+                if content_block.annotations:
+                    print("\nSources:")
+                    for annotation in content_block.annotations:
+                        if annotation.type == "url_citation":
+                            print(f" - {annotation.title}: {annotation.url}")
+```
+
+Javascript
+
+```javascript
+// This will only work for SDK newer than 2.0.0
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+async function main() {
+  const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
+    tools: [{ type: "url_context" }]
+  });
+
+  // Print the model's text response and its source annotations
+  for (const step of interaction.steps) {
+    if (step.type === 'model_output') {
+      for (const contentBlock of step.content || []) {
+        if (contentBlock.type === 'text') {
+          console.log(contentBlock.text);
+          if (contentBlock.annotations) {
+            console.log("\nSources:");
+            for (const annotation of contentBlock.annotations) {
+              if (annotation.type === 'url_citation') {
+                console.log(` - ${annotation.title}: ${annotation.url}`);
               }
             }
           }
@@ -97,93 +95,88 @@ The following example shows how to compare two recipes from different websites.
       }
     }
   }
-  
-  await main();
-  ```
+}
 
-  {% /tab %}
+await main();
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      url1 := "https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592"
-      url2 := "https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/"
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput(
-                  fmt.Sprintf("Compare the ingredients and cooking times from the recipes at %s and %s", url1, url2),
-              ),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.URLContext{}),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      // Print the model's text response and its source annotations
-      for _, step := range res.Interaction.Steps {
-          if step.ModelOutputStep != nil {
-              for _, contentBlock := range step.ModelOutputStep.Content {
-                  if contentBlock.TextContent != nil {
-                      fmt.Println(contentBlock.TextContent.Text)
-                      if len(contentBlock.TextContent.Annotations) > 0 {
-                          fmt.Println("\nSources:")
-                          for _, annotation := range contentBlock.TextContent.Annotations {
-                              if annotation.URLCitation != nil {
-                                  fmt.Printf("  - %s: %s\n", annotation.URLCitation.GetTitle(), annotation.URLCitation.GetURL())
-                              }
-                          }
-                      }
-                  }
-              }
-          }
-      }
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  # Specifies the API revision to avoid breaking changes when they become default
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Api-Revision: 2026-05-20" \
-  -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
-      "tools": [{"type": "url_context"}]
-  }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-{% /tabs %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-## How it works  {% id="how-it-works" %}
+    url1 := "https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592"
+    url2 := "https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/"
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput(
+                fmt.Sprintf("Compare the ingredients and cooking times from the recipes at %s and %s", url1, url2),
+            ),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.URLContext{}),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    // Print the model's text response and its source annotations
+    for _, step := range res.Interaction.Steps {
+        if step.ModelOutputStep != nil {
+            for _, contentBlock := range step.ModelOutputStep.Content {
+                if contentBlock.TextContent != nil {
+                    fmt.Println(contentBlock.TextContent.Text)
+                    if len(contentBlock.TextContent.Annotations) > 0 {
+                        fmt.Println("\nSources:")
+                        for _, annotation := range contentBlock.TextContent.Annotations {
+                            if annotation.URLCitation != nil {
+                                fmt.Printf("  - %s: %s\n", annotation.URLCitation.GetTitle(), annotation.URLCitation.GetURL())
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+REST
+
+```shell
+# Specifies the API revision to avoid breaking changes when they become default
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-H "Content-Type: application/json" \
+-H "Api-Revision: 2026-05-20" \
+-d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Compare the ingredients and cooking times from the recipes at https://www.foodnetwork.com/recipes/ina-garten/perfect-roast-chicken-recipe-1940592 and https://www.allrecipes.com/recipe/21151/simple-whole-roast-chicken/",
+    "tools": [{"type": "url_context"}]
+}'
+```
+
+## How it works {#how-it-works}
 
 The URL Context tool uses a two-step retrieval process to
 balance speed, cost, and access to fresh data. When you provide a URL, the tool
@@ -192,7 +185,7 @@ highly optimized cache. If a URL is not available in the index (for example, if
 it's a very new page), the tool automatically falls back to do a live fetch.
 This directly accesses the URL to retrieve its content in real-time.
 
-## Combining with other tools  {% id="code-examples-with-search" %}
+## Combining with other tools {#code-examples-with-search}
 
 You can combine the URL context tool with other tools to create more powerful
 workflows.
@@ -201,7 +194,7 @@ workflows.
 (like URL Context) with custom tools (function calling). Learn more on the
 [tool combinations](/docs/tool-combination) page.
 
-### Grounding with search  {% id="grounding-with-search" %}
+### Grounding with search {#grounding-with-search}
 
 When both URL context and
 [Grounding with Google Search](/docs/google-search) are enabled,
@@ -210,134 +203,127 @@ relevant information online and then use the URL context tool to get a more
 in-depth understanding of the pages it finds. This approach is powerful for
 prompts that require both broad searching and deep analysis of specific pages.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  # This will only work for SDK newer than 2.0.0
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
-      tools=[
-          {"type": "url_context"},
-          {"type": "google_search"}
-      ]
-  )
-  
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-  ```
+Python
 
-  {% /tab %}
+```python
+# This will only work for SDK newer than 2.0.0
+from google import genai
 
-  {% tab label="Javascript" %}
-  ```javascript
-  // This will only work for SDK newer than 2.0.0
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  async function main() {
-    const interaction = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
-      tools: [
-        { type: "url_context" },
-        { type: "google_search" }
-      ]
-    });
-  
-    for (const step of interaction.steps) {
-      if (step.type === 'model_output') {
-        for (const contentBlock of step.content || []) {
-          if (contentBlock.type === 'text') console.log(contentBlock.text);
-        }
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
+    tools=[
+        {"type": "url_context"},
+        {"type": "google_search"}
+    ]
+)
+
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+```
+
+Javascript
+
+```javascript
+// This will only work for SDK newer than 2.0.0
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+async function main() {
+  const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
+    tools: [
+      { type: "url_context" },
+      { type: "google_search" }
+    ]
+  });
+
+  for (const step of interaction.steps) {
+    if (step.type === 'model_output') {
+      for (const contentBlock of step.content || []) {
+        if (contentBlock.type === 'text') console.log(contentBlock.text);
       }
     }
   }
-  
-  await main();
-  ```
+}
 
-  {% /tab %}
+await main();
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.URLContext{}),
-                  interactions.NewTool(interactions.GoogleSearch{}),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range res.Interaction.Steps {
-          if step.ModelOutputStep != nil {
-              for _, contentBlock := range step.ModelOutputStep.Content {
-                  if contentBlock.TextContent != nil {
-                      fmt.Println(contentBlock.TextContent.Text)
-                  }
-              }
-          }
-      }
-  }
-  ```
+Go
 
-  {% /tab %}
+```go
+package main
 
-  {% tab label="REST" %}
-  ```shell
-  # Specifies the API revision to avoid breaking changes when they become default
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-        "model": "gemini-4-hydrogen",
-        "input": "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
-        "tools": [
-            {"type": "url_context"},
-            {"type": "google_search"}
-        ]
-    }'
-  ```
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% /tab %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-{% /tabs %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-## Understanding the response  {% id="contextual-response" %}
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.URLContext{}),
+                interactions.NewTool(interactions.GoogleSearch{}),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range res.Interaction.Steps {
+        if step.ModelOutputStep != nil {
+            for _, contentBlock := range step.ModelOutputStep.Content {
+                if contentBlock.TextContent != nil {
+                    fmt.Println(contentBlock.TextContent.Text)
+                }
+            }
+        }
+    }
+}
+```
+
+REST
+
+```shell
+# Specifies the API revision to avoid breaking changes when they become default
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+      "model": "gemini-4-hydrogen",
+      "input": "Give me three day events schedule based on {{'YOUR_URL'}}. Also let me know what needs to taken care of considering weather and commute.",
+      "tools": [
+          {"type": "url_context"},
+          {"type": "google_search"}
+      ]
+  }'
+```
+
+## Understanding the response {#contextual-response}
 
 When the model uses the URL context tool, its text response includes inline
 `url_citation` annotations on the text content block. Each annotation links a
@@ -349,13 +335,13 @@ The response also includes a `url_context_result` step with metadata about each
 URL retrieval attempt (status, retrieved URL). This is mainly useful for
 debugging.
 
-### Safety checks  {% id="safety-checks" %}
+### Safety checks {#safety-checks}
 
 The system performs a content moderation check on URLs to confirm
 they meet safety standards. If a URL fails this check, the corresponding
 `url_context_result` step will show a `status` of `"unsafe"`.
 
-### Token count  {% id="token-count" %}
+### Token count {#token-count}
 
 The content retrieved from the URLs you specify in your prompt is counted
 as part of the input tokens. You can see the token count in the
@@ -376,7 +362,7 @@ as part of the input tokens. You can see the token count in the
 Price per token depends on the model used, see the
 [pricing](/docs/pricing) page for details.
 
-## Supported models  {% id="supported-models" %}
+## Supported models {#supported-models}
 
 | Model | URL Context |
 | --- | :---: |
@@ -392,7 +378,7 @@ Price per token depends on the model used, see the
 | [Gemini 3 Flash Preview](/docs/models/gemini-3-flash-preview) | ✔️ |
 | [Gemini 2.5 Flash-Lite](/docs/models/gemini-2.5-flash-lite) | ✔️ |
 
-## Best Practices  {% id="best-practices" %}
+## Best Practices {#best-practices}
 
 * **Provide specific URLs**: For the best results, provide direct URLs to the
   content you want the model to analyze. The model will only retrieve content
@@ -405,7 +391,7 @@ Price per token depends on the model used, see the
   (e.g., https://www.google.com instead of just google.com).
 
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 * Request limit: The tool can process up to 20 URLs per request.
 
@@ -417,7 +403,7 @@ Price per token depends on the model used, see the
   tunneling services (e.g., ngrok, pinggy) are not supported.
 
 
-### Supported and unsupported content types  {% id="url-types" %}
+### Supported and unsupported content types {#url-types}
 
 The tool can extract content from URLs with the following content types:
 

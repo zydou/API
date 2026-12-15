@@ -6,24 +6,23 @@
 
 # Gemini 3.1 Flash TTS (text-to-speech) preview
 
-{% callout type="note" %}
-  `gemini-3.1-flash-tts-preview` is a legacy preview model. For new and
-  production workloads, migrate to
-  [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
-  (`gemini-3.8-flash-tts`) or
-  [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
-  (`gemini-3.8-flash-lite-tts`). See the
-  [migration guide](/docs/speech-generation#migration).
-
-{% /callout %}
+> **Note:**
+> 
+> `gemini-3.1-flash-tts-preview` is a legacy preview model. For new and
+> production workloads, migrate to
+> [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
+> (`gemini-3.8-flash-tts`) or
+> [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
+> (`gemini-3.8-flash-lite-tts`). See the
+> [migration guide](/docs/speech-generation#migration).
 
 The Gemini 3.1 Flash TTS Preview model provides powerful, low-latency speech
 generation with natural outputs, steerable prompts, and expressive audio
 tags for precise narration control.
 
-{% button href="https://aistudio.google.com?model=gemini-3.1-flash-tts-preview" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-3.1-flash-tts-preview)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 The Gemini 3.1 Flash TTS Preview model introduces expressive [audio tags](/docs/speech-generation#controllable)
 for controlling narration, as well as overall improvements to naturalness,
@@ -32,268 +31,354 @@ controllability, and multilinguality.
 Visit the [Text-to-Speech](/docs/speech-generation) guide for full
 coverage of features and capabilities.
 
-## gemini-3.1-flash-tts-preview  {% id="gemini-31-flash-tts-preview" %}
+## gemini-3.1-flash-tts-preview {#gemini-31-flash-tts-preview}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.1-flash-tts-preview`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.1-flash-tts-preview`
 
-  *     **Inputs** Text
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Audio
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Audio
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 8,192
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 16,384
+</td>
+<td>
 
+**Input token limit**
+8,192
 
-  ---
+**Output token limit**
+16,384
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   `gemini-3.1-flash-tts-preview`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+April 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Model card
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[Model card](https://deepmind.google/models/model-cards/gemini-3-1-flash-audio/)
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+See [Pricing](/docs/models/gemini-3.1-flash-tts-preview#pricing) below.
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Feature
 
-    *   `gemini-3.1-flash-tts-preview`
+</th>
+<th>
 
+Free Tier
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Paid Tier, per 1M tokens in USD
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * April 2026
+Input price
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+Free of charge
 
-    {% /section %}
+</th>
+<th>
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-1-flash-audio/)
+$1.00 (text)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Output price
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-3.1-flash-tts-preview#pricing) below.
-{% /table %}
+Free of charge
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$20.00 (audio)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Free of charge
-  * $1.00 (text)
+Used to improve our products
 
-  ---
+</td>
+<td>
 
-  * Output price
-  * Free of charge
-  * $20.00 (audio)
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+[No](/docs/terms)
 
-  {% /tab %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Not available
-  * $0.50 (text)
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price
-  * Not available
-  * $10.00 (audio)
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Paid Tier, per 1M tokens in USD
 
-  {% /tab %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-{% /tabs %}
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.50 (text)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00 (audio)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
 

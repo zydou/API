@@ -6,137 +6,112 @@
 
 # Deleting an interaction
 
-{% callout type="note" %}
-  You are viewing the beta version of the Interactions API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/interactions-api/delete-interaction?api-version=v1) is also available.
+> **Note:**
+> 
+> You are viewing the beta version of the Interactions API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/interactions-api/delete-interaction?api-version=v1) is also available.
 
-{% /callout %}
-
-{% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/interactions/{id}`
+`DELETE` `https://generativelanguage.googleapis.com/v1beta/interactions/{id}`
 
 Deletes the interaction by id.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **api_version**: {% mark %}required{% /mark %} `string`
+**api_version**: required `string`
 
-  API version for request routing.
+API version for request routing.
 
-  {% hr /%}
+**id**: required `string`
 
-  **id**: {% mark %}required{% /mark %} `string`
+The unique identifier of the interaction to delete.
 
-  The unique identifier of the interaction to delete.
+**interactionsId**: required `string`
 
-  {% hr /%}
+The name of the interaction to delete.
 
-  **interactionsId**: {% mark %}required{% /mark %} `string`
+**Example request** {.example-heading}
 
-  The name of the interaction to delete.
+REST
 
-  {% /section %}
+```sh
+curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/interactions/$INTERACTION_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% /left-column %}
+Python
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```python
+from google import genai
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X DELETE "https://generativelanguage.googleapis.com/v1beta/interactions/$INTERACTION_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+client = genai.Client()
 
-  {% /tab %}
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  
-  client.interactions.delete(id=created.id)
-  print("Interaction deleted successfully.")
-  ```
+client.interactions.delete(id=created.id)
+print("Interaction deleted successfully.")
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  const ai = new GoogleGenAI({});
-  
-  
-  await ai.interactions.delete(created.id);
-  console.log('Interaction deleted successfully.');
-  ```
+```javascript
+import {GoogleGenAI} from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI({});
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  
-  Client client = new Client();
-  
-  
-  client.interactions.delete(interactionId);
-  System.out.println("Interaction deleted successfully.");
-  ```
 
-  {% /tab %}
+await ai.interactions.delete(created.id);
+console.log('Interaction deleted successfully.');
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-  
-      req := operations.DeleteInteractionRequest{
-          ID: interactionID,
-      }
-  
-      _, err = client.Interactions.Delete(
-          ctx,
-          req,
-      )
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      fmt.Println("Interaction deleted successfully.")
-  }
-  ```
+Java
 
-  {% /tab %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Interaction;
 
-  {% /tabs %}
+Client client = new Client();
 
-  {% /right-column %}
 
-{% /two-column-layout %}
+client.interactions.delete(interactionId);
+System.out.println("Interaction deleted successfully.");
+```
 
-## Response  {% class="hide-from-toc" id="response" %}
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+
+    req := operations.DeleteInteractionRequest{
+        ID: interactionID,
+    }
+
+    _, err = client.Interactions.Delete(
+        ctx,
+        req,
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Println("Interaction deleted successfully.")
+}
+```
+
+## Response {#response .hide-from-toc}
 
 Empty response.
 

@@ -16,9 +16,9 @@ For offline, fixed-duration clip generation, multi-turn video editing, and
 upsampling up to 4K, use
 [Gemini Omni 1.2 Flash](/docs/models/gemini-omni-flash) instead.
 
-{% button href="https://aistudio.google.com/live?model=genie-4" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/live?model=genie-4)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 *   [Interactive world generation with Genie 4](/docs/genie): End-to-end setup
     with `@google/genai` (WebRTC and WebSocket) and `google-genai` (async
@@ -29,258 +29,309 @@ upsampling up to 4K, use
     landscape painting seeds, broadband Foley audio, and Google AI Studio Live
     playground controls.
 
-## genie-4  {% id="genie-4" %}
+## genie-4 {#genie-4}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `genie-4`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`genie-4`
 
-  *     **Inputs** Text (`world_setup` and mid-session `input` steering), 16:9 Reference Image (`world_setup`), Keyboard and camera controls (`user_action`)
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Streaming Video (16:9, 24 fps) with synchronized 48 kHz stereo Audio
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text (`world_setup` and mid-session `input` steering), 16:9 Reference Image (`world_setup`), Keyboard and camera controls (`user_action`)
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Stream & session limits
+**Output**
+Streaming Video (16:9, 24 fps) with synchronized 48 kHz stereo Audio
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Output video** 1280x720 (720p, 16:9, 24 fps), 240 video output tokens per frame (5,760 tokens/sec)
+Stream & session limits
 
-    **Max session duration** Up to 120 seconds per session (visual coherence and object permanence are strongest during the first 45-90 seconds)
+</td>
+<td>
 
-    **Output audio** 48 kHz stereo (16-bit PCM over WebSocket; Opus over WebRTC), bundled into video output tokens
+**Output video**
+1280x720 (720p, 16:9, 24 fps), 240 video output tokens per frame (5,760 tokens/sec)
 
-    **Reference image** Single 16:9 image in `world_setup` (keep compressed JPEG under 48 KB on WebRTC so the base64 JSON event stays within the 64 KB SCTP data channel limit)
+**Max session duration**
+Up to 120 seconds per session (visual coherence and object permanence are strongest during the first 45-90 seconds)
 
-    **Serving regions** United States, Western Europe, and Japan (< 150 ms RTT in North America, Western/Central Europe, and East Asia; higher latency outside these regions delays steering and can reduce frame rate)
+**Output audio**
+48 kHz stereo (16-bit PCM over WebSocket; Opus over WebRTC), bundled into video output tokens
 
+**Reference image**
+Single 16:9 image in `world_setup` (keep compressed JPEG under 48 KB on WebRTC so the base64 JSON event stays within the 64 KB SCTP data channel limit)
 
-  ---
+**Serving regions**
+United States, Western Europe, and Japan (< 150 ms RTT in North America, Western/Central Europe, and East Asia; higher latency outside these regions delays steering and can reduce frame rate)
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Interactive world generation**](/docs/genie)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Interactive world generation**](/docs/genie)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Audio generation**](/docs/genie)
+[**Audio generation**](/docs/genie)
 
-  {% badge label=Supported (bundled Foley & speech) type="supported" /%}
+Supported (bundled Foley & speech)
 
-  {% /section %}
+[**Code execution**](/docs/code-execution)
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Context caching**](/docs/caching)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+[**File search**](/docs/file-search)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Function calling**](/docs/function-calling)
 
-  {% section %}
-  [**File search**](/docs/file-search)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Live API**](/docs/live-api)
 
-  {% /section %}
+Uses Interactions API
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+[**Structured outputs**](/docs/structured-output)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+</td>
+<td>
 
-  {% badge label="Uses Interactions API" type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more
+details.
 
-  ---
+*     Stable: `genie-4`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+November 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Pricing
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+See [Pricing](/docs/models/genie-4#pricing) below.
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Rate limits
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+[Rate limits](/docs/rate-limits#genie-4)
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Feature
 
-    *     Stable: `genie-4`
+</th>
+<th>
 
+Free Tier
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Paid Tier, per 1M tokens in USD
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * November 2026
+Input price
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Not available
 
-    {% /section %}
+</th>
+<th>
 
-  * See [Pricing](/docs/models/genie-4#pricing) below.
+$1.50 (text / reference image)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Rate limits
+Output price
 
-    {% /section %}
+</td>
+<td>
 
-  * [Rate limits](/docs/rate-limits#genie-4)
-{% /table %}
+Not available
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$9.00 (text)    
+$17.50 (video, audio included)*
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Not available
-  * $1.50 (text / reference image)
+Context caching price
 
-  ---
+</td>
+<td>
 
-  * Output price
-  * Not available
-  * $9.00 (text)    
-  $17.50 (video, audio included){% sup %}*{% /sup %}
+Not available
 
-  ---
+</td>
+<td>
 
-  * Context caching price
-  * Not available
-  * Not available
+Not available
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * Not available
-  * [No](/docs/terms)
-  {% /table %}
+Used to improve our products
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+Not available
 
-{% sup %}*{% /sup %} Billing is based on emitted video output tokens at `240`
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Billing is based on emitted video output tokens at `240`
 tokens per frame (`5,760` tokens per second at `24 fps`), with `48 kHz` stereo
 audio bundled into the video token rate. Under Standard pricing (`$17.50` per 1M
 video output tokens), this equates to an effective rate of approximately `$0.10`

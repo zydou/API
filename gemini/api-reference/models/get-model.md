@@ -6,7 +6,7 @@
 
 # Getting a model
 
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/models/{model}`
+`GET` `https://generativelanguage.googleapis.com/v1beta/models/{model}`
 
 Gets information about a specific [`Model`](/api-reference/models#Resource:Model) such as its version number, token
 limits,
@@ -15,154 +15,109 @@ and other metadata. Refer to the [Gemini models
 guide](/docs/models) for detailed
 model information.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **model**: {% mark %}required{% /mark %} `string`
+**model**: required `string`
 
-  The model ID, for example `gemini-2.5-flash`. Forms the resource name `models/{model}`.
+The model ID, for example `gemini-2.5-flash`. Forms the resource name `models/{model}`.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen?key=$GEMINI_API_KEY
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash?key=$GEMINI_API_KEY
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  model_info = client.models.get(model="gemini-3.8-flash")
-  print(model_info)
-  ```
+client = genai.Client()
+model_info = client.models.get(model="gemini-4-hydrogen")
+print(model_info)
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  ctx := context.Background()
-  client, err := genai.NewClient(ctx, &genai.ClientConfig{
-      APIKey:  os.Getenv("GEMINI_API_KEY"),
-      Backend: genai.BackendGeminiAPI,
-  })
-  if err != nil {
-      log.Fatal(err)
-  }
-  
-  modelInfo, err := client.Models.Get(ctx, "gemini-3.8-flash", nil)
-  if err != nil {
-      log.Fatal(err)
-  }
-  
-  fmt.Println(modelInfo)
-  ```
+```go
+ctx := context.Background()
+client, err := genai.NewClient(ctx, &genai.ClientConfig{
+    APIKey:  os.Getenv("GEMINI_API_KEY"),
+    Backend: genai.BackendGeminiAPI,
+})
+if err != nil {
+    log.Fatal(err)
+}
 
-  {% /tab %}
+modelInfo, err := client.Models.Get(ctx, "gemini-4-hydrogen", nil)
+if err != nil {
+    log.Fatal(err)
+}
 
-  {% /tabs %}
+fmt.Println(modelInfo)
+```
 
-  {% /right-column %}
+## Response {#response .hide-from-toc}
 
-{% /two-column-layout %}
+**name**: required `string`
 
-## Response  {% class="hide-from-toc" id="response" %}
+The resource name of the [`Model`](/api-reference/models#Resource:Model). Refer to [Model variants](/docs/models#model-versions) for all allowed values. Format: `models/{model}` with a `{model}` naming convention of:
 
-{% section class="api-ref-property-list" %}
-  **name**: {% mark %}required{% /mark %} `string`
+- "{base_model_id}-{version}"
 
-  The resource name of the [`Model`](/api-reference/models#Resource:Model). Refer to [Model variants](/docs/models#model-versions) for all allowed values. Format: `models/{model}` with a `{model}` naming convention of:
+Examples:
 
-  - "{base_model_id}-{version}"
+- `models/gemini-1.5-flash-001`
 
-  Examples:
+**baseModelId**: required `string`
 
-  - `models/gemini-1.5-flash-001`
+The name of the base model, pass this to the generation request. Examples:
 
-  {% hr /%}
+- `gemini-1.5-flash`
 
-  **baseModelId**: {% mark %}required{% /mark %} `string`
+**version**: required `string`
 
-  The name of the base model, pass this to the generation request. Examples:
+The version number of the model. This represents the major version (`1.0` or `1.5`)
 
-  - `gemini-1.5-flash`
+**displayName**: `string`
 
-  {% hr /%}
+The human-readable name of the model. E.g. "Gemini 1.5 Flash". The name can be up to 128 characters long and can consist of any UTF-8 characters.
 
-  **version**: {% mark %}required{% /mark %} `string`
+**description**: `string`
 
-  The version number of the model. This represents the major version (`1.0` or `1.5`)
+A short description of the model.
 
-  {% hr /%}
+**inputTokenLimit**: `integer`
 
-  **displayName**: `string`
+Maximum number of input tokens allowed for this model.
 
-  The human-readable name of the model. E.g. "Gemini 1.5 Flash". The name can be up to 128 characters long and can consist of any UTF-8 characters.
+**outputTokenLimit**: `integer`
 
-  {% hr /%}
+Maximum number of output tokens available for this model.
 
-  **description**: `string`
+**supportedGenerationMethods**: `string array`
 
-  A short description of the model.
+The model's supported generation methods. The corresponding API method names are defined as Pascal case strings, such as `generateMessage` and `generateContent`.
 
-  {% hr /%}
+**temperature**: `number`
 
-  **inputTokenLimit**: `integer`
+Controls the randomness of the output. Values can range over `[0.0,max_temperature]`, inclusive. A higher value will produce responses that are more varied, while a value closer to `0.0` will typically result in less surprising responses from the model. This value specifies default to be used by the backend while making the call to the model.
 
-  Maximum number of input tokens allowed for this model.
+**maxTemperature**: `number`
 
-  {% hr /%}
+The maximum temperature this model can use.
 
-  **outputTokenLimit**: `integer`
+**topP**: `number`
 
-  Maximum number of output tokens available for this model.
+For [Nucleus sampling](/docs/prompting-strategies#model-parameters). Nucleus sampling considers the smallest set of tokens whose probability sum is at least `top_p`. This value specifies default to be used by the backend while making the call to the model.
 
-  {% hr /%}
+**topK**: `integer`
 
-  **supportedGenerationMethods**: `string array`
+For Top-k sampling. Top-k sampling considers the set of `top_k` most probable tokens. This value specifies default to be used by the backend while making the call to the model. If empty, indicates the model doesn't use top-k sampling, and `top_k` isn't allowed as a generation parameter.
 
-  The model's supported generation methods. The corresponding API method names are defined as Pascal case strings, such as `generateMessage` and `generateContent`.
+**thinking**: `boolean`
 
-  {% hr /%}
-
-  **temperature**: `number`
-
-  Controls the randomness of the output. Values can range over `[0.0,max_temperature]`, inclusive. A higher value will produce responses that are more varied, while a value closer to `0.0` will typically result in less surprising responses from the model. This value specifies default to be used by the backend while making the call to the model.
-
-  {% hr /%}
-
-  **maxTemperature**: `number`
-
-  The maximum temperature this model can use.
-
-  {% hr /%}
-
-  **topP**: `number`
-
-  For [Nucleus sampling](/docs/prompting-strategies#model-parameters). Nucleus sampling considers the smallest set of tokens whose probability sum is at least `top_p`. This value specifies default to be used by the backend while making the call to the model.
-
-  {% hr /%}
-
-  **topK**: `integer`
-
-  For Top-k sampling. Top-k sampling considers the set of `top_k` most probable tokens. This value specifies default to be used by the backend while making the call to the model. If empty, indicates the model doesn't use top-k sampling, and `top_k` isn't allowed as a generation parameter.
-
-  {% hr /%}
-
-  **thinking**: `boolean`
-
-  Whether the model supports thinking.
-
-{% /section %}
+Whether the model supports thinking.
 

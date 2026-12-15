@@ -6,206 +6,191 @@
 
 # Gemini 2.5 Flash preview
 
-{% callout type="warning" %}
-  This model is [shut down](/docs/deprecations) as of February 17, 2026. Migrate to [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) for improved performance.
+> **Warning:**
+> 
+> This model is [shut down](/docs/deprecations) as of February 17, 2026. Migrate to [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) for improved performance.
 
-{% /callout %}
+## gemini-2.5-flash-preview-09-2025 {#gemini-25-flash-preview-09-2025}
 
-## gemini-2.5-flash-preview-09-2025  {% id="gemini-25-flash-preview-09-2025" %}
+<table>
+<thead>
+<tr>
+<th>
 
-{% table variant="model" %}
-  * Property
-  * Description
+Property
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+Description
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * `gemini-2.5-flash-preview-09-2025`
+Model code
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+`gemini-2.5-flash-preview-09-2025`
 
-    {% /section %}
+</th>
+</tr>
+<tr>
+<td>
 
-  *     **Inputs** Text, images, video, audio
+Supported data types
 
-    **Output** Text
+</td>
+<td>
 
+**Inputs**
+Text, images, video, audio
 
-  ---
+**Output**
+Text
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Token limits[[*]](/docs/tokens)
 
-  *     **Input token limit** 1,048,576
+</td>
+<td>
 
-    **Output token limit** 65,536
+**Input token limit**
+1,048,576
 
+**Output token limit**
+65,536
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+Capabilities
 
-    {% /section %}
+</td>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+[**Audio generation**](/docs/speech-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Code execution**](/docs/code-execution)
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+supported
 
-  {% badge type="supported" /%}
+[**Context caching**](/docs/caching)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+[**File search**](/docs/file-search)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Function calling**](/docs/function-calling)
 
-  {% section %}
-  [**File search**](/docs/file-search)
+supported
 
-  {% badge type="supported" /%}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Live API**](/docs/live-api)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+[**Structured outputs**](/docs/structured-output)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Thinking**](/docs/thinking)
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+supported
 
-  {% badge type="not-supported" /%}
+[**URL context**](/docs/url-context)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+[**Batch API**](/docs/batch-api)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+not-supported
 
-  {% badge type="supported" /%}
+[**Priority inference**](/docs/priority-inference)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="supported" /%}
+Versions
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
+*   Deprecated: [`gemini-2.5-flash`](/docs/models/gemini-2.5-flash) (automatically routed to [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite))
+*   Shut down: `gemini-2.5-flash-preview-09-2025`
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+September 2025
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Knowledge cutoff
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+January 2025
 
-  {% /section %}
-
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
-
-  {% badge type="not-supported" /%}
-
-  {% /section %}
-
-    {% /section %}
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
-
-    {% /section %}
-
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
-
-    *   Deprecated: [`gemini-2.5-flash`](/docs/models/gemini-2.5-flash) (automatically routed to [`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite))
-    *   Shut down: `gemini-2.5-flash-preview-09-2025`
-
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
-
-    {% /section %}
-
-  * September 2025
-
-  ---
-
-  *     {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
-
-    {% /section %}
-
-  * January 2025
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

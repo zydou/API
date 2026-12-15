@@ -14,7 +14,7 @@ These logs which are private to your Google Cloud project are separate from any
 logs held solely for [abuse monitoring](/docs/usage-policies)
 purposes.
 
-## Data that can be shared  {% id="shared-data" %}
+## Data that can be shared {#shared-data}
 
 Logging is on by default for Interactions API calls, and for Generate Content
 API calls in projects created on or after October 26, 2026. Project owners, or
@@ -48,12 +48,11 @@ Do not donate data from API clients available to users in the European Economic
 Area, Switzerland, or the United Kingdom, and do not donate data that is
 personal, sensitive, or confidential.
 
-{% callout type="note" %}
-  Options are dependent on your location.
+> **Note:**
+> 
+> Options are dependent on your location.
 
-{% /callout %}
-
-## How we use your data  {% id="use-data" %}
+## How we use your data {#use-data}
 
 Logs are retained for a default maximum period of 55 days. After this period,
 logs are automatically marked for deletion. The storage retention window for a
@@ -83,7 +82,7 @@ to protect user privacy as part of this process. This includes disconnecting
 this data from your Google Account, API key, and Cloud project before reviewers
 see or annotate it.
 
-## Data permissions  {% id="permissions" %}
+## Data permissions {#permissions}
 
 By opting-in to contributing API data, you confirm that you have the necessary
 permissions for Google to process and use the data as described in this
@@ -95,20 +94,19 @@ law for our use, to any content (e.g., prompts, including associated system
 instructions, cached content, and files such as images, videos, or documents)
 you submit to the Services and to any generated responses.
 
-## Data sharing and feedback  {% id="sharing-feedback" %}
+## Data sharing and feedback {#sharing-feedback}
 
 You can help us advance the frontier of AI research, the Gemini API and Google
 AI Studio by opting in to share your data as examples, enabling us to
 continually improve our models across various contexts and build AI systems that
 continue to be valuable to developers across various fields and use cases.
 
-### Gemini API Contributor Tier  {% id="contributor-tier" %}
+### Gemini API Contributor Tier {#contributor-tier}
 
-{% callout type="note" %}
-  **New:** The Gemini API Contributor Tier is available as an invite-only private
-  preview. Eligible users will be invited by email and see a callout in AI Studio.
-
-{% /callout %}
+> **Note:**
+> 
+> **New:** The Gemini API Contributor Tier is available as an invite-only private
+> preview. Eligible users will be invited by email and see a callout in AI Studio.
 
 The Gemini Contributor Tier allows developers to get discounted token costs on
 select models in exchange for permission to use data from those models to

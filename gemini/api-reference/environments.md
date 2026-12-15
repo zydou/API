@@ -6,280 +6,244 @@
 
 # Gemini Environments API
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
-
-{% /callout %}
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
 Environments provide isolated execution contexts for running agent code, tools, and services securely.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating an environment](/api-reference/environments/create-environment)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/environments`
+</th>
+<th>
 
-    Creates an environment.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating an environment](/api-reference/environments/create-environment)
 
-  * [Listing environments](/api-reference/environments/list-environments)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments`
+</th>
+<th>
 
-    Lists environments.
+`POST` `/v1beta/environments`
 
+Creates an environment.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting environment files](/api-reference/environments/get-environment-files)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments/{environment}/files/{path}`
+[Listing environments](/api-reference/environments/list-environments)
 
-    Retrieves file metadata or directory contents from an environment's snapshot.
+</td>
+<td>
 
+`GET` `/v1beta/environments`
 
-  ---
+Lists environments.
 
-  * [Getting an environment](/api-reference/environments/get-environment)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Gets an environment.
+[Getting environment files](/api-reference/environments/get-environment-files)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/environments/{environment}/files/{path}`
 
-  * [Uploading an environment file](/api-reference/environments/start-environment-file-upload)
-  *     {% mark class="http-put" %}{% icon name="north_east" /%}`PUT`{% /mark %} `/upload/v1beta/environments/{environment}/files/{path}`
+Retrieves file metadata or directory contents from an environment's snapshot.
 
-    Starts a resumable upload session for a file in an environment workspace.
+</td>
+</tr>
+<tr>
+<td>
 
+[Getting an environment](/api-reference/environments/get-environment)
 
-  ---
+</td>
+<td>
 
-  * [Deleting an environment](/api-reference/environments/delete-environment)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/environments/{id}`
+`GET` `/v1beta/environments/{id}`
 
-    Deletes an environment.
+Gets an environment.
 
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
 
-## Resources  {% id="resources" %}
+[Uploading an environment file](/api-reference/environments/start-environment-file-upload)
 
-### Environment  {% id="Resource:Environment" %}
+</td>
+<td>
+
+`PUT` `/upload/v1beta/environments/{environment}/files/{path}`
+
+Starts a resumable upload session for a file in an environment workspace.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an environment](/api-reference/environments/delete-environment)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/environments/{id}`
+
+Deletes an environment.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### Environment {#Resource:Environment}
 
 An execution environment for an agent.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Output only. The ID of the environment.
+Output only. The ID of the environment.
 
-  {% hr /%}
+**sources**: `Source array`
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+Sources to be mounted into the environment.
 
-  Sources to be mounted into the environment.
+**type**: `string enum`
 
-  {% /summary %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  {% /summary %}
+**source**: `string`
 
-  Possible values:
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+**target**: `string`
 
-  {% /details %}
+Where the source should appear in the environment.
 
-  **source**: `string`
+**content**: `string`
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+The inline content if `type` is `INLINE`.
 
-  **target**: `string`
+**encoding**: `string`
 
-  Where the source should appear in the environment.
+Optional encoding for inline content (e.g. `base64`).
 
-  **content**: `string`
+**created**: `string`
 
-  The inline content if `type` is `INLINE`.
+Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  **encoding**: `string`
+**updated**: `string`
 
-  Optional encoding for inline content (e.g. `base64`).
+Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  {% /details %}
+**last_accessed**: `string`
 
-  {% hr /%}
+Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  **created**: `string`
+**status**: `string enum`
 
-  Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+Output only. The status of the environment container.
 
-  {% hr /%}
+Possible values:
 
-  **updated**: `string`
+- `active`: Output only. The status of the environment container.
+- `expired`: Output only. The status of the environment container.
 
-  Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  {% hr /%}
+Network configuration for the environment.
 
-  **last_accessed**: `string`
+**Possible Types:** {.api-ref-label}
 
-  Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+**EnvironmentNetworkEgressAllowlist**
 
-  {% hr /%}
+Network egress configuration for the environment.
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+**allowlist**: `EgressRule array` or `string enum`
 
-  Output only. The status of the environment container.
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  Possible values:
+**EgressRule array**
 
-  - `active`: Output only. The status of the environment container.
-  - `expired`: Output only. The status of the environment container.
+A single domain allowlist rule with optional header injection.
 
-  {% /details %}
+**domain**: required `string`
 
-  {% hr /%}
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**transform**: `object`
 
-  Network configuration for the environment.
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  {% /summary %}
+**credential**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Optional. Reference to a server-managed Credential resource by ID.
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+**string enum**
 
-  {% /summary %}
+Possible values:
 
-  Network egress configuration for the environment.
+- `disabled`: All network egress is blocked.
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+**string enum**
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+Possible values:
 
-  {% /summary %}
+- `disabled`: All network egress is blocked.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**file_count**: `string`
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+Output only. The number of files in the environment, output only.
 
-  {% /summary %}
+**size_bytes**: `string`
 
-  A single domain allowlist rule with optional header injection.
+Output only. The total size of the environment files in bytes, output only.
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**mode**: `string enum`
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+Output only. The compute lifecycle mode for this environment.
 
-  **transform**: `object`
+Possible values:
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+- `on_demand`: Output only. The compute lifecycle mode for this environment.
+- `self_hosted`: Output only. The compute lifecycle mode for this environment.
 
-  **credential**: `string`
+**custom_config**: `object`
 
-  Optional. Reference to a server-managed Credential resource by ID.
+Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
 
-  {% /details %}
+**environment_key**: `string`
 
-  {% details %}
-  {% summary %}
-  **string enum**
-
-  {% /summary %}
-
-  Possible values:
-
-  - `disabled`: All network egress is blocked.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string enum**
-
-  {% /summary %}
-
-  Possible values:
-
-  - `disabled`: All network egress is blocked.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **file_count**: `string`
-
-  Output only. The number of files in the environment, output only.
-
-  {% hr /%}
-
-  **size_bytes**: `string`
-
-  Output only. The total size of the environment files in bytes, output only.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
-
-  Output only. The compute lifecycle mode for this environment.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `on_demand`: Output only. The compute lifecycle mode for this environment.
-  - `self_hosted`: Output only. The compute lifecycle mode for this environment.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **custom_config**: `object`
-
-  Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
-
-  {% hr /%}
-
-  **environment_key**: `string`
-
-  Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.
-
-{% /section %}
+Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.
 

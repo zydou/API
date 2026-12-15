@@ -17,14 +17,14 @@ services that reference these terms (collectively, the "**APIs**" or
 "**Additional Terms**"). Terms that are not defined in these Additional Terms
 have the meanings given in the API Terms.
 
-## Age Requirements  {% id="age-requirements" %}
+## Age Requirements {#age-requirements}
 
 You must be 18 years of age or older to use the APIs. You also will not use the
 Services as part of a website, application, or other service (collectively,
 "**API Clients**") that is directed towards or is likely to be accessed by
 individuals under the age of 18.
 
-## Use Restrictions  {% id="use-restrictions" %}
+## Use Restrictions {#use-restrictions}
 
 Use of Google AI Studio and Gemini API is for developers building with Google AI
 models for professional or business purposes, not for consumer use.
@@ -59,7 +59,7 @@ You may not use the Services in clinical practice, to provide medical advice, or
 in any manner that is overseen by or requires clearance or approval from a
 medical device regulatory agency.
 
-## Use of Generated Content  {% id="use-generated" %}
+## Use of Generated Content {#use-generated}
 
 Some of our Services allow you to generate original content. Google won't claim
 ownership over that content. You acknowledge that Google may generate the same
@@ -74,13 +74,13 @@ including [code](https://g.co/legal/generative-code). You're responsible for
 your use of generated content, and for the use of that content by anyone you
 share it with.
 
-## Unpaid Services  {% id="unpaid-services" %}
+## Unpaid Services {#unpaid-services}
 
 Any Services that are offered free
 of charge like direct interactions with Google AI Studio or unpaid quota in
 Gemini API are unpaid Services (the "**Unpaid Services**").
 
-### How Google Uses Your Data  {% id="data-use-unpaid" %}
+### How Google Uses Your Data {#data-use-unpaid}
 
 When you use Unpaid Services, including, for example, Google AI Studio and the
 unpaid quota on Gemini API, Google uses the content you submit to the Services
@@ -114,7 +114,7 @@ terms under "[How Google uses Your Data](/docs/terms#data-use-paid)" in
 Studio and unpaid quota in the Gemini API, even though they are offered free of
 charge.
 
-## Paid Services  {% id="paid-services" %}
+## Paid Services {#paid-services}
 
 When a Service is being offered for a fee, it is considered to be a paid Service
 (the "**Paid Services**"). Your access to Google AI Studio is a "Paid Service"
@@ -129,7 +129,7 @@ For Paid Services, "Google" as used in these
 Terms has the meaning given
 [here](https://cloud.google.com/terms/google-entity).
 
-### How Google Uses Your Data  {% id="data-use-paid" %}
+### How Google Uses Your Data {#data-use-paid}
 
 When you use Paid Services, including, for example, the paid quota of the Gemini
 API, Google doesn't use your prompts (including associated system instructions,
@@ -162,7 +162,7 @@ When using Grounding with Google Search, additional data is collected and used,
 as detailed in the
 "[Grounding with Google Search](/docs/terms#grounding-with-google-search)" section below.
 
-### Payment Terms  {% id="payment-terms" %}
+### Payment Terms {#payment-terms}
 
 Billing and payments for Paid Services are handled by
 [Cloud Billing](https://cloud.google.com/billing/docs/concepts) in the Google
@@ -202,7 +202,7 @@ For clarity, these Terms do not govern your
 direct use of any Google Cloud Platform service (including those listed on the
 [Google Cloud Services Summary](https://cloud.google.com/terms/services)).
 
-## Agentic Services  {% id="agentic-services" %}
+## Agentic Services {#agentic-services}
 
 When using agentic services, including the Computer Use API, you are solely
 responsible for the actions and tasks performed by the service, such as
@@ -212,7 +212,7 @@ exercising judgment and supervision when and if the service is used in
 production environments. You will not automatically bypass any requests for
 human confirmation.
 
-## Grounding with Google Search  {% id="grounding-with-google-search" %}
+## Grounding with Google Search {#grounding-with-google-search}
 
 "Grounding with Google Search" is a Service that provides Grounded Results and
 Search Suggestions and can be used through Google AI Studio (as an Unpaid
@@ -232,7 +232,7 @@ provided with those means to fetch web pages. Excluding your web domain(s), you
 will not assert ownership rights in any intellectual property in Search
 Suggestions or Links in Grounded Results.
 
-### Use Restrictions  {% id="use-restrictions2" %}
+### Use Restrictions {#use-restrictions2}
 
 * You will only use Grounding with Google Search in an application that is owned
   and operated by you and will only display the Grounded Results with the
@@ -291,7 +291,7 @@ Suggestions or Links in Grounded Results.
   full and complete display of any destination page.
 
 
-### Data Collection and How Google Uses Your Data  {% id="data-collection" %}
+### Data Collection and How Google Uses Your Data {#data-collection}
 
 In addition to the general terms above ("How Google Uses Your Data" under
 "[Unpaid Services](/docs/terms#unpaid-services)" and "[Paid Services](/docs/terms#paid-services)"),
@@ -313,7 +313,7 @@ apply to your use of Grounding with Google Search. For purposes of the Client
 Application Guidelines, your applications that are using Grounding with Google
 Search are considered Approved Applications.
 
-## Grounding with Google Maps  {% id="grounding-with-google-maps" %}
+## Grounding with Google Maps {#grounding-with-google-maps}
 
 "Grounding with Google Maps" is a Service that provides Google Maps Grounded
 Results as a feature of Gemini API. "Google Maps Grounded Results" mean
@@ -387,7 +387,7 @@ Processor](https://business.safety.google/processorterms/).
 This subsection "Grounding with Google Maps" will survive termination of the
 Agreement, as applicable.
 
-## Hardware Safety  {% id="hardware-safety" %}
+## Hardware Safety {#hardware-safety}
 
 The following additional terms apply to models that can be used to control
 robots or other robotic hardware ("**Robotics Models**").
@@ -406,7 +406,7 @@ following settings: (i) healthcare, (ii) transportation, or (iii) other areas
 where safety protocols are vital, and a malfunction could reasonably foreseeably
 lead to death, personal injury, or property damage.
 
-## **Disclaimers** {% id="disclaimers" %}
+## **Disclaimers** {#disclaimers}
 
 **The Services include experimental technology and may sometimes provide
 inaccurate or offensive content that doesn't represent Google's views.**
@@ -419,9 +419,6 @@ other professional advice. Any content regarding those topics is provided for
 informational purposes only, does not constitute medical diagnosis or treatment,
 and is not a substitute for advice from a qualified professional.**
 
-{% callout type="note" %}
-  Note: Previous versions of these Additional Terms are
-  [archived here](/docs/terms-archive/index).
-
-{% /callout %}
+> Note: Previous versions of these Additional Terms are
+> [archived here](/docs/terms-archive/index).
 

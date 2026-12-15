@@ -6,120 +6,71 @@
 
 # Getting a credential
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/credentials/{id}`
+`GET` `https://generativelanguage.googleapis.com/v1beta/credentials/{id}`
 
 Gets a credential by ID.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
+Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials/$CREDENTIAL_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/credentials/$CREDENTIAL_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+## Response {#response .hide-from-toc}
 
-  {% /tab %}
+**id**: required `string`
 
-  {% /tabs %}
+Output only. Identifier. Unique identifier for the credential.
 
-  {% /right-column %}
+**type**: required `string enum`
 
-{% /two-column-layout %}
+Output only. The type of credential.
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+Possible values:
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+- `bearer_token`: Static token injected as header. No refresh logic.
+- `oauth2`: Auto-refresh expired access tokens using stored refresh token.
+- `environment_variable`: Environment variable injected into sandbox container.
 
-  Output only. Identifier. Unique identifier for the credential.
+**status**: `string enum`
 
-  {% hr /%}
+Output only. Current status of the credential.
 
-  {% details %}
-  {% summary %}
-  **type**: {% mark %}required{% /mark %} `string enum`
+Possible values:
 
-  Output only. The type of credential.
+- `active`: The credential is active and valid for use.
+- `revoked`: The credential has been revoked and is no longer valid.
 
-  {% /summary %}
+**create_time**: `string`
 
-  Possible values:
+Output only. The timestamp when the credential was created.
 
-  - `bearer_token`: Static token injected as header. No refresh logic.
-  - `oauth2`: Auto-refresh expired access tokens using stored refresh token.
-  - `environment_variable`: Environment variable injected into sandbox container.
+**update_time**: `string`
 
-  {% /details %}
+Output only. The timestamp when the credential was last updated.
 
-  {% hr /%}
+**Example response** {.example-heading}
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
-
-  Output only. Current status of the credential.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `active`: The credential is active and valid for use.
-  - `revoked`: The credential has been revoked and is no longer valid.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **create_time**: `string`
-
-  Output only. The timestamp when the credential was created.
-
-  {% hr /%}
-
-  **update_time**: `string`
-
-  Output only. The timestamp when the credential was last updated.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "id": "string",
-    "type": "bearer_token",
-    "status": "active",
-    "create_time": "string",
-    "update_time": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "id": "string",
+  "type": "bearer_token",
+  "status": "active",
+  "create_time": "string",
+  "update_time": "string"
+}
+```
 

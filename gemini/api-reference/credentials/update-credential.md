@@ -6,281 +6,169 @@
 
 # Updating a credential
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/credentials/{id}`
+`PATCH` `https://generativelanguage.googleapis.com/v1beta/credentials/{id}`
 
 Updates a credential.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
+Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
 
-  {% hr /%}
+**update_mask**: `string`
 
-  **update_mask**: `string`
+Optional. The list of fields to update.
 
-  Optional. The list of fields to update.
+## Request Body {#request-body .hide-from-toc}
 
-  {% /section %}
+The request body structure depends on the interaction mode:
 
-## Request Body  {% class="hide-from-toc" id="request-body" %}
+**EnvironmentVariableUpdateConfig**
 
-  {% section class="api-ref-property-list" %}
-  The request body structure depends on the interaction mode:
+Configuration for updating environment variable credentials.
 
-  {% details %}
-  {% summary %}
-  **EnvironmentVariableUpdateConfig**
+**type**: required `object`
 
-  {% /summary %}
+Value: `environment_variable`
 
-  Configuration for updating environment variable credentials.
+**value**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Optional. Input only. Secret value of the environment variable. Write-only; never returned in responses.
 
-  Value: `environment_variable`
+**trusted_domains**: `string array`
 
-  {% hr /%}
+Optional. List of domains allowed to receive this environment variable value in HTTP requests.
 
-  **value**: `string`
+**injection_location**: `InjectionLocation` or `InjectionLocation array`
 
-  Optional. Input only. Secret value of the environment variable. Write-only; never returned in responses.
+Optional. Locations where the environment variable can be injected in outgoing HTTP requests. Accepts either a single location (e.g. "header") or an array of locations.
 
-  {% hr /%}
+**Possible Types:** {.api-ref-label}
 
-  **trusted_domains**: `string array`
+**InjectionLocation**
 
-  Optional. List of domains allowed to receive this environment variable value in HTTP requests.
+Possible values:
 
-  {% hr /%}
+- `header`: Injected into HTTP request headers.
+- `query`: Injected into HTTP URL query parameters.
+- `body`: Injected into HTTP request body.
 
-  {% details %}
-  {% summary %}
-  **injection_location**: `InjectionLocation` or `InjectionLocation array`
+**InjectionLocation array**
 
-  Optional. Locations where the environment variable can be injected in outgoing HTTP requests. Accepts either a single location (e.g. "header") or an array of locations.
+Possible values:
 
-  {% /summary %}
+- `header`: Injected into HTTP request headers.
+- `query`: Injected into HTTP URL query parameters.
+- `body`: Injected into HTTP request body.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**HttpBearerUpdateConfig**
 
-  {% details %}
-  {% summary %}
-  **InjectionLocation**
+Configuration for updating HTTP Bearer token credentials.
 
-  {% /summary %}
+**type**: required `object`
 
-  Possible values:
+Value: `bearer_token`
 
-  - `header`: Injected into HTTP request headers.
-  - `query`: Injected into HTTP URL query parameters.
-  - `body`: Injected into HTTP request body.
+**token**: `string`
 
-  {% /details %}
+Optional. Input only. The static bearer token. Write-only; never returned in responses.
 
-  {% details %}
-  {% summary %}
-  **InjectionLocation array**
+**header_name**: `string`
 
-  {% /summary %}
+Optional. Header name to inject the token into. Defaults to 'Authorization'.
 
-  Possible values:
+**prefix**: `string`
 
-  - `header`: Injected into HTTP request headers.
-  - `query`: Injected into HTTP URL query parameters.
-  - `body`: Injected into HTTP request body.
+Optional. Prefix to prepend to the token. Defaults to 'Bearer'. Set to '' for no prefix.
 
-  {% /details %}
+**OAuth2UpdateConfig**
 
-  {% /details %}
+Configuration for updating OAuth2 credentials.
 
-  {% /details %}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **HttpBearerUpdateConfig**
+Value: `oauth2`
 
-  {% /summary %}
+**client_id**: `string`
 
-  Configuration for updating HTTP Bearer token credentials.
+Optional. OAuth2 client ID.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**client_secret**: `string`
 
-  Value: `bearer_token`
+Optional. Input only. OAuth2 client secret. Write-only; never returned in responses.
 
-  {% hr /%}
+**refresh_token**: `string`
 
-  **token**: `string`
+Optional. Input only. OAuth2 refresh token. Write-only; never returned in responses.
 
-  Optional. Input only. The static bearer token. Write-only; never returned in responses.
+**token_url**: `string`
 
-  {% hr /%}
+Optional. OAuth2 token endpoint URL for refreshing access tokens.
 
-  **header_name**: `string`
+**scopes**: `string array`
 
-  Optional. Header name to inject the token into. Defaults to 'Authorization'.
+Optional. List of OAuth2 scopes.
 
-  {% hr /%}
+**Example request** {.example-heading}
 
-  **prefix**: `string`
+REST
 
-  Optional. Prefix to prepend to the token. Defaults to 'Bearer'. Set to '' for no prefix.
+```sh
+curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/credentials/$CREDENTIAL_ID" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "type": "environment_variable"
+}'
+```
 
-  {% /details %}
+## Response {#response .hide-from-toc}
 
-  {% details %}
-  {% summary %}
-  **OAuth2UpdateConfig**
+**id**: required `string`
 
-  {% /summary %}
+Output only. Identifier. Unique identifier for the credential.
 
-  Configuration for updating OAuth2 credentials.
+**type**: required `string enum`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Output only. The type of credential.
 
-  Value: `oauth2`
+Possible values:
 
-  {% hr /%}
+- `bearer_token`: Static token injected as header. No refresh logic.
+- `oauth2`: Auto-refresh expired access tokens using stored refresh token.
+- `environment_variable`: Environment variable injected into sandbox container.
 
-  **client_id**: `string`
+**status**: `string enum`
 
-  Optional. OAuth2 client ID.
+Output only. Current status of the credential.
 
-  {% hr /%}
+Possible values:
 
-  **client_secret**: `string`
+- `active`: The credential is active and valid for use.
+- `revoked`: The credential has been revoked and is no longer valid.
 
-  Optional. Input only. OAuth2 client secret. Write-only; never returned in responses.
+**create_time**: `string`
 
-  {% hr /%}
+Output only. The timestamp when the credential was created.
 
-  **refresh_token**: `string`
+**update_time**: `string`
 
-  Optional. Input only. OAuth2 refresh token. Write-only; never returned in responses.
+Output only. The timestamp when the credential was last updated.
 
-  {% hr /%}
+**Example response** {.example-heading}
 
-  **token_url**: `string`
-
-  Optional. OAuth2 token endpoint URL for refreshing access tokens.
-
-  {% hr /%}
-
-  **scopes**: `string array`
-
-  Optional. List of OAuth2 scopes.
-
-  {% /details %}
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
-
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X PATCH "https://generativelanguage.googleapis.com/v1beta/credentials/$CREDENTIAL_ID" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-    "type": "environment_variable"
-  }'
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
-
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
-
-  Output only. Identifier. Unique identifier for the credential.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **type**: {% mark %}required{% /mark %} `string enum`
-
-  Output only. The type of credential.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `bearer_token`: Static token injected as header. No refresh logic.
-  - `oauth2`: Auto-refresh expired access tokens using stored refresh token.
-  - `environment_variable`: Environment variable injected into sandbox container.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
-
-  Output only. Current status of the credential.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `active`: The credential is active and valid for use.
-  - `revoked`: The credential has been revoked and is no longer valid.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **create_time**: `string`
-
-  Output only. The timestamp when the credential was created.
-
-  {% hr /%}
-
-  **update_time**: `string`
-
-  Output only. The timestamp when the credential was last updated.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "id": "string",
-    "type": "bearer_token",
-    "status": "active",
-    "create_time": "string",
-    "update_time": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "id": "string",
+  "type": "bearer_token",
+  "status": "active",
+  "create_time": "string",
+  "update_time": "string"
+}
+```
 

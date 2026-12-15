@@ -15,15 +15,12 @@ For other access requirements, such as
 [Troubleshoot Google AI Studio](/docs/troubleshoot-ai-studio) and our
 [Terms of Service](/docs/terms).
 
-## Available regions  {% id="available-regions" %}
+## Available regions {#available-regions}
 
-{% callout type="note" %}
-  Note: For Colab users - Region restrictions are applied based on
-  the region that the **Colab instance** is in, not the region that **the user**
-  is in. You can check the location of the **Colab instance** using
-  `!curl ipinfo.io`
-
-{% /callout %}
+> Note: For Colab users - Region restrictions are applied based on
+> the region that the **Colab instance** is in, not the region that **the user**
+> is in. You can check the location of the **Colab instance** using
+> `!curl ipinfo.io`
 
 The Gemini API and Google AI Studio are available in the following countries and
 territories. If you're not in one of these countries or territories, try the

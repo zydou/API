@@ -6,12 +6,11 @@
 
 # Robotics with streaming
 
-{% callout type="note" %}
-  Robotics with streaming requires `gemini-robotics-er-2-streaming-preview`.
-  It is not available on ER 1.6 or the standard `gemini-robotics-er-2-preview`
-  model endpoint.
-
-{% /callout %}
+> **Note:**
+> 
+> Robotics with streaming requires `gemini-robotics-er-2-streaming-preview`.
+> It is not available on ER 1.6 or the standard `gemini-robotics-er-2-preview`
+> model endpoint.
 
 The `gemini-robotics-er-2-streaming-preview` model endpoint exposes a dedicated
 streaming endpoint that integrates with the [Live API](/docs/live-api/get-started-sdk),
@@ -19,11 +18,11 @@ enabling real-time, bidirectional interaction between your application and the
 robot. This makes it suited for agents that need fast feedback loops and
 reactive responses to the environment.
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-robotics-er-2-streaming-preview" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-robotics-er-2-streaming-preview)
 
-{% button href="https://github.com/google-gemini/robotics-samples/tree/main/live-api" icon="north_east" variant="primary" %}Clone example apps from GitHub{% /button %}
+[Clone example apps from GitHub](https://github.com/google-gemini/robotics-samples/tree/main/live-api)
 
-## Use cases  {% id="use-cases" %}
+## Use cases {#use-cases}
 
 *   **Multi-robot coordination**: Multiple robots that communicate task state
     and delegate subtasks through a shared session.
@@ -32,7 +31,7 @@ reactive responses to the environment.
 *   **Warehouse and logistics**: Pick-and-pack agents that verify items
     visually, track packing progress, and recover from errors.
 
-## Technical specifications  {% id="technical-specifications" %}
+## Technical specifications {#technical-specifications}
 
 The following table outlines the technical specifications for the Live API:
 
@@ -42,7 +41,7 @@ The following table outlines the technical specifications for the Live API:
 | Output modalities | Text |
 | Protocol | Stateful WebSocket connection (WSS) |
 
-## Build an agentic setup  {% id="how-it-works" %}
+## Build an agentic setup {#how-it-works}
 
 Every robotics agent built on the Live API follows three steps:
 
@@ -59,18 +58,17 @@ Every robotics agent built on the Live API follows three steps:
     function against your robot SDK and sends back a `tool_response`. The session
     stays open, and the model picks the next action based on the result.
 
-{% callout type="note" %}
-  Only blocking function calls are supported when using the Live API for
-  robotics. See the [Live API tools guide](/docs/live-api/tools) for
-  details.
-
-{% /callout %}
+> **Note:**
+> 
+> Only blocking function calls are supported when using the Live API for
+> robotics. See the [Live API tools guide](/docs/live-api/tools) for
+> details.
 
 The following sections show how to apply these steps to three common patterns:
 a baseline agent loop, proactive scene monitoring with a heartbeat, and routing
 speech through TTS as a tool.
 
-## Orchestrate a robot through function calling  {% id="orchestrate-robot" %}
+## Orchestrate a robot through function calling {#orchestrate-robot}
 
 The following example shows all three steps wired together.
 
@@ -91,261 +89,256 @@ Step 3 — the receive loop — runs concurrently and handles two kinds of messa
 `execute_tool` (`executeTool`) — a stub you replace with your real robot SDK —
 then sends back a `tool_response` so the model can select the next action.
 
-{% tabs %}
-  {% tab filename="robotics_streaming.py" label="Python" %}
-  ```python
-  import asyncio
-  from google import genai
-  from google.genai import types
-  
-  MODEL = "gemini-robotics-er-2-streaming-preview"
-  
-  # ── Tool definitions ─────────────────────────────────────────────────────────
-  tools = [
-     {
-         "function_declarations": [
-             {
-                 "name": "navigate",
-                 "description": "Navigate the robot to a named waypoint.",
-                 "behavior": "BLOCKING",
-                 "parameters": {
-                     "type": "OBJECT",
-                     "properties": {"name": {"type": "STRING"}},
-                     "required": ["name"],
-                 },
-             },
-             # Add more function definitions here
-         ]
-     }
-  ]
-  
-  # ── Stub tool executor (replace with real robot SDK calls) ───────────────────
-  def execute_tool(name: str, args: dict) -> dict:
-     print(f"  [Tool] {name}({args})")
-     return {"status": "success"}
-  
-  # ── Input helpers ────────────────────────────────────────────────────────────
-  def send_text(session, text: str):
-     """Send a text turn."""
-     return session.send_client_content(
-         turns=types.Content(role="user", parts=[types.Part(text=text)]),
-         turn_complete=True,
-     )
-  
-  def send_image(session, image_bytes: bytes, prompt: str = ""):
-     """Send a JPEG image with an optional text prompt."""
-     parts = [
-         types.Part(
-             inline_data=types.Blob(data=image_bytes, mime_type="image/jpeg")
-         )
-     ]
-     if prompt:
-         parts.append(types.Part(text=prompt))
-     return session.send_client_content(
-         turns=types.Content(role="user", parts=parts),
-         turn_complete=True,
-     )
-  
-  def send_audio(session, audio_chunk: bytes):
-     """Stream a chunk of raw PCM audio (16-bit, 16 kHz, mono)."""
-     return session.send_realtime_input(
-         media=types.Blob(data=audio_chunk, mime_type="audio/pcm;rate=16000")
-     )
-  
-  # ── Receive loop ─────────────────────────────────────────────────────────────
-  async def receive_loop(session):
-     """Print model text and handle tool calls until the session ends."""
-     async for message in session.receive():
-         if message.server_content:
-             sc = message.server_content
-             if sc.model_turn and sc.model_turn.parts:
-                 for part in sc.model_turn.parts:
-                     if part.text:
-                         print(f"Model: {part.text}", end="", flush=True)
-             if sc.turn_complete:
-                 print("\n[Turn Complete]")
-         elif message.tool_call:
-             responses = []
-             for call in message.tool_call.function_calls:
-                 print(f"\n[Tool Call] {call.name}({call.args})")
-                 result = execute_tool(call.name, call.args)
-                 responses.append(
-                     types.FunctionResponse(
-                         name=call.name,
-                         response=result,
-                         id=call.id,
-                     )
-                 )
-             await session.send_tool_response(function_responses=responses)
-  
-  # ── Main ─────────────────────────────────────────────────────────────────────
-  async def main():
-     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
-     config = types.LiveConnectConfig(
-         response_modalities=["TEXT"],
-         tools=tools,
-         system_instruction=types.Content(
-             parts=[types.Part(text="You are a robot controller. Use tools to execute commands.")]
-         ),
-     )
-     async with client.aio.live.connect(model=MODEL, config=config) as session:
-         recv_task = asyncio.create_task(receive_loop(session))
-         # Connect robot perception callbacks and user inputs to the helpers above.
-         recv_task.cancel()
-  
-  asyncio.run(main())
-  ```
+Python
 
-  {% /tab %}
+```python
+import asyncio
+from google import genai
+from google.genai import types
 
-  {% tab filename="robotics_streaming.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI, Modality, Behavior, Type } from "@google/genai";
-  
-  const MODEL = "gemini-robotics-er-2-streaming-preview";
-  
-  // ── Tool definitions ─────────────────────────────────────────────────────────
-  const tools = [
-    {
-      functionDeclarations: [
-        {
-          name: "navigate",
-          description: "Navigate the robot to a named waypoint.",
-          behavior: Behavior.BLOCKING,
-          parameters: {
-            type: Type.OBJECT,
-            properties: { name: { type: Type.STRING } },
-            required: ["name"],
-          },
+MODEL = "gemini-robotics-er-2-streaming-preview"
+
+# ── Tool definitions ─────────────────────────────────────────────────────────
+tools = [
+   {
+       "function_declarations": [
+           {
+               "name": "navigate",
+               "description": "Navigate the robot to a named waypoint.",
+               "behavior": "BLOCKING",
+               "parameters": {
+                   "type": "OBJECT",
+                   "properties": {"name": {"type": "STRING"}},
+                   "required": ["name"],
+               },
+           },
+           # Add more function definitions here
+       ]
+   }
+]
+
+# ── Stub tool executor (replace with real robot SDK calls) ───────────────────
+def execute_tool(name: str, args: dict) -> dict:
+   print(f"  [Tool] {name}({args})")
+   return {"status": "success"}
+
+# ── Input helpers ────────────────────────────────────────────────────────────
+def send_text(session, text: str):
+   """Send a text turn."""
+   return session.send_client_content(
+       turns=types.Content(role="user", parts=[types.Part(text=text)]),
+       turn_complete=True,
+   )
+
+def send_image(session, image_bytes: bytes, prompt: str = ""):
+   """Send a JPEG image with an optional text prompt."""
+   parts = [
+       types.Part(
+           inline_data=types.Blob(data=image_bytes, mime_type="image/jpeg")
+       )
+   ]
+   if prompt:
+       parts.append(types.Part(text=prompt))
+   return session.send_client_content(
+       turns=types.Content(role="user", parts=parts),
+       turn_complete=True,
+   )
+
+def send_audio(session, audio_chunk: bytes):
+   """Stream a chunk of raw PCM audio (16-bit, 16 kHz, mono)."""
+   return session.send_realtime_input(
+       media=types.Blob(data=audio_chunk, mime_type="audio/pcm;rate=16000")
+   )
+
+# ── Receive loop ─────────────────────────────────────────────────────────────
+async def receive_loop(session):
+   """Print model text and handle tool calls until the session ends."""
+   async for message in session.receive():
+       if message.server_content:
+           sc = message.server_content
+           if sc.model_turn and sc.model_turn.parts:
+               for part in sc.model_turn.parts:
+                   if part.text:
+                       print(f"Model: {part.text}", end="", flush=True)
+           if sc.turn_complete:
+               print("\n[Turn Complete]")
+       elif message.tool_call:
+           responses = []
+           for call in message.tool_call.function_calls:
+               print(f"\n[Tool Call] {call.name}({call.args})")
+               result = execute_tool(call.name, call.args)
+               responses.append(
+                   types.FunctionResponse(
+                       name=call.name,
+                       response=result,
+                       id=call.id,
+                   )
+               )
+           await session.send_tool_response(function_responses=responses)
+
+# ── Main ─────────────────────────────────────────────────────────────────────
+async def main():
+   client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
+   config = types.LiveConnectConfig(
+       response_modalities=["TEXT"],
+       tools=tools,
+       system_instruction=types.Content(
+           parts=[types.Part(text="You are a robot controller. Use tools to execute commands.")]
+       ),
+   )
+   async with client.aio.live.connect(model=MODEL, config=config) as session:
+       recv_task = asyncio.create_task(receive_loop(session))
+       # Connect robot perception callbacks and user inputs to the helpers above.
+       recv_task.cancel()
+
+asyncio.run(main())
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI, Modality, Behavior, Type } from "@google/genai";
+
+const MODEL = "gemini-robotics-er-2-streaming-preview";
+
+// ── Tool definitions ─────────────────────────────────────────────────────────
+const tools = [
+  {
+    functionDeclarations: [
+      {
+        name: "navigate",
+        description: "Navigate the robot to a named waypoint.",
+        behavior: Behavior.BLOCKING,
+        parameters: {
+          type: Type.OBJECT,
+          properties: { name: { type: Type.STRING } },
+          required: ["name"],
         },
-        // Add more function definitions here
-      ],
+      },
+      // Add more function definitions here
+    ],
+  },
+];
+
+// ── Stub tool executor (replace with real robot SDK calls) ───────────────────
+function executeTool(name, args) {
+  console.log(`  [Tool] ${name}(${JSON.stringify(args)})`);
+  return { status: "success" };
+}
+
+// ── Input helpers ────────────────────────────────────────────────────────────
+/** Send a text turn. */
+function sendText(session, text) {
+  session.sendClientContent({
+    turns: [{ role: "user", parts: [{ text }] }],
+    turnComplete: true,
+  });
+}
+
+/** Send a JPEG image with an optional text prompt. */
+function sendImage(session, imageBytes, prompt = "") {
+  const parts = [
+    {
+      inlineData: {
+        data: Buffer.from(imageBytes).toString("base64"),
+        mimeType: "image/jpeg",
+      },
     },
   ];
-  
-  // ── Stub tool executor (replace with real robot SDK calls) ───────────────────
-  function executeTool(name, args) {
-    console.log(`  [Tool] ${name}(${JSON.stringify(args)})`);
-    return { status: "success" };
+  if (prompt) {
+    parts.push({ text: prompt });
   }
-  
-  // ── Input helpers ────────────────────────────────────────────────────────────
-  /** Send a text turn. */
-  function sendText(session, text) {
-    session.sendClientContent({
-      turns: [{ role: "user", parts: [{ text }] }],
-      turnComplete: true,
-    });
-  }
-  
-  /** Send a JPEG image with an optional text prompt. */
-  function sendImage(session, imageBytes, prompt = "") {
-    const parts = [
-      {
-        inlineData: {
-          data: Buffer.from(imageBytes).toString("base64"),
-          mimeType: "image/jpeg",
-        },
-      },
-    ];
-    if (prompt) {
-      parts.push({ text: prompt });
-    }
-    session.sendClientContent({
-      turns: [{ role: "user", parts }],
-      turnComplete: true,
-    });
-  }
-  
-  /** Stream a chunk of raw PCM audio (16-bit, 16 kHz, mono). */
-  function sendAudio(session, audioChunk) {
-    session.sendRealtimeInput({
-      audio: {
-        data: Buffer.from(audioChunk).toString("base64"),
-        mimeType: "audio/pcm;rate=16000",
-      },
-    });
-  }
-  
-  // ── Message handler ──────────────────────────────────────────────────────────
-  /** Print model text and handle tool calls until the session ends. */
-  function handleMessage(session, message) {
-    if (message.serverContent) {
-      const sc = message.serverContent;
-      if (sc.modelTurn?.parts) {
-        for (const part of sc.modelTurn.parts) {
-          if (part.text) {
-            process.stdout.write(`Model: ${part.text}`);
-          }
+  session.sendClientContent({
+    turns: [{ role: "user", parts }],
+    turnComplete: true,
+  });
+}
+
+/** Stream a chunk of raw PCM audio (16-bit, 16 kHz, mono). */
+function sendAudio(session, audioChunk) {
+  session.sendRealtimeInput({
+    audio: {
+      data: Buffer.from(audioChunk).toString("base64"),
+      mimeType: "audio/pcm;rate=16000",
+    },
+  });
+}
+
+// ── Message handler ──────────────────────────────────────────────────────────
+/** Print model text and handle tool calls until the session ends. */
+function handleMessage(session, message) {
+  if (message.serverContent) {
+    const sc = message.serverContent;
+    if (sc.modelTurn?.parts) {
+      for (const part of sc.modelTurn.parts) {
+        if (part.text) {
+          process.stdout.write(`Model: ${part.text}`);
         }
       }
-      if (sc.turnComplete) {
-        console.log("\n[Turn Complete]");
-      }
-    } else if (message.toolCall) {
-      const responses = [];
-      for (const call of message.toolCall.functionCalls) {
-        console.log(`\n[Tool Call] ${call.name}(${JSON.stringify(call.args)})`);
-        const result = executeTool(call.name, call.args);
-        responses.push({
-          id: call.id,
-          name: call.name,
-          response: result,
-        });
-      }
-      session.sendToolResponse({ functionResponses: responses });
     }
-  }
-  
-  // ── Main ─────────────────────────────────────────────────────────────────────
-  async function main() {
-    const ai = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY,
-      httpOptions: { apiVersion: "v1beta" },
-    });
-    let session;
-    const pendingMessages = [];
-    session = await ai.live.connect({
-      model: MODEL,
-      config: {
-        responseModalities: [Modality.TEXT],
-        tools,
-        systemInstruction: {
-          parts: [
-            { text: "You are a robot controller. Use tools to execute commands." },
-          ],
-        },
-      },
-      callbacks: {
-        onmessage: (message) => {
-          if (session) {
-            handleMessage(session, message);
-          } else {
-            pendingMessages.push(message);
-          }
-        },
-        onerror: (e) => console.error("Error:", e.message),
-      },
-    });
-    for (const message of pendingMessages.splice(0)) {
-      handleMessage(session, message);
+    if (sc.turnComplete) {
+      console.log("\n[Turn Complete]");
     }
-    // Connect robot perception callbacks and user inputs to the helpers above.
-    session.close();
+  } else if (message.toolCall) {
+    const responses = [];
+    for (const call of message.toolCall.functionCalls) {
+      console.log(`\n[Tool Call] ${call.name}(${JSON.stringify(call.args)})`);
+      const result = executeTool(call.name, call.args);
+      responses.push({
+        id: call.id,
+        name: call.name,
+        response: result,
+      });
+    }
+    session.sendToolResponse({ functionResponses: responses });
   }
-  
-  await main();
-  ```
+}
 
-  {% /tab %}
+// ── Main ─────────────────────────────────────────────────────────────────────
+async function main() {
+  const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    httpOptions: { apiVersion: "v1beta" },
+  });
+  let session;
+  const pendingMessages = [];
+  session = await ai.live.connect({
+    model: MODEL,
+    config: {
+      responseModalities: [Modality.TEXT],
+      tools,
+      systemInstruction: {
+        parts: [
+          { text: "You are a robot controller. Use tools to execute commands." },
+        ],
+      },
+    },
+    callbacks: {
+      onmessage: (message) => {
+        if (session) {
+          handleMessage(session, message);
+        } else {
+          pendingMessages.push(message);
+        }
+      },
+      onerror: (e) => console.error("Error:", e.message),
+    },
+  });
+  for (const message of pendingMessages.splice(0)) {
+    handleMessage(session, message);
+  }
+  // Connect robot perception callbacks and user inputs to the helpers above.
+  session.close();
+}
 
-{% /tabs %}
+await main();
+```
 
 The receive loop stays active after each tool response. The model constructs
 and revises a long-horizon plan without you encoding the entire action sequence
 in advance.
 
-## Proactive spatial-temporal reasoning  {% id="heartbeat" %}
+## Proactive spatial-temporal reasoning {#heartbeat}
 
 The Live API streams video in, but video frames alone do
 not trigger a new reasoning turn. Video frames must be accompanied by a
@@ -365,145 +358,134 @@ opportunistically targets a 1 Hz cadence (matching the video input rate limit)
 while waiting for each turn to complete via `er_turn_done` (`waitForTurnDone`) to avoid interrupting
 in-flight reasoning:
 
-{% tabs %}
-  {% tab filename="robotics_heartbeat.py" label="Python" %}
-  ```python
-  async def heartbeat(session, camera, er_turn_done: asyncio.Event):
-      TARGET_INTERVAL_SEC = 1.0
-  
-      while True:
-          start_time = asyncio.get_running_loop().time()
-  
-          frame = await camera.latest_jpeg()
-          await session.send_realtime_input(
-              video=types.Blob(data=frame, mime_type="image/jpeg")
-          )
-          await session.send_realtime_input(
-              text=(
-                  "[HEARTBEAT] If no task is active, call 'ack' and wait for user"
-                  " input. If a task is active: observe the scene. If the current"
-                  " step is progressing correctly, call 'ack'. If the current step"
-                  " is complete, call 'run_instruction' with the next step. If the"
-                  " overall goal is achieved, call 'reset' and inform the user."
-              )
-          )
-  
-          # Wait for the model to finish responding before sending the next heartbeat
-          await er_turn_done.wait()
-          er_turn_done.clear()
-  
-          # Sleep only the remaining time to maintain ~1 Hz cadence
-          elapsed = asyncio.get_running_loop().time() - start_time
-          remaining = TARGET_INTERVAL_SEC - elapsed
-          if remaining > 0:
-              await asyncio.sleep(remaining)
-  ```
+Python
 
-  {% /tab %}
+```python
+async def heartbeat(session, camera, er_turn_done: asyncio.Event):
+    TARGET_INTERVAL_SEC = 1.0
 
-  {% tab filename="robotics_heartbeat.js" label="JavaScript" %}
-  ```javascript
-  let turnDone = false;
-  let resolveTurnDone = null;
-  
-  function waitForTurnDone() {
-    if (turnDone) {
-      turnDone = false;
-      return Promise.resolve();
-    }
-    return new Promise((resolve) => {
-      resolveTurnDone = resolve;
+    while True:
+        start_time = asyncio.get_running_loop().time()
+
+        frame = await camera.latest_jpeg()
+        await session.send_realtime_input(
+            video=types.Blob(data=frame, mime_type="image/jpeg")
+        )
+        await session.send_realtime_input(
+            text=(
+                "[HEARTBEAT] If no task is active, call 'ack' and wait for user"
+                " input. If a task is active: observe the scene. If the current"
+                " step is progressing correctly, call 'ack'. If the current step"
+                " is complete, call 'run_instruction' with the next step. If the"
+                " overall goal is achieved, call 'reset' and inform the user."
+            )
+        )
+
+        # Wait for the model to finish responding before sending the next heartbeat
+        await er_turn_done.wait()
+        er_turn_done.clear()
+
+        # Sleep only the remaining time to maintain ~1 Hz cadence
+        elapsed = asyncio.get_running_loop().time() - start_time
+        remaining = TARGET_INTERVAL_SEC - elapsed
+        if remaining > 0:
+            await asyncio.sleep(remaining)
+```
+
+JavaScript
+
+```javascript
+let turnDone = false;
+let resolveTurnDone = null;
+
+function waitForTurnDone() {
+  if (turnDone) {
+    turnDone = false;
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    resolveTurnDone = resolve;
+  });
+}
+
+function onTurnDone() {
+  if (resolveTurnDone) {
+    const resolve = resolveTurnDone;
+    resolveTurnDone = null;
+    resolve();
+  } else {
+    turnDone = true;
+  }
+}
+
+async function heartbeat(session, camera) {
+  const TARGET_INTERVAL_MS = 1000;
+
+  while (true) {
+    const startTime = Date.now();
+
+    const frame = await camera.latestJpeg();
+    turnDone = false;
+    session.sendRealtimeInput({
+      video: {
+        data: Buffer.from(frame).toString("base64"),
+        mimeType: "image/jpeg",
+      },
     });
-  }
-  
-  function onTurnDone() {
-    if (resolveTurnDone) {
-      const resolve = resolveTurnDone;
-      resolveTurnDone = null;
-      resolve();
-    } else {
-      turnDone = true;
+    session.sendRealtimeInput({
+      text:
+        "[HEARTBEAT] If no task is active, call 'ack' and wait for user" +
+        " input. If a task is active: observe the scene. If the current" +
+        " step is progressing correctly, call 'ack'. If the current step" +
+        " is complete, call 'run_instruction' with the next step. If the" +
+        " overall goal is achieved, call 'reset' and inform the user.",
+    });
+
+    // Wait for the model to finish responding before sending the next heartbeat
+    await waitForTurnDone();
+
+    // Sleep only the remaining time to maintain ~1 Hz cadence
+    const elapsed = Date.now() - startTime;
+    const remaining = TARGET_INTERVAL_MS - elapsed;
+    if (remaining > 0) {
+      await new Promise((resolve) => setTimeout(resolve, remaining));
     }
   }
-  
-  async function heartbeat(session, camera) {
-    const TARGET_INTERVAL_MS = 1000;
-  
-    while (true) {
-      const startTime = Date.now();
-  
-      const frame = await camera.latestJpeg();
-      turnDone = false;
-      session.sendRealtimeInput({
-        video: {
-          data: Buffer.from(frame).toString("base64"),
-          mimeType: "image/jpeg",
-        },
-      });
-      session.sendRealtimeInput({
-        text:
-          "[HEARTBEAT] If no task is active, call 'ack' and wait for user" +
-          " input. If a task is active: observe the scene. If the current" +
-          " step is progressing correctly, call 'ack'. If the current step" +
-          " is complete, call 'run_instruction' with the next step. If the" +
-          " overall goal is achieved, call 'reset' and inform the user.",
-      });
-  
-      // Wait for the model to finish responding before sending the next heartbeat
-      await waitForTurnDone();
-  
-      // Sleep only the remaining time to maintain ~1 Hz cadence
-      const elapsed = Date.now() - startTime;
-      const remaining = TARGET_INTERVAL_MS - elapsed;
-      if (remaining > 0) {
-        await new Promise((resolve) => setTimeout(resolve, remaining));
-      }
-    }
-  }
-  ```
+}
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-{% callout type="warning" %}
-  Sending a new prompt while the model is generating acts as an interruption
-  (barge-in), which cancels in-flight reasoning and tool calls. If you fire
-  heartbeats on a blind timer without waiting for the previous turn to complete,
-  you may trap the model in a cancellation loop, making it appear unresponsive.
-  See the [Live API guide on interruptions](/docs/live-api/capabilities#interruptions)
-  for more details.
-
-{% /callout %}
+> **Warning:**
+> 
+> Sending a new prompt while the model is generating acts as an interruption
+> (barge-in), which cancels in-flight reasoning and tool calls. If you fire
+> heartbeats on a blind timer without waiting for the previous turn to complete,
+> you may trap the model in a cancellation loop, making it appear unresponsive.
+> See the [Live API guide on interruptions](/docs/live-api/capabilities#interruptions)
+> for more details.
 
 ### Update the receive loop
 
 To signal when the model has completed its turn, update your receive handler to
 notify the heartbeat:
 
-{% tabs %}
-  {% tab filename="robotics_turn_done.py" label="Python" %}
-  ```python
-  # In receive_loop: signal when the model finishes its turn
-  if sc.turn_complete:
-      er_turn_done.set()
-  ```
+Python
 
-  {% /tab %}
+```python
+# In receive_loop: signal when the model finishes its turn
+if sc.turn_complete:
+    er_turn_done.set()
+```
 
-  {% tab filename="robotics_turn_done.js" label="JavaScript" %}
-  ```javascript
-  // In handleMessage: signal when the model finishes its turn
-  if (sc.turnComplete) {
-    onTurnDone();
-  }
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+// In handleMessage: signal when the model finishes its turn
+if (sc.turnComplete) {
+  onTurnDone();
+}
+```
 
-{% /tabs %}
-
-## Audio output through external TTS  {% id="audio-tts" %}
+## Audio output through external TTS {#audio-tts}
 
 Gemini Robotics ER 2 returns text. Your application routes completed responses
 to a separate TTS provider (such as
@@ -515,81 +497,76 @@ You can also declare TTS as a tool so the model treats "say something" the same
 as "move the arm." Add the following function declaration to your `tools` list
 from the first section:
 
-{% tabs %}
-  {% tab filename="robotics_tts_tool.py" label="Python" %}
-  ```python
-  TOOLS = [
-      {
-          "name": "send_message",
-          "description": (
-              "Speak a message aloud via TTS, then deliver it to the"
-              " specified target. Use target='user' to speak directly"
-              " to the user, or a peer agent name (e.g., 'duo') to"
-              " communicate with another robot."
-          ),
-          "parameters": {
-              "type": "object",
-              "properties": {
-                  "target": {
-                      "type": "string",
-                      "description": "Recipient: 'user' or a peer agent name.",
-                  },
-                  "message": {
-                      "type": "string",
-                      "description": "The message to speak and deliver.",
-                  },
-              },
-              "required": ["target", "message"],
-          },
-      },
-  ]
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="robotics_tts_tool.js" label="JavaScript" %}
-  ```javascript
-  // Add to functionDeclarations in the tools array above:
-  const sendMessageDeclaration = {
-    name: "send_message",
-    description:
-      "Speak a message aloud via TTS, then deliver it to the" +
-      " specified target. Use target='user' to speak directly" +
-      " to the user, or a peer agent name (e.g., 'duo') to" +
-      " communicate with another robot.",
-    behavior: Behavior.BLOCKING,
-    parameters: {
-      type: Type.OBJECT,
-      properties: {
-        target: {
-          type: Type.STRING,
-          description: "Recipient: 'user' or a peer agent name.",
+```python
+TOOLS = [
+    {
+        "name": "send_message",
+        "description": (
+            "Speak a message aloud via TTS, then deliver it to the"
+            " specified target. Use target='user' to speak directly"
+            " to the user, or a peer agent name (e.g., 'duo') to"
+            " communicate with another robot."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "target": {
+                    "type": "string",
+                    "description": "Recipient: 'user' or a peer agent name.",
+                },
+                "message": {
+                    "type": "string",
+                    "description": "The message to speak and deliver.",
+                },
+            },
+            "required": ["target", "message"],
         },
-        message: {
-          type: Type.STRING,
-          description: "The message to speak and deliver.",
-        },
-      },
-      required: ["target", "message"],
     },
-  };
-  ```
+]
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+// Add to functionDeclarations in the tools array above:
+const sendMessageDeclaration = {
+  name: "send_message",
+  description:
+    "Speak a message aloud via TTS, then deliver it to the" +
+    " specified target. Use target='user' to speak directly" +
+    " to the user, or a peer agent name (e.g., 'duo') to" +
+    " communicate with another robot.",
+  behavior: Behavior.BLOCKING,
+  parameters: {
+    type: Type.OBJECT,
+    properties: {
+      target: {
+        type: Type.STRING,
+        description: "Recipient: 'user' or a peer agent name.",
+      },
+      message: {
+        type: Type.STRING,
+        description: "The message to speak and deliver.",
+      },
+    },
+    required: ["target", "message"],
+  },
+};
+```
 
 By wrapping TTS in a function declaration, the model handles speech through the
 same tool-call path as any other robot action. Your application fulfills the
 call with an injected callback.
 
-## Examples on GitHub  {% id="full-examples" %}
+## Examples on GitHub {#full-examples}
 
 For full working examples including the Spot robot snack-fetch demo and Tinybot
 pan-tilt hello world, see
 [Robotics Live API examples](https://github.com/google-gemini/robotics-samples/tree/main/live-api).
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   [Video understanding](/docs/robotics-video-progress) — moment finding and progress classification.
 *   [Task orchestration](/docs/robotics-orchestration) — long-horizon tasks without streaming.

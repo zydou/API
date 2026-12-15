@@ -6,198 +6,134 @@
 
 # Listing webhooks
 
-{% callout type="note" %}
-  You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/list-webhooks?api-version=v1) is also available.
+> **Note:**
+> 
+> You are viewing the beta version of the Webhooks API. Endpoints are under `/v1beta/`. The stable [v1 version](/api-reference/webhooks/list-webhooks?api-version=v1) is also available.
 
-{% /callout %}
-
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/webhooks`
+`GET` `https://generativelanguage.googleapis.com/v1beta/webhooks`
 
 Lists all Webhooks.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **page_size**: `integer`
+**page_size**: `integer`
 
-  Optional. The maximum number of webhooks to return. The service may return fewer than this value. If unspecified, at most 50 webhooks will be returned. The maximum value is 1000.
+Optional. The maximum number of webhooks to return. The service may return fewer than this value. If unspecified, at most 50 webhooks will be returned. The maximum value is 1000.
 
-  {% hr /%}
+**page_token**: `string`
 
-  **page_token**: `string`
+Optional. A page token, received from a previous call to list webhooks. Provide this to retrieve the subsequent page.
 
-  Optional. A page token, received from a previous call to list webhooks. Provide this to retrieve the subsequent page.
+**Example request** {.example-heading}
 
-  {% /section %}
+REST
 
-  {% /left-column %}
+```sh
+curl -X GET "https://generativelanguage.googleapis.com/v1beta/webhooks" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+## Response {#response .hide-from-toc}
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X GET "https://generativelanguage.googleapis.com/v1beta/webhooks" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+**webhooks**: [`Webhook`](/api-reference/webhooks/list-webhooks#Resource:Webhook) `array`
 
-  {% /tab %}
+The webhooks.
 
-  {% /tabs %}
+**next_page_token**: `string`
 
-  {% /right-column %}
+A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.
 
-{% /two-column-layout %}
+**Example response** {.example-heading}
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+```json
+{
+  "webhooks": [
+    {
+      "uri": "string",
+      "subscribed_events": [
+        "string"
+      ],
+      "name": "string",
+      "create_time": "string",
+      "update_time": "string",
+      "signing_secrets": [
+        {
+          "truncated_secret": "string",
+          "expire_time": "string"
+        }
+      ],
+      "state": "enabled",
+      "new_signing_secret": "string",
+      "id": "string"
+    }
+  ],
+  "next_page_token": "string"
+}
+```
 
-  {% section class="api-ref-property-list" %}
-  **webhooks**: [`Webhook`](/api-reference/webhooks/list-webhooks#Resource:Webhook) `array`
+## Resources {#resources .hide-from-toc}
 
-  The webhooks.
-
-  {% hr /%}
-
-  **next_page_token**: `string`
-
-  A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "webhooks": [
-      {
-        "uri": "string",
-        "subscribed_events": [
-          "string"
-        ],
-        "name": "string",
-        "create_time": "string",
-        "update_time": "string",
-        "signing_secrets": [
-          {
-            "truncated_secret": "string",
-            "expire_time": "string"
-          }
-        ],
-        "state": "enabled",
-        "new_signing_secret": "string",
-        "id": "string"
-      }
-    ],
-    "next_page_token": "string"
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-## Resources  {% class="hide-from-toc" id="resources" %}
-
-### Webhook  {% class="hide-from-toc" id="Resource:Webhook" %}
+### Webhook {#Resource:Webhook .hide-from-toc}
 
 A Webhook resource.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **uri**: {% mark %}required{% /mark %} `string`
+**uri**: required `string`
 
-  The URI to which webhook events will be sent.
+The URI to which webhook events will be sent.
 
-  {% hr /%}
+**subscribed_events**: required `string array`
 
-  **subscribed_events**: {% mark %}required{% /mark %} `string array`
+The events that the webhook is subscribed to. Available events:
 
-  The events that the webhook is subscribed to. Available events:
+- batch.succeeded
+- batch.expired
+- batch.failed
+- interaction.requires_action
+- interaction.completed
+- interaction.failed
+- video.generated
 
-  - batch.succeeded
-  - batch.expired
-  - batch.failed
-  - interaction.requires_action
-  - interaction.completed
-  - interaction.failed
-  - video.generated
+**name**: `string`
 
-  {% hr /%}
+Optional. The user-provided name of the webhook.
 
-  **name**: `string`
+**create_time**: `string`
 
-  Optional. The user-provided name of the webhook.
+Output only. The timestamp when the webhook was created.
 
-  {% hr /%}
+**update_time**: `string`
 
-  **create_time**: `string`
+Output only. The timestamp when the webhook was last updated.
 
-  Output only. The timestamp when the webhook was created.
+**signing_secrets**: `SigningSecret array`
 
-  {% hr /%}
+Output only. The signing secrets associated with this webhook.
 
-  **update_time**: `string`
+**truncated_secret**: `string`
 
-  Output only. The timestamp when the webhook was last updated.
+Output only. The truncated version of the signing secret.
 
-  {% hr /%}
+**expire_time**: `string`
 
-  {% details %}
-  {% summary %}
-  **signing_secrets**: `SigningSecret array`
+Output only. The expiration date of the signing secret.
 
-  Output only. The signing secrets associated with this webhook.
+**state**: `string enum`
 
-  {% /summary %}
+Output only. The state of the webhook.
 
-  **truncated_secret**: `string`
+Possible values:
 
-  Output only. The truncated version of the signing secret.
+- `enabled`: The webhook is enabled.
+- `disabled`: The webhook is disabled by the user.
+- `disabled_due_to_failed_deliveries`: The webhook is disabled due to failed deliveries.
 
-  **expire_time**: `string`
+**new_signing_secret**: `string`
 
-  Output only. The expiration date of the signing secret.
+Output only. The new signing secret for the webhook. Only populated on create.
 
-  {% /details %}
+**id**: `string`
 
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
-
-  Output only. The state of the webhook.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `enabled`: The webhook is enabled.
-  - `disabled`: The webhook is disabled by the user.
-  - `disabled_due_to_failed_deliveries`: The webhook is disabled due to failed deliveries.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **new_signing_secret**: `string`
-
-  Output only. The new signing secret for the webhook. Only populated on create.
-
-  {% hr /%}
-
-  **id**: `string`
-
-  Output only. The ID of the webhook.
-
-{% /section %}
+Output only. The ID of the webhook.
 

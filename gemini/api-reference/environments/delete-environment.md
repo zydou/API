@@ -6,124 +6,101 @@
 
 # Deleting an environment
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/environments/{id}`
+`DELETE` `https://generativelanguage.googleapis.com/v1beta/environments/{id}`
 
 Deletes an environment.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
+Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
 
-  {% /section %}
+**Example request** {.example-heading}
 
-  {% /left-column %}
+REST
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+```sh
+curl -X DELETE https://generativelanguage.googleapis.com/v1beta/environments/env_abc123 \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X DELETE https://generativelanguage.googleapis.com/v1beta/environments/env_abc123 \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  
-  client.environments.delete(id=created.id)
-  print("Environment deleted successfully.")
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
-  
-  
-  await ai.environments.delete(created.id);
-  console.log('Environment deleted successfully.');
-  ```
+client.environments.delete(id=created.id)
+print("Environment deleted successfully.")
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.types.HttpOptions;
-  
-  Client client =
-      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  
-  
-  client.environments.deleteEnvironment(envId);
-  System.out.println(
-      "com.google.genai.gaos.models.environments.Environment deleted successfully.");
-  ```
+```javascript
+import {GoogleGenAI} from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{
-          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-  
-      _, err = client.Environments.DeleteEnvironment(ctx, operations.DeleteEnvironmentRequest{
-          ID: envID,
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      fmt.Println("Environment deleted successfully.")
-  }
-  ```
 
-  {% /tab %}
+await ai.environments.delete(created.id);
+console.log('Environment deleted successfully.');
+```
 
-  {% /tabs %}
+Java
 
-  {% /right-column %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.environments.Environment;
+import com.google.genai.types.HttpOptions;
 
-{% /two-column-layout %}
+Client client =
+    Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
 
-## Response  {% class="hide-from-toc" id="response" %}
 
-{% section class="api-ref-property-list" /%}
+client.environments.deleteEnvironment(envId);
+System.out.println(
+    "com.google.genai.gaos.models.environments.Environment deleted successfully.");
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{
+        HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+
+    _, err = client.Environments.DeleteEnvironment(ctx, operations.DeleteEnvironmentRequest{
+        ID: envID,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println("Environment deleted successfully.")
+}
+```
+
+## Response {#response .hide-from-toc}
 

@@ -18,191 +18,183 @@ different settings, default values and how they correspond to tokens, see the
 You can configure media resolution for individual media objects (content items)
 within your request (Gemini 4 and Gemini 3 models).
 
-## Per-content-item media resolution (Gemini 4 and Gemini 3 models)  {% id="per-content-item-media-resolution" %}
+## Per-content-item media resolution (Gemini 4 and Gemini 3 models) {#per-content-item-media-resolution}
 
 Gemini 4 and Gemini 3 models allow you to set media resolution for individual media objects within
 your request, offering fine-grained optimisation of token usage. You can mix
 resolution levels in a single request. For example, using high resolution for a
 complex diagram and low resolution for a simple contextual image.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  myfile = client.files.upload(file="path/to/image.jpg")
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {"type": "text", "text": "Describe this image:"},
-          {
-              "type": "image",
-              "uri": myfile.uri,
-              "mime_type": myfile.mime_type,
-              "resolution": "high"
-          }
-      ]
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const myfile = await ai.files.upload({
-      file: "path/to/image.jpg",
-      config: { mimeType: "image/jpeg" },
-    });
-  
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: [
-        { type: "text", text: "Describe this image:" },
-        {
-          type: "image",
-          uri: myfile.uri,
-          mime_type: myfile.mimeType,
-          resolution: "high"
-        }
-      ],
-    });
-    console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
+myfile = client.files.upload(file="path/to/image.jpg")
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.ImageContent;
-  import com.google.genai.gaos.models.interactions.ImageContentMimeType;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.MediaResolution;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  Content textContent = TextContent.builder().text("Describe the details in this high-resolution image.").build();
-  Content imageContent =
-      ImageContent.builder()
-          .uri("gs://cloud-samples-data/generative-ai/image/scones.jpg")
-          .mimeType(ImageContentMimeType.IMAGE_JPEG)
-          .resolution(MediaResolution.HIGH)
-          .build();
-  
-  List<Content> contents = Arrays.asList(textContent, imageContent);
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.ofContent(contents))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      uploadedFile, err := client.Files.UploadFromPath(ctx, "path/to/image.jpg", nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.TextContent{
-                      Text: "Describe the details in this high-resolution image.",
-                  }),
-                  interactions.NewContent(interactions.ImageContent{
-                      URI:        genai.Ptr(uploadedFile.URI),
-                      MimeType:   interactions.ImageContentMimeType(uploadedFile.MIMEType).ToPointer(),
-                      Resolution: interactions.MediaResolutionHigh.ToPointer(),
-                  }),
-              }),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  # First upload the file using the Files API, then use the URI:
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
         {"type": "text", "text": "Describe this image:"},
         {
-          "type": "image",
-          "uri": "YOUR_FILE_URI",
-          "mime_type": "image/jpeg",
-          "resolution": "high"
+            "type": "image",
+            "uri": myfile.uri,
+            "mime_type": myfile.mime_type,
+            "resolution": "high"
         }
-      ]
-    }'
-  ```
+    ]
+)
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-## Available resolution values  {% id="available-resolution-values" %}
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const myfile = await ai.files.upload({
+    file: "path/to/image.jpg",
+    config: { mimeType: "image/jpeg" },
+  });
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: [
+      { type: "text", text: "Describe this image:" },
+      {
+        type: "image",
+        uri: myfile.uri,
+        mime_type: myfile.mimeType,
+        resolution: "high"
+      }
+    ],
+  });
+  console.log(interaction.output_text);
+}
+
+await main();
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.ImageContent;
+import com.google.genai.gaos.models.interactions.ImageContentMimeType;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.MediaResolution;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.List;
+
+Client client = new Client();
+
+Content textContent = TextContent.builder().text("Describe the details in this high-resolution image.").build();
+Content imageContent =
+    ImageContent.builder()
+        .uri("gs://cloud-samples-data/generative-ai/image/scones.jpg")
+        .mimeType(ImageContentMimeType.IMAGE_JPEG)
+        .resolution(MediaResolution.HIGH)
+        .build();
+
+List<Content> contents = Arrays.asList(textContent, imageContent);
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.ofContent(contents))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    uploadedFile, err := client.Files.UploadFromPath(ctx, "path/to/image.jpg", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.TextContent{
+                    Text: "Describe the details in this high-resolution image.",
+                }),
+                interactions.NewContent(interactions.ImageContent{
+                    URI:        genai.Ptr(uploadedFile.URI),
+                    MimeType:   interactions.ImageContentMimeType(uploadedFile.MIMEType).ToPointer(),
+                    Resolution: interactions.MediaResolutionHigh.ToPointer(),
+                }),
+            }),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```shell
+# First upload the file using the Files API, then use the URI:
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Describe this image:"},
+      {
+        "type": "image",
+        "uri": "YOUR_FILE_URI",
+        "mime_type": "image/jpeg",
+        "resolution": "high"
+      }
+    ]
+  }'
+```
+
+## Available resolution values {#available-resolution-values}
 
 The Gemini API defines the following levels for media resolution:
 
@@ -217,7 +209,7 @@ Note that `high` provides the optimal performance for most use cases.
 The exact number of tokens generated for each of these levels depends on both
 the **media type** (Image, Video, Audio, PDF) and the **model version**.
 
-## Token counts  {% id="token-counts" %}
+## Token counts {#token-counts}
 
 The tables below summarize the approximate token counts for each
 `media_resolution` value and media type per model family.
@@ -232,7 +224,7 @@ The tables below summarize the approximate token counts for each
 | `high` | 1120 | 280 | 25 (per second) | 1120 + Native Text |
 | `ultra_high` | 2240 | N/A | N/A | N/A |
 
-## Choosing the right resolution  {% id="choosing-the-right-resolution" %}
+## Choosing the right resolution {#choosing-the-right-resolution}
 
 * **Default (`unspecified`):** Start with the default. It's tuned for a good balance of quality, latency, and cost for most common use cases.
 * **`low`:** Use for scenarios where cost and latency are paramount, and fine-grained detail is less critical.
@@ -262,7 +254,7 @@ media type.
 Always test and evaluate the impact of different resolution settings on your
 application to find the best trade-off between quality, latency, and cost.
 
-## Relationship with video processing modes  {% id="relationship-with-video-processing-modes" %}
+## Relationship with video processing modes {#relationship-with-video-processing-modes}
 
 For video content, `media_resolution` controls the token budget per frame, while
 the `processing` mode controls *which* content from the video is loaded. These two settings
@@ -270,11 +262,11 @@ operate independently: you can use low, medium, or high resolution with either
 static processing or agentic video understanding. For details, see
 [Agentic video understanding](/docs/video-understanding#agentic-video-understanding).
 
-## Version compatibility summary  {% id="version-compatibility-summary" %}
+## Version compatibility summary {#version-compatibility-summary}
 
 * Setting the `resolution` on individual content items is **supported on Gemini 4 and Gemini 3 models**.
 
-## Next steps  {% id="next-steps" %}
+## Next steps {#next-steps}
 
 * Learn more about the multimodal capabilities of Gemini API in the
   [image understanding](/docs/image-understanding),

@@ -6,103 +6,176 @@
 
 # Gemini Agents API
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
-
-{% /callout %}
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
 Agents are systems that leverage Gemini models, a set of tools, and reasoning capabilities to perform complex, multi-step tasks and achieve specific goals. Unlike a single model call, an agent can plan, execute a series of actions, interact with external systems, and synthesize information to fulfill a user's request.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating an agent](/api-reference/agents/create-agent)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/agents`
+</th>
+<th>
 
-    Creates a new Agent (Typed version for SDK).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating an agent](/api-reference/agents/create-agent)
 
-  * [Creating an agent template](/api-reference/agents/create-agent-template)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/agents/templates`
+</th>
+<th>
 
-    Creates a new AgentTemplate.
+`POST` `/v1beta/agents`
 
+Creates a new Agent (Typed version for SDK).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Listing agents](/api-reference/agents/list-agents)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents`
+[Creating an agent template](/api-reference/agents/create-agent-template)
 
-    Lists all Agents.
+</td>
+<td>
 
+`POST` `/v1beta/agents/templates`
 
-  ---
+Creates a new AgentTemplate.
 
-  * [Listing agent templates](/api-reference/agents/list-agent-templates)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/templates`
+</td>
+</tr>
+<tr>
+<td>
 
-    Lists all AgentTemplates.
+[Listing agents](/api-reference/agents/list-agents)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/agents`
 
-  * [Getting an agent template](/api-reference/agents/get-agent-template)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/templates/{templatesId}`
+Lists all Agents.
 
-    Gets a specific AgentTemplate.
+</td>
+</tr>
+<tr>
+<td>
 
+[Listing agent templates](/api-reference/agents/list-agent-templates)
 
-  ---
+</td>
+<td>
 
-  * [Getting an agent](/api-reference/agents/get-agent)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/{agentsId}`
+`GET` `/v1beta/agents/templates`
 
-    Gets a specific Agent.
+Lists all AgentTemplates.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Getting an agent template](/api-reference/agents/get-agent-template)
 
-  * [Updating an agent template](/api-reference/agents/update-agent-template)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/agents/templates/{templatesId}`
+</td>
+<td>
 
-    Updates an existing AgentTemplate by creating a new immutable version.
+`GET` `/v1beta/agents/templates/{templatesId}`
 
+Gets a specific AgentTemplate.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * [Updating an agent](/api-reference/agents/update-agent)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/agents/{agentsId}`
+[Getting an agent](/api-reference/agents/get-agent)
 
-    Updates an existing Agent.
+</td>
+<td>
 
+`GET` `/v1beta/agents/{agentsId}`
 
-  ---
+Gets a specific Agent.
 
-  * [Deleting an agent template](/api-reference/agents/delete-agent-template)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/agents/templates/{templatesId}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Deletes an AgentTemplate and all its versions.
+[Updating an agent template](/api-reference/agents/update-agent-template)
 
+</td>
+<td>
 
-  ---
+`PATCH` `/v1beta/agents/templates/{templatesId}`
 
-  * [Deleting an agent](/api-reference/agents/delete-agent)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/agents/{agentsId}`
+Updates an existing AgentTemplate by creating a new immutable version.
 
-    Deletes an Agent.
+</td>
+</tr>
+<tr>
+<td>
 
-{% /table %}
+[Updating an agent](/api-reference/agents/update-agent)
 
-## Resources  {% id="resources" %}
+</td>
+<td>
 
-### Agent  {% id="Resource:Agent" %}
+`PATCH` `/v1beta/agents/{agentsId}`
+
+Updates an existing Agent.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an agent template](/api-reference/agents/delete-agent-template)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/agents/templates/{templatesId}`
+
+Deletes an AgentTemplate and all its versions.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an agent](/api-reference/agents/delete-agent)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/agents/{agentsId}`
+
+Deletes an Agent.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### Agent {#Resource:Agent}
 
 An agent definition, used when creating an agent.
 This message is the target for annotation-parser-based JSON parsing.
@@ -120,1054 +193,654 @@ New format:
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **id**: `string`
+**id**: `string`
 
-  The unique identifier for the agent.
+The unique identifier for the agent.
 
-  {% hr /%}
+**base_agent**: `string`
 
-  **base_agent**: `string`
+The base agent to extend.
 
-  The base agent to extend.
+**system_instruction**: `string`
 
-  {% hr /%}
+System instruction for the agent.
 
-  **system_instruction**: `string`
+**description**: `string`
 
-  System instruction for the agent.
+Agent description for developers to quickly read and understand.
 
-  {% hr /%}
+**agent_config**: `AntigravityAgentConfig`
 
-  **description**: `string`
+Configuration parameters for the agent.
 
-  Agent description for developers to quickly read and understand.
+**type**: required `object`
 
-  {% hr /%}
+Value: `antigravity`
 
-  {% details %}
-  {% summary %}
-  **agent_config**: `AntigravityAgentConfig`
+**model**: `string`
 
-  Configuration parameters for the agent.
+The model to use for agent reasoning.
 
-  {% /summary %}
+**max_total_tokens**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Max total tokens for the agent run.
 
-  Value: `antigravity`
+**base_environment**: `EnvironmentConfig` or `string`
 
-  **model**: `string`
+The environment configuration for the agent.
 
-  The model to use for agent reasoning.
+**Possible Types:** {.api-ref-label}
 
-  **max_total_tokens**: `string`
+**EnvironmentConfig**
 
-  Max total tokens for the agent run.
+Configuration for a custom environment.
 
-  {% /details %}
+**type**: required `object`
 
-  {% hr /%}
+Value: `remote`
 
-  {% details %}
-  {% summary %}
-  **base_environment**: `EnvironmentConfig` or `string`
+**sources**: `Source array`
 
-  The environment configuration for the agent.
+**type**: `string enum`
 
-  {% /summary %}
+Possible values:
 
-  **Possible Types:** {% class="api-ref-label" %}
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  {% details %}
-  {% summary %}
-  **EnvironmentConfig**
+**source**: `string`
 
-  {% /summary %}
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  Configuration for a custom environment.
+**target**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Where the source should appear in the environment.
 
-  Value: `remote`
+**content**: `string`
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+The inline content if `type` is `INLINE`.
 
-  {% /summary %}
+**encoding**: `string`
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+Optional encoding for inline content (e.g. `base64`).
 
-  {% /summary %}
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  Possible values:
+Network configuration for the environment.
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+**Possible Types:** {.api-ref-label}
 
-  {% /details %}
+**EnvironmentNetworkEgressAllowlist**
 
-  **source**: `string`
+Network egress configuration for the environment.
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+**allowlist**: `EgressRule array` or `string enum`
 
-  **target**: `string`
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  Where the source should appear in the environment.
+**Possible Types:** {.api-ref-label}
 
-  **content**: `string`
+**EgressRule array**
 
-  The inline content if `type` is `INLINE`.
+A single domain allowlist rule with optional header injection.
 
-  **encoding**: `string`
+**domain**: required `string`
 
-  Optional encoding for inline content (e.g. `base64`).
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% /details %}
+**transform**: `object`
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  Network configuration for the environment.
+**credential**: `string`
 
-  {% /summary %}
+Optional. Reference to a server-managed Credential resource by ID.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**string enum**
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+Possible values:
 
-  {% /summary %}
+- `disabled`: All network egress is blocked.
 
-  Network egress configuration for the environment.
+**string enum**
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+Possible values:
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+- `disabled`: All network egress is blocked.
 
-  {% /summary %}
+**environment_id**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+**env**: `object` or `string`
 
-  {% /summary %}
+Environment variables to set in the sandbox environment.
 
-  A single domain allowlist rule with optional header injection.
+**Possible Types:** {.api-ref-label}
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**string**
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+A direct string value.
 
-  **transform**: `object`
+**mode**: `string enum`
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+The compute lifecycle mode for this environment.
 
-  **credential**: `string`
+Possible values:
 
-  Optional. Reference to a server-managed Credential resource by ID.
+- `on_demand`: The compute lifecycle mode for this environment.
+- `self_hosted`: The compute lifecycle mode for this environment.
 
-  {% /details %}
+**custom_config**: `object`
 
-  {% details %}
-  {% summary %}
-  **string enum**
+Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
-  {% /summary %}
+**string**
 
-  Possible values:
+A direct string value.
 
-  - `disabled`: All network egress is blocked.
+**environment**: `EnvironmentConfig` or `string`
 
-  {% /details %}
+Input only. The environment to provision for the agent (replaces `base_environment`). The provisioned environment is returned in `environment_id`.
 
-  {% /details %}
+**Possible Types:** {.api-ref-label}
 
-  {% /details %}
+**EnvironmentConfig**
 
-  {% details %}
-  {% summary %}
-  **string enum**
+Configuration for a custom environment.
 
-  {% /summary %}
+**type**: required `object`
 
-  Possible values:
+Value: `remote`
 
-  - `disabled`: All network egress is blocked.
+**sources**: `Source array`
 
-  {% /details %}
+**type**: `string enum`
 
-  {% /details %}
+Possible values:
 
-  **environment_id**: `string`
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
+**source**: `string`
 
-  {% details %}
-  {% summary %}
-  **env**: `object` or `string`
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  Environment variables to set in the sandbox environment.
+**target**: `string`
 
-  {% /summary %}
+Where the source should appear in the environment.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**content**: `string`
 
-  {% details %}
-  {% summary %}
-  **string**
+The inline content if `type` is `INLINE`.
 
-  {% /summary %}
+**encoding**: `string`
 
-  A direct string value.
+Optional encoding for inline content (e.g. `base64`).
 
-  {% /details %}
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  {% /details %}
+Network configuration for the environment.
 
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
+**Possible Types:** {.api-ref-label}
 
-  The compute lifecycle mode for this environment.
+**EnvironmentNetworkEgressAllowlist**
 
-  {% /summary %}
+Network egress configuration for the environment.
 
-  Possible values:
+**allowlist**: `EgressRule array` or `string enum`
 
-  - `on_demand`: The compute lifecycle mode for this environment.
-  - `self_hosted`: The compute lifecycle mode for this environment.
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  {% /details %}
+**Possible Types:** {.api-ref-label}
 
-  **custom_config**: `object`
+**EgressRule array**
 
-  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+A single domain allowlist rule with optional header injection.
 
-  {% /details %}
+**domain**: required `string`
 
-  {% details %}
-  {% summary %}
-  **string**
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% /summary %}
+**transform**: `object`
 
-  A direct string value.
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  {% /details %}
+**credential**: `string`
 
-  {% /details %}
+Optional. Reference to a server-managed Credential resource by ID.
 
-  {% hr /%}
+**string enum**
 
-  {% details %}
-  {% summary %}
-  **environment**: `EnvironmentConfig` or `string`
+Possible values:
 
-  Input only. The environment to provision for the agent (replaces `base_environment`). The provisioned environment is returned in `environment_id`.
+- `disabled`: All network egress is blocked.
 
-  {% /summary %}
+**string enum**
 
-  **Possible Types:** {% class="api-ref-label" %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **EnvironmentConfig**
+- `disabled`: All network egress is blocked.
 
-  {% /summary %}
+**environment_id**: `string`
 
-  Configuration for a custom environment.
+Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**env**: `object` or `string`
 
-  Value: `remote`
+Environment variables to set in the sandbox environment.
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+**Possible Types:** {.api-ref-label}
 
-  {% /summary %}
+**string**
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+A direct string value.
 
-  {% /summary %}
+**mode**: `string enum`
 
-  Possible values:
+The compute lifecycle mode for this environment.
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+Possible values:
 
-  {% /details %}
+- `on_demand`: The compute lifecycle mode for this environment.
+- `self_hosted`: The compute lifecycle mode for this environment.
 
-  **source**: `string`
+**custom_config**: `object`
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
-  **target**: `string`
+**string**
 
-  Where the source should appear in the environment.
+A direct string value.
 
-  **content**: `string`
+**environment_id**: `string`
 
-  The inline content if `type` is `INLINE`.
+Output only. ID of the environment provisioned for this agent at create time. Interactions with the agent run in this environment.
 
-  **encoding**: `string`
+**tools**: `AgentTool array`
 
-  Optional encoding for inline content (e.g. `base64`).
+The tools available to the agent.
 
-  {% /details %}
+**Possible Types:** {.api-ref-label}
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**CodeExecution**
 
-  Network configuration for the environment.
+A tool that can be used by the model to execute code.
 
-  {% /summary %}
+**type**: required `object`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Value: `code_execution`
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+**Function**
 
-  {% /summary %}
+A tool that can be used by the model.
 
-  Network egress configuration for the environment.
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+Value: `function`
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+**name**: `string`
 
-  {% /summary %}
+The name of the function.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**description**: `string`
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+A description of the function.
 
-  {% /summary %}
+**parameters**: `object`
 
-  A single domain allowlist rule with optional header injection.
+The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**defer_loading**: `boolean`
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+If true, the function's loading is deferred.
 
-  **transform**: `object`
+**short_description**: `string`
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
 
-  **credential**: `string`
+**GoogleSearch**
 
-  Optional. Reference to a server-managed Credential resource by ID.
+A tool that can be used by the model to search Google.
 
-  {% /details %}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **string enum**
+Value: `google_search`
 
-  {% /summary %}
+**search_types**: `string enum array`
 
-  Possible values:
+The types of search grounding to enable.
 
-  - `disabled`: All network egress is blocked.
+Possible values:
 
-  {% /details %}
+- `web_search`: Setting this field enables web search. Only text results are returned.
+- `image_search`: Setting this field enables image search. Image bytes are returned.
 
-  {% /details %}
+**McpServer**
 
-  {% /details %}
+A MCPServer is a server that can be called by the model to perform actions.
 
-  {% details %}
-  {% summary %}
-  **string enum**
+**type**: required `object`
 
-  {% /summary %}
+Value: `mcp_server`
 
-  Possible values:
+**name**: `string`
 
-  - `disabled`: All network egress is blocked.
+The name of the MCPServer.
 
-  {% /details %}
+**url**: `string`
 
-  {% /details %}
+The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp"
 
-  **environment_id**: `string`
+**headers**: `object`
 
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
+Optional: Fields for authentication headers, timeouts, etc., if needed.
 
-  {% details %}
-  {% summary %}
-  **env**: `object` or `string`
+**allowed_tools**: `AllowedTools array`
 
-  Environment variables to set in the sandbox environment.
+The allowed tools.
 
-  {% /summary %}
+**mode**: `string enum`
 
-  **Possible Types:** {% class="api-ref-label" %}
+The mode of the tool choice.
 
-  {% details %}
-  {% summary %}
-  **string**
+Possible values:
 
-  {% /summary %}
+- `auto`: Auto tool choice.
+- `any`: Any tool choice.
+- `none`: No tool choice.
+- `validated`: Validated tool choice.
 
-  A direct string value.
+**tools**: `string array`
 
-  {% /details %}
+The names of the allowed tools.
 
-  {% /details %}
+**defer_loading**: `boolean`
 
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
+If true, loading of tools on this MCP server is deferred.
 
-  The compute lifecycle mode for this environment.
+**credential**: `string`
 
-  {% /summary %}
+Optional reference to a server-managed Credential resource by ID.
 
-  Possible values:
+**UrlContext**
 
-  - `on_demand`: The compute lifecycle mode for this environment.
-  - `self_hosted`: The compute lifecycle mode for this environment.
+A tool that can be used by the model to fetch URL context.
 
-  {% /details %}
+**type**: required `object`
 
-  **custom_config**: `object`
+Value: `url_context`
 
-  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+**template**: `string`
 
-  {% /details %}
+Optional template version the agent is instantiated from (e.g. "video-agent@v1" or "video-agent@latest").
 
-  {% details %}
-  {% summary %}
-  **string**
+## Data Models {#data-models}
 
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **environment_id**: `string`
-
-  Output only. ID of the environment provisioned for this agent at create time. Interactions with the agent run in this environment.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **tools**: `AgentTool array`
-
-  The tools available to the agent.
-
-  {% /summary %}
-
-  **Possible Types:** {% class="api-ref-label" %}
-
-  {% details %}
-  {% summary %}
-  **CodeExecution**
-
-  {% /summary %}
-
-  A tool that can be used by the model to execute code.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `code_execution`
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **Function**
-
-  {% /summary %}
-
-  A tool that can be used by the model.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `function`
-
-  **name**: `string`
-
-  The name of the function.
-
-  **description**: `string`
-
-  A description of the function.
-
-  **parameters**: `object`
-
-  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
-
-  **defer_loading**: `boolean`
-
-  If true, the function's loading is deferred.
-
-  **short_description**: `string`
-
-  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **GoogleSearch**
-
-  {% /summary %}
-
-  A tool that can be used by the model to search Google.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `google_search`
-
-  {% details %}
-  {% summary %}
-  **search_types**: `string enum array`
-
-  The types of search grounding to enable.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `web_search`: Setting this field enables web search. Only text results are returned.
-  - `image_search`: Setting this field enables image search. Image bytes are returned.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **McpServer**
-
-  {% /summary %}
-
-  A MCPServer is a server that can be called by the model to perform actions.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `mcp_server`
-
-  **name**: `string`
-
-  The name of the MCPServer.
-
-  **url**: `string`
-
-  The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp"
-
-  **headers**: `object`
-
-  Optional: Fields for authentication headers, timeouts, etc., if needed.
-
-  {% details %}
-  {% summary %}
-  **allowed_tools**: `AllowedTools array`
-
-  The allowed tools.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
-
-  The mode of the tool choice.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `auto`: Auto tool choice.
-  - `any`: Any tool choice.
-  - `none`: No tool choice.
-  - `validated`: Validated tool choice.
-
-  {% /details %}
-
-  **tools**: `string array`
-
-  The names of the allowed tools.
-
-  {% /details %}
-
-  **defer_loading**: `boolean`
-
-  If true, loading of tools on this MCP server is deferred.
-
-  **credential**: `string`
-
-  Optional reference to a server-managed Credential resource by ID.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **UrlContext**
-
-  {% /summary %}
-
-  A tool that can be used by the model to fetch URL context.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `url_context`
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **template**: `string`
-
-  Optional template version the agent is instantiated from (e.g. "video-agent@v1" or "video-agent@latest").
-
-{% /section %}
-
-## Data Models  {% id="data-models" %}
-
-### AgentTemplate  {% id="Resource:AgentTemplate" %}
+### AgentTemplate {#Resource:AgentTemplate}
 
 Reusable, versioned definition of an agent.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **id**: `string`
+**id**: `string`
 
-  User-provided ID on create (e.g. "video-agent"); returned with version suffix (e.g. "video-agent@v1").
+User-provided ID on create (e.g. "video-agent"); returned with version suffix (e.g. "video-agent@v1").
 
-  {% hr /%}
+**base_agent**: `string`
 
-  **base_agent**: `string`
+The base agent to extend.
 
-  The base agent to extend.
+**system_instruction**: `string`
 
-  {% hr /%}
+System instruction for the agent template.
 
-  **system_instruction**: `string`
+**environment**: `EnvironmentConfig`
 
-  System instruction for the agent template.
+Environment definition for agents created from this template.
 
-  {% hr /%}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **environment**: `EnvironmentConfig`
+Value: `remote`
 
-  Environment definition for agents created from this template.
+**sources**: `Source array`
 
-  {% /summary %}
+**type**: `string enum`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Possible values:
 
-  Value: `remote`
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+**source**: `string`
 
-  {% /summary %}
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+**target**: `string`
 
-  {% /summary %}
+Where the source should appear in the environment.
 
-  Possible values:
+**content**: `string`
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+The inline content if `type` is `INLINE`.
 
-  {% /details %}
+**encoding**: `string`
 
-  **source**: `string`
+Optional encoding for inline content (e.g. `base64`).
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  **target**: `string`
+Network configuration for the environment.
 
-  Where the source should appear in the environment.
+**Possible Types:** {.api-ref-label}
 
-  **content**: `string`
+**EnvironmentNetworkEgressAllowlist**
 
-  The inline content if `type` is `INLINE`.
+Network egress configuration for the environment.
 
-  **encoding**: `string`
+**allowlist**: `EgressRule array` or `string enum`
 
-  Optional encoding for inline content (e.g. `base64`).
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  {% /details %}
+**Possible Types:** {.api-ref-label}
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**EgressRule array**
 
-  Network configuration for the environment.
+A single domain allowlist rule with optional header injection.
 
-  {% /summary %}
+**domain**: required `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+**transform**: `object`
 
-  {% /summary %}
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  Network egress configuration for the environment.
+**credential**: `string`
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+Optional. Reference to a server-managed Credential resource by ID.
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+**string enum**
 
-  {% /summary %}
+Possible values:
 
-  **Possible Types:** {% class="api-ref-label" %}
+- `disabled`: All network egress is blocked.
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+**string enum**
 
-  {% /summary %}
+Possible values:
 
-  A single domain allowlist rule with optional header injection.
+- `disabled`: All network egress is blocked.
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**environment_id**: `string`
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
-  **transform**: `object`
+**env**: `object` or `string`
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+Environment variables to set in the sandbox environment.
 
-  **credential**: `string`
+**Possible Types:** {.api-ref-label}
 
-  Optional. Reference to a server-managed Credential resource by ID.
+**string**
 
-  {% /details %}
+A direct string value.
 
-  {% details %}
-  {% summary %}
-  **string enum**
+**mode**: `string enum`
 
-  {% /summary %}
+The compute lifecycle mode for this environment.
 
-  Possible values:
+Possible values:
 
-  - `disabled`: All network egress is blocked.
+- `on_demand`: The compute lifecycle mode for this environment.
+- `self_hosted`: The compute lifecycle mode for this environment.
 
-  {% /details %}
+**custom_config**: `object`
 
-  {% /details %}
+Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
-  {% /details %}
+**tools**: `AgentTool array`
 
-  {% details %}
-  {% summary %}
-  **string enum**
+The tools available to agents created from this template.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  Possible values:
+**CodeExecution**
 
-  - `disabled`: All network egress is blocked.
+A tool that can be used by the model to execute code.
 
-  {% /details %}
+**type**: required `object`
 
-  {% /details %}
+Value: `code_execution`
 
-  **environment_id**: `string`
+**Function**
 
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
+A tool that can be used by the model.
 
-  {% details %}
-  {% summary %}
-  **env**: `object` or `string`
+**type**: required `object`
 
-  Environment variables to set in the sandbox environment.
+Value: `function`
 
-  {% /summary %}
+**name**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+The name of the function.
 
-  {% details %}
-  {% summary %}
-  **string**
+**description**: `string`
 
-  {% /summary %}
+A description of the function.
 
-  A direct string value.
+**parameters**: `object`
 
-  {% /details %}
+The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
 
-  {% /details %}
+**defer_loading**: `boolean`
 
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
+If true, the function's loading is deferred.
 
-  The compute lifecycle mode for this environment.
+**short_description**: `string`
 
-  {% /summary %}
+A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
 
-  Possible values:
+**GoogleSearch**
 
-  - `on_demand`: The compute lifecycle mode for this environment.
-  - `self_hosted`: The compute lifecycle mode for this environment.
+A tool that can be used by the model to search Google.
 
-  {% /details %}
+**type**: required `object`
 
-  **custom_config**: `object`
+Value: `google_search`
 
-  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
+**search_types**: `string enum array`
 
-  {% /details %}
+The types of search grounding to enable.
 
-  {% hr /%}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **tools**: `AgentTool array`
+- `web_search`: Setting this field enables web search. Only text results are returned.
+- `image_search`: Setting this field enables image search. Image bytes are returned.
 
-  The tools available to agents created from this template.
+**McpServer**
 
-  {% /summary %}
+A MCPServer is a server that can be called by the model to perform actions.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **CodeExecution**
+Value: `mcp_server`
 
-  {% /summary %}
+**name**: `string`
 
-  A tool that can be used by the model to execute code.
+The name of the MCPServer.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**url**: `string`
 
-  Value: `code_execution`
+The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp"
 
-  {% /details %}
+**headers**: `object`
 
-  {% details %}
-  {% summary %}
-  **Function**
+Optional: Fields for authentication headers, timeouts, etc., if needed.
 
-  {% /summary %}
+**allowed_tools**: `AllowedTools array`
 
-  A tool that can be used by the model.
+The allowed tools.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**mode**: `string enum`
 
-  Value: `function`
+The mode of the tool choice.
 
-  **name**: `string`
+Possible values:
 
-  The name of the function.
+- `auto`: Auto tool choice.
+- `any`: Any tool choice.
+- `none`: No tool choice.
+- `validated`: Validated tool choice.
 
-  **description**: `string`
+**tools**: `string array`
 
-  A description of the function.
+The names of the allowed tools.
 
-  **parameters**: `object`
+**defer_loading**: `boolean`
 
-  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
+If true, loading of tools on this MCP server is deferred.
 
-  **defer_loading**: `boolean`
+**credential**: `string`
 
-  If true, the function's loading is deferred.
+Optional reference to a server-managed Credential resource by ID.
 
-  **short_description**: `string`
+**UrlContext**
 
-  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+A tool that can be used by the model to fetch URL context.
 
-  {% /details %}
+**type**: required `object`
 
-  {% details %}
-  {% summary %}
-  **GoogleSearch**
+Value: `url_context`
 
-  {% /summary %}
+**description**: `string`
 
-  A tool that can be used by the model to search Google.
+Template description for developers.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**create_time**: `string`
 
-  Value: `google_search`
+Output only. Timestamp when this template version was created.
 
-  {% details %}
-  {% summary %}
-  **search_types**: `string enum array`
+**agent_config**: `AntigravityAgentConfig`
 
-  The types of search grounding to enable.
+Configuration parameters for the agent template.
 
-  {% /summary %}
+**type**: required `object`
 
-  Possible values:
+Value: `antigravity`
 
-  - `web_search`: Setting this field enables web search. Only text results are returned.
-  - `image_search`: Setting this field enables image search. Image bytes are returned.
+**model**: `string`
 
-  {% /details %}
+The model to use for agent reasoning.
 
-  {% /details %}
+**max_total_tokens**: `string`
 
-  {% details %}
-  {% summary %}
-  **McpServer**
+Max total tokens for the agent run.
 
-  {% /summary %}
+**from_agent**: `string`
 
-  A MCPServer is a server that can be called by the model to perform actions.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `mcp_server`
-
-  **name**: `string`
-
-  The name of the MCPServer.
-
-  **url**: `string`
-
-  The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp"
-
-  **headers**: `object`
-
-  Optional: Fields for authentication headers, timeouts, etc., if needed.
-
-  {% details %}
-  {% summary %}
-  **allowed_tools**: `AllowedTools array`
-
-  The allowed tools.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
-
-  The mode of the tool choice.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `auto`: Auto tool choice.
-  - `any`: Any tool choice.
-  - `none`: No tool choice.
-  - `validated`: Validated tool choice.
-
-  {% /details %}
-
-  **tools**: `string array`
-
-  The names of the allowed tools.
-
-  {% /details %}
-
-  **defer_loading**: `boolean`
-
-  If true, loading of tools on this MCP server is deferred.
-
-  **credential**: `string`
-
-  Optional reference to a server-managed Credential resource by ID.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **UrlContext**
-
-  {% /summary %}
-
-  A tool that can be used by the model to fetch URL context.
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `url_context`
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **description**: `string`
-
-  Template description for developers.
-
-  {% hr /%}
-
-  **create_time**: `string`
-
-  Output only. Timestamp when this template version was created.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **agent_config**: `AntigravityAgentConfig`
-
-  Configuration parameters for the agent template.
-
-  {% /summary %}
-
-  **type**: {% mark %}required{% /mark %} `object`
-
-  Value: `antigravity`
-
-  **model**: `string`
-
-  The model to use for agent reasoning.
-
-  **max_total_tokens**: `string`
-
-  Max total tokens for the agent run.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **from_agent**: `string`
-
-  Input only. ID of an existing agent to create the template from. The new template version snapshots the agent's configuration (`base_agent`, `agent_config`, `system_instruction`, `tools`) and its `.agents/` directory, but not `/workspace` or credentials. Only valid on create; returns NOT_FOUND if the agent does not exist.
-
-{% /section %}
+Input only. ID of an existing agent to create the template from. The new template version snapshots the agent's configuration (`base_agent`, `agent_config`, `system_instruction`, `tools`) and its `.agents/` directory, but not `/workspace` or credentials. Only valid on create; returns NOT_FOUND if the agent does not exist.
 

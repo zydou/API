@@ -28,274 +28,321 @@ high-volume developer use cases.
 * Improved image quality and consistency
 * Improved i18n text rendering
 
-{% button href="https://aistudio.google.com?model=gemini-3.1-flash-image" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-3.1-flash-image)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Image generation](/docs/image-generation) page for full
 coverage of features and capabilities.
 
-## gemini-3.1-flash-image  {% id="gemini-31-flash-image" %}
+## gemini-3.1-flash-image {#gemini-31-flash-image}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.1-flash-image`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.1-flash-image`
 
-  *     **Inputs** Text, Image, Video, and PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Image and Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, Image, Video, and PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Image and Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 131,072
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 32,768
+</td>
+<td>
 
+**Input token limit**
+131,072
 
-  ---
+**Output token limit**
+32,768
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   Stable: `gemini-3.1-flash-image`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+February 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Model card
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[Model card](https://deepmind.google/models/model-cards/gemini-3-1-flash-image/)
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+See [Pricing](/docs/models/gemini-3.1-flash-image#pricing) below.
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Feature
 
-    *   Stable: `gemini-3.1-flash-image`
+</th>
+<th>
 
+Free Tier
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Paid Tier, per 1M tokens in USD
 
-    {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * February 2026
+Input price
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+Not available
 
-    {% /section %}
+</th>
+<th>
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-3-1-flash-image/)
+$0.50 (text/image)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Output price
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-3.1-flash-image#pricing) below.
-{% /table %}
+Not available
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$3 (text and thinking)    
+$60.00 (images)    
+Equivalent to $0.045 per 0.5K image    
+$0.067 per 1K image,    
+$0.101 per 2K image,    
+and $0.151 per 4K image.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Not available
-  * $0.50 (text/image)
+Grounding with Google Web and Image Search**
 
-  ---
+</td>
+<td>
 
-  * Output price
-  * Not available
-  * $3 (text and thinking)    
-  $60.00 (images)    
-  Equivalent to $0.045 per 0.5K image{% sup /%}    
-  $0.067 per 1K image{% sup /%},    
-  $0.101 per 2K image{% sup /%},    
-  and $0.151 per 4K image{% sup /%}.
+Not available***
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Web and Image Search{% sup %}**{% /sup %}
-  * Not available{% sup %}***{% /sup %}
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Used to improve our products
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+[Yes](/docs/terms)
 
-{% sup %}*{% /sup %} Image output is priced at $60 per 1,000,000 tokens. Output
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Image output is priced at $60 per 1,000,000 tokens. Output
 images at 0.5K (512px) consume 747 tokens and are equivalent to $0.045 per
 image. Output images at 1K (1024x1024px) consume 1120 tokens and are equivalent
 to $0.067 per image. Output images at 2K (2048x2048px) consume 1680 tokens and
 are equivalent to $0.101 per image. Output images at 4K (4096x4096px) consume
 2520 tokens and are equivalent to $0.151 per image.
 
-{% sup %}**{% /sup %} A customer-submitted request to Gemini may result in one
+** A customer-submitted request to Gemini may result in one
 or more queries to Google Search. You will be charged for each individual search
 query performed. Retrieved context (text or images) provided by Grounding with
 Google Search is not charged as input tokens.
 
-{% sup %}***{% /sup %} Can be tested in Google AI Studio.
+*** Can be tested in Google AI Studio.
 

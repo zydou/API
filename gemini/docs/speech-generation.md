@@ -26,7 +26,7 @@ text using [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
 [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts)
 (`gemini-3.8-flash-lite-tts`).
 
-## Before you begin  {% class="hide-from-toc" id="before-you-begin" %}
+## Before you begin {#before-you-begin .hide-from-toc}
 
 Ensure you use a Gemini TTS model listed in the
 [Supported models](/docs/speech-generation#supported-models) section, and
@@ -36,18 +36,29 @@ optimal results, review
 [When to use which model](/docs/speech-generation#when-to-use-which-model) to
 select the best model for your workload.
 
+> **Important:**
+> 
+> `google-genai >= 3.0.0` (Python) and `@google/genai >= 3.0.0` (JavaScript/TypeScript)
+> default to API version `v1`. Gemini TTS requires `v1beta`. Always pin `v1beta`
+> when initializing the client
+> (`genai.Client(http_options={"api_version": "v1beta"})` or
+> `new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } })`). Omitting `v1beta`
+> returns `404` `not_found` for TTS models (for example,
+> `Model 'gemini-3.8-flash-tts' not found. If this model or capability is only available in v1beta, set the API version to 'v1beta'`).
+> It returns `400` `invalid_request` for `v1beta`-only fields (for example,
+> `The field 'speech_config' at 'generation_config' is only available in v1beta`).
+
 You may find it useful to
 [test the Gemini TTS models in AI Studio](https://aistudio.google.com/generate-speech)
 before you start building.
 
-{% callout type="note" %}
-  TTS models accept text-only inputs and produce audio-only outputs. For a
-  complete list of restrictions specific to TTS models, review the
-  [Limitations](/docs/speech-generation#limitations) section.
+> **Note:**
+> 
+> TTS models accept text-only inputs and produce audio-only outputs. For a
+> complete list of restrictions specific to TTS models, review the
+> [Limitations](/docs/speech-generation#limitations) section.
 
-{% /callout %}
-
-## Single-speaker TTS  {% id="single-speaker" %}
+## Single-speaker TTS {#single-speaker}
 
 To convert text to single-speaker audio with Gemini 3.8 TTS models, pass the
 verbatim transcript in `input`, attach turn-level styling using a
@@ -61,130 +72,123 @@ stateless `voicekey_...`).
 
 This example saves the output audio from the model in a WAV file:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [{
-              "type": "text",
-              "text": "Have a wonderful day!",
-              "annotations": [{
-                  "type": "speech_metadata",
-                  "style": "cheerful and friendly",
-              }],
-          }],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": [
-              {"voice": "Kore"},
-          ]
-      },
-  )
-  
-  with open("out.wav", "wb") as f:
-      f.write(base64.b64decode(interaction.output_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  import * as fs from 'node:fs';
-  
-  async function main() {
-     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-     const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash-tts',
-        input: [{
-           type: 'user_input',
-           content: [{
-              type: 'text',
-              text: 'Have a wonderful day!',
-              annotations: [{
-                 type: 'speech_metadata',
-                 style: 'cheerful and friendly',
-              }],
-           }],
-        }],
-        response_format: { type: 'audio' },
-        generation_config: {
-           speech_config: [
-              { voice: 'Kore' },
-           ],
-        },
-     });
-  
-     if (interaction.output_audio?.data) {
-        const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
-        fs.writeFileSync('out.wav', audioBuffer);
-     }
-  }
-  await main();
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash-tts",
-      "input": [{
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
         "type": "user_input",
         "content": [{
-          "type": "text",
-          "text": "Have a wonderful day!",
-          "annotations": [{
-            "type": "speech_metadata",
-            "style": "cheerful and friendly"
-          }]
-        }]
-      }],
-      "response_format": {
-         "type": "audio"
-       },
-      "generation_config": {
+            "type": "text",
+            "text": "Have a wonderful day!",
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": "cheerful and friendly",
+            }],
+        }],
+    }],
+    response_format={"type": "audio"},
+    generation_config={
         "speech_config": [
-          { "voice": "Kore" }
+            {"voice": "Kore"},
         ]
-      }
-    }' | jq -r '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' | base64 --decode > out.wav
-  ```
+    },
+)
 
-  {% /tab %}
+with open("out.wav", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
+```
 
-  {% tab label="CLI" %}
-  ```bash
-  # Requires gemini-api v0.5.0+ for --style.
-  gemini-api tts 'Have a wonderful day!' \
-    --voice Kore \
-    --style 'cheerful and friendly' \
-    --out out.wav
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import {GoogleGenAI} from '@google/genai';
+import * as fs from 'node:fs';
 
-{% /tabs %}
+async function main() {
+   const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+   const interaction = await client.interactions.create({
+      model: 'gemini-3.8-flash-tts',
+      input: [{
+         type: 'user_input',
+         content: [{
+            type: 'text',
+            text: 'Have a wonderful day!',
+            annotations: [{
+               type: 'speech_metadata',
+               style: 'cheerful and friendly',
+            }],
+         }],
+      }],
+      response_format: { type: 'audio' },
+      generation_config: {
+         speech_config: [
+            { voice: 'Kore' },
+         ],
+      },
+   });
+
+   if (interaction.output_audio?.data) {
+      const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
+      fs.writeFileSync('out.wav', audioBuffer);
+   }
+}
+await main();
+```
+
+REST
+
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash-tts",
+    "input": [{
+      "type": "user_input",
+      "content": [{
+        "type": "text",
+        "text": "Have a wonderful day!",
+        "annotations": [{
+          "type": "speech_metadata",
+          "style": "cheerful and friendly"
+        }]
+      }]
+    }],
+    "response_format": {
+       "type": "audio"
+     },
+    "generation_config": {
+      "speech_config": [
+        { "voice": "Kore" }
+      ]
+    }
+  }' | jq -r '[.steps[] | select(.type=="model_output") | .content[] | select(.type=="audio")] | last | .data' | base64 --decode > out.wav
+```
+
+CLI
+
+```bash
+# Requires gemini-api v0.5.0+ for --style.
+gemini-api tts 'Have a wonderful day!' \
+  --voice Kore \
+  --style 'cheerful and friendly' \
+  --out out.wav
+```
 
 In the Python and JavaScript SDKs, you can retrieve generated audio data by
 using the `interaction.output_audio` convenience property, which returns the
 last generated audio block (in raw REST JSON responses, the base64-encoded audio
 is stored in `steps[].content[].data`).
 
-## Multi-speaker TTS  {% id="multi-speaker" %}
+## Multi-speaker TTS {#multi-speaker}
 
 For multi-speaker dialogue, configure two speakers in `speech_config.speakers`
 and pass each turn as a separate text item with a `speech_metadata` annotation
@@ -192,169 +196,162 @@ specifying the `speaker` and optional turn-level `style`. Notice that
 `speech_config` accepts an array (`[{"voice": "..."}]`) for single-speaker
 generation and an object (`{"speakers": [...]}`) for multi-speaker generation:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [
-              {
-                  "type": "text",
-                  "text": "How's it going today Jane?",
-                  "annotations": [{
-                      "type": "speech_metadata",
-                      "speaker": "Joe",
-                      "style": "cheerful and friendly",
-                  }],
-              },
-              {
-                  "type": "text",
-                  "text": "Not too bad, how about you? Ready to test these new voices?",
-                  "annotations": [{
-                      "type": "speech_metadata",
-                      "speaker": "Jane",
-                      "style": "calm and relaxed",
-                  }],
-              },
-          ],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": {
-              "speakers": [
-                  {"speaker": "Joe", "voice": "Puck"},
-                  {"speaker": "Jane", "voice": "Kore"},
-              ],
-          }
-      },
-  )
-  
-  with open("out.wav", "wb") as f:
-      f.write(base64.b64decode(interaction.output_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  import * as fs from 'node:fs';
-  
-  async function main() {
-     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-     const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash-tts',
-        input: [{
-           type: 'user_input',
-           content: [
-              {
-                 type: 'text',
-                 text: "How's it going today Jane?",
-                 annotations: [{
-                    type: 'speech_metadata',
-                    speaker: 'Joe',
-                    style: 'cheerful and friendly',
-                 }],
-              },
-              {
-                 type: 'text',
-                 text: 'Not too bad, how about you? Ready to test these new voices?',
-                 annotations: [{
-                    type: 'speech_metadata',
-                    speaker: 'Jane',
-                    style: 'calm and relaxed',
-                 }],
-              },
-           ],
-        }],
-        response_format: { type: 'audio' },
-        generation_config: {
-           speech_config: {
-              speakers: [
-                 { speaker: 'Joe', voice: 'Puck' },
-                 { speaker: 'Jane', voice: 'Kore' },
-              ],
-           },
-        },
-     });
-  
-     if (interaction.output_audio?.data) {
-        const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
-        fs.writeFileSync('out.wav', audioBuffer);
-     }
-  }
-  
-  await main();
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-    "model": "gemini-3.8-flash-tts",
-    "input": [{
-      "type": "user_input",
-      "content": [
-        {
-          "type": "text",
-          "text": "How'\''s it going today Jane?",
-          "annotations": [{
-            "type": "speech_metadata",
-            "speaker": "Joe",
-            "style": "cheerful and friendly"
-          }]
-        },
-        {
-          "type": "text",
-          "text": "Not too bad, how about you? Ready to test these new voices?",
-          "annotations": [{
-            "type": "speech_metadata",
-            "speaker": "Jane",
-            "style": "calm and relaxed"
-          }]
-        }
-      ]
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
+        "type": "user_input",
+        "content": [
+            {
+                "type": "text",
+                "text": "How's it going today Jane?",
+                "annotations": [{
+                    "type": "speech_metadata",
+                    "speaker": "Joe",
+                    "style": "cheerful and friendly",
+                }],
+            },
+            {
+                "type": "text",
+                "text": "Not too bad, how about you? Ready to test these new voices?",
+                "annotations": [{
+                    "type": "speech_metadata",
+                    "speaker": "Jane",
+                    "style": "calm and relaxed",
+                }],
+            },
+        ],
     }],
-    "response_format": {
-         "type": "audio"
-       },
-    "generation_config": {
-      "speech_config": {
-        "speakers": [
-          { "speaker": "Joe", "voice": "Puck" },
-          { "speaker": "Jane", "voice": "Kore" }
-        ]
+    response_format={"type": "audio"},
+    generation_config={
+        "speech_config": {
+            "speakers": [
+                {"speaker": "Joe", "voice": "Puck"},
+                {"speaker": "Jane", "voice": "Kore"},
+            ],
+        }
+    },
+)
+
+with open("out.wav", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
+```
+
+JavaScript
+
+```javascript
+import {GoogleGenAI} from '@google/genai';
+import * as fs from 'node:fs';
+
+async function main() {
+   const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+   const interaction = await client.interactions.create({
+      model: 'gemini-3.8-flash-tts',
+      input: [{
+         type: 'user_input',
+         content: [
+            {
+               type: 'text',
+               text: "How's it going today Jane?",
+               annotations: [{
+                  type: 'speech_metadata',
+                  speaker: 'Joe',
+                  style: 'cheerful and friendly',
+               }],
+            },
+            {
+               type: 'text',
+               text: 'Not too bad, how about you? Ready to test these new voices?',
+               annotations: [{
+                  type: 'speech_metadata',
+                  speaker: 'Jane',
+                  style: 'calm and relaxed',
+               }],
+            },
+         ],
+      }],
+      response_format: { type: 'audio' },
+      generation_config: {
+         speech_config: {
+            speakers: [
+               { speaker: 'Joe', voice: 'Puck' },
+               { speaker: 'Jane', voice: 'Kore' },
+            ],
+         },
+      },
+   });
+
+   if (interaction.output_audio?.data) {
+      const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
+      fs.writeFileSync('out.wav', audioBuffer);
+   }
+}
+
+await main();
+```
+
+REST
+
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "gemini-3.8-flash-tts",
+  "input": [{
+    "type": "user_input",
+    "content": [
+      {
+        "type": "text",
+        "text": "How'\''s it going today Jane?",
+        "annotations": [{
+          "type": "speech_metadata",
+          "speaker": "Joe",
+          "style": "cheerful and friendly"
+        }]
+      },
+      {
+        "type": "text",
+        "text": "Not too bad, how about you? Ready to test these new voices?",
+        "annotations": [{
+          "type": "speech_metadata",
+          "speaker": "Jane",
+          "style": "calm and relaxed"
+        }]
       }
+    ]
+  }],
+  "response_format": {
+       "type": "audio"
+     },
+  "generation_config": {
+    "speech_config": {
+      "speakers": [
+        { "speaker": "Joe", "voice": "Puck" },
+        { "speaker": "Jane", "voice": "Kore" }
+      ]
     }
-  }'
-  ```
+  }
+}'
+```
 
-  {% /tab %}
+CLI
 
-  {% tab label="CLI" %}
-  ```bash
-  # Requires gemini-api v0.5.0+ for per-turn [style] annotations.
-  gemini-api tts "Joe [cheerful and friendly]: How's it going today Jane? Jane [calm and relaxed]: Not too bad, how about you? Ready to test these new voices?" \
-    --multi-speaker "Joe=Puck,Jane=Kore" --out out.wav
-  ```
+```bash
+# Requires gemini-api v0.5.0+ for per-turn [style] annotations.
+gemini-api tts "Joe [cheerful and friendly]: How's it going today Jane? Jane [calm and relaxed]: Not too bad, how about you? Ready to test these new voices?" \
+  --multi-speaker "Joe=Puck,Jane=Kore" --out out.wav
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Control speech style with metadata and tags  {% id="controllable" %}
+## Control speech style with metadata and tags {#controllable}
 
 Gemini 3.8 TTS treats the `text` field strictly as a verbatim transcript. To
 control delivery without having stage directions read aloud, split your
@@ -372,160 +369,154 @@ instructions by scope:
 See the [Prompting guide](/docs/speech-generation#prompting-guide) for
 comprehensive best practices.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [
-              {
-                  "type": "text",
-                  "text": "Wait... <short pause> look under that fallen log! Is that a blue-spotted salamander?",
-                  "annotations": [{
-                      "type": "speech_metadata",
-                      "speaker": "Dr. Anya",
-                      "style": "whispered urgently",
-                  }],
-              },
-              {
-                  "type": "text",
-                  "text": "<gasp> No way! <laugh> We've been searching for this species all season!",
-                  "annotations": [{
-                      "type": "speech_metadata",
-                      "speaker": "Liam",
-                      "style": "warm and enthusiastic",
-                  }],
-              },
-          ],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": {
-              "speakers": [
-                  {"speaker": "Dr. Anya", "voice": "Kore"},
-                  {"speaker": "Liam", "voice": "Puck"},
-              ],
-          }
-      },
-  )
-  
-  with open("out.wav", "wb") as f:
-      f.write(base64.b64decode(interaction.output_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import * as fs from 'node:fs';
-  import {GoogleGenAI} from '@google/genai';
-  
-  async function main() {
-     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-     const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash-tts',
-        input: [{
-           type: 'user_input',
-           content: [
-              {
-                 type: 'text',
-                 text: 'Wait... <short pause> look under that fallen log! Is that a blue-spotted salamander?',
-                 annotations: [{
-                    type: 'speech_metadata',
-                    speaker: 'Dr. Anya',
-                    style: 'whispered urgently',
-                 }],
-              },
-              {
-                 type: 'text',
-                 text: "<gasp> No way! <laugh> We've been searching for this species all season!",
-                 annotations: [{
-                    type: 'speech_metadata',
-                    speaker: 'Liam',
-                    style: 'warm and enthusiastic',
-                 }],
-              },
-           ],
-        }],
-        response_format: { type: 'audio' },
-        generation_config: {
-           speech_config: {
-              speakers: [
-                 { speaker: 'Dr. Anya', voice: 'Kore' },
-                 { speaker: 'Liam', voice: 'Puck' },
-              ],
-           },
-        },
-     });
-  
-     if (interaction.output_audio?.data) {
-        const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
-        fs.writeFileSync('out.wav', audioBuffer);
-     }
-  }
-  
-  await main();
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash-tts",
-      "input": [{
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
         "type": "user_input",
         "content": [
-          {
-            "type": "text",
-            "text": "Wait... <short pause> look under that fallen log! Is that a blue-spotted salamander?",
-            "annotations": [{
-              "type": "speech_metadata",
-              "speaker": "Dr. Anya",
-              "style": "whispered urgently"
-            }]
-          },
-          {
-            "type": "text",
-            "text": "<gasp> No way! <laugh> We'\''ve been searching for this species all season!",
-            "annotations": [{
-              "type": "speech_metadata",
-              "speaker": "Liam",
-              "style": "warm and enthusiastic"
-            }]
-          }
-        ]
-      }],
-      "response_format": {
-        "type": "audio"
-      },
-      "generation_config": {
+            {
+                "type": "text",
+                "text": "Wait... <short pause> look under that fallen log! Is that a blue-spotted salamander?",
+                "annotations": [{
+                    "type": "speech_metadata",
+                    "speaker": "Dr. Anya",
+                    "style": "whispered urgently",
+                }],
+            },
+            {
+                "type": "text",
+                "text": "<gasp> No way! <laugh> We've been searching for this species all season!",
+                "annotations": [{
+                    "type": "speech_metadata",
+                    "speaker": "Liam",
+                    "style": "warm and enthusiastic",
+                }],
+            },
+        ],
+    }],
+    response_format={"type": "audio"},
+    generation_config={
         "speech_config": {
-          "speakers": [
-            { "speaker": "Dr. Anya", "voice": "Kore" },
-            { "speaker": "Liam", "voice": "Puck" }
-          ]
+            "speakers": [
+                {"speaker": "Dr. Anya", "voice": "Kore"},
+                {"speaker": "Liam", "voice": "Puck"},
+            ],
         }
+    },
+)
+
+with open("out.wav", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
+```
+
+JavaScript
+
+```javascript
+import * as fs from 'node:fs';
+import {GoogleGenAI} from '@google/genai';
+
+async function main() {
+   const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+   const interaction = await client.interactions.create({
+      model: 'gemini-3.8-flash-tts',
+      input: [{
+         type: 'user_input',
+         content: [
+            {
+               type: 'text',
+               text: 'Wait... <short pause> look under that fallen log! Is that a blue-spotted salamander?',
+               annotations: [{
+                  type: 'speech_metadata',
+                  speaker: 'Dr. Anya',
+                  style: 'whispered urgently',
+               }],
+            },
+            {
+               type: 'text',
+               text: "<gasp> No way! <laugh> We've been searching for this species all season!",
+               annotations: [{
+                  type: 'speech_metadata',
+                  speaker: 'Liam',
+                  style: 'warm and enthusiastic',
+               }],
+            },
+         ],
+      }],
+      response_format: { type: 'audio' },
+      generation_config: {
+         speech_config: {
+            speakers: [
+               { speaker: 'Dr. Anya', voice: 'Kore' },
+               { speaker: 'Liam', voice: 'Puck' },
+            ],
+         },
+      },
+   });
+
+   if (interaction.output_audio?.data) {
+      const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
+      fs.writeFileSync('out.wav', audioBuffer);
+   }
+}
+
+await main();
+```
+
+REST
+
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash-tts",
+    "input": [{
+      "type": "user_input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Wait... <short pause> look under that fallen log! Is that a blue-spotted salamander?",
+          "annotations": [{
+            "type": "speech_metadata",
+            "speaker": "Dr. Anya",
+            "style": "whispered urgently"
+          }]
+        },
+        {
+          "type": "text",
+          "text": "<gasp> No way! <laugh> We'\''ve been searching for this species all season!",
+          "annotations": [{
+            "type": "speech_metadata",
+            "speaker": "Liam",
+            "style": "warm and enthusiastic"
+          }]
+        }
+      ]
+    }],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": {
+        "speakers": [
+          { "speaker": "Dr. Anya", "voice": "Kore" },
+          { "speaker": "Liam", "voice": "Puck" }
+        ]
       }
-    }'
-  ```
+    }
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Streaming speech generation  {% id="streaming" %}
+## Streaming speech generation {#streaming}
 
 You can stream the generated audio as it is being synthesized by setting
 `stream: true`. Unlike unary requests (which return a complete WAV file with a
@@ -534,123 +525,117 @@ little-endian linear PCM (`audio/l16`, 24 kHz, mono) chunks by default** so
 audio chunks can be played or concatenated continuously without container
 headers.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  stream = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [{
-              "type": "text",
-              "text": "Have a wonderful day!",
-              "annotations": [{
-                  "type": "speech_metadata",
-                  "style": "cheerful and friendly",
-              }],
-          }],
-      }],
-      response_format={"type": "audio"},
-      generation_config={
-          "speech_config": [
-              {"voice": "Kore"},
-          ]
-      },
-      stream=True,
-  )
-  
-  for event in stream:
-      if event.event_type == "step.delta":
-          if event.delta.type == "audio":
-              audio_data = base64.b64decode(event.delta.data)
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  async function main() {
-     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-     const stream = await client.interactions.create({
-        model: 'gemini-3.8-flash-tts',
-        input: [{
-           type: 'user_input',
-           content: [{
-              type: 'text',
-              text: 'Have a wonderful day!',
-              annotations: [{
-                 type: 'speech_metadata',
-                 style: 'cheerful and friendly',
-              }],
-           }],
-        }],
-        response_format: { type: 'audio' },
-        generation_config: {
-           speech_config: [
-              { voice: 'Kore' },
-           ],
-        },
-        stream: true,
-     });
-  
-     for await (const event of stream) {
-        if (event.event_type === 'step.delta') {
-           if (event.delta.type === 'audio' && event.delta.data) {
-              const audioBuffer = Buffer.from(event.delta.data, 'base64');
-              // Process the audio buffer
-           }
-        }
-     }
-  }
-  await main();
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    --no-buffer \
-    -d '{
-      "model": "gemini-3.8-flash-tts",
-      "input": [{
+stream = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
         "type": "user_input",
         "content": [{
-          "type": "text",
-          "text": "Have a wonderful day!",
-          "annotations": [{
-            "type": "speech_metadata",
-            "style": "cheerful and friendly"
-          }]
-        }]
-      }],
-      "response_format": {
-        "type": "audio"
-      },
-      "generation_config": {
+            "type": "text",
+            "text": "Have a wonderful day!",
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": "cheerful and friendly",
+            }],
+        }],
+    }],
+    response_format={"type": "audio"},
+    generation_config={
         "speech_config": [
-          { "voice": "Kore" }
+            {"voice": "Kore"},
         ]
+    },
+    stream=True,
+)
+
+for event in stream:
+    if event.event_type == "step.delta":
+        if event.delta.type == "audio":
+            audio_data = base64.b64decode(event.delta.data)
+```
+
+JavaScript
+
+```javascript
+import {GoogleGenAI} from '@google/genai';
+
+async function main() {
+   const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+   const stream = await client.interactions.create({
+      model: 'gemini-3.8-flash-tts',
+      input: [{
+         type: 'user_input',
+         content: [{
+            type: 'text',
+            text: 'Have a wonderful day!',
+            annotations: [{
+               type: 'speech_metadata',
+               style: 'cheerful and friendly',
+            }],
+         }],
+      }],
+      response_format: { type: 'audio' },
+      generation_config: {
+         speech_config: [
+            { voice: 'Kore' },
+         ],
       },
-      "stream": true
-    }'
-  ```
+      stream: true,
+   });
 
-  {% /tab %}
+   for await (const event of stream) {
+      if (event.event_type === 'step.delta') {
+         if (event.delta.type === 'audio' && event.delta.data) {
+            const audioBuffer = Buffer.from(event.delta.data, 'base64');
+            // Process the audio buffer
+         }
+      }
+   }
+}
+await main();
+```
 
-{% /tabs %}
+REST
 
-## Audio output formats  {% id="audio-output-formats" %}
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  --no-buffer \
+  -d '{
+    "model": "gemini-3.8-flash-tts",
+    "input": [{
+      "type": "user_input",
+      "content": [{
+        "type": "text",
+        "text": "Have a wonderful day!",
+        "annotations": [{
+          "type": "speech_metadata",
+          "style": "cheerful and friendly"
+        }]
+      }]
+    }],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        { "voice": "Kore" }
+      ]
+    },
+    "stream": true
+  }'
+```
+
+## Audio output formats {#audio-output-formats}
 
 Gemini 3.8 TTS models use different default audio formats depending on whether
 the request is unary or streaming:
@@ -679,124 +664,118 @@ You can also optionally specify `sample_rate` (for example, `24000`, `16000`, or
 The following example requests headerless raw 16-bit PCM (`audio/l16`) at
 24 kHz:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  interaction = client.interactions.create(
-      model="gemini-3.8-flash-tts",
-      input=[{
-          "type": "user_input",
-          "content": [{
-              "type": "text",
-              "text": "Have a wonderful day!",
-              "annotations": [{
-                  "type": "speech_metadata",
-                  "style": "cheerful and friendly",
-              }],
-          }],
-      }],
-      response_format={
-          "type": "audio",
-          "mime_type": "audio/l16",
-          "sample_rate": 24000,
-      },
-      generation_config={
-          "speech_config": [
-              {"voice": "Kore"},
-          ]
-      },
-  )
-  
-  with open("out.pcm", "wb") as f:
-      f.write(base64.b64decode(interaction.output_audio.data))
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  import * as fs from 'node:fs';
-  
-  async function main() {
-     const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-     const interaction = await client.interactions.create({
-        model: 'gemini-3.8-flash-tts',
-        input: [{
-           type: 'user_input',
-           content: [{
-              type: 'text',
-              text: 'Have a wonderful day!',
-              annotations: [{
-                 type: 'speech_metadata',
-                 style: 'cheerful and friendly',
-              }],
-           }],
-        }],
-        response_format: {
-           type: 'audio',
-           mime_type: 'audio/l16',
-           sample_rate: 24000,
-        },
-        generation_config: {
-           speech_config: [
-              { voice: 'Kore' },
-           ],
-        },
-     });
-  
-     if (interaction.output_audio?.data) {
-        const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
-        fs.writeFileSync('out.pcm', audioBuffer);
-     }
-  }
-  await main();
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash-tts",
-      "input": [{
+interaction = client.interactions.create(
+    model="gemini-3.8-flash-tts",
+    input=[{
         "type": "user_input",
         "content": [{
-          "type": "text",
-          "text": "Have a wonderful day!",
-          "annotations": [{
-            "type": "speech_metadata",
-            "style": "cheerful and friendly"
-          }]
-        }]
-      }],
-      "response_format": {
+            "type": "text",
+            "text": "Have a wonderful day!",
+            "annotations": [{
+                "type": "speech_metadata",
+                "style": "cheerful and friendly",
+            }],
+        }],
+    }],
+    response_format={
         "type": "audio",
         "mime_type": "audio/l16",
-        "sample_rate": 24000
-      },
-      "generation_config": {
+        "sample_rate": 24000,
+    },
+    generation_config={
         "speech_config": [
-          { "voice": "Kore" }
+            {"voice": "Kore"},
         ]
-      }
-    }'
-  ```
+    },
+)
 
-  {% /tab %}
+with open("out.pcm", "wb") as f:
+    f.write(base64.b64decode(interaction.output_audio.data))
+```
 
-{% /tabs %}
+JavaScript
 
-## Voice options  {% id="voices" %}
+```javascript
+import {GoogleGenAI} from '@google/genai';
+import * as fs from 'node:fs';
+
+async function main() {
+   const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+   const interaction = await client.interactions.create({
+      model: 'gemini-3.8-flash-tts',
+      input: [{
+         type: 'user_input',
+         content: [{
+            type: 'text',
+            text: 'Have a wonderful day!',
+            annotations: [{
+               type: 'speech_metadata',
+               style: 'cheerful and friendly',
+            }],
+         }],
+      }],
+      response_format: {
+         type: 'audio',
+         mime_type: 'audio/l16',
+         sample_rate: 24000,
+      },
+      generation_config: {
+         speech_config: [
+            { voice: 'Kore' },
+         ],
+      },
+   });
+
+   if (interaction.output_audio?.data) {
+      const audioBuffer = Buffer.from(interaction.output_audio.data, 'base64');
+      fs.writeFileSync('out.pcm', audioBuffer);
+   }
+}
+await main();
+```
+
+REST
+
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-3.8-flash-tts",
+    "input": [{
+      "type": "user_input",
+      "content": [{
+        "type": "text",
+        "text": "Have a wonderful day!",
+        "annotations": [{
+          "type": "speech_metadata",
+          "style": "cheerful and friendly"
+        }]
+      }]
+    }],
+    "response_format": {
+      "type": "audio",
+      "mime_type": "audio/l16",
+      "sample_rate": 24000
+    },
+    "generation_config": {
+      "speech_config": [
+        { "voice": "Kore" }
+      ]
+    }
+  }'
+```
+
+## Voice options {#voices}
 
 Gemini 3.8 TTS supports five ways to select or create voices:
 
@@ -822,78 +801,195 @@ Gemini 3.8 TTS supports five ways to select or create voices:
     stores a new independent `voice_...` resource and returns a `sample_audio`
     WAV preview).
 
-### Custom voice limits and TTL  {% id="custom-voice-limits" %}
+### Custom voice limits and TTL {#custom-voice-limits}
 
 | Voice type | Storage mode | Quota / limit | Retention (TTL) |
 | :--- | :--- | :--- | :--- |
-| **Stateful voices** (`voice_...`, prompted or replicated) | `store=True` | **200 voices per project** (shared across prompted and replicated voices) | **1 year from last use**{% sup %}*{% /sup %} |
+| **Stateful voices** (`voice_...`, prompted or replicated) | `store=True` | **200 voices per project** (shared across prompted and replicated voices) | **1 year from last use*** |
 | **Stateless voice keys** (`voicekey_...`, replicated) | `store=False` | Client-managed | **7 days** |
 
-{% sup %}*{% /sup %} **TTL extension:** The 1-year retention window resets each time the voice is actively used (either by synthesizing speech with the voice or using it as a base voice for remixing). Voices with no activity for 1 year are automatically deleted.
+* **TTL extension:** The 1-year retention window resets each time the voice is actively used (either by synthesizing speech with the voice or using it as a base voice for remixing). Voices with no activity for 1 year are automatically deleted.
 
-### Prebuilt voices  {% id="prebuilt-voices" %}
+### Prebuilt voices {#prebuilt-voices}
 
-{% table %}
-  * **Zephyr** -- *Bright*
-  * **Puck** -- *Upbeat*
-  * **Charon** -- *Informative*
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+**Zephyr** -- *Bright*
 
-  * **Kore** -- *Firm*
-  * **Fenrir** -- *Excitable*
-  * **Leda** -- *Youthful*
+</th>
+<th>
 
-  ---
+**Puck** -- *Upbeat*
 
-  * **Orus** -- *Firm*
-  * **Aoede** -- *Breezy*
-  * **Callirrhoe** -- *Easy-going*
+</th>
+<th>
 
-  ---
+**Charon** -- *Informative*
 
-  * **Autonoe** -- *Bright*
-  * **Enceladus** -- *Breathy*
-  * **Iapetus** -- *Clear*
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+**Kore** -- *Firm*
 
-  * **Umbriel** -- *Easy-going*
-  * **Algieba** -- *Smooth*
-  * **Despina** -- *Smooth*
+</th>
+<th>
 
-  ---
+**Fenrir** -- *Excitable*
 
-  * **Erinome** -- *Clear*
-  * **Algenib** -- *Gravelly*
-  * **Rasalgethi** -- *Informative*
+</th>
+<th>
 
-  ---
+**Leda** -- *Youthful*
 
-  * **Laomedeia** -- *Upbeat*
-  * **Achernar** -- *Soft*
-  * **Alnilam** -- *Firm*
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+**Orus** -- *Firm*
 
-  * **Schedar** -- *Even*
-  * **Gacrux** -- *Mature*
-  * **Pulcherrima** -- *Forward*
+</td>
+<td>
 
-  ---
+**Aoede** -- *Breezy*
 
-  * **Achird** -- *Friendly*
-  * **Zubenelgenubi** -- *Casual*
-  * **Vindemiatrix** -- *Gentle*
+</td>
+<td>
 
-  ---
+**Callirrhoe** -- *Easy-going*
 
-  * **Sadachbia** -- *Lively*
-  * **Sadaltager** -- *Knowledgeable*
-  * **Sulafat** -- *Warm*
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
 
-### Extended Voice Library and filtering  {% id="voice-library" %}
+**Autonoe** -- *Bright*
+
+</td>
+<td>
+
+**Enceladus** -- *Breathy*
+
+</td>
+<td>
+
+**Iapetus** -- *Clear*
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Umbriel** -- *Easy-going*
+
+</td>
+<td>
+
+**Algieba** -- *Smooth*
+
+</td>
+<td>
+
+**Despina** -- *Smooth*
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Erinome** -- *Clear*
+
+</td>
+<td>
+
+**Algenib** -- *Gravelly*
+
+</td>
+<td>
+
+**Rasalgethi** -- *Informative*
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Laomedeia** -- *Upbeat*
+
+</td>
+<td>
+
+**Achernar** -- *Soft*
+
+</td>
+<td>
+
+**Alnilam** -- *Firm*
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Schedar** -- *Even*
+
+</td>
+<td>
+
+**Gacrux** -- *Mature*
+
+</td>
+<td>
+
+**Pulcherrima** -- *Forward*
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Achird** -- *Friendly*
+
+</td>
+<td>
+
+**Zubenelgenubi** -- *Casual*
+
+</td>
+<td>
+
+**Vindemiatrix** -- *Gentle*
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Sadachbia** -- *Lively*
+
+</td>
+<td>
+
+**Sadaltager** -- *Knowledgeable*
+
+</td>
+<td>
+
+**Sulafat** -- *Warm*
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Extended Voice Library and filtering {#voice-library}
 
 Beyond the 30 featured studio voices in the preceding table, the **Extended
 Voice Library** provides hundreds of additional voices across languages, regional accents,
@@ -922,79 +1018,73 @@ returned (`OR`), while distinct filter parameters combine with `AND`:
 | `page_size` | `int` | Maximum number of voices returned per page (default `50`, maximum `1000`). |
 | `page_token` | `str` | Token from `response.next_page_token` to fetch the next page of results. |
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  # Filter the Voice Library by language, gender, pitch, domain context, and keyword
-  response = client.voices.list(
-      language_code=["en-US", "en-GB"],
-      gender=["female"],
-      pitch=["medium", "low"],
-      contexts=["Audiobook", "Conversational"],
-      type_=["prebuilt"],
-      search="warm",
-      page_size=50,
-  )
-  
-  for voice in response.voices or []:
-      print(
-          f"{voice.id} | {voice.display_name} ({voice.language_code},"
-          f" {voice.accent}, {voice.gender}, pitch={voice.pitch}):"
-          f" {voice.description}"
-      )
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  
-  // Filter the Voice Library by language, gender, pitch, domain context, and keyword
-  const response = await ai.voices.list({
-    language_code: ["en-US", "en-GB"],
-    gender: ["female"],
-    pitch: ["medium", "low"],
-    contexts: ["Audiobook", "Conversational"],
-    type: ["prebuilt"],
-    search: "warm",
-    page_size: 50,
-  });
-  
-  for (const voice of response.voices ?? []) {
-    console.log(
-      `${voice.id} | ${voice.display_name} (${voice.language_code}, ${voice.accent}, ${voice.gender}, pitch=${voice.pitch}): ${voice.description}`
-    );
-  }
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
+# Filter the Voice Library by language, gender, pitch, domain context, and keyword
+response = client.voices.list(
+    language_code=["en-US", "en-GB"],
+    gender=["female"],
+    pitch=["medium", "low"],
+    contexts=["Audiobook", "Conversational"],
+    type_=["prebuilt"],
+    search="warm",
+    page_size=50,
+)
 
-  {% tab label="REST" %}
-  ```sh
-  curl -G "https://generativelanguage.googleapis.com/v1beta/voices" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    --data-urlencode "language_code=en-US" \
-    --data-urlencode "language_code=en-GB" \
-    --data-urlencode "gender=female" \
-    --data-urlencode "pitch=medium" \
-    --data-urlencode "context=Audiobook" \
-    --data-urlencode "type=prebuilt" \
-    --data-urlencode "search=warm" \
-    --data-urlencode "page_size=50"
-  ```
+for voice in response.voices or []:
+    print(
+        f"{voice.id} | {voice.display_name} ({voice.language_code},"
+        f" {voice.accent}, {voice.gender}, pitch={voice.pitch}):"
+        f" {voice.description}"
+    )
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-## Supported languages  {% id="languages" %}
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+// Filter the Voice Library by language, gender, pitch, domain context, and keyword
+const response = await ai.voices.list({
+  language_code: ["en-US", "en-GB"],
+  gender: ["female"],
+  pitch: ["medium", "low"],
+  contexts: ["Audiobook", "Conversational"],
+  type: ["prebuilt"],
+  search: "warm",
+  page_size: 50,
+});
+
+for (const voice of response.voices ?? []) {
+  console.log(
+    `${voice.id} | ${voice.display_name} (${voice.language_code}, ${voice.accent}, ${voice.gender}, pitch=${voice.pitch}): ${voice.description}`
+  );
+}
+```
+
+REST
+
+```sh
+curl -G "https://generativelanguage.googleapis.com/v1beta/voices" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  --data-urlencode "language_code=en-US" \
+  --data-urlencode "language_code=en-GB" \
+  --data-urlencode "gender=female" \
+  --data-urlencode "pitch=medium" \
+  --data-urlencode "context=Audiobook" \
+  --data-urlencode "type=prebuilt" \
+  --data-urlencode "search=warm" \
+  --data-urlencode "page_size=50"
+```
+
+## Supported languages {#languages}
 
 The TTS models detect the input language automatically.
 [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts)
@@ -1137,7 +1227,7 @@ The TTS models detect the input language automatically.
 | Uyghur | ✔️ | — |
 | Vietnamese | ✔️ | ✔️ |
 
-## Supported models  {% id="supported-models" %}
+## Supported models {#supported-models}
 
 | Model | Single speaker | Multi-speaker | Voice design | Voice replication | Voice remixing |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -1146,7 +1236,7 @@ The TTS models detect the input language automatically.
 | [Gemini 3.1 Flash TTS Preview](/docs/models/gemini-3.1-flash-tts-preview) | ✔️ | ✔️ | — | — | — |
 | [Gemini 2.5 Pro Preview TTS](/docs/models/gemini-2.5-pro-preview-tts) | ✔️ | ✔️ | — | — | — |
 
-### When to use which model  {% id="when-to-use-which-model" %}
+### When to use which model {#when-to-use-which-model}
 
 Both Gemini 3.8 TTS models share the exact same API schema and prompting format,
 allowing you to switch between them with a single parameter change:
@@ -1164,7 +1254,7 @@ allowing you to switch between them with a single parameter change:
     features, reliable voice replication, and everyday single-speaker speech
     across major languages.
 
-### Migration guide  {% id="migration" %}
+### Migration guide {#migration}
 
 When upgrading from earlier preview models (`gemini-3.1-flash-tts-preview` or
 `gemini-2.5-pro-preview-tts`) to Gemini 3.8 TTS (`gemini-3.8-flash-tts` or
@@ -1198,14 +1288,14 @@ When upgrading from earlier preview models (`gemini-3.1-flash-tts-preview` or
     `AUDIO_L16` in `generateContent`; see
     [Audio output formats](/docs/speech-generation#audio-output-formats)).
 
-## Prompting guide  {% id="prompting-guide" %}
+## Prompting guide {#prompting-guide}
 
 Gemini 3.8 TTS models treat input text strictly as a **verbatim transcript**.
 Unlike earlier preview models where stage directions were embedded in plain
 text, Gemini 3.8 TTS separates sustained turn-level directions
 (`speech_metadata`) from point-in-time inline vocal tags.
 
-### Style field versus inline tags  {% id="style-vs-inline-tags" %}
+### Style field versus inline tags {#style-vs-inline-tags}
 
 Split your performance instructions by scope:
 
@@ -1227,7 +1317,7 @@ Split your performance instructions by scope:
 | **Turn-level** (sustained across the turn) | `speech_metadata.style` | `"angry tone"`, `"speaking rapidly"`, `"out of breath"`, `"whispers"`, `"sarcastic"` |
 | **Point-in-time** (occurs at a specific word) | Inline in `text` (`<...>`) | `"<cough> Thank you all for coming tonight! <throat-clearing> As I was saying..."` |
 
-### Pacing and pauses  {% id="pacing-and-pauses" %}
+### Pacing and pauses {#pacing-and-pauses}
 
 You can control rhythm and silence at three levels of granularity:
 
@@ -1246,14 +1336,14 @@ You can control rhythm and silence at three levels of granularity:
     the whole turn.
 
 
-### Prosody and pitch  {% id="prosody-and-pitch" %}
+### Prosody and pitch {#prosody-and-pitch}
 
 Use **`speech_metadata.style`** to control prosody, pitch, and inflection across
 a turn (for example, `"style": "high pitch, cheerful and excited inflection"` or
 `"style": "monotone and flat"`). If the emotion or prosody shifts mid-dialogue,
 split the script into separate turns with distinct `style` values for each turn.
 
-### Emphasis  {% id="emphasis" %}
+### Emphasis {#emphasis}
 
 Capitalize specific words in the transcript, combined with punctuation and
 inline vocal tags, to place natural vocal stress on key words:
@@ -1263,80 +1353,217 @@ This is a VERY important point!
 It was a VERY long day <sigh> ... nobody listens anymore.
 ```
 
-### Vocal bursts and non-speech sounds  {% id="vocal-bursts" %}
+### Vocal bursts and non-speech sounds {#vocal-bursts}
 
 Place non-speech human vocalizations inline using angle brackets (`<...>`) at
 the exact point where the sound should occur. Recommended vocal tags include:
 
-{% table %}
-  * `<argh>`
-  * `<breath>`
-  * `<heavy breath>`
-  * `<exhales>`
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+`<argh>`
 
-  * `<cackle>`
-  * `<cheer>`
-  * `<chuckle>` / `<chuckles>`
-  * `<cough>`
+</th>
+<th>
 
-  ---
+`<breath>`
 
-  * `<cry>`
-  * `<gasp>`
-  * `<giggle>`
-  * `<groan>`
+</th>
+<th>
 
-  ---
+`<heavy breath>`
 
-  * `<growl>`
-  * `<grunt>`
-  * `<grr>`
-  * `<hiss>`
+</th>
+<th>
 
-  ---
+`<exhales>`
 
-  * `<laugh>` / `<laughter>`
-  * `<moan>`
-  * `<pant>`
-  * `<pff>` / `<phew>`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+`<cackle>`
 
-  * `<scream>`
-  * `<shout>`
-  * `<shriek>`
-  * `<sigh>` / `<sighs>`
+</th>
+<th>
 
-  ---
+`<cheer>`
 
-  * `<sneeze>`
-  * `<snicker>`
-  * `<snort>`
-  * `<sob>`
+</th>
+<th>
 
-  ---
+`<chuckle>` / `<chuckles>`
 
-  * `<throat-clearing>`
-  * `<tsk>`
-  * `<whimper>`
-  * `<whispers>` / `<whispering>`
+</th>
+<th>
 
-  ---
+`<cough>`
 
-  * `<yawn>`
-  * `<short pause>`
-  * `<long pause>`
-{% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-{% callout type="note" %}
-  If your transcript is in a non-English language,
-  continue to use English inline tags for best results.
+`<cry>`
 
-{% /callout %}
+</td>
+<td>
 
-### Backchannels and overlapping speech  {% id="backchannels" %}
+`<gasp>`
+
+</td>
+<td>
+
+`<giggle>`
+
+</td>
+<td>
+
+`<groan>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`<growl>`
+
+</td>
+<td>
+
+`<grunt>`
+
+</td>
+<td>
+
+`<grr>`
+
+</td>
+<td>
+
+`<hiss>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`<laugh>` / `<laughter>`
+
+</td>
+<td>
+
+`<moan>`
+
+</td>
+<td>
+
+`<pant>`
+
+</td>
+<td>
+
+`<pff>` / `<phew>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`<scream>`
+
+</td>
+<td>
+
+`<shout>`
+
+</td>
+<td>
+
+`<shriek>`
+
+</td>
+<td>
+
+`<sigh>` / `<sighs>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`<sneeze>`
+
+</td>
+<td>
+
+`<snicker>`
+
+</td>
+<td>
+
+`<snort>`
+
+</td>
+<td>
+
+`<sob>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`<throat-clearing>`
+
+</td>
+<td>
+
+`<tsk>`
+
+</td>
+<td>
+
+`<whimper>`
+
+</td>
+<td>
+
+`<whispers>` / `<whispering>`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`<yawn>`
+
+</td>
+<td>
+
+`<short pause>`
+
+</td>
+<td>
+
+`<long pause>`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+> **Note:**
+> 
+> If your transcript is in a non-English language,
+> continue to use English inline tags for best results.
+
+### Backchannels and overlapping speech {#backchannels}
 
 In multi-speaker dialogue, wrap listener reactions in pipe characters
 (`|reaction|`) inside a speaker's turn to create natural backchannels or
@@ -1361,7 +1588,7 @@ overlapping speech without breaking into a separate turn per reaction.
         |gracious| be |would| almost |you| time |look| for |at that| dinner"`
 
 
-### Consistency across generations and what to avoid  {% id="consistency-and-what-to-avoid" %}
+### Consistency across generations and what to avoid {#consistency-and-what-to-avoid}
 
 Follow these guidelines to keep vocal identity stable across turns:
 
@@ -1383,7 +1610,7 @@ Follow these guidelines to keep vocal identity stable across turns:
     Instead, pick a regional voice from the Extended Voice Library or create one
     with [Voice design](/docs/voice-design).
 
-### Recommended workflow  {% id="recommended-workflow" %}
+### Recommended workflow {#recommended-workflow}
 
 1.  **Build the character once:** Create your character in
     [Voice design](/docs/voice-design) or select a regional voice from the
@@ -1399,7 +1626,7 @@ Follow these guidelines to keep vocal identity stable across turns:
     turns that need a specific delivery adjustment, and reuse that exact short
     string across turns when you want a consistent baseline.
 
-### Multi-turn dialogue and voice agents  {% id="multi-turn-and-voice-agents" %}
+### Multi-turn dialogue and voice agents {#multi-turn-and-voice-agents}
 
 When building real-time conversational voice agents or multi-turn applications:
 
@@ -1412,7 +1639,7 @@ When building real-time conversational voice agents or multi-turn applications:
 *   Split long agent responses into shorter turns rather than reaching for
     stronger style prompts.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 *   TTS models accept text-only inputs and generate audio-only outputs.
 *   Single-request multi-speaker generation (`speech_config.speakers`) supports
@@ -1432,7 +1659,7 @@ When building real-time conversational voice agents or multi-turn applications:
 *   Review the [Supported languages](/docs/speech-generation#languages) section
     for language coverage.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Create custom vocal personas from natural language with
     [Voice design](/docs/voice-design).

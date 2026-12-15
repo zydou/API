@@ -11,7 +11,7 @@ applications that go beyond client-side prototypes. With a
 server-side runtime, you can manage secrets, connect to external APIs, and build
 real-time multiplayer experiences.
 
-## Server-side runtime  {% id="server-side" %}
+## Server-side runtime {#server-side}
 
 Google AI Studio applications can now include a server-side component (Node.js).
 This lets you:
@@ -25,7 +25,7 @@ This lets you:
 - **Handle secrets**: Securely use API keys and credentials.
 
 
-### Use npm packages  {% id="use-npm-packages" %}
+### Use npm packages {#use-npm-packages}
 
 You don't need to manually run `npm install`. Simply ask the Agent to add
 functionality that requires a package, and it will handle the installation and
@@ -33,12 +33,12 @@ import.
 
 **Example**: > "Use `axios` to fetch data from the external API."
 
-## Manage secrets securely  {% id="secrets" %}
+## Manage secrets securely {#secrets}
 
 With server-side code and secrets management, you can now build apps that
 interact with the world.
 
-### Gemini API key  {% id="gemini-api-key" %}
+### Gemini API key {#gemini-api-key}
 
 When you create a new app that uses the Gemini API, AI Studio automatically
 configures your `GEMINI_API_KEY` as a server-side secret — no manual setup
@@ -46,7 +46,7 @@ required. You can view this key in the **Secrets** panel in Settings. Your
 app's Gemini API calls are made from server-side code using this key, so
 it is never exposed in the browser.
 
-### Third-party API keys  {% id="third-party-keys" %}
+### Third-party API keys {#third-party-keys}
 
 For other services, you can add API keys manually:
 
@@ -75,7 +75,7 @@ When needed, the agent will
 also show a card in the chat prompting you to add keys whenever a new secret is
 needed or when a key new key is detected in the project's env variables.
 
-### Firebase integration for database & authentication  {% id="firebase-integration" %}
+### Firebase integration for database & authentication {#firebase-integration}
 
 Google AI Studio now makes it easy to add a database or authentication to your
 app through a
@@ -99,14 +99,14 @@ Check** for secure client-side Gemini API calls.
 Firebase lets you start for free, and optionally scale with a paid account
 whenever you're ready for more quota or to use paid features.
 
-## Google Workspace APIs  {% id="workspace" %}
+## Google Workspace APIs {#workspace}
 
 Google AI Studio lets you build apps that connect to Google Workspace APIs, so
 your users can work with their real data: emails, spreadsheets, documents,
 calendar events, and more, all within your app. You no longer need to set up a
 Google Cloud project, configure OAuth, or manage your API manually.
 
-### How it works  {% id="workspace-how" %}
+### How it works {#workspace-how}
 
 You can add a Workspace integration in two ways:
 
@@ -125,7 +125,7 @@ When you add a Workspace app, AI Studio automatically:
 3. Adds a secure "Sign in with Google" flow so end users of your app can
    authorize access to their own data.
 
-### Supported apps  {% id="workspace-apps" %}
+### Supported apps {#workspace-apps}
 
 The following Google Workspace apps are available:
 
@@ -144,7 +144,7 @@ The following Google Workspace apps are available:
 | Google Slides | Create and modify presentations |
 | Google Tasks | Create, manage, and organize tasks |
 
-### Authentication and permissions  {% id="workspace-auth" %}
+### Authentication and permissions {#workspace-auth}
 
 As the builder, you don't need to configure OAuth clients, manage credentials,
 or set up a Google Cloud project. AI Studio handles all of this for you.
@@ -155,7 +155,7 @@ the specific permissions your app needs (for example, read-only access to their
 calendar, or the ability to edit a spreadsheet). Your app only accesses the
 data of the person using it. Each user authorizes access to their own account.
 
-### Example prompts  {% id="workspace-examples" %}
+### Example prompts {#workspace-examples}
 
 Here are a few ideas to get started with Workspace integrations:
 
@@ -169,7 +169,7 @@ Here are a few ideas to get started with Workspace integrations:
   details, and it logs a new row in my Google Sheet."*
 
 
-### Set up OAuth  {% id="oauth-setup" %}
+### Set up OAuth {#oauth-setup}
 
 One key use case for secrets management is to set up OAuth to connect to other
 websites or apps. When your prompt includes instructions about connecting to a
@@ -179,7 +179,7 @@ will include the necessary callback URLs to configure your OAuth Application.
 You can also find the callback URLs under **Integrations** in the Settings
 panel.
 
-## Build multiplayer experiences  {% id="multiplayer" %}
+## Build multiplayer experiences {#multiplayer}
 
 The full-stack runtime enables real-time collaboration features.
 
@@ -193,7 +193,7 @@ The full-stack runtime enables real-time collaboration features.
 **Example prompt**: > "Make this a multiplayer game where players can see each
 other's cursors."
 
-### Tips for testing multiplayer apps  {% id="testing-multiplayer" %}
+### Tips for testing multiplayer apps {#testing-multiplayer}
 
 You can test multiplayer mode in two ways before deploying your app.
 
@@ -207,7 +207,7 @@ You can test multiplayer mode in two ways before deploying your app.
    your app with.
 
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 - **Gemini API calls**: Your `GEMINI_API_KEY` is automatically configured as a
   server-side secret. Make Gemini API calls from your server-side code using
@@ -223,7 +223,7 @@ You can test multiplayer mode in two ways before deploying your app.
   from external API calls to prevent the app from crashing.
 
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - [Build apps in Google AI Studio](/docs/aistudio-build-mode)
 - [Publish your app in Google AI Studio](/docs/aistudio-deploying)

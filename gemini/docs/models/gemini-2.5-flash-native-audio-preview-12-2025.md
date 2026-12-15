@@ -11,244 +11,284 @@ Gemini 2.5 Flash. It processes continuous streams of audio, video, or text to
 deliver immediate, human-like spoken responses, creating a natural
 conversational experience for your users.
 
-{% button href="https://aistudio.google.com?model=gemini-2.5-flash-native-audio-preview-12-2025" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-2.5-flash-native-audio-preview-12-2025)
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Live API](/docs/live-api) guide for full coverage
 of features and capabilities.
 
-## gemini-2.5-flash-native-audio-preview-12-2025  {% id="gemini-25-flash-native-audio-preview-12-2025" %}
+## gemini-2.5-flash-native-audio-preview-12-2025 {#gemini-25-flash-native-audio-preview-12-2025}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-2.5-flash-native-audio-preview-12-2025`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-2.5-flash-native-audio-preview-12-2025`
 
-  *     **Inputs** Audio, video, text
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Audio and text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Audio, video, text
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Audio and text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 131,072
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 8,192
+</td>
+<td>
 
+**Input token limit**
+131,072
 
-  ---
+**Output token limit**
+8,192
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+supported
 
-  {% badge type="supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  ---
+*   Preview: `gemini-2.5-flash-native-audio-preview-12-2025`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+September 2025
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Knowledge cutoff
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+January 2025
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-    {% /section %}
+See [Pricing](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025#pricing) below.
 
+</td>
+</tr>
+</tbody>
+</table>
 
-  ---
+## Pricing {#pricing}
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+<table>
+<thead>
+<tr>
+<th>
 
-    {% /section %}
+Feature
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+</th>
+<th>
 
-    *   Preview: `gemini-2.5-flash-native-audio-preview-12-2025`
+Free Tier
 
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-    {% /section %}
+Input price
 
-  * September 2025
+</th>
+<th>
 
-  ---
+Free of charge
 
-  *     {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
+</th>
+<th>
 
-    {% /section %}
+$0.50 (text)    
+$3.00 (audio / video)
 
-  * January 2025
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Output price (including thinking tokens)
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+</td>
+<td>
 
-    {% /section %}
+Free of charge
 
-  * See [Pricing](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025#pricing) below.
-{% /table %}
+</td>
+<td>
 
-## Pricing  {% id="pricing" %}
+$2.00 (text)    
+$12.00 (audio)
 
-{% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Used to improve our products
 
-  * Input price
-  * Free of charge
-  * $0.50 (text)    
-    $3.00 (audio / video)
+</td>
+<td>
 
-  ---
+[Yes](/docs/terms)
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $2.00 (text)    
-    $12.00 (audio)
+</td>
+<td>
 
-  ---
+[No](/docs/terms)
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-{% /table %}
+</td>
+</tr>
+</tbody>
+</table>
 

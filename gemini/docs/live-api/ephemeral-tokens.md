@@ -17,12 +17,11 @@ the security risks in a production environment. You should use them when
 accessing the Live API directly from client-side applications to enhance API
 key security.
 
-{% callout type="note" %}
-  At this time, ephemeral tokens are only compatible with [Live API](/docs/live-api).
+> **Note:**
+> 
+> At this time, ephemeral tokens are only compatible with [Live API](/docs/live-api).
 
-{% /callout %}
-
-## How ephemeral tokens work  {% id="how-it-works" %}
+## How ephemeral tokens work {#how-it-works}
 
 Here's how ephemeral tokens work at a high level:
 
@@ -41,70 +40,64 @@ unlike a long-lived API key deployed client-side. Since the client sends data
 directly to Gemini, this also improves latency and avoids your backends needing
 to proxy the real time data.
 
-## Create an ephemeral token  {% id="create-a-token" %}
+## Create an ephemeral token {#create-a-token}
 
 Here is a simplified example of how to get an ephemeral token from Gemini.
 By default, you'll have 1 minute to start new Live API sessions using the token
 from this request (`newSessionExpireTime`), and 30 minutes to send messages over
 that connection (`expireTime`).
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import datetime
-  from google import genai
-  
-  now = datetime.datetime.now(tz=datetime.timezone.utc)
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  token = client.auth_tokens.create(
-      config = {
-      'uses': 1, # The ephemeral token can only be used to start a single session
-      'expire_time': now + datetime.timedelta(minutes=30), # Default is 30 minutes in the future
-      # 'expire_time': '2025-05-17T00:00:00Z',   # Accepts isoformat.
-      'new_session_expire_time': now + datetime.timedelta(minutes=1), # Default 1 minute in the future
-    }
-  )
-  
-  # You'll need to pass the value under token.name back to your client to use it
-  ```
+Python
 
-  {% /tab %}
+```python
+import datetime
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
-  
-  const token = await client.authTokens.create({
-      config: {
-        uses: 1, // The default
-        expireTime: expireTime, // Default is 30 mins
-        newSessionExpireTime: new Date(Date.now() + (1 * 60 * 1000)), // Default 1 minute in the future
-      },
-    });
-  ```
+now = datetime.datetime.now(tz=datetime.timezone.utc)
 
-  {% /tab %}
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
-    -H "x-goog-api-key: ${GEMINI_API_KEY}" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "uses": 1,
-      "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-      "newSessionExpireTime": "YYYY-MM-DDTHH:MM:SSZ"
-    }'
-  ```
+token = client.auth_tokens.create(
+    config = {
+    'uses': 1, # The ephemeral token can only be used to start a single session
+    'expire_time': now + datetime.timedelta(minutes=30), # Default is 30 minutes in the future
+    # 'expire_time': '2025-05-17T00:00:00Z',   # Accepts isoformat.
+    'new_session_expire_time': now + datetime.timedelta(minutes=1), # Default 1 minute in the future
+  }
+)
 
-  {% /tab %}
+# You'll need to pass the value under token.name back to your client to use it
+```
 
-{% /tabs %}
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+const token = await client.authTokens.create({
+    config: {
+      uses: 1, // The default
+      expireTime: expireTime, // Default is 30 mins
+      newSessionExpireTime: new Date(Date.now() + (1 * 60 * 1000)), // Default 1 minute in the future
+    },
+  });
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
+  -H "x-goog-api-key: ${GEMINI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uses": 1,
+    "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
+    "newSessionExpireTime": "YYYY-MM-DDTHH:MM:SSZ"
+  }'
+```
 
 For `expireTime` value constraints, defaults, and other field specs, see the
 [API reference](/api-reference/live#ephemeral-auth-tokens).
@@ -117,84 +110,78 @@ It's also possible to lock an ephemeral token to a set of configurations. This
 might be useful to further improve security of your application and keep your
 system instructions on the server side.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  token = client.auth_tokens.create(
-      config = {
-      'uses': 1,
-      'live_connect_constraints': {
-          'model': 'gemini-4-live',
-          'config': {
-              'session_resumption':{},
-              'response_modalities':['AUDIO']
-          }
-      },
-      }
-  )
-  
-  # You'll need to pass the value under token.name back to your client to use it
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-  const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
-  
-  const token = await client.authTokens.create({
-      config: {
-          uses: 1, // The default
-          expireTime: expireTime,
-          liveConnectConstraints: {
-              model: 'gemini-4-live',
-              config: {
-                  sessionResumption: {},
-                  responseModalities: ['AUDIO']
-              }
-          },
-      }
-  });
-  
-  // You'll need to pass the value under token.name back to your client to use it
-  ```
+client = genai.Client(http_options={"api_version": "v1beta"})
 
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
-    -H "x-goog-api-key: ${GEMINI_API_KEY}" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "uses": 1,
-      "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
-      "bidiGenerateContentSetup": {
-        "model": "models/gemini-4-live",
-        "sessionResumption": {},
-        "generationConfig": {
-          "responseModalities": ["AUDIO"]
+token = client.auth_tokens.create(
+    config = {
+    'uses': 1,
+    'live_connect_constraints': {
+        'model': 'gemini-4-live',
+        'config': {
+            'session_resumption':{},
+            'response_modalities':['AUDIO']
         }
+    },
+    }
+)
+
+# You'll need to pass the value under token.name back to your client to use it
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+const token = await client.authTokens.create({
+    config: {
+        uses: 1, // The default
+        expireTime: expireTime,
+        liveConnectConstraints: {
+            model: 'gemini-4-live',
+            config: {
+                sessionResumption: {},
+                responseModalities: ['AUDIO']
+            }
+        },
+    }
+});
+
+// You'll need to pass the value under token.name back to your client to use it
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
+  -H "x-goog-api-key: ${GEMINI_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "uses": 1,
+    "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
+    "bidiGenerateContentSetup": {
+      "model": "models/gemini-4-live",
+      "sessionResumption": {},
+      "generationConfig": {
+        "responseModalities": ["AUDIO"]
       }
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+    }
+  }'
+```
 
 You can also lock a subset of fields, see the
 [SDK documentation](https://googleapis.github.io/python-genai/genai.html#genai.types.CreateAuthTokenConfig.lock_additional_fields)
 for more info.
 
-## Connect to Live API with an ephemeral token  {% id="connect-live-api" %}
+## Connect to Live API with an ephemeral token {#connect-live-api}
 
 Once you have an ephemeral token, you use it as if it were an API key (but
 remember, it only works for the live API, and only with the `v1beta` version of
@@ -205,50 +192,45 @@ follow the
 [client-to-server implementation](/docs/live-api#implementation-approach)
 approach.
 
-{% tabs %}
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI, Modality } from '@google/genai';
-  
-  // Use the token generated in the "Create an ephemeral token" section here
-  const ai = new GoogleGenAI({
-    httpOptions: { apiVersion: "v1beta" },
-    apiKey: token.name
+JavaScript
+
+```javascript
+import { GoogleGenAI, Modality } from '@google/genai';
+
+// Use the token generated in the "Create an ephemeral token" section here
+const ai = new GoogleGenAI({
+  httpOptions: { apiVersion: "v1beta" },
+  apiKey: token.name
+});
+const model = 'gemini-4-live';
+const config = { responseModalities: [Modality.AUDIO] };
+
+async function main() {
+
+  const session = await ai.live.connect({
+    model: model,
+    config: config,
+    callbacks: { ... },
   });
-  const model = 'gemini-4-live';
-  const config = { responseModalities: [Modality.AUDIO] };
-  
-  async function main() {
-  
-    const session = await ai.live.connect({
-      model: model,
-      config: config,
-      callbacks: { ... },
-    });
-  
-    // Send content...
-  
-    session.close();
-  }
-  
-  await main();
-  ```
 
-  {% /tab %}
+  // Send content...
 
-{% /tabs %}
+  session.close();
+}
 
-{% callout type="note" %}
-  If not using the SDK, note that ephemeral tokens must either be passed in
-  an `access_token` query parameter, or in an HTTP `Authorization` prefixed by the
-  [auth-scheme](https://datatracker.ietf.org/doc/html/rfc7235#section-2.1)
-  `Token`.
+await main();
+```
 
-{% /callout %}
+> **Note:**
+> 
+> If not using the SDK, note that ephemeral tokens must either be passed in
+> an `access_token` query parameter, or in an HTTP `Authorization` prefixed by the
+> [auth-scheme](https://datatracker.ietf.org/doc/html/rfc7235#section-2.1)
+> `Token`.
 
 See [Get started with Live API](/docs/live-api) for more examples.
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 *   Set a short expiration duration using the `expire_time` parameter.
 *   Tokens expire, requiring re-initiation of the provisioning process.
@@ -257,11 +239,11 @@ See [Get started with Live API](/docs/live-api) for more examples.
 *   Generally, avoid using ephemeral tokens for backend-to-Gemini connections,
     as this path is typically considered secure.
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 Ephemeral tokens are only compatible with [Live API](/docs/live-api) at this time.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 *   Read the Live API [reference](/api-reference/live#ephemeral-auth-tokens)
     on ephemeral tokens for more information.

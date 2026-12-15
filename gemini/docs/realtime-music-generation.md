@@ -6,168 +6,159 @@
 
 # Real-time music generation using Lyria RealTime
 
-{% callout type="caution" %}
-  Lyria RealTime (`lyria-realtime-exp`) and the
-  [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint) are
-  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
-  December 15, 2026. Starting on that date, `lyria-realtime-exp` will no longer be
-  available in the Gemini API or Google AI Studio. Live Music API sessions will
-  fail with WebSocket close errors, and REST calls to `lyria-realtime-exp` will
-  return HTTP `4xx` errors.
+> **Warning:**
+> 
+> Lyria RealTime (`lyria-realtime-exp`) and the
+> [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint) are
+> [deprecated](/docs/deprecations#lyria-deprecated-models) and were shut down on
+> December 15, 2026. The `lyria-realtime-exp` model is no longer available in the
+> Gemini API or Google AI Studio. Live Music API sessions fail with WebSocket
+> close errors, and REST calls to `lyria-realtime-exp` return HTTP `4xx` errors.
+> 
+> The API doesn't automatically reroute requests, and there is no drop-in
+> real-time streaming replacement. The Google GenAI SDK `live.music.connect`
+> methods no longer work. Remove or disable Live Music API and
+> `live.music.connect` calls.
+> 
+> For non-real-time music generation, use [`lyria-4`](/docs/models/lyria-4),
+> [`lyria-3.5`](/docs/models/lyria-3.5), or
+> [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview). See
+> [Generate and edit music with Lyria](/docs/music-generation).
 
-  The API won't automatically reroute requests, and there is no drop-in real-time
-  streaming replacement. The Google GenAI SDK `live.music.connect` methods will no
-  longer work on the same date. Remove or disable Live Music API and
-  `live.music.connect` calls before December 15, 2026.
-
-  For non-real-time music generation, use the
-  [`lyria-3.5`](/docs/models/lyria-3.5) or
-  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
-  [Generate music with Lyria 3.5](/docs/music-generation).
-
-{% /callout %}
-
-[Lyria RealTime](https://deepmind.google/technologies/lyria/realtime/) is a
-deprecated experimental model for real-time, streaming music generation that
-shuts down on December 15, 2026. It uses a persistent, bidirectional
+[Lyria RealTime](https://deepmind.google/technologies/lyria/realtime/) was an
+experimental model for real-time streaming music generation that was shut down
+on December 15, 2026. It used a persistent, bidirectional
 [WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-connection that lets you generate and steer instrumental music.
+connection that let you generate and steer instrumental music. Use this archived
+reference documentation if you're auditing or removing existing Lyria RealTime
+integrations.
 
-## Generate and control music  {% id="generate-music" %}
+## Generate and control music {#generate-music}
 
 Lyria Realtime works similarly to the [Multimodal Live API](/docs/live-api)
 in that it uses Websockets to maintain real-time communication with the model.
 
 The following code demonstrates how to generate music:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  This example initializes the Lyria Realtime session using
-    `client.aio.live.music.connect()`, then sends an
-    initial prompt with `session.set_weighted_prompts()` along with an initial
-    configuration using `session.set_music_generation_config`, starts the music
-    generation using `session.play()` and sets up
-    `receive_audio()` to process the audio chunks it receives.
+Python
 
-  ```python
-    import asyncio
-    from google import genai
-    from google.genai import types
-  
-    client = genai.Client(http_options={'api_version': 'v1beta'})
-  
-    async def main():
-        async def receive_audio(session):
-          """Example background task to process incoming audio."""
-          while True:
-            async for message in session.receive():
-              audio_data = message.server_content.audio_chunks[0].data
-              # Process audio...
-              await asyncio.sleep(10**-12)
-  
-        async with (
-          client.aio.live.music.connect(model='models/lyria-realtime-exp') as session,
-          asyncio.TaskGroup() as tg,
-        ):
-          # Set up task to receive server messages.
-          tg.create_task(receive_audio(session))
-  
-          # Send initial prompts and config
-          await session.set_weighted_prompts(
-            prompts=[
-              types.WeightedPrompt(text='minimal techno', weight=1.0),
-            ]
-          )
-          await session.set_music_generation_config(
-            config=types.LiveMusicGenerationConfig(bpm=90, temperature=1.0)
-          )
-  
-          # Start streaming music
-          await session.play()
-    if __name__ == "__main__":
-        asyncio.run(main())
-  ```
+This example initializes the Lyria Realtime session using
+`client.aio.live.music.connect()`, then sends an
+initial prompt with `session.set_weighted_prompts()` along with an initial
+configuration using `session.set_music_generation_config`, starts the music
+generation using `session.play()` and sets up
+`receive_audio()` to process the audio chunks it receives.
 
-  Objective: For a more complete code sample, refer to the
-    [Lyria RealTime - Get Started](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LyriaRealTime.ipynb)
-    file in the cookbooks repository.
+```python
+  import asyncio
+  from google import genai
+  from google.genai import types
 
-  {% /tab %}
+  client = genai.Client(http_options={'api_version': 'v1beta'})
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  This example initializes the Lyria Realtime session using
-    `client.live.music.connect()`, then sends an
-    initial prompt with `session.setWeightedPrompts()` along with an initial
-    configuration using `session.setMusicGenerationConfig`, starts the music
-    generation using `session.play()` and sets up an
-    `onMessage` callback to process the audio chunks it receives.
+  async def main():
+      async def receive_audio(session):
+        """Example background task to process incoming audio."""
+        while True:
+          async for message in session.receive():
+            audio_data = message.server_content.audio_chunks[0].data
+            # Process audio...
+            await asyncio.sleep(10**-12)
 
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import Speaker from "speaker";
-  
-  const client = new GoogleGenAI({
-    apiKey: GEMINI_API_KEY,
-      apiVersion: "v1beta" ,
+      async with (
+        client.aio.live.music.connect(model='models/lyria-realtime-exp') as session,
+        asyncio.TaskGroup() as tg,
+      ):
+        # Set up task to receive server messages.
+        tg.create_task(receive_audio(session))
+
+        # Send initial prompts and config
+        await session.set_weighted_prompts(
+          prompts=[
+            types.WeightedPrompt(text='minimal techno', weight=1.0),
+          ]
+        )
+        await session.set_music_generation_config(
+          config=types.LiveMusicGenerationConfig(bpm=90, temperature=1.0)
+        )
+
+        # Start streaming music
+        await session.play()
+  if __name__ == "__main__":
+      asyncio.run(main())
+```
+
+JavaScript
+
+This example initializes the Lyria Realtime session using
+`client.live.music.connect()`, then sends an
+initial prompt with `session.setWeightedPrompts()` along with an initial
+configuration using `session.setMusicGenerationConfig`, starts the music
+generation using `session.play()` and sets up an
+`onMessage` callback to process the audio chunks it receives.
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+import Speaker from "speaker";
+
+const client = new GoogleGenAI({
+  apiKey: GEMINI_API_KEY,
+    apiVersion: "v1beta" ,
+});
+
+async function main() {
+  const speaker = new Speaker({
+    channels: 2,       // stereo
+    bitDepth: 16,      // 16-bit PCM
+    sampleRate: 44100, // 44.1 kHz
   });
-  
-  async function main() {
-    const speaker = new Speaker({
-      channels: 2,       // stereo
-      bitDepth: 16,      // 16-bit PCM
-      sampleRate: 44100, // 44.1 kHz
-    });
-  
-    const session = await client.live.music.connect({
-      model: "models/lyria-realtime-exp",
-      callbacks: {
-        onmessage: (message) => {
-          if (message.serverContent?.audioChunks) {
-            for (const chunk of message.serverContent.audioChunks) {
-              if (chunk.data) {
-                const audioBuffer = Buffer.from(chunk.data, "base64");
-                speaker.write(audioBuffer);
-              }
+
+  const session = await client.live.music.connect({
+    model: "models/lyria-realtime-exp",
+    callbacks: {
+      onmessage: (message) => {
+        if (message.serverContent?.audioChunks) {
+          for (const chunk of message.serverContent.audioChunks) {
+            if (chunk.data) {
+              const audioBuffer = Buffer.from(chunk.data, "base64");
+              speaker.write(audioBuffer);
             }
           }
-        },
-        onerror: (error) => console.error("music session error:", error),
-        onclose: () => console.log("Lyria RealTime stream closed."),
+        }
       },
-    });
-  
-    await session.setWeightedPrompts({
-      weightedPrompts: [
-        { text: "Minimal techno with deep bass, sparse percussion, and atmospheric synths", weight: 1.0 },
-      ],
-    });
-  
-    await session.setMusicGenerationConfig({
-      musicGenerationConfig: {
-        bpm: 90,
-        temperature: 1.0,
-      },
-    });
-  
-    await session.play();
-  }
-  
-  await main();
-  ```
+      onerror: (error) => console.error("music session error:", error),
+      onclose: () => console.log("Lyria RealTime stream closed."),
+    },
+  });
 
-  You can then use `session.play()`, `session.pause()`, `session.stop()` and
-    `session.reset_context()` to start, pause, stop or reset the session.
+  await session.setWeightedPrompts({
+    weightedPrompts: [
+      { text: "Minimal techno with deep bass, sparse percussion, and atmospheric synths", weight: 1.0 },
+    ],
+  });
 
-  {% /tab %}
+  await session.setMusicGenerationConfig({
+    musicGenerationConfig: {
+      bpm: 90,
+      temperature: 1.0,
+    },
+  });
 
-{% /tabs %}
+  await session.play();
+}
 
-## Steer music in real-time  {% id="steer-music" %}
+await main();
+```
+
+You can then use `session.play()`, `session.pause()`, `session.stop()` and
+`session.reset_context()` to start, pause, stop or reset the session.
+
+## Steer music in real-time {#steer-music}
 
 You can steer music generation in real-time by sending prompts and updating
 generation parameters in real time.
 
-### Prompt Lyria Realtime  {% id="prompting-lyria" %}
+### Prompt Lyria Realtime {#prompting-lyria}
 
 While the stream is active, you can send new `WeightedPrompt` messages at any
 time to alter the generated music. The model will smoothly transition based
@@ -177,41 +168,36 @@ The prompts need to follow the right format with a `text` (the
 actual prompt), and a `weight`. The `weight` can take any value except `0`. `1.0`
 is usually a good starting point.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-    from google.genai import types
-  
-    await session.set_weighted_prompts(
-      prompts=[
-        {"text": "Piano", "weight": 2.0},
-        types.WeightedPrompt(text="Meditation", weight=0.5),
-        types.WeightedPrompt(text="Live Performance", weight=1.0),
-      ]
-    )
-  ```
+Python
 
-  {% /tab %}
+```python
+  from google.genai import types
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javaScript
-    await session.setWeightedPrompts({
-      weightedPrompts: [
-        { text: 'Harmonica', weight: 0.3 },
-        { text: 'Afrobeat', weight: 0.7 }
-      ],
-    });
-  ```
+  await session.set_weighted_prompts(
+    prompts=[
+      {"text": "Piano", "weight": 2.0},
+      types.WeightedPrompt(text="Meditation", weight=0.5),
+      types.WeightedPrompt(text="Live Performance", weight=1.0),
+    ]
+  )
+```
 
-  Note that the model transitions can be a bit abrupt when drastically changing
-    the prompts so it's recommended to implement some kind of cross-fading by
-    sending intermediate weight values to the model.
+JavaScript
 
-  {% /tab %}
+```javaScript
+  await session.setWeightedPrompts({
+    weightedPrompts: [
+      { text: 'Harmonica', weight: 0.3 },
+      { text: 'Afrobeat', weight: 0.7 }
+    ],
+  });
+```
 
-{% /tabs %}
+Note that the model transitions can be a bit abrupt when drastically changing
+the prompts so it's recommended to implement some kind of cross-fading by
+sending intermediate weight values to the model.
 
-### Update the configuration  {% id="steer-config" %}
+### Update the configuration {#steer-config}
 
 You can steer music generation by updating the music generation parameters in
 real time. You can't just update a parameter, you need to set the whole
@@ -223,44 +209,39 @@ also need to tell it to reset its context using `reset_context()` to take the
 new config into account. It won't stop the stream, but it will be a hard
 transition. You don't need to do it for the other parameters.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-    from google.genai import types
-  
-    await session.set_music_generation_config(
-      config=types.LiveMusicGenerationConfig(
-        bpm=128,
-        scale=types.Scale.D_MAJOR_B_MINOR,
-        music_generation_mode=types.MusicGenerationMode.QUALITY
-      )
+Python
+
+```python
+  from google.genai import types
+
+  await session.set_music_generation_config(
+    config=types.LiveMusicGenerationConfig(
+      bpm=128,
+      scale=types.Scale.D_MAJOR_B_MINOR,
+      music_generation_mode=types.MusicGenerationMode.QUALITY
     )
-    await session.reset_context();
-  ```
+  )
+  await session.reset_context();
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javaScript
-    await session.setMusicGenerationConfig({
-      musicGenerationConfig: {
-        bpm: 120,
-        density: 0.75,
-        musicGenerationMode: MusicGenerationMode.QUALITY
-      },
-    });
-    await session.reset_context();
-  ```
+```javaScript
+  await session.setMusicGenerationConfig({
+    musicGenerationConfig: {
+      bpm: 120,
+      density: 0.75,
+      musicGenerationMode: MusicGenerationMode.QUALITY
+    },
+  });
+  await session.reset_context();
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Prompting Lyria RealTime  {% id="prompting-lyria-realtime" %}
+## Prompting Lyria RealTime {#prompting-lyria-realtime}
 
 Lyria RealTime uses weighted prompts to blend musical genres, instruments, and moods dynamically. To explore prompt steering strategies, keyword tag vocabularies, and full prompt examples, see the [Lyria prompt guide](/docs/lyria-prompt-guide#realtime-prompting).
 
-## Best practices  {% id="best-practices-music" %}
+## Best practices {#best-practices-music}
 
 * Client applications must implement robust audio buffering to ensure smooth
   playback. This helps account for network jitter and slight variations in
@@ -273,18 +254,18 @@ Lyria RealTime uses weighted prompts to blend musical genres, instruments, and m
     prompt affects the ongoing generation.
 
 
-## Technical details  {% id="technical-details-music" %}
+## Technical details {#technical-details-music}
 
 This section describes the specifics of how to use Lyria Realtime music
 generation.
 
-### Specifications  {% id="audio-specs" %}
+### Specifications {#audio-specs}
 
 * Output format: Raw 16-bit PCM Audio
 * Sample rate: 48kHz
 * Channels: 2 (stereo)
 
-### Controls  {% id="controls" %}
+### Controls {#controls}
 
 Music generation can be influenced in real time by sending messages containing:
 
@@ -335,7 +316,7 @@ More classical parameters like `temperature` (0.0 to 3.0, default 1.1), `top_k`
 (1 to 1000, default 40), and `seed` (0 to 2 147 483 647, randomly selected by
 default) are also customizable in the `MusicGenerationConfig`.
 
-#### Scale Enum Values  {% id="scale-enum" %}
+#### Scale Enum Values {#scale-enum}
 
 Here are all the scale values that the model can accept:
 
@@ -361,7 +342,7 @@ relative major and minor. For example, `C_MAJOR_A_MINOR` would correspond to all
 the white keys of a piano, and `F_MAJOR_D_MINOR` would be all the white keys
 except B flat.
 
-### Limitations  {% id="limitations" %}
+### Limitations {#limitations}
 
 * Instrumental only: The model generates instrumental music only.
 * Safety: Prompts are checked by safety filters. Prompts triggering the filters
@@ -370,7 +351,7 @@ except B flat.
 * Watermarking: Output audio is always watermarked for identification following
   our [Responsible AI](https://ai.google/responsibility/principles/) principles.
 
-## What's next  {% id="next-steps" %}
+## What's next {#next-steps}
 
 * See the [Lyria prompt guide](/docs/lyria-prompt-guide) for prompting strategies and keyword vocabularies,
 * Generate full songs and vocal tracks with [Lyria 3.5](/docs/music-generation),

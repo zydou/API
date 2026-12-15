@@ -6,10 +6,9 @@
 
 # Priority inference
 
-{% callout type="note" %}
-  This feature is in [preview](/docs/models#preview).
-
-{% /callout %}
+> **Note:**
+> 
+> This feature is in [preview](/docs/models#preview).
 
 The Gemini Priority API is a premium inference tier designed for
 business-critical workloads that require lower latency and the highest
@@ -18,132 +17,124 @@ standard API and Flex tier traffic.
 
 Priority inference is available across the Interactions API endpoints.
 
-## How to use Priority  {% id="how-to-use" %}
+## How to use Priority {#how-to-use}
 
 To use the Priority tier, set the `service_tier` field in your request to
 `priority`. The default tier is standard if the field is omitted.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Triage this critical customer support ticket immediately.",
-      service_tier='priority'
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-      const interaction = await ai.interactions.create({
-          model: "gemini-4-hydrogen",
-          input: "Triage this critical customer support ticket immediately.",
-          service_tier: "priority"
-      });
-      console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Triage this critical customer support ticket immediately.",
+    service_tier='priority'
+)
+print(interaction.output_text)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.ServiceTier;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.of("Perform a priority inference task."))
-          .serviceTier(ServiceTier.PRIORITY)
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from '@google/genai';
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:       interactions.Model("gemini-4-hydrogen"),
-              Input:       interactions.NewInteractionsInput("Perform a priority inference task."),
-              ServiceTier: interactions.ServiceTierPriority.ToPointer(),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
+const ai = new GoogleGenAI({});
 
-  {% /tab %}
+async function main() {
+    const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        input: "Triage this critical customer support ticket immediately.",
+        service_tier: "priority"
+    });
+    console.log(interaction.output_text);
+}
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Api-Revision: 2026-05-20" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Triage this critical customer support ticket immediately.",
-      "service_tier": "priority"
-    }'
-  ```
+await main();
+```
 
-  {% /tab %}
+Java
 
-{% /tabs %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.ServiceTier;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 
-## How Priority inference works  {% id="how-it-works" %}
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.of("Perform a priority inference task."))
+        .serviceTier(ServiceTier.PRIORITY)
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:       interactions.Model("gemini-4-hydrogen"),
+            Input:       interactions.NewInteractionsInput("Perform a priority inference task."),
+            ServiceTier: interactions.ServiceTierPriority.ToPointer(),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Triage this critical customer support ticket immediately.",
+    "service_tier": "priority"
+  }'
+```
+
+## How Priority inference works {#how-it-works}
 
 Priority inference routes requests to high-criticality compute queues, offering
 predictable, fast performance for user-facing applications. Its primary
@@ -158,7 +149,7 @@ the request.
 | **Reliability** | High (Non-sheddable) | High / Medium-high | Best-effort (Sheddable) | High (for throughput) |
 | **Interface** | Synchronous | Synchronous | Synchronous | Asynchronous |
 
-### Key benefits  {% id="benefits" %}
+### Key benefits {#benefits}
 
 * **Low latency**: Designed for second response times for interactive,
   user-facing AI tools.
@@ -174,7 +165,7 @@ the request.
   standard and Flex tiers.
 
 
-### Use cases  {% id="use-cases" %}
+### Use cases {#use-cases}
 
 Priority processing is ideal for business-critical workflows where performance
 and reliability are paramount.
@@ -189,20 +180,20 @@ and reliability are paramount.
   level objectives (SLOs) for paying customers.
 
 
-### Rate limits  {% id="rate-limits" %}
+### Rate limits {#rate-limits}
 
 Priority consumption holds its own rate limits even though consumption is
 counted towards [overall interactive traffic rate limits](https://aistudio.google.com/rate-limit). The default rate limits
 for Priority inference are **0.3x standard rate limit for Model / Tier**
 
-### Graceful downgrade logic  {% id="downgrade" %}
+### Graceful downgrade logic {#downgrade}
 
 If Priority limits are exceeded due to congestion, overflow requests are
 **automatically and gracefully** downgraded to Standard processing instead of
 failing with a 503 or 429 error. Downgraded requests are billed at the standard
 rate, not the Priority premium rate.
 
-### Client responsibility  {% id="client" %}
+### Client responsibility {#client}
 
 * **Response monitoring**: Developers should monitor the `x-gemini-service-tier`
   header in the API response to detect if requests are being frequently
@@ -212,12 +203,12 @@ rate, not the Priority premium rate.
   standard errors, such as `DEADLINE_EXCEEDED`.
 
 
-## Pricing  {% id="pricing" %}
+## Pricing {#pricing}
 
 Priority inference is priced at 75-100% more than the
 [standard API](/docs/pricing) and billed per token.
 
-## Supported models  {% id="supported-models" %}
+## Supported models {#supported-models}
 
 The following models support Priority inference:
 
@@ -235,7 +226,7 @@ The following models support Priority inference:
 | [Gemini 3 Flash Preview](/docs/models/gemini-3-flash-preview) | ✔️ |
 | [Gemini 2.5 Flash-Lite](/docs/models/gemini-2.5-flash-lite) | ✔️ |
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * [Flex inference](/docs/flex-inference) for cost reduction.
 * [Tokens](/docs/tokens): Understand tokens.

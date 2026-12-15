@@ -6,251 +6,152 @@
 
 # Uploading to a file search store
 
-{% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
+`POST` `https://generativelanguage.googleapis.com/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
 
 Uploads data to a FileSearchStore, preprocesses and chunks before storing
 it in a FileSearchStore Document.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  **fileSearchStore**: {% mark %}required{% /mark %} `string`
+**fileSearchStore**: required `string`
 
-  The file search store ID. Forms the resource name `fileSearchStores/{fileSearchStore}`.
+The file search store ID. Forms the resource name `fileSearchStores/{fileSearchStore}`.
 
-  {% /section %}
+## Request Body {#request-body .hide-from-toc}
 
-## Request Body  {% class="hide-from-toc" id="request-body" %}
+**displayName**: `string`
 
-  {% section class="api-ref-property-list" %}
-  **displayName**: `string`
+Optional. Display name of the created document.
 
-  Optional. Display name of the created document.
+**customMetadata**: `CustomMetadata array`
 
-  {% hr /%}
+Custom metadata to be associated with the data.
 
-  {% details %}
-  {% summary %}
-  **customMetadata**: `CustomMetadata array`
+**key**: required `string`
 
-  Custom metadata to be associated with the data.
+The key of the metadata to store.
 
-  {% /summary %}
+**value**: `Union type`
 
-  **key**: {% mark %}required{% /mark %} `string`
+Union field `value` can be only one of the following:
 
-  The key of the metadata to store.
+**stringValue**: `string`
 
-  {% details %}
-  {% summary %}
-  **value**: `Union type`
+The string value of the metadata to store.
 
-  {% /summary %}
+**stringListValue**: `StringList`
 
-  Union field `value` can be only one of the following:
+The StringList value of the metadata to store.
 
-  **stringValue**: `string`
+**values**: `string array`
 
-  The string value of the metadata to store.
+The string values of the metadata to store.
 
-  {% details %}
-  {% summary %}
-  **stringListValue**: `StringList`
+**numericValue**: `number`
 
-  The StringList value of the metadata to store.
+The numeric value of the metadata to store.
 
-  {% /summary %}
+**chunkingConfig**: `ChunkingConfig`
 
-  **values**: `string array`
+Optional. Config for telling the service how to chunk the data. If not provided, the service will use default parameters.
 
-  The string values of the metadata to store.
+**config**: `Union type`
 
-  {% /details %}
+The chunking configuration to use.
 
-  **numericValue**: `number`
+Union field `config` can be only one of the following:
 
-  The numeric value of the metadata to store.
+**whiteSpaceConfig**: `WhiteSpaceConfig`
 
-  {% /details %}
+White space chunking configuration.
 
-  {% /details %}
+**maxTokensPerChunk**: `integer`
 
-  {% hr /%}
+Maximum number of tokens per chunk. Tokens are defined as words for this chunking algorithm. Note: we are defining tokens as words split by whitespace as opposed to the output of a tokenizer. The context window of the latest gemini embedding model as of 2025-04-17 is currently 8192 tokens. We assume that the average word is 5 characters. Therefore, we set the upper limit to 2**9, which is 512 words, or 2560 tokens, assuming worst case a character per token. This is a conservative estimate meant to prevent context window overflow.
 
-  {% details %}
-  {% summary %}
-  **chunkingConfig**: `ChunkingConfig`
+**maxOverlapTokens**: `integer`
 
-  Optional. Config for telling the service how to chunk the data. If not provided, the service will use default parameters.
+Maximum number of overlapping tokens between two adjacent chunks.
 
-  {% /summary %}
+**mimeType**: `string`
 
-  {% details %}
-  {% summary %}
-  **config**: `Union type`
+Optional. MIME type of the data. If not provided, it will be inferred from the uploaded content.
 
-  The chunking configuration to use.
+**Example request** {.example-heading}
 
-  {% /summary %}
+REST
 
-  Union field `config` can be only one of the following:
+```sh
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/fileSearchStores/$FILE_SEARCH_STORE_ID:uploadToFileSearchStore" \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  {% details %}
-  {% summary %}
-  **whiteSpaceConfig**: `WhiteSpaceConfig`
+## Response {#response .hide-from-toc}
 
-  White space chunking configuration.
+**error**: `Status`
 
-  {% /summary %}
+The error result of the operation in case of failure or cancellation.
 
-  **maxTokensPerChunk**: `integer`
+**code**: `integer`
 
-  Maximum number of tokens per chunk. Tokens are defined as words for this chunking algorithm. Note: we are defining tokens as words split by whitespace as opposed to the output of a tokenizer. The context window of the latest gemini embedding model as of 2025-04-17 is currently 8192 tokens. We assume that the average word is 5 characters. Therefore, we set the upper limit to 2**9, which is 512 words, or 2560 tokens, assuming worst case a character per token. This is a conservative estimate meant to prevent context window overflow.
+The status code, which should be an enum value of google.rpc.Code.
 
-  **maxOverlapTokens**: `integer`
+**message**: `string`
 
-  Maximum number of overlapping tokens between two adjacent chunks.
+A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
 
-  {% /details %}
+**details**: `object array`
 
-  {% /details %}
+A list of messages that carry the error details. There is a common set of message types for APIs to use.
 
-  {% /details %}
+**response**: `UploadToFileSearchStoreResponse`
 
-  {% hr /%}
+**parent**: `string`
 
-  **mimeType**: `string`
+The name of the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) containing `Document`s. Example: `fileSearchStores/my-file-search-store-123`
 
-  Optional. MIME type of the data. If not provided, it will be inferred from the uploaded content.
+**documentName**: `string`
 
-  {% /section %}
+Immutable. Identifier. The identifier for the `Document` imported. Example: `fileSearchStores/my-file-search-store-123a456b789c`
 
-  {% /left-column %}
+**mimeType**: `string`
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+MIME type of the file.
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/fileSearchStores/$FILE_SEARCH_STORE_ID:uploadToFileSearchStore" \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+**sizeBytes**: `string`
 
-  {% /tab %}
+Size of the file in bytes.
 
-  {% /tabs %}
+**name**: `string`
 
-  {% /right-column %}
+The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`.
 
-{% /two-column-layout %}
+**metadata**: `UploadToFileSearchStoreMetadata`
 
-{% two-column-layout %}
-  {% left-column %}
-## Response  {% class="hide-from-toc" id="response" %}
+**done**: `boolean`
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **error**: `Status`
+If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available.
 
-  The error result of the operation in case of failure or cancellation.
+**Example response** {.example-heading}
 
-  {% /summary %}
-
-  **code**: `integer`
-
-  The status code, which should be an enum value of google.rpc.Code.
-
-  **message**: `string`
-
-  A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
-
-  **details**: `object array`
-
-  A list of messages that carry the error details. There is a common set of message types for APIs to use.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **response**: `UploadToFileSearchStoreResponse`
-
-  {% /summary %}
-
-  **parent**: `string`
-
-  The name of the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) containing `Document`s. Example: `fileSearchStores/my-file-search-store-123`
-
-  **documentName**: `string`
-
-  Immutable. Identifier. The identifier for the `Document` imported. Example: `fileSearchStores/my-file-search-store-123a456b789c`
-
-  **mimeType**: `string`
-
-  MIME type of the file.
-
-  **sizeBytes**: `string`
-
-  Size of the file in bytes.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **name**: `string`
-
-  The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **metadata**: `UploadToFileSearchStoreMetadata`
-
-  {% /summary %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **done**: `boolean`
-
-  If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available.
-
-  {% /section %}
-
-  {% /left-column %}
-
-  {% right-column class="sticky" %}
-  **Example response** {% class="example-heading" %}
-
-  ```json
-  {
-    "error": {
-      "code": 0,
-      "message": "string",
-      "details": [
-        {}
-      ]
-    },
-    "response": {
-      "parent": "string",
-      "documentName": "string",
-      "mimeType": "string",
-      "sizeBytes": "string"
-    },
-    "name": "string",
-    "metadata": {},
-    "done": true
-  }
-  ```
-
-  {% /right-column %}
-
-{% /two-column-layout %}
+```json
+{
+  "error": {
+    "code": 0,
+    "message": "string",
+    "details": [
+      {}
+    ]
+  },
+  "response": {
+    "parent": "string",
+    "documentName": "string",
+    "mimeType": "string",
+    "sizeBytes": "string"
+  },
+  "name": "string",
+  "metadata": {},
+  "done": true
+}
+```
 

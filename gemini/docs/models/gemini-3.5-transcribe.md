@@ -6,306 +6,398 @@
 
 # Gemini 3.5 Transcribe
 
-{% callout type="note" %}
-  [Gemini Transcribe 1](/docs/models/gemini-transcribe-1) (`gemini-transcribe-1`)
-  and [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1)
-  (`gemini-transcribe-live-1`) are now available. See the
-  [Gemini Transcribe 1](/docs/models/gemini-transcribe-1#migrating) and
-  [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1#migrating)
-  migration guides to upgrade.
-
-{% /callout %}
+> **Note:**
+> 
+> [Gemini Transcribe 1](/docs/models/gemini-transcribe-1) (`gemini-transcribe-1`)
+> and [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1)
+> (`gemini-transcribe-live-1`) are now available. See the
+> [Gemini Transcribe 1](/docs/models/gemini-transcribe-1#migrating) and
+> [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1#migrating)
+> migration guides to upgrade.
 
 Gemini 3.5 Transcribe is a speech-to-text model based on Gemini's audio understanding capabilities. It provides low-latency, accurate transcription with utterance-based language detection, speaker diarization, word-level timestamps, Smart transcription (including voice editing), and custom vocabulary speech biasing.
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-transcribe" variant="ais" %}
-  Try in Google AI Studio
+[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-transcribe)
 
-{% /button %}
-
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Gemini 3.5 Transcribe converts speech to text from audio files. It automatically detects 85+ languages, handles multi-language code-switching, identifies individual speakers, outputs word-level timestamps, and adapts to domain-specific terms through custom vocabulary biasing.
 
 Visit the [Audio transcription](/docs/transcribe) guide for full coverage of non-streaming features. For real-time, low-latency streaming transcription over WebSockets, visit the [Live transcription](/docs/live-api/live-transcribe) guide using `gemini-3.5-transcribe-live`. For detailed pricing, see the [Pricing section](/docs/models/gemini-3.5-transcribe#pricing) below.
 
-## gemini-3.5-transcribe  {% id="gemini-35-transcribe" %}
+## gemini-3.5-transcribe {#gemini-35-transcribe}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-3.5-transcribe`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-3.5-transcribe`
 
-  *     **Inputs** Audio (up to 1 hour)
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text, Word annotations
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Audio (up to 1 hour)
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Audio limits
+**Output**
+Text, Word annotations
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  * **Unary audio limit**
-    Up to 1 hour per request (up to 30 minutes when speaker diarization or word-level timestamps are enabled)
+Audio limits
 
-  ---
+</td>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+**Unary audio limit**
+Up to 1 hour per request (up to 30 minutes when speaker diarization or word-level timestamps are enabled)
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio transcription**](/docs/transcribe)
+Capabilities
 
-  {% badge type="supported" /%}
+</td>
+<td>
 
-  {% /section %}
+[**Audio transcription**](/docs/transcribe)
 
-  {% section %}
-  [**Speaker diarization**](/docs/transcribe#speaker-diarization)
+supported
 
-  {% badge type="supported" /%}
+[**Speaker diarization**](/docs/transcribe#speaker-diarization)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Word-level timestamps**](/docs/transcribe#word-timestamps)
+[**Word-level timestamps**](/docs/transcribe#word-timestamps)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**Custom vocabulary**](/docs/transcribe#custom-vocabulary)
 
-  {% section %}
-  [**Custom vocabulary**](/docs/transcribe#custom-vocabulary)
+supported
 
-  {% badge type="supported" /%}
+[**Smart transcription**](/docs/transcribe#transcription-modes)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Smart transcription**](/docs/transcribe#transcription-modes)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Image generation**](/docs/image-generation)
 
-  {% section %}
-  [**File search**](/docs/file-search)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Thinking**](/docs/thinking)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Batch API**](/docs/batch-api)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Priority inference**](/docs/priority-inference)
 
-  {% /section %}
+not-supported
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
+Versions
 
-  ---
+</td>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-    {% /section %}
+*   `gemini-3.5-transcribe` (Unary)
+*   `gemini-3.5-transcribe-live` (Live API)
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+</tr>
+<tr>
+<td>
 
-  {% badge type="not-supported" /%}
+Latest update
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+August 2026
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Pricing
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe#pricing-gemini-3.5-transcribe)   
+[Gemini 3.5 Transcribe Live](/docs/models/gemini-3.5-transcribe#pricing-gemini-3.5-transcribe-live)
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-    {% /section %}
+## Pricing {#pricing}
 
+### Gemini 3.5 Transcribe {#pricing-gemini-3.5-transcribe}
 
-  ---
+Standard
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+<table>
+<thead>
+<tr>
+<th>
 
-    {% /section %}
+Feature
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+</th>
+<th>
 
-    *   `gemini-3.5-transcribe` (Unary)
-    *   `gemini-3.5-transcribe-live` (Live API)
+Free Tier
 
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-    {% /section %}
+Input price
 
-  * August 2026
+</th>
+<th>
 
-  ---
+Free of charge
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+</th>
+<th>
 
-    {% /section %}
+$2.00 or $0.003/min* (audio)
 
-  * [Gemini 3.5 Transcribe](/docs/models/gemini-3.5-transcribe#pricing-gemini-3.5-transcribe)   
-    [Gemini 3.5 Transcribe Live](/docs/models/gemini-3.5-transcribe#pricing-gemini-3.5-transcribe-live)
-{% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-## Pricing  {% id="pricing" %}
+Output price (including thinking tokens)
 
-### Gemini 3.5 Transcribe  {% id="pricing-gemini-3.5-transcribe" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Free of charge
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Free of charge
-  * $2.00 or $0.003/min{% sup %}*{% /sup %} (audio)
+$12.00 or $0.002/min* (text)
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $12.00 or $0.002/min{% sup %}*{% /sup %} (text)
+Grounding with Google Search
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Search
-  * Not Supported
-  * 
+Not Supported
 
-  ---
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Used to improve our products
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+[Yes](/docs/terms)
 
-{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Estimated pricing is based on 25 audio tokens per second
 for input and 175 text tokens per minute for output, for an effective blended
 rate of ~$0.005 per min for Transcribe.
 
-### Gemini 3.5 Transcribe Live  {% id="pricing-gemini-3.5-transcribe-live" %}
+### Gemini 3.5 Transcribe Live {#pricing-gemini-3.5-transcribe-live}
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+Standard
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Input price
-  * Free of charge
-  * $3.50 or $0.005/min{% sup %}*{% /sup %} (audio)
+Feature
 
-  ---
+</th>
+<th>
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $21.00 or $0.004/min{% sup %}*{% /sup %} (text)
+Free Tier
 
-  ---
+</th>
+<th>
 
-  * Grounding with Google Search
-  * Not Supported
-  * 
+Paid Tier, per 1M tokens in USD
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Input price
 
-  {% /tab %}
+</th>
+<th>
 
-{% /tabs %}
+Free of charge
 
-{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+</th>
+<th>
+
+$3.50 or $0.005/min* (audio)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Free of charge
+
+</td>
+<td>
+
+$21.00 or $0.004/min* (text)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Grounding with Google Search
+
+</td>
+<td>
+
+Not Supported
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Estimated pricing is based on 25 audio tokens per second
 for input and 175 text tokens per minute for output, for an effective blended
 rate of ~$0.009 per min for Live Transcribe.
 
-## Feature support and limitations  {% id="feature-support-and-limitations" %}
+## Feature support and limitations {#feature-support-and-limitations}
 
 Gemini 3.5 Transcribe supports the following features across its two endpoints:
 
@@ -319,7 +411,7 @@ Gemini 3.5 Transcribe supports the following features across its two endpoints:
 | **Speaker Diarization** | Not Supported | Supported (up to 8 speakers) | Attribution for 3+ speakers is experimental. Incompatible with custom vocabulary. |
 | **Max Audio Duration** | 10 minutes per session. | Up to 1 hour | File processing is limited to 30 minutes when features like diarization or timestamps are enabled. |
 
-## Supported languages  {% id="supported-languages" %}
+## Supported languages {#supported-languages}
 
 The following languages and BCP-47 language codes are supported for Gemini 3.5 Transcribe:
 

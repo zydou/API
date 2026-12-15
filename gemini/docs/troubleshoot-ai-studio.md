@@ -12,7 +12,7 @@ Cloud IAM permission issues in Google AI Studio. For Gemini API SDK or HTTP
 error codes, see the [API troubleshooting guide](/docs/troubleshooting) and
 [API errors](/docs/api-errors).
 
-## Quick symptom lookup  {% id="symptom-lookup" %}
+## Quick symptom lookup {#symptom-lookup}
 
 Match the error message or symptom you see in Google AI Studio to its cause and
 fix.
@@ -28,7 +28,7 @@ fix.
 | `No Content` response in Playground | Safety settings blocked the response, or content violated Terms of Service | [Resolve No Content responses](/docs/troubleshoot-ai-studio#resolve-no-content) |
 | `PERMISSION_DENIED` or disabled buttons on Projects, Keys, Usage, or Billing | Missing Google Cloud IAM role or project permission | [Check Google Cloud IAM permissions](/docs/troubleshoot-ai-studio#iam-permissions) |
 
-## Understand 403 Access Restricted errors  {% id="understand-403-errors" %}
+## Understand 403 Access Restricted errors {#understand-403-errors}
 
 If you see a `403 Access Restricted` error when opening Google AI Studio, your
 session does not meet one of the access requirements:
@@ -42,7 +42,7 @@ session does not meet one of the access requirements:
   [Google AI Studio](https://aistudio.google.com/) in a private or incognito
   window signed in to only the single Google Account you intend to use.
 
-### Fix 403 errors on shared Build apps  {% id="build-sharing-403" %}
+### Fix 403 errors on shared Build apps {#build-sharing-403}
 
 If an end user gets a `403 Access Restricted` error when opening a shared
 [Build mode](/docs/aistudio-build-mode) app URL, check two causes:
@@ -52,7 +52,7 @@ If an end user gets a `403 Access Restricted` error when opening a shared
 * **Build errors in app code:** In Build mode, prompt the agent to fix any
   build issues with the current code, then reshare the app URL.
 
-## Verify age requirements for your Google Account  {% id="age-requirements" %}
+## Verify age requirements for your Google Account {#age-requirements}
 
 You must be 18 or older to use Google AI Studio. If AI Studio redirected you to
 this section when you tried to sign in, confirm your Google Account meets the
@@ -73,7 +73,7 @@ age requirement:
   [Access Google AI Studio with your Workspace account](/docs/workspace) for
   details.
 
-## Resolve Workspace and verification blocks  {% id="workspace-and-verification" %}
+## Resolve Workspace and verification blocks {#workspace-and-verification}
 
 * **Google Workspace disabled:** If you see `We are sorry, but you do not have
   access to Google AI Studio. Please contact your Organization Administrator
@@ -88,7 +88,7 @@ age requirement:
   [set up billing](/docs/billing#setup-billing) to use the paid tier without
   verification.
 
-## Resolve quota, plan, and billing issues  {% id="quota-and-billing" %}
+## Resolve quota, plan, and billing issues {#quota-and-billing}
 
 If requests fail with `429` quota errors, a model is unavailable, or you hit a
 daily limit in AI Studio:
@@ -111,14 +111,13 @@ daily limit in AI Studio:
   [AI Studio Status page](https://aistudio.google.com/status) for active
   outages, and review [Rate limits](/docs/rate-limits) for per-model ceilings.
 
-## Resolve No Content responses on Google AI Studio  {% id="resolve-no-content" %}
+## Resolve No Content responses on Google AI Studio {#resolve-no-content}
 
-{% callout type="warning" %}
-  A **No Content** message appears in Google AI Studio if the response is blocked
-  for any reason. Hold the pointer over **No Content** and click **Safety** to
-  see details.
-
-{% /callout %}
+> **Warning:**
+> 
+> A **No Content** message appears in Google AI Studio if the response is blocked
+> for any reason. Hold the pointer over **No Content** and click **Safety** to
+> see details.
 
 If the response was blocked by [safety settings](/docs/safety-settings) and you
 have reviewed the [safety risks](/docs/safety-guidance) for your use case,
@@ -128,14 +127,14 @@ adjust your
 If the response was blocked for a reason other than safety settings, the prompt
 or response may violate the [Terms of Service](/docs/terms) or be unsupported.
 
-## Check token usage and limits  {% id="check-token-usage" %}
+## Check token usage and limits {#check-token-usage}
 
 When you have a prompt open in Playground, check the token count shown in the
 prompt bar or **Text Preview** button to compare your current prompt length
 against the model's maximum context window. See [Token counting](/docs/tokens)
 for details.
 
-## Google Cloud IAM permissions for AI Studio  {% id="iam-permissions" %}
+## Google Cloud IAM permissions for AI Studio {#iam-permissions}
 
 Members of a Google Cloud project need specific Identity and Access Management
 (IAM) permissions to perform actions in Google AI Studio. For background on IAM
@@ -151,182 +150,347 @@ For granular access control, grant the exact permissions listed below. For
 instructions on granting roles, see
 [Granting, changing, and revoking access to resources](https://cloud.google.com/iam/docs/granting-changing-revoking-access).
 
-{% table %}
-  * AI Studio feature
-  * Required IAM permissions
-  * Additional requirements
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+AI Studio feature
 
-  * **Create project**
-  *     `resourcemanager.projects.create` (on the organization for Google Workspace and Cloud Identity accounts, included in `roles/resourcemanager.projectCreator`)
+</th>
+<th>
 
-    `serviceusage.services.enable` (on the new project, to enable the Generative Language API)
+Required IAM permissions
 
-  * Google Workspace and Cloud Identity accounts also require Google Cloud turned on in the Admin console and compatible organization policies. See [Troubleshooting project creation permissions](/docs/api-key#project-permission) and [Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting).
+</th>
+<th>
 
-  ---
+Additional requirements
 
-  * **Search project** (import projects)
-  * `resourcemanager.projects.get`
-  * 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+**Create project**
 
-  * **Rename project**
-  * `resourcemanager.projects.update`
-  * 
+</th>
+<th>
 
-  ---
+`resourcemanager.projects.create` (on the organization for Google Workspace and Cloud Identity accounts, included in `roles/resourcemanager.projectCreator`)
 
-  * **Verify project**
-  *     `resourcemanager.projects.get`
+`serviceusage.services.enable` (on the new project, to enable the Generative Language API)
 
-    `resourcemanager.projects.update`
+</th>
+<th>
 
-  * Applies to free tier projects. See [Project and account verification](/docs/verification#verify-project).
+Google Workspace and Cloud Identity accounts also require Google Cloud turned on in the Admin console and compatible organization policies. See [Troubleshooting project creation permissions](/docs/api-key#project-permission) and [Admin and Workspace troubleshooting](/docs/workspace#admin-troubleshooting).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * **Display quota tier**
-  * N/A
-  * 
+**Search project** (import projects)
 
-  ---
+</td>
+<td>
 
-  * **Create API key**
-  *     Have **Search project** permissions, and:
+`resourcemanager.projects.get`
 
-    `apikeys.keys.create`
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    `serviceusage.services.enable`
+**Rename project**
 
-    `iam.serviceAccountApiKeyBindings.create`
+</td>
+<td>
 
-    `iam.serviceAccounts.create`
+`resourcemanager.projects.update`
 
-  * 
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-  ---
+**Verify project**
 
-  * **List API keys**
-  *     Have **Search project** permissions, and:
+</td>
+<td>
 
-    `apikeys.keys.list`
+`resourcemanager.projects.get`
 
-    `serviceusage.services.get`
+`resourcemanager.projects.update`
 
-  * The Google Cloud project must have the [Generative Language API](https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com) enabled.
+</td>
+<td>
 
-  ---
+Applies to free tier projects. See [Project and account verification](/docs/verification#verify-project).
 
-  * **Rename API keys**
-  * `apikeys.keys.update`
-  * 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+**Display quota tier**
 
-  * **Delete API keys**
-  * `apikeys.keys.delete`
-  * 
+</td>
+<td>
 
-  ---
+N/A
 
-  * **Usage dashboard**
-  *     Have **Search project** permissions, and:
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    `monitoring.timeSeries.list`
+**Create API key**
 
-  * 
+</td>
+<td>
 
-  ---
+Have **Search project** permissions, and:
 
-  * **Rate limit dashboard**
-  *     Have **Usage dashboard** permissions, and:
+`apikeys.keys.create`
 
-    `cloudquotas.quotas.get`
+`serviceusage.services.enable`
 
-  * 
+`iam.serviceAccountApiKeyBindings.create`
 
-  ---
+`iam.serviceAccounts.create`
 
-  * **Spend (Billing cap)**
-  *     `billing.resourceCosts.get` (to view spend)
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    `billing.resourcebudgets.read` (to view cap)
+**List API keys**
 
-    `billing.resourcebudgets.write` (to set cap)
+</td>
+<td>
 
-  * 
+Have **Search project** permissions, and:
 
-  ---
+`apikeys.keys.list`
 
-  * **Billing dashboard**
-  * `billing.accounts.get`
-  * 
+`serviceusage.services.get`
 
-  ---
+</td>
+<td>
 
-  * **View logs and datasets**
-  *     `logging.buckets.list`
+The Google Cloud project must have the [Generative Language API](https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com) enabled.
 
-    `logging.buckets.get`
+</td>
+</tr>
+<tr>
+<td>
 
-    `logging.logEntries.list`
+**Rename API keys**
 
-    `logging.logs.list`
+</td>
+<td>
 
-    `logging.views.get`
+`apikeys.keys.update`
 
-    `logging.views.list`
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    (included in **Logs Viewer**, `roles/logging.viewer`)
+**Delete API keys**
 
-  * Also grants permission to create and delete datasets in AI Studio. There is no strictly read-only permission set for datasets. See [Logs and datasets](/docs/logs-datasets).
+</td>
+<td>
 
-  ---
+`apikeys.keys.delete`
 
-  * **Export datasets**
-  *     Have **View logs and datasets** permissions, and:
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    `logging.logEntries.download`
+**Usage dashboard**
 
-    (included in **Logs View Accessor**, `roles/logging.viewAccessor`)
+</td>
+<td>
 
-  * Required to export stored datasets from AI Studio.
+Have **Search project** permissions, and:
 
-  ---
+`monitoring.timeSeries.list`
 
-  * **Enable or disable logging**
-  *     `logging.logEntries.create`
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    (included in **Logs Writer**, `roles/logging.logWriter`)
+**Rate limit dashboard**
 
-  * Required to toggle Gemini API request logging on or off in AI Studio. See [Data logging and sharing](/docs/logs-policy#shared-data).
+</td>
+<td>
 
-  ---
+Have **Usage dashboard** permissions, and:
 
-  * **Custom domains**
-  *     `roles/owner` or `roles/editor`, or all of:
+`cloudquotas.quotas.get`
 
-    `roles/domains.admin`
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-    `roles/dns.admin`
+**Spend (Billing cap)**
 
-    `roles/run.admin`
+</td>
+<td>
 
-    `serviceusage.services.get` and `serviceusage.services.enable` (if the Cloud Domains, Cloud DNS, and Cloud Run APIs are not already enabled)
+`billing.resourceCosts.get` (to view spend)
 
-  * Requires an active Cloud Billing account. See [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).
+`billing.resourcebudgets.read` (to view cap)
 
-  ---
+`billing.resourcebudgets.write` (to set cap)
 
-  * **Custom domain quota increases**
-  * `serviceusage.quotas.update` or `cloudquotas.quotas.update`
-  * Requires an active Cloud Billing account. See [Request additional domains](/docs/aistudio-custom-domains#request-additional-domains).
-{% /table %}
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
 
-### Other access checks  {% id="other-access-checks" %}
+**Billing dashboard**
+
+</td>
+<td>
+
+`billing.accounts.get`
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+**View logs and datasets**
+
+</td>
+<td>
+
+`logging.buckets.list`
+
+`logging.buckets.get`
+
+`logging.logEntries.list`
+
+`logging.logs.list`
+
+`logging.views.get`
+
+`logging.views.list`
+
+(included in **Logs Viewer**, `roles/logging.viewer`)
+
+</td>
+<td>
+
+Also grants permission to create and delete datasets in AI Studio. There is no strictly read-only permission set for datasets. See [Logs and datasets](/docs/logs-datasets).
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Export datasets**
+
+</td>
+<td>
+
+Have **View logs and datasets** permissions, and:
+
+`logging.logEntries.download`
+
+(included in **Logs View Accessor**, `roles/logging.viewAccessor`)
+
+</td>
+<td>
+
+Required to export stored datasets from AI Studio.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Enable or disable logging**
+
+</td>
+<td>
+
+`logging.logEntries.create`
+
+(included in **Logs Writer**, `roles/logging.logWriter`)
+
+</td>
+<td>
+
+Required to toggle Gemini API request logging on or off in AI Studio. See [Data logging and sharing](/docs/logs-policy#shared-data).
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Custom domains**
+
+</td>
+<td>
+
+`roles/owner` or `roles/editor`, or all of:
+
+`roles/domains.admin`
+
+`roles/dns.admin`
+
+`roles/run.admin`
+
+`serviceusage.services.get` and `serviceusage.services.enable` (if the Cloud Domains, Cloud DNS, and Cloud Run APIs are not already enabled)
+
+</td>
+<td>
+
+Requires an active Cloud Billing account. See [Custom domains in Google AI Studio](/docs/aistudio-custom-domains).
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Custom domain quota increases**
+
+</td>
+<td>
+
+`serviceusage.quotas.update` or `cloudquotas.quotas.update`
+
+</td>
+<td>
+
+Requires an active Cloud Billing account. See [Request additional domains](/docs/aistudio-custom-domains#request-additional-domains).
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Other access checks {#other-access-checks}
 
 In addition to Google Cloud IAM permissions, AI Studio performs security and
 compliance checks. You may encounter a `PERMISSION_DENIED` or access

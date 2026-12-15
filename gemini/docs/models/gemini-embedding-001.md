@@ -11,126 +11,234 @@ efficient numerical mapping of text and images. The Gemini Embedding model is
 best for semantic search, document retrieval, and recommendation systems that
 require fast, scalable similarity calculations across large datasets.
 
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Embeddings](/docs/embeddings) page for full coverage
 of features and capabilities.
 
-## gemini-embedding-001  {% id="gemini-embedding-001" %}
+## gemini-embedding-001 {#gemini-embedding-001}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Gemini API**
-    `gemini-embedding-001`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Gemini API**
+`gemini-embedding-001`
 
-  *     **Input** Text
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Text embeddings
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Input**
+Text
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Text embeddings
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 2,048
+Token limits[[*]](/docs/tokens)
 
-    **Output dimension size** Flexible, supports: 128 - 3072, Recommended: 768, 1536, 3072
+</td>
+<td>
 
+**Input token limit**
+2,048
 
-  ---
+**Output dimension size**
+Flexible, supports: 128 - 3072, Recommended: 768, 1536, 3072
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Versions
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+</td>
+<td>
 
-    *   Stable: `gemini-embedding-001`
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
+*   Stable: `gemini-embedding-001`
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Latest update
 
-    {% /section %}
+</td>
+<td>
 
-  * June 2025
+June 2025
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Pricing
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-embedding-001#pricing) below.
-{% /table %}
+See [Pricing](/docs/models/gemini-embedding-001#pricing) below.
 
-## Pricing  {% id="pricing" %}
+</td>
+</tr>
+</tbody>
+</table>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+## Pricing {#pricing}
 
-  ---
+Standard
 
-  * Input price
-  * Free of charge
-  * $0.15
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+<th>
 
-  {% /tab %}
+Free Tier
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  * Input price
-  * Not available
-  * $0.075
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input price
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</th>
+<th>
 
-  {% /tab %}
+Free of charge
 
-{% /tabs %}
+</th>
+<th>
+
+$0.15
+
+</th>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Batch
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.075
+
+</th>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
 

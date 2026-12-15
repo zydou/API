@@ -23,294 +23,284 @@ You can provide videos as input to Gemini in the following ways:
 | [Inline Data](/docs/video-understanding#inline-video) | < 100MB | Small files (<100MB), short duration (<1min), one-off inputs. |
 | [YouTube URLs](/docs/video-understanding#youtube) | N/A | Public YouTube videos. |
 
-{% callout type="note" %}
-  The [File API](/docs/video-understanding#upload-video) is recommended for most use cases,
-  especially for files larger than 100MB or when you want to reuse the file
-  across multiple requests.
-
-{% /callout %}
+> **Note:**
+> 
+> The [File API](/docs/video-understanding#upload-video) is recommended for most use cases,
+> especially for files larger than 100MB or when you want to reuse the file
+> across multiple requests.
 
 To learn about other file input methods, such as using external URLs or files
 stored in Google Cloud, see the
 [File input methods](/docs/file-input-methods) guide.
 
-### Upload a video file  {% id="upload-video" %}
+### Upload a video file {#upload-video}
 
 The following code downloads a sample video, uploads it using the [Files API](/docs/files),
 waits for it to be processed, and then uses the uploaded file reference to
 summarize the video.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  import time
-  
-  client = genai.Client()
-  
-  myfile = client.files.upload(file="path/to/sample.mp4")
-  
-  while not myfile.state or myfile.state.name != "ACTIVE":
-      print("Processing video...")
-      time.sleep(5)
-      myfile = client.files.get(name=myfile.name)
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {"type": "video", "uri": myfile.uri, "mime_type": myfile.mime_type},
-          {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
-      ]
-  )
-  
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
+import time
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  async function main() {
-    const myfile = await ai.files.upload({
-      file: "path/to/sample.mp4",
-      config: { mimeType: "video/mp4" },
-    });
-  
-    let getFile = await ai.files.get({ name: myfile.name || '' });
-    while (getFile.state === 'PROCESSING') {
-        getFile = await ai.files.get({ name: myfile.name || '' });
-        console.log(`current file status: ${getFile.state}`);
-        console.log('File is still processing, retrying in 5 seconds');
-  
-        await new Promise((resolve) => {
-            setTimeout(resolve, 5000);
-        });
-    }
-    if (getFile.state === 'FAILED') {
-        throw new Error('File processing failed.');
-    }
-  
-    const interaction = await ai.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: [
-        { type: "video", uri: myfile.uri, mime_type: myfile.mimeType },
-        { type: "text", text: "Summarize this video. Then create a quiz with an answer key based on the information in this video." }
-      ],
-    });
-    console.log(interaction.output_text);
-  }
-  
-  await main();
-  ```
+client = genai.Client()
 
-  {% /tab %}
+myfile = client.files.upload(file="path/to/sample.mp4")
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.interactions.VideoContent;
-  import com.google.genai.gaos.models.interactions.VideoContentMimeType;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import com.google.genai.types.File;
-  import com.google.genai.types.FileState;
-  import com.google.genai.types.UploadFileConfig;
-  import java.util.Arrays;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  File myfile =
-      client.files.upload(
-          "path/to/sample.mp4", UploadFileConfig.builder().mimeType("video/mp4").build());
-  
-  while (!myfile.state().isPresent()
-      || myfile.state().get().knownEnum() != FileState.Known.ACTIVE) {
-    System.out.println("Processing video...");
-    Thread.sleep(5000);
-    myfile = client.files.get(myfile.name().get(), null);
-  }
-  
-  Content videoContent =
-      VideoContent.builder()
-          .uri(myfile.uri().get())
-          .mimeType(VideoContentMimeType.of(myfile.mimeType().get()))
-          .build();
-  Content textContent =
-      TextContent.builder()
-          .text(
-              "Summarize this video. Then create a quiz with an answer key based on the information in this video.")
-          .build();
-  
-  List<Content> contents = Arrays.asList(videoContent, textContent);
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.ofContent(contents))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
+while not myfile.state or myfile.state.name != "ACTIVE":
+    print("Processing video...")
+    time.sleep(5)
+    myfile = client.files.get(name=myfile.name)
 
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "time"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      myfile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp4", &genai.UploadFileConfig{
-          MIMEType: "video/mp4",
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for myfile.State != genai.FileStateActive {
-          fmt.Println("Processing video...")
-          time.Sleep(5 * time.Second)
-          myfile, err = client.Files.Get(ctx, myfile.Name, nil)
-          if err != nil {
-              log.Fatal(err)
-          }
-      }
-  
-      contents := []interactions.Content{
-          interactions.NewContent(interactions.VideoContent{
-              URI:      genai.Ptr(myfile.URI),
-              MimeType: interactions.VideoContentMimeType(myfile.MIMEType).ToPointer(),
-          }),
-          interactions.NewContent(interactions.TextContent{
-              Text: "Summarize this video. Then create a quiz with an answer key based on the information in this video.",
-          }),
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput(contents),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  VIDEO_PATH="path/to/sample.mp4"
-  MIME_TYPE=$(file -b --mime-type "${VIDEO_PATH}")
-  NUM_BYTES=$(wc -c < "${VIDEO_PATH}")
-  DISPLAY_NAME=VIDEO
-  
-  tmp_header_file=upload-header.tmp
-  
-  echo "Starting file upload..."
-  curl "https://generativelanguage.googleapis.com/upload/v1beta/files" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -D ${tmp_header_file} \
-  -H "X-Goog-Upload-Protocol: resumable" \
-  -H "X-Goog-Upload-Command: start" \
-  -H "X-Goog-Upload-Header-Content-Length: ${NUM_BYTES}" \
-  -H "X-Goog-Upload-Header-Content-Type: ${MIME_TYPE}" \
-  -H "Content-Type: application/json" \
-  -d "{'file': {'display_name': '${DISPLAY_NAME}'}}" 2> /dev/null
-  
-  upload_url=$(grep -i "x-goog-upload-url: " "${tmp_header_file}" | cut -d" " -f2 | tr -d "\r")
-  rm "${tmp_header_file}"
-  
-  echo "Uploading video data..."
-  curl "${upload_url}" \
-  -H "Content-Length: ${NUM_BYTES}" \
-  -H "X-Goog-Upload-Offset: 0" \
-  -H "X-Goog-Upload-Command: upload, finalize" \
-  --data-binary "@${VIDEO_PATH}" 2> /dev/null > file_info.json
-  
-  file_uri=$(jq -r ".file.uri" file_info.json)
-  file_name=$(jq -r ".file.name" file_info.json)
-  echo file_uri=$file_uri
-  
-  echo "File uploaded successfully. File URI: ${file_uri}"
-  
-  echo "Waiting for file to be processed..."
-  while true; do
-  curl -s "https://generativelanguage.googleapis.com/v1beta/${file_name}" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" > file_status.json
-  state=$(jq -r ".state" file_status.json)
-  echo "Current state: $state"
-  if [ "$state" == "ACTIVE" ]; then
-    break
-  elif [ "$state" == "FAILED" ]; then
-    echo "File processing failed."
-    exit 1
-  fi
-  sleep 5
-  done
-  
-  echo "Generating content from video..."
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
-        {"type": "video", "uri": "'${file_uri}'", "mime_type": "'${MIME_TYPE}'"},
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
+        {"type": "video", "uri": myfile.uri, "mime_type": myfile.mime_type},
         {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
-      ]
-    }' 2> /dev/null > response.json
-  
-  jq ".steps[].content[0].text" response.json
-  ```
+    ]
+)
 
-  {% /tab %}
+print(interaction.output_text)
+```
 
-  {% tab label="CLI" %}
-  ```bash
-  FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
-  gemini-api analyze "Summarize this video. Then create a quiz with an answer key based on the information in this video." \
-    -i "$FILE"
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-{% /tabs %}
+const ai = new GoogleGenAI({});
+
+async function main() {
+  const myfile = await ai.files.upload({
+    file: "path/to/sample.mp4",
+    config: { mimeType: "video/mp4" },
+  });
+
+  let getFile = await ai.files.get({ name: myfile.name || '' });
+  while (getFile.state === 'PROCESSING') {
+      getFile = await ai.files.get({ name: myfile.name || '' });
+      console.log(`current file status: ${getFile.state}`);
+      console.log('File is still processing, retrying in 5 seconds');
+
+      await new Promise((resolve) => {
+          setTimeout(resolve, 5000);
+      });
+  }
+  if (getFile.state === 'FAILED') {
+      throw new Error('File processing failed.');
+  }
+
+  const interaction = await ai.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: [
+      { type: "video", uri: myfile.uri, mime_type: myfile.mimeType },
+      { type: "text", text: "Summarize this video. Then create a quiz with an answer key based on the information in this video." }
+    ],
+  });
+  console.log(interaction.output_text);
+}
+
+await main();
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.interactions.VideoContent;
+import com.google.genai.gaos.models.interactions.VideoContentMimeType;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import com.google.genai.types.File;
+import com.google.genai.types.FileState;
+import com.google.genai.types.UploadFileConfig;
+import java.util.Arrays;
+import java.util.List;
+
+Client client = new Client();
+
+File myfile =
+    client.files.upload(
+        "path/to/sample.mp4", UploadFileConfig.builder().mimeType("video/mp4").build());
+
+while (!myfile.state().isPresent()
+    || myfile.state().get().knownEnum() != FileState.Known.ACTIVE) {
+  System.out.println("Processing video...");
+  Thread.sleep(5000);
+  myfile = client.files.get(myfile.name().get(), null);
+}
+
+Content videoContent =
+    VideoContent.builder()
+        .uri(myfile.uri().get())
+        .mimeType(VideoContentMimeType.of(myfile.mimeType().get()))
+        .build();
+Content textContent =
+    TextContent.builder()
+        .text(
+            "Summarize this video. Then create a quiz with an answer key based on the information in this video.")
+        .build();
+
+List<Content> contents = Arrays.asList(videoContent, textContent);
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.ofContent(contents))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "time"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    myfile, err := client.Files.UploadFromPath(ctx, "path/to/sample.mp4", &genai.UploadFileConfig{
+        MIMEType: "video/mp4",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for myfile.State != genai.FileStateActive {
+        fmt.Println("Processing video...")
+        time.Sleep(5 * time.Second)
+        myfile, err = client.Files.Get(ctx, myfile.Name, nil)
+        if err != nil {
+            log.Fatal(err)
+        }
+    }
+
+    contents := []interactions.Content{
+        interactions.NewContent(interactions.VideoContent{
+            URI:      genai.Ptr(myfile.URI),
+            MimeType: interactions.VideoContentMimeType(myfile.MIMEType).ToPointer(),
+        }),
+        interactions.NewContent(interactions.TextContent{
+            Text: "Summarize this video. Then create a quiz with an answer key based on the information in this video.",
+        }),
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput(contents),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```shell
+VIDEO_PATH="path/to/sample.mp4"
+MIME_TYPE=$(file -b --mime-type "${VIDEO_PATH}")
+NUM_BYTES=$(wc -c < "${VIDEO_PATH}")
+DISPLAY_NAME=VIDEO
+
+tmp_header_file=upload-header.tmp
+
+echo "Starting file upload..."
+curl "https://generativelanguage.googleapis.com/upload/v1beta/files" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-D ${tmp_header_file} \
+-H "X-Goog-Upload-Protocol: resumable" \
+-H "X-Goog-Upload-Command: start" \
+-H "X-Goog-Upload-Header-Content-Length: ${NUM_BYTES}" \
+-H "X-Goog-Upload-Header-Content-Type: ${MIME_TYPE}" \
+-H "Content-Type: application/json" \
+-d "{'file': {'display_name': '${DISPLAY_NAME}'}}" 2> /dev/null
+
+upload_url=$(grep -i "x-goog-upload-url: " "${tmp_header_file}" | cut -d" " -f2 | tr -d "\r")
+rm "${tmp_header_file}"
+
+echo "Uploading video data..."
+curl "${upload_url}" \
+-H "Content-Length: ${NUM_BYTES}" \
+-H "X-Goog-Upload-Offset: 0" \
+-H "X-Goog-Upload-Command: upload, finalize" \
+--data-binary "@${VIDEO_PATH}" 2> /dev/null > file_info.json
+
+file_uri=$(jq -r ".file.uri" file_info.json)
+file_name=$(jq -r ".file.name" file_info.json)
+echo file_uri=$file_uri
+
+echo "File uploaded successfully. File URI: ${file_uri}"
+
+echo "Waiting for file to be processed..."
+while true; do
+curl -s "https://generativelanguage.googleapis.com/v1beta/${file_name}" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" > file_status.json
+state=$(jq -r ".state" file_status.json)
+echo "Current state: $state"
+if [ "$state" == "ACTIVE" ]; then
+  break
+elif [ "$state" == "FAILED" ]; then
+  echo "File processing failed."
+  exit 1
+fi
+sleep 5
+done
+
+echo "Generating content from video..."
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "video", "uri": "'${file_uri}'", "mime_type": "'${MIME_TYPE}'"},
+      {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
+    ]
+  }' 2> /dev/null > response.json
+
+jq ".steps[].content[0].text" response.json
+```
+
+CLI
+
+```bash
+FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
+gemini-api analyze "Summarize this video. Then create a quiz with an answer key based on the information in this video." \
+  -i "$FILE"
+```
 
 To optimize token efficiency and performance, consider using
 [Agentic video processing](/docs/video-understanding#agentic-video-understanding).
@@ -323,7 +313,7 @@ The File API accepts video file formats directly.
 To learn more about working with media files, see
 [Files API](/docs/files).
 
-### Pass video data inline  {% id="inline-video" %}
+### Pass video data inline {#inline-video}
 
 Instead of uploading a video file using the File API, you can pass smaller
 videos directly in the request. This is suitable for
@@ -331,377 +321,355 @@ shorter videos under 20MB total request size.
 
 Here's an example of providing inline video data:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  import base64
-  
-  video_file_name = "/path/to/your/video.mp4"
-  video_bytes = open(video_file_name, 'rb').read()
-  
-  client = genai.Client()
-  interaction = client.interactions.create(
-      model='gemini-4-hydrogen',
-      input=[
-          {"type": "text", "text": "Please summarize the video in 3 sentences."},
-          {
-              "type": "video",
-              "data": base64.b64encode(video_bytes).decode('utf-8'),
-              "mime_type": "video/mp4"
-          }
-      ]
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
+import base64
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import * as fs from "node:fs";
-  
-  const ai = new GoogleGenAI({});
-  const base64VideoFile = fs.readFileSync("path/to/small-sample.mp4", {
-    encoding: "base64",
-  });
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      { type: "text", text: "Please summarize the video in 3 sentences." },
-      {
-        type: "video",
-        data: base64VideoFile,
-        mime_type: "video/mp4",
-      }
-    ],
-  });
-  console.log(interaction.output_text);
-  ```
+video_file_name = "/path/to/your/video.mp4"
+video_bytes = open(video_file_name, 'rb').read()
 
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.interactions.VideoContent;
-  import com.google.genai.gaos.models.interactions.VideoContentMimeType;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.nio.file.Files;
-  import java.nio.file.Paths;
-  import java.util.Arrays;
-  import java.util.Base64;
-  import java.util.List;
-  
-  String videoFileName = "/path/to/your/video.mp4";
-  byte[] videoBytes = Files.readAllBytes(Paths.get(videoFileName));
-  String base64Video = Base64.getEncoder().encodeToString(videoBytes);
-  
-  Client client = new Client();
-  
-  Content textContent =
-      TextContent.builder().text("Please summarize the video in 3 sentences.").build();
-  Content videoContent =
-      VideoContent.builder()
-          .data(base64Video)
-          .mimeType(VideoContentMimeType.VIDEO_MP4)
-          .build();
-  
-  List<Content> contents = Arrays.asList(textContent, videoContent);
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.ofContent(contents))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "encoding/base64"
-      "fmt"
-      "log"
-      "os"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      videoFileName := "/path/to/your/video.mp4"
-      videoBytes, err := os.ReadFile(videoFileName)
-      if err != nil {
-          log.Fatal(err)
-      }
-      base64Video := base64.StdEncoding.EncodeToString(videoBytes)
-  
-      contents := []interactions.Content{
-          interactions.NewContent(interactions.TextContent{
-              Text: "Please summarize the video in 3 sentences.",
-          }),
-          interactions.NewContent(interactions.VideoContent{
-              Data:     genai.Ptr(base64Video),
-              MimeType: interactions.VideoContentMimeTypeVideoMp4.ToPointer(),
-          }),
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput(contents),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  {% callout type="note" %}
-  Note: If you get an `Argument list too long` error, the base64 encoding of
-      your file might be too long for the curl command line. Use the File API
-      method instead for larger files.
-
-  {% /callout %}
-
-  ```shell
-  VIDEO_PATH=/path/to/your/video.mp4
-  
-  if [[ "$(base64 --version 2>&1)" = *"FreeBSD"* ]]; then
-  B64FLAGS="--input"
-  else
-  B64FLAGS="-w0"
-  fi
-  
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+client = genai.Client()
+interaction = client.interactions.create(
+    model='gemini-4-hydrogen',
+    input=[
         {"type": "text", "text": "Please summarize the video in 3 sentences."},
         {
-          "type": "video",
-          "data": "'$(base64 $B64FLAGS $VIDEO_PATH)'",
-          "mime_type": "video/mp4"
+            "type": "video",
+            "data": base64.b64encode(video_bytes).decode('utf-8'),
+            "mime_type": "video/mp4"
         }
-      ]
-    }' 2> /dev/null
-  ```
+    ]
+)
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="CLI" %}
-  ```bash
-  # The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64). Upload larger videos with gemini-api files upload --wait.
-  gemini-api analyze "Please summarize the video in 3 sentences." -i /path/to/your/video.mp4
-  ```
+```javascript
+import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
 
-  {% /tab %}
+const ai = new GoogleGenAI({});
+const base64VideoFile = fs.readFileSync("path/to/small-sample.mp4", {
+  encoding: "base64",
+});
 
-{% /tabs %}
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    { type: "text", text: "Please summarize the video in 3 sentences." },
+    {
+      type: "video",
+      data: base64VideoFile,
+      mime_type: "video/mp4",
+    }
+  ],
+});
+console.log(interaction.output_text);
+```
 
-### Pass YouTube URLs  {% id="youtube" %}
+Java
 
-{% callout type="note" %}
-  Preview: The YouTube URL feature is in preview and is available at no charge.
-  Pricing and rate limits are likely to change.
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.interactions.VideoContent;
+import com.google.genai.gaos.models.interactions.VideoContentMimeType;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.List;
 
-{% /callout %}
+String videoFileName = "/path/to/your/video.mp4";
+byte[] videoBytes = Files.readAllBytes(Paths.get(videoFileName));
+String base64Video = Base64.getEncoder().encodeToString(videoBytes);
+
+Client client = new Client();
+
+Content textContent =
+    TextContent.builder().text("Please summarize the video in 3 sentences.").build();
+Content videoContent =
+    VideoContent.builder()
+        .data(base64Video)
+        .mimeType(VideoContentMimeType.VIDEO_MP4)
+        .build();
+
+List<Content> contents = Arrays.asList(textContent, videoContent);
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.ofContent(contents))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "encoding/base64"
+    "fmt"
+    "log"
+    "os"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    videoFileName := "/path/to/your/video.mp4"
+    videoBytes, err := os.ReadFile(videoFileName)
+    if err != nil {
+        log.Fatal(err)
+    }
+    base64Video := base64.StdEncoding.EncodeToString(videoBytes)
+
+    contents := []interactions.Content{
+        interactions.NewContent(interactions.TextContent{
+            Text: "Please summarize the video in 3 sentences.",
+        }),
+        interactions.NewContent(interactions.VideoContent{
+            Data:     genai.Ptr(base64Video),
+            MimeType: interactions.VideoContentMimeTypeVideoMp4.ToPointer(),
+        }),
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput(contents),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+> Note: If you get an `Argument list too long` error, the base64 encoding of
+> your file might be too long for the curl command line. Use the File API
+> method instead for larger files.
+
+```shell
+VIDEO_PATH=/path/to/your/video.mp4
+
+if [[ "$(base64 --version 2>&1)" = *"FreeBSD"* ]]; then
+B64FLAGS="--input"
+else
+B64FLAGS="-w0"
+fi
+
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Please summarize the video in 3 sentences."},
+      {
+        "type": "video",
+        "data": "'$(base64 $B64FLAGS $VIDEO_PATH)'",
+        "mime_type": "video/mp4"
+      }
+    ]
+  }' 2> /dev/null
+```
+
+CLI
+
+```bash
+# The CLI caps inline -i inputs at ~14 MB combined raw data per request (20 MB body with base64). Upload larger videos with gemini-api files upload --wait.
+gemini-api analyze "Please summarize the video in 3 sentences." -i /path/to/your/video.mp4
+```
+
+### Pass YouTube URLs {#youtube}
+
+> **Note:**
+> 
+> Preview: The YouTube URL feature is in preview and is available at no charge.
+> Pricing and rate limits are likely to change.
 
 You can pass YouTube URLs directly to Gemini API as part of your request as
 follows:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  interaction = client.interactions.create(
-      model='gemini-4-hydrogen',
-      input=[
-          {"type": "text", "text": "Please summarize the video in 3 sentences."},
-          {
-              "type": "video",
-              "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg"
-          }
-      ]
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      { type: "text", text: "Please summarize the video in 3 sentences." },
-      {
-        type: "video",
-        uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg",
-      }
-    ],
-  });
-  console.log(interaction.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.interactions.VideoContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.List;
-  
-  Client client = new Client();
-  
-  Content textContent =
-      TextContent.builder().text("Please summarize the video in 3 sentences.").build();
-  Content videoContent =
-      VideoContent.builder()
-          .uri("https://www.youtube.com/watch?v=9hE5-98ZeCg")
-          .build();
-  
-  List<Content> contents = Arrays.asList(textContent, videoContent);
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-4-hydrogen"))
-          .input(InteractionsInput.ofContent(contents))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  System.out.println(interaction.outputText().orElse(""));
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      contents := []interactions.Content{
-          interactions.NewContent(interactions.TextContent{
-              Text: "Please summarize the video in 3 sentences.",
-          }),
-          interactions.NewContent(interactions.VideoContent{
-              URI: genai.Ptr("https://www.youtube.com/watch?v=9hE5-98ZeCg"),
-          }),
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput(contents),
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.Interaction.OutputText != nil {
-          fmt.Println(*res.Interaction.OutputText)
-      }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+client = genai.Client()
+interaction = client.interactions.create(
+    model='gemini-4-hydrogen',
+    input=[
         {"type": "text", "text": "Please summarize the video in 3 sentences."},
         {
-          "type": "video",
-          "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg"
+            "type": "video",
+            "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg"
         }
-      ]
-    }' 2> /dev/null
-  ```
+    ]
+)
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="CLI" %}
-  ```bash
-  gemini-api analyze "Please summarize the video in 3 sentences." \
-    -i "https://www.youtube.com/watch?v=9hE5-98ZeCg"
-  ```
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-  {% /tab %}
+const ai = new GoogleGenAI({});
 
-{% /tabs %}
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    { type: "text", text: "Please summarize the video in 3 sentences." },
+    {
+      type: "video",
+      uri: "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+    }
+  ],
+});
+console.log(interaction.output_text);
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.interactions.VideoContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.List;
+
+Client client = new Client();
+
+Content textContent =
+    TextContent.builder().text("Please summarize the video in 3 sentences.").build();
+Content videoContent =
+    VideoContent.builder()
+        .uri("https://www.youtube.com/watch?v=9hE5-98ZeCg")
+        .build();
+
+List<Content> contents = Arrays.asList(textContent, videoContent);
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-4-hydrogen"))
+        .input(InteractionsInput.ofContent(contents))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+System.out.println(interaction.outputText().orElse(""));
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    contents := []interactions.Content{
+        interactions.NewContent(interactions.TextContent{
+            Text: "Please summarize the video in 3 sentences.",
+        }),
+        interactions.NewContent(interactions.VideoContent{
+            URI: genai.Ptr("https://www.youtube.com/watch?v=9hE5-98ZeCg"),
+        }),
+    }
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput(contents),
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    if res.Interaction.OutputText != nil {
+        fmt.Println(*res.Interaction.OutputText)
+    }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {"type": "text", "text": "Please summarize the video in 3 sentences."},
+      {
+        "type": "video",
+        "uri": "https://www.youtube.com/watch?v=9hE5-98ZeCg"
+      }
+    ]
+  }' 2> /dev/null
+```
+
+CLI
+
+```bash
+gemini-api analyze "Please summarize the video in 3 sentences." \
+  -i "https://www.youtube.com/watch?v=9hE5-98ZeCg"
+```
 
 **Limitations:**
 
@@ -710,7 +678,7 @@ follows:
 * For models prior to Gemini 2.5, you can upload only 1 video per request. For Gemini 2.5 and later models, you can upload a maximum of 10 videos per request.
 * You can only upload public videos (not private or unlisted videos).
 
-## Agentic video understanding  {% id="agentic-video-understanding" %}
+## Agentic video understanding {#agentic-video-understanding}
 
 By default, video inputs use static processing (extracting frames at 1 FPS) across all models, including Gemini 4.
 Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
@@ -723,22 +691,21 @@ rates and resolution on the fly based on the prompt.
 | **Static** (default) | Extracts frames at a fixed rate (1 FPS) and places them into context in a single pass. Default for all Gemini models, including Gemini 4. | All Gemini models |
 | **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
 
-### Choose a processing mode  {% id="when-to-use" %}
+### Choose a processing mode {#when-to-use}
 
 Select the processing mode that matches your video length and query type:
 
 - **Static (default):** Best for short clips (under 5 minutes), broad full-video summaries where the entire recording is relevant, latency-sensitive queries, or frame-level precision across the entire clip. On short videos or broad prompts that require inspecting most of the video, static processing avoids the additional thinking tokens (`total_thought_tokens`) and tool-call round-trips (`total_tool_use_tokens`) incurred by timeline navigation.
 - **Agentic:** Best for long-form videos (over 5–10 minutes), needle-in-a-haystack retrieval, or queries targeting specific moments or topics. The model inspects transcripts first and loads only relevant visual segments on demand, reducing video input token usage by up to 88% without filling the context window.
 
-{% callout type="note" %}
-  For long videos or complex prompts where agentic processing takes more time,
-  use streaming or [background execution](/docs/background-execution).
-  This keeps the connection active, surfaces intermediate
-  reasoning steps, and avoids connection or authentication timeouts.
+> **Note:**
+> 
+> For long videos or complex prompts where agentic processing takes more time,
+> use streaming or [background execution](/docs/background-execution).
+> This keeps the connection active, surfaces intermediate
+> reasoning steps, and avoids connection or authentication timeouts.
 
-{% /callout %}
-
-### Set the processing mode  {% id="set-processing-mode" %}
+### Set the processing mode {#set-processing-mode}
 
 To use agentic video understanding, set `"processing": "agentic"` on the video
 part in the `input` array.
@@ -753,143 +720,135 @@ parameter, which works well for shorter videos.
 For details on polling, retrieving results, and managing background tasks, see
 the [background execution](/docs/background-execution) guide.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  
-  # Upload a long video
-  video_file = client.files.upload(file="path/to/lecture.mp4")
-  
-  while video_file.state.name == "PROCESSING":
-      time.sleep(2)
-      video_file = client.files.get(name=video_file.name)
-  
-  # Use agentic processing with background execution
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "video",
-              "uri": video_file.uri,
-              "mime_type": video_file.mime_type,
-              "processing": "agentic"
-          },
-          {"type": "text", "text": "What are the three main arguments presented?"}
-      ],
-      background=True,
-  )
-  
-  while interaction.status == "in_progress":
-      time.sleep(5)
-      interaction = client.interactions.get(interaction.id)
-  
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  // Upload a long video
-  let videoFile = await ai.files.upload({
-    file: "path/to/lecture.mp4",
-    config: { mimeType: "video/mp4" }
-  });
-  
-  while (videoFile.state === "PROCESSING") {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    videoFile = await ai.files.get({ name: videoFile.name || '' });
-  }
-  
-  // Use agentic processing with background execution
-  let interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "video",
-        uri: videoFile.uri,
-        mime_type: videoFile.mimeType,
-        processing: "agentic"
-      },
-      { type: "text", text: "What are the three main arguments presented?" }
-    ],
-    background: true,
-  });
-  
-  while (interaction.status === "in_progress") {
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    interaction = await ai.interactions.get(interaction.id);
-  }
-  
-  console.log(interaction.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+# Upload a long video
+video_file = client.files.upload(file="path/to/lecture.mp4")
 
-  {% tab label="REST" %}
-  ```shell
-  # 1. Start the interaction in the background
-  interaction=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+while video_file.state.name == "PROCESSING":
+    time.sleep(2)
+    video_file = client.files.get(name=video_file.name)
+
+# Use agentic processing with background execution
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
         {
-          "type": "video",
-          "uri": "'${file_uri}'",
-          "mime_type": "video/mp4",
-          "processing": "agentic"
+            "type": "video",
+            "uri": video_file.uri,
+            "mime_type": video_file.mime_type,
+            "processing": "agentic"
         },
         {"type": "text", "text": "What are the three main arguments presented?"}
-      ],
-      "background": true
-    }')
-  
-  id=$(echo "$interaction" | jq -r '.id')
-  
-  # 2. Poll until the interaction finishes
-  while [ "$(echo "$interaction" | jq -r '.status')" = "in_progress" ]; do
-    sleep 5
-    interaction=$(curl -s "https://generativelanguage.googleapis.com/v1beta/interactions/$id" \
-      -H "x-goog-api-key: $GEMINI_API_KEY")
-  done
-  
-  echo "$interaction" | jq '.'
-  ```
+    ],
+    background=True,
+)
 
-  {% /tab %}
+while interaction.status == "in_progress":
+    time.sleep(5)
+    interaction = client.interactions.get(interaction.id)
 
-  {% tab label="CLI" %}
-  ```bash
-  FILE=$(gemini-api files upload path/to/lecture.mp4 --wait)
-  ID=$(gemini-api agent run -m gemini-4-hydrogen --background --stream=false --jq '.id' --body '{"input": [
-    {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4", "processing": "agentic"},
-    {"type": "text", "text": "What are the three main arguments presented?"}
-  ]}')
-  gemini-api agent status "$ID" --stream
-  ```
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+import { GoogleGenAI } from "@google/genai";
 
-{% callout type="note" %}
-  To verify that agentic processing was used, inspect `interaction.steps`. The
-  presence of `processing_call` and `processing_result` indicates that
-  the model dynamically navigated the video.
+const ai = new GoogleGenAI({});
 
-{% /callout %}
+// Upload a long video
+let videoFile = await ai.files.upload({
+  file: "path/to/lecture.mp4",
+  config: { mimeType: "video/mp4" }
+});
 
-### Response steps  {% id="response-steps" %}
+while (videoFile.state === "PROCESSING") {
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  videoFile = await ai.files.get({ name: videoFile.name || '' });
+}
+
+// Use agentic processing with background execution
+let interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "video",
+      uri: videoFile.uri,
+      mime_type: videoFile.mimeType,
+      processing: "agentic"
+    },
+    { type: "text", text: "What are the three main arguments presented?" }
+  ],
+  background: true,
+});
+
+while (interaction.status === "in_progress") {
+  await new Promise((resolve) => setTimeout(resolve, 5000));
+  interaction = await ai.interactions.get(interaction.id);
+}
+
+console.log(interaction.output_text);
+```
+
+REST
+
+```shell
+# 1. Start the interaction in the background
+interaction=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {
+        "type": "video",
+        "uri": "'${file_uri}'",
+        "mime_type": "video/mp4",
+        "processing": "agentic"
+      },
+      {"type": "text", "text": "What are the three main arguments presented?"}
+    ],
+    "background": true
+  }')
+
+id=$(echo "$interaction" | jq -r '.id')
+
+# 2. Poll until the interaction finishes
+while [ "$(echo "$interaction" | jq -r '.status')" = "in_progress" ]; do
+  sleep 5
+  interaction=$(curl -s "https://generativelanguage.googleapis.com/v1beta/interactions/$id" \
+    -H "x-goog-api-key: $GEMINI_API_KEY")
+done
+
+echo "$interaction" | jq '.'
+```
+
+CLI
+
+```bash
+FILE=$(gemini-api files upload path/to/lecture.mp4 --wait)
+ID=$(gemini-api agent run -m gemini-4-hydrogen --background --stream=false --jq '.id' --body '{"input": [
+  {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4", "processing": "agentic"},
+  {"type": "text", "text": "What are the three main arguments presented?"}
+]}')
+gemini-api agent status "$ID" --stream
+```
+
+> **Note:**
+> 
+> To verify that agentic processing was used, inspect `interaction.steps`. The
+> presence of `processing_call` and `processing_result` indicates that
+> the model dynamically navigated the video.
+
+### Response steps {#response-steps}
 
 Agentic processing adds two new step types to the `steps` array:
 
@@ -966,140 +925,134 @@ The following example shows the response payload with interleaved processing ste
 }
 ```
 
-### Mix processing modes across videos  {% id="mix-processing-modes" %}
+### Mix processing modes across videos {#mix-processing-modes}
 
 Set different processing modes for each video in the same request:
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  import time
-  from google import genai
-  
-  client = genai.Client()
-  
-  lecture = client.files.upload(file="path/to/long-lecture.mp4")
-  experiment = client.files.upload(file="path/to/short-experiment.mp4")
-  
-  # Use agentic processing with background execution
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "video",
-              "uri": lecture.uri,
-              "mime_type": lecture.mime_type,
-              "processing": "agentic"  # Use agentic video understanding
-          },
-          {
-              "type": "video",
-              "uri": experiment.uri,
-              "mime_type": experiment.mime_type,
-              "processing": "static"  # Use static processing
-          },
-          {"type": "text", "text": "Compare the lecture content with the experiment results."}
-      ],
-      background=True,
-  )
-  
-  while interaction.status == "in_progress":
-      time.sleep(5)
-      interaction = client.interactions.get(interaction.id)
-  
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+import time
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const lecture = await ai.files.upload({
-    file: "path/to/long-lecture.mp4",
-    config: { mimeType: "video/mp4" }
-  });
-  const experiment = await ai.files.upload({
-    file: "path/to/short-experiment.mp4",
-    config: { mimeType: "video/mp4" }
-  });
-  
-  // Use agentic processing with background execution
-  let interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "video",
-        uri: lecture.uri,
-        mime_type: lecture.mimeType,
-        processing: "agentic" // Use agentic video understanding
-      },
-      {
-        type: "video",
-        uri: experiment.uri,
-        mime_type: experiment.mimeType,
-        processing: "static" // Use static processing
-      },
-      { type: "text", text: "Compare the lecture content with the experiment results." }
-    ],
-    background: true,
-  });
-  
-  while (interaction.status === "in_progress") {
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-    interaction = await ai.interactions.get(interaction.id);
-  }
-  
-  console.log(interaction.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+lecture = client.files.upload(file="path/to/long-lecture.mp4")
+experiment = client.files.upload(file="path/to/short-experiment.mp4")
 
-  {% tab label="REST" %}
-  ```shell
-  # 1. Start the interaction in the background
-  interaction=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+# Use agentic processing with background execution
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
         {
-          "type": "video",
-          "uri": "'${lecture_uri}'",
-          "mime_type": "video/mp4",
-          "processing": "agentic"
+            "type": "video",
+            "uri": lecture.uri,
+            "mime_type": lecture.mime_type,
+            "processing": "agentic"  # Use agentic video understanding
         },
         {
-          "type": "video",
-          "uri": "'${experiment_uri}'",
-          "mime_type": "video/mp4",
-          "processing": "static"
+            "type": "video",
+            "uri": experiment.uri,
+            "mime_type": experiment.mime_type,
+            "processing": "static"  # Use static processing
         },
         {"type": "text", "text": "Compare the lecture content with the experiment results."}
-      ],
-      "background": true
-    }')
-  
-  id=$(echo "$interaction" | jq -r '.id')
-  
-  # 2. Poll until the interaction finishes
-  while [ "$(echo "$interaction" | jq -r '.status')" = "in_progress" ]; do
-    sleep 5
-    interaction=$(curl -s "https://generativelanguage.googleapis.com/v1beta/interactions/$id" \
-      -H "x-goog-api-key: $GEMINI_API_KEY")
-  done
-  
-  echo "$interaction" | jq '.'
-  ```
+    ],
+    background=True,
+)
 
-  {% /tab %}
+while interaction.status == "in_progress":
+    time.sleep(5)
+    interaction = client.interactions.get(interaction.id)
 
-{% /tabs %}
+print(interaction.output_text)
+```
 
-### Multi-turn video conversations  {% id="multi-turn-video" %}
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const lecture = await ai.files.upload({
+  file: "path/to/long-lecture.mp4",
+  config: { mimeType: "video/mp4" }
+});
+const experiment = await ai.files.upload({
+  file: "path/to/short-experiment.mp4",
+  config: { mimeType: "video/mp4" }
+});
+
+// Use agentic processing with background execution
+let interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "video",
+      uri: lecture.uri,
+      mime_type: lecture.mimeType,
+      processing: "agentic" // Use agentic video understanding
+    },
+    {
+      type: "video",
+      uri: experiment.uri,
+      mime_type: experiment.mimeType,
+      processing: "static" // Use static processing
+    },
+    { type: "text", text: "Compare the lecture content with the experiment results." }
+  ],
+  background: true,
+});
+
+while (interaction.status === "in_progress") {
+  await new Promise((resolve) => setTimeout(resolve, 5000));
+  interaction = await ai.interactions.get(interaction.id);
+}
+
+console.log(interaction.output_text);
+```
+
+REST
+
+```shell
+# 1. Start the interaction in the background
+interaction=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {
+        "type": "video",
+        "uri": "'${lecture_uri}'",
+        "mime_type": "video/mp4",
+        "processing": "agentic"
+      },
+      {
+        "type": "video",
+        "uri": "'${experiment_uri}'",
+        "mime_type": "video/mp4",
+        "processing": "static"
+      },
+      {"type": "text", "text": "Compare the lecture content with the experiment results."}
+    ],
+    "background": true
+  }')
+
+id=$(echo "$interaction" | jq -r '.id')
+
+# 2. Poll until the interaction finishes
+while [ "$(echo "$interaction" | jq -r '.status')" = "in_progress" ]; do
+  sleep 5
+  interaction=$(curl -s "https://generativelanguage.googleapis.com/v1beta/interactions/$id" \
+    -H "x-goog-api-key: $GEMINI_API_KEY")
+done
+
+echo "$interaction" | jq '.'
+```
+
+### Multi-turn video conversations {#multi-turn-video}
 
 Video context is preserved across turns in a conversation. When using agentic
 processing:
@@ -1114,50 +1067,42 @@ processing:
   reducing response quality on follow-up questions. Note that returned steps
   sent in subsequent requests contribute to input token counts.
 
-## Refer to timestamps in the content  {% id="refer-timestamps" %}
+## Refer to timestamps in the content {#refer-timestamps}
 
 You can ask questions about specific points in time within the video using
 timestamps of the form `MM:SS`.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?"
-  ```
+Python
 
-  {% /tab %}
+```python
+prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?"
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  const prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?";
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?";
+```
 
-  {% tab label="Java" %}
-  ```java
-  String prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?";
-  ```
+Java
 
-  {% /tab %}
+```java
+String prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?";
+```
 
-  {% tab label="Go" %}
-  ```go
-  prompt := "What are the examples given at 00:05 and 00:10 supposed to show us?"
-  ```
+Go
 
-  {% /tab %}
+```go
+prompt := "What are the examples given at 00:05 and 00:10 supposed to show us?"
+```
 
-  {% tab label="REST" %}
-  ```shell
-  PROMPT="What are the examples given at 00:05 and 00:10 supposed to show us?"
-  ```
+REST
 
-  {% /tab %}
+```shell
+PROMPT="What are the examples given at 00:05 and 00:10 supposed to show us?"
+```
 
-{% /tabs %}
-
-## Extract detailed insights from video  {% id="transcribe-video" %}
+## Extract detailed insights from video {#transcribe-video}
 
 Gemini models offer powerful capabilities for understanding video content by
 processing information from both the **audio and visual** streams. This lets you
@@ -1169,219 +1114,198 @@ per second** (FPS). This default sampling rate works well for most content, but
 note that it may miss details in videos with rapid motion or quick scene
 changes.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  prompt = "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
-  ```
+Python
 
-  {% /tab %}
+```python
+prompt = "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
+```
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  const prompt = "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments.";
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+const prompt = "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments.";
+```
 
-  {% tab label="Java" %}
-  ```java
-  String prompt =
-      "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments.";
-  ```
+Java
 
-  {% /tab %}
+```java
+String prompt =
+    "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments.";
+```
 
-  {% tab label="Go" %}
-  ```go
-  prompt := "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
-  ```
+Go
 
-  {% /tab %}
+```go
+prompt := "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
+```
 
-  {% tab label="REST" %}
-  ```shell
-  PROMPT="Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
-  ```
+REST
 
-  {% /tab %}
+```shell
+PROMPT="Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
+```
 
-{% /tabs %}
-
-## Customize video processing  {% id="customize-video-processing" %}
+## Customize video processing {#customize-video-processing}
 
 In `"static"` mode, you can clip video intervals, set custom frame sampling
 rates (`fps` in `(0, 24]`), and choose `content_layers`. Gemini bills tokens
 only for the clipped interval and selected layers.
 
-### Set clipping intervals  {% id="clipping-intervals" %}
+### Set clipping intervals {#clipping-intervals}
 
 Set `start_offset` and `end_offset` as second strings ending in `"s"` (such as
 `"1200s"` or `"10.5s"`). An `end_offset` past the video length clamps to the
 end. A `start_offset` past the video length returns `400 INVALID_ARGUMENT`.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "video",
-              "uri": video_file.uri,
-              "mime_type": video_file.mime_type,
-              "processing": {
-                  "type": "static",
-                  "start_offset": "1200s",
-                  "end_offset": "1500s",
-              },
-          },
-          {"type": "text", "text": "Summarize this section of the video."},
-      ],
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "video",
-        uri: videoFile.uri,
-        mime_type: videoFile.mimeType,
-        processing: {
-          type: "static",
-          start_offset: "1200s",
-          end_offset: "1500s",
-        },
-      },
-      { type: "text", text: "Summarize this section of the video." },
-    ],
-  });
-  console.log(interaction.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+```python
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
         {
-          "type": "video",
-          "uri": "'${file_uri}'",
-          "mime_type": "video/mp4",
-          "processing": {
-            "type": "static",
-            "start_offset": "1200s",
-            "end_offset": "1500s"
-          }
+            "type": "video",
+            "uri": video_file.uri,
+            "mime_type": video_file.mime_type,
+            "processing": {
+                "type": "static",
+                "start_offset": "1200s",
+                "end_offset": "1500s",
+            },
         },
-        {"type": "text", "text": "Summarize this section of the video."}
-      ]
-    }' 2> /dev/null
-  ```
+        {"type": "text", "text": "Summarize this section of the video."},
+    ],
+)
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="CLI" %}
-  ```bash
-  FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
-  gemini-api generate -m gemini-4-hydrogen --body '{"input": [
-    {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4",
-     "processing": {"type": "static", "start_offset": "1200s", "end_offset": "1500s"}},
-    {"type": "text", "text": "Summarize this section of the video."}
-  ]}'
-  ```
+```javascript
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "video",
+      uri: videoFile.uri,
+      mime_type: videoFile.mimeType,
+      processing: {
+        type: "static",
+        start_offset: "1200s",
+        end_offset: "1500s",
+      },
+    },
+    { type: "text", text: "Summarize this section of the video." },
+  ],
+});
+console.log(interaction.output_text);
+```
 
-  {% /tab %}
+REST
 
-{% /tabs %}
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {
+        "type": "video",
+        "uri": "'${file_uri}'",
+        "mime_type": "video/mp4",
+        "processing": {
+          "type": "static",
+          "start_offset": "1200s",
+          "end_offset": "1500s"
+        }
+      },
+      {"type": "text", "text": "Summarize this section of the video."}
+    ]
+  }' 2> /dev/null
+```
 
-### Set a custom frame rate  {% id="custom-frame-rate" %}
+CLI
+
+```bash
+FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
+gemini-api generate -m gemini-4-hydrogen --body '{"input": [
+  {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4",
+   "processing": {"type": "static", "start_offset": "1200s", "end_offset": "1500s"}},
+  {"type": "text", "text": "Summarize this section of the video."}
+]}'
+```
+
+### Set a custom frame rate {#custom-frame-rate}
 
 You can set custom frame rate sampling by passing an `fps` argument in the `processing` configuration object.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "video",
-              "uri": video_file.uri,
-              "mime_type": video_file.mime_type,
-              "processing": {
-                  "type": "static",
-                  "fps": 0.5,  # Sample 1 frame every 2 seconds
-              },
-          },
-          {"type": "text", "text": "Describe the scene changes in this video."},
-      ],
-  )
-  print(interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab label="JavaScript" %}
-  ```javascript
-  const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "video",
-        uri: videoFile.uri,
-        mime_type: videoFile.mimeType,
-        processing: {
-          type: "static",
-          fps: 0.5, // Sample 1 frame every 2 seconds
-        },
-      },
-      { type: "text", text: "Describe the scene changes in this video." },
-    ],
-  });
-  console.log(interaction.output_text);
-  ```
-
-  {% /tab %}
-
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+```python
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
         {
-          "type": "video",
-          "uri": "'${file_uri}'",
-          "mime_type": "video/mp4",
-          "processing": {
-            "type": "static",
-            "fps": 0.5
-          }
+            "type": "video",
+            "uri": video_file.uri,
+            "mime_type": video_file.mime_type,
+            "processing": {
+                "type": "static",
+                "fps": 0.5,  # Sample 1 frame every 2 seconds
+            },
         },
-        {"type": "text", "text": "Describe the scene changes in this video."}
-      ]
-    }' 2> /dev/null
-  ```
+        {"type": "text", "text": "Describe the scene changes in this video."},
+    ],
+)
+print(interaction.output_text)
+```
 
-  {% /tab %}
+JavaScript
 
-{% /tabs %}
+```javascript
+const interaction = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "video",
+      uri: videoFile.uri,
+      mime_type: videoFile.mimeType,
+      processing: {
+        type: "static",
+        fps: 0.5, // Sample 1 frame every 2 seconds
+      },
+    },
+    { type: "text", text: "Describe the scene changes in this video." },
+  ],
+});
+console.log(interaction.output_text);
+```
 
-### Select video content layers  {% id="video-content-layers" %}
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {
+        "type": "video",
+        "uri": "'${file_uri}'",
+        "mime_type": "video/mp4",
+        "processing": {
+          "type": "static",
+          "fps": 0.5
+        }
+      },
+      {"type": "text", "text": "Describe the scene changes in this video."}
+    ]
+  }' 2> /dev/null
+```
+
+### Select video content layers {#video-content-layers}
 
 By default, `"static"` mode includes sampled frames and audio
 (`content_layers: ["frames", "audio"]`). Pass `content_layers` to pick any
@@ -1394,175 +1318,169 @@ combination:
 For long videos, request `"transcript"` first to find timestamps at low cost,
 then inspect that clip with `"frames"`:
 
-{% tabs %}
-  {% tab filename="video_layers.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  video_file = client.files.upload(file="keynote_recording.mp4")
-  
-  # 1. Scan the transcript first at low token cost.
-  transcript_turn = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "video",
-              "uri": video_file.uri,
-              "mime_type": video_file.mime_type,
-              "processing": {
-                  "type": "static",
-                  "content_layers": ["transcript"],
-              },
-          },
-          {
-              "type": "text",
-              "text": "Find the timestamps where the speaker demos the architecture diagram.",
-          },
-      ],
-  )
-  print(transcript_turn.output_text)
-  
-  # 2. Zoom into the matching clip with frames.
-  detail_turn = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "video",
-              "uri": video_file.uri,
-              "mime_type": video_file.mime_type,
-              "processing": {
-                  "type": "static",
-                  "start_offset": "420s",
-                  "end_offset": "465s",
-                  "fps": 2.0,
-                  "content_layers": ["frames"],
-              },
-          },
-          {
-              "type": "text",
-              "text": "Describe the architecture diagram in this clip and summarize the explanation.",
-          },
-      ],
-  )
-  
-  print(detail_turn.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="video_layers.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const videoFile = await ai.files.upload({
-    file: "keynote_recording.mp4",
-    config: { mimeType: "video/mp4" },
-  });
-  
-  // 1. Scan the transcript first at low token cost.
-  const transcriptTurn = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "video",
-        uri: videoFile.uri,
-        mime_type: videoFile.mimeType,
-        processing: {
-          type: "static",
-          content_layers: ["transcript"],
-        },
-      },
-      {
-        type: "text",
-        text: "Find the timestamps where the speaker demos the architecture diagram.",
-      },
-    ],
-  });
-  console.log(transcriptTurn.output_text);
-  
-  // 2. Zoom into the matching clip with frames.
-  const detailTurn = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    input: [
-      {
-        type: "video",
-        uri: videoFile.uri,
-        mime_type: videoFile.mimeType,
-        processing: {
-          type: "static",
-          start_offset: "420s",
-          end_offset: "465s",
-          fps: 2.0,
-          content_layers: ["frames"],
-        },
-      },
-      {
-        type: "text",
-        text: "Describe the architecture diagram in this clip and summarize the explanation.",
-      },
-    ],
-  });
-  
-  console.log(detailTurn.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+video_file = client.files.upload(file="keynote_recording.mp4")
 
-  {% tab filename="video_layers.sh" label="REST" %}
-  ```shell
-  # 1. Scan the transcript first at low token cost.
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
+# 1. Scan the transcript first at low token cost.
+transcript_turn = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
         {
-          "type": "video",
-          "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
-          "mime_type": "video/mp4",
-          "processing": {
-            "type": "static",
-            "content_layers": ["transcript"]
-          }
+            "type": "video",
+            "uri": video_file.uri,
+            "mime_type": video_file.mime_type,
+            "processing": {
+                "type": "static",
+                "content_layers": ["transcript"],
+            },
         },
-        {"type": "text", "text": "Find the timestamps where the speaker demos the architecture diagram."}
-      ]
-    }'
-  
-  # 2. Zoom into the matching clip with frames.
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": [
         {
-          "type": "video",
-          "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
-          "mime_type": "video/mp4",
-          "processing": {
-            "type": "static",
-            "start_offset": "420s",
-            "end_offset": "465s",
-            "fps": 2.0,
-            "content_layers": ["frames"]
-          }
+            "type": "text",
+            "text": "Find the timestamps where the speaker demos the architecture diagram.",
         },
-        {"type": "text", "text": "Describe the architecture diagram in this clip and summarize the explanation."}
-      ]
-    }'
-  ```
+    ],
+)
+print(transcript_turn.output_text)
 
-  {% /tab %}
+# 2. Zoom into the matching clip with frames.
+detail_turn = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
+        {
+            "type": "video",
+            "uri": video_file.uri,
+            "mime_type": video_file.mime_type,
+            "processing": {
+                "type": "static",
+                "start_offset": "420s",
+                "end_offset": "465s",
+                "fps": 2.0,
+                "content_layers": ["frames"],
+            },
+        },
+        {
+            "type": "text",
+            "text": "Describe the architecture diagram in this clip and summarize the explanation.",
+        },
+    ],
+)
 
-{% /tabs %}
+print(detail_turn.output_text)
+```
 
-## Supported video formats  {% id="supported-formats" %}
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const videoFile = await ai.files.upload({
+  file: "keynote_recording.mp4",
+  config: { mimeType: "video/mp4" },
+});
+
+// 1. Scan the transcript first at low token cost.
+const transcriptTurn = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "video",
+      uri: videoFile.uri,
+      mime_type: videoFile.mimeType,
+      processing: {
+        type: "static",
+        content_layers: ["transcript"],
+      },
+    },
+    {
+      type: "text",
+      text: "Find the timestamps where the speaker demos the architecture diagram.",
+    },
+  ],
+});
+console.log(transcriptTurn.output_text);
+
+// 2. Zoom into the matching clip with frames.
+const detailTurn = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  input: [
+    {
+      type: "video",
+      uri: videoFile.uri,
+      mime_type: videoFile.mimeType,
+      processing: {
+        type: "static",
+        start_offset: "420s",
+        end_offset: "465s",
+        fps: 2.0,
+        content_layers: ["frames"],
+      },
+    },
+    {
+      type: "text",
+      text: "Describe the architecture diagram in this clip and summarize the explanation.",
+    },
+  ],
+});
+
+console.log(detailTurn.output_text);
+```
+
+REST
+
+```shell
+# 1. Scan the transcript first at low token cost.
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {
+        "type": "video",
+        "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
+        "mime_type": "video/mp4",
+        "processing": {
+          "type": "static",
+          "content_layers": ["transcript"]
+        }
+      },
+      {"type": "text", "text": "Find the timestamps where the speaker demos the architecture diagram."}
+    ]
+  }'
+
+# 2. Zoom into the matching clip with frames.
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": [
+      {
+        "type": "video",
+        "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
+        "mime_type": "video/mp4",
+        "processing": {
+          "type": "static",
+          "start_offset": "420s",
+          "end_offset": "465s",
+          "fps": 2.0,
+          "content_layers": ["frames"]
+        }
+      },
+      {"type": "text", "text": "Describe the architecture diagram in this clip and summarize the explanation."}
+    ]
+  }'
+```
+
+## Supported video formats {#supported-formats}
 
 Gemini supports the following video format MIME types:
 
@@ -1576,7 +1494,7 @@ Gemini supports the following video format MIME types:
 * `video/wmv`
 * `video/3gpp`
 
-## Technical details about videos  {% id="technical-details-video" %}
+## Technical details about videos {#technical-details-video}
 
 - **Supported models and context**: All Gemini models can process video data.
   -   Models with a 1M context window can process videos up to 3 hours long by
@@ -1645,7 +1563,7 @@ For more details on token calculations, see the
   Streaming keeps the connection active and surfaces intermediate reasoning
   and tool call progress.
 
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 - [Media resolution](/docs/media-resolution): Control the
   resolution of video frames to balance quality and token usage.

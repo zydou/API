@@ -17,379 +17,502 @@ For client libraries and editor tooling, see
 [Gemini API CLI](/docs/cli), or
 [Coding agent setup](/docs/coding-agents).
 
-{% callout type="note" %}
-  The latest Gemini API SDKs default to API version `v1`. Some features, such as
-  the Live API and speech generation, are only available in `v1beta`. See
-  [API versions](/api-reference/api-versions).
+> **Note:**
+> 
+> The latest Gemini API SDKs default to API version `v1`. Some features, such as
+> the Live API and speech generation, are only available in `v1beta`. See
+> [API versions](/api-reference/api-versions).
 
-{% /callout %}
+## Base URL and authentication {#authentication}
 
-## Base URL and authentication  {% id="authentication" %}
+**To authenticate**, pass your [API key](/docs/api-key) in the `x-goog-api-key`
+header (or set `GEMINI_API_KEY` when using an SDK).
 
-{% two-column-layout %}
-  {% left-column %}
-  **To authenticate**, pass your [API key](/docs/api-key) in the `x-goog-api-key`
-    header (or set `GEMINI_API_KEY` when using an SDK).
+**To call an endpoint**, send HTTPS requests to
+`https://generativelanguage.googleapis.com/{version}/{endpoint}` using
+[`v1beta` or `v1`](/api-reference/api-versions).
 
-  **To call an endpoint**, send HTTPS requests to
-    `https://generativelanguage.googleapis.com/{version}/{endpoint}` using
-    [`v1beta` or `v1`](/api-reference/api-versions).
+| Setting | Value |
+| :--- | :--- |
+| Base URL | `https://generativelanguage.googleapis.com` |
+| WebSocket | `wss://generativelanguage.googleapis.com/ws/...` |
+| Authentication | `x-goog-api-key: $GEMINI_API_KEY` |
+| Versions | `v1beta` (new features and agents), `v1` (stable) |
 
-  {% table %}
-  * Setting {% align="left" %}
-  * Value {% align="left" %}
+[Get API key](https://aistudio.google.com/apikey)
 
-  ---
+REST
 
-  * Base URL {% align="left" %}
-  * `https://generativelanguage.googleapis.com` {% align="left" %}
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Explain how TCP congestion control works in two sentences."
+  }'
+```
 
-  ---
+Agents
 
-  * WebSocket {% align="left" %}
-  * `wss://generativelanguage.googleapis.com/ws/...` {% align="left" %}
+```bash
+# Set up your coding agent with these tools
 
-  ---
+# Search live docs with the MCP server
+npx add-mcp "https://gemini-api-docs-mcp.dev"
 
-  * Authentication {% align="left" %}
-  * `x-goog-api-key: $GEMINI_API_KEY` {% align="left" %}
+# Add skills for current SDK syntax and rules
+npx skills add google-gemini/gemini-skills --skill gemini-api-dev
 
-  ---
+# In Antigravity, install both with one plugin
+agy plugin install https://github.com/google-gemini/gemini-skills
 
-  * Versions {% align="left" %}
-  * `v1beta` (new features and agents), `v1` (stable) {% align="left" %}
-  {% /table %}
+# Fetch any reference page as clean Markdown
+curl -H "Accept: text/markdown" \
+  "https://aistudio.google.com/api-reference/interactions-api"
+```
 
-  {% button href="https://aistudio.google.com/apikey" variant="ais" %}Get API key{% /button %}
-
-  {% /left-column %}
-
-  {% right-column %}
-  {% tabs %}
-  {% tab label="REST" %}
-  ```bash
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "model": "gemini-3.8-flash",
-      "input": "Explain how TCP congestion control works in two sentences."
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Agents" %}
-  ```bash
-  # Set up your coding agent with these tools
-  
-  # Search live docs with the MCP server
-  npx add-mcp "https://gemini-api-docs-mcp.dev"
-  
-  # Add skills for current SDK syntax and rules
-  npx skills add google-gemini/gemini-skills --skill gemini-api-dev
-  
-  # In Antigravity, install both with one plugin
-  agy plugin install https://github.com/google-gemini/gemini-skills
-  
-  # Fetch any reference page as clean Markdown
-  curl -H "Accept: text/markdown" \
-    "https://aistudio.google.com/api-reference/interactions-api"
-  ```
-
-  {% /tab %}
-
-  {% /tabs %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-## API endpoints  {% id="primary-endpoints" %}
+## API endpoints {#primary-endpoints}
 
 Start with a core surface below, browse endpoints by category, or view every
 REST operation on one page in [All methods](/api-reference/all-methods).
 
-{% card-grid columns="4" %}
-  {% card description="Default endpoint for text, multimodal prompts, thinking, tools, stateful turns, and agents." href="/api-reference/interactions-api" icon="hub" subtitle="POST /v1beta/interactions" title="Interactions API" variant="stacked-icon" /%}
+[Interactions API](/api-reference/interactions-api) — POST /v1beta/interactions — Default endpoint for text, multimodal prompts, thinking, tools, stateful turns, and agents.
 
-  {% card description="Low-latency WebSocket sessions for real-time voice and video. Live Music shuts down on December 15, 2026." href="/api-reference/live" icon="graphic_eq" subtitle="WSS BidiGenerate*" title="Live and Live Music" variant="stacked-icon" /%}
+[Live API](/api-reference/live) — WSS BidiGenerateContent — Low-latency WebSocket sessions for real-time voice and video.
 
-  {% card description="Configure reusable agents, provision sandboxes, schedule cron runs, and register webhooks." href="/api-reference/agents" icon="smart_toy" subtitle="POST /v1beta/agents" title="Agents and automation" variant="stacked-icon" /%}
+[Agents and automation](/api-reference/agents) — POST /v1beta/agents — Configure reusable agents, provision sandboxes, schedule cron runs, and register webhooks.
 
-  {% card description="Single-page index of every REST operation across all Gemini API services." href="/api-reference/all-methods" icon="quick_reference_all" subtitle="/api-reference/all-methods" title="All REST methods" variant="stacked-icon" /%}
+[All REST methods](/api-reference/all-methods) — /api-reference/all-methods — Single-page index of every REST operation across all Gemini API services.
 
-{% /card-grid %}
+Core and real-time
 
-{% tabs %}
-  {% tab label="Core and real-time" %}
-  {% table %}
-  * API
-  * Endpoint
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+API
 
-  * [Interactions API](/api-reference/interactions-api)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</th>
+<th>
 
-`POST`  {% /mark %}
+Endpoint
 
- `/v1beta/interactions`
-  * Text, multimodal prompts, thinking, tools, stateful turns, background jobs, and SSE streaming.
+</th>
+<th>
 
-  ---
+Description
 
-  * [Live API](/api-reference/live)
-  *   {% mark class="http-wss" %}
-  {% icon name="sync_alt" /%}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-`WSS`  {% /mark %}
+[Interactions API](/api-reference/interactions-api)
 
- `BidiGenerateContent`
-  * Low-latency WebSocket session for bidirectional voice, video, and tool calling.
+</th>
+<th>
 
-  ---
+`POST` `/v1beta/interactions`
 
-  * [Live Music API](/api-reference/live-music) (Deprecated)
-  *   {% mark class="http-wss" %}
-  {% icon name="sync_alt" /%}
+</th>
+<th>
 
-`WSS`  {% /mark %}
+Text, multimodal prompts, thinking, tools, stateful turns, background jobs, and SSE streaming.
 
- `BidiGenerateMusic`
-  * Deprecated WebSocket session for real-time instrumental music with Lyria RealTime. The Live Music API shuts down on December 15, 2026, with no automatic rerouting. See [Deprecations](/docs/deprecations#lyria-preview-models).
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+[Live API](/api-reference/live)
 
-  * [Models API](/api-reference/models)
-  *   {% mark class="http-get" %}
-  {% icon name="south_west" /%}
+</td>
+<td>
 
-`GET`  {% /mark %}
+`WSS` `BidiGenerateContent`
 
- `/v1beta/models`
-  * List models, inspect token limits, or run media predictions ([`predict`](/api-reference/models/predict), [`predictLongRunning`](/api-reference/models/predict-long-running)).
-  {% /table %}
+</td>
+<td>
 
-  {% /tab %}
+Low-latency WebSocket session for bidirectional voice, video, and tool calling.
 
-  {% tab label="Agents and automation" %}
-  {% table %}
-  * API
-  * Endpoint
-  * Description
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Models API](/api-reference/models)
 
-  * [Agents](/api-reference/agents)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+<td>
 
-`POST`  {% /mark %}
+`GET` `/v1beta/models`
 
- `/v1beta/agents`
-  * Create, retrieve, list, and delete reusable agent configurations.
+</td>
+<td>
 
-  ---
+List models, inspect token limits, or run media predictions ([`predict`](/api-reference/models/predict), [`predictLongRunning`](/api-reference/models/predict-long-running)).
 
-  * [Environments](/api-reference/environments)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+</tr>
+</tbody>
+</table>
 
-`POST`  {% /mark %}
+Agents and automation
 
- `/v1beta/environments`
-  * Provision isolated remote sandboxes and manage workspace files for agent runs.
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+API
 
-  * [Triggers](/api-reference/triggers)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</th>
+<th>
 
-`POST`  {% /mark %}
+Endpoint
 
- `/v1beta/triggers`
-  * Schedule recurring cron runs or invoke agent triggers on demand.
+</th>
+<th>
 
-  ---
+Description
 
-  * [Webhooks](/api-reference/webhooks)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-`POST`  {% /mark %}
+[Agents](/api-reference/agents)
 
- `/v1beta/webhooks`
-  * Register callback URLs and rotate signing secrets for background events.
+</th>
+<th>
 
-  ---
+`POST` `/v1beta/agents`
 
-  * [Credentials](/api-reference/credentials)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</th>
+<th>
 
-`POST`  {% /mark %}
+Create, retrieve, list, and delete reusable agent configurations.
 
- `/v1beta/credentials`
-  * Store and manage external service credentials used by agents and tools.
-  {% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% /tab %}
+[Environments](/api-reference/environments)
 
-  {% tab label="Data, audio, and scale" %}
-  {% table %}
-  * API
-  * Endpoint
-  * Description
+</td>
+<td>
 
-  ---
+`POST` `/v1beta/environments`
 
-  * [Files API](/api-reference/files)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+<td>
 
-`POST`  {% /mark %}
+Provision isolated remote sandboxes and manage workspace files for agent runs.
 
- `/v1beta/files`
-  * Upload and manage large audio, image, video, and document files for prompts.
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Triggers](/api-reference/triggers)
 
-  * [File Search](/api-reference/file-search/file-search-stores)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+<td>
 
-`POST`  {% /mark %}
+`POST` `/v1beta/triggers`
 
- `/v1beta/fileSearchStores`
-  * Chunk, index, and query [documents](/api-reference/file-search/documents) for managed retrieval grounding.
+</td>
+<td>
 
-  ---
+Schedule recurring cron runs or invoke agent triggers on demand.
 
-  * [Caching](/api-reference/caching)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-`POST`  {% /mark %}
+[Webhooks](/api-reference/webhooks)
 
- `/v1beta/cachedContents`
-  * Pin shared prompt context on supported models to reduce repeated input cost.
+</td>
+<td>
 
-  ---
+`POST` `/v1beta/webhooks`
 
-  * [Voices](/api-reference/voices)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+<td>
 
-`POST`  {% /mark %}
+Register callback URLs and rotate signing secrets for background events.
 
- `/v1beta/voices`
-  * Create and manage custom prompted or replicated voices for text-to-speech.
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Credentials](/api-reference/credentials)
 
-  * [Batch API](/api-reference/batch-api)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+<td>
 
-`POST`  {% /mark %}
+`POST` `/v1beta/credentials`
 
- `/v1beta/batches`
-  * Submit asynchronous content generation and embedding jobs at lower cost.
+</td>
+<td>
 
-  ---
+Store and manage external service credentials used by agents and tools.
 
-  * [Embeddings](/api-reference/embeddings)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</td>
+</tr>
+</tbody>
+</table>
 
-`POST`  {% /mark %}
+Data, audio, and scale
 
- `/v1beta/models/{model}:embedContent`
-  * Generate vector embeddings for semantic search, classification, and clustering.
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+API
 
-  * [Tokens](/api-reference/tokens)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+</th>
+<th>
 
-`POST`  {% /mark %}
+Endpoint
 
- `/v1beta/models/{model}:countTokens`
-  * Count input tokens before sending a request.
-  {% /table %}
+</th>
+<th>
 
-  {% /tab %}
+Description
 
-  {% tab label=Legacy (generateContent) %}
-  Start new projects on the [Interactions API](/api-reference/interactions-api) or
-    follow the [Migration guide](/docs/migrate-to-interactions). Existing
-    integrations remain supported on the endpoints below.
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% table %}
-  * API
-  * Endpoint
-  * Description
+[Files API](/api-reference/files)
 
-  ---
+</th>
+<th>
 
-  * [`generateContent`](/api-reference/generate-content/generate-content)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+`POST` `/v1beta/files`
 
-`POST`  {% /mark %}
+</th>
+<th>
 
- `/v1beta/models/{model}:generateContent`
-  * Unary text and multimodal generation for existing `generateContent` integrations.
+Upload and manage large audio, image, video, and document files for prompts.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [`streamGenerateContent`](/api-reference/generate-content/stream-generate-content)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+[File Search](/api-reference/file-search/file-search-stores)
 
-`POST`  {% /mark %}
+</td>
+<td>
 
- `/v1beta/models/{model}:streamGenerateContent`
-  * Server-sent event streaming for existing `generateContent` integrations.
+`POST` `/v1beta/fileSearchStores`
 
-  ---
+</td>
+<td>
 
-  * [`createToken`](/api-reference/generate-content/create-token)
-  *   {% mark class="http-post" %}
-  {% icon name="north_east" /%}
+Chunk, index, and query [documents](/api-reference/file-search/documents) for managed retrieval grounding.
 
-`POST`  {% /mark %}
+</td>
+</tr>
+<tr>
+<td>
 
- `/v1alpha/auth_tokens`
-  * Provision short-lived ephemeral authentication tokens for client-side Live API sessions.
-  {% /table %}
+[Caching](/api-reference/caching)
 
-  {% /tab %}
+</td>
+<td>
 
-{% /tabs %}
+`POST` `/v1beta/cachedContents`
 
-## SDK references  {% id="sdk-references" %}
+</td>
+<td>
+
+Pin shared prompt context on supported models to reduce repeated input cost.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Voices](/api-reference/voices)
+
+</td>
+<td>
+
+`POST` `/v1beta/voices`
+
+</td>
+<td>
+
+Create and manage custom prompted or replicated voices for text-to-speech.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Batch API](/api-reference/batch-api)
+
+</td>
+<td>
+
+`POST` `/v1beta/batches`
+
+</td>
+<td>
+
+Submit asynchronous content generation and embedding jobs at lower cost.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Embeddings](/api-reference/embeddings)
+
+</td>
+<td>
+
+`POST` `/v1beta/models/{model}:embedContent`
+
+</td>
+<td>
+
+Generate vector embeddings for semantic search, classification, and clustering.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Tokens](/api-reference/tokens)
+
+</td>
+<td>
+
+`POST` `/v1beta/models/{model}:countTokens`
+
+</td>
+<td>
+
+Count input tokens before sending a request.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Legacy (generateContent)
+
+Start new projects on the [Interactions API](/api-reference/interactions-api) or
+follow the [Migration guide](/docs/migrate-to-interactions). Existing
+integrations remain supported on the endpoints below.
+
+<table>
+<thead>
+<tr>
+<th>
+
+API
+
+</th>
+<th>
+
+Endpoint
+
+</th>
+<th>
+
+Description
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+[`generateContent`](/api-reference/generate-content/generate-content)
+
+</th>
+<th>
+
+`POST` `/v1beta/models/{model}:generateContent`
+
+</th>
+<th>
+
+Unary text and multimodal generation for existing `generateContent` integrations.
+
+</th>
+</tr>
+<tr>
+<td>
+
+[`streamGenerateContent`](/api-reference/generate-content/stream-generate-content)
+
+</td>
+<td>
+
+`POST` `/v1beta/models/{model}:streamGenerateContent`
+
+</td>
+<td>
+
+Server-sent event streaming for existing `generateContent` integrations.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[`createToken`](/api-reference/generate-content/create-token)
+
+</td>
+<td>
+
+`POST` `/v1alpha/auth_tokens`
+
+</td>
+<td>
+
+Provision short-lived ephemeral authentication tokens for client-side Live API sessions.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## SDK references {#sdk-references}
 
 Generated client, method, and type documentation for the official Google GenAI
 SDKs.
 
-{% card-grid columns="3" %}
-  {% card description="Reference for the google-genai Python SDK, including sync and async clients." href="https://googleapis.github.io/python-genai/" subtitle="pip install google-genai" title="Python" variant="stacked-icon" /%}
+[Python](https://googleapis.github.io/python-genai/) — pip install google-genai — Reference for the google-genai Python SDK, including sync and async clients.
 
-  {% card description="Reference for the @google/genai SDK for Node.js and TypeScript." href="https://googleapis.github.io/js-genai/" subtitle="npm install @google/genai" title="TypeScript and JavaScript" variant="stacked-icon" /%}
+[TypeScript and JavaScript](https://googleapis.github.io/js-genai/) — npm install @google/genai — Reference for the @google/genai SDK for Node.js and TypeScript.
 
-  {% card description="Package reference for google.golang.org/genai on pkg.go.dev." href="https://pkg.go.dev/google.golang.org/genai" subtitle="go get google.golang.org/genai" title="Go" variant="stacked-icon" /%}
+[Go](https://pkg.go.dev/google.golang.org/genai) — go get google.golang.org/genai — Package reference for google.golang.org/genai on pkg.go.dev.
 
-  {% card description="Javadoc reference for the com.google.genai Java SDK." href="https://googleapis.github.io/java-genai/javadoc/" subtitle="com.google.genai:google-genai" title="Java" variant="stacked-icon" /%}
+[Java](https://googleapis.github.io/java-genai/javadoc/) — com.google.genai:google-genai — Javadoc reference for the com.google.genai Java SDK.
 
-  {% card description="Reference for the Google.GenAI .NET SDK." href="https://googleapis.github.io/dotnet-genai/" subtitle="dotnet add package Google.GenAI" title=C# (.NET) variant="stacked-icon" /%}
+[C# (.NET)](https://googleapis.github.io/dotnet-genai/) — dotnet add package Google.GenAI — Reference for the Google.GenAI .NET SDK.
 
-  {% card description="Install SDK packages, configure environment variables, or migrate from legacy libraries." href="/docs/libraries" subtitle="/docs/libraries" title="Installation and migration" variant="stacked-icon" /%}
-
-{% /card-grid %}
+[Installation and migration](/docs/libraries) — /docs/libraries — Install SDK packages, configure environment variables, or migrate from legacy libraries.
 

@@ -11,639 +11,780 @@ accepts text, image, video, and audio input. It supports spatial reasoning,
 video understanding, agentic code execution, multi-step tool
 orchestration, and multi-robot coordination.
 
-{% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-robotics-er-2-preview" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-robotics-er-2-preview)
 
 ## Documentation
 
 Visit the [Robotics](/docs/robotics-overview) page for full coverage
 of features and capabilities.
 
-## gemini-robotics-er-2-preview  {% id="gemini-robotics-er-2-preview" %}
+## gemini-robotics-er-2-preview {#gemini-robotics-er-2-preview}
 
-{% tabs %}
-  {% tab title="Gemini Robotics ER 2 Preview" %}
-  {% table %}
-  * Property
-  * Description
+Gemini Robotics ER 2 Preview
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  * `gemini-robotics-er-2-preview`
+Description
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+Model code
 
-  {% /section %}
+</th>
+<th>
 
-  *   **Inputs** Text, images, video, audio
+`gemini-robotics-er-2-preview`
 
-  **Output** Text
+</th>
+</tr>
+<tr>
+<td>
 
+Supported data types
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+**Inputs**
+Text, images, video, audio
 
-  {% /section %}
+**Output**
+Text
 
-  *   **Input token limit** 131,072
+</td>
+</tr>
+<tr>
+<td>
 
-  **Output token limit** 65,536
+Token limits[[*]](/docs/tokens)
 
+</td>
+<td>
 
-  ---
+**Input token limit**
+131,072
 
-  *   {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+**Output token limit**
+65,536
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation) Not supported
+Capabilities
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Code execution**](/docs/code-execution) Supported
+[**Audio generation**](/docs/speech-generation)
+Not supported
 
-  {% /section %}
+[**Code execution**](/docs/code-execution)
+Supported
 
-  {% section %}
-  [**Computer use**](/docs/computer-use) Supported
+[**Computer use**](/docs/computer-use)
+Supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
+Supported
 
-  {% section %}
-  [**Context caching**](/docs/caching) Supported
+[**File search**](/docs/file-search)
+Supported
 
-  {% /section %}
+[**Function calling**](/docs/function-calling)
+Supported
 
-  {% section %}
-  [**File search**](/docs/file-search) Supported
+[**Grounding with Google Maps**](/docs/maps-grounding)
+Supported
 
-  {% /section %}
+[**Grounding with Google Search**](/docs/google-search)
+Supported
 
-  {% section %}
-  [**Function calling**](/docs/function-calling) Supported
+[**Image generation**](/docs/image-generation)
+Not supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
+Not supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding) Supported
+[**Structured outputs**](/docs/structured-output)
+Supported
 
-  {% /section %}
+[**Thinking**](/docs/thinking)
+Supported
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search) Supported
+[**URL context**](/docs/url-context)
+Supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Image generation**](/docs/image-generation) Not supported
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Live API**](/docs/live-api) Not supported
+[**Batch API**](/docs/batch-api)
+Supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
+Not supported
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output) Supported
+[**Priority inference**](/docs/priority-inference)
+Not supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Thinking**](/docs/thinking) Supported
+Versions
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**URL context**](/docs/url-context) Supported
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Preview: `gemini-robotics-er-2-preview`
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Latest update
 
+</td>
+<td>
 
-  ---
+July 2026
 
-  *   {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Model card
 
-  *   {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api) Supported
+</td>
+<td>
 
-  {% /section %}
+[Model card](https://deepmind.google/models/model-cards/gemini-robotics-er-2/)
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference) Not supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Pricing
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference) Not supported
+</td>
+<td>
 
-  {% /section %}
+See the Pricing section on this page.
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
+Gemini Robotics ER 2 Streaming Preview
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-  Preview: `gemini-robotics-er-2-preview`
+Description
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Model code
 
-  {% /section %}
+</th>
+<th>
 
-  * July 2026
+`gemini-robotics-er-2-streaming-preview`
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+Supported data types
 
-  {% /section %}
+</td>
+<td>
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-robotics-er-2/)
+**Inputs**
+Text, images, video, audio
 
-  ---
+**Output**
+Text
 
-  *   {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Token limits[[*]](/docs/tokens)
 
-  * See the Pricing section on this page.
-  {% /table %}
+</td>
+<td>
 
-  {% /tab %}
+**Input token limit**
+131,072
 
-  {% tab title="Gemini Robotics ER 2 Streaming Preview" %}
-  {% table %}
-  * Property
-  * Description
+**Output token limit**
+65,536
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+Capabilities
 
-  {% /section %}
+</td>
+<td>
 
-  * `gemini-robotics-er-2-streaming-preview`
+[**Audio generation**](/docs/speech-generation)
+Not supported
 
-  ---
+[**Code execution**](/docs/code-execution)
+Not supported
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+[**Computer use**](/docs/computer-use)
+Not supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
+Not supported
 
-  *   **Inputs** Text, images, video, audio
+[**File search**](/docs/file-search)
+Not supported
 
-  **Output** Text
+[**Function calling**](/docs/function-calling)
+Supported
 
+[**Grounding with Google Maps**](/docs/maps-grounding)
+Not supported
 
-  ---
+[**Grounding with Google Search**](/docs/google-search)
+Supported
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+[**Image generation**](/docs/image-generation)
+Not supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
+Supported
 
-  *   **Input token limit** 131,072
+[**Structured outputs**](/docs/structured-output)
+Not supported
 
-  **Output token limit** 65,536
+[**Thinking**](/docs/thinking)
+Supported
 
+[**URL context**](/docs/url-context)
+Not supported
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+Consumption options
 
-  {% /section %}
+</td>
+<td>
 
-  *   {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation) Not supported
+[**Batch API**](/docs/batch-api)
+Not supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
+Not supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution) Not supported
+[**Priority inference**](/docs/priority-inference)
+Not supported
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Computer use**](/docs/computer-use) Not supported
+Versions
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Context caching**](/docs/caching) Not supported
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Preview: `gemini-robotics-er-2-streaming-preview`
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**File search**](/docs/file-search) Not supported
+Latest update
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Function calling**](/docs/function-calling) Supported
+July 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding) Not supported
+Model card
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search) Supported
+[Model card](https://deepmind.google/models/model-cards/gemini-robotics-er-2/)
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Image generation**](/docs/image-generation) Not supported
+Pricing
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Live API**](/docs/live-api) Supported
+See the Pricing section on this page.
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output) Not supported
+Gemini Robotics ER 1.6 Preview
 
-  {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
-  {% section %}
-  [**Thinking**](/docs/thinking) Supported
+Property
 
-  {% /section %}
+</th>
+<th>
 
-  {% section %}
-  [**URL context**](/docs/url-context) Not supported
+Description
 
-  {% /section %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% /section %}
+Model code
 
+</th>
+<th>
 
-  ---
+`gemini-robotics-er-1.6-preview`
 
-  *   {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</th>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Supported data types
 
-  *   {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api) Not supported
+</td>
+<td>
 
-  {% /section %}
+**Inputs**
+Text, images, video, audio
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference) Not supported
+**Output**
+Text
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference) Not supported
+Token limits[[*]](/docs/tokens)
 
-  {% /section %}
+</td>
+<td>
 
-  {% /section %}
+**Input token limit**
+131,072
 
+**Output token limit**
+65,536
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Capabilities
 
-  {% /section %}
+</td>
+<td>
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-  Preview: `gemini-robotics-er-2-streaming-preview`
+[**Audio generation**](/docs/speech-generation)
+Not supported
 
-  ---
+[**Code execution**](/docs/code-execution)
+Supported
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+[**Computer use**](/docs/computer-use)
+Supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
+Supported
 
-  * July 2026
+[**File search**](/docs/file-search)
+Supported
 
-  ---
+[**Function calling**](/docs/function-calling)
+Supported
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model card
+[**Grounding with Google Maps**](/docs/maps-grounding)
+Supported
 
-  {% /section %}
+[**Grounding with Google Search**](/docs/google-search)
+Supported
 
-  * [Model card](https://deepmind.google/models/model-cards/gemini-robotics-er-2/)
+[**Image generation**](/docs/image-generation)
+Not supported
 
-  ---
+[**Live API**](/docs/live-api)
+Not supported
 
-  *   {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+[**Structured outputs**](/docs/structured-output)
+Supported
 
-  {% /section %}
+[**Thinking**](/docs/thinking)
+Supported
 
-  * See the Pricing section on this page.
-  {% /table %}
+[**URL context**](/docs/url-context)
+Supported
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% tab title="Gemini Robotics ER 1.6 Preview" %}
-  {% table %}
-  * Property
-  * Description
+Consumption options
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+[**Batch API**](/docs/batch-api)
+Supported
 
-  {% /section %}
+[**Flex inference**](/docs/flex-inference)
+Supported
 
-  * `gemini-robotics-er-1.6-preview`
+[**Priority inference**](/docs/priority-inference)
+Supported
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+Versions
 
-  {% /section %}
+</td>
+<td>
 
-  *   **Inputs** Text, images, video, audio
+Read the [model version patterns](/docs/models#model-versions) for more details.
+Shut down: `gemini-robotics-er-1.6-preview`
 
-  **Output** Text
+</td>
+</tr>
+<tr>
+<td>
 
+Latest update
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits[[*]](/docs/tokens)
+December 2025
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *   **Input token limit** 131,072
+Knowledge cutoff
 
-  **Output token limit** 65,536
+</td>
+<td>
 
+January 2025
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  *   {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+## Pricing {#pricing}
 
-  {% /section %}
+Standard
 
-  *   {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation) Not supported
+<table>
+<thead>
+<tr>
+<th>
 
-  {% /section %}
+Feature
 
-  {% section %}
-  [**Code execution**](/docs/code-execution) Supported
+</th>
+<th>
 
-  {% /section %}
+Free Tier
 
-  {% section %}
-  [**Computer use**](/docs/computer-use) Supported
+</th>
+<th>
 
-  {% /section %}
+Paid Tier, per 1M tokens in USD
 
-  {% section %}
-  [**Context caching**](/docs/caching) Supported
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% /section %}
+Input price
 
-  {% section %}
-  [**File search**](/docs/file-search) Supported
+</th>
+<th>
 
-  {% /section %}
+Free of charge
 
-  {% section %}
-  [**Function calling**](/docs/function-calling) Supported
+</th>
+<th>
 
-  {% /section %}
+$1.00 (text / image / video / audio) through December 31, 2026. \\
+$2.00 (text / image / video / audio) starting January 1, 2027.
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding) Supported
+</th>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Output price (including thinking tokens)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search) Supported
+</td>
+<td>
 
-  {% /section %}
+Free of charge
 
-  {% section %}
-  [**Image generation**](/docs/image-generation) Not supported
+</td>
+<td>
 
-  {% /section %}
+$5.00 through December 31, 2026. \\
+$10.00 starting January 1, 2027.
 
-  {% section %}
-  [**Live API**](/docs/live-api) Not supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Context caching price
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output) Supported
+</td>
+<td>
 
-  {% /section %}
+Not available
 
-  {% section %}
-  [**Thinking**](/docs/thinking) Supported
+</td>
+<td>
 
-  {% /section %}
+$0.10 through December 31, 2026. \\
+$0.20 starting January 1, 2027. \\
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
 
-  {% section %}
-  [**URL context**](/docs/url-context) Supported
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Grounding with Google Search
 
-  {% /section %}
+</td>
+<td>
 
+Not available
 
-  ---
+</td>
+<td>
 
-  *   {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *   {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api) Supported
+Used to improve our products
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference) Supported
+[Yes](/docs/terms)
 
-  {% /section %}
+</td>
+<td>
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference) Supported
+[No](/docs/terms)
 
-  {% /section %}
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% /section %}
+Batch
 
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Feature
 
-  *   {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</th>
+<th>
 
-  {% /section %}
+Free Tier
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-  Shut down: `gemini-robotics-er-1.6-preview`
+</th>
+<th>
 
-  ---
+Paid Tier, per 1M tokens in USD
 
-  *   {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  {% /section %}
+Input price
 
-  * December 2025
+</th>
+<th>
 
-  ---
+Not available
 
-  *   {% section class="model-property" %}
-  {% icon name="cognition_2" /%}Knowledge cutoff
+</th>
+<th>
 
-  {% /section %}
+$0.50 (text / image / video / audio) through December 31, 2026. \\
+$1.00 (text / image / video / audio) starting January 1, 2027.
 
-  * January 2025
-  {% /table %}
+</th>
+</tr>
+<tr>
+<td>
 
-  {% /tab %}
+Output price (including thinking tokens)
 
-{% /tabs %}
+</td>
+<td>
 
-## Pricing  {% id="pricing" %}
+Not available
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+<td>
 
-  ---
+$2.50 through December 31, 2026. \\
+$5.00 starting January 1, 2027.
 
-  * Input price
-  * Free of charge
-  * $1.00 (text / image / video / audio) through December 31, 2026. \\
-  $2.00 (text / image / video / audio) starting January 1, 2027.
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Context caching price
 
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $5.00 through December 31, 2026. \\
-  $10.00 starting January 1, 2027.
+</td>
+<td>
 
-  ---
+Not available
 
-  * Context caching price
-  * Not available
-  * $0.10 through December 31, 2026. \\
-  $0.20 starting January 1, 2027. \\
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+</td>
+<td>
 
-  ---
+$0.05 through December 31, 2026. \\
+$0.10 starting January 1, 2027. \\
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
 
-  * Grounding with Google Search
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Grounding with Google Search
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+</td>
+<td>
 
-  {% /tab %}
+Not available
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+</td>
+<td>
 
-  ---
+5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  * Input price
-  * Not available
-  * $0.50 (text / image / video / audio) through December 31, 2026. \\
-  $1.00 (text / image / video / audio) starting January 1, 2027.
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Used to improve our products
 
-  * Output price (including thinking tokens)
-  * Not available
-  * $2.50 through December 31, 2026. \\
-  $5.00 starting January 1, 2027.
+</td>
+<td>
 
-  ---
+[Yes](/docs/terms)
 
-  * Context caching price
-  * Not available
-  * $0.05 through December 31, 2026. \\
-  $0.10 starting January 1, 2027. \\
-  $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
-  $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+</td>
+<td>
 
-  ---
+[No](/docs/terms)
 
-  * Grounding with Google Search
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
+</td>
+</tr>
+</tbody>
+</table>
 

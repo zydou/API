@@ -6,378 +6,257 @@
 
 # Listing environments
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
-{% /callout %}
-
-{% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `https://generativelanguage.googleapis.com/v1beta/environments`
+`GET` `https://generativelanguage.googleapis.com/v1beta/environments`
 
 Lists environments.
 
-{% two-column-layout %}
-  {% left-column %}
-## Parameters  {% class="hide-from-toc" id="parameters" %}
+## Parameters {#parameters .hide-from-toc}
 
-  {% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
+**mode**: `string enum`
 
-  Optional. Filter environments by compute lifecycle mode.
+Optional. Filter environments by compute lifecycle mode.
 
-  {% /summary %}
+Possible values:
 
-  Possible values:
+- `on_demand`
+- `self_hosted`
 
-  - `on_demand`
-  - `self_hosted`
+**page_size**: `integer`
 
-  {% /details %}
+Optional. Maximum number of environments to return. If unspecified, defaults to 50. Maximum is 1000.
 
-  {% hr /%}
+**page_token**: `string`
 
-  **page_size**: `integer`
+Optional. Pagination token.
 
-  Optional. Maximum number of environments to return. If unspecified, defaults to 50. Maximum is 1000.
+**Example request** {.example-heading}
 
-  {% hr /%}
+REST
 
-  **page_token**: `string`
+```sh
+curl -X GET https://generativelanguage.googleapis.com/v1beta/environments \
+  -H "x-goog-api-key: $GEMINI_API_KEY"
+```
 
-  Optional. Pagination token.
+Python
 
-  {% /section %}
+```python
+from google import genai
 
-  {% /left-column %}
+client = genai.Client(http_options={"api_version": "v1beta"})
+response = client.environments.list()
+for environment in response.environments or []:
+  print(environment.id)
+```
 
-  {% right-column class="sticky" %}
-  **Example request** {% class="example-heading" %}
+JavaScript
 
-  {% tabs %}
-  {% tab label="REST" %}
-  ```sh
-  curl -X GET https://generativelanguage.googleapis.com/v1beta/environments \
-    -H "x-goog-api-key: $GEMINI_API_KEY"
-  ```
+```javascript
+import {GoogleGenAI} from '@google/genai';
 
-  {% /tab %}
+const ai = new GoogleGenAI({apiVersion: 'v1beta'});
+const response = await ai.environments.list();
+for (const env of response.environments ?? []) {
+  console.log(env.id);
+}
+```
 
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  response = client.environments.list()
-  for environment in response.environments or []:
-    print(environment.id)
-  ```
+Java
 
-  {% /tab %}
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.environments.Environment;
+import com.google.genai.gaos.models.operations.ListEnvironmentsResponse;
+import com.google.genai.types.HttpOptions;
+import java.util.List;
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import {GoogleGenAI} from '@google/genai';
-  
-  const ai = new GoogleGenAI({apiVersion: 'v1beta'});
-  const response = await ai.environments.list();
-  for (const env of response.environments ?? []) {
-    console.log(env.id);
-  }
-  ```
+Client client =
+    Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+ListEnvironmentsResponse response = client.environments.listEnvironmentsDirect();
+for (com.google.genai.gaos.models.environments.Environment env :
+    response.listEnvironmentsResponse().flatMap(res -> res.environments()).orElse(List.of())) {
+  System.out.println(env.id().orElse(""));
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.environments.Environment;
-  import com.google.genai.gaos.models.operations.ListEnvironmentsResponse;
-  import com.google.genai.types.HttpOptions;
-  import java.util.List;
-  
-  Client client =
-      Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
-  ListEnvironmentsResponse response = client.environments.listEnvironmentsDirect();
-  for (com.google.genai.gaos.models.environments.Environment env :
-      response.listEnvironmentsResponse().flatMap(res -> res.environments()).orElse(List.of())) {
-    System.out.println(env.id().orElse(""));
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, &genai.ClientConfig{
-          HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Environments.ListEnvironments(ctx, operations.ListEnvironmentsRequest{})
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      if res.ListEnvironmentsResponse != nil {
-          for _, env := range res.ListEnvironmentsResponse.Environments {
-              if env.ID != "" {
-                  fmt.Println(env.ID)
-              }
-          }
-      }
-  }
-  ```
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, &genai.ClientConfig{
+        HTTPOptions: genai.HTTPOptions{APIVersion: "v1beta"},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
+    res, err := client.Environments.ListEnvironments(ctx, operations.ListEnvironmentsRequest{})
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tabs %}
+    if res.ListEnvironmentsResponse != nil {
+        for _, env := range res.ListEnvironmentsResponse.Environments {
+            if env.ID != "" {
+                fmt.Println(env.ID)
+            }
+        }
+    }
+}
+```
 
-  {% /right-column %}
+## Response {#response .hide-from-toc}
 
-{% /two-column-layout %}
+**environments**: [`Environment`](/api-reference/environments/list-environments#Resource:Environment) `array`
 
-## Response  {% class="hide-from-toc" id="response" %}
+Environments belonging to the provided project.
 
-{% section class="api-ref-property-list" %}
-  **environments**: [`Environment`](/api-reference/environments/list-environments#Resource:Environment) `array`
+**next_page_token**: `string`
 
-  Environments belonging to the provided project.
+Pagination token.
 
-  {% hr /%}
+## Resources {#resources .hide-from-toc}
 
-  **next_page_token**: `string`
-
-  Pagination token.
-
-{% /section %}
-
-## Resources  {% class="hide-from-toc" id="resources" %}
-
-### Environment  {% class="hide-from-toc" id="Resource:Environment" %}
+### Environment {#Resource:Environment .hide-from-toc}
 
 An execution environment for an agent.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **id**: {% mark %}required{% /mark %} `string`
+**id**: required `string`
 
-  Output only. The ID of the environment.
+Output only. The ID of the environment.
 
-  {% hr /%}
+**sources**: `Source array`
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+Sources to be mounted into the environment.
 
-  Sources to be mounted into the environment.
+**type**: `string enum`
 
-  {% /summary %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  {% /summary %}
+**source**: `string`
 
-  Possible values:
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+**target**: `string`
 
-  {% /details %}
+Where the source should appear in the environment.
 
-  **source**: `string`
+**content**: `string`
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+The inline content if `type` is `INLINE`.
 
-  **target**: `string`
+**encoding**: `string`
 
-  Where the source should appear in the environment.
+Optional encoding for inline content (e.g. `base64`).
 
-  **content**: `string`
+**created**: `string`
 
-  The inline content if `type` is `INLINE`.
+Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  **encoding**: `string`
+**updated**: `string`
 
-  Optional encoding for inline content (e.g. `base64`).
+Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  {% /details %}
+**last_accessed**: `string`
 
-  {% hr /%}
+Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  **created**: `string`
+**status**: `string enum`
 
-  Output only. The time at which the environment was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+Output only. The status of the environment container.
 
-  {% hr /%}
+Possible values:
 
-  **updated**: `string`
+- `active`: Output only. The status of the environment container.
+- `expired`: Output only. The status of the environment container.
 
-  Output only. The time at which the environment was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  {% hr /%}
+Network configuration for the environment.
 
-  **last_accessed**: `string`
+**Possible Types:** {.api-ref-label}
 
-  Output only. The time at which the environment was last accessed in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+**EnvironmentNetworkEgressAllowlist**
 
-  {% hr /%}
+Network egress configuration for the environment.
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+**allowlist**: `EgressRule array` or `string enum`
 
-  Output only. The status of the environment container.
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  Possible values:
+**EgressRule array**
 
-  - `active`: Output only. The status of the environment container.
-  - `expired`: Output only. The status of the environment container.
+A single domain allowlist rule with optional header injection.
 
-  {% /details %}
+**domain**: required `string`
 
-  {% hr /%}
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**transform**: `object`
 
-  Network configuration for the environment.
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  {% /summary %}
+**credential**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Optional. Reference to a server-managed Credential resource by ID.
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+**string enum**
 
-  {% /summary %}
+Possible values:
 
-  Network egress configuration for the environment.
+- `disabled`: All network egress is blocked.
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+**string enum**
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+Possible values:
 
-  {% /summary %}
+- `disabled`: All network egress is blocked.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**file_count**: `string`
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
+Output only. The number of files in the environment, output only.
 
-  {% /summary %}
+**size_bytes**: `string`
 
-  A single domain allowlist rule with optional header injection.
+Output only. The total size of the environment files in bytes, output only.
 
-  **domain**: {% mark %}required{% /mark %} `string`
+**mode**: `string enum`
 
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
+Output only. The compute lifecycle mode for this environment.
 
-  **transform**: `object`
+Possible values:
 
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
+- `on_demand`: Output only. The compute lifecycle mode for this environment.
+- `self_hosted`: Output only. The compute lifecycle mode for this environment.
 
-  **credential**: `string`
+**custom_config**: `object`
 
-  Optional. Reference to a server-managed Credential resource by ID.
+Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
 
-  {% /details %}
+**environment_key**: `string`
 
-  {% details %}
-  {% summary %}
-  **string enum**
-
-  {% /summary %}
-
-  Possible values:
-
-  - `disabled`: All network egress is blocked.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string enum**
-
-  {% /summary %}
-
-  Possible values:
-
-  - `disabled`: All network egress is blocked.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **file_count**: `string`
-
-  Output only. The number of files in the environment, output only.
-
-  {% hr /%}
-
-  **size_bytes**: `string`
-
-  Output only. The total size of the environment files in bytes, output only.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
-
-  Output only. The compute lifecycle mode for this environment.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `on_demand`: Output only. The compute lifecycle mode for this environment.
-  - `self_hosted`: Output only. The compute lifecycle mode for this environment.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **custom_config**: `object`
-
-  Output only. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only populated for `self_hosted` environments when configured.
-
-  {% hr /%}
-
-  **environment_key**: `string`
-
-  Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.
-
-{% /section %}
+Output only. Secret token generated upon environment creation for self_hosted environments. Used by the self-hosted sandbox daemon to authenticate polling and streaming requests. Only returned when the environment is created; omitted when getting or listing environments later.
 

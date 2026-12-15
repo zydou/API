@@ -6,99 +6,129 @@
 
 # Lyria RealTime experimental
 
-{% callout type="caution" %}
-  Lyria RealTime (`lyria-realtime-exp`) is
-  [deprecated](/docs/deprecations#lyria-preview-models) and will shut down on
-  December 15, 2026. Starting on that date, it will no longer be available in the
-  Gemini API or Google AI Studio. API requests won't automatically reroute. Live
-  Music sessions will fail with WebSocket close errors, and REST calls to
-  `lyria-realtime-exp` will return HTTP `4xx` errors.
+> **Warning:**
+> 
+> Lyria RealTime (`lyria-realtime-exp`) is
+> [deprecated](/docs/deprecations#lyria-deprecated-models) and was shut down on
+> December 15, 2026. It is no longer available in the Gemini API or Google AI
+> Studio, and the API doesn't automatically reroute requests. Live Music API
+> sessions fail with WebSocket close errors, and REST calls to
+> `lyria-realtime-exp` return HTTP `4xx` errors.
+> 
+> The [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint)
+> supported only the `lyria-realtime-exp` model. Real-time streaming music
+> generation and the Google GenAI SDK `live.music.connect` methods are no longer
+> available.
+> 
+> Remove or disable calls to `lyria-realtime-exp`. For non-real-time music
+> generation, use [`lyria-4`](/docs/models/lyria-4),
+> [`lyria-3.5`](/docs/models/lyria-3.5), or
+> [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview). See
+> [Generate and edit music with Lyria](/docs/music-generation).
 
-  The [Live Music API](/api-reference/live-music) (`BidiGenerateMusic` endpoint)
-  supports only the `lyria-realtime-exp` model. Real-time streaming music
-  generation will end, and the Google GenAI SDK `live.music.connect` methods will
-  no longer work on the same date.
+Lyria RealTime (`lyria-realtime-exp`) was an experimental model for real-time
+streaming music generation that was shut down on December 15, 2026. It streamed
+48 kHz stereo PCM audio over WebSockets with weighted prompt steering,
+generating instrumental audio by default with an optional `VOCALIZATION`
+generation mode.
 
-  Remove or disable calls to `lyria-realtime-exp` before December 15, 2026. For
-  non-real-time music generation, use the [`lyria-3.5`](/docs/models/lyria-3.5) or
-  [`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models. See
-  [Generate music with Lyria 3.5](/docs/music-generation).
-
-{% /callout %}
-
-Lyria RealTime (`lyria-realtime-exp`) is a deprecated experimental model for
-real-time streaming music generation. The model will shut down on December 15,
-2026. It streams 48 kHz stereo PCM audio over WebSockets with weighted prompt
-steering. It generates instrumental audio by default and supports an optional
-`VOCALIZATION` generation mode.
-
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 The
 [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation)
-guide remains available for reference before shutdown on December 15, 2026.
-For non-real-time music generation alternatives using the
-[`lyria-3.5`](/docs/models/lyria-3.5) and
-[`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) models, see
-[Generate music with Lyria 3.5](/docs/music-generation).
+guide remains available as archived reference documentation after the December
+15, 2026 shutdown. For non-real-time music generation alternatives using
+[`lyria-4`](/docs/models/lyria-4), [`lyria-3.5`](/docs/models/lyria-3.5), and
+[`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview), see
+[Generate and edit music with Lyria](/docs/music-generation).
 
-## lyria-realtime-exp  {% id="lyria-realtime-exp" %}
+## lyria-realtime-exp {#lyria-realtime-exp}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * **Gemini API**
-    `lyria-realtime-exp`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+**Gemini API**
+`lyria-realtime-exp`
 
-  * **Input**
-    Text (Weighted prompts)
-    **Output**
-    Audio (Raw 16-bit PCM)
+</th>
+</tr>
+<tr>
+<td>
 
-  ---
+Supported data types
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Streaming limits
+</td>
+<td>
 
-    {% /section %}
+**Input**
+Text (Weighted prompts)
+**Output**
+Audio (Raw 16-bit PCM)
 
-  * **Sample rate**
-    48kHz (Stereo)
-    **Control latency**
-    Maximum 2 seconds
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Streaming limits
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+</td>
+<td>
 
-    {% /section %}
+**Sample rate**
+48kHz (Stereo)
+**Control latency**
+Maximum 2 seconds
 
-  * Read the [model version patterns](/docs/models#model-versions) for more details.
-    Deprecated (Experimental): `lyria-realtime-exp` (shuts down on December 15, 2026, with no automatic rerouting)
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+Versions
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+</td>
+<td>
 
-    {% /section %}
+Read the [model version patterns](/docs/models#model-versions) for more details.
 
-  * May 2025
-{% /table %}
+*   *Shut down*: `lyria-realtime-exp`
+
+</td>
+</tr>
+<tr>
+<td>
+
+Latest update
+
+</td>
+<td>
+
+May 2025
+
+</td>
+</tr>
+</tbody>
+</table>
 

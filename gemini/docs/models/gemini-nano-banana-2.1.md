@@ -29,301 +29,395 @@ segmentation, use [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3)
 *   Grounding with Google Web and Image Search
 *   Configurable Thinking levels (`minimal`, `medium` default, and `high`)
 
-{% button href="https://aistudio.google.com?model=gemini-nano-banana-2.1" variant="ais" %}Try in Google AI Studio{% /button %}
+[Try in Google AI Studio](https://aistudio.google.com?model=gemini-nano-banana-2.1)
 
-{% callout type="info" %}
-  Use your coding agent to migrate to Gemini Nano Banana 2.1:
+> **Info:**
+> 
+> Use your coding agent to migrate to Gemini Nano Banana 2.1:
+> 
+> ```prompt
+> Migrate this project's image generation code to gemini-nano-banana-2.1 using https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
+> ```
 
-  ```prompt
-  Migrate this project's image generation code to gemini-nano-banana-2.1 using https://aistudio.google.com/docs/models/gemini-nano-banana-2.1.md and https://raw.githubusercontent.com/google-gemini/gemini-skills/main/skills/gemini-api-dev/SKILL.md. Ask me to confirm which files or directories to edit first.
-  ```
-
-{% /callout %}
-
-## Documentation  {% id="documentation" %}
+## Documentation {#documentation}
 
 Visit the [Image generation](/docs/image-generation) page for full coverage of
 features and capabilities.
 
-## gemini-nano-banana-2.1  {% id="gemini-nano-banana-2-1" %}
+## gemini-nano-banana-2.1 {#gemini-nano-banana-2-1}
 
-{% table variant="model" %}
-  * Property
-  * Description
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Property
 
-  *     {% section class="model-property" %}
-  {% icon name="id_card" /%}Model code
+</th>
+<th>
 
-    {% /section %}
+Description
 
-  * `gemini-nano-banana-2.1`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Model code
 
-  *     {% section class="model-property" %}
-  {% icon name="save" /%}Supported data types
+</th>
+<th>
 
-    {% /section %}
+`gemini-nano-banana-2.1`
 
-  *     **Inputs** Text, Image, Video, and PDF
+</th>
+</tr>
+<tr>
+<td>
 
-    **Output** Image and Text
+Supported data types
 
+</td>
+<td>
 
-  ---
+**Inputs**
+Text, Image, Video, and PDF
 
-  *     {% section class="model-property" %}
-  {% icon name="token_auto" /%}Token limits{% sup %}[[*]](/docs/tokens){% /sup %}
+**Output**
+Image and Text
 
-    {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  *     **Input token limit** 131,072
+Token limits[[*]](/docs/tokens)
 
-    **Output token limit** 32,768
+</td>
+<td>
 
+**Input token limit**
+131,072
 
-  ---
+**Output token limit**
+32,768
 
-  *     {% section class="model-property" %}
-  {% icon name="handyman" /%}Capabilities
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Capabilities
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Audio generation**](/docs/speech-generation)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Audio generation**](/docs/speech-generation)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Code execution**](/docs/code-execution)
+[**Code execution**](/docs/code-execution)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Context caching**](/docs/caching)
 
-  {% section %}
-  [**Context caching**](/docs/caching)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**File search**](/docs/file-search)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**File search**](/docs/file-search)
+[**Function calling**](/docs/function-calling)
 
-  {% badge type="not-supported" /%}
+not-supported
 
-  {% /section %}
+[**Grounding with Google Maps**](/docs/maps-grounding)
 
-  {% section %}
-  [**Function calling**](/docs/function-calling)
+not-supported
 
-  {% badge type="not-supported" /%}
+[**Grounding with Google Search**](/docs/google-search)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Grounding with Google Maps**](/docs/maps-grounding)
+[**Image generation**](/docs/image-generation)
 
-  {% badge type="not-supported" /%}
+supported
 
-  {% /section %}
+[**Live API**](/docs/live-api)
 
-  {% section %}
-  [**Grounding with Google Search**](/docs/google-search)
+not-supported
 
-  {% badge type="supported" /%}
+[**Structured outputs**](/docs/structured-output)
 
-  {% /section %}
+not-supported
 
-  {% section %}
-  [**Image generation**](/docs/image-generation)
+[**Thinking**](/docs/thinking)
 
-  {% badge type="supported" /%}
+supported
 
-  {% /section %}
+[**URL context**](/docs/url-context)
 
-  {% section %}
-  [**Live API**](/docs/live-api)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Consumption options
 
-  {% section %}
-  [**Structured outputs**](/docs/structured-output)
+</td>
+<td>
 
-  {% badge type="not-supported" /%}
+[**Batch API**](/docs/batch-api)
 
-  {% /section %}
+supported
 
-  {% section %}
-  [**Thinking**](/docs/thinking)
+[**Flex inference**](/docs/flex-inference)
 
-  {% badge type="supported" /%}
+not-supported
 
-  {% /section %}
+[**Priority inference**](/docs/priority-inference)
 
-  {% section %}
-  [**URL context**](/docs/url-context)
+not-supported
 
-  {% badge type="not-supported" /%}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% /section %}
+Versions
 
-    {% /section %}
+</td>
+<td>
 
+Read the [model version patterns](/docs/models#model-versions) for more
+details.
 
-  ---
+*   Stable: `gemini-nano-banana-2.1`
 
-  *     {% section class="model-property" %}
-  {% icon name="speed" /%}Consumption options
+</td>
+</tr>
+<tr>
+<td>
 
-    {% /section %}
+Latest update
 
-  *     {% section class="three-column-grid" %}
-  {% section %}
-  [**Batch API**](/docs/batch-api)
+</td>
+<td>
 
-  {% badge type="supported" /%}
+October 2026
 
-  {% /section %}
+</td>
+</tr>
+<tr>
+<td>
 
-  {% section %}
-  [**Flex inference**](/docs/flex-inference)
+Pricing
 
-  {% badge type="not-supported" /%}
+</td>
+<td>
 
-  {% /section %}
+See [Pricing](/docs/models/gemini-nano-banana-2.1#pricing) below.
 
-  {% section %}
-  [**Priority inference**](/docs/priority-inference)
+</td>
+</tr>
+</tbody>
+</table>
 
-  {% badge type="not-supported" /%}
+## Pricing {#pricing}
 
-  {% /section %}
+Standard
 
-    {% /section %}
+<table>
+<thead>
+<tr>
+<th>
 
+Feature
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="123" /%}Versions
+Free Tier
 
-    {% /section %}
+</th>
+<th>
 
-  *     Read the [model version patterns](/docs/models#model-versions) for more details.
+Paid Tier, per 1M tokens in USD
 
-    *   Stable: `gemini-nano-banana-2.1`
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
+Input price
 
-  ---
+</th>
+<th>
 
-  *     {% section class="model-property" %}
-  {% icon name="calendar_month" /%}Latest update
+Not available
 
-    {% /section %}
+</th>
+<th>
 
-  * October 2026
+$1.50 (text/image/video)
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  *     {% section class="model-property" %}
-  {% icon name="paid" /%}Pricing
+Output price
 
-    {% /section %}
+</td>
+<td>
 
-  * See [Pricing](/docs/models/gemini-nano-banana-2.1#pricing) below.
-{% /table %}
+Not available
 
-## Pricing  {% id="pricing" %}
+</td>
+<td>
 
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+$7.50 (text and thinking)    
+$30.00 (images)    
+Equivalent to $0.0336 per 1K image,    
+$0.0504 per 2K image,    
+and $0.113 per 4K image*.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Input price
-  * Not available
-  * $1.50 (text/image/video)
+Grounding with Google Web and Image Search**
 
-  ---
+</td>
+<td>
 
-  * Output price
-  * Not available
-  * $7.50 (text and thinking)    
-  $30.00 (images)    
-  Equivalent to $0.0336 per 1K image{% sup /%},    
-  $0.0504 per 2K image{% sup /%},    
-  and $0.113 per 4K image{% sup %}*{% /sup %}.
+Not available
 
-  ---
+</td>
+<td>
 
-  * Grounding with Google Web and Image Search{% sup %}**{% /sup %}
-  * Not available
-  * 5,000 free search requests per month (shared across all Gemini 3 and newer models),
-  then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Used to improve our products
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Batch" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
+[Yes](/docs/terms)
 
-  ---
+</td>
+<td>
 
-  * Input price
-  * Not available
-  * $0.75 (text/image/video)
+[No](/docs/terms)
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Output price
-  * Not available
-  * $3.75 (text and thinking)    
-  $15.00 (images)    
-  Equivalent to $0.0168 per 1K image{% sup /%},    
-  $0.0252 per 2K image{% sup /%},    
-  and $0.0567 per 4K image{% sup %}*{% /sup %}.
+Batch
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
+Feature
 
-  {% /tab %}
+</th>
+<th>
 
-{% /tabs %}
+Free Tier
 
-{% sup %}*{% /sup %} Image output is priced at $30 per 1,000,000 tokens
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.75 (text/image/video)
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$3.75 (text and thinking)    
+$15.00 (images)    
+Equivalent to $0.0168 per 1K image,    
+$0.0252 per 2K image,    
+and $0.0567 per 4K image*.
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+[Yes](/docs/terms)
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Image output is priced at $30 per 1,000,000 tokens
 (Standard) and $15 per 1,000,000 tokens (Batch). Output images at 1K
 (1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per image.
 Output images at 2K (2048x2048px) consume 1680 tokens and are equivalent to
 $0.0504 per image. Output images at 4K (4096x4096px) consume 3780 tokens and are
 equivalent to $0.113 per image.
 
-{% sup %}**{% /sup %} A customer-submitted request to Gemini may result in one
+** A customer-submitted request to Gemini may result in one
 or more queries to Google Search. You will be charged for each individual search
 query performed. Retrieved context (text or images) provided by Grounding with
 Google Search is not charged as input tokens.

@@ -6,1276 +6,918 @@
 
 # Gemini Triggers API
 
-{% callout type="note" %}
-  This API is in Beta. Endpoints are under `/v1beta/`.
-
-{% /callout %}
+> **Note:**
+> 
+> This API is in Beta. Endpoints are under `/v1beta/`.
 
 Triggers allow you to schedule agent executions on a cron schedule, enabling automated and recurring tasks.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a trigger](/api-reference/triggers/create-trigger)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/triggers`
+</th>
+<th>
 
-    Creates a new trigger that will invoke the specified agent on the given cron schedule.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a trigger](/api-reference/triggers/create-trigger)
 
-  * [Running a trigger](/api-reference/triggers/run-trigger)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/triggers/{triggerId}/executions`
+</th>
+<th>
 
-    Runs a trigger immediately.
+`POST` `/v1beta/triggers`
 
+Creates a new trigger that will invoke the specified agent on the given cron schedule.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Listing triggers](/api-reference/triggers/list-triggers)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers`
+[Running a trigger](/api-reference/triggers/run-trigger)
 
-    Lists triggers for a project.
+</td>
+<td>
 
+`POST` `/v1beta/triggers/{triggerId}/executions`
 
-  ---
+Runs a trigger immediately.
 
-  * [Getting a trigger](/api-reference/triggers/get-trigger)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Gets details of a single trigger.
+[Listing triggers](/api-reference/triggers/list-triggers)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/triggers`
 
-  * [Listing trigger executions](/api-reference/triggers/list-trigger-executions)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers/{triggerId}/executions`
+Lists triggers for a project.
 
-    Lists executions for a trigger.
+</td>
+</tr>
+<tr>
+<td>
 
+[Getting a trigger](/api-reference/triggers/get-trigger)
 
-  ---
+</td>
+<td>
 
-  * [Updating a trigger](/api-reference/triggers/update-trigger)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/triggers/{id}`
+`GET` `/v1beta/triggers/{id}`
 
-    Updates a trigger.
+Gets details of a single trigger.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Listing trigger executions](/api-reference/triggers/list-trigger-executions)
 
-  * [Deleting a trigger](/api-reference/triggers/delete-trigger)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/triggers/{id}`
+</td>
+<td>
 
-    Deletes a trigger.
+`GET` `/v1beta/triggers/{triggerId}/executions`
 
-{% /table %}
+Lists executions for a trigger.
 
-## Resources  {% id="resources" %}
+</td>
+</tr>
+<tr>
+<td>
 
-### Trigger  {% id="Resource:Trigger" %}
+[Updating a trigger](/api-reference/triggers/update-trigger)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/triggers/{id}`
+
+Updates a trigger.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a trigger](/api-reference/triggers/delete-trigger)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/triggers/{id}`
+
+Deletes a trigger.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### Trigger {#Resource:Trigger}
 
 A trigger configuration that is scheduled to run an agent.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **schedule**: {% mark %}required{% /mark %} `string`
+**schedule**: required `string`
 
-  The cron schedule on which the trigger should run. Standard cron format.
+The cron schedule on which the trigger should run. Standard cron format.
 
-  {% hr /%}
+**time_zone**: required `string`
 
-  **time_zone**: {% mark %}required{% /mark %} `string`
+Time zone in which the schedule should be interpreted.
 
-  Time zone in which the schedule should be interpreted.
+**interaction**: required `CreateAgentInteractionParams`
 
-  {% hr /%}
+The interaction request template to be executed.
 
-  {% details %}
-  {% summary %}
-  **interaction**: {% mark %}required{% /mark %} `CreateAgentInteractionParams`
+**agent**: required `AgentOption`
 
-  The interaction request template to be executed.
+The name of the `Agent` used for generating the interaction.
 
-  {% /summary %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **agent**: {% mark %}required{% /mark %} `AgentOption`
+- `deep-research-preview-04-2026`: Gemini Deep Research Agent
+- `deep-research-max-preview-04-2026`: Gemini Deep Research Max Agent
+- `antigravity-preview-05-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
+- `antigravity-preview-09-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
 
-  The name of the `Agent` used for generating the interaction.
+**input**: required `Content` or `Content array` or `Step array` or `string`
 
-  {% /summary %}
+The input for the interaction.
 
-  Possible values:
+**agent_config**: `AntigravityAgentConfig` or `DeepResearchAgentConfig` or `DynamicAgentConfig`
 
-  - `deep-research-preview-04-2026`: Gemini Deep Research Agent
-  - `deep-research-max-preview-04-2026`: Gemini Deep Research Max Agent
-  - `antigravity-preview-05-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
-  - `antigravity-preview-09-2026`: Use the Antigravity managed agent to perform multi-step tasks that require reasoning, file operations, and tool use.
+Configuration parameters for the agent interaction.
 
-  {% /details %}
+**Possible Types:** {.api-ref-label}
 
-  **input**: {% mark %}required{% /mark %} `Content` or `Content array` or `Step array` or `string`
+**AntigravityAgentConfig**
 
-  The input for the interaction.
+Configuration for the Antigravity agent runtime. Provides server-side control over the agent's execution environment and tool configuration.
 
-  {% details %}
-  {% summary %}
-  **agent_config**: `AntigravityAgentConfig` or `DeepResearchAgentConfig` or `DynamicAgentConfig`
+**type**: required `object`
 
-  Configuration parameters for the agent interaction.
+Value: `antigravity`
 
-  {% /summary %}
+**model**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+The model to use for agent reasoning.
 
-  {% details %}
-  {% summary %}
-  **AntigravityAgentConfig**
+**max_total_tokens**: `string`
 
-  {% /summary %}
+Max total tokens for the agent run.
 
-  Configuration for the Antigravity agent runtime. Provides server-side control over the agent's execution environment and tool configuration.
+**DeepResearchAgentConfig**
 
-  **type**: {% mark %}required{% /mark %} `object`
+Configuration for the Deep Research agent.
 
-  Value: `antigravity`
+**type**: required `object`
 
-  **model**: `string`
+Value: `deep-research`
 
-  The model to use for agent reasoning.
+**thinking_summaries**: `ThinkingSummaries`
 
-  **max_total_tokens**: `string`
+Whether to include thought summaries in the response.
 
-  Max total tokens for the agent run.
+Possible values:
 
-  {% /details %}
+- `auto`: Auto thinking summaries.
+- `none`: No thinking summaries.
 
-  {% details %}
-  {% summary %}
-  **DeepResearchAgentConfig**
+**visualization**: `string enum`
 
-  {% /summary %}
+Whether to include visualizations in the response.
 
-  Configuration for the Deep Research agent.
+Possible values:
 
-  **type**: {% mark %}required{% /mark %} `object`
+- `off`: Do not include visualizations.
+- `auto`: Automatically include visualizations.
 
-  Value: `deep-research`
+**collaborative_planning**: `boolean`
 
-  {% details %}
-  {% summary %}
-  **thinking_summaries**: `ThinkingSummaries`
+Enables human-in-the-loop planning for the Deep Research agent. If set to true, the Deep Research agent will provide a research plan in its response. The agent will then proceed only if the user confirms the plan in the next turn.
 
-  Whether to include thought summaries in the response.
+**DynamicAgentConfig**
 
-  {% /summary %}
+Configuration for dynamic agents.
 
-  Possible values:
+**type**: required `object`
 
-  - `auto`: Auto thinking summaries.
-  - `none`: No thinking summaries.
+Value: `dynamic`
 
-  {% /details %}
+**id**: `string`
 
-  {% details %}
-  {% summary %}
-  **visualization**: `string enum`
+Required. Output only. A unique identifier for the interaction completion.
 
-  Whether to include visualizations in the response.
+**status**: `string enum`
 
-  {% /summary %}
+Required. Output only. The status of the interaction.
 
-  Possible values:
+Possible values:
 
-  - `off`: Do not include visualizations.
-  - `auto`: Automatically include visualizations.
+- `in_progress`: The interaction is in progress.
+- `requires_action`: The interaction requires action/input from the user.
+- `completed`: The interaction is completed.
+- `failed`: The interaction failed.
+- `cancelled`: The interaction was cancelled.
+- `incomplete`: The interaction is completed, but contains incomplete results (e.g. hitting max_tokens).
+- `requires_continuation`: The interaction requires at least one more request for it to be completed. The next request should set the continuation_token to the one returned by this request.
 
-  {% /details %}
+**created**: `string`
 
-  **collaborative_planning**: `boolean`
+Required. Output only. The time at which the response was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  Enables human-in-the-loop planning for the Deep Research agent. If set to true, the Deep Research agent will provide a research plan in its response. The agent will then proceed only if the user confirms the plan in the next turn.
+**updated**: `string`
 
-  {% /details %}
+Required. Output only. The time at which the response was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
 
-  {% details %}
-  {% summary %}
-  **DynamicAgentConfig**
+**system_instruction**: `string`
 
-  {% /summary %}
+System instruction for the interaction.
 
-  Configuration for dynamic agents.
+**tools**: `Tool array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+A list of tool declarations the model may call during interaction.
 
-  Value: `dynamic`
+**Possible Types:** {.api-ref-label}
 
-  {% /details %}
+**CodeExecution**
 
-  {% /details %}
+A tool that can be used by the model to execute code.
 
-  **id**: `string`
+**type**: required `object`
 
-  Required. Output only. A unique identifier for the interaction completion.
+Value: `code_execution`
 
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
+**ComputerUse**
 
-  Required. Output only. The status of the interaction.
+A tool that can be used by the model to interact with the computer.
 
-  {% /summary %}
+**type**: required `object`
 
-  Possible values:
+Value: `computer_use`
 
-  - `in_progress`: The interaction is in progress.
-  - `requires_action`: The interaction requires action/input from the user.
-  - `completed`: The interaction is completed.
-  - `failed`: The interaction failed.
-  - `cancelled`: The interaction was cancelled.
-  - `incomplete`: The interaction is completed, but contains incomplete results (e.g. hitting max_tokens).
-  - `requires_continuation`: The interaction requires at least one more request for it to be completed. The next request should set the continuation_token to the one returned by this request.
+**environment**: `string enum`
 
-  {% /details %}
+The environment being operated.
 
-  **created**: `string`
+Possible values:
 
-  Required. Output only. The time at which the response was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+- `browser`: Operates in a web browser.
+- `mobile`: Operates in a mobile environment.
+- `desktop`: Operates in a desktop environment.
 
-  **updated**: `string`
+**excluded_predefined_functions**: `string array`
 
-  Required. Output only. The time at which the response was last updated in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ).
+The list of predefined functions that are excluded from the model call.
 
-  **system_instruction**: `string`
+**enable_prompt_injection_detection**: `boolean`
 
-  System instruction for the interaction.
+Whether enable the prompt injection detection check on computer-use request.
 
-  {% details %}
-  {% summary %}
-  **tools**: `Tool array`
+**disabled_safety_policies**: `string enum array`
 
-  A list of tool declarations the model may call during interaction.
+Optional. Disabled safety policies for computer use.
 
-  {% /summary %}
+Possible values:
 
-  **Possible Types:** {% class="api-ref-label" %}
+- `financial_transactions`: Safety policy for financial transactions.
+- `sensitive_data_modification`: Safety policy for sensitive data modification.
+- `communication_tool`: Safety policy for communication tools (e.g. Gmail, Chat, Meet).
+- `account_creation`: Safety policy for account creation.
+- `data_modification`: Safety policy for data modification.
+- `user_consent_management`: Safety policy for user consent management.
+- `legal_terms_and_agreements`: Safety policy for legal terms and agreements.
 
-  {% details %}
-  {% summary %}
-  **CodeExecution**
+**FileSearch**
 
-  {% /summary %}
+A tool that can be used by the model to search files.
 
-  A tool that can be used by the model to execute code.
+**type**: required `object`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Value: `file_search`
 
-  Value: `code_execution`
+**file_search_store_names**: `string array`
 
-  {% /details %}
+The file search store names to search.
 
-  {% details %}
-  {% summary %}
-  **ComputerUse**
+**top_k**: `integer`
 
-  {% /summary %}
+The number of semantic retrieval chunks to retrieve.
 
-  A tool that can be used by the model to interact with the computer.
+**metadata_filter**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Metadata filter to apply to the semantic retrieval documents and chunks.
 
-  Value: `computer_use`
+**Function**
 
-  {% details %}
-  {% summary %}
-  **environment**: `string enum`
+A tool that can be used by the model.
 
-  The environment being operated.
+**type**: required `object`
 
-  {% /summary %}
+Value: `function`
 
-  Possible values:
+**name**: `string`
 
-  - `browser`: Operates in a web browser.
-  - `mobile`: Operates in a mobile environment.
-  - `desktop`: Operates in a desktop environment.
+The name of the function.
 
-  {% /details %}
+**description**: `string`
 
-  **excluded_predefined_functions**: `string array`
+A description of the function.
 
-  The list of predefined functions that are excluded from the model call.
+**parameters**: `object`
 
-  **enable_prompt_injection_detection**: `boolean`
+The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
 
-  Whether enable the prompt injection detection check on computer-use request.
+**defer_loading**: `boolean`
 
-  {% details %}
-  {% summary %}
-  **disabled_safety_policies**: `string enum array`
+If true, the function's loading is deferred.
 
-  Optional. Disabled safety policies for computer use.
+**short_description**: `string`
 
-  {% /summary %}
+A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
 
-  Possible values:
+**GoogleMaps**
 
-  - `financial_transactions`: Safety policy for financial transactions.
-  - `sensitive_data_modification`: Safety policy for sensitive data modification.
-  - `communication_tool`: Safety policy for communication tools (e.g. Gmail, Chat, Meet).
-  - `account_creation`: Safety policy for account creation.
-  - `data_modification`: Safety policy for data modification.
-  - `user_consent_management`: Safety policy for user consent management.
-  - `legal_terms_and_agreements`: Safety policy for legal terms and agreements.
+A tool that can be used by the model to call Google Maps.
 
-  {% /details %}
+**type**: required `object`
 
-  {% /details %}
+Value: `google_maps`
 
-  {% details %}
-  {% summary %}
-  **FileSearch**
+**enable_widget**: `boolean`
 
-  {% /summary %}
+Whether to return a widget context token in the tool call result of the response.
 
-  A tool that can be used by the model to search files.
+**latitude**: `number`
 
-  **type**: {% mark %}required{% /mark %} `object`
+The latitude of the user's location.
 
-  Value: `file_search`
+**longitude**: `number`
 
-  **file_search_store_names**: `string array`
+The longitude of the user's location.
 
-  The file search store names to search.
+**GoogleSearch**
 
-  **top_k**: `integer`
+A tool that can be used by the model to search Google.
 
-  The number of semantic retrieval chunks to retrieve.
+**type**: required `object`
 
-  **metadata_filter**: `string`
+Value: `google_search`
 
-  Metadata filter to apply to the semantic retrieval documents and chunks.
+**search_types**: `string enum array`
 
-  {% /details %}
+The types of search grounding to enable.
 
-  {% details %}
-  {% summary %}
-  **Function**
+Possible values:
 
-  {% /summary %}
+- `web_search`: Setting this field enables web search. Only text results are returned.
+- `image_search`: Setting this field enables image search. Image bytes are returned.
 
-  A tool that can be used by the model.
+**McpServer**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A MCPServer is a server that can be called by the model to perform actions.
 
-  Value: `function`
+**type**: required `object`
 
-  **name**: `string`
+Value: `mcp_server`
 
-  The name of the function.
+**name**: `string`
 
-  **description**: `string`
+The name of the MCPServer.
 
-  A description of the function.
+**url**: `string`
 
-  **parameters**: `object`
+The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp"
 
-  The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced.
+**headers**: `object`
 
-  **defer_loading**: `boolean`
+Optional: Fields for authentication headers, timeouts, etc., if needed.
 
-  If true, the function's loading is deferred.
+**allowed_tools**: `AllowedTools array`
 
-  **short_description**: `string`
+The allowed tools.
 
-  A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true.
+**mode**: `string enum`
 
-  {% /details %}
+The mode of the tool choice.
 
-  {% details %}
-  {% summary %}
-  **GoogleMaps**
+Possible values:
 
-  {% /summary %}
+- `auto`: Auto tool choice.
+- `any`: Any tool choice.
+- `none`: No tool choice.
+- `validated`: Validated tool choice.
 
-  A tool that can be used by the model to call Google Maps.
+**tools**: `string array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+The names of the allowed tools.
 
-  Value: `google_maps`
+**defer_loading**: `boolean`
 
-  **enable_widget**: `boolean`
+If true, loading of tools on this MCP server is deferred.
 
-  Whether to return a widget context token in the tool call result of the response.
+**credential**: `string`
 
-  **latitude**: `number`
+Optional reference to a server-managed Credential resource by ID.
 
-  The latitude of the user's location.
+**ToolSearch**
 
-  **longitude**: `number`
+A tool that allows the model to dynamically search for and load tools into the model’s context on demand. This allows clients to avoid loading all tool definitions up front and may help reduce overall token usage and cost.
 
-  The longitude of the user's location.
+**type**: required `object`
 
-  {% /details %}
+Value: `tool_search`
 
-  {% details %}
-  {% summary %}
-  **GoogleSearch**
+**name**: `string`
 
-  {% /summary %}
+The name of the function. To be set only for client-side execution.
 
-  A tool that can be used by the model to search Google.
+**description**: `string`
 
-  **type**: {% mark %}required{% /mark %} `object`
+A description of the function. To be set only for client-side execution.
 
-  Value: `google_search`
+**parameters**: `object`
 
-  {% details %}
-  {% summary %}
-  **search_types**: `string enum array`
+The JSON Schema for the function's parameters. To be set only for client-side execution.
 
-  The types of search grounding to enable.
+**execution**: `string enum`
 
-  {% /summary %}
+The execution mode of the tool search.
 
-  Possible values:
+Possible values:
 
-  - `web_search`: Setting this field enables web search. Only text results are returned.
-  - `image_search`: Setting this field enables image search. Image bytes are returned.
+- `server`: Server-side execution mode. Default.
+- `client`: Client-side execution mode.
 
-  {% /details %}
+**UrlContext**
 
-  {% /details %}
+A tool that can be used by the model to fetch URL context.
 
-  {% details %}
-  {% summary %}
-  **McpServer**
+**type**: required `object`
 
-  {% /summary %}
+Value: `url_context`
 
-  A MCPServer is a server that can be called by the model to perform actions.
+**response_format**: `ResponseFormat` or `ResponseFormat array`
 
-  **type**: {% mark %}required{% /mark %} `object`
+Enforces that the generated response is a JSON object that complies with the JSON schema specified in this field.
 
-  Value: `mcp_server`
+**Possible Types:** {.api-ref-label}
 
-  **name**: `string`
+**AudioResponseFormat**
 
-  The name of the MCPServer.
+Configuration for audio output format.
 
-  **url**: `string`
+**type**: required `object`
 
-  The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp"
+Value: `audio`
 
-  **headers**: `object`
+**mime_type**: `string enum`
 
-  Optional: Fields for authentication headers, timeouts, etc., if needed.
+The MIME type of the audio output.
 
-  {% details %}
-  {% summary %}
-  **allowed_tools**: `AllowedTools array`
+Possible values:
 
-  The allowed tools.
+- `audio/mp3`: MP3 audio format.
+- `audio/ogg_opus`: OGG Opus audio format.
+- `audio/l16`: Raw PCM (L16) audio format.
+- `audio/wav`: WAV audio format.
+- `audio/alaw`: A-law audio format.
+- `audio/mulaw`: Mu-law audio format.
 
-  {% /summary %}
+**delivery**: `string enum`
 
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
+The delivery mode for the audio output.
 
-  The mode of the tool choice.
+Possible values:
 
-  {% /summary %}
+- `inline`: Audio data is returned inline in the response.
+- `uri`: Audio data is returned as a URI.
 
-  Possible values:
+**sample_rate**: `integer`
 
-  - `auto`: Auto tool choice.
-  - `any`: Any tool choice.
-  - `none`: No tool choice.
-  - `validated`: Validated tool choice.
+Sample rate in Hz.
 
-  {% /details %}
+**bit_rate**: `integer`
 
-  **tools**: `string array`
+Bit rate in bits per second (bps). Only applicable for compressed formats (MP3, Opus).
 
-  The names of the allowed tools.
+**ImageResponseFormat**
 
-  {% /details %}
+Configuration for image output format.
 
-  **defer_loading**: `boolean`
+**type**: required `object`
 
-  If true, loading of tools on this MCP server is deferred.
+Value: `image`
 
-  **credential**: `string`
+**mime_type**: `string enum`
 
-  Optional reference to a server-managed Credential resource by ID.
+The MIME type of the image output.
 
-  {% /details %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **ToolSearch**
+- `image/jpeg`: JPEG image format.
+- `image/png`: PNG image format.
 
-  {% /summary %}
+**delivery**: `string enum`
 
-  A tool that allows the model to dynamically search for and load tools into the model’s context on demand. This allows clients to avoid loading all tool definitions up front and may help reduce overall token usage and cost.
+The delivery mode for the image output.
 
-  **type**: {% mark %}required{% /mark %} `object`
+Possible values:
 
-  Value: `tool_search`
+- `inline`: Image data is returned inline in the response.
+- `uri`: Image data is returned as a URI.
 
-  **name**: `string`
+**aspect_ratio**: `string enum`
 
-  The name of the function. To be set only for client-side execution.
+The aspect ratio for the image output.
 
-  **description**: `string`
+Possible values:
 
-  A description of the function. To be set only for client-side execution.
+- `1:1`: 1:1 aspect ratio.
+- `2:3`: 2:3 aspect ratio.
+- `3:2`: 3:2 aspect ratio.
+- `3:4`: 3:4 aspect ratio.
+- `4:3`: 4:3 aspect ratio.
+- `4:5`: 4:5 aspect ratio.
+- `5:4`: 5:4 aspect ratio.
+- `9:16`: 9:16 aspect ratio.
+- `16:9`: 16:9 aspect ratio.
+- `21:9`: 21:9 aspect ratio.
+- `1:8`: 1:8 aspect ratio.
+- `8:1`: 8:1 aspect ratio.
+- `1:4`: 1:4 aspect ratio.
+- `4:1`: 4:1 aspect ratio.
 
-  **parameters**: `object`
+**image_size**: `string enum`
 
-  The JSON Schema for the function's parameters. To be set only for client-side execution.
+The size of the image output.
 
-  {% details %}
-  {% summary %}
-  **execution**: `string enum`
+Possible values:
 
-  The execution mode of the tool search.
+- `512`: 512px image size.
+- `1K`: 1K image size.
+- `2K`: 2K image size.
+- `4K`: 4K image size.
+- `8K`: 8K image size.
 
-  {% /summary %}
+**background**: `string enum`
 
-  Possible values:
+Background transparency mode for the image output.
 
-  - `server`: Server-side execution mode. Default.
-  - `client`: Client-side execution mode.
+Possible values:
 
-  {% /details %}
+- `auto`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
+- `transparent`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
+- `opaque`: Generates an image with an opaque background.
 
-  {% /details %}
+**TextResponseFormat**
 
-  {% details %}
-  {% summary %}
-  **UrlContext**
+Configuration for text output format.
 
-  {% /summary %}
+**type**: required `object`
 
-  A tool that can be used by the model to fetch URL context.
+Value: `text`
 
-  **type**: {% mark %}required{% /mark %} `object`
+**mime_type**: `string enum`
 
-  Value: `url_context`
+The MIME type of the text output.
 
-  {% /details %}
+Possible values:
 
-  {% /details %}
+- `application/json`: JSON output format.
+- `text/plain`: Plain text output format.
 
-  {% details %}
-  {% summary %}
-  **response_format**: `ResponseFormat` or `ResponseFormat array`
+**schema**: `object`
 
-  Enforces that the generated response is a JSON object that complies with the JSON schema specified in this field.
+The JSON schema that the output should conform to. Only applicable when mime_type is application/json. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced; validate these in your application. `minItems` and `maxItems` are enforced. Schemas that are too complex to enforce (for example, large `maxItems` on nested arrays) return a 400 INVALID_ARGUMENT error.
 
-  {% /summary %}
+**VideoResponseFormat**
 
-  **Possible Types:** {% class="api-ref-label" %}
+Configuration for video output format.
 
-  {% details %}
-  {% summary %}
-  **AudioResponseFormat**
+**type**: required `object`
 
-  {% /summary %}
+Value: `video`
 
-  Configuration for audio output format.
+**delivery**: `string enum`
 
-  **type**: {% mark %}required{% /mark %} `object`
+The delivery mode for the video output.
 
-  Value: `audio`
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **mime_type**: `string enum`
+- `inline`: Video data is returned inline in the response.
+- `uri`: Video data is returned as a URI.
 
-  The MIME type of the audio output.
+**aspect_ratio**: `string enum`
 
-  {% /summary %}
+The aspect ratio for the video output.
 
-  Possible values:
+Possible values:
 
-  - `audio/mp3`: MP3 audio format.
-  - `audio/ogg_opus`: OGG Opus audio format.
-  - `audio/l16`: Raw PCM (L16) audio format.
-  - `audio/wav`: WAV audio format.
-  - `audio/alaw`: A-law audio format.
-  - `audio/mulaw`: Mu-law audio format.
+- `16:9`: 16:9 aspect ratio.
+- `9:16`: 9:16 aspect ratio.
 
-  {% /details %}
+**duration**: `string`
 
-  {% details %}
-  {% summary %}
-  **delivery**: `string enum`
+The duration for the video output.
 
-  The delivery mode for the audio output.
+**resolution**: `string enum`
 
-  {% /summary %}
+The video output resolution. Defaults to 720p.
 
-  Possible values:
+Possible values:
 
-  - `inline`: Audio data is returned inline in the response.
-  - `uri`: Audio data is returned as a URI.
+- `360p`: 360p resolution.
+- `720p`: 720p resolution.
+- `1080p`: 1080p resolution.
+- `4k`: 4K resolution.
 
-  {% /details %}
+**ResponseFormat array**
 
-  **sample_rate**: `integer`
+A list where each item is one of: `AudioResponseFormat`, `ImageResponseFormat`, `TextResponseFormat`, `VideoResponseFormat`.
 
-  Sample rate in Hz.
+**previous_interaction_id**: `string`
 
-  **bit_rate**: `integer`
+The ID of the previous interaction, if any.
 
-  Bit rate in bits per second (bps). Only applicable for compressed formats (MP3, Opus).
+**environment**: `EnvironmentConfig` or `string`
 
-  {% /details %}
+The environment configuration for the interaction. Can be an object specifying remote environment sources or a string referencing an existing environment ID.
 
-  {% details %}
-  {% summary %}
-  **ImageResponseFormat**
+**Possible Types:** {.api-ref-label}
 
-  {% /summary %}
+**EnvironmentConfig**
 
-  Configuration for image output format.
+Configuration for a custom environment.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**type**: required `object`
 
-  Value: `image`
+Value: `remote`
 
-  {% details %}
-  {% summary %}
-  **mime_type**: `string enum`
+**sources**: `Source array`
 
-  The MIME type of the image output.
+**type**: `string enum`
 
-  {% /summary %}
+Possible values:
 
-  Possible values:
+- `gcs`: A Cloud Storage bucket.
+- `inline`: Inline content.
+- `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
 
-  - `image/jpeg`: JPEG image format.
-  - `image/png`: PNG image format.
+**source**: `string`
 
-  {% /details %}
+The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
 
-  {% details %}
-  {% summary %}
-  **delivery**: `string enum`
+**target**: `string`
 
-  The delivery mode for the image output.
+Where the source should appear in the environment.
 
-  {% /summary %}
+**content**: `string`
 
-  Possible values:
+The inline content if `type` is `INLINE`.
 
-  - `inline`: Image data is returned inline in the response.
-  - `uri`: Image data is returned as a URI.
+**encoding**: `string`
 
-  {% /details %}
+Optional encoding for inline content (e.g. `base64`).
 
-  {% details %}
-  {% summary %}
-  **aspect_ratio**: `string enum`
+**network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
 
-  The aspect ratio for the image output.
+Network configuration for the environment.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  Possible values:
+**EnvironmentNetworkEgressAllowlist**
 
-  - `1:1`: 1:1 aspect ratio.
-  - `2:3`: 2:3 aspect ratio.
-  - `3:2`: 3:2 aspect ratio.
-  - `3:4`: 3:4 aspect ratio.
-  - `4:3`: 4:3 aspect ratio.
-  - `4:5`: 4:5 aspect ratio.
-  - `5:4`: 5:4 aspect ratio.
-  - `9:16`: 9:16 aspect ratio.
-  - `16:9`: 16:9 aspect ratio.
-  - `21:9`: 21:9 aspect ratio.
-  - `1:8`: 1:8 aspect ratio.
-  - `8:1`: 8:1 aspect ratio.
-  - `1:4`: 1:4 aspect ratio.
-  - `4:1`: 4:1 aspect ratio.
+Network egress configuration for the environment.
 
-  {% /details %}
+**allowlist**: `EgressRule array` or `string enum`
 
-  {% details %}
-  {% summary %}
-  **image_size**: `string enum`
+List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
 
-  The size of the image output.
+**Possible Types:** {.api-ref-label}
 
-  {% /summary %}
+**EgressRule array**
 
-  Possible values:
+A single domain allowlist rule with optional header injection.
 
-  - `512`: 512px image size.
-  - `1K`: 1K image size.
-  - `2K`: 2K image size.
-  - `4K`: 4K image size.
-  - `8K`: 8K image size.
+**domain**: required `string`
 
-  {% /details %}
+Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
 
-  {% details %}
-  {% summary %}
-  **background**: `string enum`
+**transform**: `object`
 
-  Background transparency mode for the image output.
+Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
 
-  {% /summary %}
+**credential**: `string`
 
-  Possible values:
+Optional. Reference to a server-managed Credential resource by ID.
 
-  - `auto`: The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).
-  - `transparent`: Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.
-  - `opaque`: Generates an image with an opaque background.
+**string enum**
 
-  {% /details %}
+Possible values:
 
-  {% /details %}
+- `disabled`: All network egress is blocked.
 
-  {% details %}
-  {% summary %}
-  **TextResponseFormat**
+**string enum**
 
-  {% /summary %}
+Possible values:
 
-  Configuration for text output format.
+- `disabled`: All network egress is blocked.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**environment_id**: `string`
 
-  Value: `text`
+Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
 
-  {% details %}
-  {% summary %}
-  **mime_type**: `string enum`
+**env**: `object` or `string`
 
-  The MIME type of the text output.
+Environment variables to set in the sandbox environment.
 
-  {% /summary %}
+**Possible Types:** {.api-ref-label}
 
-  Possible values:
+**string**
 
-  - `application/json`: JSON output format.
-  - `text/plain`: Plain text output format.
+A direct string value.
 
-  {% /details %}
+**mode**: `string enum`
 
-  **schema**: `object`
+The compute lifecycle mode for this environment.
 
-  The JSON schema that the output should conform to. Only applicable when mime_type is application/json. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced; validate these in your application. `minItems` and `maxItems` are enforced. Schemas that are too complex to enforce (for example, large `maxItems` on nested arrays) return a 400 INVALID_ARGUMENT error.
+Possible values:
 
-  {% /details %}
+- `on_demand`: The compute lifecycle mode for this environment.
+- `self_hosted`: The compute lifecycle mode for this environment.
 
-  {% details %}
-  {% summary %}
-  **VideoResponseFormat**
+**custom_config**: `object`
 
-  {% /summary %}
+Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
 
-  Configuration for video output format.
+**string**
 
-  **type**: {% mark %}required{% /mark %} `object`
+A direct string value.
 
-  Value: `video`
+**environment_id**: `string`
 
-  {% details %}
-  {% summary %}
-  **delivery**: `string enum`
+Output only. The environment ID for the interaction. Only populated if environment config is set in the request.
 
-  The delivery mode for the video output.
+**service_tier**: `ServiceTier`
 
-  {% /summary %}
+The service tier for the interaction.
 
-  Possible values:
+Possible values:
 
-  - `inline`: Video data is returned inline in the response.
-  - `uri`: Video data is returned as a URI.
+- `flex`: Flex service tier.
+- `standard`: Standard service tier.
+- `priority`: Priority service tier.
 
-  {% /details %}
+**webhook_config**: `WebhookConfig`
 
-  {% details %}
-  {% summary %}
-  **aspect_ratio**: `string enum`
+Optional. Webhook configuration for receiving notifications when the interaction completes.
 
-  The aspect ratio for the video output.
+**uris**: `string array`
 
-  {% /summary %}
+Optional. If set, these webhook URIs will be used for webhook events instead of the registered webhooks.
 
-  Possible values:
+**user_metadata**: `object`
 
-  - `16:9`: 16:9 aspect ratio.
-  - `9:16`: 9:16 aspect ratio.
+Optional. The user metadata that will be returned on each event emission to the webhooks.
 
-  {% /details %}
+**safety_settings**: `SafetySetting array`
 
-  **duration**: `string`
+Safety settings for the interaction.
 
-  The duration for the video output.
+**type**: required `HarmCategory`
 
-  {% details %}
-  {% summary %}
-  **resolution**: `string enum`
+The type of harm category to be blocked.
 
-  The video output resolution. Defaults to 720p.
+Possible values:
 
-  {% /summary %}
+- `hate_speech`: Content that promotes violence or incites hatred against individuals or groups based on certain attributes.
+- `dangerous_content`: Content that promotes, facilitates, or enables dangerous activities.
+- `harassment`: Abusive, threatening, or content intended to bully, torment, or ridicule.
+- `sexually_explicit`: Content that contains sexually explicit material.
+- `jailbreak`: Prompts designed to bypass safety filters.
 
-  Possible values:
+**threshold**: required `string enum`
 
-  - `360p`: 360p resolution.
-  - `720p`: 720p resolution.
-  - `1080p`: 1080p resolution.
-  - `4k`: 4K resolution.
+The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked.
 
-  {% /details %}
+Possible values:
 
-  {% /details %}
+- `block_low_and_above`: Block content with a low harm probability or higher.
+- `block_medium_and_above`: Block content with a medium harm probability or higher.
+- `block_only_high`: Block content with a high harm probability.
+- `off`: Turn off the safety filter entirely.
 
-  {% details %}
-  {% summary %}
-  **ResponseFormat array**
+**method**: `string enum`
 
-  {% /summary %}
+Optional. The method for blocking content. If not specified, the default behavior is to use the probability score.
 
-  A list where each item is one of: `AudioResponseFormat`, `ImageResponseFormat`, `TextResponseFormat`, `VideoResponseFormat`.
+Possible values:
 
-  {% /details %}
+- `severity`: The harm block method uses both probability and severity scores.
+- `probability`: The harm block method uses the probability score.
 
-  {% /details %}
+**labels**: `object`
 
-  **previous_interaction_id**: `string`
+The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter.
 
-  The ID of the previous interaction, if any.
+**continuation_token**: `string`
 
-  {% details %}
-  {% summary %}
-  **environment**: `EnvironmentConfig` or `string`
+Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
 
-  The environment configuration for the interaction. Can be an object specifying remote environment sources or a string referencing an existing environment ID.
+**stream**: `boolean`
 
-  {% /summary %}
+Input only. Whether the interaction will be streamed.
 
-  **Possible Types:** {% class="api-ref-label" %}
+**store**: `boolean`
 
-  {% details %}
-  {% summary %}
-  **EnvironmentConfig**
+Input only. Whether to store the response and request for later retrieval.
 
-  {% /summary %}
+**background**: `boolean`
 
-  Configuration for a custom environment.
+Input only. Whether to run the model interaction in the background.
 
-  **type**: {% mark %}required{% /mark %} `object`
+**id**: required `string`
 
-  Value: `remote`
+Output only. Identifier. The ID of the trigger.
 
-  {% details %}
-  {% summary %}
-  **sources**: `Source array`
+**display_name**: `string`
 
-  {% /summary %}
+Optional. The display name of the trigger.
 
-  {% details %}
-  {% summary %}
-  **type**: `string enum`
+**environment_id**: `string`
 
-  {% /summary %}
+Optional. The environment ID for the trigger execution.
 
-  Possible values:
+**max_consecutive_failures**: `integer`
 
-  - `gcs`: A Cloud Storage bucket.
-  - `inline`: Inline content.
-  - `repository`: A generic repository. The protocol prefix in the source URL identifies the provider (e.g., github://, gcs://).
+Optional. The maximum number of consecutive failures allowed before the trigger is automatically paused (status becomes ERROR).
 
-  {% /details %}
+**execution_timeout_seconds**: `integer`
 
-  **source**: `string`
+Optional. The execution timeout for the triggered interaction.
 
-  The source of the environment. For Cloud Storage, this is the Cloud Storage path. For GitHub, this is the GitHub path.
+**consecutive_failure_count**: `integer`
 
-  **target**: `string`
+Output only. The number of consecutive failures that have occurred since the last successful execution.
 
-  Where the source should appear in the environment.
+**create_time**: `string`
 
-  **content**: `string`
+Output only. The time when the trigger was created.
 
-  The inline content if `type` is `INLINE`.
+**update_time**: `string`
 
-  **encoding**: `string`
+Output only. The time when the trigger was last updated.
 
-  Optional encoding for inline content (e.g. `base64`).
+**last_run_time**: `string`
 
-  {% /details %}
+Output only. The time when the trigger was last run.
 
-  {% details %}
-  {% summary %}
-  **network**: `EnvironmentNetworkEgressAllowlist` or `string enum`
+**next_run_time**: `string`
 
-  Network configuration for the environment.
+Output only. The time when the trigger is scheduled to run next.
 
-  {% /summary %}
+**last_pause_time**: `string`
 
-  **Possible Types:** {% class="api-ref-label" %}
+Output only. The time when the trigger was last paused.
 
-  {% details %}
-  {% summary %}
-  **EnvironmentNetworkEgressAllowlist**
+**last_resume_time**: `string`
 
-  {% /summary %}
+Output only. The time when the trigger was last resumed.
 
-  Network egress configuration for the environment.
+**previous_interaction_id**: `string`
 
-  {% details %}
-  {% summary %}
-  **allowlist**: `EgressRule array` or `string enum`
+Output only. The ID of the last interaction created by this trigger.
 
-  List of allowed domains and their configurations. Set to `"disabled"` to block all network egress.
+**status**: `string enum`
 
-  {% /summary %}
+Output only. The current status of the trigger.
 
-  **Possible Types:** {% class="api-ref-label" %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **EgressRule array**
-
-  {% /summary %}
-
-  A single domain allowlist rule with optional header injection.
-
-  **domain**: {% mark %}required{% /mark %} `string`
-
-  Domain to allow outbound requests to. Supports wildcards (e.g. '*.googleapis.com'). Use '*' to allow all domains.
-
-  **transform**: `object`
-
-  Headers to inject into requests matching this rule. Key: header name (e.g., "Authorization"). Value: header value (e.g., "Bearer your-token").
-
-  **credential**: `string`
-
-  Optional. Reference to a server-managed Credential resource by ID.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string enum**
-
-  {% /summary %}
-
-  Possible values:
-
-  - `disabled`: All network egress is blocked.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string enum**
-
-  {% /summary %}
-
-  Possible values:
-
-  - `disabled`: All network egress is blocked.
-
-  {% /details %}
-
-  {% /details %}
-
-  **environment_id**: `string`
-
-  Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment.
-
-  {% details %}
-  {% summary %}
-  **env**: `object` or `string`
-
-  Environment variables to set in the sandbox environment.
-
-  {% /summary %}
-
-  **Possible Types:** {% class="api-ref-label" %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **mode**: `string enum`
-
-  The compute lifecycle mode for this environment.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `on_demand`: The compute lifecycle mode for this environment.
-  - `self_hosted`: The compute lifecycle mode for this environment.
-
-  {% /details %}
-
-  **custom_config**: `object`
-
-  Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **string**
-
-  {% /summary %}
-
-  A direct string value.
-
-  {% /details %}
-
-  {% /details %}
-
-  **environment_id**: `string`
-
-  Output only. The environment ID for the interaction. Only populated if environment config is set in the request.
-
-  {% details %}
-  {% summary %}
-  **service_tier**: `ServiceTier`
-
-  The service tier for the interaction.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `flex`: Flex service tier.
-  - `standard`: Standard service tier.
-  - `priority`: Priority service tier.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **webhook_config**: `WebhookConfig`
-
-  Optional. Webhook configuration for receiving notifications when the interaction completes.
-
-  {% /summary %}
-
-  **uris**: `string array`
-
-  Optional. If set, these webhook URIs will be used for webhook events instead of the registered webhooks.
-
-  **user_metadata**: `object`
-
-  Optional. The user metadata that will be returned on each event emission to the webhooks.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **safety_settings**: `SafetySetting array`
-
-  Safety settings for the interaction.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **type**: {% mark %}required{% /mark %} `HarmCategory`
-
-  The type of harm category to be blocked.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `hate_speech`: Content that promotes violence or incites hatred against individuals or groups based on certain attributes.
-  - `dangerous_content`: Content that promotes, facilitates, or enables dangerous activities.
-  - `harassment`: Abusive, threatening, or content intended to bully, torment, or ridicule.
-  - `sexually_explicit`: Content that contains sexually explicit material.
-  - `jailbreak`: Prompts designed to bypass safety filters.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **threshold**: {% mark %}required{% /mark %} `string enum`
-
-  The threshold for blocking content. If the harm probability exceeds this threshold, the content will be blocked.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `block_low_and_above`: Block content with a low harm probability or higher.
-  - `block_medium_and_above`: Block content with a medium harm probability or higher.
-  - `block_only_high`: Block content with a high harm probability.
-  - `off`: Turn off the safety filter entirely.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **method**: `string enum`
-
-  Optional. The method for blocking content. If not specified, the default behavior is to use the probability score.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `severity`: The harm block method uses both probability and severity scores.
-  - `probability`: The harm block method uses the probability score.
-
-  {% /details %}
-
-  {% /details %}
-
-  **labels**: `object`
-
-  The labels with user-defined metadata for the request. Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. International characters are allowed. Label values are optional. Label keys must start with a letter.
-
-  **continuation_token**: `string`
-
-  Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding.
-
-  **stream**: `boolean`
-
-  Input only. Whether the interaction will be streamed.
-
-  **store**: `boolean`
-
-  Input only. Whether to store the response and request for later retrieval.
-
-  **background**: `boolean`
-
-  Input only. Whether to run the model interaction in the background.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **id**: {% mark %}required{% /mark %} `string`
-
-  Output only. Identifier. The ID of the trigger.
-
-  {% hr /%}
-
-  **display_name**: `string`
-
-  Optional. The display name of the trigger.
-
-  {% hr /%}
-
-  **environment_id**: `string`
-
-  Optional. The environment ID for the trigger execution.
-
-  {% hr /%}
-
-  **max_consecutive_failures**: `integer`
-
-  Optional. The maximum number of consecutive failures allowed before the trigger is automatically paused (status becomes ERROR).
-
-  {% hr /%}
-
-  **execution_timeout_seconds**: `integer`
-
-  Optional. The execution timeout for the triggered interaction.
-
-  {% hr /%}
-
-  **consecutive_failure_count**: `integer`
-
-  Output only. The number of consecutive failures that have occurred since the last successful execution.
-
-  {% hr /%}
-
-  **create_time**: `string`
-
-  Output only. The time when the trigger was created.
-
-  {% hr /%}
-
-  **update_time**: `string`
-
-  Output only. The time when the trigger was last updated.
-
-  {% hr /%}
-
-  **last_run_time**: `string`
-
-  Output only. The time when the trigger was last run.
-
-  {% hr /%}
-
-  **next_run_time**: `string`
-
-  Output only. The time when the trigger is scheduled to run next.
-
-  {% hr /%}
-
-  **last_pause_time**: `string`
-
-  Output only. The time when the trigger was last paused.
-
-  {% hr /%}
-
-  **last_resume_time**: `string`
-
-  Output only. The time when the trigger was last resumed.
-
-  {% hr /%}
-
-  **previous_interaction_id**: `string`
-
-  Output only. The ID of the last interaction created by this trigger.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **status**: `string enum`
-
-  Output only. The current status of the trigger.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `active`: The trigger is active and will fire on schedule.
-  - `paused`: The trigger is paused and will not fire.
-  - `error`: The trigger has entered an error state due to consecutive failures.
-
-  {% /details %}
-
-{% /section %}
+- `active`: The trigger is active and will fire on schedule.
+- `paused`: The trigger is paused and will not fire.
+- `error`: The trigger has entered an error state due to consecutive failures.
 

@@ -8,16 +8,15 @@
 
 Follow these steps to set up this workspace for the Gemini API. Complete each step in order.
 
-{% callout type="note" %}
-  If you are running in **Antigravity**, install the **Gemini API** plugin to install the skills and MCP server together and keep them up to date, then skip Steps 1 and 2:
-
-  ```bash
-  agy plugin install https://github.com/google-gemini/gemini-skills
-  ```
-
-  You can also open **Settings > Customizations > Build with Google Plugins** and install **Gemini API**.
-
-{% /callout %}
+> **Note:**
+> 
+> If you are running in **Antigravity**, install the **Gemini API** plugin to install the skills and MCP server together and keep them up to date, then skip Steps 1 and 2:
+> 
+> ```bash
+> agy plugin install https://github.com/google-gemini/gemini-skills
+> ```
+> 
+> You can also open **Settings > Customizations > Build with Google Plugins** and install **Gemini API**.
 
 ## 1. Connect the Gemini Docs MCP server
 
@@ -100,10 +99,9 @@ For TypeScript or JavaScript projects:
 npm install @google/genai
 ```
 
-{% callout type="caution" %}
-  Never install or import legacy libraries such as `google-generativeai` or `@google/generative-ai`.
-
-{% /callout %}
+> **Caution:**
+> 
+> Never install or import legacy libraries such as `google-generativeai` or `@google/generative-ai`.
 
 ## 5. Check API key configuration
 
