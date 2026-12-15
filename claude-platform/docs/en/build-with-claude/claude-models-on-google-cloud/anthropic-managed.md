@@ -229,8 +229,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.22.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.22.0")
         ```
       </Tab>
 
@@ -239,12 +239,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         ```
       </Tab>
@@ -633,6 +633,9 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Multilingual support](https://platform.claude.com/docs/en/build-with-claude/multilingual-support)
 * [On-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) (Beta)
   * [Tool runner compaction helper](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-in-a-loop) (Beta)
+* [OpenTelemetry](https://platform.claude.com/docs/en/manage-claude/opentelemetry) (Beta)
+  * [API tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) (Beta)
+  * [SDK tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) (Beta)
 * [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
 * [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
 * [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling)

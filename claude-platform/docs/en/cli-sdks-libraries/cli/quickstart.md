@@ -32,7 +32,7 @@ Compared to `curl`, `ant` builds request bodies from typed flags or YAML on stdi
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.19.0
+    VERSION=2.20.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

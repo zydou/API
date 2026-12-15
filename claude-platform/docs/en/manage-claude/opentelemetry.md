@@ -31,6 +31,7 @@ featureMetadata:
     Amazon Bedrock: beta
     Amazon Bedrock (bedrock-runtime): beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
 ---
@@ -76,26 +77,32 @@ Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
 | What you get | SDK tracing | API tracing | Both together |
 | ----- | ----- | ----- | ----- |
 | [Messages API](https://platform.claude.com/docs/en/api/messages/create) requests | ✅ | ✅ | ✅ |
+| [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing#message-batches-api) requests | ✅ | ✅ | ✅ |
 | [Sessions API](https://platform.claude.com/docs/en/managed-agents/sessions) requests | ✅ | ✅ | ✅ |
 | Token usage (see [Counting tokens](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens)) | ✅ | ✅ | ✅ |
 | Each model run within a request | — | ✅ | ✅ |
 | [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) turns | — | ✅ | ✅ |
 | [Server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), run by the API | — | ✅ | ✅ |
+| [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) tools, run by the API | — | ✅ | ✅ |
 | Client tools, run by the [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) | ✅ | — | ✅ |
 | Tools in a [self-hosted sandbox](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#trace-a-self-hosted-sandbox) | ✅ | — | ✅ |
 | Other API requests, such as uploading files | ✅ | — | ✅ |
 | Setup | [SDK setup in code](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) | [Console or Admin API](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) | Both |
 | Required permission | None | [Admin](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#what-you-need) | [Admin](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#what-you-need) |
 | Coverage | Clients using the SDK | Any client | Any client |
-| Cloud platform support | See [Availability of SDK tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS | Claude API<br />Claude Platform on AWS |
+| Cloud platform support | See [Availability of SDK tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed) | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed) |
 
 For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](https://code.claude.com/docs/en/monitoring-usage), [Agent SDK observability](https://code.claude.com/docs/en/agent-sdk/observability), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
 
 ## Send traces to a partner platform
 
-Send traces to any observability platform that accepts OTLP, including these partners:
+Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
 
 <CardGroup cols={3}>
+  <Card title="Amazon CloudWatch" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
+    Monitoring and observability service.
+  </Card>
+
   <Card title="Arize AI" image="https://platform.claude.com/docs/images/partner-logos/arize.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/arize-dark.svg" imageOffsetLeft={2} href="https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing">
     Unified observability and evaluation platform for AI.
   </Card>
@@ -104,7 +111,7 @@ Send traces to any observability platform that accepts OTLP, including these par
     Active observability platform for agents.
   </Card>
 
-  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/unified-trace-table">
+  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/trace-claude-requests">
     Unified AI control plane for observability and evaluation.
   </Card>
 
@@ -136,6 +143,10 @@ Send traces to any observability platform that accepts OTLP, including these par
     LangSmith agent engineering platform.
   </Card>
 
+  <Card title="Mixpanel" image="https://platform.claude.com/docs/images/partner-logos/mixpanel.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/mixpanel-dark.svg" imageHeight={28} href="https://docs.mixpanel.com/docs/agent-intelligence/integrations/claude">
+    Send Claude OTel traces to Mixpanel, tied to your users.
+  </Card>
+
   <Card title="New Relic" image="https://platform.claude.com/docs/images/partner-logos/new-relic.svg" imageHeight={27} imageOffsetLeft={1} href="https://docs.newrelic.com/docs/ai-monitoring/opentelemetry-ai-monitoring/#anthropic">
     Intelligent observability platform.
   </Card>
@@ -146,6 +157,10 @@ Send traces to any observability platform that accepts OTLP, including these par
 
   <Card title="Pydantic Logfire" image="https://platform.claude.com/docs/images/partner-logos/pydantic.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/pydantic-dark.svg" imageHeight={24} href="https://pydantic.dev/docs/logfire/integrations/llms/claude-platform/">
     Production-grade AI & general observability.
+  </Card>
+
+  <Card title="Raindrop" image="https://platform.claude.com/docs/images/partner-logos/raindrop.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/raindrop-dark.svg" imageHeight={24} href="https://www.raindrop.ai/docs/integrations/claude-opentelemetry/">
+    Agent monitoring and simulations.
   </Card>
 
   <Card title="Sentry" image="https://platform.claude.com/docs/images/partner-logos/sentry.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/sentry-dark.svg" imageHeight={25} href="https://sentry.io/cookbook/trace-claude-platform-with-opentelemetry/">
@@ -174,7 +189,7 @@ With Full content, you can also see why a run failed or was slow, read full conv
   Your observability platform stores this content under its own access and retention settings, so check that they meet your organization’s requirements.
 </Info>
 
-If your organization has a HIPAA, FERPA, or K-12 data-handling restriction with Anthropic, destinations export only metadata regardless of their content mode. SDK spans aren’t affected.
+If your organization has a HIPAA or FERPA data-handling restriction with Anthropic, destinations export only metadata regardless of their content mode. They also leave out `user.id`, batch requests’ `custom_id`, and refusal categories. SDK spans aren’t affected.
 
 With [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), you can still use Full content. For Messages API requests, the API holds the exported content only in memory until it delivers it to the destination. [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) isn’t eligible for zero data retention, and its data retention stays the same when you use OpenTelemetry.
 
@@ -280,7 +295,7 @@ OpenTelemetry is in beta on every model.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
@@ -288,4 +303,4 @@ OpenTelemetry is in beta on every model.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |

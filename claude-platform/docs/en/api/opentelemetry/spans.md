@@ -31,6 +31,7 @@ featureMetadata:
     Amazon Bedrock: beta
     Amazon Bedrock (bedrock-runtime): beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
 ---
@@ -47,7 +48,7 @@ To get spans, see [Set up OpenTelemetry with the Anthropic SDK](https://platform
 | ----- | ----- | ----- |
 | `service.name` | The application’s `service.name` | `claude-platform` |
 | Instrumentation scope | `com.anthropic.sdk.<language>` or `com.anthropic.sdk.cli`, plus `.<platform>` on a cloud platform’s client, with the package’s version | `com.anthropic.claude-platform` |
-| Span kind | `CLIENT` on the span for a request, `INTERNAL` otherwise | `SERVER` on the span for a request, `INTERNAL` otherwise |
+| Span kind | `CLIENT` on the span for a request, `INTERNAL` otherwise | `SERVER` on the span for a request, `CLIENT` on an [MCP client span](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans), `INTERNAL` otherwise |
 
 * **Spans for requests** have the name of the request’s API method: `anthropic.` followed by the method’s path in the API reference, with dots instead of slashes and without `beta`. For example, `client.beta.sessions.events.send()` (csharp, go: `client.Beta.Sessions.Events.Send()`; java: `client.beta().sessions().events().send()`; php: `$client->beta->sessions->events->send()`; ruby: `client.beta.sessions.events.send_()`) sends a request to [send session events](https://platform.claude.com/docs/en/api/beta/sessions/events/send), and its spans have the name [`anthropic.sessions.events.send`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-events-send).
 * **Tool spans** have a fixed name, a space, and the tool name, for example [`anthropic.tool_use bash`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use).
@@ -56,9 +57,9 @@ To get spans, see [Set up OpenTelemetry with the Anthropic SDK](https://platform
 
 * **`OK`:** The step completed.
 * **`ERROR`:** The step failed.
-* **Unset:** The application canceled the step, for example when it sent a [`user.interrupt`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_user_interrupt_event) event.
+* **Unset:** The step stopped without completing or failing, for example when the application sent a [`user.interrupt`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_user_interrupt_event) event.
 
-A stream’s span ends when the stream ends. If the application closes the stream early, the SDK span has the status unset, so the SDK span for a stream that never completes, such as [`anthropic.sessions.events.stream`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-method), has the status unset or `ERROR`.
+A stream’s span ends when the stream ends. If the application closes the stream before the API does, the span’s status is unset. If the API closes the stream without a failure, the API span is `OK`. The SDK span for a stream that never completes, such as [`anthropic.sessions.events.stream`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-method), has the status unset, or `ERROR` if the stream fails.
 
 ## Attributes
 
@@ -91,6 +92,7 @@ Every span for a request also has the following attributes, except where a descr
 | `url.path` | `string` | The URL’s path, for example `/v1/messages`. |
 | `url.query` | `string` | The URL’s query string, with only the query parameters that the endpoint defines. Absent when there are none. |
 | `url.full` | `string` | The request’s URL. |
+| `error.type` | `string` | A failed request’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), for example `rate_limit_error`.<br />**SDK:** Also the other values in [SDK spans for requests](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).<br />**API:** `api_error` when a failure in the API ends the request or its stream without an error response. |
 
 API spans for requests sent through a cloud platform, such as Claude Platform on AWS, don’t have `server.address`, `server.port`, or `url.full`.
 
@@ -105,7 +107,7 @@ In a Managed Agents session, spans have the following attributes. A session’s 
 
 ### Content attributes
 
-Attributes tagged with <Badge>Content</Badge> are only on spans in content mode, from the SDK and the API alike. See [how the content modes differ in the guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode). When this content is too large, the SDK and the API shorten it to fit the [content limits](https://platform.claude.com/docs/en/manage-claude/opentelemetry#content-limits) and set `anthropic.content.truncated` to `true`. If Anthropic’s safeguards withhold content from a response, the API’s spans don’t include that content either.
+Attributes tagged with <Badge>Content</Badge> are only on spans with [Full content](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode), from the SDK and the API alike. When this content is too large, the SDK and the API shorten it to fit the [content limits](https://platform.claude.com/docs/en/manage-claude/opentelemetry#content-limits) and set `anthropic.content.truncated` to `true`. If Anthropic’s safeguards withhold content from a response, the API’s spans don’t include that content either.
 
 The message attributes are JSON strings in the message format of the OpenTelemetry GenAI conventions. Each Anthropic content block becomes one GenAI conventions message part, on the Messages API and in Managed Agents message events such as `agent.message`:
 
@@ -146,11 +148,21 @@ A span can come from the SDK in the application or from the API, so each span in
 ### `anthropic.messages.create`
 
 * **Source:** The SDK and the API.
+
 * **Kind:** `CLIENT` from the SDK, `SERVER` from the API.
+
 * **Parent of the SDK span:** The span that is current in the application when it calls the method. If no span is current, there’s no parent.
+
 * **Parent of the API span:** The span in the request’s `traceparent` header, which is the SDK span when the request comes from the SDK. Without the header, the API span has no parent. See [how to send the `traceparent` header](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces).
+
 * **Children of the SDK span:** The API span for that request.
-* **Children of the API span:** An [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) span for each model request, a [tool span](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each use of a server tool or an MCP connector tool that the API runs in the request, and an [`anthropic.compaction`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-compaction) span for each compaction.
+
+* **Children of the API span:**
+
+  * [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) spans.
+  * A [tool span](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each use of a server tool or an MCP connector tool that the API runs in the request.
+  * [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans), except those for tool calls.
+  * An [`anthropic.compaction`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-compaction) span for each compaction.
 
 The SDK emits this span for each Messages request, streamed or not.
 
@@ -158,7 +170,7 @@ The API emits this span for each [`POST /v1/messages`](https://platform.claude.c
 
 The API emits one span for a request, even when a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) serves it.
 
-The span has the [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage). The SDK span also has the attributes of every [SDK span for a request](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).
+The span has the [request span attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#request-span-attributes) and the [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage). The SDK span also has the attributes of every [SDK span for a request](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
@@ -167,8 +179,8 @@ The span has the [token usage attributes](https://platform.claude.com/docs/en/ap
 | `gen_ai.response.id` | `string` | The response’s [`id`](https://platform.claude.com/docs/en/api/messages/create#message). |
 | `gen_ai.response.model` | `string` | The model that served the request. It differs from the requested model when the request uses a model alias, or when a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) served the request. |
 | `anthropic.message.stop_reason` | `string` | The response’s [`stop_reason`](https://platform.claude.com/docs/en/api/messages#stop_reason), for example `end_turn`. |
+| `anthropic.message.stop_details.category` | `string` | The response’s refusal category, [`stop_details.category`](https://platform.claude.com/docs/en/api/messages#refusal_stop_details.category), for example `cyber`. |
 | `anthropic.response.service_tier` | `string` | The service tier that served the request: the response’s [`usage.service_tier`](https://platform.claude.com/docs/en/api/messages#usage). See [how requests get assigned tiers](https://platform.claude.com/docs/en/api/service-tiers#how-requests-get-assigned-tiers). |
-| `error.type` | `string` | A failed request’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), for example `rate_limit_error`.<br />**SDK:** Also the other values in [SDK spans for requests](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).<br />**API:** `api_error` when the API ends the request without an error response. |
 | `gen_ai.response.time_to_first_chunk` | `double` | Only on a streaming response’s spans. The seconds to the stream’s first `content_block_delta` event, if it has one. |
 | `gen_ai.usage.reasoning.output_tokens` | `int` | The thinking tokens, which are part of the output tokens. Absent when the thinking tokens aren’t counted separately from the other output tokens, for example on a model whose responses don’t have details for the output tokens. |
 | `anthropic.usage.compaction.input_tokens` | `int` | Input tokens of the request’s [compactions](https://platform.claude.com/docs/en/build-with-claude/compaction), including cache reads and writes. Not part of `gen_ai.usage.input_tokens`. Absent when the request has no compaction. |
@@ -183,46 +195,46 @@ The span has the [token usage attributes](https://platform.claude.com/docs/en/ap
 | `anthropic.beta` | `string[]` | The beta names in the request’s [`anthropic-beta`](https://platform.claude.com/docs/en/api/beta/messages/create#create.betas) header. |
 | `gen_ai.system_instructions` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`SystemInstructions`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-system-instructions.json) schema. The request’s [`system`](https://platform.claude.com/docs/en/api/messages/create#create.system) prompt. |
 | `gen_ai.input.messages` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`InputMessages`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-input-messages.json) schema. The request’s [`messages`](https://platform.claude.com/docs/en/api/messages/create#create.messages). |
-| `gen_ai.output.messages` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`OutputMessages`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-output-messages.json) schema. The response’s [`content`](https://platform.claude.com/docs/en/api/messages/create#message), as one `assistant` message.<br />**SDK:** On a stream, only when the application reads the stream as [Tracing a stream](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#trace-a-stream) describes. |
+| `gen_ai.output.messages` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`OutputMessages`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-output-messages.json) schema. The response’s [`content`](https://platform.claude.com/docs/en/api/messages/create#message), as one `assistant` message.<br />**SDK:** On a stream, only when the application reads the stream as [Tracing a stream](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#trace-a-stream) describes.<br />**API:** On a stream that fails or that the application stops, only when the API had already finished the response. |
 | `gen_ai.request.stop_sequences` | `string[]` | <Badge>Content</Badge> The request’s [`stop_sequences`](https://platform.claude.com/docs/en/api/messages/create#create.stop_sequences). |
 
 A request’s spans don’t have the response’s server tool usage counts, such as `web_search_requests`. Instead, the API emits a [tool span](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each use of a server tool.
 
 ### `anthropic.messages.create` for a request in a Message Batch
 
-The same as the API’s [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span, except for the following:
+The same as the API’s [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span, except for the following differences and additional attributes:
 
 * **Source:** The API, when it processes a request in a [Message Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
 * **Parent:** None.
-
-The span doesn’t have the [request span attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#request-span-attributes) or `user.id`. It doesn’t have `anthropic.request.service_tier` either, because a batch ignores a request’s `service_tier`. It has the following attribute too:
+* **Absent attributes:** `user.id`, `anthropic.request.service_tier`, and the [request span attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#request-span-attributes) other than `error.type`.
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
 | `anthropic.message.batch.id` | `string` | The ID of the batch that the request is in. |
+| `anthropic.message.batch.request.custom_id` | `string` | The request’s [`custom_id`](https://platform.claude.com/docs/en/api/messages/batches/create#create.requests.custom_id), which also labels the request’s entry in the batch’s results. |
 
-The API can process a request more than once, so a request can have more than one span, each in its own trace. If an attempt fails and the API retries it, that attempt’s span can have the status `ERROR` even though the request succeeds later. The batch’s results have each request’s outcome. In [content mode](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode), only the trace for the attempt that produces the result has the reply and the content on tool spans.
+The API can process a request more than once, so a request can have more than one span, each in its own trace. If an attempt fails and the API retries it, that attempt’s span can have the status `ERROR` even though the request succeeds later. The batch’s results have each request’s outcome. With [Full content](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode), only the trace for the attempt that produces the result has the reply and the content on tool spans.
 
 A large batch can send many spans. If your destination can’t keep up, the API drops these spans before the spans for your other requests. To turn off these spans for a batch, send its create request with a [`traceparent` header](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) with the sampled flag off, for example `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00`. In the SDK, the flag follows your sampler.
 
 ### `anthropic.messages.count_tokens`
 
-* **Source:** The SDK. The API doesn’t emit a span for [`POST /v1/messages/count_tokens`](https://platform.claude.com/docs/en/api/messages/count_tokens).
-* **Kind:** `CLIENT`.
-* **Parent:** The span that is current in the application when it calls the method, or none if no span is current.
-* **Children:** None.
+* **Source:** The SDK and the API, for [`POST /v1/messages/count_tokens`](https://platform.claude.com/docs/en/api/messages/count_tokens) requests.
+* **Kind and parent:** The same as for [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create).
+* **Children of the SDK span:** The API span for that request.
+* **Children of the API span:** None.
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
-| `gen_ai.request.model` | `string` | The request’s model. |
-| `anthropic.message.count_tokens.input_tokens` | `int` | The token count in the response. This count isn’t usage. Don’t include it when you sum token usage. |
+| `gen_ai.request.model` | `string` | Only on the SDK span. The request’s model. |
+| `anthropic.message.count_tokens.input_tokens` | `int` | Only on the SDK span. The token count in the response. This count isn’t usage. Don’t include it when you sum token usage. |
 
 ### `anthropic.sessions.create`
 
 The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-method), except for the following children and attributes:
 
 * **Children of the SDK span:** The API span for that request.
-* **Children of the API span:** The first turn’s [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span, when the request has non-empty [`initial_events`](https://platform.claude.com/docs/en/api/beta/sessions/create#create.initial_events).
+* **Children of the API span:** The first turn’s [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span, when the request has non-empty [`initial_events`](https://platform.claude.com/docs/en/api/beta/sessions/create#create.initial_events), plus [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans).
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
@@ -236,14 +248,14 @@ The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/
 The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-method), except for the API span’s children.
 
 * **Children of the SDK span:** The API span for that request.
-* **Children of the API span:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for each turn that starts because of the request’s events.
+* **Children of the API span:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for each turn that starts because of the request’s events, plus [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans).
 
 ### `anthropic.sessions.update`
 
 The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-method), except for the API span’s children.
 
 * **Children of the SDK span:** The API span for that request.
-* **Children of the API span:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for each turn that resumes because the request raises or removes the [session budget](https://platform.claude.com/docs/en/managed-agents/budgets#resume-a-session-at-its-budget).
+* **Children of the API span:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for each turn that resumes because the request raises or removes the [session budget](https://platform.claude.com/docs/en/managed-agents/budgets#resume-a-session-at-its-budget), plus [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans).
 
 ### `anthropic.session.turn`
 
@@ -264,6 +276,7 @@ The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/
 
   * An [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) span for each model request in the turn.
   * A tool span each time the API runs a tool in the turn, except in the [cases listed in the tool span section](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use).
+  * [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans), except those for tool calls.
   * An `anthropic.session.turn` span for each turn on another thread that was started during this turn by the agent that the session runs, or by this turn’s reply.
   * An [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-outcome-evaluation) span for each iteration of an outcome evaluation that this turn starts.
 
@@ -327,7 +340,7 @@ The span has the [token usage attributes](https://platform.claude.com/docs/en/ap
 
 * **Children of the SDK span:** The spans that the tool’s code starts.
 
-* **Children of the API span:** A tool span for each tool use from the code that this tool runs. For example, code that the code execution tool runs might use `web_search`.
+* **Children of the API span:** The spans for steps within the tool use, such as a tool span for `web_search` when code that the code execution tool runs uses it, or the [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans) for an MCP tool’s call.
 
 The span name prefix depends on the type of tool:
 
@@ -345,9 +358,10 @@ The API doesn’t emit a tool span in the following cases:
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
 | `gen_ai.operation.name` | `string` | `execute_tool` |
-| `gen_ai.tool.name` | `string` | The tool’s name, for example `bash`. On API spans, an MCP tool’s name doesn’t have the server name. On Managed Agents, if the connection to the MCP server failed, it’s the name that the model generated and is only on spans in content mode. |
+| `gen_ai.tool.name` | `string` | The tool’s name, for example `bash`. On API spans, an MCP tool’s name doesn’t have the server name. On Managed Agents, if the connection to the MCP server failed, it’s the name that the model generated and is only on spans with Full content. |
 | `gen_ai.tool.call.id` | `string` | **Messages API:** The `id` of the block in which the model asked to use the tool: a [`tool_use`](https://platform.claude.com/docs/en/api/messages#tool_use_block), [`server_tool_use`](https://platform.claude.com/docs/en/api/messages#server_tool_use_block), or [`mcp_tool_use`](https://platform.claude.com/docs/en/api/beta/messages#beta_mcp_tool_use_block) block.<br />**Managed Agents:** The ID of the event in which the agent asked to use the tool: an [`agent.tool_use`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_agent_tool_use_event), [`agent.mcp_tool_use`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_agent_mcp_tool_use_event), or [`agent.custom_tool_use`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_agent_custom_tool_use_event) event. |
 | `anthropic.mcp.server.name` | `string` | Only on the API spans for MCP tools. The name of the tool’s MCP server. On the Messages API, the [`mcp_tool_use`](https://platform.claude.com/docs/en/api/beta/messages#beta_mcp_tool_use_block) block’s [`server_name`](https://platform.claude.com/docs/en/api/beta/messages#beta_mcp_tool_use_block.server_name). |
+| `anthropic.toolset.name` | `string` | The [`tool_use`](https://platform.claude.com/docs/en/api/messages#tool_use_block) block’s `toolset_name`, such as `computer`, if it has one. |
 | `gen_ai.conversation.id` | `string` | The session thread ID, as [Session attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#session-attributes) describes. In the Messages tool runner, the conversation ID passed with the [`conversation_id` (typescript, java, php: `conversationId`; csharp: `ConversationId`; go: `option.WithOpenTelemetryConversationID()`) option](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#configure-the-sdk), and absent without one. Absent on the API spans for a Messages API request. |
 | `anthropic.session.id` | `string` | The session ID. Absent for a tool use outside a Managed Agents session, such as on the Messages API or in the Messages tool runner. |
 | `anthropic.session.thread.id` | `string` | Only on the session tool runner’s SDK spans. The session thread ID. Absent for a tool use on the primary thread. |
@@ -357,6 +371,49 @@ The API doesn’t emit a tool span in the following cases:
 | `gen_ai.tool.type` | `string` | Only on SDK spans. `function` |
 | `gen_ai.tool.call.arguments` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`ToolCallArguments`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-tool-call-arguments.json) schema. The tool use’s [`input`](https://platform.claude.com/docs/en/api/messages#tool_use_block). |
 | `anthropic.tool_result.content` | `string` | <Badge>Content</Badge> A JSON string with an array of content blocks. The `content` of the tool result that goes back to the model. Also for an error result, except on Managed Agents when the connection to the MCP server failed. A string `content` becomes an array with one [`text`](https://platform.claude.com/docs/en/api/messages#text_block) block.<br />**API:** On the Messages API, when a server tool’s result `content` is one object, such as a `code_execution_result`, it becomes an array with that object. |
+
+### MCP client spans
+
+* **Source:** The API, for each request or notification that it sends to an MCP server through the [Messages API’s MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) or the [Managed Agents MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector).
+
+* **Name:** The MCP method, for example `initialize` or `tools/list`. For a tool call, `tools/call <tool>`, where `<tool>` is the tool’s name.
+
+* **Kind:** `CLIENT`.
+
+* **Parent:** For a `tools/call` request and any message about it, such as its cancellation, the [`anthropic.mcp_tool_use`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) span for that tool use. For other messages:
+
+  * **Messages API:** The [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span for the request.
+  * **Managed Agents, during a turn:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span.
+  * **Managed Agents, while a turn is starting:** The parent of that turn’s span, if it has one.
+  * **Managed Agents, before the session’s first event:** The [`anthropic.sessions.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-create) span.
+  * **Managed Agents, at any other time:** None.
+
+* **Children:** None from the API. Your MCP server can [add its own spans](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#trace-context-for-mcp-servers).
+
+| Attribute | Type | Description |
+| ----- | ----- | ----- |
+| `mcp.method.name` | `string` | The MCP method, for example `tools/list`. |
+| `mcp.protocol.version` | `string` | The MCP version that the API sends with the message. |
+| `anthropic.mcp.server.name` | `string` | The server’s `name` in the request’s or the agent’s `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`). |
+| `gen_ai.tool.name` | `string` | Only on a `tools/call` span. The tool’s name, as on its `anthropic.mcp_tool_use` span. |
+| `jsonrpc.request.id` | `string` | The message’s JSON-RPC `id`. Absent on a notification. |
+| `server.address` | `string` | The host in the server’s `url`. |
+| `server.port` | `int` | The port in the server’s `url`, or the default port of its scheme. |
+| `network.protocol.name` | `string` | `http` |
+| `network.transport` | `string` | `tcp` |
+| `rpc.status_code` | `string` | The JSON-RPC error’s `code`, if the server returned one, for example `-32602`. |
+| `error.type` | `string` | If the message failed, a value from the next table. |
+
+A failed message’s `error.type` comes from the first row that applies:
+
+| What failed | `error.type` |
+| ----- | ----- |
+| The server returned a JSON-RPC error | The error’s `code`, for example `-32602` |
+| The Messages API request failed first | The request’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors) |
+| A `tools/call` request or a message about it | `tool_error` |
+| Connecting to the server or listing its tools | **Messages API:** `invalid_request_error`, or `tool_error` when the API connects for a tool use.<br />**Managed Agents:** `mcp_authentication_failed_error` if authentication failed, otherwise `mcp_connection_failed_error`. |
+
+A `server/discover` request’s status is unset when the API then connects with `initialize` instead, even if the server returned an error.
 
 ### `anthropic.compaction`
 
@@ -410,12 +467,12 @@ The span ends with the loop. If the application stops the runner, the status is 
 
 ### `anthropic.messages.batches.<method>`
 
-* **Source:** The SDK, for every Message Batches method.
-* **Kind:** `CLIENT`.
-* **Parent:** The span that is current in the application when it calls the method, or none if no span is current.
-* **Children:** None.
+* **Source:** The SDK and the API, for [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing#message-batches-api) requests.
+* **Kind and parent:** The same as for [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create).
+* **Children of the SDK span:** The API span for that request.
+* **Children of the API span:** None.
 
-The spans also have the attributes of every [SDK span for a request](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).
+The SDK span also has the attributes of every [SDK span for a request](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
@@ -461,7 +518,8 @@ The span has the [session attributes](https://platform.claude.com/docs/en/api/op
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
-| `error.type` | `string` | A failed request’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), for example `rate_limit_error`.<br />**SDK:** Also the other values in [SDK spans for requests](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-resources-method).<br />**API:** `api_error` when the API closed the connection without an error response, or when a stream ended because of a failure in the API. |
+| `anthropic.session.thread.id` | `string` | The ID of the session thread that the method acts on. |
+| `anthropic.session.resource.id` | `string` | The ID of the session resource that the method acts on, or of the new resource for `anthropic.sessions.resources.add`. |
 
 ### `anthropic.environment.work`
 
@@ -500,7 +558,7 @@ Every SDK span for a request, including [`anthropic.messages.create`](https://pl
 | `gen_ai.memory.store.id` | `string` | The memory store ID, on the memory store methods. |
 | `gen_ai.memory.record.id` | `string` | The memory ID, on the memory methods. |
 | `http.request.resend_count` | `int` | The number of times that the SDK resent the request, for any reason, such as a retry. Absent when the SDK didn’t resend it. |
-| `error.type` | `string` | A failed call’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), for example `rate_limit_error`. The HTTP status code, for example `502`, when the error response doesn’t have an error type. `connection_error`, `client_timeout_error`, or `client_error` when the call failed in the SDK. `api_error` when the server ended a stream early. |
+| `error.type` | `string` | A failed call’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), for example `rate_limit_error`. The HTTP status code, for example `502`, when the error response doesn’t have an error type. `connection_error`, `client_timeout_error`, or `client_error` when the call failed in the SDK. `api_error` when the server ended a Messages API stream early. |
 | `server.address` | `string` | The host of the client’s base URL, `api.anthropic.com` by default. On a cloud platform’s client, that platform’s host. |
 | `url.query` | `string` | The URL’s query string, with only the query parameters that the endpoint defines. Absent when there are none. In metadata-only mode, absent when the query has a sensitive parameter, such as `email`. |
 | `url.full` | `string` | The URL, made of `url.scheme`, `server.address`, the port when the base URL has one, `url.path`, and `url.query`. In metadata-only mode, absent whenever that mode leaves out `url.query`. |
