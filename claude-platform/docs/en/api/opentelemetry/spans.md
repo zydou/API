@@ -67,14 +67,14 @@ Attributes use the [OpenTelemetry semantic conventions for generative AI](https:
 
 ### Common attributes
 
-Any span can have the following attributes:
+Spans can have the following attributes:
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
 | `gen_ai.provider.name` | `string` | The platform that serves the request: `aws.bedrock` on Amazon Bedrock, including [Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), `gcp.vertex_ai` on Claude Models on Google Cloud (Google managed), and `anthropic` everywhere else. On every span. |
 | `anthropic.organization.id` | `string` | The organization ID. |
 | `anthropic.workspace.id` | `string` | The ID of the workspace that the work runs in. |
-| `user.id` | `string` | Your end user’s ID, if you set it in the W3C [`baggage`](https://www.w3.org/TR/baggage/) header (for example, `baggage: user.id=4f2a`). It appears on the request’s API span and on every API span under it, such as the session turns that the request starts.<br />Use an opaque ID, such as your database’s key for the user.<br />**Do not put an email address in this value.** To protect user privacy, the API drops any `user.id` that contains one. |
+| `user.id` | `string` | Your end user’s ID, if you send one in the request’s W3C `baggage` header, as [Identify your end users](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#identify-your-end-users) shows. It’s on the request’s API span and the API spans under it, with an [exception for turns](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn).<br />**Do not put an email address in this value.** To protect user privacy, the API drops any `user.id` that contains one. |
 
 ### Request span attributes
 
@@ -130,16 +130,21 @@ Each Managed Agents tool use or tool result event also becomes one GenAI convent
 
 ### Token usage
 
-The following spans have token usage attributes: [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create), [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request), [`anthropic.compaction`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-compaction), and [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-outcome-evaluation). The values are for each span’s step, for example the request, the model request, or the compaction. On the API spans for a Messages API request, the token counts are the tokens that your organization is billed for, even when the request fails or the application cancels it. The SDK’s `anthropic.messages.create` span has the counts that the response reports instead, so for a failed or canceled request they can be lower than on the API span, or absent. To count each token once, see [how to count tokens in the guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens).
+The spans that have the following attributes say so in their sections. The values are for the span’s own step, for example the request or the model request. To count each token once, see [how to count tokens in the guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens).
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
 | `gen_ai.usage.input_tokens` | `int` | The input tokens, cache reads and writes included. |
 | `gen_ai.usage.output_tokens` | `int` | The output tokens. |
-| `gen_ai.usage.cache_write.input_tokens` | `int` | The tokens written to the prompt cache. Absent on [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-outcome-evaluation) spans. |
+| `gen_ai.usage.cache_write.input_tokens` | `int` | The tokens written to the prompt cache. |
 | `anthropic.usage.cache_creation.ephemeral_5m_input_tokens` | `int` | The tokens written to the 5-minute cache. Only on the spans for Messages API requests. On a streaming response’s SDK span, only the tokens written before the first output token. |
 | `anthropic.usage.cache_creation.ephemeral_1h_input_tokens` | `int` | The tokens written to the 1-hour cache. Only on the spans for Messages API requests. On a streaming response’s SDK span, only the tokens written before the first output token. |
-| `gen_ai.usage.cache_read.input_tokens` | `int` | The tokens read from the prompt cache. Absent on [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-outcome-evaluation) spans. |
+| `gen_ai.usage.cache_read.input_tokens` | `int` | The tokens read from the prompt cache. |
+
+For a Messages API request, the token counts can differ between the API spans and the SDK span:
+
+* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
+* **SDK span:** The token counts are the ones that the response reports. For a failed or canceled request, they can be lower than on the API span, or absent.
 
 ## Spans
 
@@ -166,7 +171,7 @@ A span can come from the SDK in the application or from the API, so each span in
 
 The SDK emits this span for each Messages request, streamed or not.
 
-The API emits this span for each [`POST /v1/messages`](https://platform.claude.com/docs/en/api/messages/create) request that it authenticates. It doesn’t emit the span for a request to the [OpenAI-compatible endpoint](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk), `POST /v1/chat/completions`.
+The API emits this span for each [`POST /v1/messages`](https://platform.claude.com/docs/en/api/messages/create) request that it authenticates.
 
 The API emits one span for a request, even when a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) serves it.
 
@@ -217,6 +222,22 @@ The API can process a request more than once, so a request can have more than on
 
 A large batch can send many spans. If your destination can’t keep up, the API drops these spans before the spans for your other requests. To turn off these spans for a batch, send its create request with a [`traceparent` header](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) with the sampled flag off, for example `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00`. In the SDK, the flag follows your sampler.
 
+### `anthropic.chat.completions.create`
+
+The same as the API’s [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span, except for the following source, children, and attributes:
+
+* **Source:** The API, for each authenticated request to the [OpenAI-compatible endpoint](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk), `POST /v1/chat/completions`.
+* **Children:** An [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) span for each model request.
+
+| Attribute | Type | Description |
+| ----- | ----- | ----- |
+| `gen_ai.response.finish_reasons` | `string[]` | The response’s `finish_reason`, for example `["stop"]`. The span has it in place of `anthropic.message.stop_reason` and `anthropic.message.stop_details.category`. |
+| `anthropic.request.id` | `string` | The value of the `x-request-id` response header. |
+| `gen_ai.response.time_to_first_chunk` | `double` | Only on a streaming response’s span. The seconds to the first chunk that has content or a tool use. |
+| `gen_ai.output.messages` | `string` | <Badge>Content</Badge> As on `anthropic.messages.create`, with only the text and the tool uses that the endpoint returns. |
+
+The endpoint translates your request into a Messages API request, so what this page says about Messages API requests applies here too. Other attributes that come from a field of the request or the response have the Messages API value, which can differ from what you sent or received. For example, `anthropic.thinking.type` is `adaptive` when the endpoint [converts `enabled` to adaptive thinking](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk#thinking-support).
+
 ### `anthropic.messages.count_tokens`
 
 * **Source:** The SDK and the API, for [`POST /v1/messages/count_tokens`](https://platform.claude.com/docs/en/api/messages/count_tokens) requests.
@@ -234,7 +255,7 @@ A large batch can send many spans. If your destination can’t keep up, the API 
 The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-method), except for the following children and attributes:
 
 * **Children of the SDK span:** The API span for that request.
-* **Children of the API span:** The first turn’s [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span, when the request has non-empty [`initial_events`](https://platform.claude.com/docs/en/api/beta/sessions/create#create.initial_events), plus [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans).
+* **Children of the API span:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for the first turn and any retry of it, when the request has non-empty [`initial_events`](https://platform.claude.com/docs/en/api/beta/sessions/create#create.initial_events), plus [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans).
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
@@ -259,40 +280,47 @@ The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/
 
 ### `anthropic.session.turn`
 
+A turn is the work that the agent does on a [session thread](https://platform.claude.com/docs/en/managed-agents/session-threads) for one trigger, such as a message. It starts when the thread enters the `running` state and ends when the thread leaves it. If the agent reads a new message during a turn, that turn ends and another one starts. On a thread that uses [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the message joins the current turn instead.
+
 * **Source:** The API, for Managed Agents sessions.
 
 * **Kind:** `INTERNAL`.
 
-* **Parent:** It depends on why the turn started:
-
-  * The [`anthropic.sessions.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-create) span, for the first turn of a session that was created with non-empty [`initial_events`](https://platform.claude.com/docs/en/api/beta/sessions/create#create.initial_events).
-  * The [`anthropic.sessions.events.send`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-events-send) span for the request in which the event was sent, for a turn that started because of an event, for example a [`user.message`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_user_message_event) event.
-  * The [`anthropic.sessions.update`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-update) span, for a turn that resumes because the request raises or removes the session budget.
-  * The `anthropic.session.turn` span for the turn of [the agent that the session runs](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) during which that agent started this turn, for a turn on another thread.
-  * The `anthropic.session.turn` span for the turn that produced the reply, for a turn that starts because an agent on another thread replied, such as an agent that the primary agent called.
-  * None, for any other turn, such as a turn that starts because a [workflow run](https://platform.claude.com/docs/en/managed-agents/workflow-runs) ended.
+* **Parent:** Depends on what starts the turn, as the table after this list shows.
 
 * **Children:**
 
-  * An [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) span for each model request in the turn.
+  * [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) spans.
+  * An [`anthropic.compaction`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-compaction) span for each compaction that completes in the turn.
   * A tool span each time the API runs a tool in the turn, except in the [cases listed in the tool span section](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use).
   * [MCP client spans](https://platform.claude.com/docs/en/api/opentelemetry/spans#mcp-client-spans), except those for tool calls.
-  * An `anthropic.session.turn` span for each turn on another thread that was started during this turn by the agent that the session runs, or by this turn’s reply.
+  * An `anthropic.session.turn` span for each turn on another thread that this turn or its reply starts.
   * An [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-outcome-evaluation) span for each iteration of an outcome evaluation that this turn starts.
 
-A turn starts when its thread enters the `running` state and ends when the thread leaves it.
+| What starts the turn | Parent span |
+| ----- | ----- |
+| A request that creates a session with [`initial_events`](https://platform.claude.com/docs/en/api/beta/sessions/create#create.initial_events) | The [`anthropic.sessions.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-create) span for that request |
+| An event that a request sends, such as a [`user.message`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_user_message_event) | The [`anthropic.sessions.events.send`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-events-send) span for that request. If the turn reads several messages, the span for the first message’s request. |
+| A request that raises or removes the session budget | The [`anthropic.sessions.update`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-sessions-update) span for that request |
+| A turn on another thread, which starts this turn or whose reply starts it | The `anthropic.session.turn` span for that turn |
+| A retry after a [`session.thread_status_rescheduled`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_session_thread_status_rescheduled_event) event | The parent of the retried turn’s span |
+| Anything else, such as the end of a [workflow run](https://platform.claude.com/docs/en/managed-agents/workflow-runs) | None, so the span starts a new trace |
 
-The API emits the span for a turn that starts because a workflow run ended, and the spans under it, even when the session’s requests had the [sampled flag](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) off.
+The status is unset when a `user.interrupt` event ends the turn or when a new message ends it before the agent gives its final response.
+
+A turn’s spans follow the [sampled flag](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) of the request that led to the turn. The API still emits a turn that starts when a workflow run ends, even when the session’s requests had the flag off. When a new message ends a turn that the API didn’t emit, it doesn’t emit the next turn either.
+
+A turn’s span has [`user.id`](https://platform.claude.com/docs/en/api/opentelemetry/spans#user.id) only if all of the turn’s messages have the same one. After a message with a different ID, the spans under the turn don’t have it either.
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
 | `gen_ai.operation.name` | `string` | `invoke_agent` |
 | `gen_ai.agent.id` | `string` | The ID of the agent that runs the turn’s thread. Absent on an [advisor](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#advisor-threads) thread. |
 | `gen_ai.agent.name` | `string` | That agent’s name. `anthropic.advisor` on an advisor thread. |
+| `gen_ai.agent.description` | `string` | That agent’s description. Absent on an advisor thread or when the agent doesn’t have one. |
 | `gen_ai.request.model` | `string` | That agent’s model. On an advisor thread, the advisor’s model. |
 | `anthropic.session.turn.stop_reason` | `string` | Why the turn ended: the [`session.thread_status_idle`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_session_thread_status_idle_event) event’s [`stop_reason.type`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_session_thread_status_idle_event), for example `requires_action`. Absent when the thread didn’t go idle. |
 | `error.type` | `string` | The [`error.type`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_session_error_event) of the [`session.error`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_session_error_event) event that ended the turn, if the turn failed. |
-| `gen_ai.agent.description` | `string` | That agent’s description. Absent on an advisor thread or when the agent doesn’t have one. |
 | `gen_ai.system_instructions` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`SystemInstructions`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-system-instructions.json) schema. The system prompt in effect for the turn. Only on a thread’s first turn. Absent on an advisor thread. |
 | `gen_ai.input.messages` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`InputMessages`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-input-messages.json) schema. The turn’s input events: user messages and tool results, [`system.message`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_system_message_event_params) events, and messages from other threads. Absent on an advisor thread. |
 | `gen_ai.output.messages` | `string` | <Badge>Content</Badge> A JSON string that follows the OpenTelemetry [`OutputMessages`](https://github.com/open-telemetry/semantic-conventions-genai/blob/e57c543b4889619eb2a05702471937db5119165d/model/gen-ai/gen-ai-output-messages.json) schema. The turn’s output events: the agent’s messages, tool uses, and tool results. |
@@ -303,23 +331,25 @@ The API emits the span for a turn that starts because a workflow run ended, and 
 
 * **Kind:** `INTERNAL`.
 
-* **Parent:**
+* **Parent:** The span of the step that makes the model request:
 
-  * **Messages API:** The [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span for the request.
-  * **Managed Agents:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for the turn that makes the request.
+  * The API request’s span, such as [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create).
+  * An [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span.
+  * An [`anthropic.compaction`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-compaction) span.
+  * A [tool span](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) on the Messages API, if the tool calls a model, such as the [advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool).
 
 * **Children:** None.
 
-On the Messages API, each span is one model request within the API request.
+A model request is one run of a model. An API request can have several, for example one before and one after the API runs a server tool.
 
-The span has the [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage).
+The span has the [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage). On an API request’s span, these attributes are the total for only the model requests directly under it.
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
-| `gen_ai.operation.name` | `string` | Only on the spans for Managed Agents sessions, where it’s `chat`. On the Messages API, the [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span for the request is the `chat` operation. |
-| `gen_ai.request.model` | `string` | The request’s model. |
+| `gen_ai.operation.name` | `string` | `chat`. Absent when the parent is the API request’s span, which has it instead. |
+| `gen_ai.request.model` | `string` | The model that the model request asks for. |
 | `gen_ai.response.model` | `string` | Only on the spans for Messages API requests. The model that ran the model request. |
-| `error.type` | `string` | **Messages API:** The [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span’s `error.type`, if the request failed during this model request.<br />**Managed Agents:** If the model request failed, its [error type](https://platform.claude.com/docs/en/api/errors#http-errors), for example `rate_limit_error`. `api_error` if the model request failed without a response. |
+| `error.type` | `string` | The [error type](https://platform.claude.com/docs/en/api/errors#http-errors), if the model request failed, for example `rate_limit_error`. `api_error` if it failed without an error response.<br />**Advisor tool:** The `error_code` of the tool’s [error result](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#error-results). |
 
 ### `anthropic.tool_use`, `anthropic.mcp_tool_use`, and `anthropic.custom_tool_use`
 
@@ -417,18 +447,16 @@ A `server/discover` request’s status is unset when the API then connects with 
 
 ### `anthropic.compaction`
 
-* **Source:** The API, for Messages API requests.
+* **Source:** The API, for Messages API requests and Managed Agents sessions.
 * **Kind:** `INTERNAL`.
-* **Parent:** The [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span for the request.
-* **Children:** None.
+* **Parent:** The span of the request or turn in which the API compacts the context: [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) or [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn).
+* **Children:** An [`anthropic.model_request`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-model-request) span for each of the compaction’s model requests.
 
-The span has the compaction’s [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage). On [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create), a compaction’s usage is in the `anthropic.usage.compaction.*` attributes instead of the `gen_ai.usage.*` totals.
+The compaction’s model and [token usage](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage) are on its `anthropic.model_request` spans.
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
-| `gen_ai.request.model` | `string` | The model requested for the compaction, which is the request’s [`model`](https://platform.claude.com/docs/en/api/messages/create#create.model). |
-| `gen_ai.response.model` | `string` | The model that ran the compaction. It differs from `gen_ai.request.model` when the request uses a model alias, or when a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) served the request. |
-| `error.type` | `string` | The request’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), if the request failed during the compaction. |
+| `error.type` | `string` | Only on the spans for Messages API requests. The API request’s [error type](https://platform.claude.com/docs/en/api/errors#http-errors), if it failed during the compaction. |
 
 ### `anthropic.session.outcome_evaluation`
 
@@ -439,7 +467,7 @@ The span has the compaction’s [token usage attributes](https://platform.claude
 
 The status is unset when the result is `interrupted` and `OK` for any other result.
 
-The span has two of the [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage): `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens`.
+The span has the four `gen_ai.usage.*` [token usage attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#token-usage).
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |

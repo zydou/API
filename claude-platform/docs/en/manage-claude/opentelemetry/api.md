@@ -78,7 +78,7 @@ On Claude Platform on AWS, sign in to the Console through the AWS Console, as [S
 
 To add a destination with the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api), use admin credentials for your platform:
 
-* **Claude API:** Sign in to the CLI as an admin, or use an [`org:admin` token](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#workload-ci-and-automation) for a service account with the admin role. An API key from the Claude Console, including an Admin API key, can only view and test destinations.
+* **Claude API:** Sign in to the CLI as an admin, or use an [`org:admin` token](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#workload-ci-and-automation) for a service account with the admin role. An API key from the Claude Console, including an Admin API key, can only view and test destinations. A job that uses one to rotate the credentials in a destination’s headers is refused. The destination’s deliveries then fail once your observability platform revokes the old credentials.
 * **Claude Platform on AWS:** Sign the requests with your AWS credentials and send them to `https://aws-external-anthropic.{region}.api.aws`, as in [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests). Your [IAM policy](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions) determines who can manage destinations.
 * **Claude Models on Google Cloud (Anthropic managed):** Use your Google Cloud credentials with the SDK, the CLI, or HTTP requests, as [Making requests on Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) describes. With the CLI, don’t sign in with `ant auth login`, and clear the CLI credentials that [Credential precedence](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#credential-precedence) lists, such as `--profile` and `ANTHROPIC_API_KEY`. For HTTP requests, such as with cURL, use the base URL for organization-level routes, which ends in `/claudeOrganization/invoke`.
 
@@ -265,6 +265,8 @@ To add a destination with the [Admin API](https://platform.claude.com/docs/en/ma
     ```
   </CodeGroupItem>
 </CodeGroup>
+
+Signing in with `--profile` makes that profile the [active profile](https://platform.claude.com/docs/en/manage-claude/wif-reference#active-profile). SDK clients and `ant` commands that don’t name a profile then use it, unless `ANTHROPIC_API_KEY` is set. To switch back, run `ant profile activate` with the profile that was active before. The sign-in prints that profile’s name.
 
 In the request, enter your observability platform’s endpoint URL and headers, and set `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`) to a size in bytes that your observability platform accepts (see [Content limits](https://platform.claude.com/docs/en/manage-claude/opentelemetry#content-limits)). To list, test, change, or delete destinations, or to add or remove one workspace, use the other methods of the [telemetry destinations API](https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations).
 
@@ -717,6 +719,10 @@ While a destination is disabled, the API drops the spans for it, and they aren�
 
 To change a destination, open its page the same way, change its settings, and click **Save**. You can also click **Disable** or **Enable** there, or **Delete** in the **More actions** menu. Deliveries stop within about a minute after you disable or delete a destination. If you change the host of the **OTLP endpoint URL**, enter the header values again. If the destination has a **Traces endpoint URL**, give it the same new host, or clear it.
 
+### Email notifications
+
+Your organization’s admins can get an email when someone adds a destination or changes where or what it sends. They can also get one when a destination’s deliveries keep failing or the API disables it.
+
 ## Limits
 
 | Limit | Value |
@@ -737,7 +743,7 @@ Spans have the same ZDR eligibility as the feature that produces them. Claude Ma
 
 | Problem | What to check |
 | ----- | ----- |
-| No API spans | The workspace needs an enabled destination that covers it. See [Choose workspaces for a destination](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination). After a destination starts covering a workspace, spans from that workspace can take up to a minute to arrive. The API emits no span for a request whose `traceparent` header has the sampled flag off, or for a request to the [OpenAI-compatible endpoint](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk). |
+| No API spans | The workspace needs an enabled destination that covers it. See [Choose workspaces for a destination](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination). After a destination starts covering a workspace, spans from that workspace can take up to a minute to arrive. The API emits no span for a request whose `traceparent` header has the sampled flag off. |
 | On the Claude API, the API refuses a request to add or change a destination | Leave `ANTHROPIC_API_KEY` unset, because the SDK and the CLI send it instead of your sign-in or token. |
 | The **Delivery** column shows **Failing** | Hover over it to see the last error. To find the likely cause, see [Delivery errors](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-errors). |
 | The **Delivery** column shows **Disabled** | Hover over it to see why. For the reasons, see [when the API disables a destination](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health). |
