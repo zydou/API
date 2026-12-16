@@ -10,7 +10,7 @@ Pick a Gemini model by matching its reasoning depth, response speed, and token p
 
 ![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
-Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-1`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini 4 Live](/docs/live-api) (voice), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
+Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-2`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini 4 Live](/docs/live-api) (voice), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
 
 Send a request with the [Interactions API](/docs/interactions-overview), and swap `model` to test any tier on your prompts:
 
@@ -79,7 +79,7 @@ For full tier details and rate limits, see [Pricing](/docs/pricing) and [Rate li
 * **Gemini 4 Hydrogen (`gemini-4-hydrogen`):** Fast and cost-efficient for everyday coding and agentic workflows. Hydrogen cuts fabricated claims by more than 5x compared to [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8) by flagging missing context instead of guessing, and batches read and search tool calls in parallel. Choose it for interactive web apps, routine code edits, multimodal document pipelines, and parallel worker subagents.
 * **Gemini 4 Neon (`gemini-4-neon`):** Built for complex, interactive software engineering, dense knowledge work, and science workflows. Neon delivers deeper reasoning than Hydrogen while finishing faster with fewer output tokens than Carbon. Choose it for multi-file refactoring, repository-wide debugging, and analytical tasks where a developer or coding agent is waiting on the response.
 * **Gemini 4 Carbon (`gemini-4-carbon`):** Built for long-horizon asynchronous work and deep verification. Carbon spends more thinking tokens per turn to test hypotheses, isolate root causes across repositories, and check fixes against tests. Choose it for multi-hour background runs, deep research, formal proofs, and security audits, or escalate to Carbon when Neon at `high` or `xhigh` thinking gets stuck.
-* **Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`):** Our fastest, lowest-cost general model for high-volume tasks. Choose it for translation, summarization, and structured JSON extraction at scale, or when you have sub-second latency targets. If your code only needs a label, a yes/no, or a score to branch on (classification, routing, or moderation), consider [`gemini-decision-1`](/docs/decisions-api), which returns calibrated answers with zero output tokens.
+* **Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`):** Our fastest, lowest-cost general model for high-volume tasks. Choose it for translation, summarization, and structured JSON extraction at scale, or when you have sub-second latency targets. If your code only needs a label, a yes/no, or a score to branch on (classification, routing, or moderation), consider [`gemini-decision-2`](/docs/decisions-api), which returns calibrated answers with zero output tokens.
 
 ## Pair models in multi-step workflows {#pair-models}
 
@@ -191,7 +191,7 @@ For scoring, media generation, real-time audio, embeddings, or robotics, use a p
 
 | Workload | Start with |
 | :--- | :--- |
-| Classification, routing, and scoring | [`gemini-decision-1`](/docs/decisions-api) |
+| Classification, routing, and scoring | [`gemini-decision-2`](/docs/decisions-api) |
 | Image generation and editing | [`gemini-nano-banana-3`](/docs/image-generation) |
 | Video generation and editing | [`gemini-omni-1.2-flash`](/docs/omni) |
 | Real-time voice and video agents | [`gemini-4-live`](/docs/live-api) |
@@ -218,6 +218,7 @@ Use these targets when upgrading from deprecated or earlier Gemini models. Check
 | `gemini-2.5-pro` | `gemini-4-hydrogen` (or `gemini-4-carbon` for your hardest problems) | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-4-hydrogen#migrate-from-gemini-3-8-flash) |
 | `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-4-hydrogen` or `gemini-3.5-flash-lite` | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-4-hydrogen#migrate-from-gemini-3-8-flash) |
 | `gemini-3.5-transcribe`, `gemini-3.5-transcribe-live` | `gemini-transcribe-1` or `gemini-transcribe-live-1` | [Gemini Transcribe 1](/docs/models/gemini-transcribe-1#migrating), [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1#migrating) |
+| `gemini-decision-1` | `gemini-decision-2` | [Model calibration and migration](/docs/decisions-api#calibration-migration) |
 
 ## What's next {#whats-next}
 

@@ -63,17 +63,17 @@ Gemini 4 Live Translate — Real-time speech-to-speech translation across 70+ la
 
 > **Caution:**
 > 
-> `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models). Effective
-> December 15, 2026, it will no longer be available to select in Google AI
-> Studio. API requests to `gemini-4-argon` will automatically route to
+> `gemini-4-argon` is [deprecated](/docs/deprecations#gemini-4-models) and is no
+> longer available to select in Google AI Studio. Effective December 15, 2026, API
+> requests to `gemini-4-argon` from existing projects automatically route to
 > [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Update your model string
-> to `gemini-4-carbon`, or use [`gemini-4-neon`](/docs/models/gemini-4-neon) for
-> faster responses. Review the
+> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or
+> use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
+> the
 > [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
 > or the
-> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
-> before December 15, 2026.
+> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
 <table>
 <thead>
@@ -124,18 +124,6 @@ Endpoint
 <td>
 
 `gemini-4-hydrogen`
-
-</td>
-</tr>
-<tr>
-<td>
-
-[Gemini 4 Argon](/docs/models/gemini-4-argon) (Deprecated)
-
-</td>
-<td>
-
-`gemini-4-argon`
 
 </td>
 </tr>
@@ -1339,20 +1327,39 @@ Endpoint
 <tr>
 <th>
 
-[Gemini Decision 1](/docs/models/gemini-decision-1)
+[Gemini Decision 2](/docs/models/gemini-decision-2)
 
 </th>
 <th>
+
+Latest multimodal decision model for calibrated yes/no, choice, and score
+decisions with zero output tokens using the
+[Decisions API](/docs/decisions-api).
+
+</th>
+<th>
+
+`gemini-decision-2`
+
+</th>
+</tr>
+<tr>
+<td>
+
+[Gemini Decision 1](/docs/models/gemini-decision-1)
+
+</td>
+<td>
 
 Fast, calibrated multimodal yes/no, choice, and score decisions with zero
 output tokens using the [Decisions API](/docs/decisions-api).
 
-</th>
-<th>
+</td>
+<td>
 
 `gemini-decision-1`
 
-</th>
+</td>
 </tr>
 <tr>
 <td>

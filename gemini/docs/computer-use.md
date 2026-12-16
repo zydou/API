@@ -2201,7 +2201,6 @@ func main() {
 You can use Computer Use with the following models:
 
 * [**Gemini 4 Carbon**](/docs/models/gemini-4-carbon) (`gemini-4-carbon`): Our most capable reasoning model, supporting computer use for complex reasoning and agentic UI workflows.
-* [**Gemini 4 Argon**](/docs/models/gemini-4-argon) (`gemini-4-argon`): Our efficient Gemini 4 frontier reasoning model, supporting computer use with faster responses and lower token spend per turn compared to [Gemini 4 Carbon](/docs/models/gemini-4-carbon).
 * [**Gemini 4 Neon**](/docs/models/gemini-4-neon) (`gemini-4-neon`): Brings frontier-level intelligence with fast end-to-end task completion, supporting computer use across complex software engineering, knowledge work, and science workflows.
 * [**Gemini 4 Hydrogen**](/docs/models/gemini-4-hydrogen) (`gemini-4-hydrogen`): Brings cutting-edge intelligence with speed and efficiency for everyday coding, computer use, and agentic UI workflows.
 * [**Gemini 3.8 Flash**](/docs/models/gemini-3.8-flash) (`gemini-3.8-flash`): Previous-generation Flash model supporting

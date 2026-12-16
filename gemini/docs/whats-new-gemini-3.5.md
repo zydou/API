@@ -30,7 +30,9 @@ baseline Gemini 3.x parameter updates introduced in Gemini 3.5 Flash.
 | :--- | :--- | :--- |
 | Gemini 3.5 Flash (Deprecated) | `gemini-3.5-flash` | Earlier-generation Flash model for agentic and coding tasks. Replaced by [Gemini 3.6 Flash](/docs/whats-new-gemini-3.6). |
 
-Gemini 3.5 Flash supports the 1M token context window, 65k max output tokens, thinking, and the same set of tools and platform features as Gemini 3 Flash, including [Computer Use](/docs/computer-use).
+Gemini 3.5 Flash supports the 1M token context window, 64K max output tokens,
+thinking, and the same set of tools and platform features as Gemini 3 Flash,
+including [Computer Use](/docs/computer-use).
 
 For complete specs, see the [models overview](/docs/models/gemini-3.5-flash).
 
@@ -1095,7 +1097,7 @@ Learn more about prompt design strategies in the
     a knowledge cutoff of January 2025. For more recent information, use the
     [Search Grounding](/docs/google-search) tool.
 2.  **What are the context window limits?** Gemini 3.5 Flash supports a 1
-    million token input context window and up to 65k output tokens.
+    million token input context window and up to 64K output tokens.
 3.  **Will my old `thinking_budget` code still work?** Yes, `thinking_budget` is
     still supported for backward compatibility, but we recommend migrating to
     `thinking_level` for more predictable performance. Don't use both in the
@@ -1119,7 +1121,6 @@ Learn more about prompt design strategies in the
 *   [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 *   [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
 *   [Gemini 4 Carbon](/docs/whats-new-gemini-4-carbon)
-*   [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 *   [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 *   [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 *   [See all models](/docs/models)

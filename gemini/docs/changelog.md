@@ -10,6 +10,28 @@ This page documents updates to the Gemini API.
 
 ## December 15, 2026 {#12-15-2026}
 
+*   **Gemini 4 Argon deprecation**: `gemini-4-argon` is
+    [deprecated](/docs/deprecations#gemini-4-models) and is no longer available
+    to select in Google AI Studio. Effective December 15, 2026, API requests to
+    `gemini-4-argon` from existing projects automatically route to
+    [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
+    [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+    call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or use
+    [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
+    the
+    [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon).
+
+*   **Gemini Decision 2 (`gemini-decision-2`)**: Released
+    [Gemini Decision 2](/docs/models/gemini-decision-2) alongside
+    [Gemini Decision 1](/docs/models/gemini-decision-1) on the
+    [Decisions API](/docs/decisions-api) (`v1beta`). Gemini Decision 2
+    evaluates text, images, video, audio, and PDFs with zero output tokens,
+    returning yes/no (`noul`) probabilities across [0, 1] and `score` confidence
+    that reflects how tightly predictions cluster around `score`. See
+    [Model calibration and migration](/docs/decisions-api#calibration-migration),
+    [Pricing](/docs/pricing#gemini-decision-2), and
+    [Rate limits](/docs/rate-limits#gemini-decision-2).
+
 *   **Lyria 4 (`lyria-4`) generally available (GA)**: Released
     [Lyria 4](/docs/models/lyria-4) (`lyria-4`) on the
     [paid tier](/docs/billing) (no free tier) at $0.10 per request, including
@@ -286,7 +308,7 @@ This page documents updates to the Gemini API.
     thinking tokens), and $0.20 per 1M cached input tokens, with corresponding
     Batch, Flex, and Priority rates. See
     [Gemini 4 Carbon pricing](/docs/pricing#gemini-4-carbon) and
-    [Gemini 4 Argon pricing](/docs/pricing#gemini-4-argon).
+    [Gemini 4 Argon](/docs/models/gemini-4-argon).
 
 ## November 19, 2026 {#11-19-2026}
 

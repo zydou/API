@@ -172,14 +172,14 @@ Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed a
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
 
-Gemini Decision 1 — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
+Gemini Decision 2 — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
 
-*   *Model code* **gemini-decision-1**
-*   *Context* **262K tokens**
+*   *Model code* **gemini-decision-2**
+*   *Context* **256K tokens**
 *   *Max output* **0 tokens (1,000 questions)**
 *   *Modalities* **Text, Image, Audio, Video, PDF**
 
-[Try in AI Studio](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) [/docs/models/gemini-decision-1](/docs/models/gemini-decision-1)
+[Try in AI Studio](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) [/docs/models/gemini-decision-2](/docs/models/gemini-decision-2)
 
 Nano Banana 3 — High-efficiency image generation and editing model with native alpha transparency, layer decomposition, and object segmentation.
 
@@ -457,7 +457,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
     questions={
         "is_damaged": {
@@ -479,7 +479,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
   questions: {
     is_damaged: {
@@ -498,7 +498,7 @@ if (answer?.type === "noul") {
 ### Calibrated decisions
 
 Evaluate typed yes/no, single-select, and rubric score questions over text,
-images, video, audio, and PDFs with [Gemini Decision 1](/docs/models/gemini-decision-1)
+images, video, audio, and PDFs with [Gemini Decision 2](/docs/models/gemini-decision-2)
 and zero output tokens.
 
 *    **Calibrated probabilities** across yes/no, choice,

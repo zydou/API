@@ -591,7 +591,7 @@ curl -X POST https://generativelanguage.googleapis.com/v1beta/decisions \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "Customer message: Hi, I was charged twice for my monthly subscription this morning. Can you refund the duplicate charge?",
     "questions": {
       "needs_billing_refund": {
@@ -613,7 +613,7 @@ from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 response = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=(
         "Customer message: Hi, I was charged twice for my monthly"
         " subscription this morning. Can you refund the duplicate charge?"
@@ -651,7 +651,7 @@ import {GoogleGenAI} from '@google/genai';
 
 const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 const response = await ai.decisions.create({
-  model: 'gemini-decision-1',
+  model: 'gemini-decision-2',
   input:
     'Customer message: Hi, I was charged twice for my monthly subscription this morning. Can you refund the duplicate charge?',
   questions: {
@@ -695,7 +695,7 @@ Client client =
         .build();
 CreateDecisionRequest request =
     CreateDecisionRequest.builder()
-        .model("gemini-decision-1")
+        .model("gemini-decision-2")
         .input(
             Input.of(
                 "Customer message: Hi, I was charged twice for my monthly subscription this"
@@ -756,7 +756,7 @@ func main() {
 
     req := operations.CreateDecisionRequest{
         Body: gaos_decisions.CreateDecisionRequest{
-            Model: "gemini-decision-1",
+            Model: "gemini-decision-2",
             Input: gaos_decisions.NewInput("Customer message: Hi, I was charged twice for my monthly subscription this morning. Can you refund the duplicate charge?"),
             Questions: map[string]gaos_decisions.Question{
                 "needs_billing_refund": gaos_decisions.NewQuestion(gaos_decisions.NoulQuestion{
@@ -792,7 +792,7 @@ curl -X POST https://generativelanguage.googleapis.com/v1beta/decisions \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "Customer message: Every time I click Export to PDF, the app freezes and crashes with error code 504.",
     "questions": {
       "ticket_route": {
@@ -815,7 +815,7 @@ from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 response = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=(
         "Customer message: Every time I click Export to PDF, the app"
         " freezes and crashes with error code 504."
@@ -859,7 +859,7 @@ import {GoogleGenAI} from '@google/genai';
 
 const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 const response = await ai.decisions.create({
-  model: 'gemini-decision-1',
+  model: 'gemini-decision-2',
   input:
     'Customer message: Every time I click Export to PDF, the app freezes and crashes with error code 504.',
   questions: {
@@ -907,7 +907,7 @@ Client client =
         .build();
 CreateDecisionRequest request =
     CreateDecisionRequest.builder()
-        .model("gemini-decision-1")
+        .model("gemini-decision-2")
         .input(
             Input.of(
                 "Customer message: Every time I click Export to PDF, the app freezes and"
@@ -969,7 +969,7 @@ func main() {
 
     req := operations.CreateDecisionRequest{
         Body: gaos_decisions.CreateDecisionRequest{
-            Model: "gemini-decision-1",
+            Model: "gemini-decision-2",
             Input: gaos_decisions.NewInput("Customer message: Every time I click Export to PDF, the app freezes and crashes with error code 504."),
             Questions: map[string]gaos_decisions.Question{
                 "ticket_route": gaos_decisions.NewQuestion(gaos_decisions.ChoiceQuestion{
@@ -1006,7 +1006,7 @@ curl -X POST https://generativelanguage.googleapis.com/v1beta/decisions \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "Draft reply: Duplicate charge refunded ($19.99) to your Visa ending in 4242. It will appear on your statement within 3-5 business days.",
     "questions": {
       "clarity": {
@@ -1029,7 +1029,7 @@ from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 response = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=(
         "Draft reply: Duplicate charge refunded ($19.99) to your Visa"
         " ending in 4242. It will appear on your statement within 3-5"
@@ -1066,7 +1066,7 @@ import {GoogleGenAI} from '@google/genai';
 
 const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 const response = await ai.decisions.create({
-  model: 'gemini-decision-1',
+  model: 'gemini-decision-2',
   input:
     'Draft reply: Duplicate charge refunded ($19.99) to your Visa ending in 4242. It will appear on your statement within 3-5 business days.',
   questions: {
@@ -1112,7 +1112,7 @@ Client client =
         .build();
 CreateDecisionRequest request =
     CreateDecisionRequest.builder()
-        .model("gemini-decision-1")
+        .model("gemini-decision-2")
         .input(
             Input.of(
                 "Draft reply: Duplicate charge refunded ($19.99) to your Visa ending in 4242."
@@ -1172,7 +1172,7 @@ func main() {
 
     req := operations.CreateDecisionRequest{
         Body: gaos_decisions.CreateDecisionRequest{
-            Model: "gemini-decision-1",
+            Model: "gemini-decision-2",
             Input: gaos_decisions.NewInput("Draft reply: Duplicate charge refunded ($19.99) to your Visa ending in 4242. It will appear on your statement within 3-5 business days."),
             Questions: map[string]gaos_decisions.Question{
                 "clarity": gaos_decisions.NewQuestion(gaos_decisions.ScoreQuestion{
@@ -1209,7 +1209,7 @@ curl -X POST https://generativelanguage.googleapis.com/v1beta/decisions \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "Customer message: Production API requests have been failing with 503 errors for the past 20 minutes, blocking all checkout traffic!",
     "questions": {
       "is_outage": {
@@ -1245,7 +1245,7 @@ from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 response = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=(
         "Customer message: Production API requests have been failing with"
         " 503 errors for the past 20 minutes, blocking all checkout"
@@ -1299,7 +1299,7 @@ import {GoogleGenAI} from '@google/genai';
 
 const ai = new GoogleGenAI({apiVersion: 'v1beta'});
 const response = await ai.decisions.create({
-  model: 'gemini-decision-1',
+  model: 'gemini-decision-2',
   input:
     'Customer message: Production API requests have been failing with 503 errors for the past 20 minutes, blocking all checkout traffic!',
   questions: {
@@ -1366,7 +1366,7 @@ Client client =
         .build();
 CreateDecisionRequest request =
     CreateDecisionRequest.builder()
-        .model("gemini-decision-1")
+        .model("gemini-decision-2")
         .input(
             Input.of(
                 "Customer message: Production API requests have been failing with 503 errors"
@@ -1445,7 +1445,7 @@ func main() {
 
     req := operations.CreateDecisionRequest{
         Body: gaos_decisions.CreateDecisionRequest{
-            Model: "gemini-decision-1",
+            Model: "gemini-decision-2",
             Input: gaos_decisions.NewInput("Customer message: Production API requests have been failing with 503 errors for the past 20 minutes, blocking all checkout traffic!"),
             Questions: map[string]gaos_decisions.Question{
                 "is_outage": gaos_decisions.NewQuestion(gaos_decisions.NoulQuestion{
@@ -1682,7 +1682,7 @@ Rate on a scale (score)
   "answers": {
     "clarity": {
       "type": "score",
-      "confidence": 0.82,
+      "confidence": 0.67,
       "legend": {
         "0": "Unclear, confusing, or missing key details.",
         "1": "Partially clear, but leaves important questions unanswered.",
@@ -1721,7 +1721,7 @@ Multiple questions
     },
     "urgency": {
       "type": "score",
-      "confidence": 0.91,
+      "confidence": 0.82,
       "legend": {
         "0": "Routine inquiry, standard SLA.",
         "1": "Time-sensitive issue needing same-day follow-up.",

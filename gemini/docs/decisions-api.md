@@ -11,9 +11,10 @@ judgment to branch on, generating and parsing text adds latency and brittle
 parsing logic.
 
 The Decisions API evaluates typed questions over text, PDFs, audio, images, and
-video. It uses [Gemini Decision 1](/docs/models/gemini-decision-1) and returns
-calibrated probabilities. It generates zero text tokens, so output token usage
-is always 0. Your code can branch, sort, and route on the response directly.
+video. It uses Gemini Decision models ([Gemini Decision 2](/docs/models/gemini-decision-2) and
+[Gemini Decision 1](/docs/models/gemini-decision-1)) and returns calibrated
+probabilities. It generates zero text tokens, so output token usage is always 0.
+Your code can branch, sort, and route on the response directly.
 
 ## How it works {#how-it-works}
 
@@ -29,11 +30,11 @@ Every question uses one of three [question types](/docs/decisions-api#question-t
 
 | Question type | Goal | Returns |
 | :--- | :--- | :--- |
-| [Yes/no (`noul`)](/docs/decisions-api#noul) | Check whether a statement holds | `noul` (0.01 to 0.99), `confidence` |
+| [Yes/no (`noul`)](/docs/decisions-api#noul) | Check whether a statement holds | `noul` (0 to 1), `confidence` |
 | [Choice (`choice`)](/docs/decisions-api#choice) | Pick one option from a fixed list | `choice`, `probabilities`, `confidence` |
 | [Score (`score`)](/docs/decisions-api#score) | Rate input against ordered rubric levels | `score`, `probabilities`, `legend`, `confidence` |
 
-Keep three ideas in mind when building with Gemini Decision 1:
+Keep three ideas in mind when building with the Decisions API:
 
 *   **Parallel, isolated scoring:** Every question runs against the shared input
     in one forward pass. Questions can't see each other, and latency stays
@@ -61,7 +62,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input="The blue mug I ordered on Monday arrived cracked on Wednesday.",
     questions={
         "is_damaged": {
@@ -83,7 +84,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: "The blue mug I ordered on Monday arrived cracked on Wednesday.",
   questions: {
     is_damaged: {
@@ -106,7 +107,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "The blue mug I ordered on Monday arrived cracked on Wednesday.",
     "questions": {
       "is_damaged": {
@@ -148,7 +149,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input="Customer returned the sweater because they preferred green over blue.",
     questions={
         "is_defect": {
@@ -173,7 +174,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: "Customer returned the sweater because they preferred green over blue.",
   questions: {
     is_defect: {
@@ -198,7 +199,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "Customer returned the sweater because they preferred green over blue.",
     "questions": {
       "is_defect": {
@@ -221,8 +222,11 @@ Answer:
 
 > **Note:**
 > 
-> Yes/no probabilities always fall between 0.01 and 0.99. Set thresholds inside
-> that range, since a check above 0.99 never matches.
+> Output bounds depend on the model version. Gemini Decision 1 returns `noul`
+> probabilities from 0.01 to 0.99, while Gemini Decision 2 covers the full [0, 1]
+> range (for example, 0.004 or 0.997). Don't assert [0.01, 0.99] bounds in client
+> parsers, and recalibrate thresholds when switching versions.
+> See [Model calibration and migration](/docs/decisions-api#calibration-migration).
 
 ### Pick one option (choice) {#choice}
 
@@ -243,7 +247,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input="I was charged twice for my order.",
     questions={
         "department": {
@@ -271,7 +275,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: "I was charged twice for my order.",
   questions: {
     department: {
@@ -300,7 +304,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "I was charged twice for my order.",
     "questions": {
       "department": {
@@ -354,7 +358,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input="Export fails in Safari but works in Chrome.",
     questions={
         "severity": {
@@ -381,7 +385,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: "Export fails in Safari but works in Chrome.",
   questions: {
     severity: {
@@ -409,7 +413,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": "Export fails in Safari but works in Chrome.",
     "questions": {
       "severity": {
@@ -425,7 +429,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   }'
 ```
 
-Answer:
+Example answer:
 
 ```json
 {
@@ -437,14 +441,15 @@ Answer:
     "2": "Fully blocked: a task fails with no workaround."
   },
   "probabilities": { "0": 0.03, "1": 0.83, "2": 0.15 },
-  "confidence": 0.83
+  "confidence": 0.73
 }
 ```
 
 Because different probability distributions can produce the same expected
 value (here 1.12, sitting just above level 1), check the per-level
 probabilities and confidence alongside the score when inputs can split across
-levels.
+levels. See [Answers, probabilities, and confidence](/docs/decisions-api#confidence)
+for how score confidence differs between Gemini Decision 1 and Gemini Decision 2.
 
 Use the score to rank inputs or filter candidate results against a rubric
 threshold. When your code needs a discrete level, pick the entry with the
@@ -477,7 +482,7 @@ order = {"order": {"id": "8821", "item": "headphones", "price_usd": 240}, "tier"
 message = {"message": "Audio cuts out on the left earcup. Fix it today or I cancel my membership."}
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=[
         {"type": "text", "text": json.dumps(order) + "\n"},
         {"type": "text", "text": json.dumps(message)},
@@ -530,7 +535,7 @@ const order = { order: { id: "8821", item: "headphones", price_usd: 240 }, tier:
 const message = { message: "Audio cuts out on the left earcup. Fix it today or I cancel my membership." };
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: [
     { type: "text", text: JSON.stringify(order) + "\n" },
     { type: "text", text: JSON.stringify(message) },
@@ -576,7 +581,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": [
       { "type": "text", "text": "{\"order\": {\"id\": \"8821\", \"item\": \"headphones\", \"price_usd\": 240}, \"tier\": \"Gold\"}\n" },
       { "type": "text", "text": "{\"message\": \"Audio cuts out on the left earcup. Fix it today or I cancel my membership.\"}" }
@@ -653,17 +658,28 @@ need.
 
 Each answer includes calibrated probabilities and a confidence score:
 
-*   **Top value:** Probability of yes for binary questions, most likely option
-    for choice questions, or probability-weighted expected level for score
-    questions.
-*   **Probabilities:** On choice and score answers, a map of calibrated
-    probabilities across all options or levels (summing to 1). For yes/no
-    answers, the probability of no is 1 minus the yes probability.
-*   **Confidence:** Estimated probability (from 0 to 1) that the top answer is
-    right. Equals the top outcome's probability, or `max(noul, 1 - noul)` for
-    yes/no questions.
+*   **Top value:** Probability of yes (`noul`) for yes/no questions (0.01 to
+    0.99 on Gemini Decision 1; 0 to 1 on Gemini Decision 2), winning option for
+    `choice`, or probability-weighted expected level for `score`.
+*   **Probabilities:** Calibrated probabilities across all options or levels
+    (summing to 1) on `choice` and `score` answers. For `noul`, the probability
+    of no is `1 - noul`.
+*   **Confidence:** Certainty score from 0 to 1 across the provided options or
+    levels:
+    *   **Yes/no (`noul`):** `max(noul, 1 - noul)` (0.5 to 0.99 on Gemini
+        Decision 1; up to 1.0 on Gemini Decision 2).
+    *   **Choice (`choice`):** Winning option probability, from `1/n` (uniform
+        over `n` options) to 1.0.
+    *   **Score (`score`) on Gemini Decision 1:** Highest level probability
+        (`max(probabilities.values())`), from `1/K` (uniform over `K` levels) to
+        1.0.
+    *   **Score (`score`) on Gemini Decision 2:** Spread-aware confidence from 0
+        to 1 that reflects how tightly predictions cluster around `score`
+        (closer to 1.0 when probability concentrates on one or adjacent levels,
+        lower when it splits across distant extremes).
 
-Use the answer value to pick an action and confidence to decide whether to run
+
+Use the answer value to pick an action and `confidence` to decide whether to run
 it automatically:
 
 ```python
@@ -674,10 +690,38 @@ else:
     route_to("human_review")
 ```
 
-> **Note:**
-> 
-> Set thresholds using labeled examples from your own traffic. Weigh the cost
-> of a false positive against a false negative.
+On Gemini Decision 1, `score` confidence measures only the highest level
+probability (`max(probabilities.values())`). On a 0 to 5 scale, a 50/50 split
+between 2 and 3 receives the same 0.5 confidence as a 50/50 split between 0 and
+5, even though neighboring ratings (2 and 3) reflect much stronger agreement
+than opposite extremes (0 and 5). Gemini Decision 2 accounts for how tightly
+predictions cluster around the returned `score`.
+
+To read the highest level probability from a `score` answer on Gemini
+Decision 2, check `probabilities` directly:
+
+```python
+top_level_prob = max(score_answer.probabilities.values())
+```
+
+### Model calibration and migration {#calibration-migration}
+
+Upgrading from Gemini Decision 1 to Gemini Decision 2 isn't a drop-in swap for
+thresholded logic:
+
+*   **Remove [0.01, 0.99] client checks:** Gemini Decision 2 `noul`
+    probabilities cover the full [0, 1] range (including values below 0.01 and
+    above 0.99).
+*   **Recalibrate thresholds:** Because Gemini Decision 2 assigns different
+    probabilities and spread-aware `score` confidence (instead of
+    `max(probabilities.values())`), re-tune cutoffs per question type on labeled
+    examples from your traffic, weighing false positives against false negatives.
+*   **Match your production question batch:** On Gemini Decision 2, questions
+    still never attend to each other, but adding or removing sibling questions
+    in a multi-question request can introduce small numeric shifts due to
+    unaligned batch packing. If your application relies on tight threshold
+    cutoffs, calibrate thresholds using the same question batch shape you run in
+    production.
 
 ## Input {#input}
 
@@ -740,7 +784,7 @@ with open("invoice.pdf", "rb") as f:
     pdf_b64 = base64.b64encode(f.read()).decode("utf-8")
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=[
         {
             "type": "document",
@@ -781,7 +825,7 @@ const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 const pdfB64 = readFileSync("invoice.pdf").toString("base64");
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: [
     {
       type: "document",
@@ -821,7 +865,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": [
       { "type": "document", "data": "<BASE64_PDF_DATA>", "mime_type": "application/pdf" }
     ],
@@ -870,7 +914,7 @@ with open("earcup.jpg", "rb") as f:
     image_b64 = base64.b64encode(f.read()).decode("utf-8")
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=[
         {"type": "text", "text": "Customer photo for return request #8821."},
         {
@@ -901,7 +945,7 @@ const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 const imageB64 = readFileSync("earcup.jpg").toString("base64");
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: [
     { type: "text", text: "Customer photo for return request #8821." },
     {
@@ -930,7 +974,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": [
       { "type": "text", "text": "Customer photo for return request #8821." },
       { "type": "image", "data": "<BASE64_IMAGE_DATA>", "mime_type": "image/jpeg", "resolution": "low" }
@@ -962,7 +1006,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=[
         {
             "type": "audio",
@@ -998,7 +1042,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: [
     {
       type: "audio",
@@ -1037,7 +1081,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": [
       {
         "type": "audio",
@@ -1089,7 +1133,7 @@ from google import genai
 client = genai.Client(http_options={"api_version": "v1beta"})
 
 result = client.decisions.create(
-    model="gemini-decision-1",
+    model="gemini-decision-2",
     input=[
         {"type": "text", "text": "Clip A:"},
         {
@@ -1131,7 +1175,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({ apiVersion: "v1beta" });
 
 const result = await ai.decisions.create({
-  model: "gemini-decision-1",
+  model: "gemini-decision-2",
   input: [
     { type: "text", text: "Clip A:" },
     {
@@ -1173,7 +1217,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-decision-1",
+    "model": "gemini-decision-2",
     "input": [
       {"type": "text", "text": "Clip A:"},
       {
@@ -1207,10 +1251,14 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/decisions" \
 
 ### Media resolution {#media-resolution}
 
-Set [media resolution](/docs/media-resolution) on image, video, and document
-blocks (`low`, `medium`, `high`, or `ultra_high`) to control token cost and
-visual detail. Ultra-high resolution applies to images only; audio blocks don't
-use resolution settings.
+Set [media resolution](/docs/media-resolution) to control token cost and visual
+detail:
+
+*   **Images:** `low`, `medium`, `high`, or `ultra_high`.
+*   **Video and PDF documents:** `low`, `medium`, or `high`. Passing
+    `ultra_high` on video or PDF blocks returns an HTTP 400 invalid argument
+    error.
+*   **Audio:** Resolution settings aren't supported.
 
 ## Best practices {#best-practices}
 
@@ -1261,7 +1309,7 @@ outcomes:
 
 | Field | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
-| `model` | string | yes | Model ID: `gemini-decision-1`. See [Gemini Decision 1](/docs/models/gemini-decision-1). |
+| `model` | string | yes | Model ID (`gemini-decision-2` or `gemini-decision-1`). See [Gemini Decision 2](/docs/models/gemini-decision-2) and [Gemini Decision 1](/docs/models/gemini-decision-1). |
 | `input` | string, `Content`, or `Content[]` | yes | Shared context for all questions (text, image, audio, video, or PDF document). See [Input](/docs/decisions-api#input). |
 | `questions` | map of string to `Question` | yes | 1 to 1,000 questions. You choose the keys (`[A-Za-z0-9_-]+`, up to 64 characters). Answers come back under the same keys. |
 
@@ -1273,17 +1321,20 @@ Every question has:
 | `instructions` | string, `TextContent`, or `TextContent[]` | yes | The question to evaluate against the input. Text only. |
 | `criteria` | depends on type | choice and score: yes. noul: no. | The possible answers. See [Question types](/docs/decisions-api#question-types). |
 
-The API evaluates each question independently against the shared input.
-Questions can't see each other, and adding or removing one doesn't change the
-other answers. The model never sees question keys, so write the full question in
-the instructions field.
+The API evaluates each question against the shared input without cross-question
+attention. On Gemini Decision 2, adding or removing sibling questions in a
+multi-question request can still introduce small numeric shifts due to
+unaligned batch packing; see
+[Model calibration and migration](/docs/decisions-api#calibration-migration).
+The model never sees question keys, so write the full question in the
+instructions field.
 
 The response contains:
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
 | `answers` | map of string to `Answer` | One answer per question, under the same keys as `questions`. Each answer has a type that matches its question. |
-| `usage` | `Usage` | Input token counts by modality (text, image, and audio, with video frames and PDF page images counted as image tokens and extracted PDF text counted as text tokens) and 0 output tokens. Only input tokens are billed; see [Pricing](/docs/pricing#gemini-decision). |
+| `usage` | `Usage` | Input token counts by modality (text, image, and audio, with video frames and PDF page images counted as image tokens and extracted PDF text counted as text tokens) and 0 output tokens. Only input tokens are billed; see [Pricing](/docs/pricing#gemini-decision-2). |
 
 When input safety filters block a request, the API returns an HTTP
 `400 Bad Request` error instead of `answers`. The JSON `error` object includes
@@ -1318,8 +1369,10 @@ with an error message that names the rule you exceeded.
 
 ## Limitations {#limitations}
 
-*   Available on the Gemini Developer API (v1beta) with
-    [Gemini Decision 1](/docs/models/gemini-decision-1) only.
+*   Available on the Gemini Developer API (v1beta) with Gemini Decision models
+    only ([Gemini Decision 2](/docs/models/gemini-decision-2) and
+    [Gemini Decision 1](/docs/models/gemini-decision-1));
+    general-purpose Gemini text generation models aren't supported.
 *   Question instructions accept text only. Media inside questions isn't
     supported.
 *   The Decisions API doesn't support direct Cloud Storage (`gs://`) URIs. Pass
@@ -1334,15 +1387,16 @@ with an error message that names the rule you exceeded.
 ## What's next {#whats-next}
 
 *   Test yes/no, choice, and score questions interactively on custom text and
-    media in the [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true),
+    media in the [Decisions Playground](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground),
     then export runnable code.
-*   Explore sample apps built with Gemini Decision 1 in Google AI Studio,
-    including [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true)
-    and [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true).
+*   Explore sample apps built with the Decisions API in Google AI Studio,
+    including [Doorstep Parcels](https://aistudio.google.com/apps/bundled/doorstep-parcels-qa)
+    and [Find the Zookeeper](https://aistudio.google.com/apps/bundled/find-the-zoo-keeper).
 *   Review model specifications on the
-    [Gemini Decision 1](/docs/models/gemini-decision-1) model page, along with
-    [Pricing](/docs/pricing#gemini-decision) and
-    [Rate limits](/docs/rate-limits#gemini-decision).
+    [Gemini Decision 2](/docs/models/gemini-decision-2) and
+    [Gemini Decision 1](/docs/models/gemini-decision-1) model pages, along
+    with [Pricing](/docs/pricing#gemini-decision-2) and
+    [Rate limits](/docs/rate-limits#gemini-decision-2).
 *   Build autonomous workflows with [Managed agents](/docs/agents) on the
     Gemini API.
 

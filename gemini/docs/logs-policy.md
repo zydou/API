@@ -105,8 +105,8 @@ continue to be valuable to developers across various fields and use cases.
 
 > **Note:**
 > 
-> **New:** The Gemini API Contributor Tier is available as an invite-only private
-> preview. Eligible users will be invited by email and see a callout in AI Studio.
+> The Gemini API Contributor Tier is invite-only. If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
 
 The Gemini Contributor Tier allows developers to get discounted token costs on
 select models in exchange for permission to use data from those models to
@@ -119,14 +119,22 @@ models are supported:
 
 | Model | Contributor Tier |
 | --- | :---: |
-| [Gemini 4 Argon](/docs/pricing#gemini-4-argon) | ✔️ |
-| [Gemini 4 Hydrogen](/docs/pricing#gemini-4-hydrogen) | ✔️ |
+| [Gemini 4 Carbon](/docs/pricing#gemini-4-carbon) | ✔️ |
+| [Gemini 4 Neon](/docs/pricing#gemini-4-neon) | ✔️ |
 
-**Data Use:**
-
-*   By enabling the Contributor Tier for a project, your data from participating
-    model use in your project will be used in accordance with our terms for
-    "[Unpaid Services](/docs/terms#unpaid-services)." Because your data will be
-    used to improve Google products and machine learning technologies, please
-    don't submit sensitive or personal information.
+*   **Participating models and opt-out:** For enrolled projects, Contributor
+    Tier pricing and [Unpaid Services](/docs/terms#unpaid-services) terms apply
+    only to the models listed above. Requests to other models are billed at
+    standard Paid Tier rates under Paid Services terms. You can turn off
+    Contributor Tier at any time from the [Logs](/logs) page settings in Google
+    AI Studio.
+*   **Discounts:** The 50% discount applies to token costs only; tool fees (such
+    as Grounding with Google Search and Google Maps) are billed at standard
+    rates.
+*   **Data use:** By enabling the Contributor Tier for a project, your data from
+    participating model use in your project will be used in accordance with our
+    terms for "[Unpaid Services](/docs/terms#unpaid-services)." Do not use
+    Contributor Tier if your API client is available to end users in the
+    European Economic Area, Switzerland, or the United Kingdom, and do not
+    submit sensitive or personal information.
 

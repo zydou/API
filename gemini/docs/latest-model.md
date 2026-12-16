@@ -175,7 +175,7 @@ You can also append `.md` to any documentation URL or feed [`llms.txt`](https://
 Beyond the general-purpose and media models above, the Gemini API includes specialized endpoints:
 
 * **[Managed Agents](/docs/agents):** [`antigravity-preview-09-2026`](/docs/antigravity-agent) for coding and tool orchestration, and [`deep-research-preview-04-2026`](/docs/deep-research) for autonomous multi-step research.
-* **[Decisions](/docs/decisions-api):** [`gemini-decision-1`](/docs/models/gemini-decision-1) for fast, calibrated multimodal yes/no, choice, and rubric score decisions with zero output tokens.
+* **[Decisions](/docs/decisions-api):** [`gemini-decision-2`](/docs/models/gemini-decision-2) for fast, calibrated multimodal yes/no, choice, and rubric score decisions with zero output tokens.
 * **[Embeddings](/docs/embeddings):** [`gemini-embedding-2`](/docs/models/gemini-embedding-2) for multimodal text, image, audio, video, and PDF search and RAG.
 * **[Music generation](/docs/music-generation):** [`lyria-4`](/docs/models/lyria-4) for 48 kHz stereo songs, instrumental audio references, and iterative song and stem editing ([`lyria-3.5`](/docs/models/lyria-3.5) remains available for image-to-music).
 * **[Robotics](/docs/robotics-overview):** [`gemini-robotics-er-2-preview`](/docs/models/gemini-robotics-er-2-preview) for spatial reasoning and embodied planning.

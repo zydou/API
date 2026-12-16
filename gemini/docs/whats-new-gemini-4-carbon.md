@@ -367,7 +367,7 @@ For more options, see [model selection](/docs/antigravity-agent#model-selection)
 
 ### Migrate from Gemini 4 Argon {#migrate-from-gemini-4-argon}
 
-Gemini 4 Argon (`gemini-4-argon`) is [deprecated](/docs/deprecations#gemini-4-models). Effective December 15, 2026, all API requests to `gemini-4-argon` will automatically route to `gemini-4-carbon`. Standard, Batch, Flex, and Priority rates match. Upgrading requires no request schema changes:
+Gemini 4 Argon (`gemini-4-argon`) is [deprecated](/docs/deprecations#gemini-4-models) and is no longer available in Google AI Studio. API requests to `gemini-4-argon` from existing projects automatically route to `gemini-4-carbon`. New projects cannot call `gemini-4-argon`. Standard, Batch, Flex, and Priority rates match, and invoices now emit Gemini 4 Carbon SKUs. Upgrading requires no request schema changes:
 
 * **Update model ID:** Change your model string from `gemini-4-argon` to `gemini-4-carbon` (including any `agent_config` model overrides in Managed Agents).
 * **Account for longer thinking:** Carbon spends more thinking tokens per turn than Argon on complex tasks. Keep `thinking_level` at `medium` (default), or set it to `low` for lower latency. Raise `max_output_tokens` to at least 32,768 and increase HTTP timeouts (or set `background=True`).
@@ -853,13 +853,118 @@ more queries to Google Search. You will be charged for each individual search
 query performed.
 
 
+Contributor
+
+> **Note:**
+> 
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> token rates. In exchange, Google may use your prompts and responses on
+> participating models to improve our products. Speed and reliability match
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> receive an email invite and see a banner in Google AI Studio.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per 1M tokens in USD*
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Input price
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$2.00
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output price (including thinking tokens)
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$10.00
+
+</td>
+</tr>
+<tr>
+<td>
+
+Context caching price
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+$0.10   
+Implicit caching only (explicit caching is not supported).
+
+</td>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[Yes](/docs/logs-policy#contributor-tier)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Discounts and model availability are subject to change.
+
+
 ## Other models {#other-models}
 
 * [Choosing a model](/docs/choosing-a-model)
 * [Latest Gemini models](/docs/latest-model)
 * [Gemini 4 Neon](/docs/whats-new-gemini-4-neon)
 * [Gemini 4 Hydrogen](/docs/whats-new-gemini-4-hydrogen)
-* [Gemini 4 Argon](/docs/whats-new-gemini-4-argon)
 * [Gemini 3.8 Flash](/docs/whats-new-gemini-3.8)
 * [Gemini 3.6 Flash and 3.5 Flash-Lite](/docs/whats-new-gemini-3.6)
 * [See all models](/docs/models)

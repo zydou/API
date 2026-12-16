@@ -43,8 +43,11 @@ To ensure secure usage, Gemini API will move from standard keys to auth keys:
 
 > **Note:**
 > 
-> Requests authenticated by authorization keys are not recorded in
-> Google Cloud service account usage metrics.
+>  Requests authenticated by authorization keys are not
+> recorded in Google Cloud service account usage metrics. Newly created
+> authorization keys can take up to one minute to activate. If an immediate
+> request returns an HTTP `401` (`UNAUTHENTICATED`) error, wait about a minute and
+> retry.
 
 ## Managing API keys in Google AI Studio {#getting-started}
 
@@ -492,7 +495,9 @@ Follow these steps to create a new auth API key and update your applications:
 5. Update your application code, environment variables, and any deployment
    configurations to use the new auth API key.
 
-6. Test your application to confirm it works correctly with the new key.
+6.  Test your application to confirm it works correctly with the new key. Newly
+    created auth keys can take up to one minute to activate. If an initial
+    request returns an HTTP `401` error, wait about a minute and retry.
 
 7. Once verified, delete or revoke your old traffic key to prevent misuse.
 

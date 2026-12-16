@@ -6,6 +6,11 @@
 
 # Gemini Decision 1
 
+> **Note:**
+> 
+> Looking for the latest version? See [Gemini Decision 2](/docs/models/gemini-decision-2)
+> for higher accuracy, lower latency, full 0 to 1 `noul` probabilities, and spread-aware `score` confidence.
+
 Gemini Decision 1 is a specialized multimodal model built for the
 [Decisions API](/docs/decisions-api). It evaluates typed questions over text,
 images, video, audio, and PDFs in a single prefill pass and returns calibrated
@@ -133,15 +138,15 @@ criteria design, multimodal inputs, and calibration details. See
 
 ## Sample apps {#sample-apps}
 
-Explore interactive sample apps in Google AI Studio built with Gemini Decision 1:
+Explore interactive sample apps in Google AI Studio built with the Decisions API:
 
-*   [Decisions Playground](https://aistudio.google.com/apps/f6cbef57-8bad-443a-813f-4d4c8f9750af?fullscreenApplet=true):
+*   [Decisions Playground](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground):
     Test yes/no, choice, and score questions interactively on custom text and
     media inputs.
-*   [Doorstep Parcels](https://aistudio.google.com/apps/bdca3fee-8d0a-4663-b30e-73828a55c1e8?fullscreenApplet=true):
+*   [Doorstep Parcels](https://aistudio.google.com/apps/bundled/doorstep-parcels-qa):
     Classify delivery photos for package condition and placement using
     calibrated probabilities.
-*   [Find the Zookeeper](https://aistudio.google.com/apps/b86d2f3b-c1d4-4d44-9198-5303a0cb65c1?fullscreenApplet=true):
+*   [Find the Zookeeper](https://aistudio.google.com/apps/bundled/find-the-zoo-keeper):
     Evaluate visual attributes across scene candidates in a single pass.
 
 ## gemini-decision-1 {#gemini-decision-1}

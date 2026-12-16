@@ -27,16 +27,17 @@ and **Deprecated agents** sections.
 
 > **Caution:**
 > 
-> `gemini-4-argon` is deprecated. Effective December 15, 2026, it will no longer
-> be available to select in Google AI Studio. API requests to `gemini-4-argon`
-> will automatically route to [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
-> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). Update your model string
-> to `gemini-4-carbon`, or use [`gemini-4-neon`](/docs/models/gemini-4-neon) for
-> faster responses. Review the
+> `gemini-4-argon` is deprecated and is no longer available to select in Google AI
+> Studio. Effective December 15, 2026, API requests to `gemini-4-argon` from
+> existing projects automatically route to
+> [`gemini-4-carbon`](/docs/models/gemini-4-carbon) at
+> [Gemini 4 Carbon rates](/docs/pricing#gemini-4-carbon). New projects cannot
+> call `gemini-4-argon`. Update your model string to `gemini-4-carbon`, or
+> use [`gemini-4-neon`](/docs/models/gemini-4-neon) for faster responses. Review
+> the
 > [Gemini 4 Carbon migration guide](/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)
 > or the
-> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4)
-> before December 15, 2026.
+> [Gemini 4 Neon migration guide](/docs/whats-new-gemini-4-neon#migrate-from-gemini-4).
 
 <table>
 <thead>
@@ -154,27 +155,58 @@ No shutdown date announced
 </td>
 <td></td>
 </tr>
+</tbody>
+</table>
+
+### Deprecated models {#gemini-4-deprecated-models}
+
+<table>
+<thead>
 <tr>
-<td>
+<th>
+
+Model
+
+</th>
+<th>
+
+Release date
+
+</th>
+<th>
+
+Shutdown date
+
+</th>
+<th>
+
+Recommended replacement
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
 `gemini-4-argon`
 
-</td>
-<td>
+</th>
+<th>
 
 October 13, 2026
 
-</td>
-<td>
+</th>
+<th>
 
 December 15, 2026
 
-</td>
-<td>
+</th>
+<th>
 
-`gemini-4-carbon` (`gemini-4-argon` is deprecated. Effective December 15, 2026, API requests will automatically route to `gemini-4-carbon`. Consider `gemini-4-neon` for faster responses.)
+`gemini-4-carbon` (`gemini-4-argon` is deprecated and is no longer available in Google AI Studio. Effective December 15, 2026, API requests to `gemini-4-argon` from existing projects automatically route to `gemini-4-carbon`. New projects cannot call `gemini-4-argon`. Use `gemini-4-neon` for faster responses.)
 
-</td>
+</th>
 </tr>
 </tbody>
 </table>
@@ -2952,12 +2984,12 @@ Recommended replacement
 <tr>
 <th>
 
-[`gemini-decision-1`](/docs/models/gemini-decision-1)
+[`gemini-decision-2`](/docs/models/gemini-decision-2)
 
 </th>
 <th>
 
-November 11, 2026
+December 15, 2026
 
 </th>
 <th>
@@ -2966,6 +2998,24 @@ No shutdown date announced
 
 </th>
 <th></th>
+</tr>
+<tr>
+<td>
+
+[`gemini-decision-1`](/docs/models/gemini-decision-1)
+
+</td>
+<td>
+
+November 11, 2026
+
+</td>
+<td>
+
+No shutdown date announced
+
+</td>
+<td></td>
 </tr>
 </tbody>
 </table>
