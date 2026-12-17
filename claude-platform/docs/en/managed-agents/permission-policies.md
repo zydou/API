@@ -230,6 +230,23 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsModel,
+      BetaManagedAgentsPermissionPolicy,
+  };
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let params = AgentCreateParams::builder()
+      .name("Coding Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
@@ -486,6 +503,31 @@ This example connects a GitHub MCP server and allows its tools to run without co
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+      BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsUrlMcpServerParams,
+  };
+
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://mcp.example.com/github")
+      .build();
+  let defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+
+  let params = AgentCreateParams::builder()
+      .name("Dev Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_mcp_server(server)
+      .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
+      .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "dev_assistant" {
     name  = "Dev Assistant"
@@ -697,6 +739,22 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
       ]
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
+      BetaManagedAgentsPermissionPolicy,
+  };
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+  let bash = BetaManagedAgentsBashToolConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .default_config(defaults)
+      .add_config(bash);
   ```
 
   ```hcl Terraform
@@ -1048,6 +1106,42 @@ The following example sets `auto` as the default for the agent toolset and for t
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
+      BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+      BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsUrlMcpServerParams,
+  };
+
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://mcp.example.com/github")
+      .build();
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+  let bash = BetaManagedAgentsBashToolConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .default_config(defaults)
+      .add_config(bash);
+
+  let mcp_defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+  let mcp_toolset = BetaManagedAgentsMcpToolsetParams::new("github").default_config(mcp_defaults);
+
+  let params = AgentCreateParams::builder()
+      .name("Ops Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_mcp_server(server)
+      .add_tool(toolset)
+      .add_tool(mcp_toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "ops_agent" {
     name  = "Ops Agent"
@@ -1133,7 +1227,7 @@ When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repea
 
 `evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
-On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults) and [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#sessions-and-events), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+On [Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#permission-policy-defaults), an `agent.custom_tool_use` event has `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) only if one of the agent’s custom tools sets a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
 
 Write your client to tolerate a `type` (csharp, go: `Type`) in `evaluation` (csharp, go: `Evaluation`) or a `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) it does not recognize.
 
@@ -1418,6 +1512,36 @@ In the following examples, the tool-use event IDs come from the `stop_reason.eve
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsUserToolConfirmationEventParams,
+      BetaManagedAgentsUserToolConfirmationResult, EventSendParams,
+  };
+
+  // Allow the tool to run
+  let allow = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+      .tool_use_id("sevt_011CZkZbMpR8aS3Wtv5Yq2Ln")
+      .result(BetaManagedAgentsUserToolConfirmationResult::Allow)
+      .build();
+  let params = EventSendParams::builder()
+      .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+      .add_event(allow)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+
+  // Deny another call with an explanation
+  let deny = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+      .tool_use_id("sevt_011CZkZcNqT9bT4Xuw6Zr3Mo")
+      .result(BetaManagedAgentsUserToolConfirmationResult::Deny)
+      .deny_message("Do not create issues in the production project. Use the staging project.")
+      .build();
+  let params = EventSendParams::builder()
+      .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+      .add_event(deny)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 ## Custom tools
@@ -1692,6 +1816,37 @@ The following example sets `auto` on a tool that adds a note to a support ticket
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      BetaManagedAgentsPermissionPolicy,
+  };
+  use serde_json::json;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": {
+          "ticket_id": { "type": "string", "description": "The ticket ID" },
+          "note": { "type": "string", "description": "The text of the note" },
+      },
+      "required": ["ticket_id", "note"],
+  }))?;
+  let tool = BetaManagedAgentsCustomToolParams::builder()
+      .name("add_ticket_note")
+      .description("Add an internal note to one support ticket and return the note ID.")
+      .input_schema(schema)
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto())
+      .build();
+
+  let params = AgentCreateParams::builder()
+      .name("Support Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(tool)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 </CodeGroup>
 

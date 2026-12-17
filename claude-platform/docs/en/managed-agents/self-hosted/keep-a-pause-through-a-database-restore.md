@@ -20,6 +20,8 @@ These steps restore your backup and pause the agents again before any sandbox st
 
 <Steps>
   <Step title="Stop what starts work, and list the paused agents">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     Before the restore, stop your own workers, the applications that call the server, and what starts sandboxes. On Docker Compose, stop the `sandbox` service. On Kubernetes, scale each `cma-dispatcher` Deployment to 0. Pods keep running, so [stop each sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox) that you suspect.
 
     Last, read every page of [`GET /v1/agents?include_archived=true`](https://platform.claude.com/docs/en/api/beta/agents/list) on your server as an administrator, and note each agent whose `status.type` is `pausing` or `paused`. If no server runs, first start the new release’s servers as in step 4. If they can’t start, wait until step 5 to read the list.
@@ -82,7 +84,7 @@ These steps restore your backup and pause the agents again before any sandbox st
   </Step>
 
   <Step title="Finish the restore">
-    Start a session with an agent that isn’t paused. If it can run a command, start your applications again.
+    Start a session with an agent that isn’t paused. If it can run a command, start your applications again. Ask the creators of any scheduled deployments that you paused to unpause those that they still want. If you use the Files API, list the files whose contents are gone. Run `cma-server files audit` as the [documentation in the new archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start) shows.
 
     The database whose name ends in `_upgraded` still holds what clients wrote after the backup. Drop it once you no longer need that.
   </Step>

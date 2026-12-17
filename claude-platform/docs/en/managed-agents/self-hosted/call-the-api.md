@@ -236,6 +236,28 @@ The following example creates a session and sends its first message in the same 
   )
   puts session.id
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::sessions::{
+          BetaManagedAgentsSessionInitialEventParams, SessionCreateParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let task = "List the files in the working directory.";
+      let event = BetaManagedAgentsSessionInitialEventParams::user_message(task);
+      let params = SessionCreateParams::builder()
+          .agent(std::env::var("AGENT_ID")?)
+          .environment_id(std::env::var("ENVIRONMENT_ID")?)
+          .add_initial_event(event)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+      println!("{}", session.id);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 The response holds the session’s ID, which starts with `sesn_`. The agent starts work at once. Its built-in tools, such as `bash`, run on a worker that serves the environment.
@@ -587,6 +609,55 @@ The following example sends a message and prints the agent’s reply. It opens t
     end
   end
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::sessions::events::{
+          BetaManagedAgentsAgentMessageContentBlock, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason, BetaManagedAgentsStreamSessionEvents,
+          EventSendParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+      let session_id = std::env::var("SESSION_ID")?;
+
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session_id).await?;
+
+      let task = "Summarize what you did in one sentence.";
+      let params = EventSendParams::builder()
+          .session_id(&session_id)
+          .add_event(BetaManagedAgentsEventParams::user_message(task))
+          .build();
+      events.send(params).await?;
+
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              BetaManagedAgentsStreamSessionEvents::AgentMessage(event) => {
+                  for block in event.content {
+                      if let BetaManagedAgentsAgentMessageContentBlock::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionError(event) => {
+                  let message = event.error.message().unwrap_or("unknown");
+                  println!("\n[Error: {message}]");
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionStatusIdle(event) => {
+                  match event.stop_reason {
+                      BetaManagedAgentsSessionStatusIdleEventStopReason::RequiresAction(_) => {}
+                      _ => break,
+                  }
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionStatusTerminated(_) => break,
+              _ => {}
+          }
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Besides printing `agent.message` text, the loop handles three events:
@@ -604,7 +675,7 @@ For the other events that a session sends, and how to reconnect without missing 
 
 ## Move data in and out of a session
 
-Data reaches a session and leaves it through the sandbox’s working directory. [Sandbox files and time limit](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files) explains how to move files and how long they last.
+Data reaches a session and leaves it through the sandbox’s working directory or the Files API. [Sandbox files and time limit](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files) explains how to move files and how long they last.
 
 ## Find more examples in the hosted guides
 
@@ -616,10 +687,10 @@ For some features, your server needs a setting first, or an example needs a chan
 | ----- | ----- | ----- |
 | Set an agent’s model, system prompt, and versions | [Define your agent](https://platform.claude.com/docs/en/managed-agents/agent-setup) | Some fields [depend on your inference provider](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support). |
 | Choose built-in tools or add custom tools | [Tools](https://platform.claude.com/docs/en/managed-agents/tools) | To let agents search or fetch, first [turn on web tools](https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools#turn-on-web-tools). Which ones exist depends on your inference provider. |
-| Connect an MCP server and store its token | [MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector) and [Authenticate with vaults](https://platform.claude.com/docs/en/managed-agents/vaults) | Add the MCP server’s host to the [allowlist for MCP servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#allow-an-mcp-server). Store the token as a `static_bearer` credential. |
+| Connect an MCP server and store its token | [MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector) and [Authenticate with vaults](https://platform.claude.com/docs/en/managed-agents/vaults) | Add the MCP server’s host to the [allowlist for MCP servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#allow-an-mcp-server). To [use OAuth credentials](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#oauth), add the token endpoint’s host too. |
 | Give an agent skills | [Skills](https://platform.claude.com/docs/en/managed-agents/skills) | Keep each skill’s files in one top-level folder, as in `my-skill/SKILL.md`. The [prebuilt skills](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-arent-available) in that guide’s examples aren’t available, so upload custom skills instead. |
 | Keep memory across sessions | [Using agent memory](https://platform.claude.com/docs/en/managed-agents/memory) | If you run your own workers, give them a writable `/mnt/memory` directory, as in [Memory stores in self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory). |
-| Hand work to other agents | [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) | Replace the `multiagent_20261001` block in that guide’s examples with a [`coordinator` block](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#agent-features). |
+| Hand work to other agents | [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) | Your server’s settings can limit or turn off [dynamic workflows](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows). |
 | Work in a Git repository | [Accessing GitHub](https://platform.claude.com/docs/en/managed-agents/github) | [Allow the Git host](https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories#allow-a-git-host) in your server’s settings. That guide’s example agent also needs `api.githubcopilot.com` on the allowlist for MCP servers. |
 | Have a grader check the work against a rubric | [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) | Outcomes aren’t available, and a `user.define_outcome` event gets a `400` error. Describe the task in a `user.message` event instead. |
 | Follow a session and answer its tool calls | [Session event stream](https://platform.claude.com/docs/en/managed-agents/events-and-streaming) | That guide’s first example closes the stream at any pause, so start from the loop in [Send a message and read the reply](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#send-a-message-and-read-the-reply) instead. |
