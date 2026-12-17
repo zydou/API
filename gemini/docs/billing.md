@@ -28,8 +28,8 @@ up to the models' free tier [rate limits](https://aistudio.google.com/rate-limit
 To publish your apps directly from Build mode, eligible accounts can use
 the **Google Cloud Starter Tier**. This tier lets you publish up to 10
 full-stack apps without setting up a Google Cloud project or billing account.
-See [Publish your app in Google AI Studio](/docs/aistudio-deploying#starter-tier-eligibility) for
-eligibility details and refer to the [Google Cloud Starter Tier documentation](https://docs.cloud.google.com/docs/starter-tier) for more information.
+See [Publish your app in Google AI Studio](/docs/aistudio-deploying#about-the-starter-tier) for
+eligibility and limits, and refer to the [Google Cloud Starter Tier documentation](https://docs.cloud.google.com/docs/starter-tier) for more information.
 
 To access higher rate limits, use advanced models, and ensure your prompts and
 responses are **not** used to improve Google products*,
@@ -58,6 +58,14 @@ upgrade to the Paid Tier in [Google AI Studio](https://aistudio.google.com/proje
 Upgrading from the Free Tier to the Paid Tier means linking a billing account
 and [prepaying](/docs/billing#prepay) to add a minimum of $5 (or equivalent in other
 currencies) of credits to your account.
+
+> **Note:**
+> 
+> Google Cloud Starter Tier projects don't appear on the AI Studio **Projects**
+> page. To upgrade a Starter Tier project, open
+> `https://console.cloud.google.com/welcome?project={PROJECT_ID}` in the Google
+> Cloud console. See
+> [Starter Tier limitations](/docs/billing#starter-tier-limitations) for details.
 
 1. Go to the AI Studio [API keys](https://aistudio.google.com/api-keys) page,
    [Projects](https://aistudio.google.com/projects) page, or anywhere you see
@@ -725,6 +733,22 @@ which case you can [activate billing](/docs/billing#setup-billing) in AI Studio 
 eligible. One inactive state could be *Closed*, in which case you can [reopen
 the account](https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account).
 
+### Why can't I set up Prepay on my existing billing account? {#cannot-setup-prepay .hide-from-toc}
+
+If you see **"Can't set up prepay"** or a setup error on an active Cloud Billing
+account, its currency or configuration might not support Prepay. For example,
+new self-serve signups in Brazil and India now use local currencies (BRL and
+INR). Older USD accounts in those countries can't enable Prepay. You can't
+change an account's currency after creation.
+
+To use the Paid Tier with Prepay:
+
+1. [Create a new Cloud Billing account](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account)
+   (new accounts use a supported currency for your country or region).
+2. [Link your project to the new billing account](https://docs.cloud.google.com/billing/docs/how-to/modify-project#change_the_billing_account_for_a_project).
+3. Return to the [AI Studio Billing](https://aistudio.google.com/billing) page
+   and complete Prepay setup.
+
 ### Will my Gemini API usage costs show up in the Google Cloud console? {#cloud-console .hide-from-toc}
 
 Yes, Gemini API costs, alongside costs associated with any other Google Cloud
@@ -785,6 +809,39 @@ service to your linked projects, do one of the following:
   want to revert your billing account back to Postpay,
   [contact Cloud Billing Support](https://cloud.google.com/support/billing) to
   manually reset your account state.
+
+### What are the limits of a Google Cloud Starter Tier project, and how do I upgrade or delete it? {#starter-tier-limitations .hide-from-toc}
+
+Google manages your [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier)
+project and enforces fixed limits until you
+[upgrade in place](/docs/aistudio-deploying#standard-deployment) to a paid
+Google Cloud project:
+
+* **Published apps and scaling:** Publish up to 10 apps across your Starter Tier
+  project. Each Cloud Run service runs at most 1 instance and scales to zero
+  when idle.
+* **Domains:** Apps use free `.ai.studio` subdomains. Custom domains require a
+  paid Google Cloud project.
+* **Storage and secrets:** Starter Tier doesn't include Firebase Storage or
+  Secret Manager.
+* **IAM and Google Cloud APIs:** You can't edit project IAM roles, create
+  service accounts, or enable extra Google Cloud APIs (such as
+  `iamcredentials.googleapis.com`). Because you can't grant IAM roles,
+  server-side Firebase Admin SDK calls that require IAM permissions don't work.
+* **Authentication providers:** Firebase Authentication supports Google Sign-In,
+  email and password, and anonymous sign-in only. Phone/SMS and SAML sign-in
+  require an upgrade.
+* **Project deletion:** You can't delete a Starter Tier project without
+  upgrading it first. Delete individual apps, services, or stored data instead.
+  Idle Starter Tier projects cost nothing and don't count toward your personal
+  Google Cloud project quota.
+* **Upgrading in place:** Starter Tier projects don't appear on the AI Studio
+  **Projects** page. To upgrade without downtime, open
+  `https://console.cloud.google.com/welcome?project={PROJECT_ID}` with your
+  project ID and attach a Cloud Billing account. If your project uses Firestore,
+  also open **Databases & Storage > Firestore** in the
+  [Firebase console](https://console.firebase.google.com/) and click **Upgrade
+  database** to lift the daily shared quota cap.
 
 ### Where can I get help with billing? {#get-help .hide-from-toc}
 

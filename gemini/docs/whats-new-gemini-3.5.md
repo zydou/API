@@ -149,6 +149,25 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.6-flash",
+    Input = InteractionsInput.CreateStr("Explain how parallel agentic execution works in three sentences."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 ## What's new {#whats-new}
 
 *   **Sustained frontier performance:** Our most intelligent Flash model, optimized for agentic and coding tasks at scale.
@@ -308,6 +327,29 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.6-flash",
+    Input = InteractionsInput.CreateStr("Prove that the square root of 2 is irrational."),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.High,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 > **Note:**
@@ -717,6 +759,45 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
+const string interactionId = "interaction-id-123";
+const string callId = "call-id-123";
+const string functionName = "get_weather";
+var myTool = Tool.CreateFunction(new Function { Name = functionName });
+const string resultJson = """{"temperature": "72F"}""";
+
+// Include matching CallId and Name in the FunctionResultStep
+var functionResult = Step.CreateFunctionResult(new FunctionResultStep
+{
+    Name = functionName,
+    CallId = callId,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateText(new TextContent { Text = resultJson }),
+        }
+    ),
+});
+
+var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.6-flash",
+    PreviousInteractionId = interactionId,
+    Tools = new List<Tool> { myTool },
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { functionResult }),
+});
+```
+
 ### Multimodal function responses {#multimodal-function-responses}
 
 We often see clients provide images outside function response. This can lead to unexpected model behavior (e.g. thought leakage) and result in lower quality outputs. Follow the recommendation in [Multimodal Function Responses API docs](/docs/function-calling?example=meeting#multimodal) instead and include multimodal content in the function response parts that you send to the model. The model can process this multimodal content in its next turn to produce a more informed response.
@@ -876,6 +957,48 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Assumes interactionId, callId, functionName, and base64ImageData from previous step
+const string interactionId = "interaction-id-123";
+const string callId = "call-id-123";
+const string functionName = "get_instrument_image";
+const string base64ImageData = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
+
+// Include multimodal content in the function response
+var functionResult = Step.CreateFunctionResult(new FunctionResultStep
+{
+    Name = functionName,
+    CallId = callId,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateText(new TextContent { Text = "instrument.jpg" }),
+            FunctionResultSubcontent.CreateImage(new ImageContent
+            {
+                MimeType = ImageContentMimeType.ImageJpeg,
+                Data = base64ImageData,
+            }),
+        }
+    ),
+});
+
+var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.6-flash",
+    PreviousInteractionId = interactionId,
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { functionResult }),
+});
+```
+
 ### Inline instructions in function responses {#inline-instructions}
 
 We often see clients provide additional instructions along with function
@@ -1023,6 +1146,47 @@ func main() {
     }
     _ = finalRes
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Assumes interactionId, callId, functionName, myTool, and resultJson from previous step
+const string interactionId = "interaction-id-123";
+const string callId = "call-id-123";
+const string functionName = "get_weather";
+var myTool = Tool.CreateFunction(new Function { Name = functionName });
+const string resultJson = """{"temperature": "72F"}""";
+
+// Append inline instructions to the end of the function response separated by two newlines
+var resultText = $"{resultJson}\n\n<your inline instructions>";
+
+var functionResult = Step.CreateFunctionResult(new FunctionResultStep
+{
+    Name = functionName,
+    CallId = callId,
+    Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+        new List<FunctionResultSubcontent>
+        {
+            FunctionResultSubcontent.CreateText(new TextContent { Text = resultText }),
+        }
+    ),
+});
+
+var finalResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.6-flash",
+    PreviousInteractionId = interactionId,
+    Tools = new List<Tool> { myTool },
+    Input = InteractionsInput.CreateArrayOfStep(new List<Step> { functionResult }),
+});
 ```
 
 ### Reducing unnecessary tool calls {#reducing-tool-calls}

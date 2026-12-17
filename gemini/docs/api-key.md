@@ -68,6 +68,13 @@ Studio provides a lightweight interface to access these projects.
   Studio does not create a default project. Instead, you must import your
   existing projects.
 
+* **Starter Tier projects**: Google-managed
+  [Starter Tier projects](/docs/aistudio-deploying#starter-tier-limitations)
+  for Build mode publishing don't appear on the AI Studio **Projects** page.
+  To upgrade one in place, open
+  `https://console.cloud.google.com/welcome?project={PROJECT_ID}` in the
+  Google Cloud console.
+
 
 ### Importing projects {#import-projects}
 
@@ -337,6 +344,25 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(apiKey: "YOUR_API_KEY");
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Explain how AI works in a few sentences."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST

@@ -152,6 +152,30 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+const string prompt = "The quick brown fox jumps over the lazy dog.";
+
+// Count tokens before sending
+var countResponse = await client.Models.CountTokensAsync("gemini-4-hydrogen", prompt);
+Console.WriteLine($"total_tokens: {countResponse.TotalTokens}");
+
+// Get usage from interaction
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+});
+
+var usage = response.Interaction?.Usage;
+Console.WriteLine($"Input: {usage?.TotalInputTokens}, Output: {usage?.TotalOutputTokens}, Total: {usage?.TotalTokens}");
+```
+
 REST
 
 ```shell
@@ -315,6 +339,36 @@ func main() {
         }
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// First interaction
+var response1 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Hi, my name is Bob"),
+});
+
+// Second interaction continues the conversation
+var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What's my name?"),
+    PreviousInteractionId = response1.Interaction?.Id,
+});
+
+// Usage includes tokens from both turns
+var usage = response2.Interaction?.Usage;
+Console.WriteLine($"Input tokens: {usage?.TotalInputTokens}");
+Console.WriteLine($"Output tokens: {usage?.TotalOutputTokens}");
+Console.WriteLine($"Total tokens: {usage?.TotalTokens}");
 ```
 
 ### Count multimodal tokens {#multimodal-tokens}
@@ -491,6 +545,54 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+using Types = Google.GenAI.Types;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync(
+    "path/to/image.jpg",
+    new Types.UploadFileConfig { MimeType = "image/jpeg" }
+);
+
+// Count tokens for image + text
+var countResponse = await client.Models.CountTokensAsync(
+    "gemini-4-hydrogen",
+    new List<Types.Content>
+    {
+        new Types.Content
+        {
+            Parts = new List<Types.Part>
+            {
+                Types.Part.FromText("Tell me about this image"),
+                Types.Part.FromUri(uploadedFile.Uri!, uploadedFile.MimeType ?? "image/jpeg"),
+            },
+        },
+    }
+);
+Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
+
+// Generate with image
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Tell me about this image" }),
+        Content.CreateImage(new ImageContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = ImageContentMimeType.Of(uploadedFile.MimeType ?? "image/jpeg"),
+        }),
+    }),
+});
+Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+```
+
 **Inline data example:**
 
 Python
@@ -554,6 +656,34 @@ CreateModelInteraction params =
 Interaction interaction =
     client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
 System.out.println(interaction.usage().orElse(null));
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+byte[] imageBytes = await File.ReadAllBytesAsync("image.jpg");
+string base64Image = Convert.ToBase64String(imageBytes);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this image" }),
+        Content.CreateImage(new ImageContent
+        {
+            Data = base64Image,
+            MimeType = ImageContentMimeType.ImageJpeg,
+        }),
+    }),
+});
+
+Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
 ```
 
 #### Video tokens {#video}
@@ -678,6 +808,62 @@ Interaction interaction =
 System.out.println(interaction.usage().orElse(null));
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+using Types = Google.GenAI.Types;
+
+var client = new Client();
+
+var videoFile = await client.Files.UploadAsync(
+    "path/to/video.mp4",
+    new Types.UploadFileConfig { MimeType = "video/mp4" }
+);
+
+// Wait for processing
+while (videoFile.State == Types.FileState.Processing)
+{
+    Console.WriteLine("Processing video...");
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    videoFile = await client.Files.GetAsync(videoFile.Name!);
+}
+
+// A 60-second video is approximately 100 * 60 = 6,000 tokens
+var countResponse = await client.Models.CountTokensAsync(
+    "gemini-4-hydrogen",
+    new List<Types.Content>
+    {
+        new Types.Content
+        {
+            Parts = new List<Types.Part>
+            {
+                Types.Part.FromText("Summarize this video"),
+                Types.Part.FromUri(videoFile.Uri!, videoFile.MimeType ?? "video/mp4"),
+            },
+        },
+    }
+);
+Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
+
+// Generate with video
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Summarize this video" }),
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = videoFile.Uri,
+            MimeType = VideoContentMimeType.Of(videoFile.MimeType ?? "video/mp4"),
+        }),
+    }),
+});
+Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+```
+
 #### Audio tokens {#audio}
 
 Python
@@ -761,6 +947,54 @@ Interaction interaction =
 System.out.println(interaction.usage().orElse(null));
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+using Types = Google.GenAI.Types;
+
+var client = new Client();
+
+var audioFile = await client.Files.UploadAsync(
+    "path/to/audio.mp3",
+    new Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+// A 60-second audio clip is approximately 32 * 60 = 1,920 tokens
+var countResponse = await client.Models.CountTokensAsync(
+    "gemini-4-hydrogen",
+    new List<Types.Content>
+    {
+        new Types.Content
+        {
+            Parts = new List<Types.Part>
+            {
+                Types.Part.FromText("Transcribe this audio"),
+                Types.Part.FromUri(audioFile.Uri!, audioFile.MimeType ?? "audio/mp3"),
+            },
+        },
+    }
+);
+Console.WriteLine($"Total tokens: {countResponse.TotalTokens}");
+
+// Generate with audio
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Transcribe this audio" }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = audioFile.Uri,
+            MimeType = AudioContentMimeType.Of(audioFile.MimeType ?? "audio/mp3"),
+        }),
+    }),
+});
+Console.WriteLine($"Total tokens: {response.Interaction?.Usage?.TotalTokens}");
+```
+
 ### Count system instruction tokens {#system-instructions}
 
 System instructions are counted as part of the input tokens:
@@ -806,6 +1040,25 @@ if (interaction.usage().isPresent()) {
   System.out.println(
       "Input tokens: " + interaction.usage().get().totalInputTokens().orElse(0));
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Hello!"),
+    SystemInstruction = "You are a helpful assistant who speaks like a pirate.",
+});
+
+// system_instruction tokens included in TotalInputTokens
+Console.WriteLine($"Input tokens: {response.Interaction?.Usage?.TotalInputTokens}");
 ```
 
 ### Count tool tokens {#tools}
@@ -890,6 +1143,40 @@ if (interaction.usage().isPresent()) {
   System.out.println("Input tokens: " + usage.totalInputTokens().orElse(0));
   System.out.println("Tool use tokens: " + usage.totalToolUseTokens().orElse(0));
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var weatherTool = Tool.CreateFunction(new Function
+{
+    Name = "get_weather",
+    Description = "Get current weather",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["location"] = new Dictionary<string, object> { ["type"] = "string" },
+        },
+    },
+});
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What's the weather in Tokyo?"),
+    Tools = new List<Tool> { weatherTool },
+});
+
+var usage = response.Interaction?.Usage;
+Console.WriteLine($"Input tokens: {usage?.TotalInputTokens}");
+Console.WriteLine($"Tool use tokens: {usage?.TotalToolUseTokens}");
 ```
 
 ## Context window {#context-window}
@@ -1003,6 +1290,18 @@ func main() {
         fmt.Printf("Total tokens billed: %d\n", *interaction.Usage.TotalTokens)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+var modelInfo = await client.Models.GetAsync("gemini-4-hydrogen");
+Console.WriteLine($"Input token limit: {modelInfo.InputTokenLimit}");
+Console.WriteLine($"Output token limit: {modelInfo.OutputTokenLimit}");
 ```
 
 Find context window sizes on the [models](/docs/models) page.

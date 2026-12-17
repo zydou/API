@@ -8,10 +8,11 @@
 
 > **Note:**
 > 
-> [Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) is now available
-> with over 3x faster Time to First Audio, configurable thinking
-> levels, over 2,000 expressive voices, and Proactive Video. See the
-> [migration guide](/docs/models/gemini-4-live#migrating).
+> [Gemini Live 1](/docs/models/gemini-live-1) (`gemini-live-1`) is now available
+> as the recommended production Live model on both the Live Interactions API
+> (WebRTC and WebSocket) and `BidiGenerateContent`, with configurable thinking
+> levels and over 2,000 expressive voices. See the
+> [migration guide](/docs/models/gemini-live-1#migrating).
 
 Gemini 3.8 Live (`gemini-3.8-live`) is the default option for low-latency,
 audio-to-audio voice agent experiences and real-time dialogue without

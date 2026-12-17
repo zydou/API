@@ -171,6 +171,38 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var pdfBytes = await File.ReadAllBytesAsync("my_local_file.pdf");
+var base64Pdf = Convert.ToBase64String(pdfBytes);
+
+var prompt = "Summarize this document";
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = prompt }),
+        Content.CreateDocument(new DocumentContent
+        {
+            Data = base64Pdf,
+            MimeType = DocumentContentMimeType.ApplicationPdf,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash
@@ -508,6 +540,40 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var docUrl = "https://discovery.ucl.ac.uk/id/eprint/10089234/1/343019_3_art_0_py4t4l_convrt.pdf";
+using var httpClient = new HttpClient();
+var docData = await httpClient.GetByteArrayAsync(docUrl);
+var base64Pdf = Convert.ToBase64String(docData);
+
+var prompt = "Summarize this document";
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateDocument(new DocumentContent
+        {
+            Data = base64Pdf,
+            MimeType = DocumentContentMimeType.ApplicationPdf,
+        }),
+        Content.CreateText(new TextContent { Text = prompt }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -721,6 +787,40 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var docFile = await client.Files.UploadAsync(
+    "path/to/your/sample.pdf",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "application/pdf" }
+);
+
+var prompt = "Summarize this document";
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = prompt }),
+        Content.CreateDocument(new DocumentContent
+        {
+            Uri = docFile.Uri,
+            MimeType = DocumentContentMimeType.Of(docFile.MimeType ?? "application/pdf"),
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -889,6 +989,25 @@ GoogleCredentials credentials =
         .createScoped(gcsReadScopes);
 ```
 
+
+
+C#
+
+```csharp
+using Google.Apis.Auth.OAuth2;
+
+string[] gcsReadScopes =
+[
+    "https://www.googleapis.com/auth/devstorage.read_only",
+    "https://www.googleapis.com/auth/cloud-platform",
+];
+
+var serviceAccountFile = "service-account.json";
+
+var credentials = GoogleCredential.FromFile(serviceAccountFile)
+    .CreateScoped(gcsReadScopes);
+```
+
 Shell
 
 ```bash
@@ -935,6 +1054,28 @@ const auth = new GoogleAuth({
     'https://www.googleapis.com/auth/cloud-platform'
   ]
 });
+```
+
+
+
+C#
+
+ This code expects that the service is running in
+an environment where
+[Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials)
+can be obtained automatically, such as Cloud Run or Compute Engine.
+
+```csharp
+using Google.Apis.Auth.OAuth2;
+
+string[] gcsReadScopes =
+[
+    "https://www.googleapis.com/auth/devstorage.read_only",
+    "https://www.googleapis.com/auth/cloud-platform",
+];
+
+var credentials = (await GoogleCredential.GetApplicationDefaultAsync())
+    .CreateScoped(gcsReadScopes);
 ```
 
 gcloud CLI
@@ -1087,6 +1228,50 @@ func main() {
         log.Fatal(err)
     }
     _ = cc.Credentials
+}
+```
+
+
+
+C#
+
+```csharp
+using Google.Apis.Auth.OAuth2;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var credentials = GoogleCredential.FromFile("service-account.json")
+    .CreateScoped(
+        "https://www.googleapis.com/auth/devstorage.read_only",
+        "https://www.googleapis.com/auth/cloud-platform"
+    );
+
+var client = new Client(credential: credentials);
+
+var registeredGcsFiles = await client.Files.RegisterFilesAsync(
+    ["gs://my_bucket/some_object.pdf", "gs://bucket2/object2.txt"],
+    credentials
+);
+
+var prompt = "Summarize this file.";
+
+foreach (var file in registeredGcsFiles.Files ?? [])
+{
+    Console.WriteLine(file.Name);
+    var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "gemini-4-hydrogen",
+        Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+        {
+            Content.CreateText(new TextContent { Text = prompt }),
+            Content.CreateDocument(new DocumentContent
+            {
+                Uri = file.Uri,
+                MimeType = DocumentContentMimeType.Of(file.MimeType ?? "application/pdf"),
+            }),
+        }),
+    });
+    Console.WriteLine(response.Interaction?.OutputText);
 }
 ```
 
@@ -1271,6 +1456,36 @@ async function main() {
 }
 
 await main();
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var uri = "https://ontheline.trincoll.edu/images/bookdown/sample-local-pdf.pdf";
+var prompt = "Summarize this file";
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateDocument(new DocumentContent
+        {
+            Uri = uri,
+            MimeType = DocumentContentMimeType.ApplicationPdf,
+        }),
+        Content.CreateText(new TextContent { Text = prompt }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST

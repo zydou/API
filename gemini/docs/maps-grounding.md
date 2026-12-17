@@ -233,6 +233,58 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "What are the best Italian restaurants within a 15-minute walk from here?"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleMaps(new GoogleMaps
+        {
+            Latitude = 34.050481,
+            Longitude = -118.248526,
+        }),
+    },
+});
+
+// Print the model's text response and annotations
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+                if (textContent.Annotations is { Count: > 0 } annotations)
+                {
+                    Console.WriteLine("\nSources:");
+                    foreach (var annotation in annotations)
+                    {
+                        if (annotation.PlaceCitation is { } citation)
+                        {
+                            Console.WriteLine($"  - {citation.Name}: {citation.Url}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```shell
@@ -520,6 +572,57 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Is there a cafe near the corner of 1st and Main that has outdoor seating?"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleMaps(new GoogleMaps
+        {
+            Latitude = 34.050481,
+            Longitude = -118.248526,
+        }),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+                if (textContent.Annotations is { Count: > 0 } annotations)
+                {
+                    Console.WriteLine("\nSources:");
+                    foreach (var annotation in annotations)
+                    {
+                        if (annotation.PlaceCitation is { } citation)
+                        {
+                            Console.WriteLine($"  - {citation.Name}: {citation.Url}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ### Providing location-based personalization {#location-personalization}
 
 Get recommendations tailored to a user's preferences and a specific geographical
@@ -726,6 +829,57 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Which family-friendly restaurants near here have the best playground reviews?"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleMaps(new GoogleMaps
+        {
+            Latitude = 30.2672,
+            Longitude = -97.7431,
+        }),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+                if (textContent.Annotations is { Count: > 0 } annotations)
+                {
+                    Console.WriteLine("\nSources:");
+                    foreach (var annotation in annotations)
+                    {
+                        if (annotation.PlaceCitation is { } citation)
+                        {
+                            Console.WriteLine($"  - {citation.Name}: {citation.Url}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ### Assisting with itinerary planning {#itinerary-planning}
 
 Generate multi-day plans with directions and information about various
@@ -853,6 +1007,36 @@ func main() {
     // ... code to process response
     fmt.Println(resp.Interaction.GetOutputText())
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var prompt = "Plan a day in San Francisco for me. I want to see the Golden Gate Bridge, visit a museum, and have a nice dinner.";
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(prompt),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleMaps(new GoogleMaps
+        {
+            Latitude = 37.78193,
+            Longitude = -122.40476,
+        }),
+    },
+});
+
+// ... code to process response
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST

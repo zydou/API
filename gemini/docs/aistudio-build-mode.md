@@ -228,6 +228,39 @@ instead of a raw API key, so credentials are never embedded in your APK.
   server-side code, the key is not exposed to end users.
 
 
+### Starter Tier limitations {#starter-tier-limitations}
+
+Google manages your [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier)
+project and enforces fixed limits until you
+[upgrade in place](/docs/aistudio-deploying#standard-deployment) to a paid
+Google Cloud project:
+
+* **Published apps and scaling:** Publish up to 10 apps across your Starter Tier
+  project. Each Cloud Run service runs at most 1 instance and scales to zero
+  when idle.
+* **Domains:** Apps use free `.ai.studio` subdomains. Custom domains require a
+  paid Google Cloud project.
+* **Storage and secrets:** Starter Tier doesn't include Firebase Storage or
+  Secret Manager.
+* **IAM and Google Cloud APIs:** You can't edit project IAM roles, create
+  service accounts, or enable extra Google Cloud APIs (such as
+  `iamcredentials.googleapis.com`). Because you can't grant IAM roles,
+  server-side Firebase Admin SDK calls that require IAM permissions don't work.
+* **Authentication providers:** Firebase Authentication supports Google Sign-In,
+  email and password, and anonymous sign-in only. Phone/SMS and SAML sign-in
+  require an upgrade.
+* **Project deletion:** You can't delete a Starter Tier project without
+  upgrading it first. Delete individual apps, services, or stored data instead.
+  Idle Starter Tier projects cost nothing and don't count toward your personal
+  Google Cloud project quota.
+* **Upgrading in place:** Starter Tier projects don't appear on the AI Studio
+  **Projects** page. To upgrade without downtime, open
+  `https://console.cloud.google.com/welcome?project={PROJECT_ID}` with your
+  project ID and attach a Cloud Billing account. If your project uses Firestore,
+  also open **Databases & Storage > Firestore** in the
+  [Firebase console](https://console.firebase.google.com/) and click **Upgrade
+  database** to lift the daily shared quota cap.
+
 ### Error when sharing apps {#error-when-sharing-apps}
 
 If you share your app and your end user runs into a **403 Access Restricted**

@@ -86,7 +86,7 @@ Capabilities
 </td>
 <td>
 
-[**Audio generation**](/docs/speech-generation)
+[**Music generation**](/docs/music-generation)
 
 supported
 

@@ -320,6 +320,56 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Query an existing File Search store (create and upload files to stores via the REST API).
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/your-fileSearchStore-name" },
+        }),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var contentBlock in outputStep.Content ?? [])
+        {
+            if (contentBlock.TextContent is { } textContent)
+            {
+                Console.WriteLine(textContent.Text);
+                if (textContent.Annotations is { Count: > 0 } annotations)
+                {
+                    Console.WriteLine("\nSources:");
+                    foreach (var annotation in annotations)
+                    {
+                        if (annotation.FileCitation is { } citation)
+                        {
+                            Console.WriteLine($"  - {citation.FileName}: {citation.Source}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 Check the API reference for [`uploadToFileSearchStore`](/api-reference/file-search/file-search-stores/upload-to-file-search-store) for more information.
 
 ## Importing files {#importing-files}
@@ -576,6 +626,65 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Net.Http.Json;
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// 1. Upload the file using the Files API
+var sampleFile = await client.Files.UploadAsync(
+    "sample.txt",
+    new Google.GenAI.Types.UploadFileConfig { DisplayName = "display_file_name" });
+
+// 2. Import the file into an existing File Search store via REST
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+var storeName = "fileSearchStores/your-fileSearchStore-name";
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+using var importResponse = await httpClient.PostAsJsonAsync(
+    $"https://generativelanguage.googleapis.com/v1beta/{storeName}:importFile",
+    new { file_name = sampleFile.Name });
+importResponse.EnsureSuccessStatusCode();
+
+using var importDoc = JsonDocument.Parse(await importResponse.Content.ReadAsStringAsync());
+var opName = importDoc.RootElement.GetProperty("name").GetString()
+    ?? throw new InvalidOperationException("Missing operation name.");
+var isDone = importDoc.RootElement.TryGetProperty("done", out var doneProp) && doneProp.GetBoolean();
+while (!isDone)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    using var opResponse = await httpClient.GetAsync(
+        $"https://generativelanguage.googleapis.com/v1beta/{opName}");
+    opResponse.EnsureSuccessStatusCode();
+    using var opDoc = JsonDocument.Parse(await opResponse.Content.ReadAsStringAsync());
+    isDone = opDoc.RootElement.TryGetProperty("done", out var opDone) && opDone.GetBoolean();
+}
+
+// 3. Query the File Search store with the Interactions API
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { storeName },
+        }),
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 Check the API reference for [`importFile`](/api-reference/file-search/file-search-stores/import-file) for more information.
 
 ## Chunking configuration {#chunking-configuration}
@@ -728,6 +837,54 @@ func main() {
 
     fmt.Println("Custom chunking complete.")
 }
+```
+
+
+
+C#
+
+```csharp
+using System.Net.Http.Json;
+using System.Text.Json;
+
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+var storeName = "fileSearchStores/my-file-search-store";
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+
+// Configure custom chunking when importing a file via the File Search Stores REST API
+using var response = await httpClient.PostAsJsonAsync(
+    $"https://generativelanguage.googleapis.com/v1beta/{storeName}:importFile",
+    new
+    {
+        file_name = "files/samplefile123",
+        chunking_config = new
+        {
+            white_space_config = new
+            {
+                max_tokens_per_chunk = 200,
+                max_overlap_tokens = 20,
+            },
+        },
+    });
+response.EnsureSuccessStatusCode();
+
+using var importDoc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+var opName = importDoc.RootElement.GetProperty("name").GetString()
+    ?? throw new InvalidOperationException("Missing operation name.");
+var isDone = importDoc.RootElement.TryGetProperty("done", out var doneProp) && doneProp.GetBoolean();
+while (!isDone)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    using var opResponse = await httpClient.GetAsync(
+        $"https://generativelanguage.googleapis.com/v1beta/{opName}");
+    opResponse.EnsureSuccessStatusCode();
+    using var opDoc = JsonDocument.Parse(await opResponse.Content.ReadAsStringAsync());
+    isDone = opDoc.RootElement.TryGetProperty("done", out var opDone) && opDone.GetBoolean();
+}
+
+Console.WriteLine("Custom chunking complete.");
 ```
 
 To use your File Search store, pass it as a tool to the `interactions.create`
@@ -912,6 +1069,37 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Net.Http.Json;
+
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+var baseUrl = "https://generativelanguage.googleapis.com/v1beta/fileSearchStores";
+
+// Create a File Search store
+var createResp = await httpClient.PostAsJsonAsync(
+    baseUrl,
+    new { displayName = "my-file_search-store-123", embedding_model = "models/gemini-embedding-2" });
+Console.WriteLine(await createResp.Content.ReadAsStringAsync());
+
+// List File Search stores
+Console.WriteLine(await httpClient.GetStringAsync(baseUrl));
+
+// Get a File Search store
+Console.WriteLine(await httpClient.GetStringAsync(
+    $"{baseUrl}/my-file_search-store-123"));
+
+// Delete a File Search store
+await httpClient.DeleteAsync(
+    $"{baseUrl}/my-file_search-store-123?force=true");
+```
+
 REST
 
 ```shell
@@ -1030,6 +1218,27 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+var docsUrl = "https://generativelanguage.googleapis.com/v1beta/fileSearchStores/my-file_search-store-123/documents";
+
+// List documents in the store
+Console.WriteLine(await httpClient.GetStringAsync(docsUrl));
+
+// Get a document
+Console.WriteLine(await httpClient.GetStringAsync($"{docsUrl}/my_doc"));
+
+// Delete a document
+await httpClient.DeleteAsync($"{docsUrl}/my_doc?force=true");
+```
+
 REST
 
 ```shell
@@ -1133,6 +1342,32 @@ func main() {
     }
     _ = op
 }
+```
+
+
+
+C#
+
+```csharp
+using System.Net.Http.Json;
+
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+
+var response = await httpClient.PostAsJsonAsync(
+    "https://generativelanguage.googleapis.com/v1beta/fileSearchStores/myfilesearchstore123:importFile",
+    new
+    {
+        file_name = "files/samplefile123",
+        custom_metadata = new object[]
+        {
+            new { key = "author", string_value = "Robert Graves" },
+            new { key = "year", numeric_value = 1934 },
+        },
+    });
+response.EnsureSuccessStatusCode();
 ```
 
 This is useful when you have multiple documents in a File Search store and want
@@ -1284,6 +1519,33 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Tell me about the book 'I, Claudius'"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/myfilesearchstore123" },
+            MetadataFilter = "author=\"Robert Graves\"",
+        }),
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -1386,6 +1648,28 @@ func main() {
     }
     _ = store
 }
+```
+
+
+
+C#
+
+```csharp
+using System.Net.Http.Json;
+
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+
+var response = await httpClient.PostAsJsonAsync(
+    "https://generativelanguage.googleapis.com/v1beta/fileSearchStores",
+    new
+    {
+        display_name = "Multimodal Catalog",
+        embedding_model = "models/gemini-embedding-2",
+    });
+Console.WriteLine(await response.Content.ReadAsStringAsync());
 ```
 
 REST
@@ -1545,6 +1829,45 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/myfilesearchstore123" },
+        }),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var content in outputStep.Content ?? [])
+        {
+            if (content.TextContent is { Annotations.Count: > 0 } textContent)
+            {
+                Console.WriteLine(JsonSerializer.Serialize(textContent.Annotations));
+            }
+        }
+    }
+}
+```
+
 For detailed information on the structure of the citations, see the
 [API reference for Interactions](/api-reference/interactions-api).
 
@@ -1692,6 +2015,50 @@ func main() {
                         if annotation.FileCitation != nil && annotation.FileCitation.PageNumber != nil {
                             fmt.Println("Cited Page:", *annotation.FileCitation.PageNumber)
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/myfilesearchstore123" },
+        }),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var content in outputStep.Content ?? [])
+        {
+            if (content.TextContent is { Annotations: not null } textContent)
+            {
+                foreach (var annotation in textContent.Annotations)
+                {
+                    if (annotation.FileCitation is { PageNumber: not null } citation)
+                    {
+                        Console.WriteLine($"Cited Page: {citation.PageNumber}");
                     }
                 }
             }
@@ -1888,6 +2255,57 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Can you tell me about [insert question]"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/myfilesearchstore123" },
+        }),
+    },
+});
+
+var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY")
+    ?? throw new InvalidOperationException("GEMINI_API_KEY is not set.");
+using var httpClient = new HttpClient();
+httpClient.DefaultRequestHeaders.Add("x-goog-api-key", apiKey);
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var content in outputStep.Content ?? [])
+        {
+            if (content.TextContent is { Annotations: not null } textContent)
+            {
+                foreach (var annotation in textContent.Annotations)
+                {
+                    if (annotation.FileCitation is { MediaId: not null } citation)
+                    {
+                        Console.WriteLine($"Cited Media ID: {citation.MediaId}");
+                        var blobContent = await httpClient.GetByteArrayAsync(
+                            $"https://generativelanguage.googleapis.com/v1beta/{citation.MediaId}?alt=media");
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```bash
@@ -2049,6 +2467,48 @@ func main() {
                     for _, annotation := range content.TextContent.Annotations {
                         fmt.Println(annotation)
                     }
+                }
+            }
+        }
+    }
+}
+```
+
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Tell me about [insert question]"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/myfilesearchstore123" },
+        }),
+    },
+});
+
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.ModelOutputStep is { } outputStep)
+    {
+        foreach (var content in outputStep.Content ?? [])
+        {
+            if (content.TextContent is { Annotations: not null } textContent)
+            {
+                foreach (var annotation in textContent.Annotations)
+                {
+                    Console.WriteLine(JsonSerializer.Serialize(annotation));
                 }
             }
         }
@@ -2301,6 +2761,57 @@ func main() {
 
     fmt.Println(resp.Interaction.GetOutputText())
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var moneyJsonSchema = new Dictionary<string, object>
+{
+    ["type"] = "object",
+    ["properties"] = new Dictionary<string, object>
+    {
+        ["amount"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "The numerical part of the amount.",
+        },
+        ["currency"] = new Dictionary<string, object>
+        {
+            ["type"] = "string",
+            ["description"] = "The currency of amount.",
+        },
+    },
+    ["required"] = new List<string> { "amount", "currency" },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What is the minimum hourly wage in Tokyo right now?"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateFileSearch(new FileSearch
+        {
+            FileSearchStoreNames = new List<string> { "fileSearchStores/myfilesearchstore123" },
+        }),
+    },
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateResponseFormat(
+        ResponseFormat.CreateTextResponseFormat(new TextResponseFormat
+        {
+            MimeType = TextResponseFormatMimeType.ApplicationJson,
+            Schema = moneyJsonSchema,
+        })),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST

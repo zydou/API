@@ -159,6 +159,32 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Webhooks;
+
+var client = new Client();
+
+var webhook = (await client.Webhooks.CreateAsync(new WebhookInput
+{
+    Name = "MyBatchWebhook",
+    SubscribedEvents = new List<WebhookSubscribedEvent>
+    {
+        WebhookSubscribedEvent.BatchSucceeded,
+        WebhookSubscribedEvent.BatchFailed,
+    },
+    Uri = "https://my-api.com/gemini-callback",
+})).Webhook!;
+
+// Store webhook.NewSigningSecret securely
+var webhookSecret = webhook.NewSigningSecret;
+Console.WriteLine($"Created webhook: {webhook.Name}, {webhook.Id}");
+```
+
 REST
 
 ```shell
@@ -274,6 +300,22 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+var webhook = (await client.Webhooks.GetAsync("<your_webhook_id>")).Webhook!;
+
+Console.WriteLine($"Webhook: {webhook.Name}");
+Console.WriteLine($"URI: {webhook.Uri}");
+Console.WriteLine($"Events: {string.Join(", ", webhook.SubscribedEvents ?? [])}");
+```
+
 REST
 
 ```shell
@@ -373,6 +415,23 @@ func main() {
             fmt.Printf("%v: %v -> %s\n", wh.GetID(), wh.GetName(), wh.URI)
         }
     }
+}
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+var response = await client.Webhooks.ListAsync();
+
+foreach (var wh in response.WebhookListResponse?.Webhooks ?? [])
+{
+    Console.WriteLine($"{wh.Id}: {wh.Name} -> {wh.Uri}");
 }
 ```
 
@@ -507,6 +566,33 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Requests;
+using Google.GenAI.Interactions.Models.Webhooks;
+
+var client = new Client();
+
+var updatedWebhook = (await client.Webhooks.UpdateAsync(
+    "<your_webhook_id>",
+    new WebhookUpdate
+    {
+        SubscribedEvents = new List<WebhookUpdateSubscribedEvent>
+        {
+            WebhookUpdateSubscribedEvent.BatchSucceeded,
+            WebhookUpdateSubscribedEvent.BatchFailed,
+            WebhookUpdateSubscribedEvent.Of("batch.cancelled"),
+        },
+    },
+    new UpdateWebhookOptions { UpdateMask = "subscribed_events" })).Webhook!;
+
+Console.WriteLine($"Updated webhook: {updatedWebhook.Name}");
+```
+
 REST
 
 ```shell
@@ -601,6 +687,20 @@ func main() {
 
     fmt.Println("Webhook deleted.")
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+await client.Webhooks.DeleteAsync("<your_webhook_id>");
+
+Console.WriteLine("Webhook deleted.");
 ```
 
 REST
@@ -729,6 +829,28 @@ func main() {
     _ = res.WebhookRotateSigningSecretResponse.GetSecret()
     fmt.Println("New signing secret generated. Update your server configuration.")
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Webhooks;
+
+var client = new Client();
+
+var response = (await client.Webhooks.RotateSigningSecretAsync(
+    "<your_webhook_id>",
+    new RotateSigningSecretRequest
+    {
+        RevocationBehavior = RevocationBehavior.RevokePreviousSecretsAfterH24,
+    })).WebhookRotateSigningSecretResponse!;
+
+// Store response.Secret securely, then update your server's verification config
+var newSecret = response.Secret;
+Console.WriteLine("New signing secret generated. Update your server configuration.");
 ```
 
 REST
@@ -1009,6 +1131,101 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var signingSecret = Environment.GetEnvironmentVariable("WEBHOOK_SIGNING_SECRET");
+if (string.IsNullOrWhiteSpace(signingSecret))
+{
+    throw new InvalidOperationException("WEBHOOK_SIGNING_SECRET is not set.");
+}
+var secretBytes = Convert.FromBase64String(
+    signingSecret.StartsWith("whsec_") ? signingSecret["whsec_".Length..] : signingSecret);
+
+app.MapPost("/gemini-callback", async (HttpRequest request) =>
+{
+    using var reader = new StreamReader(request.Body);
+    var payload = await reader.ReadToEndAsync();
+
+    var msgId = request.Headers["webhook-id"].ToString();
+    var msgTimestamp = request.Headers["webhook-timestamp"].ToString();
+    var msgSignature = request.Headers["webhook-signature"].ToString();
+
+    if (string.IsNullOrEmpty(msgId) || string.IsNullOrEmpty(msgTimestamp) || string.IsNullOrEmpty(msgSignature))
+    {
+        return Results.BadRequest(new { error = "Missing webhook headers" });
+    }
+
+    var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    if (!long.TryParse(msgTimestamp, NumberStyles.Integer, CultureInfo.InvariantCulture, out var timestampSeconds) ||
+        timestampSeconds < now - 300 || timestampSeconds > now + 300)
+    {
+        return Results.BadRequest(new { error = "Timestamp outside tolerance" });
+    }
+
+    using var hmac = new HMACSHA256(secretBytes);
+    var toSign = Encoding.UTF8.GetBytes($"{msgId}.{msgTimestamp}.{payload}");
+    var expectedBytes = hmac.ComputeHash(toSign);
+
+    var isValid = false;
+    foreach (var part in msgSignature.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+    {
+        if (!part.StartsWith("v1,")) continue;
+        try
+        {
+            var sigBytes = Convert.FromBase64String(part["v1,".Length..]);
+            if (CryptographicOperations.FixedTimeEquals(sigBytes, expectedBytes))
+            {
+                isValid = true;
+                break;
+            }
+        }
+        catch (FormatException)
+        {
+        }
+    }
+
+    if (!isValid)
+    {
+        return Results.BadRequest(new { error = "Signature invalid" });
+    }
+
+    using var doc = JsonDocument.Parse(payload);
+    var eventType = doc.RootElement.GetProperty("type").GetString();
+    var data = doc.RootElement.GetProperty("data");
+
+    if (eventType == "batch.succeeded")
+    {
+        Console.WriteLine($"Batch completed! ID: {data.GetProperty("id").GetString()}");
+        if (data.TryGetProperty("output_file_uri", out var uri))
+        {
+            Console.WriteLine($"Batch file: {uri.GetString()}");
+        }
+    }
+    else if (eventType == "interaction.completed")
+    {
+        Console.WriteLine($"Interaction completed! ID: {data.GetProperty("id").GetString()}");
+    }
+    else if (eventType == "video.generated")
+    {
+        Console.WriteLine($"Video generated! URI: {data.GetProperty("output_file_uri").GetString()}");
+    }
+
+    return Results.Ok(new { status = "received" });
+});
+
+app.Run("http://localhost:8000");
+```
+
 ## Dynamic webhooks {#dynamic-webhooks}
 
 Dynamic webhooks allow you to bind a webhook endpoint to a **specific request
@@ -1157,6 +1374,36 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var interaction = (await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Tell me a short joke about programming."),
+    Background = true, // Required when WebhookConfig is specified
+    WebhookConfig = new WebhookConfig
+    {
+        Uris = new List<string> { "https://my-api.com/gemini-webhook-dynamic" },
+        UserMetadata = new Dictionary<string, object>
+        {
+            ["job_group"] = "nightly-eval",
+            ["priority"] = "high",
+        },
+    },
+})).Interaction!;
+
+Console.WriteLine($"Interaction created! ID: {interaction.Id}");
+Console.WriteLine($"Status: {interaction.Status}");
+```
+
 REST
 
 ```shell
@@ -1191,108 +1438,269 @@ gemini-api agent run "Tell me a short joke about programming." \
 
 ### Verify dynamic signatures (JWKS) {#verify-dynamic-signatures}
 
-Dynamic webhook requests emit a JSON Web Token (JWT) signature. Your listener
-must extract the signature and verify it using [Google's public certificate
-endpoints](https://www.googleapis.com/oauth2/v3/certs).
+Gemini signs dynamic webhook requests using Ed25519 and includes the signature
+in the `Webhook-Signature` header in the format `v1a,<signature>`. Gemini signs
+the raw message payload constructed from the `Webhook-Id` header, the
+`Webhook-Timestamp` header, and the unparsed request body:
+`${webhook_id}.${webhook_timestamp}.${raw_body}`. Note that `Webhook-Id` and
+`Webhook-Timestamp` are HTTP headers, distinct from the `id` and `timestamp`
+fields in the JSON payload envelope.
+
+During key rotation, Gemini includes multiple signatures separated by spaces in
+the `Webhook-Signature` header. Because neither the header nor the keys specify
+a Key ID (`kid`), your listener must attempt verification against each public
+key in the key set until one succeeds. Note also that signatures in the header
+use standard Base64 encoding, whereas public key coordinates (`x`) in the JWKS
+use unpadded Base64url encoding.
+
+To verify a dynamic webhook request, perform the following steps:
+
+1. Validate the `Webhook-Timestamp` header against the current time to reject
+   requests outside a 5-minute tolerance window.
+2. Extract all `v1a,` signatures from the `Webhook-Signature` header and decode
+   them using standard Base64.
+3. Retrieve public keys from the Gemini API [JSON Web Key Set (JWKS)
+   endpoint](https://generativelanguage.googleapis.com/.well-known/jwks.json)
+   (`kty: OKP`, `crv: Ed25519`, `alg: EdDSA`), caching keys locally with a short
+   time-to-live (TTL).
+4. Verify the Ed25519 signature over
+   `${webhook_id}.${webhook_timestamp}.${raw_body}` against the public keys.
 
 Python
 
 ```python
-import jwt
+# pip install cryptography flask requests
+import base64
+import json
+import time
+from cryptography.hazmat.primitives.asymmetric import ed25519
+from flask import Flask, jsonify, request
 import requests
-from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# Google public cert list endpoint
 JWKS_URI = "https://generativelanguage.googleapis.com/.well-known/jwks.json"
+CACHE_TTL_SECONDS = 300
+_cached_keys = []
+_cache_expires_at = 0
 
-def load_google_public_key(kid):
-    response = requests.get(JWKS_URI).json()
-    for key_item in response.get('keys', []):
-        if key_item.get('kid') == kid:
-            # Convert JWK to Cert wrapper
-            return jwt.algorithms.RSAAlgorithm.from_jwk(key_item)
-    return None
 
-@app.route('/gemini-webhook-dynamic', methods=['POST'])
+def get_public_keys():
+  """Fetch public Ed25519 keys from the Gemini JWKS endpoint with caching."""
+  global _cached_keys, _cache_expires_at
+  now = time.time()
+  if _cached_keys and now < _cache_expires_at:
+    return _cached_keys
+
+  response = requests.get(JWKS_URI, timeout=10)
+  response.raise_for_status()
+  jwks = response.json()
+  keys = []
+  for key in jwks.get("keys", []):
+    if key.get("kty") == "OKP" and key.get("crv") == "Ed25519":
+      x = key.get("x", "")
+      # Add padding for urlsafe base64 decoding if required
+      x += "=" * ((4 - len(x) % 4) % 4)
+      key_bytes = base64.urlsafe_b64decode(x)
+      keys.append(ed25519.Ed25519PublicKey.from_public_bytes(key_bytes))
+  _cached_keys = keys
+  _cache_expires_at = now + CACHE_TTL_SECONDS
+  return keys
+
+
+def verify_signature(
+    webhook_id, timestamp, raw_body, signature_header, keys
+):
+  # Reject timestamps outside the 5-minute tolerance window
+  now = int(time.time())
+  if abs(now - int(timestamp)) > 300:
+    raise ValueError("Timestamp outside tolerance window")
+
+  message = f"{webhook_id}.{timestamp}.{raw_body}".encode("utf-8")
+
+  # Extract v1a signatures (signatures may be space-separated)
+  signatures = []
+  for part in signature_header.split(" "):
+    if part.startswith("v1a,"):
+      sig_b64 = part[4:]
+      signatures.append(base64.b64decode(sig_b64))
+
+  if not signatures:
+    raise ValueError("No v1a signatures found in header")
+
+  for pub_key in keys:
+    for sig in signatures:
+      try:
+        pub_key.verify(sig, message)
+        return True
+      except Exception:
+        continue
+  return False
+
+
+@app.route("/gemini-webhook-dynamic", methods=["POST"])
 def dynamic_handler():
-    payload = request.get_data(as_text=True)
-    headers = request.headers
+  webhook_id = request.headers.get("Webhook-Id")
+  timestamp = request.headers.get("Webhook-Timestamp")
+  signature = request.headers.get("Webhook-Signature")
+  raw_body = request.get_data(as_text=True)
 
-    token = headers.get('Webhook-Signature')
-    if not token:
-        return jsonify({"error": "No signature header"}), 400
+  if not all([webhook_id, timestamp, signature]):
+    return jsonify({"error": "Missing required webhook headers"}), 400
 
-    try:
-        # Extract kid from JWT header
-        unverified_headers = jwt.get_unverified_header(token)
-        pub_key = load_google_public_key(unverified_headers.get('kid'))
+  try:
+    keys = get_public_keys()
+  except requests.RequestException:
+    return jsonify({"error": "Failed to fetch public keys"}), 502
 
-        if not pub_key:
-            return jsonify({"error": "Key cert not found"}), 400
+  try:
+    if not verify_signature(
+        webhook_id, timestamp, raw_body, signature, keys
+    ):
+      return jsonify({"error": "Invalid webhook signature"}), 400
+  except Exception:
+    return jsonify({"error": "Invalid webhook signature"}), 400
 
-        # Verify Signature against expected audience (e.g., your project client ID)
-        event = jwt.decode(
-            token,
-            pub_key,
-            algorithms=["RS256"],
-            audience="your-configured-audience"
-        )
-    except Exception as e:
-        return jsonify({"error": "Invalid Dynamic signature", "details": str(e)}), 400
+  # Parse the verified JSON payload
+  try:
+    event = json.loads(raw_body)
+  except json.JSONDecodeError:
+    return jsonify({"error": "Invalid JSON body"}), 400
 
-    print("Verified Dynamic payload success.")
-    return jsonify({"status": "received"}), 200
+  print(f"Verified dynamic webhook payload: {event.get('type')}")
+  return jsonify({"status": "received"}), 200
+
+
+if __name__ == "__main__":
+  app.run(port=8000)
 ```
 
 JavaScript
 
 ```javascript
-import { GoogleGenAI } from "@google/genai";
+// npm install express
+import crypto from "crypto";
 import express from "express";
-import jwt from "jsonwebtoken";
-import jwksClient from "jwks-rsa";
 
 const app = express();
-app.use(express.text({ type: 'application/json' }));
+// Signature verification requires the raw text body
+app.use(express.text({ type: "application/json" }));
 
-const client = jwksClient({
-  jwksUri: "https://generativelanguage.googleapis.com/.well-known/jwks.json"
-});
+const JWKS_URI =
+  "https://generativelanguage.googleapis.com/.well-known/jwks.json";
+const CACHE_TTL_MS = 5 * 60 * 1000;
+let cachedKeys = [];
+let cacheExpiresAt = 0;
 
-function getKey(header = { kid: "" }, callback = (err = null, key = "") => {}) {
-  client.getSigningKey(header.kid, (err, key) => {
-    const signingKey = key?.getPublicKey();
-    callback(null, signingKey);
-  });
+async function getPublicKeys() {
+  const now = Date.now();
+  if (cachedKeys.length > 0 && now < cacheExpiresAt) {
+    return cachedKeys;
+  }
+
+  const response = await fetch(JWKS_URI);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch JWKS: ${response.statusText}`);
+  }
+  const jwks = await response.json();
+  const keys = [];
+  for (const key of jwks.keys || []) {
+    if (key.kty === "OKP" && key.crv === "Ed25519") {
+      keys.push(
+        crypto.createPublicKey({
+          key: {
+            kty: "OKP",
+            crv: "Ed25519",
+            x: key.x,
+          },
+          format: "jwk",
+        })
+      );
+    }
+  }
+  cachedKeys = keys;
+  cacheExpiresAt = now + CACHE_TTL_MS;
+  return keys;
 }
 
-app.post('/gemini-webhook-dynamic', (req, res) => {
-  const token = req.headers['webhook-signature'];
+function verifySignature(webhookId, timestamp, rawBody, signatureHeader, keys) {
+  // Reject timestamps outside the 5-minute tolerance window
+  const now = Math.floor(Date.now() / 1000);
+  const ts = Number(timestamp);
+  if (!Number.isInteger(ts) || Math.abs(now - ts) > 300) {
+    throw new Error("Timestamp outside tolerance window");
+  }
 
-  if (!token) {
-    res.status(400).json({ error: "No signature header" });
+  const message = Buffer.from(`${webhookId}.${timestamp}.${rawBody}`, "utf8");
+
+  // Extract all v1a signatures (signatures may be space-separated)
+  const signatures = signatureHeader
+    .split(" ")
+    .filter((part) => part.startsWith("v1a,"))
+    .map((part) => Buffer.from(part.slice(4), "base64"));
+
+  if (signatures.length === 0) {
+    throw new Error("No v1a signatures found in header");
+  }
+
+  for (const pubKey of keys) {
+    for (const sig of signatures) {
+      if (crypto.verify(null, message, pubKey, sig)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+app.post("/gemini-webhook-dynamic", async (req, res) => {
+  const webhookId = req.headers["webhook-id"];
+  const timestamp = req.headers["webhook-timestamp"];
+  const signature = req.headers["webhook-signature"];
+  const rawBody = req.body;
+
+  if (
+    !webhookId ||
+    !timestamp ||
+    !signature ||
+    typeof rawBody !== "string"
+  ) {
+    res.status(400).json({ error: "Missing required webhook headers" });
     return;
   }
 
-  jwt.verify(
-    token,
-    getKey,
-    {
-      algorithms: ["RS256"],
-      audience: "your-configured-audience"
-    },
-    (err, decoded) => {
-      if (err) {
-        res.status(400).json({ error: "Invalid Dynamic signature", details: err.message });
-        return;
-      }
+  let keys;
+  try {
+    keys = await getPublicKeys();
+  } catch (err) {
+    res.status(502).json({ error: "Failed to fetch public keys" });
+    return;
+  }
 
-      console.log("Verified Dynamic payload success.");
-      res.status(200).json({ status: "received" });
+  try {
+    if (!verifySignature(webhookId, timestamp, rawBody, signature, keys)) {
+      res.status(400).json({ error: "Invalid webhook signature" });
+      return;
     }
-  );
+  } catch (err) {
+    res.status(400).json({ error: "Invalid webhook signature" });
+    return;
+  }
+
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch (err) {
+    res.status(400).json({ error: "Invalid JSON body" });
+    return;
+  }
+
+  console.log("Verified dynamic webhook payload:", event.type);
+  res.status(200).json({ status: "received" });
+});
+
+app.listen(8000, () => {
+  console.log("Webhook server is running on port 8000");
 });
 ```
 
@@ -1302,27 +1710,41 @@ Java
 import com.sun.net.httpserver.HttpServer;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.math.BigInteger;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
 import java.security.PublicKey;
 import java.security.Signature;
-import java.security.spec.RSAPublicKeySpec;
+import java.security.SignatureException;
+import java.security.spec.X509EncodedKeySpec;
+import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-String jwksUri = "https://generativelanguage.googleapis.com/.well-known/jwks.json";
+String jwksUri =
+    "https://generativelanguage.googleapis.com/.well-known/jwks.json";
+long cacheTtlSeconds = 300;
+List<PublicKey> cachedKeys = new ArrayList<>();
+long[] cacheExpiresAt = new long[] {0};
 
 HttpServer server = HttpServer.create(new InetSocketAddress(8000), 0);
 server.createContext(
     "/gemini-webhook-dynamic",
     exchange -> {
-      String token = exchange.getRequestHeaders().getFirst("Webhook-Signature");
-      if (token == null || token.split("\\.").length != 3) {
-        byte[] resp = "{\"error\": \"No signature header\"}".getBytes(StandardCharsets.UTF_8);
+      String webhookId = exchange.getRequestHeaders().getFirst("Webhook-Id");
+      String timestamp =
+          exchange.getRequestHeaders().getFirst("Webhook-Timestamp");
+      String sigHeader =
+          exchange.getRequestHeaders().getFirst("Webhook-Signature");
+
+      if (webhookId == null || timestamp == null || sigHeader == null) {
+        byte[] resp =
+            "{\"error\": \"Missing webhook headers\"}"
+                .getBytes(StandardCharsets.UTF_8);
         exchange.sendResponseHeaders(400, resp.length);
         try (OutputStream os = exchange.getResponseBody()) {
           os.write(resp);
@@ -1331,54 +1753,123 @@ server.createContext(
       }
 
       try {
-        String[] parts = token.split("\\.");
-        String headerJson =
-            new String(Base64.getUrlDecoder().decode(parts[0]), StandardCharsets.UTF_8);
-        Matcher kidMatcher = Pattern.compile("\"kid\"\\s*:\\s*\"([^\"]+)\"").matcher(headerJson);
-        String kid = kidMatcher.find() ? kidMatcher.group(1) : "";
+        long ts = Long.parseLong(timestamp);
+        long now = Instant.now().getEpochSecond();
+        if (Math.abs(now - ts) > 300) {
+          throw new SecurityException("Timestamp outside tolerance window");
+        }
 
-        PublicKey pubKey = null;
-        try (InputStream in = URI.create(jwksUri).toURL().openStream()) {
-          String jwksJson = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-          Matcher keyBlockMatcher =
-              Pattern.compile(
-                      "\\{[^}]*\"kid\"\\s*:\\s*\"" + Pattern.quote(kid) + "\"[^}]*\\}")
-                  .matcher(jwksJson);
-          if (keyBlockMatcher.find()) {
-            String keyBlock = keyBlockMatcher.group(0);
-            Matcher nMatcher = Pattern.compile("\"n\"\\s*:\\s*\"([^\"]+)\"").matcher(keyBlock);
-            Matcher eMatcher = Pattern.compile("\"e\"\\s*:\\s*\"([^\"]+)\"").matcher(keyBlock);
-            if (nMatcher.find() && eMatcher.find()) {
-              BigInteger n =
-                  new BigInteger(1, Base64.getUrlDecoder().decode(nMatcher.group(1)));
-              BigInteger e =
-                  new BigInteger(1, Base64.getUrlDecoder().decode(eMatcher.group(1)));
-              pubKey =
-                  KeyFactory.getInstance("RSA").generatePublic(new RSAPublicKeySpec(n, e));
+        byte[] rawBodyBytes = exchange.getRequestBody().readAllBytes();
+        String message =
+            webhookId
+                + "."
+                + timestamp
+                + "."
+                + new String(rawBodyBytes, StandardCharsets.UTF_8);
+
+        List<byte[]> signatures = new ArrayList<>();
+        for (String part : sigHeader.split(" ")) {
+          if (part.startsWith("v1a,")) {
+            signatures.add(Base64.getDecoder().decode(part.substring(4)));
+          }
+        }
+        if (signatures.isEmpty()) {
+          throw new SecurityException("No v1a signatures found in header");
+        }
+
+        List<PublicKey> publicKeys = new ArrayList<>();
+        synchronized (cachedKeys) {
+          if (!cachedKeys.isEmpty() && now < cacheExpiresAt[0]) {
+            publicKeys.addAll(cachedKeys);
+          } else {
+            byte[] derPrefix =
+                new byte[] {
+                  0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03,
+                  0x21, 0x00
+                };
+            KeyFactory kf = KeyFactory.getInstance("Ed25519");
+            try (InputStream in = URI.create(jwksUri).toURL().openStream()) {
+              String jwksJson =
+                  new String(in.readAllBytes(), StandardCharsets.UTF_8);
+              Matcher objMatcher =
+                  Pattern.compile("\\{[^}]+\\}").matcher(jwksJson);
+              Pattern xPattern =
+                  Pattern.compile("\"x\"\\s*:\\s*\"([^\"]+)\"");
+              Pattern ktyPattern = Pattern.compile("\"kty\"\\s*:\\s*\"OKP\"");
+              Pattern crvPattern =
+                  Pattern.compile("\"crv\"\\s*:\\s*\"Ed25519\"");
+              while (objMatcher.find()) {
+                String obj = objMatcher.group();
+                if (ktyPattern.matcher(obj).find()
+                    && crvPattern.matcher(obj).find()) {
+                  Matcher xMatcher = xPattern.matcher(obj);
+                  if (xMatcher.find()) {
+                    byte[] rawPub =
+                        Base64.getUrlDecoder().decode(xMatcher.group(1));
+                    byte[] der = new byte[derPrefix.length + rawPub.length];
+                    System.arraycopy(derPrefix, 0, der, 0, derPrefix.length);
+                    System.arraycopy(
+                        rawPub, 0, der, derPrefix.length, rawPub.length);
+                    publicKeys.add(
+                        kf.generatePublic(new X509EncodedKeySpec(der)));
+                  }
+                }
+              }
+              cachedKeys.clear();
+              cachedKeys.addAll(publicKeys);
+              cacheExpiresAt[0] = now + cacheTtlSeconds;
+            } catch (Exception fetchErr) {
+              byte[] resp =
+                  "{\"error\": \"Failed to fetch public keys\"}"
+                      .getBytes(StandardCharsets.UTF_8);
+              exchange.sendResponseHeaders(502, resp.length);
+              try (OutputStream os = exchange.getResponseBody()) {
+                os.write(resp);
+              }
+              return;
             }
           }
         }
 
-        Signature sig = Signature.getInstance("SHA256withRSA");
-        sig.initVerify(pubKey);
-        sig.update((parts[0] + "." + parts[1]).getBytes(StandardCharsets.UTF_8));
-        boolean verified = sig.verify(Base64.getUrlDecoder().decode(parts[2]));
-
-        if (!verified) {
-          throw new SecurityException("Signature verification failed");
+        boolean verified = false;
+        for (PublicKey pubKey : publicKeys) {
+          for (byte[] sig : signatures) {
+            if (sig.length != 64) {
+              continue;
+            }
+            try {
+              Signature verifier = Signature.getInstance("Ed25519");
+              verifier.initVerify(pubKey);
+              verifier.update(message.getBytes(StandardCharsets.UTF_8));
+              if (verifier.verify(sig)) {
+                verified = true;
+                break;
+              }
+            } catch (SignatureException e) {
+              continue;
+            }
+          }
+          if (verified) {
+            break;
+          }
         }
 
-        System.out.println("Verified Dynamic payload success.");
-        byte[] resp = "{\"status\": \"received\"}".getBytes(StandardCharsets.UTF_8);
+        if (!verified) {
+          throw new SecurityException("Invalid webhook signature");
+        }
+
+        System.out.println(
+            "Verified dynamic webhook payload: "
+                + new String(rawBodyBytes, StandardCharsets.UTF_8));
+        byte[] resp =
+            "{\"status\": \"received\"}".getBytes(StandardCharsets.UTF_8);
         exchange.sendResponseHeaders(200, resp.length);
         try (OutputStream os = exchange.getResponseBody()) {
           os.write(resp);
         }
       } catch (Exception e) {
         byte[] resp =
-            ("{\"error\": \"Invalid Dynamic signature\", \"details\": \""
-                    + e.getMessage()
-                    + "\"}")
+            "{\"error\": \"Invalid webhook signature\"}"
                 .getBytes(StandardCharsets.UTF_8);
         exchange.sendResponseHeaders(400, resp.length);
         try (OutputStream os = exchange.getResponseBody()) {
@@ -1395,90 +1886,368 @@ Go
 package main
 
 import (
-    "crypto"
-    "crypto/rsa"
-    "crypto/sha256"
-    "encoding/base64"
-    "encoding/json"
-    "fmt"
-    "io"
-    "log"
-    "math/big"
-    "net/http"
-    "strings"
-
+  "crypto/ed25519"
+  "encoding/base64"
+  "encoding/json"
+  "fmt"
+  "io"
+  "log"
+  "net/http"
+  "strconv"
+  "strings"
+  "sync"
+  "time"
 )
 
+const jwksURI =
+  "https://generativelanguage.googleapis.com/.well-known/jwks.json"
+
+var (
+  httpClient = &http.Client{Timeout: 10 * time.Second}
+  keyMu      sync.RWMutex
+  cachedKeys []ed25519.PublicKey
+  cacheExp   time.Time
+)
+
+func getPublicKeys() ([]ed25519.PublicKey, error) {
+  keyMu.RLock()
+  if len(cachedKeys) > 0 && time.Now().Before(cacheExp) {
+    keys := cachedKeys
+    keyMu.RUnlock()
+    return keys, nil
+  }
+  keyMu.RUnlock()
+
+  keyMu.Lock()
+  defer keyMu.Unlock()
+  if len(cachedKeys) > 0 && time.Now().Before(cacheExp) {
+    return cachedKeys, nil
+  }
+
+  resp, err := httpClient.Get(jwksURI)
+  if err != nil {
+    return nil, err
+  }
+  defer resp.Body.Close()
+  if resp.StatusCode != http.StatusOK {
+    return nil, fmt.Errorf("JWKS fetch returned status %d", resp.StatusCode)
+  }
+
+  jwksBytes, err := io.ReadAll(resp.Body)
+  if err != nil {
+    return nil, err
+  }
+
+  var jwks struct {
+    Keys []struct {
+      Kty string `json:"kty"`
+      Crv string `json:"crv"`
+      X   string `json:"x"`
+    } `json:"keys"`
+  }
+  if err := json.Unmarshal(jwksBytes, &jwks); err != nil {
+    return nil, err
+  }
+
+  var keys []ed25519.PublicKey
+  for _, k := range jwks.Keys {
+    if k.Kty == "OKP" && k.Crv == "Ed25519" {
+      pubKeyBytes, err := base64.RawURLEncoding.DecodeString(k.X)
+      if err == nil && len(pubKeyBytes) == ed25519.PublicKeySize {
+        keys = append(keys, ed25519.PublicKey(pubKeyBytes))
+      }
+    }
+  }
+  cachedKeys = keys
+  cacheExp = time.Now().Add(5 * time.Minute)
+  return keys, nil
+}
+
 func main() {
-    jwksURI := "https://generativelanguage.googleapis.com/.well-known/jwks.json"
+  http.HandleFunc(
+      "/gemini-webhook-dynamic",
+      func(w http.ResponseWriter, r *http.Request) {
+        webhookID := r.Header.Get("Webhook-Id")
+        timestampStr := r.Header.Get("Webhook-Timestamp")
+        sigHeader := r.Header.Get("Webhook-Signature")
 
-    http.HandleFunc("/gemini-webhook-dynamic", func(w http.ResponseWriter, r *http.Request) {
-        token := r.Header.Get("Webhook-Signature")
-        parts := strings.Split(token, ".")
-        if len(parts) != 3 {
-            http.Error(w, `{"error": "No signature header"}`, http.StatusBadRequest)
-            return
+        if webhookID == "" || timestampStr == "" || sigHeader == "" {
+          http.Error(
+              w, `{"error": "Missing webhook headers"}`, http.StatusBadRequest)
+          return
         }
 
-        headerBytes, err := base64.RawURLEncoding.DecodeString(parts[0])
+        ts, err := strconv.ParseInt(timestampStr, 10, 64)
+        now := time.Now().Unix()
+        if err != nil || now-ts > 300 || ts-now > 300 {
+          http.Error(
+              w,
+              `{"error": "Timestamp outside tolerance window"}`,
+              http.StatusBadRequest,
+          )
+          return
+        }
+
+        bodyBytes, err := io.ReadAll(r.Body)
         if err != nil {
-            http.Error(w, `{"error": "Invalid header"}`, http.StatusBadRequest)
-            return
+          http.Error(
+              w, `{"error": "Failed to read body"}`, http.StatusBadRequest)
+          return
         }
-        var header struct {
-            Kid string `json:"kid"`
-        }
-        _ = json.Unmarshal(headerBytes, &header)
 
-        resp, err := http.Get(jwksURI)
-        if err != nil {
-            http.Error(w, `{"error": "Failed to fetch JWKS"}`, http.StatusBadRequest)
-            return
-        }
-        defer resp.Body.Close()
-        jwksBytes, _ := io.ReadAll(resp.Body)
+        message := fmt.Sprintf(
+            "%s.%s.%s", webhookID, timestampStr, string(bodyBytes))
 
-        var jwks struct {
-            Keys []struct {
-                Kid string `json:"kid"`
-                N   string `json:"n"`
-                E   string `json:"e"`
-            } `json:"keys"`
-        }
-        _ = json.Unmarshal(jwksBytes, &jwks)
-
-        var pubKey *rsa.PublicKey
-        for _, k := range jwks.Keys {
-            if k.Kid == header.Kid {
-                nBytes, _ := base64.RawURLEncoding.DecodeString(k.N)
-                eBytes, _ := base64.RawURLEncoding.DecodeString(k.E)
-                pubKey = &rsa.PublicKey{
-                    N: new(big.Int).SetBytes(nBytes),
-                    E: int(new(big.Int).SetBytes(eBytes).Int64()),
-                }
-                break
+        var signatures [][]byte
+        for _, part := range strings.Split(sigHeader, " ") {
+          if strings.HasPrefix(part, "v1a,") {
+            sigBytes, err := base64.StdEncoding.DecodeString(
+                strings.TrimPrefix(part, "v1a,"))
+            if err == nil && len(sigBytes) == ed25519.SignatureSize {
+              signatures = append(signatures, sigBytes)
             }
+          }
         }
-        if pubKey == nil {
-            http.Error(w, `{"error": "Matching key not found"}`, http.StatusBadRequest)
-            return
-        }
-
-        sigBytes, _ := base64.RawURLEncoding.DecodeString(parts[2])
-        hashed := sha256.Sum256([]byte(parts[0] + "." + parts[1]))
-        if err := rsa.VerifyPKCS1v15(pubKey, crypto.SHA256, hashed[:], sigBytes); err != nil {
-            http.Error(w, `{"error": "Invalid Dynamic signature"}`, http.StatusBadRequest)
-            return
+        if len(signatures) == 0 {
+          http.Error(
+              w,
+              `{"error": "No v1a signatures found in header"}`,
+              http.StatusBadRequest,
+          )
+          return
         }
 
-        fmt.Println("Verified Dynamic payload success.")
+        keys, err := getPublicKeys()
+        if err != nil {
+          http.Error(
+              w,
+              `{"error": "Failed to fetch public keys"}`,
+              http.StatusBadGateway,
+          )
+          return
+        }
+
+        verified := false
+        for _, pubKey := range keys {
+          for _, sig := range signatures {
+            if ed25519.Verify(pubKey, []byte(message), sig) {
+              verified = true
+              break
+            }
+          }
+          if verified {
+            break
+          }
+        }
+
+        if !verified {
+          http.Error(
+              w,
+              `{"error": "Invalid webhook signature"}`,
+              http.StatusBadRequest,
+          )
+          return
+        }
+
+        var event struct {
+          Type string `json:"type"`
+        }
+        if err := json.Unmarshal(bodyBytes, &event); err != nil {
+          http.Error(
+              w, `{"error": "Invalid JSON body"}`, http.StatusBadRequest)
+          return
+        }
+
+        fmt.Printf(
+            "Verified dynamic webhook payload: %s\n", event.Type)
         w.Header().Set("Content-Type", "application/json")
         w.WriteHeader(http.StatusOK)
         _, _ = w.Write([]byte(`{"status": "received"}`))
-    })
+      })
 
-    log.Fatal(http.ListenAndServe(":8000", nil))
+  log.Fatal(http.ListenAndServe(":8000", nil))
 }
+```
+
+
+
+C#
+
+```csharp
+// dotnet add package BouncyCastle.Cryptography
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using Org.BouncyCastle.Math.EC.Rfc8032;
+
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+const string jwksUri =
+    "https://generativelanguage.googleapis.com/.well-known/jwks.json";
+var cacheTtl = TimeSpan.FromMinutes(5);
+var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+
+var jwksLock = new SemaphoreSlim(1, 1);
+IReadOnlyList<byte[]> cachedKeys = Array.Empty<byte[]>();
+var cacheExpiresAt = DateTimeOffset.MinValue;
+
+static byte[] Base64UrlDecode(string input)
+{
+    var s = input.Replace('-', '+').Replace('_', '/');
+    return Convert.FromBase64String(s.PadRight(s.Length + (4 - s.Length % 4) % 4, '='));
+}
+
+async Task<IReadOnlyList<byte[]>> GetPublicKeysAsync()
+{
+    await jwksLock.WaitAsync();
+    try
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (cachedKeys.Count > 0 && now < cacheExpiresAt)
+        {
+            return cachedKeys;
+        }
+
+        var jwksJson = await httpClient.GetStringAsync(jwksUri);
+        using var jwksDoc = JsonDocument.Parse(jwksJson);
+        var keys = new List<byte[]>();
+        if (jwksDoc.RootElement.ValueKind == JsonValueKind.Object &&
+            jwksDoc.RootElement.TryGetProperty("keys", out var keysProp) &&
+            keysProp.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var key in keysProp.EnumerateArray())
+            {
+                if (key.ValueKind == JsonValueKind.Object &&
+                    key.TryGetProperty("kty", out var ktyEl) && ktyEl.ValueKind == JsonValueKind.String && ktyEl.GetString() == "OKP" &&
+                    key.TryGetProperty("crv", out var crvEl) && crvEl.ValueKind == JsonValueKind.String && crvEl.GetString() == "Ed25519" &&
+                    key.TryGetProperty("x", out var xEl) && xEl.ValueKind == JsonValueKind.String && xEl.GetString() is { Length: > 0 } xStr)
+                {
+                    try
+                    {
+                        var pubKeyBytes = Base64UrlDecode(xStr);
+                        if (pubKeyBytes.Length == Ed25519.PublicKeySize)
+                        {
+                            keys.Add(pubKeyBytes);
+                        }
+                    }
+                    catch (FormatException)
+                    {
+                    }
+                }
+            }
+        }
+
+        cachedKeys = keys;
+        cacheExpiresAt = now.Add(cacheTtl);
+        return keys;
+    }
+    finally
+    {
+        jwksLock.Release();
+    }
+}
+
+app.MapPost("/gemini-webhook-dynamic", async (HttpRequest request) =>
+{
+    var webhookId = request.Headers["Webhook-Id"].ToString();
+    var timestamp = request.Headers["Webhook-Timestamp"].ToString();
+    var sigHeader = request.Headers["Webhook-Signature"].ToString();
+
+    if (string.IsNullOrEmpty(webhookId) ||
+        string.IsNullOrEmpty(timestamp) ||
+        string.IsNullOrEmpty(sigHeader))
+    {
+        return Results.BadRequest(new { error = "Missing required webhook headers" });
+    }
+
+    // Reject timestamps outside the 5-minute tolerance window
+    var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    if (!long.TryParse(timestamp, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ts) ||
+        ts < now - 300 || ts > now + 300)
+    {
+        return Results.BadRequest(new { error = "Timestamp outside tolerance window" });
+    }
+
+    using var reader = new StreamReader(request.Body, Encoding.UTF8);
+    var rawBody = await reader.ReadToEndAsync();
+    var messageBytes = Encoding.UTF8.GetBytes($"{webhookId}.{timestamp}.{rawBody}");
+
+    // Extract all v1a signatures (signatures may be space-separated)
+    var signatures = new List<byte[]>();
+    foreach (var part in sigHeader.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+    {
+        if (!part.StartsWith("v1a,", StringComparison.Ordinal)) continue;
+        try
+        {
+            var sigBytes = Convert.FromBase64String(part["v1a,".Length..]);
+            if (sigBytes.Length == Ed25519.SignatureSize)
+            {
+                signatures.Add(sigBytes);
+            }
+        }
+        catch (FormatException)
+        {
+        }
+    }
+
+    if (signatures.Count == 0)
+    {
+        return Results.BadRequest(new { error = "No v1a signatures found in header" });
+    }
+
+    IReadOnlyList<byte[]> keys;
+    try
+    {
+        keys = await GetPublicKeysAsync();
+    }
+    catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+    {
+        return Results.Json(
+            new { error = "Failed to fetch public keys" },
+            statusCode: StatusCodes.Status502BadGateway);
+    }
+
+    var verified = false;
+    foreach (var pubKey in keys)
+    {
+        foreach (var sig in signatures)
+        {
+            if (Ed25519.Verify(sig, 0, pubKey, 0, messageBytes, 0, messageBytes.Length))
+            {
+                verified = true;
+                break;
+            }
+        }
+        if (verified) break;
+    }
+
+    if (!verified)
+    {
+        return Results.BadRequest(new { error = "Invalid webhook signature" });
+    }
+
+    string? eventType = null;
+    try
+    {
+        using var doc = JsonDocument.Parse(rawBody);
+        if (doc.RootElement.ValueKind == JsonValueKind.Object &&
+            doc.RootElement.TryGetProperty("type", out var typeProp) &&
+            typeProp.ValueKind == JsonValueKind.String)
+        {
+            eventType = typeProp.GetString();
+        }
+    }
+    catch (JsonException)
+    {
+        return Results.BadRequest(new { error = "Invalid JSON body" });
+    }
+
+    Console.WriteLine($"Verified dynamic webhook payload: {eventType}");
+    return Results.Ok(new { status = "received" });
+});
+
+app.Run("http://localhost:8000");
 ```
 
 ## Webhook envelope {#webhook-envelope}
@@ -1525,6 +2294,10 @@ To ensure reliable, scalable operation:
 * **Strict replay protection check**: All requests carry a `webhook-timestamp`
   header. Always validate this timestamp on your server configuration layer to
   reject payloads older than **5 minutes** (to mitigate replay attacks).
+
+* **Cache JWKS public keys**: Cache public keys from the JWKS endpoint in
+  memory with a short TTL (such as 5 minutes) to avoid network latency and
+  protect your endpoint from outbound fetch amplification on every webhook.
 
 * **Process asynchronously**: Respond with `2xx OK` immediately upon valid
   signature detection, and queue parsing operations internally. Prolonged listener

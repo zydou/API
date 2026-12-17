@@ -120,6 +120,24 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Triage this critical customer support ticket immediately."),
+    ServiceTier = ServiceTier.Priority,
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -190,14 +208,15 @@ for Priority inference are **0.3x standard rate limit for Model / Tier**
 
 If Priority limits are exceeded due to congestion, overflow requests are
 **automatically and gracefully** downgraded to Standard processing instead of
-failing with a 503 or 429 error. Downgraded requests are billed at the standard
-rate, not the Priority premium rate.
+failing with a 503 or 429 error. Downgraded requests are billed at the Standard
+rate, not the Priority premium rate. If you request `priority` on an
+unsupported Standard-only model, the API either silently falls back to
+`standard` at Standard rates or returns `400 invalid_request`.
 
 ### Client responsibility {#client}
 
-* **Response monitoring**: Developers should monitor the `x-gemini-service-tier`
-  header in the API response to detect if requests are being frequently
-  downgraded to `standard`.
+* **Response monitoring**: Monitor the `service_tier` field in the API response
+  to check whether requests frequently downgrade to `standard`.
 
 * **Retries**: Clients must implement retry logic/exponential backoff for
   standard errors, such as `DEADLINE_EXCEEDED`.
@@ -218,6 +237,8 @@ The following models support Priority inference:
 | [Gemini 4 Neon](/docs/models/gemini-4-neon) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
+| [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) | ✔️ |
+| [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |
 | [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite) | ✔️ |

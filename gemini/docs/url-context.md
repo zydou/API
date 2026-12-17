@@ -128,9 +128,9 @@ func main() {
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput(
+            Input: genai.Ptr(interactions.NewInteractionsInput(
                 fmt.Sprintf("Compare the ingredients and cooking times from the recipes at %s and %s", url1, url2),
-            ),
+            )),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.URLContext{}),
             },
@@ -150,7 +150,14 @@ func main() {
                         fmt.Println("\nSources:")
                         for _, annotation := range contentBlock.TextContent.Annotations {
                             if annotation.URLCitation != nil {
-                                fmt.Printf("  - %s: %s\n", annotation.URLCitation.GetTitle(), annotation.URLCitation.GetURL())
+                                title, url := "", ""
+                                if t := annotation.URLCitation.GetTitle(); t != nil {
+                                    title = *t
+                                }
+                                if u := annotation.URLCitation.GetURL(); u != nil {
+                                    url = *u
+                                }
+                                fmt.Printf("  - %s: %s\n", title, url)
                             }
                         }
                     }
@@ -282,7 +289,7 @@ func main() {
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
             Model: interactions.Model("gemini-4-hydrogen"),
-            Input: interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute."),
+            Input: genai.Ptr(interactions.NewInteractionsInput("Give me three day events schedule based on YOUR_URL. Also let me know what needs to taken care of considering weather and commute.")),
             Tools: []interactions.Tool{
                 interactions.NewTool(interactions.URLContext{}),
                 interactions.NewTool(interactions.GoogleSearch{}),

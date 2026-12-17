@@ -10,7 +10,7 @@ Pick a Gemini model by matching its reasoning depth, response speed, and token p
 
 ![](https://www.gstatic.com/cloud-cms/6821a266ea67ae8725bd6984479b0625.png)
 
-Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-2`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini 4 Live](/docs/live-api) (voice), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
+Compare [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen), [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini 4 Carbon](/docs/models/gemini-4-carbon), and [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) in [General-purpose and reasoning models](/docs/choosing-a-model#reasoning-models). For purpose-built endpoints such as [`gemini-decision-2`](/docs/decisions-api) (routing and scoring), [Nano Banana](/docs/image-generation) (images), [Gemini Omni](/docs/omni) (video), and [Gemini Live 1](/docs/live-api) (voice and live video), see [Specialized and media models](/docs/choosing-a-model#specialized-models).
 
 Send a request with the [Interactions API](/docs/interactions-overview), and swap `model` to test any tier on your prompts:
 
@@ -69,7 +69,7 @@ Gemini 4 Carbon, Neon, and Hydrogen share a 1M unified context window, [long dec
 
 A few details the table leaves out:
 
-* **AI Studio and API access:** Hydrogen and Flash-Lite are available on the free and paid API tiers, and free on all plans in Google AI Studio. Neon and Carbon require the paid API tier. In Google AI Studio, you can also access Neon on AI Pro or Ultra and Carbon on AI Ultra (see [Google AI plans](/docs/google-ai-plans)).
+* **AI Studio and API access:** Hydrogen and Flash-Lite are available on the free and paid API tiers, and free on all plans in Google AI Studio. Neon and Carbon require the paid API tier. In Google AI Studio, you can also access Neon on paid AI Pro or Ultra and Carbon on AI Ultra (see [Google AI plans](/docs/google-ai-plans)).
 * **Context and output:** Flash-Lite has a 1M-token input window and a separate 64K output limit, rather than the unified 1M window.
 
 For full tier details and rate limits, see [Pricing](/docs/pricing) and [Rate limits](/docs/rate-limits).
@@ -194,7 +194,8 @@ For scoring, media generation, real-time audio, embeddings, or robotics, use a p
 | Classification, routing, and scoring | [`gemini-decision-2`](/docs/decisions-api) |
 | Image generation and editing | [`gemini-nano-banana-3`](/docs/image-generation) |
 | Video generation and editing | [`gemini-omni-1.2-flash`](/docs/omni) |
-| Real-time voice and video agents | [`gemini-4-live`](/docs/live-api) |
+| Real-time voice and video agents (production) | [`gemini-live-1`](/docs/live-api) |
+| Full-duplex audiovisual peers | [`gemini-live-duplex-1`](/docs/live-api/duplex) |
 | Real-time speech-to-speech translation | [`gemini-4-live-translate`](/docs/live-api/live-translate) |
 | Text-to-speech | [`gemini-3.8-flash-tts`](/docs/speech-generation) |
 | Speech-to-text | [`gemini-transcribe-1`](/docs/transcribe), [`gemini-transcribe-live-1`](/docs/live-api/live-transcribe) |
@@ -219,6 +220,7 @@ Use these targets when upgrading from deprecated or earlier Gemini models. Check
 | `gemini-2.5-flash`, `gemini-2.5-flash-lite` | `gemini-4-hydrogen` or `gemini-3.5-flash-lite` | [Migrate from Gemini 3.8 Flash and earlier](/docs/whats-new-gemini-4-hydrogen#migrate-from-gemini-3-8-flash) |
 | `gemini-3.5-transcribe`, `gemini-3.5-transcribe-live` | `gemini-transcribe-1` or `gemini-transcribe-live-1` | [Gemini Transcribe 1](/docs/models/gemini-transcribe-1#migrating), [Gemini Transcribe Live 1](/docs/models/gemini-transcribe-live-1#migrating) |
 | `gemini-decision-1` | `gemini-decision-2` | [Model calibration and migration](/docs/decisions-api#calibration-migration) |
+| `gemini-3.8-live`, `gemini-3.8-live-extended-thinking`, `gemini-4-live` | `gemini-live-1` | [Gemini Live 1 migration guide](/docs/models/gemini-live-1#migrating) |
 
 ## What's next {#whats-next}
 

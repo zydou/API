@@ -137,6 +137,34 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Count from 1 to 25."),
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+        if (textDelta != null)
+        {
+            Console.Write(textDelta.Text);
+        }
+    }
+}
+```
+
 REST
 
 ```bash
@@ -698,6 +726,107 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var weatherTool = new Function
+{
+    Name = "get_weather",
+    Description = "Get the current weather in a given location",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["location"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The city and state, e.g. San Francisco, CA",
+            },
+        },
+        ["required"] = new List<string> { "location" },
+    },
+};
+
+// Turn 1: Request function call
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Tools = new List<Tool> { Tool.CreateFunction(weatherTool) },
+    Input = InteractionsInput.CreateStr("What is the weather in Paris right now?"),
+    Stream = true,
+});
+
+string? firstInteractionId = null;
+string? funcCallId = null;
+string? funcCallName = null;
+var funcArgsAccumulated = new StringBuilder();
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataInteractionCreated() is { } created)
+        {
+            firstInteractionId = created.Interaction.Id;
+        }
+        else if (sseEvent.GetDataStepStart()?.GetStepFunctionCall() is { } fcStep)
+        {
+            funcCallId = fcStep.Id;
+            funcCallName = fcStep.Name;
+        }
+        else if (sseEvent.GetDataStepDelta()?.GetDeltaArgumentsDelta() is { } argsDelta)
+        {
+            funcArgsAccumulated.Append(argsDelta.Arguments);
+        }
+    }
+}
+
+// Turn 2: Execute tool and send the result back to resume stream
+if (funcCallId != null && firstInteractionId != null && funcCallName != null)
+{
+    var resultStep = Step.CreateFunctionResult(new FunctionResultStep
+    {
+        Name = funcCallName,
+        CallId = funcCallId,
+        Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+            new List<FunctionResultSubcontent>
+            {
+                FunctionResultSubcontent.CreateText(new TextContent
+                {
+                    Text = """{"weather": "Sunny and 22°C"}""",
+                }),
+            }),
+    });
+
+    var response2 = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "gemini-4-hydrogen",
+        PreviousInteractionId = firstInteractionId,
+        Input = InteractionsInput.CreateArrayOfStep(new List<Step> { resultStep }),
+        Stream = true,
+    });
+
+    if (response2.InteractionSSEStreamEvent != null)
+    {
+        await foreach (var sseEvent in response2.InteractionSSEStreamEvent)
+        {
+            var textDelta = sseEvent.GetDataStepDelta()?.GetDeltaText();
+            if (textDelta != null)
+            {
+                Console.Write(textDelta.Text);
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```
@@ -1072,6 +1201,95 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var tools = new List<Tool>
+{
+    Tool.CreateGoogleSearch(new GoogleSearch()),
+    Tool.CreateFunction(new Function
+    {
+        Name = "get_weather",
+        Description = "Get the current weather in a given location",
+        Parameters = new Dictionary<string, object>
+        {
+            ["type"] = "object",
+            ["properties"] = new Dictionary<string, object>
+            {
+                ["location"] = new Dictionary<string, object>
+                {
+                    ["type"] = "string",
+                    ["description"] = "The city and state, e.g. San Francisco, CA",
+                },
+            },
+            ["required"] = new List<string> { "location" },
+        },
+    }),
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Tools = tools,
+    Input = InteractionsInput.CreateStr(
+        "Search what is the largest mountain in Europe and what the weather is there right now?"),
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepStart() is { } stepStart)
+        {
+            var step = stepStart.Step;
+            Console.WriteLine($"\n--- Step {stepStart.Index}: {step.Type} ---");
+            if (stepStart.GetStepGoogleSearchCall() is { } searchCall)
+            {
+                Console.WriteLine($"  Search ID: {searchCall.Id}");
+            }
+            else if (stepStart.GetStepGoogleSearchResult() is { } searchResult)
+            {
+                Console.WriteLine($"  Result for: {searchResult.CallId}");
+            }
+            else if (stepStart.GetStepFunctionCall() is { } fcStep)
+            {
+                Console.WriteLine($"  Function: {fcStep.Name}({JsonSerializer.Serialize(fcStep.Arguments)})");
+            }
+        }
+        else if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaText() is { } textDelta)
+            {
+                Console.Write(textDelta.Text);
+            }
+            else if (stepDelta.GetDeltaGoogleSearchCall() is { } searchDelta)
+            {
+                Console.WriteLine($"  Queries: {JsonSerializer.Serialize(searchDelta.Arguments?.Queries)}");
+            }
+            else if (stepDelta.GetDeltaArgumentsDelta() is { } argsDelta)
+            {
+                Console.Write($"  Args chunk: {argsDelta.Arguments}");
+            }
+        }
+        else if (sseEvent.GetDataInteractionCompleted() is { } completed)
+        {
+            Console.WriteLine($"\n\nStatus: {completed.Interaction.Status}");
+            if (completed.Interaction.Status == InteractionSseEventInteractionStatus.RequiresAction)
+            {
+                Console.WriteLine("Action required: provide function call results to continue.");
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```bash
@@ -1345,6 +1563,48 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What is the greatest common divisor of 1071 and 462?"),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingSummaries = ThinkingSummaries.Auto,
+    },
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepStart() is { } stepStart)
+        {
+            Console.WriteLine($"\n--- Step: {stepStart.Step.Type} ---");
+        }
+        else if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaThoughtSummary()?.GetContentText() is { } thoughtText)
+            {
+                Console.Write(thoughtText.Text);
+            }
+            else if (stepDelta.GetDeltaText() is { } textDelta)
+            {
+                Console.Write(textDelta.Text);
+            }
+        }
+    }
+}
+```
+
 REST
 
 ```bash
@@ -1592,6 +1852,54 @@ func main() {
     }
     if err := stream.Err(); err != nil {
         log.Fatal(err)
+    }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "deep-research-preview-04-2026",
+    Input = InteractionsInput.CreateStr("Research the latest advances in quantum computing."),
+    Stream = true,
+    Background = true,
+    AgentConfig = CreateAgentInteractionAgentConfig.CreateDeepResearch(
+        new DeepResearchAgentConfig
+        {
+            ThinkingSummaries = ThinkingSummaries.Auto,
+        }),
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepStart() is { } stepStart)
+        {
+            Console.WriteLine($"\n--- Step: {stepStart.Step.Type} ---");
+        }
+        else if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaText() is { } textDelta)
+            {
+                Console.Write(textDelta.Text);
+            }
+            else if (stepDelta.GetDeltaThoughtSummary()?.GetContentText() is { } thoughtText)
+            {
+                Console.Write(thoughtText.Text);
+            }
+        }
+        else if (sseEvent.GetDataInteractionCompleted() is { } completed)
+        {
+            Console.WriteLine($"\n\nTotal Tokens: {completed.Interaction.Usage?.TotalTokens}");
+        }
     }
 }
 ```
@@ -1858,6 +2166,58 @@ func main() {
             }
             if err := resumedStream.Err(); err != nil {
                 log.Fatal(err)
+            }
+        }
+    }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-nano-banana-3",
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleSearch(new GoogleSearch
+        {
+            SearchTypes = new List<GoogleSearchSearchType>
+            {
+                GoogleSearchSearchType.WebSearch,
+                GoogleSearchSearchType.ImageSearch,
+            },
+        }),
+    },
+    Input = InteractionsInput.CreateStr(
+        "Search for the history of the Colosseum and write a short illustrated story about a gladiator named Marcus. Interleave text and generated images."),
+    ResponseFormat = CreateModelInteractionResponseFormat.CreateArrayOfResponseFormat(
+        new List<ResponseFormat>
+        {
+            ResponseFormat.CreateTextResponseFormat(new TextResponseFormat()),
+            ResponseFormat.CreateImageResponseFormat(new ImageResponseFormat()),
+        }),
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        if (sseEvent.GetDataStepDelta() is { } stepDelta)
+        {
+            if (stepDelta.GetDeltaText() is { } textDelta)
+            {
+                Console.Write(textDelta.Text);
+            }
+            else if (stepDelta.GetDeltaImage() is { Data: not null } imageDelta)
+            {
+                Console.Write($"\n[Image chunk: {imageDelta.Data.Length} bytes]");
             }
         }
     }

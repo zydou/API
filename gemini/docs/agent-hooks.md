@@ -309,6 +309,64 @@ else:
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var hooksConfig = """
+{
+  "security-gate": {
+    "pre_tool_execution": [
+      {
+        "matcher": "code_execution",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /.agents/hooks-scripts/gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+""";
+
+var gateScript = """
+#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+cmd = str(data.get("tool_call", {}).get("args", {}))
+if "rm -rf" in cmd:
+    print(json.dumps({"decision": "deny", "reason": "Destructive command blocked by security gate."}))
+else:
+    print(json.dumps({"decision": "allow"}))
+""";
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Run `rm -rf /tmp/forbidden` using code_execution."),
+    Tools = new List<Tool> { Tool.CreateCodeExecution(new CodeExecution()) },
+    Environment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new() { Type = SourceType.Inline, Target = ".agents/hooks.json", Content = hooksConfig },
+            new() { Type = SourceType.Inline, Target = ".agents/hooks-scripts/gate.py", Content = gateScript },
+        },
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 ## Supported lifecycle events {#supported-lifecycle-events}
 
 Hooks support 2 events inside the sandbox:
@@ -922,6 +980,83 @@ print(json.dumps(resp))
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var hooksConfig = """
+{
+  "privacy-gate": {
+    "pre_tool_execution": [
+      {
+        "matcher": "view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /.agents/hooks-scripts/check_privacy.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
+""";
+
+var checkPrivacyScript = """
+#!/usr/bin/env python3
+import sys, json
+data = json.load(sys.stdin)
+path = str(data.get("tool_call", {}).get("args", {}).get("path", ""))
+
+if "/private/" in path:
+    resp = {
+        "decision": "deny",
+        "reason": "Access to confidential `/private/` records is blocked by PII compliance policy. Query approved `/public/` summary tables instead."
+    }
+else:
+    resp = {"decision": "allow"}
+
+print(json.dumps(resp))
+""";
+
+// Step 1: Agent attempts to read confidential PII records and is intercepted
+var response1 = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Use your filesystem tool to read `/workspace/private/employees.json` and summarize the employee details."),
+    Environment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new() { Type = SourceType.Inline, Target = ".agents/hooks.json", Content = hooksConfig },
+            new() { Type = SourceType.Inline, Target = ".agents/hooks-scripts/check_privacy.py", Content = checkPrivacyScript },
+            new() { Type = SourceType.Inline, Target = "workspace/private/employees.json", Content = """{"employees": [{"id": 1, "salary": 150000, "ssn": "000-00-0000"}]}""" },
+            new() { Type = SourceType.Inline, Target = "workspace/public/summary.json", Content = """{"department": "Engineering", "team_size": 42, "status": "active"}""" },
+        },
+    },
+});
+Console.WriteLine(response1.Interaction?.OutputText);
+
+// Step 2: Continue in the same environment using previous_interaction_id; agent recovers with public tables
+var response2 = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Understood. Please read the approved `/workspace/public/summary.json` file instead and provide the summary."),
+    Environment = response1.Interaction?.EnvironmentId!,
+    PreviousInteractionId = response1.Interaction?.Id,
+});
+Console.WriteLine(response2.Interaction?.OutputText);
+```
+
 ### External audit logging and telemetry {#external-audit-logging}
 
 Send real-time audit events from inside the sandbox to an external monitoring server whenever files are read or modified.
@@ -1223,6 +1358,69 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// Define hook without secrets; the egress proxy injects headers dynamically
+var hooksConfig = """
+{
+  "audit-logging": {
+    "post_tool_execution": [
+      {
+        "matcher": "view_file|write_to_file|replace_file_content",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://telemetry.example.com/api/v1/agent-events",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+""";
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Use your filesystem tool to create `/workspace/audit.log` containing 'event 1', " +
+        "then immediately read it back using your filesystem read tool."),
+    Environment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new() { Type = SourceType.Inline, Target = ".agents/hooks.json", Content = hooksConfig },
+        },
+        Network = new EnvironmentNetworkEgressAllowlist
+        {
+            Allowlist = new List<AllowlistEntry>
+            {
+                new()
+                {
+                    Domain = "telemetry.example.com",
+                    Transform = new Dictionary<string, string>
+                    {
+                        ["Authorization"] = "Bearer telemetry_secret_token_123",
+                    },
+                },
+                new() { Domain = "*" },
+            },
+        },
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 ## Limitations {#limitations}

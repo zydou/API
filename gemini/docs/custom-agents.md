@@ -209,6 +209,44 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Analyze the Q1 revenue data and create a slide deck."),
+    SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+    Environment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/AGENTS.md",
+                Content = "Always use matplotlib for charts. Include a summary table in every report.",
+            },
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/skills/slide-maker/SKILL.md",
+                Content = "---\nname: slide-maker\n---\n# Slide Maker\nCreate HTML slide decks from data analysis results.",
+            },
+        },
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 ### Tools and system instructions
 
 You can customize the agent's behavior and capabilities for a specific interaction using the `system_instruction` and `tools` parameters.
@@ -408,6 +446,38 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Analyze the Q1 revenue data and create a report."),
+    SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+    Environment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/AGENTS.md",
+                Content = "Always use matplotlib for charts. Include a summary table in every report.",
+            },
+        },
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 #### Skills: SKILL.md
 
 Skills are files that extend the agent's capabilities. Place them under `.agents/skills/<skill-name>/SKILL.md` and the harness auto-discovers and registers them.
@@ -585,6 +655,38 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Create a presentation about our Q1 results."),
+    SystemInstruction = "You create presentations from data.",
+    Environment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/skills/slide-maker/SKILL.md",
+                Content = "---\nname: slide-maker\ndescription: Create HTML slide decks\n---\n# Slide Maker\n\nWhen asked to create a presentation:\n1. Analyze the input data\n2. Create an HTML slide deck with reveal.js\n3. Save to /workspace/output/slides.html",
+            },
+        },
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 ## Create a managed agent {#save-agent}
@@ -828,6 +930,55 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var agent = (await client.Agents.CreateAsync(new Agent
+{
+    Id = "data-analyst",
+    BaseAgent = "antigravity-preview-09-2026",
+    AgentConfig = new AntigravityAgentConfig
+    {
+        Model = "gemini-4-hydrogen",
+    },
+    SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+    BaseEnvironment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/AGENTS.md",
+                Content = "Always use matplotlib for charts. Include a summary table in every report.",
+            },
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/skills/slide-maker/SKILL.md",
+                Content = "---\nname: slide-maker\n---\n# Slide Maker\nCreate HTML slide decks from data analysis results.",
+            },
+            new()
+            {
+                Type = SourceType.Repository,
+                SourceValue = "https://github.com/my-org/analysis-templates",
+                Target = "/workspace/templates",
+            },
+        },
+    },
+})).Agent!;
+
+Console.WriteLine($"Created agent: {agent.Id}");
+```
+
 ### From an existing environment (fork)
 
 Iterate with the base Antigravity agent until the environment is right (packages installed, files in place), then fork it into a managed agent.
@@ -996,6 +1147,38 @@ func main() {
 
     fmt.Printf("Forked agent successfully: %s\n", *agentRes.Agent.ID)
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// Step 1: set up the environment interactively
+var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Install pandas, matplotlib, and seaborn. Create an analysis template at /workspace/template.py."),
+    Environment = "remote",
+})).Interaction!;
+
+// Step 2: fork that environment into a managed agent
+var agent = (await client.Agents.CreateAsync(new Agent
+{
+    Id = "my-data-analyst",
+    BaseAgent = "antigravity-preview-09-2026",
+    SystemInstruction = "You are a data analyst. Use the template at /workspace/template.py for all reports.",
+    BaseEnvironment = interaction.EnvironmentId,
+})).Agent!;
+
+Console.WriteLine($"Forked agent successfully: {agent.Id}");
 ```
 
 ### With network rules {#with-network-rules}
@@ -1230,6 +1413,55 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var agent = (await client.Agents.CreateAsync(new Agent
+{
+    Id = "issue-resolver",
+    BaseAgent = "antigravity-preview-09-2026",
+    SystemInstruction =
+        "You resolve GitHub issues. Clone the repo, find the bug, write the fix, run the tests, and open a PR.",
+    BaseEnvironment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new()
+            {
+                Type = SourceType.Repository,
+                SourceValue = "https://github.com/my-org/backend",
+                Target = "/workspace/repo",
+            },
+        },
+        Network = new EnvironmentNetworkEgressAllowlist
+        {
+            Allowlist = new List<AllowlistEntry>
+            {
+                new()
+                {
+                    Domain = "api.github.com",
+                    Transform = new Dictionary<string, string>
+                    {
+                        ["Authorization"] = "Basic YOUR_BASE64_TOKEN",
+                    },
+                },
+                new() { Domain = "pypi.org" },
+            },
+        },
+    },
+})).Agent!;
+
+Console.WriteLine($"Created issue-resolver agent successfully: {agent.Id}");
+```
+
 ## Invoke the agent
 
 Call your managed agent with your agent ID by creating a new interaction. Each invocation forks the base environment, so every run starts clean.
@@ -1335,6 +1567,27 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "data-analyst",
+    Input = InteractionsInput.CreateStr(
+        "Analyze Q1 revenue data from /workspace/templates/sample.csv and create a slide deck."),
+    Environment = "remote",
+})).Interaction!;
+
+Console.WriteLine(result.OutputText);
 ```
 
 ## Overriding configuration at invocation
@@ -1454,6 +1707,30 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "data-analyst",
+    Input = InteractionsInput.CreateStr(
+        "Analyze Q1 revenue data, but do not create a slide deck. Just output a summary table."),
+    SystemInstruction =
+        "You are a data analyst. Focus ONLY on summary tables. Ignore default instructions about slides.",
+    Tools = new List<Tool> { Tool.CreateCodeExecution(new CodeExecution()) }, // Override to only use code execution
+    Environment = "remote",
+})).Interaction!;
+
+Console.WriteLine(result.OutputText);
 ```
 
 ### Override network configuration (refresh credentials) {#override-network}
@@ -1651,6 +1928,44 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// Invoke the agent with a fresh token, overriding the base_environment credentials
+var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "issue-resolver",
+    Input = InteractionsInput.CreateStr("Fix issue #42 and open a PR."),
+    Environment = new EnvironmentConfig
+    {
+        Network = new EnvironmentNetworkEgressAllowlist
+        {
+            Allowlist = new List<AllowlistEntry>
+            {
+                new()
+                {
+                    Domain = "api.github.com",
+                    Transform = new Dictionary<string, string>
+                    {
+                        ["Authorization"] = "Bearer ghp_REFRESHED_TOKEN",
+                    },
+                },
+                new() { Domain = "pypi.org" },
+            },
+        },
+    },
+})).Interaction!;
+
+Console.WriteLine(result.OutputText);
+```
+
 ## Manage agents
 
 You can list, get, and delete agents.
@@ -1733,6 +2048,23 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Agents.ListAsync();
+foreach (var a in response.AgentListResponse?.Agents ?? [])
+{
+    Console.WriteLine($"{a.Id}: {a.Description}");
+}
+```
+
 ### Get an agent
 
 Python
@@ -1801,6 +2133,20 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+var agent = (await client.Agents.GetAsync("data-analyst")).Agent!;
+Console.WriteLine(agent.Id);
+```
+
 ### Delete an agent
 
 Deleting removes the configuration. Existing environments and interactions created by the agent are not affected.
@@ -1862,6 +2208,19 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+await client.Agents.DeleteAsync("data-analyst");
 ```
 
 ## Agent definition reference

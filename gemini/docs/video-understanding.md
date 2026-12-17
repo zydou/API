@@ -227,6 +227,50 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var myfile = await client.Files.UploadAsync(
+    "path/to/sample.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" }
+);
+
+while (myfile.State == Google.GenAI.Types.FileState.Processing)
+{
+    Console.WriteLine("Processing video...");
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    myfile = await client.Files.GetAsync(myfile.Name!);
+}
+if (myfile.State != Google.GenAI.Types.FileState.Active)
+{
+    throw new Exception($"File processing failed with state: {myfile.State}");
+}
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = myfile.Uri,
+            MimeType = myfile.MimeType,
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "Summarize this video. Then create a quiz with an answer key based on the information in this video.",
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -474,6 +518,35 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var videoFileName = "/path/to/your/video.mp4";
+var videoBytes = await File.ReadAllBytesAsync(videoFileName);
+var base64Video = Convert.ToBase64String(videoBytes);
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Please summarize the video in 3 sentences." }),
+        Content.CreateVideo(new VideoContent
+        {
+            Data = base64Video,
+            MimeType = VideoContentMimeType.VideoMp4,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 > Note: If you get an `Argument list too long` error, the base64 encoding of
@@ -646,6 +719,30 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Please summarize the video in 3 sentences." }),
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = "https://www.youtube.com/watch?v=9hE5-98ZeCg",
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -796,6 +893,56 @@ while (interaction.status === "in_progress") {
 }
 
 console.log(interaction.output_text);
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Upload a long video
+var videoFile = await client.Files.UploadAsync(
+    "path/to/lecture.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" }
+);
+
+while (videoFile.State == Google.GenAI.Types.FileState.Processing)
+{
+    await Task.Delay(TimeSpan.FromSeconds(2));
+    videoFile = await client.Files.GetAsync(videoFile.Name!);
+}
+
+// Use agentic processing with background execution
+var createResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = videoFile.Uri,
+            MimeType = videoFile.MimeType,
+            Processing = ProcessingEnum.Agentic,
+        }),
+        Content.CreateText(new TextContent { Text = "What are the three main arguments presented?" }),
+    }),
+    Background = true,
+});
+
+var interaction = createResponse.Interaction!;
+while (interaction.Status == InteractionStatus.InProgress)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    var getResponse = await client.Interactions.GetAsync(interaction.Id!);
+    interaction = getResponse.Interaction!;
+}
+
+Console.WriteLine(interaction.OutputText);
 ```
 
 REST
@@ -1013,6 +1160,59 @@ while (interaction.status === "in_progress") {
 console.log(interaction.output_text);
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var lecture = await client.Files.UploadAsync(
+    "path/to/long-lecture.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" }
+);
+var experiment = await client.Files.UploadAsync(
+    "path/to/short-experiment.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" }
+);
+
+// Use agentic processing with background execution
+var createResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = lecture.Uri,
+            MimeType = lecture.MimeType,
+            Processing = ProcessingEnum.Agentic, // Use agentic video understanding
+        }),
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = experiment.Uri,
+            MimeType = experiment.MimeType,
+            Processing = ProcessingEnum.Static, // Use static processing
+        }),
+        Content.CreateText(new TextContent { Text = "Compare the lecture content with the experiment results." }),
+    }),
+    Background = true,
+});
+
+var interaction = createResponse.Interaction!;
+while (interaction.Status == InteractionStatus.InProgress)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    var getResponse = await client.Interactions.GetAsync(interaction.Id!);
+    interaction = getResponse.Interaction!;
+}
+
+Console.WriteLine(interaction.OutputText);
+```
+
 REST
 
 ```shell
@@ -1096,6 +1296,14 @@ Go
 prompt := "What are the examples given at 00:05 and 00:10 supposed to show us?"
 ```
 
+
+
+C#
+
+```csharp
+var prompt = "What are the examples given at 00:05 and 00:10 supposed to show us?";
+```
+
 REST
 
 ```shell
@@ -1137,6 +1345,14 @@ Go
 
 ```go
 prompt := "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments."
+```
+
+
+
+C#
+
+```csharp
+var prompt = "Describe the key events in this video, providing both audio and visual details. Include timestamps for salient moments.";
 ```
 
 REST
@@ -1199,6 +1415,33 @@ const interaction = await ai.interactions.create({
   ],
 });
 console.log(interaction.output_text);
+```
+
+
+
+C#
+
+```csharp
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = videoFile.Uri,
+            MimeType = videoFile.MimeType,
+            Processing = new StaticMediaProcessing
+            {
+                StartOffset = "1200s",
+                EndOffset = "1500s",
+            },
+        }),
+        Content.CreateText(new TextContent { Text = "Summarize this section of the video." }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -1280,6 +1523,32 @@ const interaction = await ai.interactions.create({
   ],
 });
 console.log(interaction.output_text);
+```
+
+
+
+C#
+
+```csharp
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = videoFile.Uri,
+            MimeType = videoFile.MimeType,
+            Processing = new StaticMediaProcessing
+            {
+                Fps = 0.5, // Sample 1 frame every 2 seconds
+            },
+        }),
+        Content.CreateText(new TextContent { Text = "Describe the scene changes in this video." }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -1431,6 +1700,76 @@ const detailTurn = await ai.interactions.create({
 });
 
 console.log(detailTurn.output_text);
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var videoFile = await client.Files.UploadAsync(
+    "keynote_recording.mp4",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "video/mp4" }
+);
+
+// 1. Scan the transcript first at low token cost.
+var transcriptTurn = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = videoFile.Uri,
+            MimeType = videoFile.MimeType,
+            Processing = new StaticMediaProcessing
+            {
+                ContentLayers = new List<StaticMediaProcessingContentLayer>
+                {
+                    StaticMediaProcessingContentLayer.Transcript,
+                },
+            },
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "Find the timestamps where the speaker demos the architecture diagram.",
+        }),
+    }),
+});
+Console.WriteLine(transcriptTurn.Interaction?.OutputText);
+
+// 2. Zoom into the matching clip with frames.
+var detailTurn = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateVideo(new VideoContent
+        {
+            Uri = videoFile.Uri,
+            MimeType = videoFile.MimeType,
+            Processing = new StaticMediaProcessing
+            {
+                StartOffset = "420s",
+                EndOffset = "465s",
+                Fps = 2.0,
+                ContentLayers = new List<StaticMediaProcessingContentLayer>
+                {
+                    StaticMediaProcessingContentLayer.Frames,
+                },
+            },
+        }),
+        Content.CreateText(new TextContent
+        {
+            Text = "Describe the architecture diagram in this clip and summarize the explanation.",
+        }),
+    }),
+});
+
+Console.WriteLine(detailTurn.Interaction?.OutputText);
 ```
 
 REST

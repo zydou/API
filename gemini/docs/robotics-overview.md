@@ -359,6 +359,50 @@ normalized to 0-1000.`
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+const string prompt = """
+    Point to no more than 10 items in the image. The label returned
+    should be an identifying name for the object detected.
+    The answer should follow the json format: [{"point": <point>,
+    "label": <label1>}, ...]. The points are in [y, x] format
+    normalized to 0-1000.
+    """;
+
+var uploadedFile = await client.Files.UploadAsync(
+    "my-image.png",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "image/png" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-robotics-er-2-preview",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateImage(new ImageContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = ImageContentMimeType.Of(uploadedFile.MimeType ?? "image/png"),
+        }),
+        Content.CreateText(new TextContent { Text = prompt }),
+    }),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.High,
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash

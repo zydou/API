@@ -547,6 +547,7 @@ Possible values:
 
 - `static`: Fixed-rate frame extraction. All frames placed in context.
 - `agentic`: Model-driven dynamic navigation.
+- `auto`: The server picks STATIC or AGENTIC for each video based on its duration. Short videos are processed statically and long videos agentically.
 
 **name**: `string`
 

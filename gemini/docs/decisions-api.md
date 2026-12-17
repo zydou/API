@@ -24,7 +24,7 @@ text, JSON, [PDF documents](/docs/decisions-api#documents),
 [audio](/docs/decisions-api#audio), [images](/docs/decisions-api#media), and
 [video](/docs/decisions-api#video):
 
-![](https://www.gstatic.com/cloud-cms/55bb56725305bef6dd99ace3e16515c1.png)
+![](https://www.gstatic.com/cloud-cms/cfc0b473d6b53cf7550bc5b80b865884.png)
 
 Every question uses one of three [question types](/docs/decisions-api#question-types):
 

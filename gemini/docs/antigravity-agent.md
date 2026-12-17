@@ -117,6 +117,26 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Read Hacker News, summarize the top 10 stories, and save the results as a PDF."),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 ## Capabilities {#capabilities}
 
 Each call can provision a Linux sandbox and starts a tool-use loop. The agent plans, acts, observes results, and repeats until the task is done.
@@ -273,6 +293,31 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Search for the latest AI research papers on reasoning and summarize them."),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleSearch(new GoogleSearch()),
+        Tool.CreateUrlContext(new URLContext()),
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 ## Multimodal Input {#multimodal-input}
@@ -443,6 +488,37 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+byte[] imageBytes = File.ReadAllBytes("path/to/chart.png");
+string base64Image = Convert.ToBase64String(imageBytes);
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Analyze this chart and summarize the trends." }),
+        Content.CreateImage(new ImageContent
+        {
+            Data = base64Image,
+            MimeType = ImageContentMimeType.ImagePng,
+        }),
+    }),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 ## Function calling {#function-calling}
@@ -898,6 +974,111 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// 1. Define the custom function
+var getWeatherTool = new Function
+{
+    Name = "get_weather",
+    Description = "Gets the current weather for a given location.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["location"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The city and country, e.g. San Francisco, USA",
+            },
+        },
+        ["required"] = new List<string> { "location" },
+    },
+};
+
+var tools = new List<Tool>
+{
+    Tool.CreateCodeExecution(new CodeExecution()), // Enable default code execution
+    Tool.CreateFunction(getWeatherTool),           // Add custom function
+};
+
+// 2. Call the agent with the custom tool (Turn 1)
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("What is the weather in Tokyo?"),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+    Tools = tools,
+});
+
+var interaction = response.Interaction!;
+
+// Check if the agent requested a function call
+if (interaction.Status == InteractionStatus.RequiresAction)
+{
+    // Find function calls that do not have a matching function result.
+    // Filesystem tools (like write_to_file) are also represented as function calls
+    // but are executed automatically by the environment.
+    var steps = interaction.Steps ?? [];
+    var executedCalls = steps
+        .Where(s => s.FunctionResultStep != null)
+        .Select(s => s.FunctionResultStep!.CallId)
+        .ToHashSet();
+
+    var pendingCalls = steps
+        .Where(s => s.FunctionCallStep != null && !executedCalls.Contains(s.FunctionCallStep.Id))
+        .Select(s => s.FunctionCallStep!)
+        .ToList();
+
+    if (pendingCalls.Count > 0)
+    {
+        var fcStep = pendingCalls[0];
+        Console.WriteLine($"Function to call: {fcStep.Name} (ID: {fcStep.Id})");
+        Console.WriteLine($"Arguments: {JsonSerializer.Serialize(fcStep.Arguments)}");
+
+        // 3. Execute the function locally (simulated get_weather()) and send the result back (Turn 2)
+        var resultStep = new FunctionResultStep
+        {
+            Name = fcStep.Name,
+            CallId = fcStep.Id,
+            Result = FunctionResultStepResultUnion.CreateStr("{\"temperature\": 23, \"unit\": \"celsius\"}"),
+        };
+
+        var followupResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction
+        {
+            Agent = "antigravity-preview-09-2026",
+            PreviousInteractionId = interaction.Id,
+            Environment = CreateAgentInteractionEnvironment.CreateStr(interaction.EnvironmentId!),
+            Tools = tools,
+            Input = InteractionsInput.CreateArrayOfStep(new List<Step>
+            {
+                Step.CreateFunctionResult(resultStep),
+            }),
+        });
+
+        Console.WriteLine(followupResponse.Interaction?.OutputText);
+        // Output: The current weather in Tokyo, Japan is 23°C (Celsius).
+    }
+    else
+    {
+        Console.WriteLine("No pending function calls.");
+    }
+}
+else
+{
+    Console.WriteLine($"Interaction completed with status: {interaction.Status}");
+}
+```
+
 ## MCP servers {#mcp-servers}
 
 You can connect the Antigravity agent to external tools by registering remote Model Context Protocol (MCP) servers. The agent supports remote MCP servers over streamable HTTP.
@@ -1051,6 +1232,35 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// Register a remote HTTP MCP server
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("What is the weather in Tokyo?"),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateMcpServer(new MCPServer
+        {
+            Name = "weather", // Must be lowercase
+            Url = "https://gemini-api-demos.uc.r.appspot.com/mcp",
+        }),
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 ## Model selection {#model-selection}
 
 For `antigravity-preview-09-2026`, the default model is **Gemini 4 Hydrogen** (`gemini-4-hydrogen`). If you omit `agent_config`, the agent defaults to `gemini-4-hydrogen`.
@@ -1183,6 +1393,30 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Summarize the key differences between functional and object-oriented programming."),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+    AgentConfig = CreateAgentInteractionAgentConfig.CreateAntigravity(new AntigravityAgentConfig
+    {
+        Model = "gemini-4-carbon",
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 The supported values for `agent_config.model` are:
@@ -1389,6 +1623,45 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// 1. Start the interaction in the background
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Run a complex analysis on the repository."),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+    Background = true,
+});
+
+var interaction = response.Interaction!;
+Console.WriteLine($"Interaction started in background: {interaction.Id}");
+
+// 2. Poll for completion
+while (interaction.Status == InteractionStatus.InProgress)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+}
+
+if (interaction.Status == InteractionStatus.Completed)
+{
+    Console.WriteLine(interaction.OutputText);
+}
+else
+{
+    Console.WriteLine($"Finished with status: {interaction.Status}");
+}
+```
+
 Background execution requires `store=True`, which is the default. For real-time progress updates during background execution, see [Streaming background interactions](/docs/background-execution#streaming-pattern).
 
 You can cancel a running background interaction using the `cancel` method.
@@ -1449,6 +1722,19 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+await client.Interactions.CancelAsync("INTERACTION_ID");
 ```
 
 **Multi-turn with background execution**
@@ -1693,6 +1979,52 @@ func main() {
         fmt.Println(*followup.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+// First turn: run a task in the background
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Clone https://github.com/google/generative-ai-python and run its tests."),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+    Background = true,
+});
+
+var interaction = response.Interaction!;
+while (interaction.Status == InteractionStatus.InProgress)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+}
+
+// Second turn: continue in the same environment
+var followupResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Fix any failing tests and re-run them."),
+    PreviousInteractionId = interaction.Id,
+    Environment = CreateAgentInteractionEnvironment.CreateStr(interaction.EnvironmentId!),
+    Background = true,
+});
+
+var followup = followupResponse.Interaction!;
+while (followup.Status == InteractionStatus.InProgress)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    followup = (await client.Interactions.GetAsync(followup.Id!)).Interaction!;
+}
+
+Console.WriteLine(followup.OutputText);
 ```
 
 ## Environments {#environments}
@@ -1940,6 +2272,60 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+using Google.GenAI.Interactions.Models.Triggers;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var env = new EnvironmentConfig
+{
+    Network = Network.CreateEnvironmentNetworkEgressAllowlist(
+        new EnvironmentNetworkEgressAllowlist
+        {
+            Allowlist = Allowlist.CreateArrayOfAllowlistEntry(new List<AllowlistEntry>
+            {
+                new AllowlistEntry
+                {
+                    Domain = "api.github.com",
+                    Credential = "github-production",
+                },
+                new AllowlistEntry
+                {
+                    Domain = "github.com",
+                },
+            }),
+        }),
+};
+
+var response = await client.Triggers.CreateAsync(new TriggerCreateParams
+{
+    Schedule = "0 9 * * *",
+    TimeZone = "America/Argentina/Buenos_Aires",
+    DisplayName = "issue-solver",
+    Interaction = new CreateAgentInteraction
+    {
+        Agent = "antigravity-preview-09-2026",
+        Input = InteractionsInput.CreateStr(
+            "Review open PRs in my-org/my-app for new comments and address feedback. " +
+            "Close issues whose PRs were merged. Then check for new issues labeled 'accepted', " +
+            "skip any already tracked in /workspace/solved-issues/, fix the rest, and open a PR for each. " +
+            "Save reports to /workspace/solved-issues/."),
+        Environment = CreateAgentInteractionEnvironment.CreateEnvironmentConfig(env),
+    },
+});
+
+var trigger = response.Trigger!;
+Console.WriteLine($"Trigger created: {trigger.Id}");
+Console.WriteLine($"Next run: {trigger.NextRunTime}");
+```
+
 The `CreateTrigger` request accepts the following fields:
 
 | Field | Type | Required | Description |
@@ -2042,6 +2428,23 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Triggers.ListAsync();
+foreach (var trigger in response.ListTriggersResponseValue?.Triggers ?? [])
+{
+    Console.WriteLine($"{trigger.Id}: {trigger.DisplayName} ({trigger.Status})");
+}
+```
+
 ### Get a trigger
 
 Fetch the full configuration and current state of a single trigger.
@@ -2118,6 +2521,22 @@ func main() {
     fmt.Printf("Schedule: %s\n", res.Trigger.Schedule)
     fmt.Printf("Next run: %v\n", res.Trigger.NextRunTime)
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Triggers.GetAsync("TRIGGER_ID");
+var trigger = response.Trigger!;
+Console.WriteLine($"Schedule: {trigger.Schedule}");
+Console.WriteLine($"Next run: {trigger.NextRunTime}");
 ```
 
 ### Pause and resume
@@ -2226,6 +2645,30 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Triggers;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+// Pause
+await client.Triggers.UpdateAsync("TRIGGER_ID", new TriggerUpdate
+{
+    Status = TriggerUpdateStatus.Paused,
+});
+
+// Resume
+await client.Triggers.UpdateAsync("TRIGGER_ID", new TriggerUpdate
+{
+    Status = TriggerUpdateStatus.Active,
+});
+```
+
 ### Delete a trigger
 
 Permanently remove a trigger. Past execution history is not deleted.
@@ -2293,6 +2736,19 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+await client.Triggers.DeleteAsync("TRIGGER_ID");
+```
+
 ### Run a trigger immediately
 
 Fire a trigger on demand without waiting for the next scheduled time. This works even if the trigger is paused.
@@ -2358,6 +2814,19 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+await client.Triggers.RunAsync("TRIGGER_ID");
 ```
 
 ### List executions
@@ -2473,6 +2942,30 @@ func main() {
                 }
             }
         }
+    }
+}
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Triggers.ListExecutionsAsync("TRIGGER_ID");
+foreach (var ex in response.ListTriggerExecutionsResponseValue?.TriggerExecutions ?? [])
+{
+    Console.WriteLine($"{ex.Id}: {ex.Status} ({ex.StartTime} - {ex.EndTime})");
+
+    // Fetch the full interaction for an execution
+    if (ex.InteractionId != null)
+    {
+        var interactionResponse = await client.Interactions.GetAsync(ex.InteractionId);
+        Console.WriteLine(interactionResponse.Interaction?.OutputText);
     }
 }
 ```
@@ -2688,6 +3181,45 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var env = new EnvironmentConfig
+{
+    Sources = new List<Source>
+    {
+        new Source
+        {
+            Type = SourceType.Inline,
+            Target = "/workspace/data.csv",
+            Content = "id,name,value\n1,alpha,100\n2,beta,200\n",
+        },
+    },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("Analyze the dataset in /workspace/data.csv and generate a summary report."),
+    AgentConfig = CreateAgentInteractionAgentConfig.CreateAntigravity(new AntigravityAgentConfig
+    {
+        MaxTotalTokens = "50000",
+    }),
+    Environment = CreateAgentInteractionEnvironment.CreateEnvironmentConfig(env),
+});
+
+var interaction = response.Interaction!;
+Console.WriteLine($"Status: {interaction.Status}"); // "incomplete" if budget was hit
+Console.WriteLine($"Tokens used: {interaction.Usage?.TotalTokens}");
+```
+
 #### Continuing an incomplete interaction {#continuing-incomplete-interaction}
 
 When an interaction returns `status: "incomplete"`, the agent's work and context
@@ -2823,6 +3355,34 @@ func main() {
 
     fmt.Printf("Status: %s\n", res.Interaction.Status)
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+string interactionId = "INTERACTION_ID";
+string environmentId = "ENVIRONMENT_ID";
+
+// Continue from where the agent stopped
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr("continue"),
+    PreviousInteractionId = interactionId,
+    Environment = CreateAgentInteractionEnvironment.CreateStr(environmentId),
+    AgentConfig = CreateAgentInteractionAgentConfig.CreateAntigravity(new AntigravityAgentConfig
+    {
+        MaxTotalTokens = "50000",
+    }),
+});
+
+Console.WriteLine($"Status: {response.Interaction?.Status}");
 ```
 
 ### Estimated costs

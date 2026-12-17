@@ -6,10 +6,12 @@
 
 # Lyria 3 Pro preview
 
-Lyria 3 Pro Preview is Google's flagship music generation model. It is
-optimized for generating full-length songs with complex structural coherence,
-including multiple verses, choruses, and bridges. It generates high-quality,
-48kHz stereo audio from text prompts or image inputs.
+Lyria 3 Pro Preview is a previous-generation music generation model optimized
+for generating full-length songs with complex structural coherence, including
+multiple verses, choruses, and bridges. It generates 44.1 kHz stereo MP3 audio
+from text prompts or image inputs. For new full-length song generation and
+editing, use [Lyria 4](/docs/models/lyria-4) (or
+[Lyria 3.5](/docs/models/lyria-3.5) for image-to-music).
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=lyria-3-pro-preview)
 
@@ -44,7 +46,7 @@ Model code
 </th>
 <th>
 
-`lyria-3-clip-preview`
+`lyria-3-clip-preview`, `lyria-3-pro-preview`
 
 </th>
 </tr>
@@ -84,7 +86,7 @@ Capabilities
 </td>
 <td>
 
-[**Audio generation**](/docs/speech-generation)
+[**Music generation**](/docs/music-generation)
 Supported
 
 [**Code execution**](/docs/code-execution)

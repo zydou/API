@@ -152,6 +152,33 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Some potentially unsafe prompt."),
+    SafetySettings = new List<SafetySetting>
+    {
+        new SafetySetting
+        {
+            Type = HarmCategory.HateSpeech,
+            Threshold = Threshold.BlockLowAndAbove,
+        },
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell

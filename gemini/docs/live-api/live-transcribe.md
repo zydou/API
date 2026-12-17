@@ -31,7 +31,7 @@ While both use the Live API bidirectional streaming connection, Live Transcripti
 | **Primary role** | Conversational assistant that listens, reasons, and speaks back. | Real-time speech-to-text pipeline that transcribes incoming audio. |
 | **Response modality** | Spoken audio and text (`response_modalities=["AUDIO"]`). | Streaming text transcriptions (`response_modalities=["TEXT"]`). |
 | **Interaction style** | Turn-based dialogue with pause detection and interruptions. | Continuous stream processing as the speaker talks. |
-| **Supported features** | Function calling, Google Search, system instructions, input audio transcription with speech biasing (`custom_vocabulary`) on `gemini-4-live`. | Speech biasing (`custom_vocabulary`), language detection, automatic/manual/hybrid VAD, Smart transcription, voice editing (`source_text`). |
+| **Supported features** | Function calling, Google Search, system instructions, input audio transcription with speech biasing (`custom_vocabulary`) on `gemini-live-1` and `gemini-4-live`. | Speech biasing (`custom_vocabulary`), language detection, automatic/manual/hybrid VAD, Smart transcription, voice editing (`source_text`). |
 | **Input stream** | Multimodal: audio, video, images, text. | Audio input (raw 16-bit PCM at 8 kHz or 16 kHz). |
 
 ## Get started {#get-started}

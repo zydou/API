@@ -77,6 +77,11 @@ request these features, or at any time under **Settings > Integrations**. For
 details on project setup, shared quotas, and the App Check lifecycle, see
 [Add Firebase to your Google AI Studio app](https://firebase.google.com/docs/ai-assistance/ai-studio-integration).
 
+> **Note:**
+> 
+> Google Cloud Starter Tier isn't available for Android apps. Android apps with
+> Firebase require a standard Google Cloud and Firebase project.
+
 ## Browser-based Android emulator {#emulator}
 
 The Android emulator runs entirely in the cloud and streams to your browser.

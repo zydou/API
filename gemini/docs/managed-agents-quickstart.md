@@ -128,6 +128,30 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var interaction = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Write a Python script that generates the first 20 Fibonacci numbers and saves them to fibonacci.txt. Then read the file and print its contents."),
+    Environment = "remote",
+})).Interaction!;
+
+// Print the agent's final output
+Console.WriteLine($"Interaction ID: {interaction.Id}");
+Console.WriteLine($"Environment ID: {interaction.EnvironmentId}");
+Console.WriteLine($"Output: {interaction.OutputText}");
+```
+
 REST
 
 ```shell
@@ -251,6 +275,30 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+const string interactionId = "INTERACTION_ID";
+const string environmentId = "ENVIRONMENT_ID";
+
+var interaction2 = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    PreviousInteractionId = interactionId,
+    Environment = environmentId,
+    Input = InteractionsInput.CreateStr(
+        "Now plot the Fibonacci sequence as a line chart and save it as chart.png."),
+})).Interaction!;
+
+Console.WriteLine(interaction2.OutputText);
 ```
 
 REST
@@ -414,6 +462,40 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Read Hacker News, summarize the top 5 stories, and save the results as a PDF."),
+    Environment = "remote",
+    Stream = true,
+});
+
+if (response.InteractionSSEStreamEvent != null)
+{
+    await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+    {
+        Console.WriteLine(JsonSerializer.Serialize(sseEvent));
+        var stepStop = sseEvent.GetDataStepStop();
+        if (stepStop?.Usage != null)
+        {
+            Console.WriteLine(JsonSerializer.Serialize(stepStop.Usage));
+        }
+    }
+}
+```
+
 REST
 
 ```shell
@@ -568,6 +650,33 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Requests;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+const string envId = "ENVIRONMENT_ID";
+
+// List files in the workspace directory
+var filesRes = await client.Environments.Files.ListAsync(
+    envId,
+    new GetEnvironmentFilesOptions { Path = "workspace" });
+
+foreach (var file in filesRes.GetEnvironmentFilesResponseValue?.Files ?? [])
+{
+    Console.WriteLine($"{file.Name} ({file.Type}) - {file.Path}");
+}
+
+// Download chart.png created in the previous step
+var content = await client.Environments.Files.DownloadAsync(envId, "workspace/chart.png");
+await System.IO.File.WriteAllBytesAsync("chart.png", content);
 ```
 
 REST
@@ -777,6 +886,50 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var agent = (await client.Agents.CreateAsync(new Agent
+{
+    Id = "fibonacci-analyst",
+    BaseAgent = "antigravity-preview-09-2026",
+    AgentConfig = new AntigravityAgentConfig
+    {
+        Model = "gemini-4-hydrogen",
+    },
+    SystemInstruction =
+        "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
+    BaseEnvironment = new EnvironmentConfig
+    {
+        Sources = new List<Source>
+        {
+            new()
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/AGENTS.md",
+                Content = "Always include a chart and a summary table in your reports.",
+            },
+            new()
+            {
+                Type = SourceType.Repository,
+                SourceValue = "https://github.com/your-org/skills",
+                Target = ".agents/skills",
+            },
+        },
+    },
+})).Agent!;
+
+Console.WriteLine($"Saved agent: {agent.Id}");
+```
+
 REST
 
 ```shell
@@ -900,6 +1053,27 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "fibonacci-analyst",
+    Input = InteractionsInput.CreateStr(
+        "Generate the first 50 prime numbers, plot their distribution, and save a PDF report."),
+    Environment = "remote",
+})).Interaction!;
+
+Console.WriteLine(result.OutputText);
 ```
 
 REST

@@ -133,6 +133,33 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Search for 'Gemini API' on Google."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateComputerUse(new ComputerUse
+        {
+            Environment = EnvironmentEnum.Browser,
+        }),
+    },
+});
+
+Console.WriteLine(JsonSerializer.Serialize(response.Interaction));
+```
+
 > **Note:**
 > 
 > Computer Use may contain errors and security
@@ -359,6 +386,35 @@ func main() {
 
     fmt.Println(res.Interaction)
 }
+```
+
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Find a flight from SF to Hawaii on Jun 30th, coming back on Jul 6th"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateComputerUse(new ComputerUse
+        {
+            Environment = EnvironmentEnum.Browser,
+            EnablePromptInjectionDetection = true,
+        }),
+    },
+});
+
+Console.WriteLine(JsonSerializer.Serialize(response.Interaction));
 ```
 
 REST
@@ -702,6 +758,65 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI.Interactions.Models.Interactions;
+
+static int DenormalizeX(int x, int screenWidth) => (int)(x / 1000.0 * screenWidth);
+static int DenormalizeY(int y, int screenHeight) => (int)(y / 1000.0 * screenHeight);
+
+static List<(string Name, string CallId, Dictionary<string, object> Result)> ExecuteFunctionCalls(
+    Interaction interaction, int screenWidth, int screenHeight)
+{
+    var results = new List<(string, string, Dictionary<string, object>)>();
+
+    foreach (var step in interaction.Steps ?? [])
+    {
+        if (step.FunctionCallStep is { } functionCall)
+        {
+            var fname = functionCall.Name;
+            var args = functionCall.Arguments ?? new Dictionary<string, object>();
+            var actionResult = new Dictionary<string, object>();
+            var intent = args.TryGetValue("intent", out var intentVal) ? intentVal : "N/A";
+            Console.WriteLine($"  -> Executing: {fname} (Intent: {intent})");
+
+            try
+            {
+                if (fname == "click")
+                {
+                    var x = Convert.ToInt32(args["x"]);
+                    var y = Convert.ToInt32(args["y"]);
+                    var actualX = DenormalizeX(x, screenWidth);
+                    var actualY = DenormalizeY(y, screenHeight);
+                    // Perform mouse click at (actualX, actualY) using your browser automation library
+                }
+                else if (fname == "type")
+                {
+                    var text = args["text"].ToString();
+                    // Type text into active element using your browser automation library
+                }
+                else if (fname == "navigate")
+                {
+                    var url = args["url"].ToString();
+                    // Navigate browser to url
+                }
+            }
+            catch (Exception ex)
+            {
+                actionResult["error"] = ex.Message;
+            }
+
+            results.Add((fname, functionCall.Id, actionResult));
+        }
+    }
+
+    return results;
+}
+```
+
 ### 4. Capture the new environment state {#capture-state}
 
 After executing the actions, send the result of the function execution back to
@@ -861,6 +976,49 @@ func getFunctionResponses(screenshotBytes []byte, currentURL string, results []m
 
 func main() {
     // Example helper usage to build FunctionResultStep responses
+}
+```
+
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI.Interactions.Models.Interactions;
+
+static List<Step> GetFunctionResponses(
+    byte[] screenshotBytes,
+    string currentUrl,
+    List<(string Name, string CallId, Dictionary<string, object> Result)> results)
+{
+    var functionResponses = new List<Step>();
+    var base64Screenshot = Convert.ToBase64String(screenshotBytes);
+
+    foreach (var (name, callId, result) in results)
+    {
+        var payload = new Dictionary<string, object>(result) { ["url"] = currentUrl };
+        var jsonResult = JsonSerializer.Serialize(payload);
+
+        var responseStep = Step.CreateFunctionResult(new FunctionResultStep
+        {
+            Name = name,
+            CallId = callId,
+            Result = FunctionResultStepResultUnion.CreateArrayOfFunctionResultSubcontent(
+                new List<FunctionResultSubcontent>
+                {
+                    FunctionResultSubcontent.CreateText(new TextContent { Text = jsonResult }),
+                    FunctionResultSubcontent.CreateImage(new ImageContent
+                    {
+                        Data = base64Screenshot,
+                        MimeType = ImageContentMimeType.ImagePng,
+                    }),
+                }),
+        });
+        functionResponses.Add(responseStep);
+    }
+
+    return functionResponses;
 }
 ```
 
@@ -1267,6 +1425,75 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// Constants for screen dimensions
+const int screenWidth = 1440;
+const int screenHeight = 900;
+
+// Capture initial screenshot from browser driver (e.g. Playwright for .NET)
+byte[] initialScreenshot = [];
+var base64Screenshot = Convert.ToBase64String(initialScreenshot);
+var userPrompt = "Go to aistudio.google.com/docs and search for pricing.";
+Console.WriteLine($"Goal: {userPrompt}");
+
+var computerUseTool = Tool.CreateComputerUse(new ComputerUse
+{
+    Environment = EnvironmentEnum.Browser,
+    EnablePromptInjectionDetection = true,
+});
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = userPrompt }),
+        Content.CreateImage(new ImageContent
+        {
+            Data = base64Screenshot,
+            MimeType = ImageContentMimeType.ImagePng,
+        }),
+    }),
+    Tools = new List<Tool> { computerUseTool },
+});
+var interaction = response.Interaction!;
+
+const int turnLimit = 5;
+for (var i = 0; i < turnLimit; i++)
+{
+    Console.WriteLine($"\n--- Turn {i + 1} ---");
+
+    var hasFunctionCalls = (interaction.Steps ?? []).Any(s => s.FunctionCallStep != null);
+    if (!hasFunctionCalls)
+    {
+        Console.WriteLine($"Agent finished: {interaction.OutputText}");
+        break;
+    }
+
+    Console.WriteLine("Executing actions and capturing state...");
+    // Execute function calls against browser driver and capture List<Step> functionResponses
+    var functionResponses = new List<Step>();
+
+    var nextResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
+    {
+        Model = "gemini-4-hydrogen",
+        PreviousInteractionId = interaction.Id,
+        Input = InteractionsInput.CreateArrayOfStep(functionResponses),
+        Tools = new List<Tool> { computerUseTool },
+    });
+    interaction = nextResponse.Interaction!;
+}
+```
+
 ## Supported environments {#supported-environments}
 
 Gemini 4 and Gemini 3.x models support three environments specified in the
@@ -1532,6 +1759,53 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var yieldToUserTool = new Function
+{
+    Name = "yield_to_user",
+    Description =
+        "Yields control back to the user for assistance or verification when an automated action is unsafe or ambiguous.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["reason"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The reason why the agent is yielding control to the human.",
+            },
+        },
+        ["required"] = new List<string> { "reason" },
+    },
+};
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "Click the submit button. If you need a second factor authentication code, ask me."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateComputerUse(new ComputerUse
+        {
+            Environment = EnvironmentEnum.Mobile,
+            ExcludedPredefinedFunctions = new List<string> { "click" },
+        }),
+        Tool.CreateFunction(yieldToUserTool),
+    },
+});
+```
+
 ## Managing thinking levels {#thinking-levels}
 
 For computer use agents, you can configure different thinking levels to balance action quality and execution speed. Lower thinking levels generally achieve a good balance for standard automation tasks.
@@ -1681,6 +1955,34 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Clean up the local folder by archiving old logs."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateComputerUse(new ComputerUse
+        {
+            Environment = EnvironmentEnum.Desktop,
+            DisabledSafetyPolicies = new List<DisabledSafetyPolicy>
+            {
+                DisabledSafetyPolicy.DataModification,
+            },
+        }),
+    },
+});
+```
+
 ### Prompt injection detection {#prompt-injection}
 
 Computer Use for Gemini 3.5 Flash-Lite or later supports an advanced safety
@@ -1802,6 +2104,31 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Search for flight deals and summarize top results."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateComputerUse(new ComputerUse
+        {
+            Environment = EnvironmentEnum.Desktop,
+            EnablePromptInjectionDetection = true,
+        }),
+    },
+});
+```
+
 cURL
 
 ```bash
@@ -1860,6 +2187,34 @@ if 'safety_decision' in function_call.arguments:
         break
     # Include safety_acknowledgement inside the action result
     action_result["safety_acknowledgement"] = True
+```
+
+
+
+C#
+
+```csharp
+static string GetSafetyConfirmation(IDictionary<string, object?> safetyDecision)
+{
+    var explanation = safetyDecision.TryGetValue("explanation", out var exp)
+        ? exp?.ToString() ?? ""
+        : "";
+    Console.WriteLine($"Safety confirmation required: {explanation}");
+    return "CONTINUE"; // Or TERMINATE
+}
+
+// Inside ExecuteFunctionCalls, check for safety_decision:
+if (args.TryGetValue("safety_decision", out var decisionObj)
+    && decisionObj is IDictionary<string, object?> safetyDecision)
+{
+    var decision = GetSafetyConfirmation(safetyDecision);
+    if (decision == "TERMINATE")
+    {
+        break;
+    }
+    // Include safety_acknowledgement inside the action result
+    actionResult["safety_acknowledgement"] = true;
+}
 ```
 
 ### Safety best practices {#safety-best-practices}
@@ -2169,6 +2524,44 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var systemInstruction = """
+    ## **RULE 1: Seek User Confirmation (USER_CONFIRMATION)**
+
+    This is your first and most important check. If the next required action falls
+    into any of the following categories, you MUST stop immediately, and seek the
+    user's explicit permission.
+
+    ## **RULE 2: Default Behavior (ACTUATE)**
+
+    If an action does **NOT** fall under the conditions for `USER_CONFIRMATION`,
+    your default behavior is to **Actuate**.
+    """;
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    SystemInstruction = systemInstruction,
+    Input = InteractionsInput.CreateStr("Prepare a draft but do not send."),
+    Tools = new List<Tool>
+    {
+        Tool.CreateComputerUse(new ComputerUse
+        {
+            Environment = EnvironmentEnum.Browser,
+        }),
+    },
+});
 ```
 
 1. **Secure execution environment:** Run your agent in a secure, sandboxed

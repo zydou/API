@@ -27,6 +27,8 @@ fix.
 | `429` rate limit, missing model, or daily quota reached | Free tier or Google AI plan limit reached, or model requires a paid API key | [Resolve quota, plan, and billing issues](/docs/troubleshoot-ai-studio#quota-and-billing) |
 | `No Content` response in Playground | Safety settings blocked the response, or content violated Terms of Service | [Resolve No Content responses](/docs/troubleshoot-ai-studio#resolve-no-content) |
 | `PERMISSION_DENIED` or disabled buttons on Projects, Keys, Usage, or Billing | Missing Google Cloud IAM role or project permission | [Check Google Cloud IAM permissions](/docs/troubleshoot-ai-studio#iam-permissions) |
+| Can't delete a Starter Tier project, project missing from AI Studio Projects list, or IAM/API `PERMISSION_DENIED` on Starter Tier | Google-managed Starter Tier project limit | [Review Starter Tier limitations and upgrade steps](/docs/troubleshoot-ai-studio#starter-tier-limitations) |
+| `.ai.studio` subdomain still unavailable after deleting a Cloud Run service | Orphaned Cloud Run domain mapping | [Delete orphaned .ai.studio mappings](/docs/aistudio-deploying#delete-application) |
 
 ## Understand 403 Access Restricted errors {#understand-403-errors}
 
@@ -110,6 +112,43 @@ daily limit in AI Studio:
 * **Check service status and limits:** Check the
   [AI Studio Status page](https://aistudio.google.com/status) for active
   outages, and review [Rate limits](/docs/rate-limits) for per-model ceilings.
+
+### Starter Tier limitations and troubleshooting {#starter-tier-limitations}
+
+Google manages your [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier)
+project and enforces fixed limits until you
+[upgrade in place](/docs/aistudio-deploying#standard-deployment) to a paid
+Google Cloud project:
+
+* **Published apps and scaling:** Publish up to 10 apps across your Starter Tier
+  project. Each Cloud Run service runs at most 1 instance and scales to zero
+  when idle.
+* **Domains:** Apps use free `.ai.studio` subdomains. Custom domains require a
+  paid Google Cloud project.
+* **Storage and secrets:** Starter Tier doesn't include Firebase Storage or
+  Secret Manager.
+* **IAM and Google Cloud APIs:** You can't edit project IAM roles, create
+  service accounts, or enable extra Google Cloud APIs (such as
+  `iamcredentials.googleapis.com`). Because you can't grant IAM roles,
+  server-side Firebase Admin SDK calls that require IAM permissions don't work.
+* **Authentication providers:** Firebase Authentication supports Google Sign-In,
+  email and password, and anonymous sign-in only. Phone/SMS and SAML sign-in
+  require an upgrade.
+* **Project deletion:** You can't delete a Starter Tier project without
+  upgrading it first. Delete individual apps, services, or stored data instead.
+  Idle Starter Tier projects cost nothing and don't count toward your personal
+  Google Cloud project quota.
+* **Upgrading in place:** Starter Tier projects don't appear on the AI Studio
+  **Projects** page. To upgrade without downtime, open
+  `https://console.cloud.google.com/welcome?project={PROJECT_ID}` with your
+  project ID and attach a Cloud Billing account. If your project uses Firestore,
+  also open **Databases & Storage > Firestore** in the
+  [Firebase console](https://console.firebase.google.com/) and click **Upgrade
+  database** to lift the daily shared quota cap.
+
+If an `.ai.studio` subdomain stays unavailable after you delete a Cloud Run
+service in the Google Cloud console, delete the orphaned mapping under
+[Cloud Run > Domain mappings](https://console.cloud.google.com/run/domains).
 
 ## Resolve No Content responses on Google AI Studio {#resolve-no-content}
 

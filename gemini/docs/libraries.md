@@ -22,9 +22,11 @@ If you're new to the Gemini API, follow our [Get started guide](/docs/get-starte
 
 ## Language support and installation {#install}
 
-The Google GenAI SDK is available for the Python, JavaScript/TypeScript, Go and
-Java languages. You can install each language's library using package managers,
-or visit their GitHub repos for further engagement:
+The Google GenAI SDK is available for Python, JavaScript/TypeScript, Go, Java,
+and C# (.NET). You can install each language's library using package managers,
+or visit their GitHub repos for further engagement: 
+
+
 
 Python
 
@@ -74,9 +76,10 @@ Java
 
 C# (.NET)
 
-* Library: `Google.GenAI`
+*   Library: [`Google.GenAI`](https://www.nuget.org/packages/Google.GenAI)
 
-* GitHub Repository: [googleapis/dotnet-genai](https://googleapis.github.io/dotnet-genai/)
+*   GitHub Repository:
+    [googleapis/dotnet-genai](https://github.com/googleapis/dotnet-genai)
 
 * Installation: `dotnet add package Google.GenAI`
 

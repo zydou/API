@@ -100,5 +100,20 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+await client.Agents.DeleteAsync(agentId);
+Console.WriteLine("Agent deleted successfully.");
+```
+
 ## Response {#response .hide-from-toc}
 

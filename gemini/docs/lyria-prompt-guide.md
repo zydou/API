@@ -339,5 +339,4 @@ await session.set_weighted_prompts(
 
 * [Generate and edit music with Lyria](/docs/music-generation): Generate and edit full songs and 30-second clips with the Interactions API or `generateContent`.
 * [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Shut down](/docs/deprecations#lyria-deprecated-models)): View archived reference documentation for Lyria RealTime, which was shut down on December 15, 2026.
-* [Real-time music generation using Lyria RealTime](/docs/realtime-music-generation) ([Deprecated](/docs/deprecations#lyria-preview-models)): Review reference documentation for Lyria RealTime before shutdown on December 15, 2026.
 

@@ -123,6 +123,25 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.8-flash",
+    Input = InteractionsInput.CreateStr("Write a three.js script that renders a realistic 3D black hole."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash
@@ -266,6 +285,31 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.8-flash",
+    Input = InteractionsInput.CreateStr(
+        "Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely."
+    ),
+    GenerationConfig = new GenerationConfig
+    {
+        ThinkingLevel = ThinkingLevel.Medium, // Balanced reasoning effort for complex tasks
+    },
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash
@@ -396,6 +440,31 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Audit https://web.dev for performance, Core Web Vitals, and SEO. " +
+        "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. " +
+        "Check search indexing with Google Search for site:web.dev. " +
+        "Format the output as a side-by-side scorecard table with prioritized fixes."
+    ),
+    Environment = CreateAgentInteractionEnvironment.CreateStr("remote"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST

@@ -102,5 +102,19 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+await client.Environments.DeleteEnvironmentAsync(envId);
+Console.WriteLine("Environment deleted successfully.");
+```
+
 ## Response {#response .hide-from-toc}
 

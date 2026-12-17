@@ -128,6 +128,23 @@ Text, multimodal prompts, thinking, tools, stateful turns, background jobs, and 
 <tr>
 <td>
 
+[Decisions API](/api-reference/decisions)
+
+</td>
+<td>
+
+`POST` `/v1beta/decisions`
+
+</td>
+<td>
+
+Calibrated yes/no, choice, and rubric score evaluations over text and multimodal inputs with zero output tokens.
+
+</td>
+</tr>
+<tr>
+<td>
+
 [Live API](/api-reference/live)
 
 </td>

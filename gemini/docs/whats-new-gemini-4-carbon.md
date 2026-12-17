@@ -163,12 +163,12 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
   }'
 ```
 
-## Larger output and long decode {#long-decode}
+## Extending output past 64K {#long-decode}
 
 Gemini 4 Carbon can think longer on hard math, science, and coding problems.
 
 * **Use `thinking_level` to control reasoning depth:** `thinking_level` sets how deeply the model reasons before answering. `max_output_tokens` caps your combined thinking and output tokens. The response stops once thinking plus output hits `max_output_tokens`, so set it high enough to leave room for the final answer.
-* **Generate past 64K tokens with background execution:** Standard synchronous responses stop at 65,536 tokens. To generate longer responses, set `background=True` and raise `max_output_tokens` above 65,536 (up to the unified 1M-token context window, minus your input tokens). Our servers generate the response in 64K-token continuation hops for you. Each hop adds a `model_output` step to `interaction.steps`, so join the text across all `model_output` steps when the interaction finishes.
+* **Generate past 64K tokens:** The default `max_output_tokens` cap is 65,536 tokens (a single foreground hop is capped at 65,536 tokens for streaming and 32,768 tokens for non-streaming). To generate longer responses, raise `max_output_tokens` above 65,536 (up to the unified 1M-token context window, minus your input tokens) and set `background` to `true` (recommended) or use [client-side continuation](/docs/long-decode#client-side-continuation). With background execution enabled, the server runs 64K-token continuation hops automatically. Each hop adds a `model_output` step to `interaction.steps`, so join the text across all `model_output` steps when the interaction finishes.
 
 Python
 
@@ -281,7 +281,7 @@ Use these values as a starting point:
 
 * **Standard tasks:** Keep the default of 65,536 or don't set any value.
 * **Existing apps with a limit lower than 32K:** Raise `max_output_tokens` to at least 32,768. Gemini 4 Carbon can spend more of the limit on thinking than earlier models. To use fewer tokens, lower the thinking level instead.
-* **Complex reasoning and coding:** Set `background: true` and set `max_output_tokens` to 131,072 or 262,144, up to 1,048,576 minus your input tokens.
+* **Complex reasoning and coding:** Set `background: true` (or use client-side continuation) and set `max_output_tokens` to 131,072 or 262,144, up to 1,048,576 minus your input tokens.
 
 ## Gemini 4 Carbon in Managed Agents {#managed-agents}
 
@@ -292,7 +292,7 @@ Python
 ```python
 from google import genai
 
-client = genai.Client()
+client = genai.Client(http_options={"api_version": "v1beta"})
 
 interaction = client.interactions.create(
     agent="antigravity-preview-09-2026",
@@ -317,7 +317,7 @@ JavaScript
 ```javascript
 import { GoogleGenAI } from "@google/genai";
 
-const client = new GoogleGenAI({});
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
 const interaction = await client.interactions.create({
   agent: "antigravity-preview-09-2026",
@@ -380,7 +380,7 @@ Gemini 4 Argon (`gemini-4-argon`) is [deprecated](/docs/deprecations#gemini-4-mo
 * **Configure thinking level:** Choose `low`, `medium` (default), or `high`, and test your workload at all three.
 * **Move off explicit context caching:** Explicit caching (`cachedContents` / `caches.create`) is not supported on Gemini 4 Carbon. Remove calls that create or reference `cached_content` from your requests. [Implicit caching](/docs/caching) is enabled by default for prompts of at least 4,096 tokens and discounts cached input tokens by 95% on cache hits.
 * **Remove sampling parameters:** Remove `temperature`, `top_p`, and `top_k` from your requests. If provided, they are ignored.
-* **Use background execution for long outputs:** For tasks that need more than 64K tokens, set `background` to true and `max_output_tokens` greater than 65,536.
+* **Use background execution or client-side continuation for long outputs:** For tasks that need more than 64K tokens, set `max_output_tokens` greater than 65,536 and set `background` to `true` (recommended) or use [client-side continuation](/docs/long-decode#client-side-continuation).
 * **Increase client timeouts:** Hard prompts can take several minutes. Use background execution, or set HTTP client timeouts to at least 15 minutes.
 * **Keep conversation state on the server:** Use `previous_interaction_id` for multi-turn and function calling conversations.
 * **Review your cost estimates:** Every token the model processes is billed, including internal tool system instructions and function declarations when using grounding (see [Pricing](/docs/whats-new-gemini-4-carbon#pricing)).

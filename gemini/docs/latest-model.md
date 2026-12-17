@@ -94,22 +94,23 @@ Video — Generate and edit up to 4K video with synchronized audio using Gemini 
 
 *   *Video generation and editing* **[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash)**
 *   *Video understanding* **[`gemini-4-carbon`](/docs/models/gemini-4-carbon), [`gemini-4-neon`](/docs/models/gemini-4-neon), [`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)**
-*   *Live video streaming* **[`gemini-4-live`](/docs/models/gemini-4-live)**
+*   *Live video streaming* **[`gemini-live-1`](/docs/models/gemini-live-1), [`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1)**
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash) [/docs/omni](/docs/omni)
 
 Audio and speech — Sub-second bidirectional voice agents, expressive text-to-speech in 130 languages, and diarized transcription.
 
-*   *Live voice agents (Live API / WebSocket only)* **[`gemini-4-live`](/docs/models/gemini-4-live)**
+*   *Live voice agents (Live Interactions WebRTC/WS & BidiGenerateContent)* **[`gemini-live-1`](/docs/models/gemini-live-1)**
+*   *Full-duplex audiovisual peer (Live Interactions API only)* **[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1)**
 *   *Live speech translation (Live API / WebSocket only, audio input)* **[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)**
 *   *Studio text-to-speech* **[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts)**
 *   *Speech-to-text* **[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1), [`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1)**
 
-[Try in AI Studio](https://aistudio.google.com/live) [/docs/live-api](/docs/live-api)
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-1) [/docs/live-api](/docs/live-api)
 
 ## Quickstart {#quickstart .hide-from-toc}
 
-Send your first request using the Google GenAI SDK and the [Interactions API](/docs/interactions-overview). Swap `model` to test any general-purpose tier above (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.5-flash-lite`). Live API models (`gemini-4-live` and `gemini-4-live-translate`) require WebSocket connections via the [Live API](/docs/live-api) (`BidiGenerateContent`) and are not supported by the Interactions API or `generateContent`.
+Send your first request using the Google GenAI SDK and the [Interactions API](/docs/interactions-overview). Swap `model` to test any general-purpose tier above (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, or `gemini-3.5-flash-lite`). Real-time Live models connect over WebRTC or WebSockets via the [Live Interactions API](/docs/live-api/live-interactions) (`gemini-live-1`, `gemini-live-duplex-1`) or [`BidiGenerateContent`](/docs/live-api) (`gemini-live-1`, `gemini-4-live`, `gemini-4-live-translate`).
 
 Python
 

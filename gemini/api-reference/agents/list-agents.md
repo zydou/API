@@ -117,6 +117,21 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+var response = await client.Agents.ListAsync();
+foreach (var agent in response.AgentListResponse?.Agents ?? [])
+{
+    Console.WriteLine(agent.Id);
+}
+```
+
 ## Response {#response .hide-from-toc}
 
 **agents**: [`Agent`](/api-reference/agents/list-agents#Resource:Agent) `array`

@@ -32,12 +32,40 @@ Eligible users get a Google-managed Starter Tier project with access to
 If your app needs an unsupported service, use a standard Google Cloud project or
 upgrade your Starter Tier project.
 
-Each published app runs as a service in Cloud Run. Starter Tier apps have these
-limits across your project:
+Each published app runs as a Cloud Run service in a single supported region.
 
-* Publish up to 10 apps total.
-* Host apps in a
-  [single Cloud Run region](https://docs.cloud.google.com/run/docs/locations).
+### Starter Tier limitations {#starter-tier-limitations}
+
+Google manages your [Google Cloud Starter Tier](https://docs.cloud.google.com/docs/starter-tier)
+project and enforces fixed limits until you
+[upgrade in place](/docs/aistudio-deploying#standard-deployment) to a paid
+Google Cloud project:
+
+* **Published apps and scaling:** Publish up to 10 apps across your Starter Tier
+  project. Each Cloud Run service runs at most 1 instance and scales to zero
+  when idle.
+* **Domains:** Apps use free `.ai.studio` subdomains. Custom domains require a
+  paid Google Cloud project.
+* **Storage and secrets:** Starter Tier doesn't include Firebase Storage or
+  Secret Manager.
+* **IAM and Google Cloud APIs:** You can't edit project IAM roles, create
+  service accounts, or enable extra Google Cloud APIs (such as
+  `iamcredentials.googleapis.com`). Because you can't grant IAM roles,
+  server-side Firebase Admin SDK calls that require IAM permissions don't work.
+* **Authentication providers:** Firebase Authentication supports Google Sign-In,
+  email and password, and anonymous sign-in only. Phone/SMS and SAML sign-in
+  require an upgrade.
+* **Project deletion:** You can't delete a Starter Tier project without
+  upgrading it first. Delete individual apps, services, or stored data instead.
+  Idle Starter Tier projects cost nothing and don't count toward your personal
+  Google Cloud project quota.
+* **Upgrading in place:** Starter Tier projects don't appear on the AI Studio
+  **Projects** page. To upgrade without downtime, open
+  `https://console.cloud.google.com/welcome?project={PROJECT_ID}` with your
+  project ID and attach a Cloud Billing account. If your project uses Firestore,
+  also open **Databases & Storage > Firestore** in the
+  [Firebase console](https://console.firebase.google.com/) and click **Upgrade
+  database** to lift the daily shared quota cap.
 
 ### Starter Tier eligibility {#starter-tier-eligibility}
 
@@ -103,6 +131,14 @@ To set an `ai.studio` subdomain when publishing:
 To move an `ai.studio` subdomain to another app, unpublish or delete the current
 app first. Then publish the new app using that subdomain.
 
+> **Note:**
+> 
+> Deleting a Cloud Run service in the Google Cloud console instead of AI Studio
+> doesn't release its `.ai.studio` URL mapping. If a subdomain stays unavailable
+> after you delete a service, remove the orphaned mapping in the Google Cloud
+> console under
+> [Cloud Run > Domain mappings](https://console.cloud.google.com/run/domains).
+
 ### Custom domains {#custom-domains}
 
 On a paid Google Cloud project, buy and connect a domain (such as `example.com`)
@@ -128,13 +164,22 @@ include [custom domains](/docs/aistudio-custom-domains), higher quotas, more
 compute resources, and other Google Cloud products. To use these capabilities,
 convert your Starter Tier project into a standard Google Cloud project.
 
-Upgrading preserves your published apps and project resources. Follow the steps
-to
+Upgrading converts your Starter Tier project in place without downtime and
+preserves your published apps and project resources. Follow the steps to
 [create a Cloud Billing account](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account),
 accept the Google Cloud Terms of Service, and
 [upgrade to a standard Google Cloud project](https://docs.cloud.google.com/docs/starter-tier#upgrade).
-For more information, see
+If your Starter Tier project doesn't appear on the AI Studio **Projects** page,
+open `https://console.cloud.google.com/welcome?project={PROJECT_ID}` in the
+Google Cloud console to start the upgrade. For more information, see
 [Setup for Paid accounts](https://docs.cloud.google.com/billing/docs/in-product-billing-setup#paid-setup).
+
+> **Note:**
+> 
+> If your Starter Tier project uses Cloud Firestore, attaching a billing account
+> doesn't lift the daily shared quota cap. Open **Databases & Storage >
+> Firestore** in the [Firebase console](https://console.firebase.google.com/) and
+> click **Upgrade database** after upgrading your project.
 
 To learn more about billing tiers, see [Billing](/docs/billing).
 
@@ -148,6 +193,15 @@ To delete an app in Google AI Studio:
 3. Confirm deletion. If a
    [custom domain](/docs/aistudio-custom-domains#manage-domain) is connected,
    choose whether to cancel or keep your domain subscription first.
+
+Deleting an app in Google AI Studio removes its Cloud Run service and releases
+its `.ai.studio` subdomain. If you deleted the Cloud Run service in the Google
+Cloud console instead, remove any leftover `.ai.studio` mapping on the
+[Cloud Run Domain mappings](https://console.cloud.google.com/run/domains) page.
+
+Deleting an app doesn't delete its Google Cloud project. If your app uses a
+Starter Tier project, you can't delete the project without upgrading it first,
+and leaving an idle Starter Tier project has no cost or quota impact.
 
 ## Keep your published app secure {#keep-app-secure}
 

@@ -8,10 +8,18 @@
 
 The Gemini Live API allows for real-time, bidirectional interaction with Gemini
 models, supporting audio, video, and text inputs and native audio outputs. This
-guide explains how to integrate with the API using the Google GenAI SDK on your
-server.
+guide explains how to integrate with the `BidiGenerateContent` WebSocket endpoint
+using the Google GenAI SDK on your server.
 
-[Try in AI Studio](https://aistudio.google.com/live?model=gemini-4-live) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-genai-python-sdk) [Use coding agent skills](/docs/coding-agents)
+> **Note:**
+> 
+> Building with WebRTC or Gemini Live Duplex 1? For native browser WebRTC
+> streaming or `gemini-live-duplex-1`, use the
+> [Live Interactions API guide](/docs/live-api/live-interactions) instead.
+> `gemini-live-1` works on both APIs, while `gemini-4-live` remains available on
+> `BidiGenerateContent` for existing integrations.
+
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-1) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-genai-python-sdk) [Use coding agent skills](/docs/coding-agents)
 
 ## Overview {#overview}
 
@@ -49,7 +57,7 @@ from google import genai
 
 client = genai.Client(api_key="YOUR_API_KEY", http_options={"api_version": "v1beta"})
 
-model = "gemini-4-live"
+model = "gemini-live-1"
 config = {"response_modalities": ["AUDIO"]}
 
 async def main():
@@ -67,7 +75,7 @@ JavaScript
 import { GoogleGenAI, Modality } from '@google/genai';
 
 const ai = new GoogleGenAI({ apiKey: "YOUR_API_KEY", httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 const config = { responseModalities: [Modality.AUDIO] };
 
 async function main() {

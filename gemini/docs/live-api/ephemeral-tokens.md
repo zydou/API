@@ -19,7 +19,12 @@ key security.
 
 > **Note:**
 > 
-> At this time, ephemeral tokens are only compatible with [Live API](/docs/live-api).
+> This page covers `/v1beta/auth_tokens` for `BidiGenerateContent` WebSocket
+> sessions (`gemini-live-1`, `gemini-4-live`, `gemini-4-live-translate`, and
+> `gemini-transcribe-live-1`). If you are using the Live Interactions API (WebRTC or WebSocket) with
+> `gemini-live-1` or `gemini-live-duplex-1`, mint interaction-scoped tokens
+> through `/v1beta/interactions/{id}/auth_tokens` instead. See
+> [Ephemeral authentication tokens on the Live Interactions API](/docs/live-api/live-interactions#auth-tokens).
 
 ## How ephemeral tokens work {#how-it-works}
 
@@ -101,10 +106,12 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
 
 For `expireTime` value constraints, defaults, and other field specs, see the
 [API reference](/api-reference/live#ephemeral-auth-tokens).
-Within the `expireTime` timeframe, you'll need
+Within the `expireTime` timeframe on `BidiGenerateContent`, use
 [`sessionResumption`](/docs/live-api/session-management#session-resumption) to
-reconnect the call every 10 minutes (this can be done with the same token even
-if `uses: 1`).
+reconnect when a connection reaches its lifetime (roughly every 60 minutes on
+`gemini-live-1` and `gemini-4-live`, with `GoAway` arriving around 57 minutes,
+or roughly every 10 minutes on earlier conversational Live models; you can
+reconnect with the same token even if `uses: 1`).
 
 It's also possible to lock an ephemeral token to a set of configurations. This
 might be useful to further improve security of your application and keep your
@@ -121,7 +128,7 @@ token = client.auth_tokens.create(
     config = {
     'uses': 1,
     'live_connect_constraints': {
-        'model': 'gemini-4-live',
+        'model': 'gemini-live-1',
         'config': {
             'session_resumption':{},
             'response_modalities':['AUDIO']
@@ -146,7 +153,7 @@ const token = await client.authTokens.create({
         uses: 1, // The default
         expireTime: expireTime,
         liveConnectConstraints: {
-            model: 'gemini-4-live',
+            model: 'gemini-live-1',
             config: {
                 sessionResumption: {},
                 responseModalities: ['AUDIO']
@@ -168,7 +175,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/auth_tokens" \
     "uses": 1,
     "expireTime": "YYYY-MM-DDTHH:MM:SSZ",
     "bidiGenerateContentSetup": {
-      "model": "models/gemini-4-live",
+      "model": "models/gemini-live-1",
       "sessionResumption": {},
       "generationConfig": {
         "responseModalities": ["AUDIO"]
@@ -202,7 +209,7 @@ const ai = new GoogleGenAI({
   httpOptions: { apiVersion: "v1beta" },
   apiKey: token.name
 });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 const config = { responseModalities: [Modality.AUDIO] };
 
 async function main() {

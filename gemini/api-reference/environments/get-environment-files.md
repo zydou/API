@@ -154,6 +154,25 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+var response = await client.Environments.Files.ListAsync(
+    envId,
+    new() { Path = "src" });
+foreach (var file in response.GetEnvironmentFilesResponseValue?.Files ?? [])
+{
+    Console.WriteLine($"{file.Name} {file.Type} {file.SizeBytes}");
+}
+```
+
 Get File
 
 REST
@@ -269,6 +288,25 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+var response = await client.Environments.Files.ListAsync(
+    envId,
+    new() { Path = "main.py" });
+foreach (var file in response.GetEnvironmentFilesResponseValue?.Files ?? [])
+{
+    Console.WriteLine($"{file.Name} {file.SizeBytes}");
+}
+```
+
 Download File
 
 REST
@@ -292,6 +330,21 @@ content = client.environments.files.download(
     path="src/main.py",
 )
 print(content.decode("utf-8"))
+```
+
+C#
+
+```csharp
+using System;
+using System.Text;
+using Google.GenAI;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+byte[] content = await client.Environments.Files.DownloadAsync(envId, "src/main.py");
+Console.WriteLine(Encoding.UTF8.GetString(content));
 ```
 
 ## Response {#response .hide-from-toc}

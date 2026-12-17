@@ -538,6 +538,29 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+var agentId = $"research-assistant-{Guid.NewGuid().ToString("N")[..8]}";
+var response = await client.Agents.CreateAsync(new Agent
+{
+    Id = agentId,
+    BaseAgent = "antigravity-preview-09-2026",
+    Description = "A helpful research assistant.",
+    SystemInstruction = "You are a helpful research assistant.",
+    BaseEnvironment = "remote",
+    Tools = [new GoogleSearch()],
+});
+Console.WriteLine(response.Agent?.Id);
+```
+
 Agent with Sources
 
 REST
@@ -742,6 +765,44 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+var agentId = $"data-analyst-{Guid.NewGuid().ToString("N")[..8]}";
+var response = await client.Agents.CreateAsync(new Agent
+{
+    Id = agentId,
+    BaseAgent = "antigravity-preview-09-2026",
+    SystemInstruction = "You are a data analyst. Always include visualizations and export results as PDF.",
+    BaseEnvironment = new EnvironmentConfig
+    {
+        Sources =
+        [
+            new Source
+            {
+                Type = SourceType.Inline,
+                Target = ".agents/AGENTS.md",
+                Content = "Always use matplotlib for charts. Include a summary table in every report.",
+            },
+            new Source
+            {
+                Type = SourceType.Repository,
+                SourceValue = "https://github.com/my-org/analysis-templates",
+                Target = "/workspace/templates",
+            },
+        ],
+    },
+});
+Console.WriteLine($"Created agent: {response.Agent?.Id}");
+```
+
 Agent Forked from Environment
 
 REST
@@ -936,6 +997,39 @@ func main() {
         fmt.Printf("Forked agent: %s\n", *res.Agent.ID)
     }
 }
+```
+
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+// Step 1: Set up the environment interactively.
+var interactionResponse = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = "Write a basic Hello World template to /workspace/template.py.",
+    Environment = "remote",
+});
+var envId = interactionResponse.Interaction?.EnvironmentId
+    ?? throw new InvalidOperationException("No environment ID returned.");
+
+// Step 2: Fork that environment into a named agent.
+var agentId = $"my-data-analyst-{Guid.NewGuid().ToString("N")[..8]}";
+var agentResponse = await client.Agents.CreateAsync(new Agent
+{
+    Id = agentId,
+    BaseAgent = "antigravity-preview-09-2026",
+    SystemInstruction = "You are a data analyst. Use the template at /workspace/template.py for all reports.",
+    BaseEnvironment = envId,
+});
+Console.WriteLine($"Forked agent: {agentResponse.Agent?.Id}");
 ```
 
 ## Response {#response .hide-from-toc}

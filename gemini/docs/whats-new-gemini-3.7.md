@@ -86,6 +86,25 @@ import com.google.genai.Client;
     System.out.println(interaction.outputText().orElse(""));
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-3.7-flash",
+    Input = InteractionsInput.CreateStr("Write a responsive navigation component in React with smooth animations and dark mode toggle."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```bash

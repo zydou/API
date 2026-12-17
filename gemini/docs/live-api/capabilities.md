@@ -24,12 +24,15 @@ overview and sample code for common use cases.
 
 ## Model comparison {#model-comparison}
 
-The following table summarizes the key differences between
+The following table summarizes API-level capability differences across
+[Gemini Live 1](/docs/models/gemini-live-1),
+[Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1),
 [Gemini 4 Live](/docs/models/gemini-4-live),
 [Gemini 3.8 Live](/docs/models/gemini-3.8-live),
 [Gemini 3.8 Live Extended Thinking](/docs/models/gemini-3.8-live-extended-thinking),
 [Gemini 3.1 Flash Live Preview](/docs/models/gemini-3.1-flash-live-preview), and
-[Gemini 2.5 Flash Live Preview](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025):
+[Gemini 2.5 Flash Live Preview](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025).
+For a quick selection guide, see [Choosing a Live model](/docs/live-api#choose-a-model).
 
 <table>
 <thead>
@@ -37,6 +40,16 @@ The following table summarizes the key differences between
 <th>
 
 Feature
+
+</th>
+<th>
+
+Gemini Live 1
+
+</th>
+<th>
+
+Gemini Live Duplex 1
 
 </th>
 <th>
@@ -70,39 +83,101 @@ Gemini 2.5 Flash Live Preview
 <tr>
 <th>
 
-**[Thinking](/docs/live-api/thinking)**
+**API surface and interaction style**
 
 </th>
 <th>
 
-Unified endpoint controlled by `thinkingLevel`. Omit or set `MINIMAL` for fast default responses; set `LOW`, `MEDIUM`, or `HIGH` for background reasoning and thought summaries (`includeThoughts`). `thinkingBudget` and `XHIGH` are not supported.
+[Live Interactions API](/docs/live-api/live-interactions) (WebRTC, WebSocket) and `BidiGenerateContent` (WebSocket). Turn-based dialogue with barge-in. Free and Paid tiers; `"store": false` required on Live Interactions.
 
 </th>
 <th>
 
-Supported (interleaved reasoning). `thinkingLevel` is not supported; omit from setup.
+[Live Interactions API](/docs/live-api/live-interactions) only (WebRTC recommended, WebSocket supported). Full-duplex overlapping audio-visual stream (released on `v1beta`; Free and Paid tiers; `"store": false` required).
 
 </th>
 <th>
 
-Supported (configurable background reasoning: `low`, `medium`, `high`; `minimal` is not supported). Supports thought summaries (`includeThoughts`).
+`BidiGenerateContent` (WebSocket) only. Turn-based dialogue with barge-in. Free and Paid tiers.
 
 </th>
 <th>
 
-Uses `thinkingLevel` (`minimal`, `low`, `medium`, `high`). Defaults to `minimal` to optimize for lowest latency.
+`BidiGenerateContent` (WebSocket) only. Turn-based dialogue with barge-in.
 
 </th>
 <th>
 
-Uses `thinkingBudget` to set thinking token budget.
+`BidiGenerateContent` (WebSocket) only. Turn-based dialogue with background reasoning.
+
+</th>
+<th>
+
+`BidiGenerateContent` (WebSocket) only. Turn-based dialogue.
+
+</th>
+<th>
+
+`BidiGenerateContent` (WebSocket) only. Turn-based dialogue.
 
 </th>
 </tr>
 <tr>
 <td>
 
+**[Thinking](/docs/live-api/thinking)**
+
+</td>
+<td>
+
+Unified endpoint controlled by `thinking_level` (`minimal` default/omitted, `low`, `medium`, `high`). Spoken progress updates during background reasoning. `thinkingBudget` and `XHIGH` are rejected; `includeThoughts` is accepted and ignored.
+
+</td>
+<td>
+
+Async background reasoning via `thinking_level` (`low`, `medium` default, `high`). `minimal` is rejected (`INVALID_ARGUMENT`).
+
+</td>
+<td>
+
+Unified endpoint controlled by `thinkingLevel`. Omit or set `MINIMAL` for fast default responses; set `LOW`, `MEDIUM`, or `HIGH` for background reasoning and thought summaries (`includeThoughts`). `thinkingBudget` and `XHIGH` are not supported.
+
+</td>
+<td>
+
+Supported (interleaved reasoning). `thinkingLevel` is not supported; omit from setup.
+
+</td>
+<td>
+
+Supported (configurable background reasoning: `low`, `medium`, `high`; `minimal` is not supported). Supports thought summaries (`includeThoughts`).
+
+</td>
+<td>
+
+Uses `thinkingLevel` (`minimal`, `low`, `medium`, `high`). Defaults to `minimal` to optimize for lowest latency.
+
+</td>
+<td>
+
+Uses `thinkingBudget` to set thinking token budget.
+
+</td>
+</tr>
+<tr>
+<td>
+
 **[Receiving response](/api-reference/live#BidiGenerateContentServerContent)**
+
+</td>
+<td>
+
+On `BidiGenerateContent`, emits `server_content.turn_complete: true` on each Talker turn boundary alongside `server_content.interaction_status` (`IN_PROGRESS` versus `IDLE`), matching `gemini-4-live`. On Live Interactions API, handle `output.audio.stop`, `output.interrupted`, and `interaction.status_update`.
+
+</td>
+<td>
+
+Continuous 24 kHz audio stream and rolling `output.transcript.*` keyed by `transcript_id`. Intentionally omits `output.interrupted` (keep WebSocket playback buffers near 250 ms).
 
 </td>
 <td>
@@ -139,6 +214,16 @@ Each server event contains only one content part. Parts are delivered in separat
 </td>
 <td>
 
+Supports text turns (`input` on Live Interactions; `send_client_content` with `role: "user"` and `send_realtime_input` on `BidiGenerateContent`), create-time silent history seeding on Live Interactions (`input` + `input_mode: "silent"`), and mid-session updates (`interaction.update` on API-key sessions; `send_context_update` on `BidiGenerateContent`; under `low`/`medium`/`high` thinking, declare at least one custom function at setup if updating tools mid-session). On `BidiGenerateContent`, `setup.history_config` (`initial_history_in_client_content`) and `role: "model"` turns in `client_content.turns` are rejected.
+
+</td>
+<td>
+
+Streaming 16 kHz audio and 1 FPS video, plus create-time silent history seeding (`input` + `input_mode: "silent"`) and custom-function `tools`-only mid-session `interaction.update` on API-key sessions (`system_instruction` and `google_search` updates are rejected). No mid-session discrete text turns or static files.
+
+</td>
+<td>
+
 `send_client_content` is supported throughout the session lifecycle with explicit roles (`user` or `model`). Also supports mid-session [`send_context_update`](/docs/live-api/session-management#context-updates) for `system_instruction` and `tools`.
 
 </td>
@@ -167,6 +252,16 @@ Each server event contains only one content part. Parts are delivered in separat
 <td>
 
 **[Turn coverage](/api-reference/live#RealtimeInputConfig)**
+
+</td>
+<td>
+
+Defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO` on `BidiGenerateContent`.
+
+</td>
+<td>
+
+Not applicable (continuous full-duplex audio-visual stream).
 
 </td>
 <td>
@@ -203,6 +298,16 @@ Defaults to `TURN_INCLUDES_ONLY_ACTIVITY`. The model's turn includes only the de
 </td>
 <td>
 
+Supported on WebSocket (`BidiGenerateContent` and Live Interactions `vad_mode: "manual"`). Rejected on WebRTC.
+
+</td>
+<td>
+
+Not supported (full-duplex automatic turn-taking only).
+
+</td>
+<td>
+
 Supported. Disable automatic VAD and send `activityStart` and `activityEnd` messages manually to control turn boundaries.
 
 </td>
@@ -231,6 +336,16 @@ Supported. Disable automatic VAD and send `activityStart` and `activityEnd` mess
 <td>
 
 **[Automatic VAD configuration](/docs/live-api/capabilities#configure-automatic-vad)**
+
+</td>
+<td>
+
+Supported (including telephony VAD). On Live Interactions, configure `start_of_speech_sensitivity`, `end_of_speech_sensitivity`, `prefix_padding_ms`, `silence_duration_ms`, and `activity_handling` (`start_of_activity_interrupts` or `no_interruption`).
+
+</td>
+<td>
+
+Not supported (full-duplex automatic turn-taking with no custom VAD knobs).
 
 </td>
 <td>
@@ -267,6 +382,16 @@ Supported. Configure parameters such as `start_of_speech_sensitivity`, `end_of_s
 </td>
 <td>
 
+Supported on both APIs (`NON_BLOCKING` default on Live Interactions and `BidiGenerateContent`; explicit `BLOCKING` is supported in default/`minimal` thinking mode on both APIs).
+
+</td>
+<td>
+
+Supported (async `function_call` / `function_result` on Live Interactions API only).
+
+</td>
+<td>
+
 In default/`MINIMAL` mode: supports both `NON_BLOCKING` (default) and `BLOCKING` tools, plus function response scheduling. In `LOW`/`MEDIUM`/`HIGH` mode: `NON_BLOCKING` only; scheduling is not supported.
 
 </td>
@@ -295,6 +420,16 @@ Supported (both synchronous and asynchronous).
 <td>
 
 **[Proactive audio](/docs/live-api/capabilities#proactive-audio) & [Proactive video](/docs/live-api/capabilities#proactive-video)**
+
+</td>
+<td>
+
+Proactive audio is permanently enabled (`proactive_audio: false` returns an error). Proactive video (`proactive_video: true`) is supported on both `BidiGenerateContent` and Live Interactions (`generation_config.proactivity_config`). For full-duplex continuous visual reactions, see [Duplex 1](/docs/live-api/duplex).
+
+</td>
+<td>
+
+Native full-duplex active listening and continuous 1 FPS live vision.
 
 </td>
 <td>
@@ -331,6 +466,16 @@ Proactive audio is configurable (`proactive_audio: true`). Proactive video not s
 </td>
 <td>
 
+Extended voice library (over 2,000 preset voices) across 70+ languages and custom [voice replication](/docs/voice-replication) (Tier 3 projects). Designed voices are not supported.
+
+</td>
+<td>
+
+Preset voices configured via `generation_config.speech_config` (flat object or one-element array; default `Fola`). Optimized for English; performance, consistency, and voice quality in other languages may vary. Voice replication and prompted voices are not supported.
+
+</td>
+<td>
+
 Extended voice library (over 2,000 preset voices) and custom [voice replication](/docs/voice-replication) (Tier 3 projects). Designed voices are not supported.
 
 </td>
@@ -363,6 +508,16 @@ Extended voice library (over 2,000 preset voices) and custom [voice replication]
 </td>
 <td>
 
+Not supported (omit `enable_affective_dialog`).
+
+</td>
+<td>
+
+Not applicable (native full-duplex prosody).
+
+</td>
+<td>
+
 Not supported (removed; omit `enable_affective_dialog`).
 
 </td>
@@ -390,10 +545,12 @@ Supported. Set `enable_affective_dialog` to `true` in session config.
 </tbody>
 </table>
 
-To migrate from Gemini 3.8 Live or Gemini 3.8 Live Extended Thinking to Gemini 4
-Live, see the [migration guide](/docs/models/gemini-4-live#migrating). To learn
-more about configurable thinking levels, see
-[Thinking in the Live API](/docs/live-api/thinking).
+To migrate from Gemini 4 Live or Gemini 3.8 Live to Gemini Live 1, see the
+[Gemini Live 1 migration guide](/docs/models/gemini-live-1#migrating). For
+WebRTC and WebSocket setup on the Live Interactions API, see
+[Live Interactions API](/docs/live-api/live-interactions) and
+[Full-duplex with Duplex 1](/docs/live-api/duplex). To learn more about
+configurable thinking levels, see [Thinking in the Live API](/docs/live-api/thinking).
 
 ## Establishing a connection {#establish-connection}
 
@@ -407,7 +564,7 @@ from google import genai
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 
-model = "gemini-4-live"
+model = "gemini-live-1"
 config = {"response_modalities": ["AUDIO"]}
 
 async def main():
@@ -425,7 +582,7 @@ JavaScript
 import { GoogleGenAI, Modality } from '@google/genai';
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 const config = { responseModalities: [Modality.AUDIO] };
 
 async function main() {
@@ -589,7 +746,11 @@ interactions to represent the exact sequence of events:
 > realtime stream, set
 > [`initial_history_in_client_content`](/api-reference/live#HistoryConfig)
 > to `true` in your session config's `history_config`. You can also use
-> `send_client_content` mid-session to append structured text turns.
+> `send_client_content` mid-session to append structured text turns. On
+> `gemini-live-1` over `BidiGenerateContent`, `send_client_content` supports
+> `role: "user"` turns only; `setup.history_config`
+> (`initial_history_in_client_content`) and `client_content.turns` with
+> `role: "model"` are rejected.
 
 Python
 
@@ -645,7 +806,7 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(http_options={"api_version": "v1beta"})
-model = "gemini-4-live"
+model = "gemini-live-1"
 
 config = {
     "response_modalities": ["AUDIO"],
@@ -661,10 +822,11 @@ async def main():
         )
 
         async for response in session.receive():
-            if response.server_content.model_turn:
-                print("Model turn:", response.server_content.model_turn)
-            if response.server_content.output_transcription:
-                print("Transcript:", response.server_content.output_transcription.text)
+            if response.server_content:
+                if response.server_content.model_turn:
+                    print("Model turn:", response.server_content.model_turn)
+                if response.server_content.output_transcription:
+                    print("Transcript:", response.server_content.output_transcription.text)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -676,7 +838,7 @@ JavaScript
 import { GoogleGenAI, Modality } from '@google/genai';
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 
 const config = {
   responseModalities: [Modality.AUDIO],
@@ -769,7 +931,7 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(http_options={"api_version": "v1beta"})
-model = "gemini-4-live"
+model = "gemini-live-1"
 
 config = {
     "response_modalities": ["AUDIO"],
@@ -785,7 +947,7 @@ async def main():
         )
 
         async for msg in session.receive():
-            if msg.server_content.input_transcription:
+            if msg.server_content and msg.server_content.input_transcription:
                 print('Transcript:', msg.server_content.input_transcription.text)
 
 if __name__ == "__main__":
@@ -801,7 +963,7 @@ import pkg from 'wavefile';
 const { WaveFile } = pkg;
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 
 const config = {
   responseModalities: [Modality.AUDIO],
@@ -933,24 +1095,25 @@ const config = {
 
 ### Change voice and language {#change-voice-and-language}
 
-[Gemini 4 Live](/docs/models/gemini-4-live) supports the extended voice library
+[Gemini Live 1](/docs/models/gemini-live-1) and
+[Gemini 4 Live](/docs/models/gemini-4-live) support the extended voice library
 (over 2,000 preset voices). Browse and audition preset voices in
-[Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live), or
+[Google AI Studio](https://aistudio.google.com/live?model=gemini-live-1), or
 list them programmatically with `client.voices.list(type_=["prebuilt"])`
 (`ai.voices.list({ type: ["prebuilt"] })` /
 `GET /v1beta/voices?type=prebuilt`). For
-[Tier 3 projects](/docs/rate-limits#usage-tiers), `gemini-4-live` also supports
+[Tier 3 projects](/docs/rate-limits#usage-tiers), `gemini-live-1` and `gemini-4-live` also support
 custom replicated voices created with
 [Voice replication](/docs/voice-replication). Designed voices
 ([Voice design](/docs/voice-design)) are not supported.
 
 Pass a prebuilt voice name in `speech_config.voice_config.prebuilt_voice_config`
 (or pass a prebuilt name, replicated `voice_...` ID, or stateless `voicekey_...`
-in `speech_config.voice_config.voice`). On `gemini-4-live`, `gemini-3.8-live`,
-and `gemini-3.8-live-extended-thinking`, you can also set `language_code` to a
-BCP-47 locale (including regional English locales such as `en-US`, `en-GB`,
-`en-AU`, `en-IN`, `en-NG`, and `en-SG`) to control voice language and accent
-conditioning:
+in `speech_config.voice_config.voice`). On `gemini-live-1`, `gemini-4-live`,
+`gemini-3.8-live`, and `gemini-3.8-live-extended-thinking`, you can also set
+`language_code` to a BCP-47 locale (including regional English locales such as
+`en-US`, `en-GB`, `en-AU`, `en-IN`, `en-NG`, and `en-SG`) to control voice
+language and accent conditioning:
 
 Python
 
@@ -994,13 +1157,14 @@ The Multimodal Live API supports
 
 ## Native audio capabilities {#native-audio-output}
 
-Our latest model, [Gemini 4 Live](/docs/models/gemini-4-live), features native
-audio output for natural, realistic-sounding speech and improved multilingual
-performance.
+Our latest production model, [Gemini Live 1](/docs/models/gemini-live-1) (along
+with [Gemini 4 Live](/docs/models/gemini-4-live)), features native audio output
+for natural, realistic-sounding speech and improved multilingual performance.
 
 ### Thinking {#native-audio-output-thinking}
 
-[Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) uses
+[Gemini Live 1](/docs/models/gemini-live-1) (`gemini-live-1`) and
+[Gemini 4 Live](/docs/models/gemini-4-live) (`gemini-4-live`) use
 `thinkingLevel` to control reasoning depth on a single endpoint:
 
 *   Omit `thinkingLevel` or set `MINIMAL` for fast default responses with the
@@ -1018,7 +1182,7 @@ For legacy Gemini 3.8 models, `thinkingLevel` is not supported on
 Python
 
 ```python
-model = "gemini-4-live"
+model = "gemini-live-1"
 
 config = types.LiveConnectConfig(
     response_modalities=["AUDIO"],
@@ -1034,7 +1198,7 @@ async with client.aio.live.connect(model=model, config=config) as session:
 JavaScript
 
 ```javascript
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 const config = {
   responseModalities: [Modality.AUDIO],
   thinkingConfig: {
@@ -1060,10 +1224,12 @@ await main();
 
 
 
-Additionally, you can enable thought summaries by setting `includeThoughts` to
-`true` in your configuration. See
-[Receive thought summaries](/docs/thinking#summaries) for more
-info:
+Additionally, on models that emit thought summaries (such as `gemini-4-live` and
+`gemini-3.8-live-extended-thinking`), you can enable thought summaries by
+setting `includeThoughts` to `true` in your configuration (`includeThoughts` is
+accepted and ignored on `gemini-live-1`, which does not return thought summary
+parts). See
+[Receive thought summaries](/docs/thinking#summaries) for more info:
 
 
 
@@ -1101,9 +1267,9 @@ tone.
 
 > **Note:**
 > 
-> Supported on Gemini 2.5 Flash Live only. Removed in Gemini 4 Live, Gemini 3.8
-> Live, and Gemini 3.8 Live Extended Thinking (omit `enable_affective_dialog`),
-> and not supported on Gemini 3.1 Flash Live Preview.
+> Supported on Gemini 2.5 Flash Live only. Not supported on Gemini Live 1, Gemini
+> 4 Live, Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking (omit
+> `enable_affective_dialog`), or Gemini 3.1 Flash Live Preview.
 
 To use affective dialog, set the api version to `v1beta` and set
 `enable_affective_dialog` to `true` in the setup message:
@@ -1137,10 +1303,10 @@ if the content is not relevant.
 
 > **Note:**
 > 
-> Permanently enabled on Gemini 4 Live, Gemini 3.8 Live, and Gemini 3.8 Live
-> Extended Thinking (setting `proactive_audio: false` returns an error).
-> Configurable on Gemini 2.5 Flash Live, and not supported on Gemini 3.1 Flash
-> Live Preview.
+> Permanently enabled on Gemini Live 1, Gemini 4 Live, Gemini 3.8 Live, and
+> Gemini 3.8 Live Extended Thinking (setting `proactive_audio: false` returns an
+> error). Configurable on Gemini 2.5 Flash Live, and not supported on Gemini 3.1
+> Flash Live Preview.
 
 To use it, set the api version to `v1beta` and configure the `proactivity`
 field in the setup message and set `proactive_audio` to `true`:
@@ -1171,18 +1337,19 @@ const config = {
 
 > **Note:**
 > 
-> Proactive video is supported on [Gemini 4 Live](/docs/models/gemini-4-live)
-> (`gemini-4-live`) and is off by default. It requires `proactive_audio` enabled
-> (default on `gemini-4-live`) and `turn_coverage` set to
+> Proactive video is supported on [Gemini Live 1](/docs/models/gemini-live-1)
+> (`gemini-live-1`) and [Gemini 4 Live](/docs/models/gemini-4-live)
+> (`gemini-4-live`) over `BidiGenerateContent`, and is off by default. It requires
+> `proactive_audio` enabled (default on both models) and `turn_coverage` set to
 > `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO` (default) or
 > `TURN_INCLUDES_ALL_INPUT`. Generation frequency scales with your video frame
 > rate and increases token usage.
 
 When you enable `proactivity.proactive_video` while streaming camera frames or
-screen captures via `send_realtime_input`, Gemini 4 Live watches the video
-stream and stays quiet while you work. It speaks unprompted only when the scene
-changes and visual help is useful, such as spotting a missed step or describing
-new objects entering the frame.
+screen captures via `send_realtime_input`, Gemini Live 1 and Gemini 4 Live watch
+the video stream and stay quiet while you work. The model speaks unprompted only
+when the scene changes and visual help is useful, such as spotting a missed step
+or describing new objects entering the frame.
 
 Python
 
@@ -1285,9 +1452,12 @@ from google import genai
 from google.genai import types
 
 client = genai.Client(http_options={"api_version": "v1beta"})
-model = "gemini-4-live"
+model = "gemini-live-1"
 
-config = {"response_modalities": ["AUDIO"]}
+config = {
+    "response_modalities": ["AUDIO"],
+    "output_audio_transcription": {},
+}
 
 async def main():
     async with client.aio.live.connect(model=model, config=config) as session:
@@ -1301,8 +1471,8 @@ async def main():
         # await session.send_realtime_input(audio_stream_end=True)
 
         async for response in session.receive():
-            if response.text is not None:
-                print(response.text)
+            if response.server_content and response.server_content.output_transcription:
+                print(response.server_content.output_transcription.text)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -1318,7 +1488,7 @@ import { GoogleGenAI, Modality } from '@google/genai';
 import * as fs from "node:fs";
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 const config = { responseModalities: [Modality.AUDIO] };
 
 async function live() {
@@ -1697,14 +1867,16 @@ allocation per frame for visual inputs, audio streams are tokenized at a
 fixed rate per second across all resolution settings. For more information,
 see the [Media resolution](/docs/media-resolution) guide.
 
-## Limitations {#limitations}
+## Limitations (`BidiGenerateContent`) {#limitations}
 
-Consider the following limitations of the Multimodal Live API
-when you plan your project.
+The following limitations apply to `BidiGenerateContent` sessions. For
+Live Interactions API and full-duplex constraints, see
+[Live Interactions API limitations](/docs/live-api/live-interactions#limitations)
+and [Gemini Live Duplex 1 limitations](/docs/live-api/duplex#limitations).
 
 ### Response modalities {#response-modalities}
 
-The native audio models only support `AUDIO response modality. If you need the
+The native audio models only support the `AUDIO` response modality. If you need the
 model response as text, use the [output audio transcription](/docs/live-api/capabilities#audio-transcription)
 feature.
 
@@ -1732,7 +1904,11 @@ A session has a context window limit of:
 
 ## Supported languages {#supported-languages}
 
-Multimodal Live API supports the following 99 languages.
+`gemini-live-1`, `gemini-4-live`, and previous turn-based Live API models
+support 70+ languages (99 language entries including regional variants, listed
+below). Gemini Live Duplex 1 is optimized for English with preset
+voices; performance, consistency, and voice quality in other languages may
+vary. See [Current limitations](/docs/live-api/duplex#limitations).
 
 > **Note:**
 > 
@@ -1801,7 +1977,9 @@ Multimodal Live API supports the following 99 languages.
     information on using the Live API effectively.
 - Try the Multimodal Live API in [Google AI Studio](https://aistudio.google.com/app/live).
 -   For more info about the Live API models, see
-    [Gemini 4 Live](/docs/models/gemini-4-live) and
+    [Gemini Live 1](/docs/models/gemini-live-1),
+    [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1),
+    [Gemini 4 Live](/docs/models/gemini-4-live), and
     [Gemini 4 Live Translate](/docs/models/gemini-4-live-translate) on the
     Models page.
 - Try more examples in the [Live API cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.ipynb),

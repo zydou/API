@@ -28,6 +28,14 @@ Voice Activity Detection (VAD). Designed voices are not supported.
 
 [Try in Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live)
 
+> **Note:**
+> 
+> [Gemini Live 1](/docs/models/gemini-live-1) (`gemini-live-1`) is now the
+> recommended production Live model. For full-duplex audio and video, see
+> [Gemini Live Duplex 1](/docs/models/gemini-live-duplex-1). `gemini-4-live`
+> remains available with no announced shutdown date for existing
+> `BidiGenerateContent` integrations.
+
 ## Documentation {#documentation}
 
 Read the [Live API](/docs/live-api),

@@ -354,7 +354,7 @@ except B flat.
 ## What's next {#next-steps}
 
 * See the [Lyria prompt guide](/docs/lyria-prompt-guide) for prompting strategies and keyword vocabularies,
-* Generate full songs and vocal tracks with [Lyria 3.5](/docs/music-generation),
+* Generate and edit full songs and vocal tracks with [Lyria 4 and Lyria 3.5](/docs/music-generation),
 * Instead of music, learn how to generate multi-speakers conversation using
   the [TTS models](/docs/speech-generation),
 * Discover how to generate [images](/docs/image-generation) or [videos](/docs/video),

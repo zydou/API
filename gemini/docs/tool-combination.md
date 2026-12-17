@@ -191,6 +191,62 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var getWeather = new Function
+{
+    Name = "getWeather",
+    Description = "Gets the weather for a requested city.",
+    Parameters = new Dictionary<string, object>
+    {
+        ["type"] = "object",
+        ["properties"] = new Dictionary<string, object>
+        {
+            ["city"] = new Dictionary<string, object>
+            {
+                ["type"] = "string",
+                ["description"] = "The city and state, e.g. Utqiaġvik, Alaska",
+            },
+        },
+        ["required"] = new List<string> { "city" },
+    },
+};
+
+// The Interactions API manages context automatically across tool calls.
+// The model will first use Google Search, then call getWeather.
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr(
+        "What is the northernmost city in the United States? What's the weather like there today?"),
+    Tools = new List<Tool>
+    {
+        Tool.CreateGoogleSearch(new GoogleSearch()),
+        Tool.CreateFunction(getWeather),
+    },
+});
+
+// Process steps: the interaction contains search results and a function call
+foreach (var step in response.Interaction?.Steps ?? [])
+{
+    if (step.FunctionCallStep is { } call)
+    {
+        Console.WriteLine($"Function call: {call.Name} with args: {JsonSerializer.Serialize(call.Arguments)}");
+        // In a real application, you would execute the function here
+        // and provide the result back to the model.
+    }
+}
+```
+
 REST
 
 ```bash

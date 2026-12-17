@@ -8,9 +8,18 @@
 
 The Gemini Live API allows for real-time, bidirectional interaction with Gemini
 models, supporting audio, video, and text inputs and native audio outputs. This
-guide explains how to integrate directly with the API using raw WebSockets.
+guide explains how to integrate directly with the `BidiGenerateContent` endpoint
+using raw WebSockets.
 
-[Try in AI Studio](https://aistudio.google.com/live?model=gemini-4-live) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-ephemeral-tokens-websocket) [Use coding agent skills](/docs/coding-agents)
+> **Note:**
+> 
+> Using the Live Interactions API? For native WebRTC or `gemini-live-duplex-1`
+> over `/v1beta/interactions/live`, follow the
+> [Live Interactions API guide](/docs/live-api/live-interactions) instead.
+> `gemini-live-1` works on both endpoints, while `gemini-4-live` remains available
+> on `BidiGenerateContent` for existing integrations.
+
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-live-1) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples/tree/main/gemini-live-ephemeral-tokens-websocket) [Use coding agent skills](/docs/coding-agents)
 
 ## Overview {#overview}
 
@@ -77,7 +86,7 @@ import os
 import websockets
 
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL_NAME = "gemini-4-live"
+MODEL_NAME = "gemini-live-1"
 WS_URL = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={API_KEY}"
 
 async def connect_and_configure():
@@ -133,7 +142,7 @@ JavaScript
 
 ```javascript
 const API_KEY = process.env.GEMINI_API_KEY;
-const MODEL_NAME = 'gemini-4-live';
+const MODEL_NAME = 'gemini-live-1';
 const WS_URL = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
 
 const websocket = new WebSocket(WS_URL);

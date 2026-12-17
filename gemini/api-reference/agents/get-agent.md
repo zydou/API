@@ -108,6 +108,21 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+
+var response = await client.Agents.GetAsync(agentId);
+Console.WriteLine(response.Agent?.Id);
+```
+
 ## Response {#response .hide-from-toc}
 
 **id**: `string`

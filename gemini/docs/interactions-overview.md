@@ -73,6 +73,8 @@ Interactions API:
 *   [Image generation](/docs/image-generation)
 *   [Image understanding](/docs/image-understanding)
 *   [Audio understanding](/docs/audio)
+*   [Live Interactions API (WebRTC and WebSocket)](/docs/live-api/live-interactions)
+*   [Full-duplex audio and video (Gemini Live Duplex 1)](/docs/live-api/duplex)
 *   [Video understanding](/docs/video-understanding)
 *   [Document processing](/docs/document-processing)
 *   [Function calling](/docs/function-calling)
@@ -187,6 +189,23 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Tell me a short story about a time-traveling lighthouse."),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -352,6 +371,32 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+// 1. First turn
+var turn1 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Hi, my name is Phil."),
+})).Interaction!;
+
+// 2. Second turn (chained using PreviousInteractionId)
+var turn2 = (await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("What is my name?"),
+    PreviousInteractionId = turn1.Id,
+})).Interaction!;
+
+Console.WriteLine(turn2.OutputText);
+```
+
 REST
 
 ```bash
@@ -457,8 +502,15 @@ guide](/docs/logs-datasets) for more.
 | Gemini Nano Banana 2.1 | Model | `gemini-nano-banana-2.1` |
 | Gemini 3 Pro Image | Model | `gemini-3-pro-image` |
 | Gemini 3.1 Flash Image | Model | `gemini-3.1-flash-image` |
+| Gemini 3.1 Flash Lite Image | Model | `gemini-3.1-flash-lite-image` |
+| Gemini 3.8 Flash TTS | Model | `gemini-3.8-flash-tts` |
+| Gemini 3.8 Flash-Lite TTS | Model | `gemini-3.8-flash-lite-tts` |
 | Gemini 3.1 Flash TTS Preview | Model | `gemini-3.1-flash-tts-preview` |
+| Gemini Live 1 | Model (Live Interactions) | `gemini-live-1` |
+| Gemini Live Duplex 1 | Model (Live Interactions) | `gemini-live-duplex-1` |
 | Gemini Transcribe 1 | Model | `gemini-transcribe-1` |
+| Gemini Omni 1.2 Flash | Model | `gemini-omni-1.2-flash` |
+| Genie 4 | Model | `genie-4` |
 | Gemma 4 31B IT | Model | `gemma-4-31b-it` |
 | Gemma 4 26B MoE IT | Model | `gemma-4-26b-a4b-it` |
 | Lyria 4 | Model | `lyria-4` |
@@ -466,7 +518,7 @@ guide](/docs/logs-datasets) for more.
 | Lyria 3 Clip Preview | Model | `lyria-3-clip-preview` |
 | Lyria 3 Pro Preview | Model | `lyria-3-pro-preview` |
 | Deep Research Preview | Agent | `deep-research-preview-04-2026` |
-| Deep Research Preview | Agent | `deep-research-max-preview-04-2026` |
+| Deep Research Max Preview | Agent | `deep-research-max-preview-04-2026` |
 | Antigravity Preview | Agent | `antigravity-preview-09-2026` |
 
 ## SDKs {#sdk}

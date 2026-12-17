@@ -135,6 +135,23 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-carbon",
+    Input = InteractionsInput.CreateStr("Explain how AI works in a few words"),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 CLI
 
 ```bash
@@ -172,7 +189,7 @@ Gemini 4 Hydrogen — Brings cutting-edge intelligence to everyone, with speed a
 
 [Try in AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen) [/docs/models/gemini-4-hydrogen](/docs/models/gemini-4-hydrogen)
 
-Gemini Decision 2 — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
+Gemini Decision — Specialized multimodal model for fast, calibrated yes/no, choice, and rubric score decisions with zero output tokens.
 
 *   *Model code* **gemini-decision-2**
 *   *Context* **256K tokens**
@@ -312,7 +329,7 @@ client = genai.Client(http_options={"api_version": "v1beta"})
 async def main():
     config = types.LiveConnectConfig(response_modalities=["AUDIO"])
     async with client.aio.live.connect(
-        model="gemini-4-live", config=config
+        model="gemini-live-1", config=config
     ) as session:
         await session.send_client_content(
             turns={"parts": [{"text": "Hello! Tell me a quick fun fact."}]}
@@ -333,7 +350,7 @@ import { GoogleGenAI, Modality } from "@google/genai";
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
 const session = await ai.live.connect({
-  model: "gemini-4-live",
+  model: "gemini-live-1",
   config: { responseModalities: [Modality.AUDIO] },
   callbacks: {
     onmessage: (message) => {
@@ -354,12 +371,13 @@ session.sendClientContent({
 Build real-time, bidirectional voice and video agents with sub-second latency,
 natural barge-in, and live tool calling.
 
-*    **Real-time WebSocket streaming** for audio and
-    video
-*    **Natural voice activity detection** and
-    interruption handling
-*    **Expressive multilingual voices** with proactive
-    audio
+*    **WebRTC and WebSocket streaming** with
+    [Gemini Live 1](/docs/models/gemini-live-1) and
+    [Gemini Live Duplex 1](/docs/live-api/duplex)
+*    **Natural barge-in and full-duplex audio-visual
+    streaming** for low-latency voice agents and real-time peers
+*    **Over 2,000 expressive voices** across 70+
+    languages with configurable thinking
 
 [Read docs](/docs/live-api)
 
@@ -1058,6 +1076,28 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+using Google.GenAI.Types;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+
+var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = "antigravity-preview-09-2026",
+    Input = InteractionsInput.CreateStr(
+        "Research the top 5 sustainable fashion brands, " +
+        "compare their materials and pricing tiers, and " +
+        "build an interactive dashboard in analysis.html."),
+    Environment = "remote",
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 CLI

@@ -844,6 +844,32 @@ System.out.println(
         + trigger.interaction().flatMap(CreateAgentInteraction::agent).orElse(null));
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Agents;
+using Google.GenAI.Interactions.Models.Interactions;
+using Google.GenAI.Interactions.Models.Triggers;
+using HttpOptions = Google.GenAI.Types.HttpOptions;
+
+var client = new Client(httpOptions: new HttpOptions { ApiVersion = "v1beta" });
+var response = await client.Triggers.CreateAsync(new TriggerCreateParams
+{
+    Schedule = "0 9 * * *",
+    TimeZone = "America/New_York",
+    Interaction = new CreateAgentInteraction
+    {
+        Agent = "antigravity-preview-09-2026",
+        Input = "Summarize top news stories.",
+        Environment = "remote",
+    },
+});
+var triggerId = response.Trigger?.Id;
+Console.WriteLine($"{triggerId} {response.Trigger?.Interaction?.Agent}");
+```
+
 ## Response {#response .hide-from-toc}
 
 **schedule**: required `string`

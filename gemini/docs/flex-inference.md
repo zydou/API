@@ -118,6 +118,24 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Analyze this dataset for trends..."),
+    ServiceTier = ServiceTier.Flex,
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell
@@ -180,9 +198,12 @@ return standard error codes:
 
 ### Client responsibility {#client}
 
-* **No server-side fallback**: To prevent unexpected charges, the system won't
-  automatically upgrade a Flex request to the Standard tier if Flex capacity is
-  full.
+* **No server-side fallback on supported models**: To prevent unexpected charges,
+  the system won't automatically upgrade a Flex request on a Flex-supported
+  model to the Standard tier if Flex capacity is full. If you request `flex` on
+  an unsupported Standard-only model, the API either silently falls back to
+  `standard` or returns `400 invalid_request`. Fallback requests are billed at
+  Standard rates and report `standard` in the response `service_tier` field.
 
 * **Retries**: You must implement your own client-side retry logic with
   exponential backoff.
@@ -299,6 +320,22 @@ func main() {
     }
     _ = res
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { Timeout = 900000 });
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("why is the sky blue?"),
+    ServiceTier = ServiceTier.Flex,
+});
 ```
 
 ## Implement retries {#retries}
@@ -504,6 +541,55 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+const int maxRetries = 3;
+const int baseDelay = 5;
+Interaction? interaction = null;
+
+for (int attempt = 0; attempt < maxRetries; attempt++)
+{
+    try
+    {
+        var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+        {
+            Model = "gemini-4-hydrogen",
+            Input = InteractionsInput.CreateStr("Analyze this batch statement."),
+            ServiceTier = ServiceTier.Flex,
+        });
+        interaction = response.Interaction;
+        break;
+    }
+    catch (Exception)
+    {
+        if (attempt < maxRetries - 1)
+        {
+            int delay = baseDelay * (1 << attempt); // Exponential Backoff
+            Console.WriteLine($"Flex busy, retrying in {delay}s...");
+            await Task.Delay(TimeSpan.FromSeconds(delay));
+        }
+        else
+        {
+            Console.WriteLine("Flex exhausted, falling back to Standard...");
+            var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+            {
+                Model = "gemini-4-hydrogen",
+                Input = InteractionsInput.CreateStr("Analyze this batch statement."),
+            });
+            interaction = response.Interaction;
+        }
+    }
+}
+
+Console.WriteLine(interaction?.OutputText);
+```
+
 ## Pricing {#pricing}
 
 Flex inference is priced at 50% of the [standard API](/docs/pricing)
@@ -519,6 +605,8 @@ The following models support Flex inference:
 | [Gemini 4 Neon](/docs/models/gemini-4-neon) | ✔️ |
 | [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | ✔️ |
 | [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash) | ✔️ |
+| [Gemini 3.8 Flash TTS](/docs/models/gemini-3.8-flash-tts) | ✔️ |
+| [Gemini 3.8 Flash-Lite TTS](/docs/models/gemini-3.8-flash-lite-tts) | ✔️ |
 | [Gemini 3.6 Flash](/docs/models/gemini-3.6-flash) | ✔️ |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | ✔️ |
 | [Gemini 3.1 Flash-Lite](/docs/models/gemini-3.1-flash-lite) | ✔️ |

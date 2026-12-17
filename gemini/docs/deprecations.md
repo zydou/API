@@ -293,7 +293,7 @@ No shutdown date announced
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>
@@ -315,7 +315,7 @@ No shutdown date announced
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>
@@ -1139,12 +1139,12 @@ Recommended replacement
 <tr>
 <th>
 
-`gemini-transcribe-live-1`
+`gemini-live-1`
 
 </th>
 <th>
 
-December 10, 2026
+December 16, 2026
 
 </th>
 <th>
@@ -1153,6 +1153,42 @@ No shutdown date announced
 
 </th>
 <th></th>
+</tr>
+<tr>
+<td>
+
+`gemini-live-duplex-1` (`v1beta`)
+
+</td>
+<td>
+
+December 16, 2026
+
+</td>
+<td>
+
+No shutdown date announced
+
+</td>
+<td></td>
+</tr>
+<tr>
+<td>
+
+`gemini-transcribe-live-1`
+
+</td>
+<td>
+
+December 10, 2026
+
+</td>
+<td>
+
+No shutdown date announced
+
+</td>
+<td></td>
 </tr>
 <tr>
 <td>
@@ -1208,7 +1244,7 @@ No shutdown date announced
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>
@@ -1230,7 +1266,7 @@ No shutdown date announced
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>
@@ -1259,7 +1295,7 @@ No shutdown date announced
 </tbody>
 </table>
 
-### Preview models {#live-api-preview-models}
+### Preview and experimental models {#live-api-preview-models}
 
 <table>
 <thead>
@@ -1327,7 +1363,7 @@ No shutdown date announced
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>
@@ -1349,7 +1385,7 @@ March 31, 2027
 </td>
 <td>
 
-`gemini-4-live`
+`gemini-live-1`
 
 </td>
 </tr>

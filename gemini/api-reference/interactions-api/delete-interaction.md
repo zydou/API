@@ -111,6 +111,19 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using System;
+using Google.GenAI;
+
+var client = new Client();
+
+
+await client.Interactions.DeleteAsync(interactionId);
+Console.WriteLine("Interaction deleted successfully.");
+```
+
 ## Response {#response .hide-from-toc}
 
 Empty response.

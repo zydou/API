@@ -172,6 +172,36 @@ func main() {
 }
 ```
 
+
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var uploadedFile = await client.Files.UploadAsync("path/to/image.jpg");
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this image:" }),
+        Content.CreateImage(new ImageContent
+        {
+            Uri = uploadedFile.Uri,
+            MimeType = ImageContentMimeType.Of(uploadedFile.MimeType ?? "image/jpeg"),
+            Resolution = MediaResolution.High,
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
+```
+
 REST
 
 ```shell

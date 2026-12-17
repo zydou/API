@@ -7,8 +7,8 @@
 # Lyria 3 Clip preview
 
 Lyria 3 Clip Preview is Google's model optimized for generating short
-musical clips, loops, and previews. It generates 30-second high-quality, 48kHz
-stereo audio from text prompts or image inputs.
+musical clips, loops, and previews. It generates 30-second, 44.1 kHz
+stereo MP3 audio from text prompts or image inputs.
 
 [Try in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=lyria-3-clip-preview)
 
@@ -43,7 +43,7 @@ Model code
 </th>
 <th>
 
-`lyria-3-clip-preview`
+`lyria-3-clip-preview`, `lyria-3-pro-preview`
 
 </th>
 </tr>
@@ -83,7 +83,7 @@ Capabilities
 </td>
 <td>
 
-[**Audio generation**](/docs/speech-generation)
+[**Music generation**](/docs/music-generation)
 Supported
 
 [**Code execution**](/docs/code-execution)

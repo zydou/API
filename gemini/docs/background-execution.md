@@ -107,6 +107,24 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-4-hydrogen",
+    Input = InteractionsInput.CreateStr("Write a guide on space exploration."),
+    Background = true,
+});
+
+Console.WriteLine($"Created background interaction ID: {response.Interaction?.Id}");
+```
+
 REST
 
 ```bash
@@ -311,6 +329,32 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var interaction = (await client.Interactions.GetAsync("YOUR_INTERACTION_ID")).Interaction!;
+
+while (interaction.Status == InteractionStatus.InProgress)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    interaction = (await client.Interactions.GetAsync(interaction.Id!)).Interaction!;
+}
+
+if (interaction.Status == InteractionStatus.Completed)
+{
+    Console.WriteLine(interaction.OutputText);
+}
+else
+{
+    Console.WriteLine($"Finished with status: {interaction.Status}");
+}
+```
+
 REST
 
 ```bash
@@ -328,7 +372,7 @@ gemini-api agent status YOUR_INTERACTION_ID -o json
 
 > **Note:**
 > 
-> `output_text` is an SDK-only convenience property (`outputText()` in Java, `OutputText` in Go) and is not included in raw REST responses. When polling via REST directly, read the `text` content items from one or more trailing `model_output` steps in `steps`.
+> `output_text` is an SDK-only convenience property (`outputText()` in Java, `OutputText` in Go and C#) and is not included in raw REST responses. When polling via REST directly, read the `text` content items from one or more trailing `model_output` steps in `steps`.
 
 ### Streaming pattern {#streaming-pattern}
 
@@ -530,6 +574,62 @@ func main() {
             continue
         }
         _ = stream.Close()
+    }
+}
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Requests;
+
+var client = new Client();
+var interactionId = "YOUR_INTERACTION_ID";
+string? lastEventId = null;
+var completed = false;
+
+while (!completed)
+{
+    try
+    {
+        var response = await client.Interactions.GetAsync(
+            interactionId,
+            new GetInteractionByIdOptions
+            {
+                Stream = true,
+                LastEventId = lastEventId,
+            });
+
+        if (response.InteractionSSEStreamEvent != null)
+        {
+            await foreach (var sseEvent in response.InteractionSSEStreamEvent)
+            {
+                var stepDelta = sseEvent.GetDataStepDelta();
+                if (stepDelta != null)
+                {
+                    if (stepDelta.EventId != null)
+                    {
+                        lastEventId = stepDelta.EventId;
+                    }
+                    var textDelta = stepDelta.GetDeltaText();
+                    if (textDelta != null)
+                    {
+                        Console.Write(textDelta.Text);
+                    }
+                }
+                else if (sseEvent.GetDataInteractionCompleted() != null)
+                {
+                    completed = true;
+                    break;
+                }
+            }
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"\n[Connection lost: {ex.Message}. Reconnecting in 3s...]");
+        await Task.Delay(TimeSpan.FromSeconds(3));
     }
 }
 ```
@@ -751,6 +851,46 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client(httpOptions: new Google.GenAI.Types.HttpOptions { ApiVersion = "v1beta" });
+const string agentModel = "antigravity-preview-09-2026";
+
+// First interaction: Provision sandbox environment and execute first instruction
+var interaction1 = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = agentModel,
+    Input = InteractionsInput.CreateStr("Create a folder named project/ and write hello.py inside."),
+    Environment = "remote",
+    Background = true,
+})).Interaction!;
+
+// Wait for completion
+while (true)
+{
+    var check = (await client.Interactions.GetAsync(interaction1.Id!)).Interaction!;
+    if (check.Status != InteractionStatus.InProgress)
+    {
+        break;
+    }
+    await Task.Delay(TimeSpan.FromSeconds(2));
+}
+
+// Second interaction: Chain using PreviousInteractionId and Environment
+var interaction2 = (await client.Interactions.CreateAsync(new CreateAgentInteraction
+{
+    Agent = agentModel,
+    Input = InteractionsInput.CreateStr("List all files in the project/ directory."),
+    PreviousInteractionId = interaction1.Id,
+    Environment = "remote",
+    Background = true,
+})).Interaction!;
+```
+
 REST
 
 ```bash
@@ -866,6 +1006,20 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+// Cancel a running interaction
+await client.Interactions.CancelAsync("YOUR_INTERACTION_ID");
+
+// Delete the interaction record entirely
+await client.Interactions.DeleteAsync("YOUR_INTERACTION_ID");
 ```
 
 REST

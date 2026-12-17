@@ -24,6 +24,16 @@ Tool
 </th>
 <th>
 
+Gemini Live 1
+
+</th>
+<th>
+
+Gemini Live Duplex 1
+
+</th>
+<th>
+
 Gemini 4 Live
 
 </th>
@@ -63,6 +73,16 @@ Supported
 </th>
 <th>
 
+Supported (Live Interactions API)
+
+</th>
+<th>
+
+Supported
+
+</th>
+<th>
+
 Supported
 
 </th>
@@ -86,6 +106,16 @@ Supported
 <td>
 
 **Function calling**
+
+</td>
+<td>
+
+Supported (synchronous and [asynchronous](/docs/live-api/tools#async-function-calling) in default/MINIMAL mode on both Live Interactions API and `BidiGenerateContent`; [asynchronous only](/docs/live-api/tools#async-function-calling) in LOW/MEDIUM/HIGH mode)
+
+</td>
+<td>
+
+Supported ([asynchronous](/docs/live-api/live-interactions#tools) on Live Interactions API only)
 
 </td>
 <td>
@@ -145,11 +175,31 @@ Not supported
 Not supported
 
 </td>
+<td>
+
+Not supported
+
+</td>
+<td>
+
+Not supported
+
+</td>
 </tr>
 <tr>
 <td>
 
 **Code execution**
+
+</td>
+<td>
+
+Not supported
+
+</td>
+<td>
+
+Not supported
 
 </td>
 <td>
@@ -209,9 +259,26 @@ Not supported
 Not supported
 
 </td>
+<td>
+
+Not supported
+
+</td>
+<td>
+
+Not supported
+
+</td>
 </tr>
 </tbody>
 </table>
+
+> **Note:**
+> 
+> Using the Live Interactions API? `gemini-live-1` and `gemini-live-duplex-1` use
+> `function_call` and `function_result` JSON events on the Live Interactions API
+> (WebRTC and WebSocket). See
+> [Async function calling and Google Search on Live Interactions](/docs/live-api/live-interactions#tools).
 
 ## Function calling {#function-calling}
 
@@ -242,7 +309,7 @@ from google.genai import types
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 
-model = "gemini-4-live"
+model = "gemini-live-1"
 
 # Simple function definitions
 turn_on_the_lights = {"name": "turn_on_the_lights"}
@@ -292,7 +359,7 @@ import pkg from 'wavefile'; // npm install wavefile
 const { WaveFile } = pkg;
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 
 // Simple function definitions
 const turn_on_the_lights = { name: "turn_on_the_lights" } // , description: '...', parameters: { ... }
@@ -413,33 +480,43 @@ environment, generating subsequent [BidiGenerateContentToolCall](/api-reference/
 
 ## Asynchronous function calling {#async-function-calling}
 
-On [`gemini-4-live`](/docs/models/gemini-4-live) and
+On [`gemini-live-1`](/docs/models/gemini-live-1),
+[`gemini-4-live`](/docs/models/gemini-4-live), and
 [`gemini-3.8-live`](/docs/models/gemini-3.8-live), function calling runs
 asynchronously (`NON_BLOCKING`) by default, allowing you to continue interacting
 with the model while functions execute. To pause interactions until tool results
 return, explicitly set `behavior` to `BLOCKING` (supported in default/`MINIMAL`
-thinking mode on `gemini-4-live`, and on `gemini-3.8-live`).
+thinking mode on `gemini-live-1` across both `BidiGenerateContent` and the Live
+Interactions API, on `gemini-4-live`, and on `gemini-3.8-live`).
 
 > **Note:**
 > 
->  When `thinking_level` on `gemini-4-live` is `LOW`,
-> `MEDIUM`, or `HIGH`, only `NON_BLOCKING` function declarations are allowed, and
-> function response scheduling (`SILENT`, `WHEN_IDLE`, `INTERRUPT`) is not
-> supported. Asynchronous calling is also required on
-> `gemini-3.8-live-extended-thinking`. Legacy `gemini-3.1-flash-live-preview` does
-> not support asynchronous calling and always pauses execution until you send the
-> tool response.
+>  When `thinking_level` on `gemini-live-1` or
+> `gemini-4-live` is `LOW`, `MEDIUM`, or `HIGH`, only `NON_BLOCKING` function
+> declarations are allowed, and function response scheduling (`SILENT`,
+> `WHEN_IDLE`, `INTERRUPT`) is not supported. On `gemini-live-1` over
+> `BidiGenerateContent`, `tool_call_cancellation` is only emitted on interruption
+> for functions explicitly declared `behavior: BLOCKING` in default/`MINIMAL`
+> mode (never for `NON_BLOCKING` or default-behavior functions, and never when
+> `thinking_level` is `LOW`, `MEDIUM`, or `HIGH`). Asynchronous calling is also
+> required on `gemini-live-duplex-1` (Live Interactions API) and
+> `gemini-3.8-live-extended-thinking`. On `gemini-live-duplex-1`, keep client tool
+> calls short: tools that take longer than about 20 seconds can cause filler
+> speech or made-up answers (see
+> [Background reasoning and async tools in Duplex 1](/docs/live-api/duplex#async-tools)).
+> Legacy `gemini-3.1-flash-live-preview` does not support asynchronous calling and
+> always pauses execution until you send the tool response.
 
 You can explicitly configure `behavior` per function declaration:
 
 Python
 
 ```python
-# Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+# Non-blocking function definition (default on gemini-live-1, gemini-4-live, and gemini-3.8-live)
 turn_on_the_lights = {"name": "turn_on_the_lights", "behavior": "NON_BLOCKING"}
 
 # Blocking function definition (pauses interaction until tool response;
-# supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+# supported in default/MINIMAL mode on gemini-live-1 and gemini-4-live, and on gemini-3.8-live)
 turn_off_the_lights = {"name": "turn_off_the_lights", "behavior": "BLOCKING"}
 ```
 
@@ -448,11 +525,11 @@ JavaScript
 ```javascript
 import { GoogleGenAI, Modality, Behavior } from '@google/genai';
 
-// Non-blocking function definition (default on gemini-4-live and gemini-3.8-live)
+// Non-blocking function definition (default on gemini-live-1, gemini-4-live, and gemini-3.8-live)
 const turn_on_the_lights = { name: "turn_on_the_lights", behavior: Behavior.NON_BLOCKING };
 
 // Blocking function definition (pauses interaction until tool response;
-// supported in default/MINIMAL mode on gemini-4-live and on gemini-3.8-live)
+// supported in default/MINIMAL mode on gemini-live-1 and gemini-4-live, and on gemini-3.8-live)
 const turn_off_the_lights = { name: "turn_off_the_lights", behavior: Behavior.BLOCKING };
 
 const tools = [{ functionDeclarations: [turn_on_the_lights, turn_off_the_lights] }];
@@ -478,14 +555,12 @@ Python
 
 ```python
 # for a non-blocking function definition, apply scheduling in the function response:
-  function_response = types.FunctionResponse(
-      id=fc.id,
-      name=fc.name,
-      response={
-          "result": "ok",
-          "scheduling": "INTERRUPT" # Can also be WHEN_IDLE or SILENT
-      }
-  )
+function_response = types.FunctionResponse(
+    id=fc.id,
+    name=fc.name,
+    response={"result": "ok"},
+    scheduling="INTERRUPT",  # Can also be WHEN_IDLE or SILENT
+)
 ```
 
 JavaScript
@@ -499,9 +574,9 @@ const functionResponse = {
   name: fc.name,
   response: {
     result: "ok",
-    scheduling: FunctionResponseScheduling.INTERRUPT // Can also be WHEN_IDLE or SILENT
-  }
-}
+  },
+  scheduling: FunctionResponseScheduling.INTERRUPT, // Can also be WHEN_IDLE or SILENT
+};
 ```
 
 ## Grounding with Google Search {#google-search}
@@ -521,7 +596,7 @@ from google.genai import types
 
 client = genai.Client(http_options={"api_version": "v1beta"})
 
-model = "gemini-4-live"
+model = "gemini-live-1"
 
 tools = [{'google_search': {}}]
 config = {"response_modalities": ["AUDIO"], "tools": tools}
@@ -541,15 +616,9 @@ async def main():
                 if chunk.data is not None:
                     wf.writeframes(chunk.data)
 
-                # The model might generate and execute Python code to use Search
-                model_turn = chunk.server_content.model_turn
-                if model_turn:
-                    for part in model_turn.parts:
-                        if part.executable_code is not None:
-                            print(part.executable_code.code)
-
-                        if part.code_execution_result is not None:
-                            print(part.code_execution_result.output)
+                # Inspect Google Search grounding metadata when returned
+                if chunk.server_content.grounding_metadata:
+                    print(chunk.server_content.grounding_metadata)
 
         wf.close()
 
@@ -566,7 +635,7 @@ import pkg from 'wavefile'; // npm install wavefile
 const { WaveFile } = pkg;
 
 const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
-const model = 'gemini-4-live';
+const model = 'gemini-live-1';
 
 const tools = [{ googleSearch: {} }]
 const config = {
@@ -632,15 +701,12 @@ async function live() {
 
   let combinedData = '';
   for (const turn of turns) {
-    if (turn.serverContent && turn.serverContent.modelTurn && turn.serverContent.modelTurn.parts) {
+    if (turn.serverContent?.groundingMetadata) {
+      console.debug('groundingMetadata:', turn.serverContent.groundingMetadata);
+    }
+    if (turn.serverContent?.modelTurn?.parts) {
       for (const part of turn.serverContent.modelTurn.parts) {
-        if (part.executableCode) {
-          console.debug('executableCode: %s\n', part.executableCode.code);
-        }
-        else if (part.codeExecutionResult) {
-          console.debug('codeExecutionResult: %s\n', part.codeExecutionResult.output);
-        }
-        else if (part.inlineData && typeof part.inlineData.data === 'string') {
+        if (part.inlineData && typeof part.inlineData.data === 'string') {
           combinedData += atob(part.inlineData.data);
         }
       }

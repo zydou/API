@@ -28,7 +28,9 @@ three requirements:
    with an active Cloud Billing account. Custom domains are not available on the
    [Google Cloud Starter Tier](/docs/aistudio-deploying#about-the-starter-tier).
    If your app uses Starter Tier, click **Upgrade to continue** on the **Custom
-   domains** card in the **Publish** panel to attach a billing account.
+   domains** card in the **Publish** panel, or open
+   `https://console.cloud.google.com/welcome?project={PROJECT_ID}` in the Google
+   Cloud console to attach a billing account.
 2. **IAM permissions**: Your Google Account needs **Owner** (`roles/owner`) or
    **Editor** (`roles/editor`) on the project. Alternatively, grant **Cloud
    Domains Admin** (`roles/domains.admin`), **DNS Administrator**
