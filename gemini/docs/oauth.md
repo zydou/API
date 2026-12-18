@@ -161,19 +161,31 @@ curl -X GET https://generativelanguage.googleapis.com/v1/models \
 
 ### Python {#python}
 
-In python the client libraries should find them automatically:
+In Python, `google-auth` can find Application Default Credentials automatically:
 
 ```bash
-pip install google-genai
+pip install google-auth requests
 ```
 
 A minimal script to test it might be:
 
 ```python
-from google import genai
+import google.auth
+from google.auth.transport.requests import AuthorizedSession
 
-client = genai.Client()
-print('Available base models:', [m.name for m in client.models.list()])
+creds, _ = google.auth.default()
+authed_session = AuthorizedSession(creds)
+
+response = authed_session.get(
+    'https://generativelanguage.googleapis.com/v1beta/models'
+)
+response.raise_for_status()
+
+print('Available base models:', [
+    m['name']
+    for m in response.json().get('models', [])
+    if 'generateContent' in m.get('supportedGenerationMethods', [])
+])
 ```
 
 ## Manage credentials yourself [Python] {#manage-credentials}
@@ -187,23 +199,20 @@ of procedure, for other languages, available in the
 
 ### 1. Install the necessary libraries {#install-libs}
 
-Install the Google client library for Python, and the Gemini client library.
+Install the Google client and authentication libraries for Python.
 
 ```posix-terminal
 pip install --upgrade -q google-api-python-client google-auth-httplib2 google-auth-oauthlib
-
-pip install google-genai
 ```
 
 ### 2. Write the credential manager {#write-credentials}
 
 To minimize the number of times you have to click through the authorization
 screens, create a file called `load_creds.py` in your working directory to
-caches a `token.json` file that it can reuse later, or refresh if it expires.
+cache a `token.json` file that it can reuse later, or refresh if it expires.
 
-Start with the
-following code to convert the `client_secret.json` file to a token usable with
-`genai.configure`:
+Start with the following code to convert the `client_secret.json` file into
+credentials that you can use with `AuthorizedSession`:
 
 ```python
 import os.path
@@ -245,16 +254,22 @@ def load_creds():
 Now create your `script.py`:
 
 ```python
-import pprint
-from google import genai
+from google.auth.transport.requests import AuthorizedSession
 from load_creds import load_creds
 
 creds = load_creds()
+authed_session = AuthorizedSession(creds)
 
-client = genai.Client(credentials=creds)
+response = authed_session.get(
+    'https://generativelanguage.googleapis.com/v1beta/models'
+)
+response.raise_for_status()
 
-print()
-print('Available base models:', [m.name for m in client.models.list()])
+print('Available base models:', [
+    m['name']
+    for m in response.json().get('models', [])
+    if 'generateContent' in m.get('supportedGenerationMethods', [])
+])
 ```
 
 ### 4. Run your program {#run-program}

@@ -89,9 +89,10 @@ Verify that your model parameters are within the following values:
 | **Model parameter** | **Values (range)** |
 | :--- | :--- |
 | Candidate count | 1-8 (integer, unsupported on Gemini 3 and 4) |
-| Temperature | 0.0-1.0 (ignored on Gemini 3.6+ and 4; keep at default on earlier Gemini 3 models) |
+| Temperature | 0.0-2.0. Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash, Gemini 3.8 Flash, and Gemini 4 models silently ignore in-range values (HTTP `200` with no warning). Keep at default on earlier Gemini 3 models. |
 | Max output tokens | Use the [models page](/docs/models) to determine the maximum number of tokens for the model you are using. |
-| TopP | 0.0-1.0 (ignored on Gemini 3.6+ and 4; keep at default on earlier Gemini 3 models) |
+| TopP | 0.0-1.0. Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash, Gemini 3.8 Flash, and Gemini 4 models silently ignore in-range values (HTTP `200` with no warning). Keep at default on earlier Gemini 3 models. |
+| TopK | Non-negative integer (`generateContent` only). Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash, Gemini 3.8 Flash, and Gemini 4 models silently ignore in-range values (HTTP `200` with no warning). The Interactions API returns `400` for `top_k`. Keep at default on earlier Gemini 3 models. |
 
 In addition to checking parameter values, make sure you're using the correct
 [API version](/api-reference/api-versions) (e.g., `/v1` or `/v1beta`) and
@@ -135,13 +136,13 @@ sampling parameters, you can also use a higher temperature.
 
 > **Note:**
 > 
-> The `temperature`, `top_p`, and `top_k` parameters control how earlier models
-> generate responses. Gemini 4 and Gemini 3.6+ models ignore custom values for
-> `temperature`, `top_p`, and `top_k` and return deprecation warning headers (and
-> will return `400` errors in a future release). Remove `temperature`, `top_p`,
-> and `top_k` from your request configurations. For earlier Gemini 3 models, keep
-> these parameters at their default values to avoid degraded reasoning
-> performance.
+> Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash,
+> Gemini 3.8 Flash, all Gemini 4 models, and future releases deprecate
+> `temperature`, `top_p`, and `top_k`. These models silently ignore in-range
+> custom values with HTTP `200` and no warning (on the Interactions API, `top_k`
+> returns `400`). Out-of-range values return `400`, and future models may return
+> `400` for any custom value. Remove these parameters from your requests, or keep
+> defaults on earlier Gemini 3 models.
 
 ## Repetitive tokens issue {#repetitive-tokens}
 

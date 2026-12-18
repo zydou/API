@@ -473,7 +473,13 @@ You can also override default generation parameters, such as
 
 > **Note:**
 > 
-> Gemini 4 and Gemini 3.6+ models ignore custom values for `temperature`, `top_p`, and `top_k` and return deprecation warning headers. Remove these sampling parameters from your requests.
+> Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash,
+> Gemini 3.8 Flash, all Gemini 4 models, and future releases deprecate
+> `temperature`, `top_p`, and `top_k`. These models silently ignore in-range
+> custom values with HTTP `200` and no warning (on the Interactions API, `top_k`
+> returns `400`). Out-of-range values return `400`, and future models may return
+> `400` for any custom value. Remove these parameters from your requests, or keep
+> defaults on earlier Gemini 3 models.
 
 Python
 
