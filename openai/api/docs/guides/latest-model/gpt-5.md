@@ -36,7 +36,7 @@ We’ve seen significant gains from applying these best practices and adopting o
 
 ### Agentic workflow predictability
 
-We trained GPT-5 with developers in mind: we’ve focused on improving tool calling, instruction following, and long-context understanding to serve as the best foundation model for agentic applications. If adopting GPT-5 for agentic and tool calling flows, we recommend upgrading to the [Responses API](https://developers.openai.com/api/reference/resources/responses), where reasoning is persisted between tool calls, leading to more efficient and intelligent outputs.
+We trained GPT-5 with developers in mind: we’ve focused on improving tool calling, instruction following, and long-context understanding to serve as the best foundation model for agentic applications. If adopting GPT-5 for agentic and tool calling flows, we recommend upgrading to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), where reasoning is persisted between tool calls, leading to more efficient and intelligent outputs.
 
 #### Controlling agentic eagerness
 

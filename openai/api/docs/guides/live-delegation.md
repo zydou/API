@@ -48,7 +48,7 @@ Add this delegation configuration when [creating your Live session](https://deve
 
 ```typescript
 export const session = {
-  model: "gpt-live-1.1",
+  model: "gpt-live-1.2",
   delegation: {
     type: "responses",
     responses: {
@@ -63,7 +63,7 @@ export const session = {
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1.1",
+    "model": "gpt-live-1.2",
     "delegation": {
         "type": "responses",
         "responses": {
@@ -80,7 +80,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1.1", Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{Model: "gpt-6-luna", Instructions: openai.String("[Your backend prompt]")}}}}
+var session = live.SessionConfigParam{Model: "gpt-live-1.2", Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{Model: "gpt-6-luna", Instructions: openai.String("[Your backend prompt]")}}}}
 ```
 
 ```java
@@ -88,7 +88,7 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1.1")
+        .model("gpt-live-1.2")
         .responsesDelegation(
             ResponsesDelegationConfig.builder()
                 .model("gpt-6-luna")
@@ -100,7 +100,7 @@ var session =
 ```ruby
 require "openai"
 session = OpenAI::Models::Live::SessionConfig.new(
-  model: "gpt-live-1.1", delegation: {
+  model: "gpt-live-1.2", delegation: {
     type: :responses,
     responses: {
       model: "gpt-6-luna",
@@ -128,6 +128,29 @@ Send `session.update` with changes in `session.delegation.responses` to update t
 To switch between Responses and client delegation, create a new Live session. Updating `delegation` to `null` selects client mode, so sending it to a running Responses session fails with `immutable_field_update`.
 
 These settings use familiar Responses concepts, but Live supports a subset of the standalone Responses API. Live supplies conversation context and initiates delegated work. Configure the backend through the session; the Live `response.create` command uses that configuration and does not accept a standalone Responses request body.
+
+### Include the caller’s audio
+
+Set `session.delegation.responses.include_input_audio` to `true` when you create the session. Each delegated request includes the transcript and up to 15 seconds of available audio from the end of the caller’s latest turn. The default is `false`.
+
+Choose a Responses model that supports audio input, such as [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra). Add this configuration to `session`.
+
+```json
+{
+  "delegation": {
+    "type": "responses",
+    "responses": {
+      "model": "gpt-6.3-astra",
+      "include_input_audio": true
+    }
+  }
+}
+```
+
+To change `include_input_audio`, start a new session. When switching models with `session.update`, choose another model that supports audio input. In client mode, your application supplies the audio.
+
+For pronunciation feedback, instruct GPT-Live to delegate after the caller
+  finishes the phrase and before asking the next question.
 
 ### Add hosted tools
 
@@ -372,7 +395,7 @@ Set `delegation` when [creating your Live session](https://developers.openai.com
 
 ```typescript
 export const session = {
-  model: "gpt-live-1.1",
+  model: "gpt-live-1.2",
   delegation: {
     type: "client",
   },
@@ -383,7 +406,7 @@ export const session = {
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1.1",
+    "model": "gpt-live-1.2",
     "delegation": {"type": "client"},
 }
 ```
@@ -393,7 +416,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1.1", Delegation: live.SessionConfigDelegationUnionParam{OfClient: &live.ClientDelegationParam{}}}
+var session = live.SessionConfigParam{Model: "gpt-live-1.2", Delegation: live.SessionConfigDelegationUnionParam{OfClient: &live.ClientDelegationParam{}}}
 ```
 
 ```java
@@ -401,14 +424,14 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1.1")
+        .model("gpt-live-1.2")
         .delegation(ClientDelegation.builder().build())
         .build();
 ```
 
 ```ruby
 require "openai"
-session = OpenAI::Models::Live::SessionConfig.new(model: "gpt-live-1.1", delegation: { type: :client })
+session = OpenAI::Models::Live::SessionConfig.new(model: "gpt-live-1.2", delegation: { type: :client })
 ```
 
 
@@ -425,6 +448,20 @@ Listen for `session.input_transcript.delta` and `session.output_transcript.delta
 The separate `session.delegation.created` event contains an `offset_ms` timestamp and delegation metadata, including `delegation.id` and `delegation.target`. It does **not** contain the user's utterance or task text. Use the transcript events and application state to work out what the user wants. Save `delegation.id` so you can match updates to that request.
 
 Keep long records and full tool output in the backend. If you create a replacement session, restore the relevant context from your application and check which actions already ran before repeating any work.
+
+### Analyze caller audio without waiting for delegation
+
+Your application can analyze incoming audio independently of GPT-Live. This is useful when you need to make a decision at the start of a call or when the transcript alone doesn't capture what you need to know.
+
+For example:
+
+- **Language identification:** Identify the language from the caller’s first complete phrase. This can help distinguish languages such as Haitian Creole and French when the transcript is ambiguous.
+- **Pronunciation feedback:** Evaluate a learner’s vowel sounds, word stress, and intonation, even when the transcript matches the expected words.
+- **Background sound analysis:** Identify sounds beyond the caller’s speech and describe how they change over time. For example, a customer troubleshooting an appliance might ask, “Can you hear that?” Ask the model to distinguish a steady hum from an intermittent rattle, describe how frequently it occurs, and note changes in pitch or intensity.
+
+To analyze a clip, send a copy of the caller’s audio to GPT-6.3 Astra in a separate [Responses API request](https://developers.openai.com/api/docs/guides/audio-understanding.md) while continuing to stream audio to GPT-Live. Your application controls when to run the analysis, how much audio to send, and how often to repeat it.
+
+With client delegation, `session.delegation.created` doesn't include audio. For WebSocket connections, keep a copy of the input audio you send. For WebRTC or SIP, use [reflected input audio](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#receive-reflected-audio).
 
 ### Receive a client delegation
 
@@ -994,21 +1031,29 @@ With client delegation, send the typed value directly to the backend that handle
 
 ## Add images and visual context
 
-To help a caller discuss a photo or screen, send the image and relevant context from your application to a vision-capable backend. The backend interprets the image and returns relevant text for GPT-Live to use in conversation. The Live audio frontend does not accept images directly.
+GPT-Live can trigger delegation based on what it sees, even when the caller is silent. Use `session.instructions` to specify which visual events should trigger delegation.
+
+For a live view, [send video to GPT-Live-1.2 over WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#share-video). For example, a caller can point to a button and ask what it does. Include the device’s button layout in your instructions. GPT-Live can discuss what it sees without asking your backend to analyze a series of screenshots.
+
+Neither delegation mode receives the live video track. If a task needs a specific image, let the caller choose it. For example, they can attach a photo of a damaged item to a return request. Confirm the item and the action before submitting the return.
 
 
 
   
 
 
-With Responses delegation, configure a vision-capable backend model. Queue a supported Responses image input item with `response.item.create`, then send `response.create` to run or resume backend work. Return all required pending tool results and approvals before continuing. See [Handle Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#handle-responses-delegation).
+When a caller shares video over WebRTC, GPT-Live-1.2 can automatically send up to eight sampled camera frames per delegation to the Responses model. Choose a model that supports image input. These frames count toward input tokens and can add latency. The audio opt-in `include_input_audio` doesn’t control video.
+
+The Responses model can use these frames throughout the delegation, including during tool calls and continuations. GPT-Live doesn’t replay the frames in later delegations. It can sample a recent frame again while it’s still in the buffer, even shortly after the caller stops sharing.
+
+To send a specific image, queue a supported Responses image input item with `response.item.create`, then send `response.create` to run or resume backend work. Return all required pending tool results and approvals before continuing. See [Handle Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#handle-responses-delegation).
 
   
 
   
 
 
-With client delegation, send visual input to the backend that handles delegated requests, alongside the relevant conversation and application state. Return concise findings using the [client result flow](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#receive-a-client-delegation).
+GPT-Live-1.2 doesn’t automatically send camera frames to your application in client delegation. Send any images the task needs to your backend along with the relevant conversation and application state. Return concise findings using the [client result flow](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#receive-a-client-delegation).
 
   
 
