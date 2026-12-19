@@ -69,7 +69,7 @@ Connecting an eligible app during this fixed 30-day pilot (through January 9, 20
 1. Inside an eligible coding agent's model provider settings, select **Google AI Ultra plan** (some CLI menus show **Sign in with Google (AI Ultra)** or **Continue with Google**).
 2. In your system browser, choose the personal Google Account (`@gmail.com`) linked to your Google AI Ultra plan.
 3. Confirm the consent screen shows the eligible app's name and logo, then select **Connect** to grant inference-only access to Gemini models on your plan.
-4. Return to the app and pick a Gemini 4 model under **Google AI Ultra plan**.
+4. Return to the app and pick a Gemini model under **Google AI Ultra plan**.
 
 > **Note:**
 > 
@@ -100,12 +100,13 @@ Connecting your Google AI Ultra plan unlocks Gemini models tailored to different
 
 | Available models | Model IDs | Best for |
 | :--- | :--- | :--- |
-| [Gemini 4 Neon](/docs/models/gemini-4-neon) | `gemini-4-neon` | Deep reasoning with fast end-to-end completion across software engineering, knowledge work, and science. |
-| [Gemini 4 Carbon](/docs/models/gemini-4-carbon) | `gemini-4-carbon` | Most capable reasoning model for the hardest long-horizon projects, deep debugging, and complex research. |
-| [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) | `gemini-4-hydrogen` | Speed and efficiency for everyday interactive coding and agentic workflows. |
+| [Gemini Helium](/docs/models/gemini-helium) | `gemini-helium` | Best-in-class intelligence with speed and efficiency for everyday interactive coding, parallel subagents, and agentic workflows. |
+| [Gemini Neon](/docs/models/gemini-4-neon) | `gemini-4-neon` | Deep reasoning with fast end-to-end completion across software engineering, knowledge work, and science. |
+| [Gemini Carbon](/docs/models/gemini-4-carbon) | `gemini-4-carbon` | Most capable reasoning model for the hardest long-horizon projects, deep debugging, and complex research. |
+| [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) | `gemini-4-hydrogen` | Speed and efficiency for everyday interactive coding and agentic workflows. |
 | [Gemini 3.5 Flash-Lite](/docs/models/gemini-3.5-flash-lite) | `gemini-flash-lite-latest`, `gemini-3.5-flash-lite` | Low-latency, high-throughput performance for fast searches and lightweight background tasks. |
 
-All available models share your monthly third-party quota allowance, and larger reasoning models consume it faster. Start a fresh session when switching tasks, and use Gemini 4 Hydrogen or Gemini 3.5 Flash-Lite for routine work to stretch your quota.
+All available models share your monthly third-party quota allowance, and larger reasoning models consume it faster. Start a fresh session when switching tasks, and use Gemini Helium, Gemini Hydrogen, or Gemini 3.5 Flash-Lite for routine work to stretch your quota.
 
 > **Note: Features that require a Gemini API key**
 > 

@@ -55,7 +55,7 @@ while not myfile.state or myfile.state.name != "ACTIVE":
     myfile = client.files.get(name=myfile.name)
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "video", "uri": myfile.uri, "mime_type": myfile.mime_type},
         {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
@@ -93,7 +93,7 @@ async function main() {
   }
 
   const interaction = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: [
       { type: "video", uri: myfile.uri, mime_type: myfile.mimeType },
       { type: "text", text: "Summarize this video. Then create a quiz with an answer key based on the information in this video." }
@@ -152,7 +152,7 @@ List<Content> contents = Arrays.asList(videoContent, textContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -213,7 +213,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput(contents),
         }),
     })
@@ -253,7 +253,7 @@ if (myfile.State != Google.GenAI.Types.FileState.Active)
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -328,7 +328,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {"type": "video", "uri": "'${file_uri}'", "mime_type": "'${MIME_TYPE}'"},
       {"type": "text", "text": "Summarize this video. Then create a quiz with an answer key based on the information in this video."}
@@ -376,7 +376,7 @@ video_bytes = open(video_file_name, 'rb').read()
 
 client = genai.Client()
 interaction = client.interactions.create(
-    model='gemini-4-hydrogen',
+    model='gemini-helium',
     input=[
         {"type": "text", "text": "Please summarize the video in 3 sentences."},
         {
@@ -401,7 +401,7 @@ const base64VideoFile = fs.readFileSync("path/to/small-sample.mp4", {
 });
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     { type: "text", text: "Please summarize the video in 3 sentences." },
     {
@@ -451,7 +451,7 @@ List<Content> contents = Arrays.asList(textContent, videoContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -504,7 +504,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput(contents),
         }),
     })
@@ -532,7 +532,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = "Please summarize the video in 3 sentences." }),
@@ -566,7 +566,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {"type": "text", "text": "Please summarize the video in 3 sentences."},
       {
@@ -602,7 +602,7 @@ from google import genai
 
 client = genai.Client()
 interaction = client.interactions.create(
-    model='gemini-4-hydrogen',
+    model='gemini-helium',
     input=[
         {"type": "text", "text": "Please summarize the video in 3 sentences."},
         {
@@ -622,7 +622,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({});
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     { type: "text", text: "Please summarize the video in 3 sentences." },
     {
@@ -662,7 +662,7 @@ List<Content> contents = Arrays.asList(textContent, videoContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -705,7 +705,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput(contents),
         }),
     })
@@ -729,7 +729,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateText(new TextContent { Text = "Please summarize the video in 3 sentences." }),
@@ -750,7 +750,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {"type": "text", "text": "Please summarize the video in 3 sentences."},
       {
@@ -777,42 +777,65 @@ gemini-api analyze "Please summarize the video in 3 sentences." \
 
 ## Agentic video understanding {#agentic-video-understanding}
 
-By default, video inputs use static processing (extracting frames at 1 FPS) across all models, including Gemini 4.
-Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite models also support
-**agentic video understanding**, an opt-in mode where the model dynamically explores the video
+Gemini models support three video processing modes: **auto**, **static**, and **agentic**.
+[Gemini Helium](/docs/models/gemini-helium) defaults to auto processing, while earlier Gemini models default to static processing (extracting frames at 1 FPS).
+Gemini Carbon, Gemini Neon, Gemini Helium, Gemini Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite support
+**agentic video understanding** and **auto** routing, where the model dynamically explores the video
 timeline, selectively inspecting transcripts and adaptively adjusting frame
 rates and resolution on the fly based on the prompt.
 
 | **Mode** | **Description** | **Supported models** |
 | --- | --- | --- |
-| **Static** (default) | Extracts frames at a fixed rate (1 FPS) and places them into context in a single pass. Default for all Gemini models, including Gemini 4. | All Gemini models |
-| **Agentic** | The model dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
+| **Auto** | Routes each video automatically by duration: short videos use static processing, and long videos use agentic processing. Default on Gemini Helium; opt-in on earlier agentic-capable models. | Gemini Carbon, Gemini Neon, Gemini Helium, Gemini Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
+| **Static** | Extracts frames at a fixed rate (1 FPS) and places them into context in a single pass. Default on Gemini models prior to Gemini Helium. | All Gemini models |
+| **Agentic** | Dynamically navigates the video timeline, loading only the content it needs based on the prompt. Up to 88% more token-efficient and ~7% higher quality on long-form content. | Gemini Carbon, Gemini Neon, Gemini Helium, Gemini Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite |
 
 ### Choose a processing mode {#when-to-use}
 
 Select the processing mode that matches your video length and query type:
 
-- **Static (default):** Best for short clips (under 5 minutes), broad full-video summaries where the entire recording is relevant, latency-sensitive queries, or frame-level precision across the entire clip. On short videos or broad prompts that require inspecting most of the video, static processing avoids the additional thinking tokens (`total_thought_tokens`) and tool-call round-trips (`total_tool_use_tokens`) incurred by timeline navigation.
-- **Agentic:** Best for long-form videos (over 5–10 minutes), needle-in-a-haystack retrieval, or queries targeting specific moments or topics. The model inspects transcripts first and loads only relevant visual segments on demand, reducing video input token usage by up to 88% without filling the context window.
+- **Auto (recommended starting point):** Best for mixed-length video workloads. The server inspects each video's duration and routes short clips through static processing (avoiding extra latency and tool-call overhead) and long videos through agentic processing (reducing token cost and improving accuracy), with no client-side duration checks. `"auto"` is string-only and accepts no custom processing parameters.
+- **Static:** Best for short clips, broad full-video summaries where the entire recording is relevant, latency-sensitive queries, or requests that customize `start_offset`, `end_offset`, `fps`, or `content_layers`. On short videos or broad prompts that require inspecting most of the video, static processing avoids the additional thinking tokens (`total_thought_tokens`) and tool-call round-trips (`total_tool_use_tokens`) incurred by timeline navigation.
+- **Agentic:** Best for long-form videos, needle-in-a-haystack retrieval, queries targeting specific moments or topics, or short videos with rapid motion or fine-grained visual counting where dynamic frame zooming improves accuracy. The model inspects transcripts first and loads only relevant visual segments on demand, reducing video input token usage by up to 88% without filling the context window.
 
 > **Note:**
 > 
-> For long videos or complex prompts where agentic processing takes more time,
+> For long videos or complex prompts where agentic processing (or `"auto"` routing on a long video) takes more time,
 > use streaming or [background execution](/docs/background-execution).
 > This keeps the connection active, surfaces intermediate
 > reasoning steps, and avoids connection or authentication timeouts.
 
 ### Set the processing mode {#set-processing-mode}
 
-To use agentic video understanding, set `"processing": "agentic"` on the video
-part in the `input` array.
+Set `"processing"` to `"auto"`, `"agentic"`, or `"static"` on each video part in
+the `input` array. Each video part is configured independently, and there is no
+request-level toggle. Setting `"static"` or `"agentic"` explicitly on a video
+part overrides the model default.
 
-Agentic video processing can take longer on long videos because the model
-performs multiple inspection passes to navigate the timeline. To avoid losing
-progress if a network connection drops, the following example uses
-the `background` parameter to run the task asynchronously on the server. You can also
-run requests synchronously without background execution by omitting the `background`
-parameter, which works well for shorter videos.
+On models that default to `"auto"` when `processing` is omitted, automatic
+routing applies only to requests from supported Google GenAI SDK versions:
+
+| SDK | Minimum version |
+| --- | --- |
+| Python (`google-genai`) | `2.34.0` |
+| JavaScript and TypeScript (`@google/genai`) | `2.32.0` |
+| Go | `1.77.0` |
+| Java | `1.69.0` |
+| .NET | `2.6.0` |
+
+Older SDK versions, unlisted languages, unverified third-party SDKs, and direct
+REST callers fall back to `"static"` by default to protect multi-turn clients
+that do not replay `processing_call` and `processing_result` steps. Requests
+with `background` set to `true` also fall back to `"static"` when you omit
+`processing`. Pass `"processing": "auto"` explicitly to use automatic routing
+regardless of client, SDK version, or `background` setting.
+
+When a video runs agentically, the model performs multiple inspection passes to
+navigate the timeline. To avoid losing progress if a network connection drops on
+long videos, the following example sets `"processing": "auto"` explicitly with
+`background` set to `true` so the task runs asynchronously on the server. You can
+also run requests synchronously by omitting the `background` parameter, which
+works well for shorter videos.
 
 For details on polling, retrieving results, and managing background tasks, see
 the [background execution](/docs/background-execution) guide.
@@ -825,22 +848,22 @@ from google import genai
 
 client = genai.Client()
 
-# Upload a long video
+# Upload a video
 video_file = client.files.upload(file="path/to/lecture.mp4")
 
 while video_file.state.name == "PROCESSING":
     time.sleep(2)
     video_file = client.files.get(name=video_file.name)
 
-# Use agentic processing with background execution
+# Use auto processing ("auto", "agentic", or "static") with background execution
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "video",
             "uri": video_file.uri,
             "mime_type": video_file.mime_type,
-            "processing": "agentic"
+            "processing": "auto"
         },
         {"type": "text", "text": "What are the three main arguments presented?"}
     ],
@@ -861,7 +884,7 @@ import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({});
 
-// Upload a long video
+// Upload a video
 let videoFile = await ai.files.upload({
   file: "path/to/lecture.mp4",
   config: { mimeType: "video/mp4" }
@@ -872,15 +895,15 @@ while (videoFile.state === "PROCESSING") {
   videoFile = await ai.files.get({ name: videoFile.name || '' });
 }
 
-// Use agentic processing with background execution
+// Use auto processing ("auto", "agentic", or "static") with background execution
 let interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "video",
       uri: videoFile.uri,
       mime_type: videoFile.mimeType,
-      processing: "agentic"
+      processing: "auto"
     },
     { type: "text", text: "What are the three main arguments presented?" }
   ],
@@ -920,7 +943,7 @@ while (videoFile.State == Google.GenAI.Types.FileState.Processing)
 // Use agentic processing with background execution
 var createResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -953,13 +976,13 @@ interaction=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "video",
         "uri": "'${file_uri}'",
         "mime_type": "video/mp4",
-        "processing": "agentic"
+        "processing": "auto"
       },
       {"type": "text", "text": "What are the three main arguments presented?"}
     ],
@@ -982,8 +1005,8 @@ CLI
 
 ```bash
 FILE=$(gemini-api files upload path/to/lecture.mp4 --wait)
-ID=$(gemini-api agent run -m gemini-4-hydrogen --background --stream=false --jq '.id' --body '{"input": [
-  {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4", "processing": "agentic"},
+ID=$(gemini-api agent run -m gemini-helium --background --stream=false --jq '.id' --body '{"input": [
+  {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4", "processing": "auto"},
   {"type": "text", "text": "What are the three main arguments presented?"}
 ]}')
 gemini-api agent status "$ID" --stream
@@ -991,9 +1014,10 @@ gemini-api agent status "$ID" --stream
 
 > **Note:**
 > 
-> To verify that agentic processing was used, inspect `interaction.steps`. The
-> presence of `processing_call` and `processing_result` indicates that
-> the model dynamically navigated the video.
+> To verify whether a video used agentic processing (including when `"auto"` is
+> set explicitly or applies as the model default), inspect `interaction.steps`.
+> The presence of `processing_call` and `processing_result` indicates that the
+> model dynamically navigated the video.
 
 ### Response steps {#response-steps}
 
@@ -1074,7 +1098,7 @@ The following example shows the response payload with interleaved processing ste
 
 ### Mix processing modes across videos {#mix-processing-modes}
 
-Set different processing modes for each video in the same request:
+Each video part is routed independently. You can combine `"auto"`, `"agentic"`, and `"static"` in the same request, or override a model's default for specific videos:
 
 Python
 
@@ -1089,7 +1113,7 @@ experiment = client.files.upload(file="path/to/short-experiment.mp4")
 
 # Use agentic processing with background execution
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "video",
@@ -1133,7 +1157,7 @@ const experiment = await ai.files.upload({
 
 // Use agentic processing with background execution
 let interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "video",
@@ -1182,7 +1206,7 @@ var experiment = await client.Files.UploadAsync(
 // Use agentic processing with background execution
 var createResponse = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -1221,7 +1245,7 @@ interaction=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "video",
@@ -1254,8 +1278,10 @@ echo "$interaction" | jq '.'
 
 ### Multi-turn video conversations {#multi-turn-video}
 
-Video context is preserved across turns in a conversation. When using agentic
-processing:
+Video context is preserved across turns in a conversation. When using `"auto"`
+(explicitly or as the model default), a video that is navigated agentically on
+an earlier turn stays agentic in follow-up turns. When a video runs in agentic
+mode:
 
 - **Stateful mode** (using `previous_interaction_id`): The server retains the
   video context. No additional handling is needed.
@@ -1365,7 +1391,9 @@ PROMPT="Describe the key events in this video, providing both audio and visual d
 
 In `"static"` mode, you can clip video intervals, set custom frame sampling
 rates (`fps` in `(0, 24]`), and choose `content_layers`. Gemini bills tokens
-only for the clipped interval and selected layers.
+only for the clipped interval and selected layers. Custom processing options are
+supported only with `"static"` mode and cannot be combined with
+`"processing": "auto"`.
 
 ### Set clipping intervals {#clipping-intervals}
 
@@ -1377,7 +1405,7 @@ Python
 
 ```python
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "video",
@@ -1399,7 +1427,7 @@ JavaScript
 
 ```javascript
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "video",
@@ -1424,7 +1452,7 @@ C#
 ```csharp
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -1451,7 +1479,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "video",
@@ -1472,7 +1500,7 @@ CLI
 
 ```bash
 FILE=$(gemini-api files upload path/to/sample.mp4 --wait)
-gemini-api generate -m gemini-4-hydrogen --body '{"input": [
+gemini-api generate -m gemini-helium --body '{"input": [
   {"type": "video", "uri": "'"$FILE"'", "mime_type": "video/mp4",
    "processing": {"type": "static", "start_offset": "1200s", "end_offset": "1500s"}},
   {"type": "text", "text": "Summarize this section of the video."}
@@ -1487,7 +1515,7 @@ Python
 
 ```python
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "video",
@@ -1508,7 +1536,7 @@ JavaScript
 
 ```javascript
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "video",
@@ -1532,7 +1560,7 @@ C#
 ```csharp
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -1558,7 +1586,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "video",
@@ -1598,7 +1626,7 @@ video_file = client.files.upload(file="keynote_recording.mp4")
 
 # 1. Scan the transcript first at low token cost.
 transcript_turn = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "video",
@@ -1619,7 +1647,7 @@ print(transcript_turn.output_text)
 
 # 2. Zoom into the matching clip with frames.
 detail_turn = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {
             "type": "video",
@@ -1657,7 +1685,7 @@ const videoFile = await ai.files.upload({
 
 // 1. Scan the transcript first at low token cost.
 const transcriptTurn = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "video",
@@ -1678,7 +1706,7 @@ console.log(transcriptTurn.output_text);
 
 // 2. Zoom into the matching clip with frames.
 const detailTurn = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: [
     {
       type: "video",
@@ -1718,7 +1746,7 @@ var videoFile = await client.Files.UploadAsync(
 // 1. Scan the transcript first at low token cost.
 var transcriptTurn = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -1744,7 +1772,7 @@ Console.WriteLine(transcriptTurn.Interaction?.OutputText);
 // 2. Zoom into the matching clip with frames.
 var detailTurn = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateArrayOfContent(new List<Content>
     {
         Content.CreateVideo(new VideoContent
@@ -1780,7 +1808,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "video",
@@ -1800,7 +1828,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
   -H "x-goog-api-key: $GEMINI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": [
       {
         "type": "video",
@@ -1840,24 +1868,24 @@ Gemini supports the following video format MIME types:
       default (at low media resolution), or up to 1 hour long at high media
       resolution.
 
--   **Processing modes**: Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen, 3.8
-    Flash, 3.6 Flash, 3.5 Flash Lite, and later models support two video
-    processing modes:
-    - **Static**: Frames are extracted at 1 FPS and placed into context (default
-      for all models). Audio is processed at 1Kbps (single channel).
+- **Processing modes**: Gemini Carbon, Gemini Neon, Gemini Helium, Gemini Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash Lite,
+  and later models support three video processing modes:
+  -   **Auto**: Routes each video automatically based on duration, using static
+      processing for short videos and agentic processing for long videos. Default
+      on Gemini Helium and opt-in on earlier agentic-capable models. `"auto"` is
+      string-only and accepts no custom processing parameters.
+  -   **Static**: Frames are extracted at 1 FPS and placed into context (default
+      for models prior to Gemini Helium). Audio is processed at 1Kbps (single channel).
       Timestamps are added every second. Best for short clips or when every frame
       matters (such as frame-by-frame inspection). Note that fast action sequences
       might lose detail due to the 1 FPS sampling rate.
-    -   **Agentic**: The model dynamically navigates the video, loading
-        transcript and/or frames and/or audio on demand. This uses up to 88%
-        fewer tokens for long-form content, though navigation may increase Time
-        to First Token (TTFT) and total token usage on short clips (<5 minutes)
-        or broad queries due to internal reasoning and tool round-trips. Best
-        for long-form videos and targeted queries to optimize token costs and
-        response quality. Supported on Gemini 4 Carbon, Gemini 4 Neon, Gemini 4
-        Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite. See
-        [Agentic video understanding](/docs/video-understanding#agentic-video-understanding)
-        for details.
+  -   **Agentic**: The model dynamically navigates the video, loading
+      transcript, frames, or audio on demand. This uses up to 88%
+      fewer tokens for long-form content, though navigation may increase Time to First Token (TTFT) and total token usage on short clips or broad queries due to
+      internal reasoning and tool round-trips. Best
+      for long-form videos, targeted queries, or short high-motion clips where dynamic frame zooming helps.
+      Supported on Gemini Carbon, Gemini Neon, Gemini Helium, Gemini Hydrogen, 3.8 Flash, 3.6 Flash, and 3.5 Flash Lite.
+      See [Agentic video understanding](/docs/video-understanding#agentic-video-understanding) for details.
 
 - **Token calculation (static mode)**: Each second of video is tokenized as
   follows:

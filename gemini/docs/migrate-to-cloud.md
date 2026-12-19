@@ -48,7 +48,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Explain how AI works in a few words",
 )
 print(interaction.output_text)
@@ -64,7 +64,7 @@ client = genai.Client(
 )
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Explain how AI works in a few words",
 )
 print(interaction.output_text)
@@ -85,7 +85,7 @@ import { GoogleGenAI } from "@google/genai";
 const ai = new GoogleGenAI({});
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Explain how AI works in a few words",
 });
 console.log(interaction.output_text);
@@ -103,7 +103,7 @@ const ai = new GoogleGenAI({
 });
 
 const interaction = await ai.interactions.create({
-  model: "gemini-4-hydrogen",
+  model: "gemini-helium",
   input: "Explain how AI works in a few words",
 });
 console.log(interaction.output_text);
@@ -131,7 +131,7 @@ from google import genai
 client = genai.Client()
 
 response = client.models.generate_content(
-    model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
+    model="gemini-helium", contents="Explain how AI works in a few words"
 )
 print(response.text)
 ```
@@ -148,7 +148,7 @@ client = genai.Client(
 )
 
 response = client.models.generate_content(
-    model="gemini-4-hydrogen", contents="Explain how AI works in a few words"
+    model="gemini-helium", contents="Explain how AI works in a few words"
 )
 print(response.text)
 ```
@@ -172,7 +172,7 @@ const ai = new GoogleGenAI({});
 
 async function main() {
   const response = await ai.models.generateContent({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     contents: "Explain how AI works in a few words",
   });
   console.log(response.text);
@@ -195,7 +195,7 @@ const ai = new GoogleGenAI({
 
  async function main() {
    const response = await ai.models.generateContent({
-     model: "gemini-4-hydrogen",
+     model: "gemini-helium",
      contents: "Explain how AI works in a few words",
    });
    console.log(response.text);
@@ -237,7 +237,7 @@ func main() {
   }
 
   // Call the GenerateContent method.
-  result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
+  result, err := client.Models.GenerateContent(ctx, "gemini-helium", genai.Text("Tell me about New York?"), nil)
 
 }
 ```
@@ -271,7 +271,7 @@ func main() {
   })
 
   // Call the GenerateContent method.
-  result, err := client.Models.GenerateContent(ctx, "gemini-4-hydrogen", genai.Text("Tell me about New York?"), nil)
+  result, err := client.Models.GenerateContent(ctx, "gemini-helium", genai.Text("Tell me about New York?"), nil)
 
 }
 ```

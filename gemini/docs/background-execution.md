@@ -10,7 +10,7 @@ For long-running tasks like deep research, complex reasoning, or multi-step agen
 
 To let the interaction run until it completes the task on the server, set `"background": true` when creating the interaction. The API immediately returns an interaction ID, which client applications can use to poll for status, stream progress, or reconnect to a disconnected stream.
 
-Background execution is supported for standard Gemini models (such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, and `gemini-3.8-flash`) and Managed Agents (such as `antigravity-preview-09-2026`).
+Background execution is supported for standard Gemini models (such as `gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, `gemini-4-hydrogen`, and `gemini-3.8-flash`) and Managed Agents (such as `antigravity-preview-09-2026`).
 
 ## Create a background interaction {#create-a-background-interaction}
 
@@ -24,7 +24,7 @@ from google import genai
 client = genai.Client()
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input="Write a guide on space exploration.",
     background=True,
 )
@@ -39,7 +39,7 @@ import { GoogleGenAI } from "@google/genai";
 const client = new GoogleGenAI({});
 
 const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: "Write a guide on space exploration.",
     background: true,
 });
@@ -59,7 +59,7 @@ Client client = new Client();
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model("gemini-4-hydrogen")
+        .model("gemini-helium")
         .input(InteractionsInput.of("Write a guide on space exploration."))
         .background(true)
         .build();
@@ -93,7 +93,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model:      interactions.Model("gemini-4-hydrogen"),
+            Model:      interactions.Model("gemini-helium"),
             Input:      interactions.NewInteractionsInput("Write a guide on space exploration."),
             Background: genai.Ptr(true),
         }),
@@ -117,7 +117,7 @@ var client = new Client();
 
 var response = await client.Interactions.CreateAsync(new CreateModelInteraction
 {
-    Model = "gemini-4-hydrogen",
+    Model = "gemini-helium",
     Input = InteractionsInput.CreateStr("Write a guide on space exploration."),
     Background = true,
 });
@@ -133,7 +133,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
   -H "Content-Type: application/json" \
   -H "Api-Revision: 2026-05-20" \
   -d '{
-    "model": "gemini-4-hydrogen",
+    "model": "gemini-helium",
     "input": "Write a guide on space exploration.",
     "background": true
   }'
@@ -142,7 +142,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 CLI
 
 ```bash
-gemini-api agent run "Write a guide on space exploration." -m gemini-4-hydrogen \
+gemini-api agent run "Write a guide on space exploration." -m gemini-helium \
   --background --stream=false --jq '.id'
 ```
 
@@ -167,11 +167,11 @@ Use background execution for:
 *   **Agent executions:** Tasks requiring code execution, web browsing, or sub-agent orchestration (such as `antigravity-preview-09-2026`).
 *   **Deep research:** Runs using `deep-research-preview-04-2026` or `deep-research-max-preview-04-2026` which take several minutes.
 *   **Long reasoning:** Tasks where extended model thinking steps exceed standard HTTP connection limits.
-*   **Long decode (Gemini 4):** Tasks that generate extended completions beyond `65,536` tokens. On `gemini-4-carbon`, `gemini-4-neon`, and `gemini-4-hydrogen`, you can set `max_output_tokens` up to `1,048,576` tokens using [long decode](/docs/long-decode).
+*   **Long decode (Gemini 4):** Tasks that generate extended completions beyond `65,536` tokens. On `gemini-4-carbon`, `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen`, you can set `max_output_tokens` up to `1,048,576` tokens using [long decode](/docs/long-decode).
 
 > **Note:**
 > 
-> When `background=False` (default), a single foreground hop is capped at 65,536 output tokens for streaming calls and non-streaming calls on `gemini-4-neon` and `gemini-4-hydrogen` (or 32,768 output tokens for non-streaming calls on `gemini-4-carbon`). To generate beyond 65,536 tokens with `background=False`, use [client-side continuation](/docs/long-decode#client-side-continuation).
+> When `background=False` (default), a single foreground hop is capped at 65,536 output tokens for streaming calls and non-streaming calls on `gemini-4-neon`, `gemini-helium`, and `gemini-4-hydrogen` (or 32,768 output tokens for non-streaming calls on `gemini-4-carbon`). To generate beyond 65,536 tokens with `background=False`, use [client-side continuation](/docs/long-decode#client-side-continuation).
 
 ### Data retention for background execution {#data-retention}
 

@@ -8,9 +8,9 @@
 
 > **Warning:**
 > 
-> Gemini 3 Pro Preview is [deprecated](/docs/deprecations) and was shut down on
-> March 9, 2026. Migrate to [Gemini 4 Carbon](/docs/models/gemini-4-carbon) to avoid
-> service disruption.
+>  Gemini 3 Pro Preview is
+> [deprecated](/docs/deprecations) and was shut down on March 9, 2026. Migrate to
+> [Gemini Carbon](/docs/models/gemini-4-carbon) to avoid service disruption.
 
 ## gemini-3-pro-preview {#gemini-3-pro-preview}
 

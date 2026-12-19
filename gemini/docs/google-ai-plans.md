@@ -18,13 +18,13 @@ Both plans also include monthly promotional Google Cloud credits from the [Googl
 
 | Plan | AI Studio daily quota | Model access | Monthly API credits |
 | :--- | :--- | :--- | :--- |
-| **Free** | Modest quota | Basic access, including [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen). | None |
-| **AI Pro** | Higher quota | Access to [Gemini 4 Neon](/docs/models/gemini-4-neon), [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3), [Lyria 4](/docs/models/lyria-4), and [Lyria 3.5](/docs/models/lyria-3.5) on paid plans. Free trials and promotional/partner-bundled offers include [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) and standard AI Studio models ([details](/docs/google-ai-plans#trial-and-promotional-plans)). | $10/month |
-| **AI Ultra** | Highest quota | Highest limits and frontier models, including [Gemini 4 Carbon](/docs/models/gemini-4-carbon), [Gemini 4 Neon](/docs/models/gemini-4-neon), and [Lyria 4](/docs/models/lyria-4). | $40/month (Ultra 5x) or $100/month (Ultra 20x) |
+| **Free** | Modest quota | Basic access, including [Gemini Helium](/docs/models/gemini-helium) and [Gemini Hydrogen](/docs/models/gemini-4-hydrogen). | None |
+| **AI Pro** | Higher quota | Access to [Gemini Neon](/docs/models/gemini-4-neon), [Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3), [Lyria 4](/docs/models/lyria-4), and [Lyria 3.5](/docs/models/lyria-3.5) on paid plans. Free trials and promotional/partner-bundled offers include [Gemini Helium](/docs/models/gemini-helium), [Gemini Hydrogen](/docs/models/gemini-4-hydrogen), and standard AI Studio models ([details](/docs/google-ai-plans#trial-and-promotional-plans)). | $10/month |
+| **AI Ultra** | Highest quota | Highest limits and frontier models, including [Gemini Carbon](/docs/models/gemini-4-carbon), [Gemini Neon](/docs/models/gemini-4-neon), and [Lyria 4](/docs/models/lyria-4). | $40/month (Ultra 5x) or $100/month (Ultra 20x) |
 
 ## Frontier model access on trial and promotional plans {#trial-and-promotional-plans}
 
-Access to frontier models in Google AI Studio requires a paid Google AI Pro or Google AI Ultra subscription (or a [paid Gemini API key](/docs/billing#setup-billing) where supported). Users on free trials or promotional/partner-bundled Google AI Pro offers (and family members on those plans) continue to have access to [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) and standard AI Studio models. To unlock frontier models immediately, plan managers can upgrade to a paid Google AI plan at [one.google.com/ai](https://one.google.com/ai?utm_source=ai_studio) (available plan options vary by offer; switching ends the remaining trial or promotional period and starts paid billing immediately), or any user can link a paid Gemini API key in AI Studio.
+Access to frontier models in Google AI Studio requires a paid Google AI Pro or Google AI Ultra subscription (or a [paid Gemini API key](/docs/billing#setup-billing) where supported). Users on free trials or promotional/partner-bundled Google AI Pro offers (and family members on those plans) continue to have access to [Gemini Helium](/docs/models/gemini-helium), [Gemini Hydrogen](/docs/models/gemini-4-hydrogen), and standard AI Studio models. To unlock frontier models immediately, plan managers can upgrade to a paid Google AI plan at [one.google.com/ai](https://one.google.com/ai?utm_source=ai_studio) (available plan options vary by offer; switching ends the remaining trial or promotional period and starts paid billing immediately), or any user can link a paid Gemini API key in AI Studio.
 
 ## Claim monthly API credits in AI Studio {#claim-api-credits}
 
@@ -34,7 +34,7 @@ Before you start, make sure you have:
 
 * An active Google AI Pro or Google AI Ultra plan on the primary subscriber account.
 * The same `@gmail.com` Google Account signed in to [Google AI Studio](https://aistudio.google.com/).
-* A payment method for the $5 minimum [Prepay](/docs/billing#prepay) deposit if you are setting up a new Prepay Cloud Billing account.
+* A payment method for the initial [Prepay](/docs/billing#buy-credits) deposit (usually at least $5) if you are setting up a new Prepay Cloud Billing account.
 
 ![The Claim Google Cloud Credits dialog in Google AI Studio showing the Claim credits step](https://www.gstatic.com/cloud-cms/4290d23d482411fbc878465380262ca1.png)
 
@@ -42,13 +42,13 @@ To claim and start using your credits:
 
 1. In [Google AI Studio](https://aistudio.google.com/), click **Claim monthly credits** (or the **Redeem** credits card if you already have a developer profile and billing account) in the left menu.
 2. Choose an existing Google Cloud project and API key, or keep the auto-created **Default Gemini Project** and key.
-3. Click **Set up billing** to link or create a Cloud Billing account. For Prepay accounts, purchase at least $5 in credits to activate your paid balance.
+3. Click **Set up billing** to link or create a Cloud Billing account. For Prepay accounts, purchase the required minimum in credits (usually $5, though higher initial minimums may apply) to activate your paid balance. See [Buy credits](/docs/billing#buy-credits) for details.
 4. Review the Google Developer Program Terms of Service and click **Redeem and Continue** (or **Redeem** / **Redeem all**). Leave **Auto-apply future Google Developer Program credits to this billing account** checked so future monthly grants apply automatically.
 5. Click **Select key** to link your paid API key in AI Studio. In Playground, the key icon in the prompt box confirms your paid key is active. In Build mode, link the key when prompted or set `GEMINI_API_KEY` in your app's **Secrets** tab.
 
 > **Note:**
 > 
-> Prepay billing accounts require a paid balance greater than $0 before promotional Google Cloud credits can apply. Google draws from your eligible promotional credits before using your $5 paid balance. If your Prepay paid balance reaches $0, promotional credits pause until you add funds. See [Billing plans](/docs/billing#billing-plans) for details.
+> Prepay billing accounts require a paid balance greater than $0 before promotional Google Cloud credits can apply. Google draws from your eligible promotional credits before using your paid balance. If your Prepay paid balance reaches $0, promotional credits pause until you add funds. See [Billing plans](/docs/billing#billing-plans) for details.
 
 You can also view the [step-by-step visual guide to claiming Google AI plan credits](https://aistudio.google.com/learn/claim-google-ai-plan-credits-in-ai-studio).
 
@@ -69,7 +69,7 @@ If you want to build and deploy full-stack apps without setting up Cloud Billing
 * **Different from API billing:** Google AI plans for AI Studio are separate from [Gemini API usage tiers](/docs/billing), which govern API rate limits and spend caps.
 * **Primary subscriber only:** Monthly API credits are issued only to the primary subscriber's Google Account and can be applied to a single Cloud Billing account. Family plan members and Google AI Plus plans are not eligible for Google Developer Program API credits.
 * **Google One AI credits:** [Google One AI credits](https://support.google.com/googleone/answer/16287445) are a separate consumer credit system. They do not work in AI Studio and do not overlap with Google Cloud credits.
-* **Frontier model access:** [Gemini 4 Hydrogen](/docs/models/gemini-4-hydrogen) is available on all plans, including Free. [Gemini 4 Neon](/docs/models/gemini-4-neon) and select image, video, music, and speech models require a paid Google AI Pro or Google AI Ultra subscription (or a [paid Gemini API key](/docs/billing#setup-billing) where supported). [Gemini 4 Carbon](/docs/models/gemini-4-carbon) requires AI Ultra in AI Studio, or a paid API key. See [Frontier model access on trial and promotional plans](/docs/google-ai-plans#trial-and-promotional-plans).
+* **Frontier model access:** [Gemini Helium](/docs/models/gemini-helium) and [Gemini Hydrogen](/docs/models/gemini-4-hydrogen) are available on all plans, including Free. [Gemini Neon](/docs/models/gemini-4-neon) and select image, video, music, and speech models require a paid Google AI Pro or Google AI Ultra subscription (or a [paid Gemini API key](/docs/billing#setup-billing) where supported). [Gemini Carbon](/docs/models/gemini-4-carbon) requires AI Ultra in AI Studio, or a paid API key. See [Frontier model access on trial and promotional plans](/docs/google-ai-plans#trial-and-promotional-plans).
 * **Agent access:** Google AI plans do not include subscription quota for agents like Deep Research or Antigravity Preview. These features require a [paid API key](/docs/billing#setup-billing), which can draw from your claimed API credits.
 
 ## What's next {#whats-next}
