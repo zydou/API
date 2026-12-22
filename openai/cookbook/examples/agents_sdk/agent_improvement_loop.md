@@ -2,6 +2,10 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+Try the [offline replay](https://github.com/openai/openai-cookbook/tree/main/examples/agents_sdk/agent_improvement)
+first. It uses a saved example to identify a failing eval and requires no API key.
+For the full live loop, run this notebook from a checkout of the repository.
+
 This notebook builds an improvement flywheel for an agent. We start with real traces, add human and model feedback, turn that feedback into evals, and use the resulting evidence to propose the next harness changes for Codex to implement.
 
 You will:
@@ -61,6 +65,7 @@ The example is intentionally live-only. The trace generation, model critique, ev
 
 With the default five traces, budget about 20 minutes for a full run, though model latency and network conditions will move that up or down. The longest sections are usually Step 3, which runs the traced agent calls, and Step 7, where HALO analyzes the full loop. The feedback, eval-generation, and Promptfoo cells also make live calls, but are typically shorter. Long-running cells print progress or elapsed time as they work.
 
+Each setup run creates a fresh `run-…` directory under `examples/agents_sdk/agent_improvement_loop_artifacts/`. Use the printed path to find that run’s traces, evaluations, and handoff. Keep the runs you need and remove older directories when you finish comparing them. With Python 3.11 or later and `openai` installed, run `python examples/agents_sdk/test_agent_improvement_workspace.py` from the repository root to check setup and sample data without calling a model.
 
 ```python
 %%capture
@@ -90,7 +95,6 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping
 
-from IPython.display import Markdown, display
 from openai import OpenAI
 
 def find_project_root(start: Path | None = None) -> Path:
@@ -124,14 +128,15 @@ def format_duration(seconds: float) -> str:
     return f"{minutes}m {remainder:02d}s" if minutes else f"{remainder}s"
 
 
-ARTIFACT_DIR = PROJECT_ROOT / "examples" / "agents_sdk" / "agent_improvement_loop_artifacts"
+# Keep each run separate so a restart never deletes a previous handoff.
+ARTIFACT_ROOT = PROJECT_ROOT / "examples" / "agents_sdk" / "agent_improvement_loop_artifacts"
+ARTIFACT_ROOT.mkdir(parents=True, exist_ok=True)
+ARTIFACT_DIR = Path(tempfile.mkdtemp(prefix="run-", dir=ARTIFACT_ROOT))
 TRACE_DIR = ARTIFACT_DIR / "traces"
 HALO_TRACE_PATH = ARTIFACT_DIR / "halo_traces" / "traces.jsonl"
-if ARTIFACT_DIR.exists():
-    shutil.rmtree(ARTIFACT_DIR)
-ARTIFACT_DIR.mkdir(exist_ok=True)
-TRACE_DIR.mkdir(exist_ok=True)
-HALO_TRACE_PATH.parent.mkdir(exist_ok=True)
+TRACE_DIR.mkdir()
+HALO_TRACE_PATH.parent.mkdir()
+print("Run directory:", ARTIFACT_DIR.relative_to(PROJECT_ROOT))
 
 print("Project root detected.")
 print("Models:", {
@@ -390,8 +395,7 @@ def write_workspace_file(path: Path, content: str) -> None:
 
 def generate_acquisition_diligence_workspace() -> Path:
     """Create the synthetic acquisition-diligence workspace directly from notebook data."""
-    dataroom = ARTIFACT_DIR / "synthetic_dataroom"
-    shutil.rmtree(dataroom, ignore_errors=True)
+    dataroom = Path(tempfile.mkdtemp(prefix="synthetic_dataroom-", dir=ARTIFACT_DIR))
     for relative_path, content in WORKSPACE_FILES.items():
         write_workspace_file(dataroom / relative_path, content)
     manifest = {
@@ -612,6 +616,8 @@ This compact view shows the promoted config version, the selected models, the re
 
 
 ```python
+from IPython.display import Markdown, display
+
 required_artifacts_md = "\n".join(
     f"- `{artifact}`" for artifact in agent_config.required_artifacts
 )
@@ -1960,6 +1966,7 @@ def generate_feedback_derived_evals(
 You are designing an eval suite for an OpenAI Agents SDK-backed financial diligence analyst.
 Use the traces, human feedback, and LLM insights below to generate {min_eval_count} to {max_eval_count} durable eval definitions.
 Return JSON only: a list of objects with keys `eval_id`, `title`, `scoring_method`, `expected_behavior`, `source_trace_id`, `rubric`, `deterministic_assertions`, `suggested_pass_example`, and `suggested_fail_example`.
+Give each eval a unique, nonempty string `eval_id`.
 `scoring_method` must be one of `deterministic`, `llm_judge`, or `hybrid`.
 `source_trace_id` must exactly match the provided `trace_id` field for the trace whose answer should be scored. Do not use `sdk_trace_id` or `trace_label` for this field; those are only for SDK transport and human-readable references.
 `rubric` must be a concise pass/fail grading rubric suitable for Promptfoo `llm-rubric`.
@@ -2115,8 +2122,8 @@ def promptfoo_test_from_eval(item: dict[str, Any], trace: TraceRecord) -> dict[s
 
 
 def write_promptfoo_artifacts(eval_suite: list[dict[str, Any]], traces: list[TraceRecord]) -> dict[str, Path]:
-    promptfoo_dir = ARTIFACT_DIR / "promptfoo"
-    promptfoo_dir.mkdir(parents=True, exist_ok=True)
+    # A rerun in the same kernel must never read an earlier report.
+    promptfoo_dir = Path(tempfile.mkdtemp(dir=ARTIFACT_DIR, prefix="promptfoo-"))
     provider_path = promptfoo_dir / "trace_output_provider.py"
     trace_outputs_path = promptfoo_dir / "trace_outputs.json"
     config_path = promptfoo_dir / "promptfooconfig.yaml"
@@ -2150,44 +2157,13 @@ def write_promptfoo_artifacts(eval_suite: list[dict[str, Any]], traces: list[Tra
     }
 
 
-def promptfoo_summary(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    results = (data.get("results") or {}).get("outputs") or (data.get("results") or {}).get("results") or []
-    rows = []
-    for result in results:
-        grading = result.get("gradingResult") or {}
-        components = grading.get("componentResults") or []
-        failing_component = next(
-            (
-                component
-                for component in components
-                if isinstance(component, dict) and component.get("pass") is False
-            ),
-            None,
-        )
-        reason = str(grading.get("reason") or "")
-        if not reason and failing_component:
-            reason = str(failing_component.get("reason") or "")
-        if not reason and components and isinstance(components[0], dict):
-            reason = str(components[0].get("reason") or "")
-        test_case = result.get("testCase") or {}
-        test_vars = test_case.get("vars") or {}
-        rows.append({
-            "eval_id": (test_case.get("metadata") or {}).get("eval_id"),
-            "title": test_case.get("description") or "Untitled",
-            "trace_id": test_vars.get("trace_id"),
-            "trace_label": test_vars.get("trace_label"),
-            "passed": bool(result.get("success")),
-            "score": result.get("score"),
-            "explanation": reason,
-        })
-    return {
-        "backend": "promptfoo",
-        "total": len(rows),
-        "passed": sum(row["passed"] for row in rows),
-        "failed": sum(not row["passed"] for row in rows),
-        "rows": rows,
-    }
+# Read the same result parser used by the offline replay.
+from runpy import run_path
+
+replay_script = PROJECT_ROOT / "examples/agents_sdk/agent_improvement/replay.py"
+replay = run_path(str(replay_script))
+prepare_suite = replay["prepare_suite"]
+promptfoo_summary = replay["promptfoo_summary"]
 ```
 
 ### Run the Promptfoo gate
@@ -2197,6 +2173,7 @@ Execute the generated suite and summarize the current harness result.
 
 ```python
 def run_promptfoo_feedback_eval_gate(eval_suite: list[dict[str, Any]], traces: list[TraceRecord]) -> dict[str, Any]:
+    eval_suite = prepare_suite(eval_suite)
     artifacts = write_promptfoo_artifacts(eval_suite, traces)
     command = [
         "npx",
@@ -2212,6 +2189,7 @@ def run_promptfoo_feedback_eval_gate(eval_suite: list[dict[str, Any]], traces: l
     ]
     env = os.environ.copy()
     env["PROMPTFOO_PYTHON"] = sys.executable
+    env["PROMPTFOO_FAILED_TEST_EXIT_CODE"] = "100"
     env["PROMPTFOO_CONFIG_DIR"] = str(artifacts["dir"] / ".promptfoo")
     env["PROMPTFOO_DISABLE_WAL_MODE"] = "true"
     process = subprocess.run(
@@ -2223,9 +2201,10 @@ def run_promptfoo_feedback_eval_gate(eval_suite: list[dict[str, Any]], traces: l
         stderr=subprocess.STDOUT,
         check=False,
     )
-    if not artifacts["output"].exists():
-        raise RuntimeError(f"Promptfoo did not write results. Output:\n{process.stdout[-4000:]}")
-    summary = promptfoo_summary(artifacts["output"])
+    # Assertion failures are useful evidence. Execution failures are not grades.
+    if process.returncode not in (0, 100) or not artifacts["output"].is_file():
+        raise RuntimeError(f"Promptfoo did not complete the run (exit {process.returncode}).")
+    summary = promptfoo_summary(artifacts["output"], eval_suite)
     summary["command"] = command
     summary["returncode"] = process.returncode
     summary["result_path"] = str(artifacts["output"].relative_to(PROJECT_ROOT))
@@ -2233,6 +2212,9 @@ def run_promptfoo_feedback_eval_gate(eval_suite: list[dict[str, Any]], traces: l
     return summary
 
 
+gate_result = None  # Clear previous grades even if this run fails.
+# Keep the same normalized IDs in the downstream HALO context.
+eval_suite = prepare_suite(eval_suite)
 promptfoo_started = time.perf_counter()
 gate_result = run_promptfoo_feedback_eval_gate(eval_suite, traces)
 print(f"Promptfoo gate completed in {format_duration(time.perf_counter() - promptfoo_started)}")
@@ -2619,6 +2601,8 @@ def write_halo_handoff(report: str, path: str | Path) -> Path:
     return target
 
 
+if gate_result is None:
+    raise RuntimeError("Complete the Promptfoo evaluation before running HALO.")
 halo_context = build_halo_context(traces, human_feedback, llm_feedback, eval_suite, gate_result, agent_config)
 display(Markdown(halo_input_summary(halo_context)))
 halo_context_path = write_halo_optimization_context(halo_context)
