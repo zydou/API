@@ -21,7 +21,7 @@ Related guides
 
 [Launch announcement](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) — News from Google overview
 
-[Use Google AI plan credits in AI Studio](/learn/use-google-ai-plan-credits-in-ai-studio) — Apply monthly Cloud credits to API keys
+[Claim your Google AI plan credits in AI Studio](/learn/claim-google-ai-plan-credits-in-ai-studio) — Apply monthly Cloud credits to API keys
 
 ![Minimal editorial banner showing the Gemini spark alongside Google AI Ultra, the line Use Gemini 4 directly in eligible coding agents, and chips for OpenCode, Hermes Agent, OpenClaw, Amp, Pi, omp, and fx from Vercel.](https://www.gstatic.com/cloud-cms/4ecdd2c6067505bb6c0ee711c96bf6b0.png)
 
@@ -59,7 +59,7 @@ Read setup documentation for the eligible coding agent you are using:
 
 Usage draws from a separate, pooled monthly allowance at no extra charge from Google during this fixed 30-day pilot (through January 9, 2027) and has no impact on your existing usage limits in the Gemini app, Google AI Studio, or [Google Antigravity](https://antigravity.google/). All available Gemini models and all connected eligible apps share this single pool on a monthly cycle. Brief per-minute request burst limits recover automatically after a short pause, while reaching your monthly allowance pauses all available Gemini models across connected apps until it resets.
 
-For heavy, everyday coding, [Google Antigravity](https://antigravity.google/) remains the primary home for your Google AI Ultra plan, with our highest weekly usage limits and deepest Gemini 4 integration. Because larger reasoning models consume the shared pool faster, start a fresh session when switching tasks and use Gemini Helium, Gemini Hydrogen, or Gemini 3.5 Flash-Lite for routine work to stretch your allowance. To keep using third-party apps after you reach your monthly allowance or after the pilot ends, connect a [Gemini API key](/apikey) at any time and claim the [monthly API credits included in your personal Google AI Ultra subscription](/learn/use-google-ai-plan-credits-in-ai-studio). Subscribing during this period does not affect your Google AI Ultra plan access to Google apps after the pilot.
+For heavy, everyday coding, [Google Antigravity](https://antigravity.google/) remains the primary home for your Google AI Ultra plan, with our highest weekly usage limits and deepest Gemini 4 integration. Because larger reasoning models consume the shared pool faster, start a fresh session when switching tasks and use Gemini Helium, Gemini Hydrogen, or Gemini 3.5 Flash-Lite for routine work to stretch your allowance. To keep using third-party apps after you reach your monthly allowance or after the pilot ends, connect a [Gemini API key](/apikey) at any time and claim the [monthly API credits included in your personal Google AI Ultra subscription](/learn/claim-google-ai-plan-credits-in-ai-studio). Subscribing during this period does not affect your Google AI Ultra plan access to Google apps after the pilot.
 
 Connecting grants eligible apps inference-only permissions to run Gemini model requests on your Google AI Ultra plan and never shares your Gmail, Google Drive, Google Chat, Gemini app chats, Cloud Billing, or Gemini API keys. Sessions stay bound to your device, renew every 7 days, and can be disconnected anytime in app settings or your [Google Account](https://myaccount.google.com/connections).
 
@@ -220,7 +220,7 @@ All available Gemini models and connected eligible apps share one separate, pool
 
 **What happens if I reach my monthly allowance?**
 
-Because all five available Gemini models share one pooled monthly allowance across eligible apps, switching Gemini models does not reset the limit. You can wait for your monthly allowance to refresh, or connect a [Gemini API key](/apikey) in settings at any time to continue (Google AI Ultra subscribers can also claim the [monthly Gemini API credits included in their personal subscription](/learn/use-google-ai-plan-credits-in-ai-studio)). Your full weekly usage limits in [Google Antigravity](https://antigravity.google/) remain unaffected.
+Because all five available Gemini models share one pooled monthly allowance across eligible apps, switching Gemini models does not reset the limit. You can wait for your monthly allowance to refresh, or connect a [Gemini API key](/apikey) in settings at any time to continue (Google AI Ultra subscribers can also claim the [monthly Gemini API credits included in their personal subscription](/learn/claim-google-ai-plan-credits-in-ai-studio)). Your full weekly usage limits in [Google Antigravity](https://antigravity.google/) remain unaffected.
 
 **Is this officially supported? Will it affect my Google Account or Antigravity?**
 

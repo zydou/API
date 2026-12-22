@@ -388,6 +388,88 @@ cgF1 ↑
 </tbody>
 </table>
 
+**Detailed results**
+
+**Shared evaluation settings (all 6 benchmarks)**
+
+* **Model:** `gemini-nano-banana-3`
+* **Generation parameters:** `image_size="2K"`, `thinking_level="high"`, default sampling parameters, single pass (no ensembling), external search and retrieval disabled
+
+**1. DIS-VD (bbox prompt)** (N = 470, official HQ-SAM protocol; tight ground-truth bounding box `[ymin, xmin, ymax, xmax]` normalized to [0, 1000]):
+
+```prompt
+Given this image, generate an image of the segmentation mask for the object tightly bounded by {"box_2d": [ymin, xmin, ymax, xmax]} (in [ymin, xmin, ymax, xmax] coordinates normalized to 0-1000). All pixels belonging to that object will be filled with a solid white color, and all background pixels—including any background visible through interior holes, gaps, meshes, or openings—will be filled with solid black.
+```
+
+*Decoding:* Resize RGB output to native (W, H) with bilinear interpolation, average RGB channels, and binarize at > 127 (raw unclipped masks, no bounding-box clipping).
+
+**2. RefCOCOg val** (N = 4,896, UMD validation split; `{text}` is the referring expression):
+
+```prompt
+[TASK: REFERRING_SEGMENTATION] Generate an image of the segmentation mask where only the exact object(s) or region described as "{text}" are filled with solid white and the rest of the image is filled with solid black.
+```
+
+*Decoding:* Resize RGB output to native (W, H) with bilinear interpolation, average RGB channels, and binarize at > 127.
+
+**3. ReasonSeg val** (N = 200, official LISA protocol with ignore regions excluded; `{text}` is the benchmark query, routed by the dataset's `is_sentence` flag):
+
+*Short phrases (`is_sentence = False`, 87 examples):*
+
+```prompt
+[TASK: REFERRING_SEGMENTATION] Generate an image of the segmentation mask where only the exact concrete visible object(s) or part(s) described as "{text}" are filled with solid white and the rest of the image is filled with solid black. Look closely at small or subtle details so the exact matching object or part is cleanly highlighted.
+```
+
+*Full questions (`is_sentence = True`, 113 examples):*
+
+```prompt
+[TASK: REFERRING_SEGMENTATION] Answer the question by generating an image of the segmentation mask where only the exact concrete visible object(s) or part(s) answering "{text}" are filled with solid white and the rest of the image is filled with solid black. Look closely at small or subtle details so the exact answering object or part is cleanly highlighted.
+```
+
+*Decoding:* Resize RGB output to native (W, H) with bilinear interpolation, average RGB channels, and binarize at > 127.
+
+**4. Cityscapes val** (N = 500, 19 evaluation classes, official `cityscapesScripts` protocol):
+
+```prompt
+[TASK: SEMANTIC_SEGMENTATION] Generate a semantic segmentation map where each pixel is assigned one of the following RGB colors (do not use black (0, 0, 0) or any unlisted color):
+road: RGB(128, 64, 128)
+sidewalk: RGB(244, 35, 232)
+building: RGB(70, 70, 70)
+wall: RGB(102, 102, 156)
+fence: RGB(190, 153, 153)
+pole: RGB(153, 153, 153)
+traffic light: RGB(250, 170, 30)
+traffic sign: RGB(220, 220, 0)
+vegetation: RGB(107, 142, 35)
+terrain: RGB(152, 251, 152)
+sky: RGB(70, 130, 180)
+person: RGB(220, 20, 60)
+rider: RGB(255, 0, 0)
+car: RGB(0, 0, 142)
+truck: RGB(0, 0, 70)
+bus: RGB(0, 60, 100)
+train: RGB(0, 80, 100)
+motorcycle: RGB(0, 0, 230)
+bicycle: RGB(119, 11, 32)
+```
+
+*Decoding:* Resize RGB output to 2048 × 1024 with nearest-neighbor interpolation and assign each pixel to the nearest class in the 19-color palette by Euclidean RGB distance.
+
+**5. PBench** (N = 6,338 across 6 splits, official Mask Macro-F1 protocol; `{expr}` is the unmodified benchmark expression):
+
+```prompt
+Based on this image, generate an image of the corresponding instance segmentation map, where each instance of "{expr}" is segmented in a distinct color, and the rest of the pixels are solid black.
+```
+
+*Decoding:* Resize RGB output to native (W, H) (`INTER_AREA` when downscaling, `INTER_LINEAR` when upscaling) and extract per-instance binary masks using `decode_instance_masks` from the [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb).
+
+**6. SA-Co/Gold** (N = 166,766 image-phrase pairs across 7 splits, official SAM 3 `CGF1Evaluator` with 3 oracle ground-truth sets; `{class_name}` is the concept phrase):
+
+```prompt
+Based on this image, generate an image of the corresponding instance segmentation map, where each instance of "{class_name}" is segmented in a distinct color, and the rest of the pixels are solid black. If there is no instance of "{class_name}" visible in the image, just reply "Nothing to segment."
+```
+
+*Decoding:* Resize returned RGB maps to native (W, H) (`INTER_AREA` when downscaling, `INTER_LINEAR` when upscaling) and extract per-instance binary masks using `decode_instance_masks` from the [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb).
+
 ### Monocular Surface Normals {#monocular-surface-normals}
 
 Evaluated zero-shot without camera intrinsics on mean angular error and < 11.25° accuracy, **Nano Banana 3** sets a new zero-shot state of the art on **MPI Sintel** on both MAE and < 11.25°, and on **iBims-1** at < 11.25°.
@@ -545,9 +627,25 @@ MAE (°) ↓
 
 *All Nano Banana 3 predictions are zero-shot without camera intrinsics.*
 
+**Detailed results**
+
+**Evaluation settings**
+
+* **Model:** `gemini-nano-banana-3`
+* **Generation parameters:** `image_size="2K"`, `thinking_level="high"`, default sampling parameters, single pass (no ensembling), external search and retrieval disabled
+* **Benchmarks:** iBims-1 (100 images), MPI Sintel (1,064 frames), and ScanNet (300 images)
+
+**Prompt (identical across all 3 benchmarks):**
+
+```prompt
+Generate a camera-space 3D surface normal map aligned 1:1 with every pixel of this image (+x right, +y up, +z toward viewer; R = (1 - nx)/2 * 255, G = (1 + ny)/2 * 255, B = (1 + nz)/2 * 255): camera-facing (+Z) is light blue (128, 128, 255), left-facing (-X) is pinkish red (255, 128, 128), right-facing (+X) is teal (0, 128, 128), upward-facing (+Y) is light green (128, 255, 128), downward-facing (-Y) is purple (128, 0, 128), tilted up+camera is pale cyan (128, 218, 218), tilted left+camera is orchid pink (218, 128, 218), and tilted right+camera is medium blue (37, 128, 218), blending smoothly across curves while stripping away all lighting, shadows, and textures.
+```
+
+**Decoding and evaluation protocol:** Each RGB pixel is mapped linearly to [-1, 1]³ (`v = rgb / 255.0 * 2.0 - 1.0`, with `nx = -v_R`, `ny = v_G`, `nz = v_B`), resized to native ground-truth (W, H) via bilinear interpolation, and L2-normalized to unit vectors (matching the [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb)). Angular errors (MAE and < 11.25°) are aggregated across all valid ground-truth pixels under the standard pixel-averaged DSINE protocol.
+
 ### Monocular Depth Estimation {#monocular-depth-estimation}
 
-Across six public depth benchmarks, **Nano Banana 3** captures strong relative 3D scene structure, approaching dedicated depth models without camera intrinsics, while producing rough unaligned metric depth directly from RGB pixels. Aligned δ1 is the percentage of pixels within 1.25× of ground truth after per-image scale-and-shift alignment; Metric δ1 applies the same threshold with no alignment.
+Across six public depth benchmarks, **Nano Banana 3** captures strong relative 3D scene structure, approaching dedicated depth models without camera intrinsics, while producing rough unaligned metric depth directly from RGB pixels.
 
 #### Benchmarks {#monocular-depth-estimation-benchmarks}
 
@@ -801,6 +899,24 @@ Metric δ1 ↑
 </tr>
 </tbody>
 </table>
+
+*Aligned δ1 is the percentage of pixels within 1.25× of ground truth after per-image scale-and-shift alignment; Metric δ1 applies the same threshold with no alignment.*
+
+**Detailed results**
+
+**Evaluation settings**
+
+* **Model:** `gemini-nano-banana-3`
+* **Generation parameters:** `image_size="2K"`, `thinking_level="high"`, default sampling parameters, single pass (no ensembling), external search and retrieval disabled
+* **Benchmarks:** DA-2K (1,033 images / 2,068 pairs), Booster (228 scenes), iBims-1 (100 images), KITTI Eigen test (652 images), ETH3D (454 images), and NYUv2 Eigen test (654 images)
+
+**Prompt (identical across all 6 benchmarks):**
+
+```prompt
+[TASK: MONOCULAR_METRIC_DEPTH] Produce a metric depth visualization for this image using strictly this continuous rainbow color gradient in meters (do not use any other colormap): black at 0m, dark red at 0.38m, red at 0.80m, orange at 1.28m, yellow at 1.83m, yellow-green at 2.47m, green at 3.23m, aquamarine at 4.14m, cyan at 5.28m, sky blue at 6.73m, blue at 8.71m, violet at 11.6m, magenta at 16.5m, pink at 27.4m, pale pink at 50m, and white at infinity. Along receding ground planes, start at the true physical distance of the bottom image border (~1m on close-ups, ~2m in rooms, ~5-7m cyan/sky blue in street scenes) and blend smoothly without original colors, textures, or shadows.
+```
+
+**Decoding and evaluation protocol:** Decode the RGB output to metric depth in meters using `decode_hilbert_depth` from the [Python Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb) (for DA-2K, predictions are resized to native image resolution with bilinear interpolation before comparing point pairs). Metric δ1 evaluates decoded metric depth directly with no alignment, while Aligned δ1 fits per-image affine scale and shift in inverse-depth (disparity) space via least squares over valid pixels before computing δ1. Official benchmark crops and depth ranges are applied: NYUv2 Eigen crop ([45:471, 41:601], (0.1, 10] m), KITTI Garg crop ((0.1, 80] m), iBims-1 ((0.1, 10] m), Booster (228 scenes), ETH3D (454 laser-depth frames), and DA-2K (2,068 relative point pairs).
 
 ## Limitations and Future Directions {#limitations-and-future-directions}
 
