@@ -16,21 +16,23 @@ Related resources
 
 [Gemini API CLI on GitHub](https://github.com/google-gemini/gemini-api-cli) — google-gemini/gemini-api-cli
 
-[Gemini API skills for agents](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) — gemini-api-dev skill repository
+[Gemini API CLI docs](/docs/cli) — Install, commands & workflows
 
-[Google GenAI SDKs](/docs/libraries) — Python, TypeScript, Go & Java
+[Gemini API skills for agents](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-cli) — gemini-api-cli skill on GitHub
+
+[Google GenAI SDKs](/docs/libraries) — Python, TypeScript, Go, Java & C#
 
 ## What is the Gemini API CLI? {#what-is-the-gemini-api-cli}
 
 Why another CLI? In short: to make media generation fast and token-efficient for coding agents.
 
-The [Gemini API CLI (`gemini-api`)](/learn/introducing-the-gemini-api-cli) was recently introduced in preview. This article explains what this new CLI is, what it is designed for, and - more importantly - what it is not: **it is not another coding agent**.
+The [Gemini API CLI (`gemini-api`)](/docs/cli) was recently introduced in beta. This article explains what this new CLI is, what it is designed for, and - more importantly - what it is not: **it is not another coding agent**.
 
 While "CLI" in the name might give that impression, it is actually a wrapper around the Gemini API to make it more efficient for humans and agents to leverage Gemini for certain tasks.
 
 It is meant as a tool that you give to the agent of your choice (Antigravity, Codex, Hermes, Claude Code, etc.) to generate images, video, audio, etc., and not meant to replace that agent.
 
-* 📹 **Generate a video in Codex?** → Install the Gemini API CLI and now you have Omni or Veo.
+* 📹 **Generate a video in Codex?** → Install the Gemini API CLI and now you have Gemini Omni.
 * 🖼️ **Create images in Hermes?** → Install the Gemini API CLI and now you have Nano Banana 🍌.
 
 Get access to everything the Gemini API can do in one binary with no dependencies.
@@ -43,7 +45,7 @@ Yes, but if you did that in Claude Code it would probably do something like this
 
 **Search the web → read the docs → write a Python script → run the code → Get an image 🖼️**
 
-All of the above uses tokens that go towards your quota and takes time. That is also best case - it may not search the docs and not know that Nano Banana 2.1 has been released and instead uses an out-of-date model string or needs to debug an error. (The [`gemini-api-dev`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) skill can be used to prevent this).
+All of the above uses tokens that go towards your quota and takes time. That is also best case - it may not search the docs and not know that Nano Banana 3 has been released and instead uses an out-of-date model string or needs to debug an error. (The [`gemini-api-dev`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) skill can be used to prevent this).
 
 The new CLI was built with agentic workflows in mind and agents are efficient at using CLIs. With the Gemini API CLI installed and a simple *"Use the gemini-api CLI for all media generation (images, video, audio)"* in your `AGENTS.md` it becomes:
 
@@ -57,7 +59,7 @@ gemini-api --help || which gemini-api
 gemini-api image --help
 
 # Step 3: Generate image directly to disk
-gemini-api image "a cute dog" --out dog.jpg
+gemini-api image "a cute dog" --output-mime-type image/jpeg --out dog.jpg
 ```
 
 ## Putting it to the test {#putting-it-to-the-test}
@@ -68,7 +70,7 @@ To test the actual impact on tokens and latency, I set up a quick benchmark usin
 
 *Note: This same test could be done in any agent. I chose managed agents because they are a quick and easy way to spin up the Antigravity harness in its own isolated environment.*
 
-I used two versions of the base agent which uses `gemini-3.8-flash` as the default model:
+I used two versions of the base agent, which used `gemini-3.8-flash` as the default model at the time:
 
 * **Agent 1 (Gemini API CLI):** Pre-installed the Gemini API CLI in the environment with a single line in `AGENTS.md`: *"Use the gemini-api CLI for all media generation (images, video, audio)"*.
 * **Agent 2 (Skill + Python SDK):** Added the [`gemini-api-dev`](https://github.com/google-gemini/gemini-skills/tree/main/skills/gemini-api-dev) skill so the agent had up-to-date docs and model strings when writing its Python script.
@@ -99,7 +101,7 @@ Here are all 20 dogs generated across the trials so that you can see the outputs
 
 ## When to use the SDK versus the CLI? {#when-to-use-the-sdk-versus-the-cli}
 
-When you should use the [Google GenAI SDKs](/docs/libraries?e=0) versus the [Gemini API CLI](https://github.com/google-gemini/gemini-api-cli) comes down to the task at hand. If you are building software on top of the Gemini API and building Gemini into your product or app, use the SDK. If you are just wanting your agent to generate a quick soundtrack to a video or create a hero image for a blogpost, use the CLI.
+When you should use the [Google GenAI SDKs](/docs/libraries) versus the [Gemini API CLI](/docs/cli) comes down to the task at hand. If you are building software on top of the Gemini API and building Gemini into your product or app, use the SDK. If you are just wanting your agent to generate a quick soundtrack to a video or create a hero image for a blogpost, use the CLI.
 
 Use cases for the Gemini API CLI:
 
@@ -109,13 +111,13 @@ Use cases for the Gemini API CLI:
 
 Hopefully this helps clarify the value the Gemini API CLI brings. It is meant to augment your agentic workflows by making it more efficient to leverage all the models and multi-modal strengths Gemini provides.
 
-We appreciate any and all feedback as we are in the preview phase. Give the [Gemini API CLI](https://github.com/google-gemini/gemini-api-cli) a try and let us know what you think. We look forward to continuing to improve it and make it even more useful for users.
+We appreciate any and all feedback as we are in the beta phase. Give the [Gemini API CLI](https://github.com/google-gemini/gemini-api-cli) a try and let us know what you think. We look forward to continuing to improve it and make it even more useful for users.
 
 ## Frequently asked questions {#faq}
 
 **How is the Gemini API CLI different from coding agents or harnesses like Antigravity?**
 
-The Gemini API CLI is a focused tool, not an agent harness or autonomous coding system. Just as developers use the GitHub CLI (gh) to interact with GitHub from their shell, agents use gemini-api to call Gemini multimodal capabilities (such as Nano Banana, Veo, or audio transcription) without replacing the agent’s own reasoning and planning loop.
+The Gemini API CLI is a focused tool, not an agent harness or autonomous coding system. Just as developers use the GitHub CLI (gh) to interact with GitHub from their shell, agents use gemini-api to call Gemini multimodal capabilities (such as Nano Banana, Gemini Omni, or audio transcription) without replacing the agent’s own reasoning and planning loop.
 
 **Why provide a CLI instead of another MCP server or Python library?**
 
@@ -127,11 +129,11 @@ Yes. The CLI includes a `--output-format json` flag across commands, enabling ag
 
 **How does authentication and billing work with the CLI?**
 
-The CLI authenticates using your standard GEMINI_API_KEY environment variable. Billing is handled through standard Gemini API pricing, including access to the Gemini API starter tier and pay-as-you-go tokens. It does not draw from Google Workspace or Google One consumer subscription plans, which apply to web interfaces.
+The CLI authenticates using your standard GEMINI_API_KEY environment variable. Billing is handled through standard Gemini API pricing, including access to the Gemini API Free tier and pay-as-you-go tokens. It does not draw from Google Workspace or Google One consumer subscription plans, which apply to web interfaces.
 
 **Can I select specific models for lighter versus heavier tasks?**
 
-Yes. While the CLI sets sensible defaults to the latest stable multimodal models (such as Nano Banana 2.1 for images and Veo for video), commands expose explicit --model flags so you or your agent can target Gemini 3.5 Flash-Lite for rapid low-cost tasks or Gemini Carbon for complex reasoning.
+Yes. While the CLI sets sensible defaults to the latest stable multimodal models (such as Nano Banana 3 for images and Gemini Omni 1.2 Flash for video), commands expose explicit --model flags so you or your agent can target Gemini 3.5 Flash-Lite for rapid low-cost tasks or Gemini Carbon for complex reasoning.
 
 Supercharge your coding agent with Gemini — Equip your agent with the Gemini API CLI to generate high-fidelity images, videos, and audio in seconds. — [Get Gemini API CLI](https://github.com/google-gemini/gemini-api-cli)
 

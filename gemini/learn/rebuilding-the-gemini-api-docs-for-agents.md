@@ -75,7 +75,7 @@ npx add-mcp "https://gemini-api-docs-mcp.dev"
 npx skills add google-gemini/gemini-skills --skill gemini-api-dev
 ```
 
-* **Install the Gemini API plugin:** In Antigravity, install the [Gemini API plugin](https://github.com/google-gemini/gemini-skills) to bundle the Docs MCP server, all official skills, and API key tools in one step (skills also come pre-installed in AI Studio Build, alongside the [Gemini API CLI](/docs/cli)):
+* **Install the Gemini API plugin:** In Antigravity, install the [Gemini API plugin](https://github.com/google-gemini/gemini-skills) to bundle the Docs MCP server and all official skills in one step (SDK skills also come pre-installed in AI Studio Build; install the [Gemini API CLI](/docs/cli) separately for local shells and CI):
 
 ```bash
 agy plugin install https://github.com/google-gemini/gemini-skills
