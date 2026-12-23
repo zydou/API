@@ -467,11 +467,11 @@ Schema name: `ResponseCreatedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -6274,7 +6274,7 @@ Schema name: `ResponseCreatedEvent`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -6283,6 +6283,8 @@ Schema name: `ResponseCreatedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -10789,11 +10791,11 @@ Schema name: `ResponseInProgressEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -16596,7 +16598,7 @@ Schema name: `ResponseInProgressEvent`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -16605,6 +16607,8 @@ Schema name: `ResponseInProgressEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -21111,11 +21115,11 @@ Schema name: `ResponseCompletedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -26918,7 +26922,7 @@ Schema name: `ResponseCompletedEvent`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -26927,6 +26931,8 @@ Schema name: `ResponseCompletedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -31457,11 +31463,11 @@ Schema name: `ResponseFailedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -37264,7 +37270,7 @@ Schema name: `ResponseFailedEvent`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -37273,6 +37279,8 @@ Schema name: `ResponseFailedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -41783,11 +41791,11 @@ Schema name: `ResponseIncompleteEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -47590,7 +47598,7 @@ Schema name: `ResponseIncompleteEvent`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -47599,6 +47607,8 @@ Schema name: `ResponseIncompleteEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -51719,11 +51729,11 @@ Schema name: `ResponseOutputItemAddedEvent`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -56832,11 +56842,11 @@ Schema name: `ResponseOutputItemDoneEvent`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -61952,11 +61962,11 @@ Schema name: `ResponseContentPartAddedEvent`
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -62166,11 +62176,11 @@ Schema name: `ResponseContentPartDoneEvent`
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -63962,11 +63972,11 @@ Schema name: `ResponseOutputTextAnnotationAddedEvent`
 
     - `end_index: integer`
 
-      The index of the last character of the URL citation in the message.
+      The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
     - `start_index: integer`
 
-      The index of the first character of the URL citation in the message.
+      Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
     - `title: string`
 
@@ -64527,11 +64537,11 @@ Schema name: `ResponseQueuedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -70334,7 +70344,7 @@ Schema name: `ResponseQueuedEvent`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -70343,6 +70353,8 @@ Schema name: `ResponseQueuedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 

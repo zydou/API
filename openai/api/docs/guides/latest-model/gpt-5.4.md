@@ -38,7 +38,7 @@ Like earlier GPT-5 models, GPT-5.4 supports custom tools, parameters to control 
 
 Within this model generation, `gpt-5.4` is the general-purpose model for both broad tasks and coding. For more difficult problems, `gpt-5.4-pro` uses more compute to think longer and provide more consistent answers.
 
-For smaller, faster variants, start with `gpt-5.4-mini` or `gpt-5.4-nano`.
+For a smaller model in this family, start with `gpt-5.4-mini`. If you use `gpt-5.4-nano`, evaluate [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) before [the April 1, 2027 shutdown](https://developers.openai.com/api/docs/deprecations).
 
 To help you pick the model that best fits your use case, consider these tradeoffs:
 
@@ -47,7 +47,6 @@ To help you pick the model that best fits your use case, consider these tradeoff
 | [`gpt-5.4`](https://developers.openai.com/api/docs/models/gpt-5.4)           | General-purpose work, including complex reasoning, broad world knowledge, and code-heavy or multi-step agentic tasks |
 | [`gpt-5.4-pro`](https://developers.openai.com/api/docs/models/gpt-5.4-pro)   | Tough problems that may take longer to solve and need deeper reasoning                                               |
 | [`gpt-5.4-mini`](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | High-volume coding, computer use, and agent workflows that still need strong reasoning                               |
-| [`gpt-5.4-nano`](https://developers.openai.com/api/docs/models/gpt-5.4-nano) | High-throughput tasks where speed and cost matter most                                                               |
 
 ### Lower reasoning effort
 
@@ -440,7 +439,7 @@ When migrating to GPT-5.4 from an older OpenAI model, start by experimenting wit
 - **o3**: `gpt-5.4` with `medium` or `high` reasoning. Start with `medium` reasoning with prompt tuning, then increase to `high` if you aren't getting the results you want.
 - **`gpt-4.1`**: `gpt-5.4` with `none` reasoning. Start with `none` and tune your prompts; increase if you need better performance.
 - **`o4-mini` or `gpt-4.1-mini`**: `gpt-5.4-mini` with prompt tuning is a great replacement.
-- **`gpt-4.1-nano`**: `gpt-5.4-nano` with prompt tuning is a great replacement.
+- For narrow classification or extraction tasks that use `gpt-4.1-nano`, evaluate `gpt-6-luna`.
 
 ### New `phase` parameter
 
@@ -1353,9 +1352,9 @@ These starting points work well for many migrations:
 - Specify packaging directly: answer length, whether to ask a follow-up question, citation style, and section order.
 - Be careful with `output nothing else`. Prefer scoped instructions such as `after the final JSON, output nothing further`.
 
-**Prompting `gpt-5.4-nano`**
+**Existing `gpt-5.4-nano` integrations**
 
-- Use `gpt-5.4-nano` only for narrow, well-bounded tasks.
+- Before `gpt-5.4-nano` [retires on April 1, 2027](https://developers.openai.com/api/docs/deprecations), test your narrow, well-bounded tasks on `gpt-6-luna`.
 - Prefer closed outputs: labels, enums, short JSON, or fixed templates.
 - Avoid multi-step orchestration unless the flow is extremely constrained.
 - Route ambiguous or planning-heavy tasks to a stronger model instead of over-prompting `gpt-5.4-nano`.

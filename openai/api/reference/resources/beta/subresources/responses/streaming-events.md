@@ -475,11 +475,11 @@ Schema name: `BetaResponseCreatedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -6949,7 +6949,7 @@ Schema name: `BetaResponseCreatedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -6958,7 +6958,7 @@ Schema name: `BetaResponseCreatedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -7014,6 +7014,8 @@ Schema name: `BetaResponseCreatedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -12199,11 +12201,11 @@ Schema name: `BetaResponseInProgressEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -18673,7 +18675,7 @@ Schema name: `BetaResponseInProgressEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -18682,7 +18684,7 @@ Schema name: `BetaResponseInProgressEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -18738,6 +18740,8 @@ Schema name: `BetaResponseInProgressEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -23923,11 +23927,11 @@ Schema name: `BetaResponseCompletedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -30397,7 +30401,7 @@ Schema name: `BetaResponseCompletedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -30406,7 +30410,7 @@ Schema name: `BetaResponseCompletedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -30462,6 +30466,8 @@ Schema name: `BetaResponseCompletedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -35671,11 +35677,11 @@ Schema name: `BetaResponseFailedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -42145,7 +42151,7 @@ Schema name: `BetaResponseFailedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -42154,7 +42160,7 @@ Schema name: `BetaResponseFailedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -42210,6 +42216,8 @@ Schema name: `BetaResponseFailedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -47399,11 +47407,11 @@ Schema name: `BetaResponseIncompleteEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -53873,7 +53881,7 @@ Schema name: `BetaResponseIncompleteEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -53882,7 +53890,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -53938,6 +53946,8 @@ Schema name: `BetaResponseIncompleteEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -58729,11 +58739,11 @@ Schema name: `BetaResponseOutputItemAddedEvent`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -64503,11 +64513,11 @@ Schema name: `BetaResponseOutputItemDoneEvent`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -70284,11 +70294,11 @@ Schema name: `BetaResponseContentPartAddedEvent`
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -70506,11 +70516,11 @@ Schema name: `BetaResponseContentPartDoneEvent`
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -72590,11 +72600,11 @@ Schema name: `BetaResponseOutputTextAnnotationAddedEvent`
 
     - `end_index: integer`
 
-      The index of the last character of the URL citation in the message.
+      The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
     - `start_index: integer`
 
-      The index of the first character of the URL citation in the message.
+      Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
     - `title: string`
 
@@ -73171,11 +73181,11 @@ Schema name: `BetaResponseQueuedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -79645,7 +79655,7 @@ Schema name: `BetaResponseQueuedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -79654,7 +79664,7 @@ Schema name: `BetaResponseQueuedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -79710,6 +79720,8 @@ Schema name: `BetaResponseQueuedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 

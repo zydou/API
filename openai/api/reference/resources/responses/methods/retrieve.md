@@ -498,11 +498,11 @@ Retrieves a model response with the given ID.
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -6305,7 +6305,7 @@ Retrieves a model response with the given ID.
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
       - `"gpt-5.5-pro"`
 
@@ -6314,6 +6314,8 @@ Retrieves a model response with the given ID.
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 

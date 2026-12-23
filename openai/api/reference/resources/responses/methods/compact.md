@@ -12,13 +12,13 @@ Learn when and how to compact long-running conversations in the [conversation st
 
 Content type: `application/json`
 
-- `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string or null`
+- `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string or null`
 
   Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](/api/docs/models) to browse and compare available models.
 
   For [Daybreak](/api/docs/guides/daybreak), use an explicit model ID approved for your project.
 
-  - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+  - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](/api/docs/models) to browse and compare available models.
 
@@ -71,6 +71,8 @@ Content type: `application/json`
     - `"gpt-5.6-cyber"`
 
     - `"gpt-6-cyber"`
+
+    - `"gpt-6.2-cyber"`
 
     - `"gpt-rosalind-research"`
 
@@ -393,11 +395,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 
@@ -10798,11 +10800,11 @@ Content type: `application/json`
 
               - `end_index: integer`
 
-                The index of the last character of the URL citation in the message.
+                The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
               - `start_index: integer`
 
-                The index of the first character of the URL citation in the message.
+                Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
               - `title: string`
 

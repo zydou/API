@@ -26,7 +26,7 @@ Click through a few demo applications generated entirely with a single prompt, w
 
 The GPT-5.2 generation includes `gpt-5.2` for complex tasks that require broad world knowledge and `gpt-5.2-pro` for problems that benefit from more compute. The [deprecation notice](https://developers.openai.com/api/docs/deprecations#2026-05-08-gpt-52-chat-latest-and-gpt-53-chat-latest-model-snapshots) lists August 10, 2026 as the shutdown date for `gpt-5.2-chat-latest` and `gpt-5.6-sol` as its replacement.
 
-For a smaller model, use `gpt-5-mini`.
+For a smaller model, try [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra). For focused classification or extraction, evaluate [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna).
 
 To help you pick the model that best fits your use case, consider these tradeoffs:
 
@@ -35,8 +35,6 @@ To help you pick the model that best fits your use case, consider these tradeoff
 | [`gpt-5.2`](https://developers.openai.com/api/docs/models/gpt-5.2)             | Complex reasoning, broad world knowledge, and code-heavy or multi-step agentic tasks |
 | [`gpt-5.2-pro`](https://developers.openai.com/api/docs/models/gpt-5.2-pro)     | Tough problems that may take longer to solve but require harder thinking             |
 | [`gpt-5.2-codex`](https://developers.openai.com/api/docs/models/gpt-5.2-codex) | Companies building interactive coding products; full spectrum of coding tasks        |
-| [`gpt-5-mini`](https://developers.openai.com/api/docs/models/gpt-5-mini)       | Cost-optimized reasoning and chat; balances speed, cost, and capability              |
-| [`gpt-5-nano`](https://developers.openai.com/api/docs/models/gpt-5-nano)       | High-throughput tasks, especially focused instruction-following or classification    |
 
 ### New features in GPT-5.2
 
@@ -407,8 +405,8 @@ When migrating to GPT-5.2 from an older OpenAI model, start by experimenting wit
 - **`gpt-5.1`**: `gpt-5.2` with default settings is meant to be a drop-in replacement.
 - **o3**: `gpt-5.2` with `medium` or `high` reasoning. Start with `medium` reasoning with prompt tuning, then increase to `high` if you aren't getting the results you want.
 - **`gpt-4.1`**: `gpt-5.2` with `none` reasoning. Start with `none` and tune your prompts; increase if you need better performance.
-- **`o4-mini` or `gpt-4.1-mini`**: `gpt-5-mini` with prompt tuning is a great replacement.
-- **`gpt-4.1-nano`**: `gpt-5-nano` with prompt tuning is a great replacement.
+- If you used `o4-mini` or `gpt-4.1-mini`, test `gpt-6.1-terra` on representative prompts.
+- For narrow classification or extraction tasks that use `gpt-4.1-nano`, evaluate `gpt-6-luna`.
 
 ### GPT-5.2 parameter compatibility
 
