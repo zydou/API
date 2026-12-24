@@ -123,7 +123,7 @@ curl https://api.openai.com/v1/models \
 {
   "object": "list",
   "first_id": "gpt-6.3-astra",
-  "last_id": "gpt-6.3-astra",
+  "last_id": "gpt-6-luna",
   "has_more": false,
   "data": [
     {
