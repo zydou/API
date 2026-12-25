@@ -380,7 +380,7 @@ By separating all possible tools from the subset that can be used _now_, you gai
 ```
 
 
-For a more detailed overview of all of these new features, see the [accompanying cookbook](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide).
+For tips on prompting GPT-5.2 to call tools in parallel, see the [archived GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide).
 
 ### Preambles
 
@@ -388,7 +388,7 @@ Preambles are brief, user-visible explanations that GPT-5.2 generates before inv
 
 By letting GPT-5.2 “think out loud” before each tool call, preambles boost tool-calling accuracy (and overall task success) without bloating reasoning overhead. To enable preambles, add a system or developer instruction—for example: “Before you call a tool, explain why you are calling it.” GPT-5.2 adds a concise rationale to each specified tool call. The model may also output multiple messages between tool calls, which can enhance the interaction experience—particularly for minimal reasoning or latency-sensitive use cases.
 
-For more on using preambles, see the [GPT-5 prompting cookbook](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide#tool-preambles).
+For examples, see [tool preambles in the archived GPT-5 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide#tool-preambles).
 
 ## Migration quickstart
 
@@ -396,9 +396,9 @@ GPT-5.2 works best with the Responses API, which supports preserving reasoning c
 
 ### Migrating from other models to GPT-5.2
 
-While the model should be close to a drop-in replacement for GPT-5.1, there are a few key changes to call out. See the [GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide) for specific updates to make in your prompts.
+While the model should be close to a drop-in replacement for GPT-5.1, there are a few key changes to call out. See the [archived GPT-5.2 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide) for specific prompt changes.
 
-Using GPT-5 models with the Responses API provides improved intelligence because of the API design. The Responses API can pass the previous turn's CoT to the model. This leads to fewer generated reasoning tokens, higher cache hit rates, and less latency. To learn more, see an [in-depth guide](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items) on the benefits of the Responses API.
+Using GPT-5 models with the Responses API provides improved intelligence because of the API design. The Responses API can pass the previous turn's CoT to the model. This leads to fewer generated reasoning tokens, higher cache hit rates, and less latency. See the [archived example of reusing reasoning items](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items) with the Responses API.
 
 When migrating to GPT-5.2 from an older OpenAI model, start by experimenting with reasoning levels and prompting strategies. Run [an evaluation](https://developers.openai.com/api/docs/guides/evaluation-best-practices) to compare results after each change. Follow this model-specific guidance.
 
@@ -1148,10 +1148,10 @@ If something cannot be verified, say so plainly, explain what you did verify, wh
 
 [GPT-5.2 blog post](https://openai.com/index/introducing-gpt-5-2/)
 
-[GPT-5 frontend guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_frontend)
+[GPT-5 frontend guide (archived)](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_frontend)
 
-[GPT-5 model family: new features guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools)
+[GPT-5 parameters and tools (archived)](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools)
 
-[Cookbook on reasoning models](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items)
+[Reasoning items in the Responses API (archived)](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items)
 
 [Comparison of Responses API vs. Chat Completions](https://developers.openai.com/api/docs/guides/migrate-to-responses)

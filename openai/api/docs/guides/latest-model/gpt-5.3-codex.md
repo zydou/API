@@ -246,7 +246,7 @@ For endpoint details see our `/responses/compact` [docs](https://developers.open
 
 #### Apply_patch
 
-The easiest way to implement apply_patch is with our first-class implementation in the Responses API, but you can also use our freeform tool implementation with [context-free grammar](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools?utm_source=chatgpt.com#3-contextfree-grammar-cfg). Both are demonstrated below.
+Use the built-in `apply_patch` tool in the Responses API or define a freeform tool with a context-free grammar. The [archived GPT-5 grammar example](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools?utm_source=chatgpt.com#3-contextfree-grammar-cfg) shows how to constrain the tool’s input. The examples below show both approaches.
 
 ```typescript
 import OpenAI from "openai";
@@ -711,7 +711,7 @@ end
 ```
 
 
-Patches objects the Responses API tool can be implemented by following this [example](https://github.com/openai/openai-agents-python/blob/main/examples/tools/apply_patch.py) and patches from the freeform tool can be applied with the logic in our canonical GPT-5 [apply_patch.py](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py%20) implementation.
+For the Responses API tool, see how the [Agents SDK example](https://github.com/openai/openai-agents-python/blob/main/examples/tools/apply_patch.py) handles patch operations. For the freeform tool, see how the [Cookbook parser](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py) reads patch text. Review the proposed edits before applying them in an isolated workspace.
 
 #### Shell_command
 

@@ -1798,7 +1798,7 @@ puts(JSON.generate(tool))
 
 ### Reference Implementation: apply_patch.py
 
-This is the Python `apply_patch.py` reference published in the [GPT-4.1 prompting guide](https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide#reference-implementation-apply_patchpy), which identifies it as part of the model-training toolchain. It is retained as a historical reference, not an OpenAI SDK feature. The SDK language used to send a request does not require a matching implementation of this command.
+This is the Python `apply_patch.py` reference published in the [archived GPT-4.1 prompting guide](https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide#reference-implementation-apply_patchpy), which identifies it as part of the model-training toolchain. It is retained as a historical reference, not an OpenAI SDK feature. The SDK language used to send a request does not require a matching implementation of this command.
 
 Save the program as `apply_patch.py` and make it available as `apply_patch` in the shell where the model executes commands. It reads the patch text from standard input, including the `*** Begin Patch` and `*** End Patch` markers. The shell command and heredoc shown in the tool description wrap that input; they are not part of the patch text.
 

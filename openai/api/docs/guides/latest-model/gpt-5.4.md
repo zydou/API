@@ -416,7 +416,7 @@ Preambles are brief, user-visible explanations that GPT-5.4 generates before inv
 
 By letting GPT-5.4 “think out loud” before each tool call, preambles boost tool-calling accuracy (and overall task success) without bloating reasoning overhead. To enable preambles, add a system or developer instruction—for example: “Before you call a tool, explain why you are calling it.” GPT-5.4 adds a concise rationale to each specified tool call. The model may also output multiple messages between tool calls, which can enhance the interaction experience—particularly for minimal reasoning or latency-sensitive use cases.
 
-For more on using preambles, see the [GPT-5 prompting cookbook](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide#tool-preambles).
+For examples, see [tool preambles in the archived GPT-5 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide#tool-preambles).
 
 ## Migration quickstart
 
@@ -431,7 +431,7 @@ Use the [OpenAI Docs
 
 While the model should be close to a drop-in replacement for GPT-5.2, there are a few key changes to call out. See [Prompt guidance for GPT-5.4](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.4#prompting-best-practices) for specific updates to make in your prompts.
 
-Using GPT-5 models with the Responses API provides improved intelligence because of the API design. The Responses API can pass the previous turn's CoT to the model. This leads to fewer generated reasoning tokens, higher cache hit rates, and less latency. To learn more, see an [in-depth guide](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items) on the benefits of the Responses API.
+Using GPT-5 models with the Responses API provides improved intelligence because of the API design. The Responses API can pass the previous turn's CoT to the model. This leads to fewer generated reasoning tokens, higher cache hit rates, and less latency. See the [archived example of reusing reasoning items](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items) with the Responses API.
 
 When migrating to GPT-5.4 from an older OpenAI model, start by experimenting with reasoning levels and prompting strategies. Run [an evaluation](https://developers.openai.com/api/docs/guides/evaluation-best-practices) to compare results after each change. Follow this model-specific guidance.
 
@@ -1400,10 +1400,10 @@ GPT-5.4 performs especially well when the task requires multi-step evidence gath
 
 [GPT-5.4 blog post](https://openai.com/index/introducing-gpt-5-4/)
 
-[GPT-5 frontend guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_frontend)
+[GPT-5 frontend guide (archived)](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_frontend)
 
-[GPT-5 model family: new features guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools)
+[GPT-5 parameters and tools (archived)](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools)
 
-[Cookbook on reasoning models](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items)
+[Reasoning items in the Responses API (archived)](https://developers.openai.com/cookbook/examples/responses_api/reasoning_items)
 
 [Comparison of Responses API vs. Chat Completions](https://developers.openai.com/api/docs/guides/migrate-to-responses)
