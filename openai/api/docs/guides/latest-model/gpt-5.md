@@ -424,7 +424,7 @@ wait_ms?: number, // default: 100
 }) => any;
 ```
 
-As shared in the GPT-4.1 prompting guide, the linked [`apply_patch` implementation](https://github.com/openai/openai-cookbook/tree/main/examples/gpt-5/apply_patch.py) is designed to match the model's training distribution. We highly recommend using `apply_patch` for file edits.
+The [archived Cookbook parser](https://github.com/openai/openai-cookbook/blob/06e8eb7f290531f69c21ef2fee1648733d3cae63/examples/gpt-5/apply_patch.py) shows how the original `apply_patch` command read patch text. For new integrations, see how to [apply patch operations](https://developers.openai.com/api/docs/guides/tools-apply-patch#apply-patch-operations) in the Responses API.
 
 #### Taubench-Retail minimal reasoning instructions
 

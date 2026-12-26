@@ -240,7 +240,7 @@ For endpoint details see our `/responses/compact` [docs](https://developers.open
 
 ### Tools
 
-1. We strongly recommend using our exact `apply_patch` implementation as the model has been trained to excel at this diff format. For terminal commands we recommend our `shell` tool, and for plan/TODO items our `update_plan` tool should be most performant.
+1. Use the `apply_patch` diff format that the model was trained on. For terminal commands we recommend our `shell` tool, and for plan/TODO items our `update_plan` tool should be most performant.
 2. If you prefer your agent to use more “terminal-like tools” (like `file_read()` instead of calling \`sed\` in the terminal), this model can reliably call them instead of terminal (following the instructions below)
 3. For other tools, including semantic search, MCPs, or other custom tools, they can work but it requires more tuning and experimentation.
 
@@ -711,7 +711,7 @@ end
 ```
 
 
-For the Responses API tool, see how the [Agents SDK example](https://github.com/openai/openai-agents-python/blob/main/examples/tools/apply_patch.py) handles patch operations. For the freeform tool, see how the [Cookbook parser](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py) reads patch text. Review the proposed edits before applying them in an isolated workspace.
+For the Responses API tool, see how the [Agents SDK example](https://github.com/openai/openai-agents-python/blob/main/examples/tools/apply_patch.py) handles patch operations. For the freeform tool, see how the [archived Cookbook parser](https://github.com/openai/openai-cookbook/blob/06e8eb7f290531f69c21ef2fee1648733d3cae63/examples/gpt-5/apply_patch.py) reads patch text. Review the proposed edits before applying them in an isolated workspace.
 
 #### Shell_command
 

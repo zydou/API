@@ -32,7 +32,7 @@ For developers using GPT-5, we have seen strong success with customers who follo
 3. **Coding agents:** If you’re working on a coding agent, migrate your `apply_patch` tool to our new, named implementation.
 4. **Instruction following:** For other behavior issues, GPT-5.1 is excellent at instruction-following, and you should be able to shape the behavior significantly by checking for conflicting instructions and being clear.
 
-We also released GPT-5.1-Codex. That model behaves differently from GPT-5.1; see the [Codex prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) for more information. For guidance on a later Codex model in the API, see [Using GPT-5.3-Codex](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.3-codex).
+We also released GPT-5.1-Codex. That model behaves differently from GPT-5.1; see the [Codex prompting guide](https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide) for more information. For guidance on a later Codex model in the API, see [Using GPT-5.3-Codex](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.3-codex).
 
 ## Model, API, and feature updates
 
@@ -434,7 +434,7 @@ When the model decides to execute an apply_patch tool, you will receive an apply
 
 ```
 
-[This repository](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py) contains the expected implementation for the apply_patch tool executable. When your system finishes executing the patch tool, the Responses API expects a tool output in the following form:
+See how to [apply patch operations](https://developers.openai.com/api/docs/guides/tools-apply-patch#apply-patch-operations) in your application. After handling each operation, return the result to the Responses API in the following format.
 
 ```typescript
 const result = {
