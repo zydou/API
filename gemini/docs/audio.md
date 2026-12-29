@@ -8,6 +8,14 @@
 
 Gemini can analyze audio input and generate text responses.
 
+> **Note:**
+> 
+>  For audio classification, tagging, moderation, or 1 to
+> 1,000 structured yes/no, choice, or rubric questions per audio clip, use
+> [Gemini Decision 2](/docs/models/gemini-decision-2) with the
+> [Decisions API](/docs/decisions-api). The model processes each clip once and
+> returns calibrated probabilities with zero output tokens.
+
 Python
 
 ```python

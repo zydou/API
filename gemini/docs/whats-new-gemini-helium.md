@@ -87,6 +87,7 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
 * **Five configurable thinking levels:** Adds `minimal` (near-off thinking) alongside `low`, `medium`, `high` (default), and `xhigh`, letting you dial latency down for simple turns or scale up for multi-step reasoning. See the [thinking levels](/docs/whats-new-gemini-helium#understanding-thinking-levels) section for details.
 * **Automatic video processing by default:** Defaults unspecified video parts to `"auto"`, routing short clips through static processing and long videos through agentic processing without client-side duration checks. See [Automatic video processing](/docs/whats-new-gemini-helium#auto-video-processing).
 * **Streamlined PDF processing by default:** Sends rendered 288 DPI page images (`page_image`) only when `processing` options are omitted instead of duplicating extracted embedded text—Gemini still reads text visually from those rendered page images. To include extracted PDF text alongside page images, set `content_layers` to `["page_image", "page_text"]` (passing `["page_text"]` alone omits rendered page images, and explicitly requesting `page_text` bills the extracted text tokens; see [Document processing](/docs/document-processing#tokens-and-billing)).
+* **Default model for Managed Agents:** The [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents uses Gemini Helium (`gemini-helium`) by default. See [Updated Antigravity agent](/docs/whats-new-gemini-helium#managed-agents).
 
 ## Automatic video processing {#auto-video-processing}
 
@@ -241,6 +242,66 @@ curl "https://generativelanguage.googleapis.com/v1beta/interactions" \
     }
   }'
 ```
+
+## Updated Antigravity agent {#managed-agents}
+
+The [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents uses Gemini Helium (`gemini-helium`) by default, bringing improved speed and output efficiency to multi-step autonomous workflows.
+
+Python
+
+```python
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+interaction = client.interactions.create(
+    agent="antigravity-preview-09-2026",
+    input=(
+        "Audit https://web.dev for performance, Core Web Vitals, and SEO. "
+        "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. "
+        "Check search indexing with Google Search for site:web.dev. "
+        "Format the output as a side-by-side scorecard table with prioritized fixes."
+    ),
+    environment="remote",
+)
+
+print(interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+
+const interaction = await client.interactions.create({
+  agent: "antigravity-preview-09-2026",
+  input:
+    "Audit https://web.dev for performance, Core Web Vitals, and SEO. " +
+    "Query Google's PageSpeed Insights API for both Mobile and Desktop strategies. " +
+    "Check search indexing with Google Search for site:web.dev. " +
+    "Format the output as a side-by-side scorecard table with prioritized fixes.",
+  environment: "remote",
+}, { timeout: 300000 });
+
+console.log(interaction.output_text);
+```
+
+REST
+
+```bash
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+    "agent": "antigravity-preview-09-2026",
+    "input": "Audit https://web.dev for performance, Core Web Vitals, and SEO. Query Google'\''s PageSpeed Insights API for both Mobile and Desktop strategies. Check search indexing with Google Search for site:web.dev. Format the output as a side-by-side scorecard table with prioritized fixes.",
+    "environment": "remote"
+  }'
+```
+
+To use a different model, configure the underlying Gemini model in `agent_config` (see [Model selection](/docs/antigravity-agent#model-selection)).
 
 ## Migration checklist {#migration-checklist}
 
@@ -764,5 +825,6 @@ For rate limits, see the [rate limits page](/docs/rate-limits).
 * Read the [video understanding guide](/docs/video-understanding#agentic-video-understanding) for `"auto"` processing details and SDK minimums.
 * Learn how thinking levels and thought summaries work in the [thinking guide](/docs/thinking).
 * Learn about asynchronous jobs in the [background execution guide](/docs/background-execution).
+* Configure managed coding workflows in the [Antigravity agent guide](/docs/antigravity-agent).
 * Test and refine prompts in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium).
 

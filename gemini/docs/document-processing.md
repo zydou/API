@@ -26,6 +26,15 @@ content layers instead of a whole file, see
 Plain-text formats such as TXT, Markdown, and HTML are read as text only,
 without layout or chart context.
 
+> **Note:**
+> 
+>  For PDF classification, triage, multi-label tagging,
+> or 1 to 1,000 structured yes/no, choice, or rubric questions per PDF, use
+> [Gemini Decision 2](/docs/models/gemini-decision-2) with the
+> [Decisions API](/docs/decisions-api). The model processes each PDF once and
+> returns calibrated probabilities with zero output tokens. Use `low`, `medium`,
+> or `high` resolution, as `ultra_high` is image-only.
+
 ## Passing document data inline {#inline_data}
 
 Pass document data inline for small files or one-off requests where you do not

@@ -15,6 +15,14 @@ In addition to their general multimodal capabilities, Gemini models offer
 **enhanced accuracy** for specific use cases like [object detection](/docs/image-understanding#object-detection) and [segmentation](/docs/image-understanding#segmentation), through additional
 training.
 
+> **Note:**
+> 
+>  For image classification, multi-label tagging,
+> moderation, or visual QA with 1 to 1,000 structured questions per image, use
+> [Gemini Decision 2](/docs/models/gemini-decision-2) with the
+> [Decisions API](/docs/decisions-api). The model processes each image once and
+> returns calibrated probabilities with zero output tokens.
+
 ## Passing images to Gemini {#image-input}
 
 You can provide images as input to Gemini using several methods:

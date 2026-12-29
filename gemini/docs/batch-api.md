@@ -20,6 +20,17 @@ Use Batch API for large-scale, non-urgent tasks such as data
 pre-processing or running evaluations where an immediate response is not
 required.
 
+> **Note:**
+> 
+>  For high-volume classification, multi-label tagging,
+> moderation, or rubric scoring, use
+> [Gemini Decision 2](/docs/models/gemini-decision-2) with the
+> [Decisions API](/docs/decisions-api). The model evaluates 1 to 1,000 yes/no,
+> choice, or score questions per input and returns calibrated probabilities. The
+> Decisions API does not support Batch API, but it processes shared input once
+> per request. With zero output tokens, it often costs less than Batch. See
+> [Gemini Decision 2 pricing](/docs/pricing#gemini-decision-2) for current rates.
+
 ## Creating a batch job {#create-batch-job}
 
 You have two ways to submit your requests in Batch API:

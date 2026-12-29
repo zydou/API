@@ -431,7 +431,26 @@ N/A
 </td>
 <td>
 
-`gemini-3.6-flash` (`gemini-3.5-flash` is no longer available in Google AI Studio; the endpoint is not shutting down and automatically routes API requests to `gemini-3.6-flash`)
+`gemini-3.6-flash`
+
+`gemini-3.5-flash` is deprecated and no longer available in Google AI
+Studio. The endpoint stays active and automatically routes API requests to
+`gemini-3.6-flash`. Automatic routing introduces three breaking API changes:
+
+*   Requests ending with a `model` turn (including prefilled `model` turns
+    or a `model` turn followed by an empty `user` turn) fail with an HTTP
+    `400` error.
+*   Gemini 3.6 Flash silently ignores in-range `temperature` and `top_p`
+    values, plus `top_k` in the GenerateContent API. Out-of-range values and
+    Interactions API `top_k` requests return HTTP `400`.
+*   Prompts that require raw structured text, such as XML or YAML, before
+    tool calls can trigger a `MALFORMED_FUNCTION_CALL` finish reason (or a
+    `malformed_tool_call` error in the Interactions API).
+
+Review
+[API changes and parameter updates](/docs/whats-new-gemini-3.6#api-changes-and-parameter-updates)
+and
+[Workarounds for pre-tool text requirements](/docs/function-calling#workarounds-for-pre-tool-text-requirements).
 
 </td>
 </tr>
@@ -3240,6 +3259,62 @@ October 5, 2026
 `antigravity-preview-09-2026`
 
 </td>
+</tr>
+</tbody>
+</table>
+
+### Deprecated features and fields {#managed-agents-deprecated-fields}
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature or field
+
+</th>
+<th>
+
+Deprecation date
+
+</th>
+<th>
+
+Removal date
+
+</th>
+<th>
+
+Recommended replacement
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+`Agent.base_environment` (`v1beta`)
+
+</th>
+<th>
+
+December 22, 2026
+
+</th>
+<th>
+
+January 15, 2027
+
+</th>
+<th>
+
+`Agent.environment` for single-user stateful agents, or
+[Agent templates](/docs/custom-agents#agent-templates) for multi-user or
+multi-tenant deployments. See
+[Migrating from `base_environment`](/docs/custom-agents#migrating-from-base-environment).
+
+</th>
 </tr>
 </tbody>
 </table>

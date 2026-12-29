@@ -8,13 +8,32 @@
 
 > **Caution:**
 > 
->  **Deprecated:** Gemini 3.5 Flash
-> (`gemini-3.5-flash`) is deprecated and has been replaced by
-> [Gemini 3.6 Flash (`gemini-3.6-flash`)](/docs/models/gemini-3.6-flash). It is no
-> longer available to select in Google AI Studio, and API requests to
-> `gemini-3.5-flash` are automatically routed to `gemini-3.6-flash`. Update your
-> model string to `gemini-3.6-flash` (or
-> [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash)).
+> Gemini 3.5 Flash (`gemini-3.5-flash`) is deprecated and no longer available to
+> select in Google AI Studio. API requests to `gemini-3.5-flash` automatically
+> route to
+> [Gemini 3.6 Flash (`gemini-3.6-flash`)](/docs/models/gemini-3.6-flash).
+> Automatic routing introduces three breaking API changes:
+> 
+> *   Requests ending with a `model` turn (including when followed by an empty
+>     `user` turn) fail with an HTTP `400` error:
+>     `Requests ending with a model turn are not supported.` Remove prefilled
+>     `model` turns and use the `system_instruction` parameter or
+>     [structured outputs](/docs/structured-output) instead.
+> *   Gemini 3.6 Flash silently ignores in-range `temperature` and `top_p`
+>     values, plus `top_k` in the GenerateContent API. Out-of-range values and
+>     Interactions API `top_k` requests return HTTP `400`. Remove these parameters
+>     and define explicit rules in the `system_instruction` parameter.
+> *   Prompts that require raw structured text, such as XML or YAML, before tool
+>     calls can trigger a `MALFORMED_FUNCTION_CALL` finish reason (or a
+>     `malformed_tool_call` error in the Interactions API). Use a dedicated
+>     function call or Markdown headings instead. See
+>     [Workarounds for pre-tool text requirements](/docs/function-calling#workarounds-for-pre-tool-text-requirements).
+> 
+> Update your model string to `gemini-3.6-flash` or migrate to
+> [Gemini 3.8 Flash](/docs/models/gemini-3.8-flash). Review
+> [API changes and parameter updates](/docs/whats-new-gemini-3.6#api-changes-and-parameter-updates)
+> and the
+> [Gemini 3.6 Flash migration checklist](/docs/whats-new-gemini-3.6#migrate-to-gemini-3-6-flash).
 
 Gemini 3.5 Flash is a deprecated earlier-generation Flash model that provided
 sustained frontier-level intelligence optimized for real-world tasks at a higher

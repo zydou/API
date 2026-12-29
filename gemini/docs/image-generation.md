@@ -3024,9 +3024,9 @@ hair, and clothing details."`
 #### Post-processing and further reading {#visual-perception-resources}
 
 * **RGB decoding code:** Use the
-  [Gemini API Cookbook](https://github.com/google-gemini/cookbook) for Python
-  code that decodes RGB maps into binary masks, metric depth values, and unit 3D
-  surface normal vectors.
+  [Gemini API Cookbook](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Promptable_visual_perception.ipynb)
+  for Python code that decodes RGB maps into binary masks, metric depth values,
+  and unit 3D surface normal vectors.
 * **Full prompt templates and benchmarks:** Read
   [Promptable visual perception with Nano Banana 3](https://aistudio.google.com/learn/visual-perception-with-nano-banana-3)
   for additional prompt templates, benchmark results, and steerable examples.

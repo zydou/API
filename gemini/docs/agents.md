@@ -23,10 +23,11 @@ executes code, manages files, and browses the web autonomously.
 ## Available managed agents {#managed-agents}
 
 *   **[Antigravity agent](/docs/antigravity-agent)**: General-purpose managed
-    agent built with Gemini Hydrogen. Runs code, manages files, and searches the
+    agent built with Gemini Helium. Runs code, manages files, and searches the
     web inside a secure Linux sandbox hosted by Google. You can extend it with
     your own instructions, skills, and data to
-    [build a custom agent](/docs/custom-agents).
+    [build a stateful custom agent](/docs/custom-agents) or define reusable,
+    versioned [agent templates](/docs/custom-agents#agent-templates).
 
 * **[Deep Research](/docs/deep-research)**: Autonomous research agent
   that plans, executes, and synthesizes multi-step research tasks for use
@@ -202,7 +203,8 @@ preview period.
 | **Environment Lifetime** | Environments are permanently deleted after 7 days of inactivity. |
 | **VM Spin-down** | VMs shut down after a brief period of inactivity to conserve resources. The next request restores the state (with a cold start). |
 | **Pre-installed Software** | Ubuntu-based environment with Python 3.12 and Node.js 22. For more information on the environment's base image, see [Pre-installed software](/docs/agent-environment#pre-installed-software). |
-| **Max agents** | You can have up to 1,000 managed agents. |
+| **Max agents** | You can have up to 50,000 managed agents per project. |
+| **Max agent templates** | You can have up to 1,000 agent templates per project. |
 
 ## Agent frameworks {#agent-frameworks}
 

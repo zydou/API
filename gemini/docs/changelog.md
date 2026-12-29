@@ -8,6 +8,28 @@
 
 This page documents updates to the Gemini API.
 
+## December 22, 2026 {#12-22-2026}
+
+*   **Agent templates, stateful managed agents, and `base_environment`
+    deprecation (effective January 15, 2027)**: Released versioned
+    [Agent templates](/docs/custom-agents#agent-templates)
+    (`/v1beta/agents/templates`), `PATCH /v1beta/agents/{id}`, and persistent
+    agent-owned environments (`environment` and `environment_id` on `Agent`) on
+    `v1beta`. Managed agents created with `environment` or from a `template`
+    provision a persistent sandbox reused automatically across interactions
+    (omit `environment` on `interactions.create` to resume it, and deleting the
+    agent deletes its owned environment).
+
+    `Agent.base_environment` is now deprecated and scheduled for removal on
+    **January 15, 2027**. Existing `base_environment` calls continue to work
+    unchanged during the transition window, but cannot be combined with
+    `environment` or `template` on the same create call. Review
+    [Migrating from `base_environment`](/docs/custom-agents#migrating-from-base-environment)
+    before switching: single-user persistent agents can switch to `environment`,
+    while multi-user or multi-tenant agents should move to Agent templates so
+    each user gets an isolated environment.
+
+
 ## December 18, 2026 {#12-18-2026}
 
 *   **Gemini Helium (`gemini-helium`) generally available (GA)**: Released

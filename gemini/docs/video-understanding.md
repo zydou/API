@@ -14,6 +14,15 @@ Some of Gemini's vision capabilities include the ability to: describe, segment,
 and extract information from videos, answer questions about video content, and
 refer to specific timestamps within a video.
 
+> **Note:**
+> 
+>  For video classification, multi-label tagging,
+> moderation, or 1 to 1,000 structured yes/no, choice, or rubric questions per
+> video, use [Gemini Decision 2](/docs/models/gemini-decision-2) with the
+> [Decisions API](/docs/decisions-api). The model processes each video once and
+> returns calibrated probabilities with zero output tokens. Use `low`, `medium`,
+> or `high` resolution, as `ultra_high` is image-only.
+
 You can provide videos as input to Gemini in the following ways:
 
 | Input method | Max size | Recommended use case |

@@ -703,19 +703,25 @@ in
 
 In the previous steps, we used the default Antigravity agent and customized it
 inline. Once you have iterated on your configuration (instructions, skills,
-model selection, and environment), you can save it as a reusable managed agent.
-This allows you to invoke it by ID without repeating the configuration.
+model selection, and environment), you can create a stateful managed agent. This
+provisions a persistent sandbox bound to the agent (`agent.environment_id`) so
+you can invoke it by ID without repeating the configuration or tracking
+environment IDs across runs.
 
-When you save an agent, notice the architectural symmetry with inline
-interactions: you specify `base_agent: "antigravity-preview-09-2026"` and can
-pass an `agent_config` with your chosen `model` just as you would on
-`interactions.create`. You also define a `base_environment` (either from sources
-or by forking an existing environment). In addition to instructions
-(`.agents/AGENTS.md`) and skills (`.agents/skills`), your `base_environment` can
-mount deterministic [hooks](/docs/agent-hooks) (`.agents/hooks.json`) and attach
-server-managed [credentials](/docs/agent-credentials) so secrets never enter the
-sandbox in plaintext. The agent will use this environment and model
-configuration for every new interaction.
+When you create an agent, you specify `base_agent: "antigravity-preview-09-2026"`,
+optionally pass an `agent_config` with your chosen `model`, and define an
+`environment` (either from sources or by copying an existing environment). In
+addition to instructions (`.agents/AGENTS.md`) and skills (`.agents/skills`),
+your `environment` can mount deterministic [hooks](/docs/agent-hooks)
+(`.agents/hooks.json`) and attach server-managed
+[credentials](/docs/agent-credentials) so secrets never enter the sandbox in
+plaintext.
+
+> **Note:**
+> 
+> A managed agent created with `environment` reuses one persistent sandbox across
+> interactions. To create isolated agents for multiple end users from a shared,
+> versioned blueprint, use [Agent templates](/docs/custom-agents#agent-templates).
 
 **From sources:** Define sources inline, or from other sources such as GitHub
 or Cloud Storage.
@@ -728,10 +734,10 @@ agent = client.agents.create(
     base_agent="antigravity-preview-09-2026",
     agent_config={
         "type": "antigravity",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
     },
     system_instruction="You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-    base_environment={
+    environment={
         "type": "remote",
         "sources": [
             {
@@ -748,7 +754,7 @@ agent = client.agents.create(
     },
 )
 
-print(f"Saved agent: {agent.id}")
+print(f"Created agent: {agent.id} (environment: {agent.environment_id})")
 ```
 
 JavaScript
@@ -759,10 +765,10 @@ const agent = await client.agents.create({
     base_agent: "antigravity-preview-09-2026",
     agent_config: {
         type: "antigravity",
-        model: "gemini-4-hydrogen",
+        model: "gemini-helium",
     },
     system_instruction: "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-    base_environment: {
+    environment: {
         type: "remote",
         sources: [
             {
@@ -779,7 +785,7 @@ const agent = await client.agents.create({
     },
 });
 
-console.log(`Saved agent: ${agent.id}`);
+console.log(`Created agent: ${agent.id} (environment: ${agent.environment_id})`);
 ```
 
 Java
@@ -789,7 +795,7 @@ import com.google.genai.Client;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.gaos.models.agents.Agent;
 import com.google.genai.gaos.models.agents.AgentConfig;
-import com.google.genai.gaos.models.agents.BaseEnvironment;
+import com.google.genai.gaos.models.agents.AgentEnvironment;
 import com.google.genai.gaos.models.interactions.AntigravityAgentConfig;
 import com.google.genai.gaos.models.interactions.Environment;
 import com.google.genai.gaos.models.interactions.Source;
@@ -818,15 +824,16 @@ Agent agentParams = Agent.builder()
     .baseAgent("antigravity-preview-09-2026")
     .agentConfig(AgentConfig.of(
         AntigravityAgentConfig.builder()
-            .model("gemini-4-hydrogen")
+            .model("gemini-helium")
             .build()
     ))
     .systemInstruction("You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.")
-    .baseEnvironment(BaseEnvironment.of(env))
+    .environment(AgentEnvironment.of(env))
     .build();
 
 Agent agent = client.agents.create(agentParams).agent().get();
-System.out.println("Saved agent: " + agent.id().orElse(""));
+System.out.println("Created agent: " + agent.id().orElse("")
+    + " (environment: " + agent.environmentId().orElse("") + ")");
 ```
 
 Go
@@ -872,17 +879,17 @@ func main() {
             ID:        genai.Ptr("fibonacci-analyst"),
             BaseAgent: genai.Ptr("antigravity-preview-09-2026"),
             AgentConfig: genai.Ptr(agents.NewAgentConfig(interactions.AntigravityAgentConfig{
-                Model: genai.Ptr("gemini-4-hydrogen"),
+                Model: genai.Ptr("gemini-helium"),
             })),
             SystemInstruction: genai.Ptr("You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports."),
-            BaseEnvironment:   genai.Ptr(agents.NewBaseEnvironment(env)),
+            Environment:       genai.Ptr(agents.NewAgentEnvironment(env)),
         },
     })
     if err != nil {
         log.Fatal(err)
     }
 
-    fmt.Printf("Saved agent: %s\n", *res.Agent.ID)
+    fmt.Printf("Created agent: %s (environment: %s)\n", *res.Agent.ID, *res.Agent.EnvironmentID)
 }
 ```
 
@@ -903,11 +910,11 @@ var agent = (await client.Agents.CreateAsync(new Agent
     BaseAgent = "antigravity-preview-09-2026",
     AgentConfig = new AntigravityAgentConfig
     {
-        Model = "gemini-4-hydrogen",
+        Model = "gemini-helium",
     },
     SystemInstruction =
         "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-    BaseEnvironment = new EnvironmentConfig
+    Environment = new EnvironmentConfig
     {
         Sources = new List<Source>
         {
@@ -927,7 +934,7 @@ var agent = (await client.Agents.CreateAsync(new Agent
     },
 })).Agent!;
 
-Console.WriteLine($"Saved agent: {agent.Id}");
+Console.WriteLine($"Created agent: {agent.Id} (environment: {agent.EnvironmentId})");
 ```
 
 REST
@@ -941,10 +948,10 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/agents" \
     "base_agent": "antigravity-preview-09-2026",
     "agent_config": {
         "type": "antigravity",
-        "model": "gemini-4-hydrogen"
+        "model": "gemini-helium"
     },
     "system_instruction": "You are a math analysis agent. Generate sequences, visualize them, and export results as PDF reports.",
-    "base_environment": {
+    "environment": {
         "type": "remote",
         "sources": [
             {
@@ -964,8 +971,8 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/agents" \
 
 ## Invoke the managed agent {#invoke-managed-agent}
 
-Once you've saved a managed agent, you can invoke it by ID. Each invocation
-forks the base environment, so every run starts clean:
+Once you've created a stateful managed agent, invoke it by ID and omit
+`environment` so it automatically resumes its bound sandbox:
 
 Python
 
@@ -973,7 +980,6 @@ Python
 result = client.interactions.create(
     agent="fibonacci-analyst",
     input="Generate the first 50 prime numbers, plot their distribution, and save a PDF report.",
-    environment="remote",
 )
 
 print(result.output_text)
@@ -985,7 +991,6 @@ JavaScript
 const result = await client.interactions.create({
     agent: "fibonacci-analyst",
     input: "Generate the first 50 prime numbers, plot their distribution, and save a PDF report.",
-    environment: "remote",
 }, {
     timeout: 300_000,
 });
@@ -1000,7 +1005,6 @@ import com.google.genai.Client;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.gaos.models.interactions.AgentOption;
 import com.google.genai.gaos.models.interactions.CreateAgentInteraction;
-import com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment;
 import com.google.genai.gaos.models.interactions.Interaction;
 import com.google.genai.gaos.models.interactions.InteractionsInput;
 import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
@@ -1010,7 +1014,6 @@ Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v
 CreateAgentInteraction params = CreateAgentInteraction.builder()
     .agent(AgentOption.of("fibonacci-analyst"))
     .input(InteractionsInput.of("Generate the first 50 prime numbers, plot their distribution, and save a PDF report."))
-    .environment(CreateAgentInteractionEnvironment.of("remote"))
     .build();
 
 Interaction result = client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
@@ -1041,9 +1044,8 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateAgentInteraction{
-            Agent:       interactions.AgentOption("fibonacci-analyst"),
-            Input:       interactions.NewInteractionsInput("Generate the first 50 prime numbers, plot their distribution, and save a PDF report."),
-            Environment: genai.Ptr(interactions.NewCreateAgentInteractionEnvironment("remote")),
+            Agent: interactions.AgentOption("fibonacci-analyst"),
+            Input: genai.Ptr(interactions.NewInteractionsInput("Generate the first 50 prime numbers, plot their distribution, and save a PDF report.")),
         }),
     })
     if err != nil {
@@ -1070,7 +1072,6 @@ var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
     Agent = "fibonacci-analyst",
     Input = InteractionsInput.CreateStr(
         "Generate the first 50 prime numbers, plot their distribution, and save a PDF report."),
-    Environment = "remote",
 })).Interaction!;
 
 Console.WriteLine(result.OutputText);
@@ -1084,7 +1085,6 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 -H "x-goog-api-key: $GEMINI_API_KEY" \
 -d '{
     "agent": "fibonacci-analyst",
-    "environment": "remote",
     "input": "Generate the first 50 prime numbers, plot their distribution, and save a PDF report."
 }'
 ```
