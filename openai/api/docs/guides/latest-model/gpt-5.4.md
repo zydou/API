@@ -1259,7 +1259,7 @@ For natural, high-quality prose, the highest-leverage controls are:
 ```
 
 
-For more personality patterns you can lift directly, see the [Prompt Personalities cookbook](https://developers.openai.com/cookbook/examples/prompting/prompt_personalities).
+For more personality patterns you can lift directly, see the [Prompt Personalities cookbook](https://developers.openai.com/cookbook/examples/prompting/personalities/readme).
 
 **Professional memo mode**
 
@@ -1396,7 +1396,7 @@ GPT-5.4 performs especially well when the task requires multi-step evidence gath
 
 ## Further reading
 
-[Codex prompting guide](https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide)
+[Codex prompting guide](https://developers.openai.com/cookbook/examples/codex/prompting/readme)
 
 [GPT-5.4 blog post](https://openai.com/index/introducing-gpt-5-4/)
 

@@ -1144,7 +1144,7 @@ If something cannot be verified, say so plainly, explain what you did verify, wh
 
 ## Further reading
 
-[Codex prompting guide](https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide)
+[Codex prompting guide](https://developers.openai.com/cookbook/examples/codex/prompting/readme)
 
 [GPT-5.2 blog post](https://openai.com/index/introducing-gpt-5-2/)
 

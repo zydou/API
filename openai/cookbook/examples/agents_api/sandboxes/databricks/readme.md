@@ -70,7 +70,7 @@ async with AsyncOpenAI(api_key=app_key) as client:
             ...  # agent runs tools in the sandbox and streams output
 ```
 
-See the complete, runnable example in the [application-managed example](https://github.com/openai/openai-cookbook/blob/fde7395c9b9a7a73334fa81e4d9eff4d19119307/examples/agents_api/sandboxes/databricks/application_managed/README.md).
+See the complete, runnable example in the [application-managed example](https://github.com/openai/openai-cookbook/blob/676b077d3459c50abef2434734e5bfd7ab7ff2dc/examples/agents_api/sandboxes/databricks/application_managed/README.md).
 
 ## Prerequisites and limits
 

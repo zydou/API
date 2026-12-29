@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/vercel/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/vercel/webhook_managed) examples in the OpenAI Cookbook.
+See the [application-managed](https://github.com/openai/openai-cookbook/tree/676b077d3459c50abef2434734e5bfd7ab7ff2dc/examples/agents_api/sandboxes/vercel/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/676b077d3459c50abef2434734e5bfd7ab7ff2dc/examples/agents_api/sandboxes/vercel/webhook_managed) examples in the OpenAI Cookbook.
 
 See [Self-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) for executor setup and connection requirements.
 
