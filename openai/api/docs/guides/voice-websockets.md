@@ -722,6 +722,7 @@ It is possible to use WebSocket in browsers with an ephemeral API token as shown
       `ws` module (Node.js)
     
 
+    Install the WebSocket client with `npm install ws`.
     Connect using the ws module (Node.js)
 
 ```typescript
@@ -846,7 +847,7 @@ OpenAI SDK (Java)
 
     
 
-      Use `com.openai:openai-java:4.75.1`.
+      Use `com.openai:openai-java:5.0.0`.
     
 
     Connect with the OpenAI SDK (Java)

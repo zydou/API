@@ -10,7 +10,7 @@ In this example, you send one source event, confirm the trigger was accepted, an
 
 ## Run the example locally
 
-Use Python 3.12. From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/676b077d3459c50abef2434734e5bfd7ab7ff2dc/examples/chatgpt/workspace_agents/trigger.py).
+Use Python 3.12. From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/chatgpt/workspace_agents/trigger.py).
 
 ```bash
 cd examples/chatgpt/workspace_agents

@@ -444,6 +444,14 @@ These `realtime.call.incoming` handlers accept an incoming call and greet the ca
 
 
 
+Install the webhook server dependencies with `python -m pip install openai flask requests "websockets>=14"`. Set `OPENAI_API_KEY` and `OPENAI_WEBHOOK_SECRET` before starting Flask.
+
+
+
+
+
+
+
 For the Ruby example, set the `OPENAI_API_KEY` and `OPENAI_WEBHOOK_SECRET`
 environment variables, then install the required dependencies with
 `gem install openai webrick async-websocket`.
@@ -819,7 +827,8 @@ public final class RealtimeSipRealtimeApiWebhookExample {
               reply(exchange, 200, "OK");
               return;
             }
-            String callID = event.realtimeCallIncoming().orElseThrow().data().callId();
+            String callID =
+                event.realtimeCallIncoming().orElseThrow().dataOrThrow().callIdOrThrow();
             CompletableFuture<Void> attempt;
             synchronized (accepted) {
               attempt = accepted.get(callID);
@@ -913,7 +922,7 @@ public final class RealtimeSipRealtimeApiWebhookExample {
                 .get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
         if (event.error().isPresent()) throw new IllegalStateException("Realtime greeting failed");
         if (event.responseDone().isPresent()) {
-          var response = event.responseDone().orElseThrow().response();
+          var response = event.responseDone().orElseThrow().responseOrThrow();
           if (!response.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent())
             throw new IllegalStateException("Greeting did not complete");
           System.out.println("Call greeting completed");

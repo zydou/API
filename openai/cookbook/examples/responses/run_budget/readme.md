@@ -10,7 +10,7 @@ The next draft could cost up to $0.0146. The remaining cent won't cover it. To m
 
 ## Run offline
 
-From the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [Python controller](https://github.com/openai/openai-cookbook/blob/676b077d3459c50abef2434734e5bfd7ab7ff2dc/examples/responses/run_budget/controller.py) with a current version of [uv](https://docs.astral.sh/uv/). The first run may download Python 3.14 and the locked dependencies. The example replays a fictional reply and usage data. It needs no API key and sends nothing to a customer.
+From the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [Python controller](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/responses/run_budget/controller.py) with a current version of [uv](https://docs.astral.sh/uv/). The first run may download Python 3.14 and the locked dependencies. The example replays a fictional reply and usage data. It needs no API key and sends nothing to a customer.
 
 ```bash
 cd examples/responses/run_budget
@@ -132,7 +132,7 @@ The two drafts have identical inputs, so the controller can reuse the count. If 
 If a request times out, the model may still finish it. Releasing its reservation immediately could let a retry spend the same money again.
 
 - **Known cost.** Validate the model, service tier and usage, then settle the reservation. If the response is incomplete or contains no reply text, record the known cost and stop the run.
-- **Unknown cost.** Keep the reservation pending, block new requests and reconcile usage before retrying. The [concurrency test](https://github.com/openai/openai-cookbook/blob/676b077d3459c50abef2434734e5bfd7ab7ff2dc/examples/responses/run_budget/test_controller.py) shows how another request already in flight can still settle.
+- **Unknown cost.** Keep the reservation pending, block new requests and reconcile usage before retrying. The [concurrency test](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/responses/run_budget/test_controller.py) shows how another request already in flight can still settle.
 
 ## Limits and other costs
 
