@@ -253,14 +253,14 @@ var response = await client.Interactions.CreateAsync(new CreateAgentInteraction
 Console.WriteLine(response.Interaction?.OutputText);
 ```
 
-### Tools and system instructions
+### Tools and system instructions {#tools-and-system-instructions}
 
 You can customize the agent's behavior and capabilities for a specific interaction using the `system_instruction` and `tools` parameters.
 
 - **System instructions**: Use the `system_instruction` parameter to pass inline text that shapes the agent's behavior. This is ideal for quick tweaks you want to change per call. The `system_instruction` and `AGENTS.md` are additive; both apply when present.
 - **Tools**: By default, the Antigravity agent has access to `code_execution`, `google_search`, and `url_context`. Passing a non-empty `tools` list overrides this default list, while passing an empty list (`[]`) falls back to the default tools instead of disabling tools. For `google_search` on managed agents and templates, only `web_search` is supported. You can also register [remote MCP servers](/docs/antigravity-agent#mcp-servers) or define [custom functions (function calling)](/docs/antigravity-agent#function-calling) to connect the agent to your own APIs and databases. For full details on available tools, see [Antigravity Agent: Supported tools](/docs/antigravity-agent#supported-tools).
 
-### File-based customization
+### File-based customization {#file-based-customization}
 
 #### Agent directory structure
 
@@ -710,7 +710,7 @@ The `id` you specify when creating a managed agent must be unique to your projec
 > 
 > The platform deletes on-demand (`ON_DEMAND`) agent environments after 7 days of inactivity, including persistent environments bound to stateful and templated agents. Because an agent's `environment_id` is immutable and is not cleared or re-provisioned on expiration, invoking an expired agent without `environment` returns `404 NOT_FOUND`. To recover, delete and recreate the agent. For a fresh throwaway sandbox, pass `environment="remote"` on templated agents, or pass an explicit `environment` object on standalone agents so you do not drop initial `network` restrictions, `sources`, or `env`. You cannot combine `environment`, `template`, and legacy `base_environment` in the same `agents.create` request.
 
-### From sources
+### From sources {#from-sources}
 
 Specify `id`, `base_agent`, `agent_config`, `system_instruction`, and `environment` with sources. The platform provisions a persistent sandbox populated with your files and binds it to the agent (`agent.environment_id`). See [Environments](/docs/agent-environment) for available source types (Git, GCS, inline).
 
@@ -995,7 +995,7 @@ var agent = (await client.Agents.CreateAsync(new Agent
 Console.WriteLine($"Created agent: {agent.Id} (environment: {agent.EnvironmentId})");
 ```
 
-### From an existing environment (copy)
+### From an existing environment (copy) {#from-existing-environment}
 
 Iterate with the base Antigravity agent until the environment is ready (packages installed, files in place), then pass its `environment_id` to `environment`. The platform copies that ready on-demand environment into a new persistent environment owned by the agent (`agent.environment_id`). The source environment must be a ready `ON_DEMAND` environment without network egress `credential` or `transform` rules. Copying an environment with network credentials or header transforms returns `400 INVALID_ARGUMENT`.
 
@@ -1604,7 +1604,7 @@ var result = (await client.Interactions.CreateAsync(new CreateAgentInteraction
 Console.WriteLine(result.OutputText);
 ```
 
-## Overriding configuration at invocation
+## Overriding configuration at invocation {#overriding-configuration}
 
 Override an agent's default `system_instruction`, `tools`, or
 `agent_config.model` for a single run without changing the stored agent
@@ -1616,7 +1616,7 @@ This update persists to subsequent turns on standalone stateful agents. On
 templated agents, later turns omitting `environment` reapply the template's
 network rules.
 
-### Override system instruction and tools
+### Override system instruction and tools {#override-system-instruction}
 
 Python
 
@@ -2956,7 +2956,7 @@ await client.Agents.Templates.DeleteAsync("support-assistant");
 
 You can list, get, update, and delete managed agents.
 
-### List agents
+### List agents {#list-agents}
 
 Pass the optional `template` query parameter to filter agents instantiated from a specific template: a bare `<id>` matches any version, `<id>@vN` matches agents pinned to that version, and `<id>@latest` matches agents tracking the latest version.
 
@@ -3175,7 +3175,7 @@ var updated = (await client.Agents.UpdateAsync(
 Console.WriteLine($"Updated agent: {updated.Id}");
 ```
 
-### Get an agent
+### Get an agent {#get-agent}
 
 Python
 
@@ -3257,7 +3257,7 @@ var agent = (await client.Agents.GetAsync("data-analyst")).Agent!;
 Console.WriteLine(agent.Id);
 ```
 
-### Delete an agent
+### Delete an agent {#delete-agent}
 
 Deleting a stateful agent (created with `environment` or `template`) permanently deletes the agent, its owned environment (`environment_id`), and any triggers attached to it. Past interaction records remain available.
 
@@ -3347,7 +3347,7 @@ await client.Agents.DeleteAsync("data-analyst");
 | Shared definition used across multiple users or tenants | Move the definition to `agents.templates.create` (using `environment`) and call `agents.create(id=..., template="<id>@v1")` per user or tenant. | Call `interactions.create(agent=user_agent_id, ...)` without `environment`. Each user gets an isolated persistent sandbox. |
 | Stateless one-off runs needing a clean sandbox every turn | Move the definition to an [Agent template](/docs/custom-agents#agent-templates) and pass `environment="remote"` on `interactions.create`, or pass inline `system_instruction` and an explicit inline `environment` (including `sources` and `network` rules) on each `interactions.create` call. | Pass `environment="remote"` on a templated agent to create a fresh sandbox that preserves template `sources`, `env`, and `network` rules. Note that passing `environment="remote"` on a standalone agent created with `environment` creates an empty sandbox that drops its initial `sources` and `network` restrictions. |
 
-## Agent definition reference
+## Agent definition reference {#agent-definition-reference}
 
 | Field | Type | Required | Description |
 | :--- | :--- | :--- | :--- |

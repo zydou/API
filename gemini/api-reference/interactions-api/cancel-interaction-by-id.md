@@ -264,6 +264,7 @@ Possible values:
 - `gemini-4-carbon`: Gemini 4 Carbon - Our most capable reasoning model, built for sustained agentic coding, multimodal knowledge work, scientific discovery, and cybersecurity defense.
 - `gemini-4-hydrogen`: Gemini 4 Hydrogen - A model with frontier-level intelligence, built for fast, dependable execution across coding, agentic workflows, and multimodal knowledge work.
 - `gemini-4-neon`: Gemini 4 Neon - Frontier-level intelligence with fast end-to-end task completion across complex software engineering, analytical, and science workflows.
+- `gemini-helium`: Gemini Helium - Best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.
 - `gemini-3.8-flash-tts`: Gemini 3.8 Flash TTS - Flagship TTS model for Voice Design and dual-speaker screenplay control. Prompt custom vocal personas, direct line-by-line delivery, and add vocal bursts.
 - `gemini-3.8-flash-lite-tts`: Gemini 3.8 Flash Lite TTS - High-speed and cost-efficient, ideal for rapid dubbing, media localization, and high-throughput voice agents. Direct replacement for gemini-3.1-flash-tts-preview.
 - `gemini-3.5-transcribe`: Gemini 3.5 Transcribe - Low-latency speech-to-text model with utterance-based language detection, speaker diarization, word-level timestamps, and custom vocabulary biasing.
@@ -501,6 +502,10 @@ Possible values:
 Possible values:
 
 - `off`: Disables all cache writes for this turn while still allowing cached-read lookups.
+
+**prompt_cache_key**: `string`
+
+Input only. Optional routing key to improve prefix cache hit rates across related requests. Requests sharing the same key are steered toward the same serving replica; billing remains governed by the cache TTL guarantee. Maximum length is 64 Unicode code points (exceeding returns `INVALID_ARGUMENT`); empty string is treated as unset. Not stored or inherited across `previous_interaction_id` turns. Applies to unary, SSE streaming, and `background = true` model interactions.
 
 **system_instruction**: `string`
 

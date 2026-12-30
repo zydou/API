@@ -326,8 +326,8 @@ Not available
 </td>
 <td>
 
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
 
 </td>
 </tr>
@@ -371,7 +371,8 @@ Used to improve our products
 
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
-query performed.
+query performed. See [Counting billed search
+queries](/docs/google-search#counting-billed-search-queries).
 
 
 Batch
@@ -652,8 +653,8 @@ Not available
 </td>
 <td>
 
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
 
 </td>
 </tr>
@@ -697,6 +698,27 @@ Used to improve our products
 
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
-query performed.
+query performed. See [Counting billed search
+queries](/docs/google-search#counting-billed-search-queries).
 
+
+## Performance {#performance}
+
+The following table compares Gemini Helium with other models across standard benchmarks. Bold values mark the highest score in each row.
+
+| Category | Benchmark | Gemini Helium | Gemini Hydrogen | GPT-6.1 Terra | Claude Sonnet 5.5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| General capabilities | AA Index v5.1 | **55** | 50 | 47 | 52 |
+| Agentic coding | SWE-sweep (mini-SWE) | **9.1%** | 5.3% | 6.2% | 6.1% |
+| Agentic coding | SWE-sweep (Antigravity CLI) | **18.9%** | 13.5% | - | - |
+| Agentic coding | Terminal-Bench 4.1 (cheating-adjusted, Antigravity CLI for Gemini) | 60.0% | 59.7% | 53.3% | **63.9%** |
+| Knowledge work | Agents' Last Exam v1.1 (ALE Claw) | **74.3%** | 67.3% | 65.0% | 68.8% |
+| Knowledge work | AutomationBench v1.5 (Pass^5) | **52.0%** | 44.0% | 24.0% | 35.0% |
+| Multimodal understanding | MKA (Climb WSR) | **53.8%** | 53.4% | 43.8% | 52.0% |
+| Multimodal understanding | Video-MME-v2 (group score) | **64.6%** | 64.1% | 56.7% | 49.0% |
+| Long context | GraphWalks (256k to 1M, BFS F1) | **86.8%** | 58.5% | 76.0% | 77.9% |
+| Science and reasoning | Terminal-Bench-Science 0.1 (native harness) | **61.0%** | 52.9% | 58.3% | 59.9% |
+| Science and reasoning | HLE-Diamond | **64.7%** | 58.8% | 47.3% | 53.3% |
+
+See the [Gemini Helium evaluation methodology](https://deepmind.google/models/evals-methodology/gemini-helium) for details.
 

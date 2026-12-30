@@ -369,7 +369,7 @@ $0.075 per 1M tokens (implicit caching only, 95% discount)
 <tr>
 <td>
 
-Grounding with Google Search
+Grounding with Google Search**
 
 </td>
 <td>
@@ -379,8 +379,8 @@ Supported
 </td>
 <td>
 
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
 
 </td>
 </tr>
@@ -408,6 +408,11 @@ Used to improve our products
 on both the Free and Paid tiers and is not intended for always-on applications.
 See [Rate limits](/docs/rate-limits#gemini-live-duplex-1) for concurrent-session
 limits.
+
+** A customer-submitted request to Gemini may result in one
+or more queries to Google Search. You will be charged for each individual search
+query performed. See [Counting billed search
+queries](/docs/google-search#counting-billed-search-queries).
 
 ### How billing works {#duplex-billing}
 

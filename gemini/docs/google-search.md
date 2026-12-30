@@ -532,14 +532,14 @@ Citations:
 
 When you use Grounding with Google Search with Gemini 3 and newer models, your
 project is billed for **each** search query that the model decides to execute.
-This per-query billing model includes 5,000 free search requests per month
+This per-query billing model includes 5,000 free search queries per month
 shared across all Gemini 3 and newer models, and then costs **$14 per 1,000
-search requests**.
+search queries**.
 
 For example, if the model decides to execute multiple search queries to answer
 a single prompt (e.g. searching for `"UEFA Euro 2024 winner"` and `"Spain vs
 England Euro 2024 final score"` within the same API call), this counts as two
-billable uses of the tool for that request. For billing purposes, we ignore
+billable search queries for that request. For billing purposes, we ignore
 empty web search queries when counting unique queries.
 
 When you use search grounding with Gemini 2.5 or older models, your project is
@@ -548,10 +548,12 @@ billed per prompt.
 For detailed pricing information, see the [Gemini API pricing
 page](/docs/pricing).
 
-> **Note:** Grounding with Google Search has a default limit of **1,500 requests
-> per day (RPD)** per project on Gemini 3 and newer models in the Paid Tier of the
-> Gemini Developer API. If your application requires a higher daily limit, submit
-> a request in [Google AI Studio](https://aistudio.google.com/rate-limit) (select
+> **Note:** Grounding with Google Search has a default rate limit of **1,500
+> grounded API requests per day (RPD)** per project on Gemini 3 and newer models
+> in the Paid Tier of the Gemini Developer API (distinct from per-query billing,
+> as a single grounded API request can execute multiple search queries). If your
+> application requires a higher daily limit, submit a request in
+> [Google AI Studio](https://aistudio.google.com/rate-limit) (select
 > **Request more quota** next to the `generate_content_search_request_paid` limit).
 
 ### Counting billed search queries {#counting-billed-search-queries}

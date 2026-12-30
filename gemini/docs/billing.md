@@ -739,6 +739,11 @@ which case you can [activate billing](/docs/billing#setup-billing) in AI Studio 
 eligible. One inactive state could be *Closed*, in which case you can [reopen
 the account](https://docs.cloud.google.com/billing/docs/how-to/close-or-reopen-billing-account).
 
+Billing accounts scoped only to another product, such as Google Maps
+Platform-only accounts, can't pay for the Gemini API. Instead,
+[create a new Google Cloud Billing account](https://docs.cloud.google.com/billing/docs/how-to/create-billing-account#create-new-billing-account)
+or [link your project to an eligible Cloud Billing account](https://docs.cloud.google.com/billing/docs/how-to/modify-project#change_the_billing_account_for_a_project).
+
 ### Why can't I set up Prepay on my existing billing account? {#cannot-setup-prepay .hide-from-toc}
 
 If you see **"Can't set up prepay"** or a setup error on an active Cloud Billing

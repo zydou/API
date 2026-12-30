@@ -193,7 +193,7 @@ Paid Tier, per 1M tokens in USD
 <tr>
 <th>
 
-[Google Search](/docs/google-search#pricing)
+[Google Search](/docs/google-search#pricing)*
 
 </th>
 <th>
@@ -208,9 +208,10 @@ Gemini 2.5 models:
 1,500 RPD free (limit shared for Flash and Flash-Lite).    
 Then $35 / 1,000 grounded prompts    
 Gemini 3 and newer models:    
-5,000 free search requests per month (shared across all Gemini 3 and newer
-models), then $14 per 1,000 requests. (Subject to a default daily cap of
-1,500 requests per day (RPD) per project on the Gemini Developer API.)
+5,000 free search queries per month (shared across all Gemini 3 and newer
+models), then $14 per 1,000 search queries. (Subject to a default daily cap of
+1,500 grounded API requests per day (RPD) per project on the Gemini Developer
+API.)
 
 </th>
 </tr>
@@ -352,6 +353,11 @@ pricing
 </tr>
 </tbody>
 </table>
+
+* For Gemini 3 and newer models, a customer-submitted request
+to Gemini may result in one or more queries to Google Search. You will be
+charged for each individual search query performed. See [Counting billed search
+queries](/docs/google-search#counting-billed-search-queries).
 
 ## How tools execution works {#how-tools-execution-works}
 

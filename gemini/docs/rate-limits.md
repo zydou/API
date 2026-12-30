@@ -34,7 +34,8 @@ calculated for models capable of generating images (Nano Banana), but is
 conceptually similar to TPM. Other models might have a token per day limit
 (TPD). Built-in tools also have specific rate limits. For example, Grounding
 with Google Search on Gemini 3 and newer models is subject to a default limit of
-1,500 requests per day (RPD) per project on the Gemini Developer API (see
+1,500 grounded API requests per day (RPD) per project on the Gemini Developer
+API, while billing is counted per search query (see
 [Grounding with Google Search](/docs/google-search#pricing)).
 
 Rate limits are more restricted for experimental and preview models.
