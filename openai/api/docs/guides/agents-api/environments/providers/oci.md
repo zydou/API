@@ -4,7 +4,7 @@
 
 This guide follows Oracle's beta Python example and uses **application-managed provisioning**: your application creates and deletes both the Agents API session and the OCI sandbox.
 
-See the [application-managed example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/sandboxes/oci/application_managed) in the OpenAI Cookbook.
+See the [application-managed example](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_api/sandboxes/oci/application_managed) in the OpenAI Cookbook.
 
 See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) for the provisioning modes and connection behavior.
 

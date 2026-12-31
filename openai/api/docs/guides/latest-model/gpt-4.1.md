@@ -523,7 +523,7 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().forEach(System.out::println);
+client.responses().create(params).outputOrThrow().forEach(System.out::println);
 ```
 
 ```csharp
@@ -1141,7 +1141,7 @@ ResponseCreateParams params =
                 "Formatted as '(xxx) xxx-xxxx'"))
         .build();
 
-client.responses().create(params).output().forEach(System.out::println);
+client.responses().create(params).outputOrThrow().forEach(System.out::println);
 
 private static FunctionTool customerServiceTool(
     String name, String description, String parameter, String parameterDescription) {
