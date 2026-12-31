@@ -696,7 +696,7 @@ for more examples.
 ### Request configuration {#request-config}
 
 You can include any request configurations you would use in a standard non-batch
-request. For example, you could specify the temperature, system instructions or
+request (except unsupported fields such as `cache_control`). For example, you could specify the temperature, system instructions or
 even pass in other modalities. The following example shows an example inline
 request that contains a system instruction for one of the requests:
 
@@ -2939,10 +2939,11 @@ fi
   depending on their size and current system load.
 
 * **Caching:** [Context caching](/docs/caching) is supported
-  for batch requests. Reuse cached content by specifying the `cached_content`
-  resource name in the configuration of individual requests within your batch.
-  If a request in your batch results in a cache hit, you pay the
-  [standard context caching rates](/docs/pricing).
+  for batch requests via automatic implicit caching. On supported older models,
+  you can also reuse explicit caches by specifying the `cached_content`
+  resource name in individual requests. If a request in your batch results in
+  a cache hit, you pay the [standard context caching rates](/docs/pricing).
+  Batch API rejects `cache_control` with HTTP `400` (`INVALID_ARGUMENT`).
 
 
 ## Best practices {#best-practices}

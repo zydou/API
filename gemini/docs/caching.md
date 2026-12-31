@@ -192,6 +192,10 @@ For workloads that do not benefit from caching, disable new cache writes on a re
 
 You can add `cache_control` to your requests ahead of time. It takes effect when paid cache writes begin on January 12, 2027.
 
+> **Note:**
+> 
+> Do not pass `cache_control` in [Batch API](/docs/batch-api) requests. Batch API rejects `cache_control` with HTTP `400` (`INVALID_ARGUMENT`) because it only supports automatic implicit caching (and explicit `cached_content` on supported Gemini 3 and Gemini 2.5 models via `generateContent`).
+
 On the Interactions API, `cache_control` is input-only and is not stored or inherited across `previous_interaction_id` turns. Pass it on every turn where you want to disable cache writes.
 
 Python

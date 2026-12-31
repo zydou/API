@@ -457,18 +457,18 @@ gemini-api generate "What is my name?" --previous-interaction-id "$TURN1_ID"
 ```
 
 The `previous_interaction_id` parameter preserves only the conversation history
-(inputs and outputs) using `previous_interaction_id`. The other parameters are
-**interaction-scoped** and apply only to the specific interaction you are
-currently generating:
+(inputs and outputs). The other parameters are **request-specific** and apply
+only to the single `interactions.create` request that includes them:
 
 -   `tools`
 -   `system_instruction`
 -   `generation_config` (including `thinking_level`, `temperature`, etc.)
 
-This means you must re-specify these parameters in each new interaction if you
-want them to apply. This server-side state management is optional; you can also
-operate in stateless mode by sending the full conversation history in each
-request.
+These parameters are not inherited or carried over to subsequent turns when you
+pass `previous_interaction_id`. You must provide them in every request to
+maintain consistent behavior. This server-side state management is optional; you
+can also operate in stateless mode by sending the full conversation history in
+each request.
 
 ### Data storage and retention {#data-storage-retention}
 

@@ -1694,7 +1694,7 @@ await client.interactions.cancel("INTERACTION_ID");
 REST
 
 ```shell
-curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions/INTERACTION_ID:cancel" \
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions/INTERACTION_ID/cancel" \
   -H "x-goog-api-key: $GEMINI_API_KEY"
 ```
 
