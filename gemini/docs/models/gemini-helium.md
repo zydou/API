@@ -706,19 +706,316 @@ queries](/docs/google-search#counting-billed-search-queries).
 
 The following table compares Gemini Helium with other models across standard benchmarks. Bold values mark the highest score in each row.
 
-| Category | Benchmark | Gemini Helium | Gemini Hydrogen | GPT-6.1 Terra | Claude Sonnet 5.5 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| General capabilities | AA Index v5.1 | **55** | 50 | 47 | 52 |
-| Agentic coding | SWE-sweep (mini-SWE) | **9.1%** | 5.3% | 6.2% | 6.1% |
-| Agentic coding | SWE-sweep (Antigravity CLI) | **18.9%** | 13.5% | - | - |
-| Agentic coding | Terminal-Bench 4.1 (cheating-adjusted, Antigravity CLI for Gemini) | 60.0% | 59.7% | 53.3% | **63.9%** |
-| Knowledge work | Agents' Last Exam v1.1 (ALE Claw) | **74.3%** | 67.3% | 65.0% | 68.8% |
-| Knowledge work | AutomationBench v1.5 (Pass^5) | **52.0%** | 44.0% | 24.0% | 35.0% |
-| Multimodal understanding | MKA (Climb WSR) | **53.8%** | 53.4% | 43.8% | 52.0% |
-| Multimodal understanding | Video-MME-v2 (group score) | **64.6%** | 64.1% | 56.7% | 49.0% |
-| Long context | GraphWalks (256k to 1M, BFS F1) | **86.8%** | 58.5% | 76.0% | 77.9% |
-| Science and reasoning | Terminal-Bench-Science 0.1 (native harness) | **61.0%** | 52.9% | 58.3% | 59.9% |
-| Science and reasoning | HLE-Diamond | **64.7%** | 58.8% | 47.3% | 53.3% |
+<table>
+<thead>
+<tr>
+<th>
+
+Category
+
+</th>
+<th>
+
+Benchmark
+
+</th>
+<th>
+
+Gemini Helium
+
+</th>
+<th>
+
+GPT-6.1 Terra
+
+</th>
+<th>
+
+Claude Sonnet 5.5
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+General capabilities
+
+</th>
+<th>
+
+AA Index v5.1
+
+</th>
+<th>
+
+**55**
+
+</th>
+<th>
+
+47
+
+</th>
+<th>
+
+52
+
+</th>
+</tr>
+<tr>
+<td>
+
+Agentic coding
+
+</td>
+<td>
+
+SWE-sweep (mini-SWE)
+
+</td>
+<td>
+
+**9.1%**
+
+</td>
+<td>
+
+6.2%
+
+</td>
+<td>
+
+6.1%
+
+</td>
+</tr>
+<tr>
+<td></td>
+<td>
+
+SWE-sweep (Antigravity CLI)
+
+</td>
+<td>
+
+**18.9%**
+
+</td>
+<td>
+
+\-
+
+</td>
+<td>
+
+\-
+
+</td>
+</tr>
+<tr>
+<td></td>
+<td>
+
+Terminal-Bench 4.1 (cheating-adjusted, Antigravity CLI for Gemini)
+
+</td>
+<td>
+
+60.0%
+
+</td>
+<td>
+
+53.3%
+
+</td>
+<td>
+
+**63.9%**
+
+</td>
+</tr>
+<tr>
+<td>
+
+Knowledge work
+
+</td>
+<td>
+
+Agents' Last Exam v1.1 (ALE Claw)
+
+</td>
+<td>
+
+**74.3%**
+
+</td>
+<td>
+
+65.0%
+
+</td>
+<td>
+
+68.8%
+
+</td>
+</tr>
+<tr>
+<td></td>
+<td>
+
+AutomationBench v1.5 (Pass^5)
+
+</td>
+<td>
+
+**52.0%**
+
+</td>
+<td>
+
+24.0%
+
+</td>
+<td>
+
+35.0%
+
+</td>
+</tr>
+<tr>
+<td>
+
+Multimodal understanding
+
+</td>
+<td>
+
+MKA (Climb WSR)
+
+</td>
+<td>
+
+**53.8%**
+
+</td>
+<td>
+
+43.8%
+
+</td>
+<td>
+
+52.0%
+
+</td>
+</tr>
+<tr>
+<td></td>
+<td>
+
+Video-MME-v2 (group score)
+
+</td>
+<td>
+
+**64.6%**
+
+</td>
+<td>
+
+56.7%
+
+</td>
+<td>
+
+49.0%
+
+</td>
+</tr>
+<tr>
+<td>
+
+Long context
+
+</td>
+<td>
+
+GraphWalks (256k to 1M, BFS F1)
+
+</td>
+<td>
+
+**86.8%**
+
+</td>
+<td>
+
+76.0%
+
+</td>
+<td>
+
+77.9%
+
+</td>
+</tr>
+<tr>
+<td>
+
+Science and reasoning
+
+</td>
+<td>
+
+Terminal-Bench-Science 0.1 (native harness)
+
+</td>
+<td>
+
+**61.0%**
+
+</td>
+<td>
+
+58.3%
+
+</td>
+<td>
+
+59.9%
+
+</td>
+</tr>
+<tr>
+<td></td>
+<td>
+
+HLE-Diamond
+
+</td>
+<td>
+
+**64.7%**
+
+</td>
+<td>
+
+47.3%
+
+</td>
+<td>
+
+53.3%
+
+</td>
+</tr>
+</tbody>
+</table>
 
 See the [Gemini Helium evaluation methodology](https://deepmind.google/models/evals-methodology/gemini-helium) for details.
 
